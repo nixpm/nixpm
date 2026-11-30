@@ -14,31 +14,29 @@ nix build github:nixpm/registry#all
 
 ## Ultra-Compact Sharded Format + Named Overrides
 
-Instead of one directory and one `package.nix` file per package (which would create 2,000,000+ inodes at 1M packages), **95% of packages are a single JSON line** inside a 2-character shard file (`pkg/<eco>/<xx>.json`), with a named override escape hatch (`pkg/<eco>/overrides/<name>.nix`) ONLY for the ~5% that need native C libraries or custom build hooks:
+Instead of one directory and one `package.nix` file per package (which would create 2,000,000+ inodes at 1M packages), **99% of packages — including native C FFI libraries — are a single JSON line** inside a 2-character shard file (`pkg/<eco>/<xx>.json`), saving `pkg/<eco>/overrides/<name>.nix` strictly for truly bespoke cases (custom codegen, patches, non-standard build steps):
 
 ```
 pkg/
 ├── js/
 │   ├── an.json                  # 1 line per package!
-│   ├── lo.json
-│   └── overrides/               # optional, only for non-standard JS packages
+│   └── lo.json
 ├── go/
 │   ├── ha.json
-│   ├── lo.json
-│   └── overrides/
+│   └── lo.json
 └── rust/
     ├── he.json
     ├── sl.json
-    ├── zl.json
-    └── overrides/
-        └── zlib-ffi.nix         # 6-line native C dep patch (pkgs.zlib + -l z)
+    ├── zl.json                  # includes native C deps ("native": ["zlib"], "libs": ["z"])!
+    └── overrides/               # ONLY for truly unusual packages needing custom Nix
 ```
 
 ### Standard Package Tuple (1 line = ~90 bytes!)
 
 ```json
 {
-  "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]]
+  "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]],
+  "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}]
 }
 ```
 

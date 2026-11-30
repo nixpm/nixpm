@@ -12,7 +12,7 @@
    - Rust `.rlib` crates, pre-compiled Rust `proc-macro` `.so` plugins, Go `.a` archives (+ cached Go stdlib), and transpiled TypeScript + `.d.ts` libraries are **pre-compiled once in CI** and fetched from the shared Nix binary cache.
    - Because Nix hashes the exact compiler toolchain into every derivation and `nixpm` links the exact matching compiler binaries into `.nixpm/bin/`, Rust `.rlib` and Go `.a` binary caching is **100% ABI-safe**.
 2. **O(1) Snapshot Resolution + Ultra-Compact Sharded Index (Scales to 1M+ Packages)**
-   - 95% of packages are a **single JSON line** (`[version, srcSpec, hash, deps?, extra?]`) inside a 2-char shard file (`pkg/<eco>/<xx>.json`, ~90 bytes/package!), with a named override escape hatch (`pkg/<eco>/overrides/<name>.nix`) only for packages needing native C libraries or bespoke Nix builds.
+   - 99% of packages — including native C library FFI (`"native": ["zlib"], "libs": ["z"]`) — are a **single JSON line** (`[version, srcSpec, hash, deps?, extra?]`) inside a 2-char shard file (`pkg/<eco>/<xx>.json`, ~90 bytes/package!), saving `pkg/<eco>/overrides/<name>.nix` strictly for truly bespoke builds.
    - A single Git commit defines a tested, mutually compatible package set across JS, Go, and Rust. Major versions coexist cleanly via version slots (`strcase` + `strcase_2`, `ansi-colors` + `ansi-colors_2`).
 3. **One Standard Package Format (`nixpm.pkg/v1`) + Minimal Local Shims**
    - Every package in every ecosystem produces the exact same `/nix/store/` layout (`nixpm-pkg.json`, `lib/`, `src/`, `bin/`, `include/`).

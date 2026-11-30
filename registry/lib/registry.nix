@@ -102,13 +102,25 @@ let
         d
     ) deps;
 
-  # Expand compact JSON extra flags into standard mkPackage config & meta
+  # Resolve native C/system dependency names from nixpkgs (supports dotted paths like "xorg.libX11")
+  resolveNativeDep =
+    attrName:
+    let
+      parts = lib.splitString "." attrName;
+    in
+    lib.attrByPath parts
+      (throw "nixpm-registry: unknown native nixpkgs dependency '${attrName}'")
+      pkgs;
+
+  # Expand compact JSON extra flags into standard mkPackage config, nativeDeps & meta
   expandExtra =
     eco: name: extra:
     let
       meta =
         lib.optionalAttrs (extra ? desc) { description = extra.desc; }
         // lib.optionalAttrs (extra ? license) { license = extra.license; };
+      nativeDeps = map resolveNativeDep (extra.native or [ ]);
+      libs = extra.libs or (extra.nativeLibs or null);
       config =
         if eco == "js" then
           (lib.optionalAttrs (extra ? pkg) { packageName = extra.pkg; })
@@ -127,13 +139,13 @@ let
           // (lib.optionalAttrs (extra ? edition) { edition = extra.edition; })
           // (lib.optionalAttrs (extra ? entry) { entry = extra.entry; })
           // (lib.optionalAttrs (extra ? features) { features = extra.features; })
-          // (lib.optionalAttrs (extra ? nativeLibs) { nativeLibs = extra.nativeLibs; })
+          // (lib.optionalAttrs (libs != null) { nativeLibs = libs; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
         else
           { };
     in
     {
-      inherit config meta;
+      inherit config nativeDeps meta;
     };
 
   # Discover all compact shard entries & named overrides under pkg/<eco>/
@@ -259,7 +271,7 @@ let
           ecosystem = eco;
           src = resolveSource spec.srcRoot srcSpec hash;
           deps = normalizeTupleDeps rawDeps;
-          nativeDeps = [ ];
+          nativeDeps = expanded.nativeDeps;
           config = expanded.config;
           meta = expanded.meta;
         };

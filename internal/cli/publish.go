@@ -25,6 +25,8 @@ func cmdPublish(args []string) error {
 	desc := fs.String("desc", "", "Short package description")
 	license := fs.String("license", "MIT", "SPDX license identifier")
 	depsCSV := fs.String("deps", "", "Comma-separated registry dependency names")
+	nativeCSV := fs.String("native", "", "Comma-separated nixpkgs native C dependencies (e.g. zlib,openssl)")
+	libsCSV := fs.String("libs", "", "Comma-separated C linker library names for -l (e.g. z,ssl,crypto)")
 	importPath := fs.String("import-path", "", "Go import path (default: nixpm.dev/<name>)")
 	pkgName := fs.String("package-name", "", "JS package import name (default: <name>, supports @scope/name)")
 	ts := fs.Bool("typescript", false, "JS package is written in TypeScript")
@@ -88,6 +90,12 @@ func cmdPublish(args []string) error {
 	}
 	if *license != "" {
 		extra["license"] = *license
+	}
+	if nativeList := splitCSV(*nativeCSV); len(nativeList) > 0 {
+		extra["native"] = nativeList
+	}
+	if libsList := splitCSV(*libsCSV); len(libsList) > 0 {
+		extra["libs"] = libsList
 	}
 	switch *eco {
 	case "js":
@@ -234,6 +242,20 @@ func upsertShardEntry(shardPath, name string, tuple []any) error {
 	}
 	b.WriteString("}\n")
 	return os.WriteFile(shardPath, []byte(b.String()), 0o644)
+}
+
+func splitCSV(raw string) []string {
+	var out []string
+	if strings.TrimSpace(raw) == "" {
+		return out
+	}
+	for _, item := range strings.Split(raw, ",") {
+		item = strings.TrimSpace(item)
+		if item != "" {
+			out = append(out, item)
+		}
+	}
+	return out
 }
 
 func copyDir(src, dst string) error {

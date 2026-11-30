@@ -47,7 +47,8 @@ Every standard package is a 3-to-5 element JSON tuple:
 ```json
 {
   "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]],
-  "pretty-table": ["1.0.0", "npm:pretty-table@1.0.0", "sha256-...", [["ansi-colors_2", "ansi-colors"]], {"ts": true}]
+  "pretty-table": ["1.0.0", "npm:pretty-table@1.0.0", "sha256-...", [["ansi-colors_2", "ansi-colors"]], {"ts": true}],
+  "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}]
 }
 ```
 
@@ -60,13 +61,16 @@ Every standard package is a 3-to-5 element JSON tuple:
   - `local:<relpath>` -> self-contained local path under `src/<relpath>`
 - `[2]` `hash`: Content-addressed SRI hash (`sha256-...`)
 - `[3]` `deps` *(optional)*: List of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors_2", "ansi-colors"]`)
-- `[4]` `extra` *(optional)*: Minimal standard metadata (`ts`, `pkg`, `bin`, `imp`, `bins`, `crate`, `type`, `edition`, `desc`, `license`)
+- `[4]` `extra` *(optional)*: Standard metadata including native C libraries:
+  - `native`: list of `nixpkgs` attribute paths (e.g. `["zlib"]`, `["openssl", "sqlite"]`, `["xorg.libX11"]`)
+  - `libs`: list of C linker library names for `-l` (e.g. `["z"]`, `["ssl", "crypto"]`)
+  - Ecosystem flags: `ts`, `pkg`, `bin`, `imp`, `bins`, `crate`, `type`, `edition`, `desc`, `license`
 
 ---
 
 ## 3. Named Override Escape Hatch (`pkg/<eco>/overrides/<name>.nix`)
 
-Packages that require native C libraries (`pkgs.zlib`, `pkgs.openssl`, `pkgs.sqlite`), patches, or custom build steps add a tiny named override file:
+Reserved strictly for genuinely unusual packages (custom C codegen, upstream patches, custom build hooks, or platform-specific conditionals):
 
 ```nix
 # pkg/rust/overrides/zlib-ffi.nix
