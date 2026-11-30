@@ -1,11 +1,11 @@
 # Universal Sharded Registry Loader (nixpkgs `pkgs/by-name` model for ALL languages)
 #
 # Directory convention:
-#   packages/<ecosystem>/<two-char-prefix>/<package-name>/package.nix
+#   pkg/<ecosystem>/<two-char-prefix>/<package-name>/package.nix
 #
 # Authors submit a single `package.nix` in their package's shard directory.
 # No central index file to edit -> zero merge conflicts across thousands of PRs!
-{ pkgs, packagesRoot }:
+{ pkgs, packagesRoot, overrides ? { } }:
 
 let
   inherit (pkgs) lib;
@@ -18,7 +18,7 @@ let
 
   mkPkgLib = import ./mkPackage.nix { inherit pkgs ecosystems; };
 
-  # Discover all packages under packages/<ecosystem>/<prefix>/<name>/package.nix
+  # Discover all packages under pkg/<ecosystem>/<prefix>/<name>/package.nix
   discoverEcosystem =
     eco:
     let
@@ -52,6 +52,16 @@ let
 
   discoveredFiles = lib.genAttrs (builtins.attrNames ecosystems) discoverEcosystem;
 
+  # Merge surgical per-package overrides (each entry is a path to a package.nix
+  # file from another registry pin or a local patch directory).
+  # Because overrides replace entries BEFORE the fixpoint, only the affected
+  # package and its reverse-dependency cone rebuild — everything else stays
+  # 100% binary-cache hit under the primary toolchain ABI!
+  effectiveFiles = lib.mapAttrs (
+    eco: files:
+    files // (overrides.${eco} or { })
+  ) discoveredFiles;
+
   # Fixpoint across all ecosystems so packages resolve dependencies declaratively by name
   packageSets = lib.fix (
     self:
@@ -67,7 +77,7 @@ let
           packages = self;
         }
       ) files
-    ) discoveredFiles
+    ) effectiveFiles
   );
 
   # Lightweight pure-eval catalog (never forces derivation builds; instant for `nixpm search`)
@@ -126,6 +136,9 @@ in
     catalog
     toolchains
     toolchainPackages
+    discoveredFiles
+    effectiveFiles
     ;
+  writeText = pkgs.writeText;
   lib = mkPkgLib;
 }

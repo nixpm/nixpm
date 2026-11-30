@@ -54,6 +54,10 @@ func Run(args []string) int {
 		err = cmdGraph(rest)
 	case "cache":
 		err = cmdCache(rest)
+	case "registry":
+		err = cmdRegistry(rest)
+	case "override":
+		err = cmdOverride(rest)
 	case "publish":
 		err = cmdPublish(rest)
 	case "doctor":
@@ -87,6 +91,8 @@ PROJECT COMMANDS:
   update     Re-resolve against the latest registry snapshot and show package diffs
   add        Add a dependency (<eco>/<pkg>) to nixpm.toml and install
   remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync
+  registry   Manage named multi-snapshot registry pins (list | add | remove)
+  override   Surgically override a transitive package from another registry or local patch
   build      Compile local project targets directly with pinned compilers (node/tsc, go tool, rustc)
   run        Build & execute a project target or installed package binary
   env        Print shell exports for pinned toolchains & shims (eval "$(nixpm env)")
@@ -137,4 +143,29 @@ func parseEcoPkg(spec string) (string, string, error) {
 	default:
 		return "", "", fmt.Errorf("unsupported ecosystem %q (supported: js, go, rust)", eco)
 	}
+}
+
+// reorderFlags moves --flag / --flag=val tokens ahead of positional arguments so
+// Go's stdlib flag.FlagSet accepts natural CLI order like:
+//   nixpm override rust/hexutil --registry hotfix
+func reorderFlags(args []string, boolFlags map[string]bool) []string {
+	var flags, pos []string
+	for i := 0; i < len(args); i++ {
+		a := args[i]
+		if a == "--" {
+			pos = append(pos, args[i:]...)
+			break
+		}
+		if strings.HasPrefix(a, "-") && len(a) > 1 {
+			flags = append(flags, a)
+			name := strings.TrimLeft(a, "-")
+			if !strings.Contains(name, "=") && !boolFlags[name] && i+1 < len(args) {
+				i++
+				flags = append(flags, args[i])
+			}
+		} else {
+			pos = append(pos, a)
+		}
+	}
+	return append(flags, pos...)
 }

@@ -187,11 +187,22 @@ func cmdGraph(args []string) error {
 			if d.Alias != "" {
 				aliasNote = fmt.Sprintf(" (as %s)", d.Alias)
 			}
-			fmt.Printf("│   %s%s%s -> %s\n", branch, d.ID, aliasNote, shortStorePath(d.StorePath))
+			provNote := provenanceTag(d)
+			fmt.Printf("│   %s%s%s%s -> %s\n", branch, d.ID, aliasNote, provNote, shortStorePath(d.StorePath))
 			printSubDeps(byID, d.Deps, childPrefix)
 		}
 	}
 	return nil
+}
+
+func provenanceTag(p manifest.LockedPackage) string {
+	if p.Overridden {
+		return fmt.Sprintf(" [override: %s]", p.Registry)
+	}
+	if p.Registry != "" && p.Registry != "default" {
+		return fmt.Sprintf(" [registry: %s]", p.Registry)
+	}
+	return ""
 }
 
 func printSubDeps(byID map[string]manifest.LockedPackage, deps []string, prefix string) {
@@ -207,7 +218,7 @@ func printSubDeps(byID map[string]manifest.LockedPackage, deps []string, prefix 
 			fmt.Printf("%s%s\n", prefix+branch, depID)
 			continue
 		}
-		fmt.Printf("%s%s -> %s\n", prefix+branch, p.ID, shortStorePath(p.StorePath))
+		fmt.Printf("%s%s%s -> %s\n", prefix+branch, p.ID, provenanceTag(p), shortStorePath(p.StorePath))
 		printSubDeps(byID, p.Deps, nextPrefix)
 	}
 }

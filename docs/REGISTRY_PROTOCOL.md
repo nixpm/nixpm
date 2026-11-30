@@ -18,7 +18,7 @@ registry/
 │       ├── js.nix
 │       ├── go.nix
 │       └── rust.nix
-└── packages/
+└── pkg/
     ├── js/
     │   ├── an/ansi-colors/package.nix
     │   ├── an/ansi-colors_2/package.nix
@@ -33,7 +33,7 @@ registry/
         └── zl/zlib-ffi/package.nix
 ```
 
-The loader asserts that every package `packages/<eco>/<xx>/<name>/package.nix` resides in the exact lowercased two-character shard `xx = substring 0 2 name`.
+The loader asserts that every package `pkg/<eco>/<xx>/<name>/package.nix` resides in the exact lowercased two-character shard `xx = substring 0 2 name`.
 
 ---
 

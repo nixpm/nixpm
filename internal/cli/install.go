@@ -1,11 +1,13 @@
 package cli
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -22,7 +24,7 @@ type InstallOptions struct {
 
 func cmdInstall(args []string) error {
 	fs := flag.NewFlagSet("install", flag.ContinueOnError)
-	frozen := fs.Bool("frozen", false, "Use exact store paths from nixpm.lock without re-evaluating the registry")
+	frozen := fs.Bool("frozen", false, "Use exact store paths from nixpm.lock without re-evaluating registries")
 	offline := fs.Bool("offline", false, "Do not access network (use local Nix store & configured file:// caches only)")
 	cache := fs.String("cache", "", "Additional binary cache substituter URI (e.g. file:///tmp/nixpm-cache)")
 	if err := fs.Parse(args); err != nil {
@@ -38,6 +40,12 @@ func cmdInstall(args []string) error {
 		Offline: *offline,
 		Cache:   *cache,
 	})
+}
+
+type directReq struct {
+	eco      string
+	spec     manifest.DepSpec
+	registry string
 }
 
 func runInstall(projectDir string, opts InstallOptions) error {
@@ -60,34 +68,48 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		return runFrozenInstall(projectDir, m, runner, opts, start)
 	}
 
-	regRef, err := m.ResolveRegistryRef(projectDir)
-	if err != nil {
-		return err
-	}
-
 	system, err := runner.CurrentSystem()
 	if err != nil {
 		return fmt.Errorf("detecting Nix system: %w", err)
 	}
 
-	flakeMeta, err := runner.FlakeMetadata(regRef)
-	if err != nil {
-		return fmt.Errorf("reading registry flake metadata (%s): %w", regRef, err)
+	// Resolve & lock metadata for all named registries referenced in nixpm.toml
+	allRegRaw := m.AllRegistries()
+	if allRegRaw["default"] == "" {
+		return fmt.Errorf("manifest [registry].url or [registries].default is required")
+	}
+
+	resolvedRefs := make(map[string]string, len(allRegRaw))
+	lockedRegs := make(map[string]manifest.LockedRegistry, len(allRegRaw))
+
+	regNames := make([]string, 0, len(allRegRaw))
+	for name := range allRegRaw {
+		regNames = append(regNames, name)
+	}
+	sort.Strings(regNames)
+
+	for _, name := range regNames {
+		ref, err := m.ResolveNamedRegistryRef(projectDir, name)
+		if err != nil {
+			return err
+		}
+		resolvedRefs[name] = ref
+		meta, err := runner.FlakeMetadata(ref)
+		if err != nil {
+			return fmt.Errorf("reading registry %q flake metadata (%s): %w", name, ref, err)
+		}
+		lockedRegs[name] = manifest.LockedRegistry{
+			URL:          allRegRaw[name],
+			LockedURL:    meta.ResolvedURL,
+			Rev:          meta.Locked.Rev,
+			NarHash:      meta.Locked.NarHash,
+			LastModified: meta.LastModified,
+		}
 	}
 
 	activeEcos := m.ActiveEcosystems()
 
-	// Collect ALL installables to realize in ONE single parallel `nix build` call:
-	//   1. Required language toolchains (matching binary cache ABI!)
-	//   2. All direct JS, Go, and Rust package dependencies
-	type directReq struct {
-		eco  string
-		spec manifest.DepSpec
-	}
-	var directReqs []directReq
-	var installables []string
-
-	// Track toolchain installables by slot name
+	// Determine required toolchain slots
 	tcSlots := []string{}
 	addTC := func(slot string) {
 		for _, s := range tcSlots {
@@ -97,7 +119,6 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		}
 		tcSlots = append(tcSlots, slot)
 	}
-
 	for _, eco := range activeEcos {
 		switch eco {
 		case "js":
@@ -112,50 +133,84 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		}
 	}
 
-	for _, slot := range tcSlots {
-		installables = append(installables, fmt.Sprintf("%s#packages.%s.\"toolchain/%s\"", regRef, system, slot))
-	}
-
+	// Collect all direct dependency requests and validate referenced registry names
+	var directReqs []directReq
 	for _, eco := range []string{"js", "go", "rust"} {
 		for _, dep := range m.Deps[eco] {
-			directReqs = append(directReqs, directReq{eco: eco, spec: dep})
-			installables = append(installables, fmt.Sprintf("%s#packages.%s.\"%s/%s\"", regRef, system, eco, dep.Package))
+			regName := dep.Registry
+			if regName == "" {
+				regName = "default"
+			}
+			if _, ok := resolvedRefs[regName]; !ok {
+				return fmt.Errorf("[deps.%s].%s references unknown registry %q (define it under [registries])", eco, dep.Key, regName)
+			}
+			directReqs = append(directReqs, directReq{
+				eco:      eco,
+				spec:     dep,
+				registry: regName,
+			})
 		}
 	}
 
-	outPaths, err := runner.BuildInstallables(installables)
+	// Validate overrides
+	var lockedOverrides []manifest.LockedOverride
+	overrideTargets := make(map[string]manifest.OverrideSpec) // "eco/target" -> spec
+	for _, eco := range []string{"js", "go", "rust"} {
+		for _, ov := range m.Overrides[eco] {
+			if ov.Registry != "" {
+				if _, ok := resolvedRefs[ov.Registry]; !ok {
+					return fmt.Errorf("[overrides.%s].%s references unknown registry %q", eco, ov.Target, ov.Registry)
+				}
+			}
+			overrideTargets[eco+"/"+ov.Target] = ov
+			lockedOverrides = append(lockedOverrides, manifest.LockedOverride{
+				Ecosystem:      eco,
+				Target:         ov.Target,
+				SourceRegistry: ov.Registry,
+				SourcePackage:  ov.Package,
+				SourcePath:     ov.Path,
+			})
+		}
+	}
+
+	// Realize toolchains + direct packages via Nix!
+	// - Pure fast-path when no [overrides] exist (supports both single & multi-registry direct picks)
+	// - Fixpoint overlay path when [overrides] exist (rebuilds ONLY overridden cone under primary toolchain!)
+	var tcPaths map[string]string
+	var directStorePaths []string
+
+	if !m.HasOverrides() {
+		tcPaths, directStorePaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs)
+	} else {
+		tcPaths, directStorePaths, err = realizeWithOverrides(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs)
+	}
 	if err != nil {
 		return fmt.Errorf("realizing packages via Nix: %w", err)
 	}
 
-	if len(outPaths) != len(installables) {
-		return fmt.Errorf("nix build returned %d paths for %d installables", len(outPaths), len(installables))
-	}
-
-	// Extract realized toolchain paths
 	var lockedTC manifest.LockedToolchains
-	for i, slot := range tcSlots {
-		p := outPaths[i]
-		switch slot {
-		case "nodejs":
-			lockedTC.NodeJS = filepath.Join(p, "bin", "node")
-		case "typescript":
-			lockedTC.TypeScript = filepath.Join(p, "bin", "tsc")
-		case "go":
-			lockedTC.Go = filepath.Join(p, "bin", "go")
-		case "go-stdlib-cache":
-			lockedTC.GoStdlibCache = p
-		case "rustc":
-			lockedTC.Rustc = filepath.Join(p, "bin", "rustc")
-		case "cc":
-			lockedTC.LinkerCC = filepath.Join(p, "bin", "cc")
-		}
+	if p := tcPaths["nodejs"]; p != "" {
+		lockedTC.NodeJS = filepath.Join(p, "bin", "node")
+	}
+	if p := tcPaths["typescript"]; p != "" {
+		lockedTC.TypeScript = filepath.Join(p, "bin", "tsc")
+	}
+	if p := tcPaths["go"]; p != "" {
+		lockedTC.Go = filepath.Join(p, "bin", "go")
+	}
+	if p := tcPaths["go-stdlib-cache"]; p != "" {
+		lockedTC.GoStdlibCache = p
+	}
+	if p := tcPaths["rustc"]; p != "" {
+		lockedTC.Rustc = filepath.Join(p, "bin", "rustc")
+	}
+	if p := tcPaths["cc"]; p != "" {
+		lockedTC.LinkerCC = filepath.Join(p, "bin", "cc")
 	}
 
 	// Load Universal Package ABI v1 manifests for direct & transitive dependencies
-	directStorePaths := outPaths[len(tcSlots):]
 	directs := make([]nix.DirectSelection, 0, len(directReqs))
-	directSet := make(map[string]string) // storePath -> alias
+	directMeta := make(map[string]directReq) // storePath -> directReq
 
 	for i, req := range directReqs {
 		sp := directStorePaths[i]
@@ -168,11 +223,16 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			Alias:     req.spec.Alias,
 			Manifest:  pm,
 		})
-		directSet[sp] = req.spec.Alias
+		directMeta[sp] = req
 	}
 
 	graph, err := nix.LoadGraph(directs)
 	if err != nil {
+		return err
+	}
+
+	// Verify compiler toolchain ABI consistency across Go & Rust packages (critical for multi-registry picks!)
+	if err := verifyToolchainABI(graph); err != nil {
 		return err
 	}
 
@@ -187,37 +247,49 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 
 	lf := &manifest.Lockfile{
-		Schema: manifest.LockfileSchema,
-		System: system,
-		Registry: manifest.LockedRegistry{
-			URL:          m.Registry.URL,
-			LockedURL:    flakeMeta.ResolvedURL,
-			Rev:          flakeMeta.Locked.Rev,
-			NarHash:      flakeMeta.Locked.NarHash,
-			LastModified: flakeMeta.LastModified,
-		},
+		Schema:     manifest.LockfileSchema,
+		System:     system,
+		Registry:   lockedRegs["default"],
+		Registries: lockedRegs,
+		Overrides:  lockedOverrides,
 		Toolchains: lockedTC,
 	}
 
 	for _, pm := range graph.Ordered {
-		alias, isDirect := directSet[pm.StorePath]
+		req, isDirect := directMeta[pm.StorePath]
 		depIDs := make([]string, 0, len(pm.Deps))
 		for _, dep := range pm.Deps {
 			depIDs = append(depIDs, dep.ID)
 		}
 		sort.Strings(depIDs)
 		pi := pathInfos[pm.StorePath]
+
+		regLabel := "default"
+		if isDirect && req.registry != "" {
+			regLabel = req.registry
+		}
+		ov, isOverridden := overrideTargets[pm.Ecosystem+"/"+pm.Name]
+		if isOverridden {
+			if ov.Registry != "" {
+				regLabel = ov.Registry
+			} else if ov.Path != "" {
+				regLabel = "path:" + ov.Path
+			}
+		}
+
 		lf.Packages = append(lf.Packages, manifest.LockedPackage{
-			ID:        pm.ID,
-			Ecosystem: pm.Ecosystem,
-			Name:      pm.Name,
-			Version:   pm.Version,
-			StorePath: pm.StorePath,
-			NarHash:   pi.NarHash,
-			NarSize:   pi.NarSize,
-			Direct:    isDirect,
-			Alias:     alias,
-			Deps:      depIDs,
+			ID:         pm.ID,
+			Ecosystem:  pm.Ecosystem,
+			Name:       pm.Name,
+			Version:    pm.Version,
+			StorePath:  pm.StorePath,
+			NarHash:    pi.NarHash,
+			NarSize:    pi.NarSize,
+			Direct:     isDirect,
+			Alias:      req.spec.Alias,
+			Registry:   regLabel,
+			Overridden: isOverridden,
+			Deps:       depIDs,
 		})
 	}
 
@@ -244,10 +316,196 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 	fmt.Printf("nixpm: assembled %d packages (%d direct, %d transitive) across [%s] in %s\n",
 		len(graph.Ordered), directCount, transCount, ecoStr, elapsed.Round(time.Millisecond))
+	if len(lockedRegs) > 1 || len(lockedOverrides) > 0 {
+		fmt.Printf("       registries=%d | surgical overrides=%d (ABI-verified against primary toolchain)\n",
+			len(lockedRegs), len(lockedOverrides))
+	}
 	fmt.Printf("       %d zero-copy symlinks -> /nix/store (0 files copied, 0 language package managers used)\n",
 		report.SymlinksCreated)
 	if len(report.BinariesLinked) > 0 {
 		fmt.Printf("       binaries in .nixpm/bin: %s\n", strings.Join(report.BinariesLinked, ", "))
+	}
+	return nil
+}
+
+func realizePureInstallables(
+	runner *nix.Runner,
+	system string,
+	resolvedRefs map[string]string,
+	tcSlots []string,
+	directReqs []directReq,
+) (map[string]string, []string, error) {
+	defaultRef := resolvedRefs["default"]
+	var installables []string
+	for _, slot := range tcSlots {
+		installables = append(installables, fmt.Sprintf("%s#packages.%s.\"toolchain/%s\"", defaultRef, system, slot))
+	}
+	for _, req := range directReqs {
+		ref := resolvedRefs[req.registry]
+		installables = append(installables, fmt.Sprintf("%s#packages.%s.\"%s/%s\"", ref, system, req.eco, req.spec.Package))
+	}
+
+	outPaths, err := runner.BuildInstallables(installables)
+	if err != nil {
+		return nil, nil, err
+	}
+	if len(outPaths) != len(installables) {
+		return nil, nil, fmt.Errorf("nix build returned %d paths for %d installables", len(outPaths), len(installables))
+	}
+
+	tcPaths := make(map[string]string, len(tcSlots))
+	for i, slot := range tcSlots {
+		tcPaths[slot] = outPaths[i]
+	}
+	return tcPaths, outPaths[len(tcSlots):], nil
+}
+
+type exprResolvedPlan struct {
+	Toolchains map[string]string `json:"toolchains"`
+	Deps       []string          `json:"deps"`
+}
+
+// realizeWithOverrides composes surgical transitive DAG overrides cleanly inside Nix
+// via `defaultFlake.lib.loadWithOverrides`. Only the overridden package and its
+// reverse-dependency cone rebuild — everything else stays 100% binary-cache hit!
+func realizeWithOverrides(
+	runner *nix.Runner,
+	projectDir string,
+	system string,
+	resolvedRefs map[string]string,
+	overrides map[string][]manifest.OverrideSpec,
+	tcSlots []string,
+	directReqs []directReq,
+) (map[string]string, []string, error) {
+	var b strings.Builder
+	b.WriteString("let\n")
+
+	regNames := make([]string, 0, len(resolvedRefs))
+	for k := range resolvedRefs {
+		regNames = append(regNames, k)
+	}
+	sort.Strings(regNames)
+	for _, name := range regNames {
+		fmt.Fprintf(&b, "  reg_%s = builtins.getFlake %s;\n", sanitizeNixIdent(name), strconv.Quote(resolvedRefs[name]))
+	}
+
+	b.WriteString("  overrideFiles = {\n")
+	for _, eco := range []string{"js", "go", "rust"} {
+		list := overrides[eco]
+		if len(list) == 0 {
+			continue
+		}
+		fmt.Fprintf(&b, "    %s = {\n", eco)
+		for _, ov := range list {
+			if ov.Path != "" {
+				absPath := ov.Path
+				if !filepath.IsAbs(absPath) {
+					var err error
+					absPath, err = filepath.Abs(filepath.Join(projectDir, absPath))
+					if err != nil {
+						return nil, nil, err
+					}
+				}
+				pkgFile := absPath
+				if fi, err := os.Stat(absPath); err == nil && fi.IsDir() {
+					pkgFile = filepath.Join(absPath, "package.nix")
+				}
+				if _, err := os.Stat(pkgFile); err != nil {
+					return nil, nil, fmt.Errorf("override [overrides.%s].%s: %s not found", eco, ov.Target, pkgFile)
+				}
+				fmt.Fprintf(&b, "      %s = %s;\n", strconv.Quote(ov.Target), pkgFile)
+			} else {
+				srcPkg := ov.Package
+				if srcPkg == "" {
+					srcPkg = ov.Target
+				}
+				fmt.Fprintf(&b, "      %s = reg_%s.packageFiles.%s.%s;\n",
+					strconv.Quote(ov.Target), sanitizeNixIdent(ov.Registry), eco, strconv.Quote(srcPkg))
+			}
+		}
+		b.WriteString("    };\n")
+	}
+	b.WriteString("  };\n")
+
+	fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(system))
+	b.WriteString("in\n")
+	b.WriteString("merged.writeText \"nixpm-resolved.json\" (builtins.toJSON {\n")
+	b.WriteString("  toolchains = {\n")
+	for _, slot := range tcSlots {
+		fmt.Fprintf(&b, "    %s = \"${merged.toolchainPackages.%s}\";\n", strconv.Quote(slot), strconv.Quote(slot))
+	}
+	b.WriteString("  };\n")
+	b.WriteString("  deps = [\n")
+	for _, req := range directReqs {
+		if req.registry == "default" {
+			fmt.Fprintf(&b, "    \"${merged.packageSets.%s.%s}\"\n", req.eco, strconv.Quote(req.spec.Package))
+		} else {
+			fmt.Fprintf(&b, "    \"${reg_%s.packages.%s.%s}\"\n",
+				sanitizeNixIdent(req.registry), strconv.Quote(system), strconv.Quote(req.eco+"/"+req.spec.Package))
+		}
+	}
+	b.WriteString("  ];\n")
+	b.WriteString("})\n")
+
+	planPath, err := runner.BuildExprOutPath(b.String())
+	if err != nil {
+		return nil, nil, err
+	}
+	data, err := os.ReadFile(planPath)
+	if err != nil {
+		return nil, nil, fmt.Errorf("reading resolved plan %s: %w", planPath, err)
+	}
+	var plan exprResolvedPlan
+	if err := json.Unmarshal(data, &plan); err != nil {
+		return nil, nil, fmt.Errorf("parsing resolved plan JSON: %w", err)
+	}
+	if len(plan.Deps) != len(directReqs) {
+		return nil, nil, fmt.Errorf("resolved plan returned %d deps for %d requests", len(plan.Deps), len(directReqs))
+	}
+	return plan.Toolchains, plan.Deps, nil
+}
+
+func sanitizeNixIdent(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '_' {
+			b.WriteRune(r)
+		} else {
+			b.WriteByte('_')
+		}
+	}
+	return b.String()
+}
+
+// verifyToolchainABI ensures all Go and Rust packages in the resolved graph share
+// a single exact compiler version & ABI (preventing silent .a / .rlib ABI mismatches
+// when mixing packages directly from different registry snapshots).
+func verifyToolchainABI(graph *nix.ResolvedGraph) error {
+	for _, eco := range []string{"go", "rust"} {
+		var baseline string
+		var baselinePkg string
+		for _, pm := range graph.Ordered {
+			if pm.Ecosystem != eco {
+				continue
+			}
+			sig := fmt.Sprintf("%s@%s(%s)",
+				pm.ToolchainString("compiler"),
+				pm.ToolchainString("version"),
+				pm.ToolchainString("abi"),
+			)
+			if baseline == "" {
+				baseline = sig
+				baselinePkg = pm.ID
+				continue
+			}
+			if sig != baseline {
+				return fmt.Errorf(
+					"%s compiler ABI mismatch across multi-registry packages: %s was compiled with %s, but %s was compiled with %s.\n"+
+						"Hint: use [overrides.%s] so nixpm compiles the cherry-picked package under your primary registry's toolchain!",
+					eco, baselinePkg, baseline, pm.ID, sig, eco,
+				)
+			}
+		}
 	}
 	return nil
 }
@@ -258,13 +516,11 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 		return fmt.Errorf("--frozen requires an existing %s: %w", manifest.LockfileFilename, err)
 	}
 
-	// Verify all locked store paths exist locally; if any are missing, pull from configured binary cache!
 	var missing []string
 	checkPath := func(p string) {
 		if p == "" {
 			return
 		}
-		// If it's a bin path like /nix/store/xxx/bin/go, check the path itself
 		if _, err := os.Stat(p); err != nil {
 			missing = append(missing, storeRootOf(p))
 		}
@@ -328,7 +584,6 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 }
 
 func storeRootOf(p string) string {
-	// Extract /nix/store/<hash>-<name> from /nix/store/<hash>-<name>/bin/...
 	const prefix = "/nix/store/"
 	if !strings.HasPrefix(p, prefix) {
 		return p

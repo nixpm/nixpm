@@ -196,6 +196,32 @@ func (r *Runner) BuildInstallables(installables []string) ([]string, error) {
 	return paths, nil
 }
 
+// BuildExprOutPath builds a single Nix expression (with --impure for builtins.getFlake
+// cross-registry overlay composition) and returns its single `out` store path.
+func (r *Runner) BuildExprOutPath(nixExpr string) (string, error) {
+	args := append([]string{"build", "--impure", "--no-link", "--json"}, r.commonOpts()...)
+	args = append(args, "--expr", nixExpr)
+	out, _, err := r.run(args...)
+	if err != nil {
+		return "", err
+	}
+	var results []BuildResult
+	if err := json.Unmarshal([]byte(out), &results); err != nil {
+		return "", fmt.Errorf("parsing nix build --expr --json output: %w", err)
+	}
+	if len(results) == 0 {
+		return "", fmt.Errorf("nix build --expr returned no outputs")
+	}
+	p := results[0].Outputs["out"]
+	if p == "" {
+		for _, v := range results[0].Outputs {
+			p = v
+			break
+		}
+	}
+	return p, nil
+}
+
 type StorePathInfo struct {
 	Path       string   `json:"path"`
 	NarHash    string   `json:"narHash"`

@@ -31,6 +31,21 @@ type DepSpec struct {
 	Package string
 	// Optional local alias override (e.g., "ansi-colors", "my_slug")
 	Alias string
+	// Optional named registry pin from [registries] (defaults to "default")
+	Registry string
+}
+
+// OverrideSpec defines a surgical transitive DAG override under [overrides.<eco>].
+// Exactly one of Registry (named pin in [registries]) or Path (local dir with package.nix) is set.
+type OverrideSpec struct {
+	// Target package name in the primary registry DAG to replace (e.g. "hexutil")
+	Target string
+	// Named secondary registry from [registries] (e.g. "hotfix")
+	Registry string
+	// Package name inside the secondary registry (defaults to Target)
+	Package string
+	// Local path to a package directory (containing package.nix) or direct .nix file
+	Path string
 }
 
 type JSBuildConfig struct {
@@ -61,11 +76,13 @@ type BuildConfig struct {
 }
 
 type Manifest struct {
-	Project  ProjectConfig
-	Registry RegistryConfig
-	Cache    CacheConfig
-	Deps     map[string][]DepSpec // ecosystem -> sorted list of DepSpec
-	Build    BuildConfig
+	Project    ProjectConfig
+	Registry   RegistryConfig            // backwards-compatible single [registry] url
+	Registries map[string]string         // named multi-snapshot pins under [registries]
+	Cache      CacheConfig
+	Deps       map[string][]DepSpec      // ecosystem -> sorted list of DepSpec
+	Overrides  map[string][]OverrideSpec // ecosystem -> sorted list of OverrideSpec
+	Build      BuildConfig
 }
 
 func NewDefault(name, registryURL string) *Manifest {
@@ -77,11 +94,17 @@ func NewDefault(name, registryURL string) *Manifest {
 		Registry: RegistryConfig{
 			URL: registryURL,
 		},
+		Registries: map[string]string{},
 		Deps: map[string][]DepSpec{
 			"js":     {},
 			"go":     {},
 			"rust":   {},
 			"native": {},
+		},
+		Overrides: map[string][]OverrideSpec{
+			"js":   {},
+			"go":   {},
+			"rust": {},
 		},
 	}
 }
@@ -101,11 +124,17 @@ func ParseManifest(content string) (*Manifest, error) {
 		return nil, err
 	}
 	m := &Manifest{
+		Registries: make(map[string]string),
 		Deps: map[string][]DepSpec{
 			"js":     {},
 			"go":     {},
 			"rust":   {},
 			"native": {},
+		},
+		Overrides: map[string][]OverrideSpec{
+			"js":   {},
+			"go":   {},
+			"rust": {},
 		},
 	}
 
@@ -120,6 +149,18 @@ func ParseManifest(content string) (*Manifest, error) {
 	if reg, ok := doc.Sections["registry"]; ok {
 		m.Registry.URL = asString(reg["url"])
 	}
+	if regs, ok := doc.Sections["registries"]; ok {
+		for name, rawVal := range regs {
+			url := asString(rawVal)
+			if url == "" {
+				return nil, fmt.Errorf("[registries].%s: expected non-empty URL string", name)
+			}
+			m.Registries[name] = url
+		}
+		if m.Registry.URL == "" && m.Registries["default"] != "" {
+			m.Registry.URL = m.Registries["default"]
+		}
+	}
 
 	if cache, ok := doc.Sections["cache"]; ok {
 		m.Cache.Substituters = asStringSlice(cache["substituters"])
@@ -131,17 +172,28 @@ func ParseManifest(content string) (*Manifest, error) {
 		if !ok {
 			continue
 		}
-		keys := make([]string, 0, len(sec))
-		for k := range sec {
-			keys = append(keys, k)
-		}
-		sort.Strings(keys)
+		keys := sortedKeys(sec)
 		for _, k := range keys {
 			spec, err := parseDepSpec(k, sec[k])
 			if err != nil {
 				return nil, fmt.Errorf("[deps.%s].%s: %w", eco, k, err)
 			}
 			m.Deps[eco] = append(m.Deps[eco], spec)
+		}
+	}
+
+	for _, eco := range []string{"js", "go", "rust"} {
+		sec, ok := doc.Sections["overrides."+eco]
+		if !ok {
+			continue
+		}
+		keys := sortedKeys(sec)
+		for _, k := range keys {
+			ov, err := parseOverrideSpec(k, sec[k])
+			if err != nil {
+				return nil, fmt.Errorf("[overrides.%s].%s: %w", eco, k, err)
+			}
+			m.Overrides[eco] = append(m.Overrides[eco], ov)
 		}
 	}
 
@@ -167,6 +219,15 @@ func ParseManifest(content string) (*Manifest, error) {
 	return m, nil
 }
 
+func sortedKeys(m map[string]any) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
+}
+
 func parseDepSpec(key string, val any) (DepSpec, error) {
 	switch v := val.(type) {
 	case string:
@@ -184,18 +245,78 @@ func parseDepSpec(key string, val any) (DepSpec, error) {
 			pkg = key
 		}
 		alias := asString(v["alias"])
-		return DepSpec{Key: key, Package: pkg, Alias: alias}, nil
+		reg := asString(v["registry"])
+		return DepSpec{Key: key, Package: pkg, Alias: alias, Registry: reg}, nil
 	default:
 		return DepSpec{}, fmt.Errorf("expected string or inline table, got %T", val)
 	}
 }
 
-// ResolveRegistryRef resolves relative `path:` registry references against projectDir.
-func (m *Manifest) ResolveRegistryRef(projectDir string) (string, error) {
-	url := strings.TrimSpace(m.Registry.URL)
-	if url == "" {
-		return "", fmt.Errorf("manifest [registry].url is required")
+func parseOverrideSpec(target string, val any) (OverrideSpec, error) {
+	switch v := val.(type) {
+	case string:
+		// Shorthand: `hexutil = "hotfix"` -> take hexutil from named registry "hotfix"
+		if strings.HasPrefix(v, ".") || strings.HasPrefix(v, "/") || strings.HasPrefix(v, "path:") {
+			return OverrideSpec{Target: target, Path: strings.TrimPrefix(v, "path:")}, nil
+		}
+		return OverrideSpec{Target: target, Registry: v, Package: target}, nil
+	case map[string]any:
+		reg := asString(v["registry"])
+		pkg := asString(v["pkg"])
+		if pkg == "" {
+			pkg = asString(v["package"])
+		}
+		if pkg == "" {
+			pkg = target
+		}
+		p := strings.TrimPrefix(asString(v["path"]), "path:")
+		if reg == "" && p == "" {
+			return OverrideSpec{}, fmt.Errorf("override must specify either 'registry' or 'path'")
+		}
+		if reg != "" && p != "" {
+			return OverrideSpec{}, fmt.Errorf("override cannot specify both 'registry' and 'path'")
+		}
+		return OverrideSpec{Target: target, Registry: reg, Package: pkg, Path: p}, nil
+	default:
+		return OverrideSpec{}, fmt.Errorf("expected string or inline table, got %T", val)
 	}
+}
+
+// AllRegistries returns the effective map of named registry URLs (always including "default" if configured).
+func (m *Manifest) AllRegistries() map[string]string {
+	out := make(map[string]string, len(m.Registries)+1)
+	for k, v := range m.Registries {
+		out[k] = v
+	}
+	if out["default"] == "" && m.Registry.URL != "" {
+		out["default"] = m.Registry.URL
+	}
+	return out
+}
+
+// ResolveNamedRegistryRef resolves a named registry (or "default" if empty) against projectDir.
+func (m *Manifest) ResolveNamedRegistryRef(projectDir, name string) (string, error) {
+	if name == "" {
+		name = "default"
+	}
+	regs := m.AllRegistries()
+	raw, ok := regs[name]
+	if !ok || strings.TrimSpace(raw) == "" {
+		if name == "default" {
+			return "", fmt.Errorf("manifest [registry].url or [registries].default is required")
+		}
+		return "", fmt.Errorf("unknown registry %q (define it under [registries] in %s)", name, ManifestFilename)
+	}
+	return resolveFlakeRef(projectDir, raw)
+}
+
+// ResolveRegistryRef resolves the default registry reference against projectDir.
+func (m *Manifest) ResolveRegistryRef(projectDir string) (string, error) {
+	return m.ResolveNamedRegistryRef(projectDir, "default")
+}
+
+func resolveFlakeRef(projectDir, url string) (string, error) {
+	url = strings.TrimSpace(url)
 	if strings.HasPrefix(url, "path:") {
 		rawPath := strings.TrimPrefix(url, "path:")
 		if !filepath.IsAbs(rawPath) {
@@ -221,7 +342,48 @@ func (m *Manifest) ResolveRegistryRef(projectDir string) (string, error) {
 	return url, nil
 }
 
+func (m *Manifest) HasOverrides() bool {
+	for _, list := range m.Overrides {
+		if len(list) > 0 {
+			return true
+		}
+	}
+	return false
+}
+
+func (m *Manifest) SetRegistry(name, url string) {
+	if m.Registries == nil {
+		m.Registries = make(map[string]string)
+	}
+	if name == "default" && len(m.Registries) == 0 {
+		m.Registry.URL = url
+		return
+	}
+	if m.Registry.URL != "" && m.Registries["default"] == "" {
+		m.Registries["default"] = m.Registry.URL
+	}
+	m.Registries[name] = url
+	if name == "default" {
+		m.Registry.URL = url
+	}
+}
+
+func (m *Manifest) RemoveRegistry(name string) bool {
+	if name == "default" {
+		return false
+	}
+	if _, ok := m.Registries[name]; !ok {
+		return false
+	}
+	delete(m.Registries, name)
+	return true
+}
+
 func (m *Manifest) AddDep(eco, key, pkg, alias string) {
+	m.AddDepWithRegistry(eco, key, pkg, alias, "")
+}
+
+func (m *Manifest) AddDepWithRegistry(eco, key, pkg, alias, reg string) {
 	if pkg == "" {
 		pkg = key
 	}
@@ -230,11 +392,12 @@ func (m *Manifest) AddDep(eco, key, pkg, alias string) {
 		if list[i].Key == key {
 			list[i].Package = pkg
 			list[i].Alias = alias
+			list[i].Registry = reg
 			m.Deps[eco] = list
 			return
 		}
 	}
-	list = append(list, DepSpec{Key: key, Package: pkg, Alias: alias})
+	list = append(list, DepSpec{Key: key, Package: pkg, Alias: alias, Registry: reg})
 	sort.Slice(list, func(i, j int) bool { return list[i].Key < list[j].Key })
 	m.Deps[eco] = list
 }
@@ -244,6 +407,34 @@ func (m *Manifest) RemoveDep(eco, key string) bool {
 	for i := range list {
 		if list[i].Key == key || list[i].Package == key {
 			m.Deps[eco] = append(list[:i], list[i+1:]...)
+			return true
+		}
+	}
+	return false
+}
+
+func (m *Manifest) SetOverride(eco string, ov OverrideSpec) {
+	if m.Overrides == nil {
+		m.Overrides = make(map[string][]OverrideSpec)
+	}
+	list := m.Overrides[eco]
+	for i := range list {
+		if list[i].Target == ov.Target {
+			list[i] = ov
+			m.Overrides[eco] = list
+			return
+		}
+	}
+	list = append(list, ov)
+	sort.Slice(list, func(i, j int) bool { return list[i].Target < list[j].Target })
+	m.Overrides[eco] = list
+}
+
+func (m *Manifest) RemoveOverride(eco, target string) bool {
+	list := m.Overrides[eco]
+	for i := range list {
+		if list[i].Target == target {
+			m.Overrides[eco] = append(list[:i], list[i+1:]...)
 			return true
 		}
 	}
@@ -274,8 +465,29 @@ func (m *Manifest) Serialize() string {
 	fmt.Fprintf(&b, "name = %s\n", formatValue(m.Project.Name))
 	fmt.Fprintf(&b, "version = %s\n", formatValue(m.Project.Version))
 
-	b.WriteString("\n[registry]\n")
-	fmt.Fprintf(&b, "url = %s\n", formatValue(m.Registry.URL))
+	regs := m.AllRegistries()
+	if len(regs) <= 1 {
+		b.WriteString("\n[registry]\n")
+		fmt.Fprintf(&b, "url = %s\n", formatValue(regs["default"]))
+	} else {
+		b.WriteString("\n[registries]\n")
+		names := make([]string, 0, len(regs))
+		for k := range regs {
+			names = append(names, k)
+		}
+		sort.Slice(names, func(i, j int) bool {
+			if names[i] == "default" {
+				return true
+			}
+			if names[j] == "default" {
+				return false
+			}
+			return names[i] < names[j]
+		})
+		for _, name := range names {
+			fmt.Fprintf(&b, "%s = %s\n", formatKey(name), formatValue(regs[name]))
+		}
+	}
 
 	if len(m.Cache.Substituters) > 0 || len(m.Cache.TrustedPublicKeys) > 0 {
 		b.WriteString("\n[cache]\n")
@@ -294,17 +506,43 @@ func (m *Manifest) Serialize() string {
 		}
 		fmt.Fprintf(&b, "\n[deps.%s]\n", eco)
 		for _, d := range deps {
-			if d.Alias == "" && d.Package == d.Key {
+			if d.Registry == "" && d.Alias == "" && d.Package == d.Key {
 				fmt.Fprintf(&b, "%s = \"*\"\n", formatKey(d.Key))
-			} else if d.Alias == d.Key && d.Package != d.Key {
+			} else if d.Registry == "" && d.Alias == d.Key && d.Package != d.Key {
 				fmt.Fprintf(&b, "%s = %s\n", formatKey(d.Key), formatValue(d.Package))
 			} else {
-				tbl := map[string]any{"pkg": d.Package}
+				tbl := map[string]any{}
+				if d.Package != d.Key || (d.Registry == "" && d.Alias == "") {
+					tbl["pkg"] = d.Package
+				}
 				if d.Alias != "" {
 					tbl["alias"] = d.Alias
 				}
+				if d.Registry != "" {
+					tbl["registry"] = d.Registry
+				}
 				fmt.Fprintf(&b, "%s = %s\n", formatKey(d.Key), formatValue(tbl))
 			}
+		}
+	}
+
+	for _, eco := range []string{"js", "go", "rust"} {
+		ovs := m.Overrides[eco]
+		if len(ovs) == 0 {
+			continue
+		}
+		fmt.Fprintf(&b, "\n[overrides.%s]\n", eco)
+		for _, ov := range ovs {
+			tbl := map[string]any{}
+			if ov.Path != "" {
+				tbl["path"] = ov.Path
+			} else {
+				tbl["registry"] = ov.Registry
+				if ov.Package != "" && ov.Package != ov.Target {
+					tbl["pkg"] = ov.Package
+				}
+			}
+			fmt.Fprintf(&b, "%s = %s\n", formatKey(ov.Target), formatValue(tbl))
 		}
 	}
 

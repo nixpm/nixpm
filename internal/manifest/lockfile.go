@@ -21,6 +21,14 @@ type LockedRegistry struct {
 	LastModified int64  `json:"lastModified,omitempty"`
 }
 
+type LockedOverride struct {
+	Ecosystem      string `json:"ecosystem"`
+	Target         string `json:"target"`
+	SourceRegistry string `json:"sourceRegistry,omitempty"`
+	SourcePackage  string `json:"sourcePackage,omitempty"`
+	SourcePath     string `json:"sourcePath,omitempty"`
+}
+
 type LockedToolchains struct {
 	NodeJS        string `json:"nodejs,omitempty"`
 	TypeScript    string `json:"typescript,omitempty"`
@@ -31,24 +39,28 @@ type LockedToolchains struct {
 }
 
 type LockedPackage struct {
-	ID        string   `json:"id"`
-	Ecosystem string   `json:"ecosystem"`
-	Name      string   `json:"name"`
-	Version   string   `json:"version"`
-	StorePath string   `json:"storePath"`
-	NarHash   string   `json:"narHash,omitempty"`
-	NarSize   int64    `json:"narSize,omitempty"`
-	Direct    bool     `json:"direct"`
-	Alias     string   `json:"alias,omitempty"`
-	Deps      []string `json:"deps,omitempty"`
+	ID         string   `json:"id"`
+	Ecosystem  string   `json:"ecosystem"`
+	Name       string   `json:"name"`
+	Version    string   `json:"version"`
+	StorePath  string   `json:"storePath"`
+	NarHash    string   `json:"narHash,omitempty"`
+	NarSize    int64    `json:"narSize,omitempty"`
+	Direct     bool     `json:"direct"`
+	Alias      string   `json:"alias,omitempty"`
+	Registry   string   `json:"registry,omitempty"`
+	Overridden bool     `json:"overridden,omitempty"`
+	Deps       []string `json:"deps,omitempty"`
 }
 
 type Lockfile struct {
-	Schema     string           `json:"schema"`
-	System     string           `json:"system"`
-	Registry   LockedRegistry   `json:"registry"`
-	Toolchains LockedToolchains `json:"toolchains"`
-	Packages   []LockedPackage  `json:"packages"`
+	Schema     string                    `json:"schema"`
+	System     string                    `json:"system"`
+	Registry   LockedRegistry            `json:"registry"`
+	Registries map[string]LockedRegistry `json:"registries,omitempty"`
+	Overrides  []LockedOverride          `json:"overrides,omitempty"`
+	Toolchains LockedToolchains          `json:"toolchains"`
+	Packages   []LockedPackage           `json:"packages"`
 }
 
 func LoadLockfile(dir string) (*Lockfile, error) {
@@ -77,6 +89,12 @@ func (lf *Lockfile) Save(dir string) error {
 			return lf.Packages[i].Name < lf.Packages[j].Name
 		}
 		return lf.Packages[i].StorePath < lf.Packages[j].StorePath
+	})
+	sort.Slice(lf.Overrides, func(i, j int) bool {
+		if lf.Overrides[i].Ecosystem != lf.Overrides[j].Ecosystem {
+			return lf.Overrides[i].Ecosystem < lf.Overrides[j].Ecosystem
+		}
+		return lf.Overrides[i].Target < lf.Overrides[j].Target
 	})
 	data, err := json.MarshalIndent(lf, "", "  ")
 	if err != nil {

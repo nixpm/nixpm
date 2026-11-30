@@ -10,12 +10,13 @@ import (
 func cmdAdd(args []string) error {
 	fs := flag.NewFlagSet("add", flag.ContinueOnError)
 	alias := fs.String("as", "", "Optional local import/crate alias")
+	regName := fs.String("registry", "", "Optional named registry pin from [registries]")
 	noInstall := fs.Bool("no-install", false, "Update nixpm.toml without running install")
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"no-install": true})); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
-		return fmt.Errorf("usage: nixpm add <ecosystem>/<package> [--as <alias>]")
+		return fmt.Errorf("usage: nixpm add <ecosystem>/<package> [--registry <name>] [--as <alias>]")
 	}
 
 	dir, err := findProjectDir()
@@ -36,8 +37,12 @@ func cmdAdd(args []string) error {
 		if *alias != "" && fs.NArg() == 1 {
 			key = *alias
 		}
-		m.AddDep(eco, key, pkg, *alias)
-		fmt.Printf("Added %s/%s to %s\n", eco, pkg, manifest.ManifestFilename)
+		m.AddDepWithRegistry(eco, key, pkg, *alias, *regName)
+		if *regName != "" {
+			fmt.Printf("Added %s/%s (registry=%s) to %s\n", eco, pkg, *regName, manifest.ManifestFilename)
+		} else {
+			fmt.Printf("Added %s/%s to %s\n", eco, pkg, manifest.ManifestFilename)
+		}
 	}
 
 	if err := m.Save(dir); err != nil {
@@ -52,7 +57,7 @@ func cmdAdd(args []string) error {
 func cmdRemove(args []string) error {
 	fs := flag.NewFlagSet("remove", flag.ContinueOnError)
 	noInstall := fs.Bool("no-install", false, "Update nixpm.toml without re-syncing")
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"no-install": true})); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {

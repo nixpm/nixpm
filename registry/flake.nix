@@ -27,7 +27,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
           reg = import ./lib/registry.nix {
             inherit pkgs;
-            packagesRoot = ./packages;
+            packagesRoot = ./pkg;
           };
         in
         reg.packageSets
@@ -40,7 +40,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
           reg = import ./lib/registry.nix {
             inherit pkgs;
-            packagesRoot = ./packages;
+            packagesRoot = ./pkg;
           };
         in
         reg.catalog
@@ -53,7 +53,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
           reg = import ./lib/registry.nix {
             inherit pkgs;
-            packagesRoot = ./packages;
+            packagesRoot = ./pkg;
           };
         in
         reg.toolchains
@@ -65,7 +65,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
           reg = import ./lib/registry.nix {
             inherit pkgs;
-            packagesRoot = ./packages;
+            packagesRoot = ./pkg;
           };
         in
         reg.toolchainPackages
@@ -84,7 +84,7 @@
           inherit (pkgs) lib;
           reg = import ./lib/registry.nix {
             inherit pkgs;
-            packagesRoot = ./packages;
+            packagesRoot = ./pkg;
           };
           flattened = lib.foldl' (acc: x: acc // x) { } (
             lib.mapAttrsToList (
@@ -118,7 +118,7 @@
           inherit (pkgs) lib;
           reg = import ./lib/registry.nix {
             inherit pkgs;
-            packagesRoot = ./packages;
+            packagesRoot = ./pkg;
           };
         in
         lib.foldl' (acc: x: acc // x) { } (
@@ -129,11 +129,41 @@
         )
       );
 
-      # Export the universal builder lib for external overlays / custom private registries
+      # Export raw package.nix file paths per ecosystem so other registries/projects
+      # can cherry-pick individual package definitions into surgical DAG overrides!
+      packageFiles =
+        let
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+          reg = import ./lib/registry.nix {
+            inherit pkgs;
+            packagesRoot = ./pkg;
+          };
+        in
+        reg.discoveredFiles;
+
+      # Export the universal builder lib for overlays, surgical overrides, and custom registries
       lib = {
         loadRegistry =
-          { pkgs, packagesRoot }:
-          import ./lib/registry.nix { inherit pkgs packagesRoot; };
+          {
+            pkgs,
+            packagesRoot,
+            overrides ? { },
+          }:
+          import ./lib/registry.nix { inherit pkgs packagesRoot overrides; };
+
+        # Evaluate this registry snapshot with surgical per-package overrides
+        # (rebuilding ONLY the overridden package + its reverse-dependency cone
+        # under this registry's exact compiler toolchain ABI!).
+        loadWithOverrides =
+          {
+            system,
+            overrides ? { },
+          }:
+          import ./lib/registry.nix {
+            pkgs = nixpkgs.legacyPackages.${system};
+            packagesRoot = ./pkg;
+            inherit overrides;
+          };
       };
     };
 }

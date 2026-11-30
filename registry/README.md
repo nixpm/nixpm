@@ -17,12 +17,12 @@ nix build github:nixpm/registry#all
 Packages are auto-discovered with zero central index files (eliminating PR merge conflicts):
 
 ```
-packages/<ecosystem>/<two-char-prefix>/<package-name>/package.nix
+pkg/<ecosystem>/<two-char-prefix>/<package-name>/package.nix
 ```
 
-- `packages/js/` — JavaScript & TypeScript libraries (transpiled in Nix, strict isolated `node_modules`)
-- `packages/go/` — Go libraries pre-compiled into `.a` archives (`go tool compile -importcfg`)
-- `packages/rust/` — Rust crates pre-compiled into `.rlib`/`.rmeta` and `proc-macro` `.so` plugins
+- `pkg/js/` — JavaScript & TypeScript libraries (transpiled in Nix, strict isolated `node_modules`)
+- `pkg/go/` — Go libraries pre-compiled into `.a` archives (`go tool compile -importcfg`)
+- `pkg/rust/` — Rust crates pre-compiled into `.rlib`/`.rmeta` and `proc-macro` `.so` plugins
 
 ## Publishing a Package
 

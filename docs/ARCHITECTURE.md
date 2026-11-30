@@ -101,7 +101,7 @@ Library Author                     Shared CI / Hydra                    Develope
 ──────────────                     ─────────────────                    ─────────────────────
 nixpm publish                      nix build .#all                      nixpm install
   └─> PR to nixpm-registry           └─> Hermetic Nix sandbox builds      ├─> Single parallel `nix build`
-      packages/<eco>/<xx>/<name>/        JS/TS, Go (.a), Rust (.rlib/.so) │   (substitutes from binary cache)
+      pkg/<eco>/<xx>/<name>/             JS/TS, Go (.a), Rust (.rlib/.so) │   (substitutes from binary cache)
       package.nix                    └─> nix copy --to <binary-cache>     ├─> Writes unified nixpm.lock
                                                                           └─> Runs minimal local shims:
                                                                                 • JS:   zero-copy node_modules symlinks
@@ -120,3 +120,17 @@ A single repository containing JavaScript/TypeScript, Go, and Rust services requ
 - `nixpm cache push <uri>` pushes all pre-compiled artifacts across all three ecosystems to one binary cache.
 - `nixpm install --frozen --offline` re-assembles all shims deterministically in milliseconds with zero Nix evaluation and zero network access.
 - `nixpm build` compiles all configured targets directly via `tsc`/`node`, `go tool compile`/`go tool link`, and `rustc` — never touching `npm`, `yarn`, `pnpm`, `cargo`, or `GOPROXY`.
+
+---
+
+## 6. Incremental Upgrades & Security Patches Without a SAT Solver
+
+Instead of solving SemVer constraints on developer laptops at install time, `nixpm` supports **incremental upgrades and surgical CVE fixes** via three composable mechanisms:
+
+1. **Named Multi-Snapshot Registries (`[registries]`)**: Pin a stable default registry alongside secondary hotfix, release-channel, or private company registries, and cherry-pick direct packages (`nixpm add go/hashutil --registry hotfix`).
+2. **Surgical Transitive DAG Overrides (`[overrides.<eco>]`)**: Replace a single transitive dependency anywhere in the DAG from a secondary registry (`nixpm override rust/hexutil --registry hotfix`) or a local hot-patch directory (`nixpm override rust/hexutil --path ./patches/hexutil`).
+   - Uses `registry.lib.loadWithOverrides` to inject the replacement `package.nix` directly into the primary registry's Nix fixpoint **under the primary compiler toolchain ABI**.
+   - **Zero cache busting outside the cone**: Every package not depending on the overridden node keeps its exact original `/nix/store/` hash (100% binary cache hit).
+3. **Explicit Major Version Slots**: Breaking v1/v2 APIs coexist simultaneously (`strcase` + `strcase_2`, `ansi-colors` + `ansi-colors_2`), allowing gradual migration one package at a time.
+4. **Automatic Compiler ABI Verification**: `nixpm install` checks compiler ABI uniformity across Go and Rust packages when mixing packages from multiple registries, catching ABI mismatches immediately.
+

@@ -27,7 +27,24 @@ func cmdDoctor(args []string) error {
 	issues := 0
 	var totalNarBytes int64
 	fmt.Printf("nixpm doctor — %s@%s (%s)\n", m.Project.Name, m.Project.Version, lf.System)
-	fmt.Printf("Registry: %s\n", lf.Registry.URL)
+	if len(lf.Registries) > 1 {
+		fmt.Printf("Registries (%d pinned snapshots):\n", len(lf.Registries))
+		for name, r := range lf.Registries {
+			fmt.Printf("  - %-10s %s\n", name, r.URL)
+		}
+	} else {
+		fmt.Printf("Registry: %s\n", lf.Registry.URL)
+	}
+	if len(lf.Overrides) > 0 {
+		fmt.Printf("Surgical overrides (%d active):\n", len(lf.Overrides))
+		for _, ov := range lf.Overrides {
+			src := ov.SourceRegistry
+			if ov.SourcePath != "" {
+				src = "path:" + ov.SourcePath
+			}
+			fmt.Printf("  - %s/%s -> %s\n", ov.Ecosystem, ov.Target, src)
+		}
+	}
 
 	// 1. Verify every locked package exists in /nix/store & passes ABI v1 validation
 	for _, pkg := range lf.Packages {

@@ -143,3 +143,73 @@ func TestLockfileRoundTripDeterministicOrder(t *testing.T) {
 		t.Fatalf("expected schema validation error")
 	}
 }
+
+func TestMultiRegistriesAndOverridesRoundTrip(t *testing.T) {
+	raw := `
+[project]
+name = "sec-patch-demo"
+version = "0.1.0"
+
+[registries]
+default = "github:nixpm/registry/release-26.05"
+hotfix = "github:nixpm/registry/sec-2026-11"
+
+[deps.rust]
+slugify = "*"
+badge = { pkg = "badge", registry = "hotfix" }
+
+[overrides.rust]
+hexutil = { registry = "hotfix" }
+strcase = { path = "./patches/strcase" }
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	regs := m.AllRegistries()
+	if len(regs) != 2 || regs["default"] != "github:nixpm/registry/release-26.05" || regs["hotfix"] != "github:nixpm/registry/sec-2026-11" {
+		t.Fatalf("unexpected registries: %+v", regs)
+	}
+	if !m.HasOverrides() || len(m.Overrides["rust"]) != 2 {
+		t.Fatalf("expected 2 rust overrides, got %+v", m.Overrides["rust"])
+	}
+
+	// Find badge dep and verify registry pin
+	var foundBadge bool
+	for _, d := range m.Deps["rust"] {
+		if d.Key == "badge" {
+			foundBadge = true
+			if d.Registry != "hotfix" {
+				t.Fatalf("expected badge registry=hotfix, got %q", d.Registry)
+			}
+		}
+	}
+	if !foundBadge {
+		t.Fatalf("badge dep missing")
+	}
+
+	// Mutate via helpers and round-trip Save/Load
+	m.SetRegistry("corp", "path:../corp-reg")
+	m.SetOverride("js", OverrideSpec{Target: "ansi-colors", Registry: "hotfix", Package: "ansi-colors"})
+	if !m.RemoveOverride("rust", "strcase") {
+		t.Fatalf("expected RemoveOverride(rust, strcase) to succeed")
+	}
+
+	tmp := t.TempDir()
+	if err := m.Save(tmp); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if len(reloaded.AllRegistries()) != 3 {
+		t.Fatalf("expected 3 registries after round-trip, got %+v", reloaded.AllRegistries())
+	}
+	if len(reloaded.Overrides["rust"]) != 1 || reloaded.Overrides["rust"][0].Target != "hexutil" {
+		t.Fatalf("unexpected rust overrides after round-trip: %+v", reloaded.Overrides["rust"])
+	}
+	if len(reloaded.Overrides["js"]) != 1 || reloaded.Overrides["js"][0].Registry != "hotfix" {
+		t.Fatalf("unexpected js overrides after round-trip: %+v", reloaded.Overrides["js"])
+	}
+}

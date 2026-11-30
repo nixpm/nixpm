@@ -12,7 +12,7 @@
    - Rust `.rlib` crates, pre-compiled Rust `proc-macro` `.so` plugins, Go `.a` archives (+ cached Go stdlib), and transpiled TypeScript + `.d.ts` libraries are **pre-compiled once in CI** and fetched from the shared Nix binary cache.
    - Because Nix hashes the exact compiler toolchain into every derivation and `nixpm` links the exact matching compiler binaries into `.nixpm/bin/`, Rust `.rlib` and Go `.a` binary caching is **100% ABI-safe**.
 2. **O(1) Snapshot Resolution (No SAT Solvers, No Lockfile Hell)**
-   - Library authors publish `package.nix` files into a sharded Git repository (`packages/<eco>/<two-char-prefix>/<name>/package.nix`, like `nixpkgs/pkgs/by-name/`).
+   - Library authors publish `package.nix` files into a sharded Git repository (`pkg/<eco>/<two-char-prefix>/<name>/package.nix`, like `nixpkgs/pkgs/by-name/`).
    - A single Git commit defines a tested, mutually compatible package set across JS, Go, and Rust. Major versions coexist cleanly via version slots (`strcase` + `strcase_2`, `ansi-colors` + `ansi-colors_2`).
 3. **One Standard Package Format (`nixpm.pkg/v1`) + Minimal Local Shims**
    - Every package in every ecosystem produces the exact same `/nix/store/` layout (`nixpm-pkg.json`, `lib/`, `src/`, `bin/`, `include/`).
@@ -94,6 +94,23 @@ nixpm install --frozen --offline --cache file:///tmp/shared-nixpm-cache
 
 # Library author publishing workflow (scaffolds by-name package.nix + verifies hermetically!)
 nixpm publish --registry ./registry --eco rust --name my-crate --version 0.1.0 --src ./src --deps slugify
+```
+
+### 6. Incremental Upgrades & Surgical Security Overrides (No SAT Solver!)
+```bash
+# Pin a secondary hotfix or release registry alongside default
+nixpm registry add hotfix github:nixpm/registry/<rev>
+
+# Cherry-pick a single direct package from hotfix
+nixpm add go/hashutil --registry hotfix
+
+# Surgically override a transitive dependency for a CVE fix
+# (rebuilds ONLY the overridden cone under your primary toolchain; 100% cache hit everywhere else!)
+nixpm override rust/hexutil --registry hotfix
+
+# Or apply a local hot-patch directory while waiting for upstream PR merge
+nixpm override rust/hexutil --path ./patches/hexutil
+nixpm override --remove rust/hexutil
 ```
 
 ---

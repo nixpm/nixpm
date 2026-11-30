@@ -202,4 +202,73 @@ EOF
 )
 pass "Author publish -> binary cache -> consumer init/add/run workflow passed"
 
-printf "\n\033[1;32mALL 7 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "8. Multi-snapshot pinning & surgical transitive CVE overrides (zero SAT solver, 100% cache hit outside cone)"
+HOTFIX_REG="$TMP/reg-hotfix"
+cp -r "$ROOT/registry" "$HOTFIX_REG"
+# Simulate an urgent CVE patch in hotfix registry: bump rust/hexutil 1.0.0 -> 1.0.1 and go/hashutil 1.1.0 -> 1.1.1
+sed -i 's/version = "1.0.0";/version = "1.0.1";/' "$HOTFIX_REG/pkg/rust/he/hexutil/package.nix"
+sed -i 's/version = "1.1.0";/version = "1.1.1";/' "$HOTFIX_REG/pkg/go/ha/hashutil/package.nix"
+
+OV_WORK="$TMP/override-app"
+mkdir -p "$OV_WORK/src"
+cat > "$OV_WORK/src/main.rs" <<'EOF'
+fn main() {
+    println!(
+        "slug={} badge={}",
+        slugify::slug_with_hash("Surgical Override"),
+        badge::render_badge("cache", "preserved")
+    );
+}
+EOF
+
+(
+  cd "$OV_WORK"
+  "$NIXPM" init --name override-app --registry "path:$ROOT/registry" --lang rust
+  "$NIXPM" add rust/slugify rust/badge
+
+  # Record baseline store paths before surgical override
+  STRCASE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | .storePath' nixpm.lock)"
+  BADGE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | .storePath' nixpm.lock)"
+  SLUGIFY_BEFORE="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | .storePath' nixpm.lock)"
+
+  # Pin secondary hotfix registry and apply surgical transitive CVE override on rust/hexutil!
+  "$NIXPM" registry add hotfix "path:$HOTFIX_REG"
+  "$NIXPM" registry list | grep -q "hotfix"
+  "$NIXPM" override rust/hexutil --registry hotfix
+
+  # Verify ONLY hexutil + slugify (reverse-dep cone) changed; strcase & badge kept IDENTICAL store hashes!
+  HEXUTIL_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
+  STRCASE_AFTER="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | .storePath' nixpm.lock)"
+  BADGE_AFTER="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | .storePath' nixpm.lock)"
+  SLUGIFY_AFTER="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | .storePath' nixpm.lock)"
+
+  [ "$HEXUTIL_VER" = "1.0.1" ] || { echo "expected hexutil 1.0.1, got $HEXUTIL_VER" >&2; exit 1; }
+  [ "$STRCASE_BEFORE" = "$STRCASE_AFTER" ] || { echo "strcase unexpectedly rebuilt!" >&2; exit 1; }
+  [ "$BADGE_BEFORE" = "$BADGE_AFTER" ] || { echo "badge unexpectedly rebuilt!" >&2; exit 1; }
+  [ "$SLUGIFY_BEFORE" != "$SLUGIFY_AFTER" ] || { echo "slugify did not relink against overridden hexutil!" >&2; exit 1; }
+
+  "$NIXPM" graph | grep -q '\[override: hotfix\]'
+  "$NIXPM" doctor | grep -q "Status: HEALTHY"
+  "$NIXPM" run | grep -q "badge=\[CACHE :: PRESERVED\]"
+
+  # Also test direct surgical package pick from hotfix registry (go/hashutil@1.1.1)
+  "$NIXPM" add go/hashutil --registry hotfix
+  GO_HASH_VER="$(jq -r '.packages[] | select(.ecosystem == "go" and .name == "hashutil") | .version' nixpm.lock)"
+  [ "$GO_HASH_VER" = "1.1.1" ] || { echo "expected go/hashutil 1.1.1, got $GO_HASH_VER" >&2; exit 1; }
+  "$NIXPM" graph | grep -q '\[registry: hotfix\]'
+
+  # Also test local patch override (--path) and clean removal (--remove)
+  LOCAL_PATCH="$TMP/local-hexutil"
+  cp -r "$HOTFIX_REG/pkg/rust/he/hexutil" "$LOCAL_PATCH"
+  sed -i 's/version = "1.0.1";/version = "1.0.2-local";/' "$LOCAL_PATCH/package.nix"
+  "$NIXPM" override rust/hexutil --path "$LOCAL_PATCH"
+  LOCAL_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
+  [ "$LOCAL_VER" = "1.0.2-local" ] || { echo "expected hexutil 1.0.2-local, got $LOCAL_VER" >&2; exit 1; }
+
+  "$NIXPM" override --remove rust/hexutil
+  REVERT_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
+  [ "$REVERT_VER" = "1.0.0" ] || { echo "expected reverted hexutil 1.0.0, got $REVERT_VER" >&2; exit 1; }
+)
+pass "Multi-snapshot pinning, surgical transitive CVE override (100% cache hit outside cone), local hot-patch, and removal passed"
+
+printf "\n\033[1;32mALL 8 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

@@ -53,7 +53,7 @@ func cmdPublish(args []string) error {
 	}
 
 	prefix := strings.ToLower((*name)[:2])
-	targetDir := filepath.Join(absReg, "packages", *eco, prefix, *name)
+	targetDir := filepath.Join(absReg, "pkg", *eco, prefix, *name)
 	targetSrc := filepath.Join(targetDir, "src")
 
 	if err := os.MkdirAll(targetDir, 0o755); err != nil {
@@ -115,7 +115,7 @@ func cmdPublish(args []string) error {
 		}
 	}
 
-	relPkg := filepath.Join("packages", *eco, prefix, *name)
+	relPkg := filepath.Join("pkg", *eco, prefix, *name)
 	fmt.Printf("\nReady to publish PR to nixpm-registry:\n")
 	fmt.Printf("  cd %s\n", absReg)
 	fmt.Printf("  git checkout -b add-%s-%s\n", *eco, *name)
