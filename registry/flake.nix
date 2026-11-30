@@ -1,5 +1,5 @@
 {
-  description = "nixpm-registry — Universal shared Git package registry for JS, Go, Rust (and all languages), built and binary-cached via Nix";
+  description = "nixpm/registry — Ultra-compact universal shared Git package registry for JS, Go, and Rust, built and binary-cached via Nix";
 
   inputs = {
     nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
@@ -15,77 +15,41 @@
         "aarch64-darwin"
       ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+      loadFor =
+        system:
+        import ./lib/registry.nix {
+          pkgs = nixpkgs.legacyPackages.${system};
+          pkgRoot = ./pkg;
+          srcRoot = ./src;
+        };
     in
     {
       # Per-system structured package sets:
       #   registry.<system>.js.<pkg>
       #   registry.<system>.go.<pkg>
       #   registry.<system>.rust.<pkg>
-      registry = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
-        in
-        reg.packageSets
-      );
+      registry = forAllSystems (system: (loadFor system).packageSets);
 
       # Pure-eval package catalog for `nixpm search` & `nixpm info`
-      catalog = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
-        in
-        reg.catalog
-      );
+      catalog = forAllSystems (system: (loadFor system).catalog);
 
       # Pinned compiler toolchains cryptographically coupled to the binary cache ABI
-      toolchains = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
-        in
-        reg.toolchains
-      );
+      toolchains = forAllSystems (system: (loadFor system).toolchains);
 
-      toolchainPackages = forAllSystems (
-        system:
-        let
-          pkgs = nixpkgs.legacyPackages.${system};
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
-        in
-        reg.toolchainPackages
-      );
+      toolchainPackages = forAllSystems (system: (loadFor system).toolchainPackages);
 
       # Flat `packages.<system>` exposure following standard flake conventions:
       #   packages.<system>."js/<name>"
       #   packages.<system>."go/<name>"
       #   packages.<system>."rust/<name>"
       #   packages.<system>."toolchain/<name>"
-      #   packages.<system>.all  (builds the entire registry into the binary cache!)
+      #   packages.<system>.all
       packages = forAllSystems (
         system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
           inherit (pkgs) lib;
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
+          reg = loadFor system;
           flattened = lib.foldl' (acc: x: acc // x) { } (
             lib.mapAttrsToList (
               eco: pkgSet:
@@ -95,12 +59,10 @@
           tcFlat = lib.mapAttrs' (
             name: drv: lib.nameValuePair "toolchain/${name}" drv
           ) reg.toolchainPackages;
-          allDrvs = builtins.attrValues flattened ++ builtins.attrValues reg.toolchainPackages;
         in
         flattened
         // tcFlat
         // {
-          # Meta-target for Hydra / CI to populate the shared binary cache in one command!
           all = pkgs.linkFarm "nixpm-registry-all" (
             lib.mapAttrsToList (name: drv: {
               name = builtins.replaceStrings [ "/" ] [ "-" ] name;
@@ -116,10 +78,7 @@
         let
           pkgs = nixpkgs.legacyPackages.${system};
           inherit (pkgs) lib;
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
+          reg = loadFor system;
         in
         lib.foldl' (acc: x: acc // x) { } (
           lib.mapAttrsToList (
@@ -129,27 +88,20 @@
         )
       );
 
-      # Export raw package.nix file paths per ecosystem so other registries/projects
-      # can cherry-pick individual package definitions into surgical DAG overrides!
-      packageFiles =
-        let
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
-          reg = import ./lib/registry.nix {
-            inherit pkgs;
-            packagesRoot = ./pkg;
-          };
-        in
-        reg.discoveredFiles;
+      # Export compact normalized package specs per ecosystem so other projects/registries
+      # can cherry-pick individual packages into surgical DAG overrides!
+      packageSpecs = (loadFor "x86_64-linux").discoveredSpecs;
 
       # Export the universal builder lib for overlays, surgical overrides, and custom registries
       lib = {
         loadRegistry =
           {
             pkgs,
-            packagesRoot,
+            pkgRoot,
+            srcRoot ? (pkgRoot + "/../src"),
             overrides ? { },
           }:
-          import ./lib/registry.nix { inherit pkgs packagesRoot overrides; };
+          import ./lib/registry.nix { inherit pkgs pkgRoot srcRoot overrides; };
 
         # Evaluate this registry snapshot with surgical per-package overrides
         # (rebuilding ONLY the overridden package + its reverse-dependency cone
@@ -161,7 +113,8 @@
           }:
           import ./lib/registry.nix {
             pkgs = nixpkgs.legacyPackages.${system};
-            packagesRoot = ./pkg;
+            pkgRoot = ./pkg;
+            srcRoot = ./src;
             inherit overrides;
           };
       };

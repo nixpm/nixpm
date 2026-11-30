@@ -1,0 +1,3 @@
+{
+  "logfmt": ["1.1.0", "local:js/logfmt", "", ["ansi-colors"], {"types": "index.d.ts", "desc": "Structured logfmt formatter and parser using ansi-colors v1", "license": "MIT"}]
+}

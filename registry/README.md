@@ -1,6 +1,6 @@
-# `nixpm/registry` — Universal Shared Package Registry for All Languages
+# `nixpm/registry` — Ultra-Compact Universal Shared Package Registry
 
-The shared Git repository of language packages (JavaScript/TypeScript, Go, Rust, ...) built hermetically with Nix and distributed via a shared binary cache — modeled after `NixOS/nixpkgs` for language libraries.
+The shared Git repository of language packages (JavaScript/TypeScript, Go, Rust, ...) built hermetically with Nix and distributed via a shared binary cache — designed to scale to **1,000,000+ packages** without inode or AST explosion.
 
 Used by [`nixpm`](https://github.com/nixpm/nixpm):
 
@@ -12,43 +12,64 @@ nixpm search --registry github:nixpm/registry
 nix build github:nixpm/registry#all
 ```
 
-## Directory Structure (`by-name` Sharding)
+## Ultra-Compact Sharded Format + Named Overrides
 
-Packages are auto-discovered with zero central index files (eliminating PR merge conflicts):
+Instead of one directory and one `package.nix` file per package (which would create 2,000,000+ inodes at 1M packages), **95% of packages are a single JSON line** inside a 2-character shard file (`pkg/<eco>/<xx>.json`), with a named override escape hatch (`pkg/<eco>/overrides/<name>.nix`) ONLY for the ~5% that need native C libraries or custom build hooks:
 
 ```
-pkg/<ecosystem>/<two-char-prefix>/<package-name>/package.nix
+pkg/
+├── js/
+│   ├── an.json                  # 1 line per package!
+│   ├── lo.json
+│   └── overrides/               # optional, only for non-standard JS packages
+├── go/
+│   ├── ha.json
+│   ├── lo.json
+│   └── overrides/
+└── rust/
+    ├── he.json
+    ├── sl.json
+    ├── zl.json
+    └── overrides/
+        └── zlib-ffi.nix         # 6-line native C dep patch (pkgs.zlib + -l z)
 ```
 
-- `pkg/js/` — JavaScript & TypeScript libraries (transpiled in Nix, strict isolated `node_modules`)
-- `pkg/go/` — Go libraries pre-compiled into `.a` archives (`go tool compile -importcfg`)
-- `pkg/rust/` — Rust crates pre-compiled into `.rlib`/`.rmeta` and `proc-macro` `.so` plugins
+### Standard Package Tuple (1 line = ~90 bytes!)
 
-## Publishing a Package
+```json
+{
+  "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]]
+}
+```
 
-Every package across every language uses the same universal `mkPackage` builder (`lib/mkPackage.nix`) and produces Universal Package ABI v1 (`$out/nixpm-pkg.json`, `lib/`, `src/`, `bin/`, `include/`):
+Format: `[version, srcSpec, hash, deps?, extra?]`
+
+Supported compact `srcSpec` schemes (expanded purely inside Nix — zero language package managers):
+- `npm:<pkg>@<ver>` — fetches tarball from `registry.npmjs.org` via `pkgs.fetchzip`
+- `crate:<name>@<ver>` — fetches crate from `static.crates.io` via `pkgs.fetchzip`
+- `gh:<owner>/<repo>@<rev>` — fetches via `pkgs.fetchFromGitHub`
+- `url:<https://...>` — fetches archive via `pkgs.fetchzip`
+- `local:<relpath>` — self-contained fixture under `src/<relpath>`
+
+### Named Override Escape Hatch (`pkg/<eco>/overrides/<name>.nix`)
+
+When a package needs native system libraries (like `pkgs.zlib`), patches, or bespoke build logic, add a small named override while keeping version & hash in the 1-line JSON shard:
 
 ```nix
-{ mkPackage, ... }:
-mkPackage {
-  pname = "my-lib";
-  version = "1.0.0";
-  ecosystem = "rust"; # "js" | "go" | "rust"
-  src = ./src;
-  deps = [ "strcase" ];
-  config = {
-    crateName = "my_lib";
-    edition = "2021";
-  };
-  meta = {
-    description = "My library";
-    license = "MIT";
+{ pkgs, ... }:
+base:
+base // {
+  nativeDeps = (base.nativeDeps or [ ]) ++ [ pkgs.zlib ];
+  config = (base.config or { }) // {
+    nativeLibs = [ "z" ];
   };
 }
 ```
 
-Or scaffold & verify automatically with:
+### Publishing with `nixpm publish`
 
 ```bash
-nixpm publish --registry . --eco rust --name my-lib --version 1.0.0 --src ./src
+# Add a standard package (+1 line in pkg/rust/se.json, zero .nix boilerplate!)
+nixpm publish --registry . --eco rust --name serde --version 1.0.215 \
+  --src-spec crate:serde@1.0.215 --hash sha256-...
 ```

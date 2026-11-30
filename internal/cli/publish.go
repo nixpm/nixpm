@@ -1,11 +1,13 @@
 package cli
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"io"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	"nixpm.dev/nixpm/internal/nix"
@@ -13,11 +15,13 @@ import (
 
 func cmdPublish(args []string) error {
 	fs := flag.NewFlagSet("publish", flag.ContinueOnError)
-	regDir := fs.String("registry", "", "Path to local checkout of nixpm-registry")
+	regDir := fs.String("registry", "", "Path to local checkout of nixpm/registry")
 	eco := fs.String("eco", "", "Ecosystem: js | go | rust")
 	name := fs.String("name", "", "Package name (e.g. my-lib)")
 	version := fs.String("version", "0.1.0", "Package version (semver)")
-	srcDir := fs.String("src", "", "Path to package source directory")
+	srcDir := fs.String("src", "", "Local source directory (stored under registry/src/<eco>/<name>)")
+	srcSpec := fs.String("src-spec", "", "Compact remote source spec (e.g. npm:pkg@ver, crate:name@ver, gh:org/repo@rev, url:https://...)")
+	hash := fs.String("hash", "", "SRI hash for remote src-spec (e.g. sha256-...)")
 	desc := fs.String("desc", "", "Short package description")
 	license := fs.String("license", "MIT", "SPDX license identifier")
 	depsCSV := fs.String("deps", "", "Comma-separated registry dependency names")
@@ -25,14 +29,15 @@ func cmdPublish(args []string) error {
 	pkgName := fs.String("package-name", "", "JS package import name (default: <name>, supports @scope/name)")
 	ts := fs.Bool("typescript", false, "JS package is written in TypeScript")
 	crateType := fs.String("crate-type", "rlib", "Rust crate type: rlib | proc-macro")
+	withOverride := fs.Bool("override", false, "Also scaffold a named override at pkg/<eco>/overrides/<name>.nix")
 	cacheURI := fs.String("cache", "", "Optional binary cache URI to push the verified artifact to")
 	verify := fs.Bool("verify", true, "Hermetically build and validate nixpm.pkg/v1 ABI via Nix")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
 
-	if *regDir == "" || *eco == "" || *name == "" || *srcDir == "" {
-		return fmt.Errorf("usage: nixpm publish --registry <dir> --eco <js|go|rust> --name <pkg> --version <ver> --src <dir>")
+	if *regDir == "" || *eco == "" || *name == "" || (*srcDir == "" && *srcSpec == "") {
+		return fmt.Errorf("usage: nixpm publish --registry <dir> --eco <js|go|rust> --name <pkg> --version <ver> (--src-spec <spec> --hash <sri> | --src <dir>)")
 	}
 	switch *eco {
 	case "js", "go", "rust":
@@ -40,31 +45,34 @@ func cmdPublish(args []string) error {
 		return fmt.Errorf("unsupported ecosystem %q (expected js, go, or rust)", *eco)
 	}
 	if len(*name) < 2 {
-		return fmt.Errorf("package name %q must be at least 2 characters for by-name sharding", *name)
+		return fmt.Errorf("package name %q must be at least 2 characters for shard prefixing", *name)
 	}
 
 	absReg, err := filepath.Abs(*regDir)
 	if err != nil {
 		return err
 	}
-	absSrc, err := filepath.Abs(*srcDir)
-	if err != nil {
-		return err
+
+	effectiveSrcSpec := *srcSpec
+	effectiveHash := *hash
+	var stagedPaths []string
+
+	if *srcDir != "" {
+		absSrc, err := filepath.Abs(*srcDir)
+		if err != nil {
+			return err
+		}
+		targetSrc := filepath.Join(absReg, "src", *eco, *name)
+		_ = os.RemoveAll(targetSrc)
+		if err := copyDir(absSrc, targetSrc); err != nil {
+			return fmt.Errorf("copying source %s -> %s: %w", absSrc, targetSrc, err)
+		}
+		effectiveSrcSpec = fmt.Sprintf("local:%s/%s", *eco, *name)
+		effectiveHash = ""
+		stagedPaths = append(stagedPaths, filepath.Join("src", *eco, *name))
 	}
 
-	prefix := strings.ToLower((*name)[:2])
-	targetDir := filepath.Join(absReg, "pkg", *eco, prefix, *name)
-	targetSrc := filepath.Join(targetDir, "src")
-
-	if err := os.MkdirAll(targetDir, 0o755); err != nil {
-		return err
-	}
-	_ = os.RemoveAll(targetSrc)
-	if err := copyDir(absSrc, targetSrc); err != nil {
-		return fmt.Errorf("copying source %s -> %s: %w", absSrc, targetSrc, err)
-	}
-
-	var deps []string
+	deps := []string{}
 	if strings.TrimSpace(*depsCSV) != "" {
 		for _, d := range strings.Split(*depsCSV, ",") {
 			d = strings.TrimSpace(d)
@@ -74,12 +82,70 @@ func cmdPublish(args []string) error {
 		}
 	}
 
-	pkgNix := renderPackageNix(*eco, *name, *version, *desc, *license, deps, *importPath, *pkgName, *ts, *crateType)
-	pkgNixPath := filepath.Join(targetDir, "package.nix")
-	if err := os.WriteFile(pkgNixPath, []byte(pkgNix), 0o644); err != nil {
+	extra := map[string]any{}
+	if *desc != "" {
+		extra["desc"] = *desc
+	}
+	if *license != "" {
+		extra["license"] = *license
+	}
+	switch *eco {
+	case "js":
+		if *pkgName != "" && *pkgName != *name {
+			extra["pkg"] = *pkgName
+		}
+		if *ts {
+			extra["ts"] = true
+		}
+	case "go":
+		if *importPath != "" && *importPath != "nixpm.dev/"+*name {
+			extra["imp"] = *importPath
+		}
+	case "rust":
+		if *crateType != "" && *crateType != "rlib" {
+			extra["type"] = *crateType
+		}
+	}
+
+	// Build compact tuple: [version, srcSpec, hash, deps?, extra?]
+	tuple := []any{*version, effectiveSrcSpec, effectiveHash}
+	if len(deps) > 0 || len(extra) > 0 {
+		tuple = append(tuple, deps)
+	}
+	if len(extra) > 0 {
+		tuple = append(tuple, extra)
+	}
+
+	// Upsert the single compact JSON line into pkg/<eco>/<xx>.json
+	prefix := strings.ToLower((*name)[:2])
+	shardRel := filepath.Join("pkg", *eco, prefix+".json")
+	shardPath := filepath.Join(absReg, shardRel)
+	if err := upsertShardEntry(shardPath, *name, tuple); err != nil {
 		return err
 	}
-	fmt.Printf("Scaffolded %s\n", pkgNixPath)
+	stagedPaths = append(stagedPaths, shardRel)
+	fmt.Printf("Updated compact shard %s (+1 line for %s/%s@%s)\n", shardPath, *eco, *name, *version)
+
+	if *withOverride {
+		ovRel := filepath.Join("pkg", *eco, "overrides", *name+".nix")
+		ovPath := filepath.Join(absReg, ovRel)
+		if err := os.MkdirAll(filepath.Dir(ovPath), 0o755); err != nil {
+			return err
+		}
+		ovContent := fmt.Sprintf(`# Named override for %s/%s
+# Version, src, and hash stay in %s; override only non-standard fields here.
+{ pkgs, ... }:
+base:
+base // {
+  # nativeDeps = (base.nativeDeps or [ ]) ++ [ pkgs.openssl ];
+}
+`, *eco, *name, shardRel)
+		if err := os.WriteFile(ovPath, []byte(ovContent), 0o644); err != nil {
+			return err
+		}
+		stagedPaths = append(stagedPaths, ovRel)
+		fmt.Printf("Scaffolded named override %s\n", ovPath)
+	}
 
 	if *verify {
 		runner := nix.NewRunner(nil, nil)
@@ -115,71 +181,59 @@ func cmdPublish(args []string) error {
 		}
 	}
 
-	relPkg := filepath.Join("pkg", *eco, prefix, *name)
-	fmt.Printf("\nReady to publish PR to nixpm-registry:\n")
+	fmt.Printf("\nReady to publish PR to github.com/nixpm/registry:\n")
 	fmt.Printf("  cd %s\n", absReg)
 	fmt.Printf("  git checkout -b add-%s-%s\n", *eco, *name)
-	fmt.Printf("  git add %s\n", relPkg)
+	fmt.Printf("  git add %s\n", strings.Join(stagedPaths, " "))
 	fmt.Printf("  git commit -m \"%s/%s: init at %s\"\n", *eco, *name, *version)
 	return nil
 }
 
-func renderPackageNix(eco, name, version, desc, license string, deps []string, importPath, pkgName string, ts bool, crateType string) string {
+// upsertShardEntry reads a compact shard JSON file (each package = 1 compact line),
+// updates/inserts `name`, and writes keys back in deterministic sorted order.
+func upsertShardEntry(shardPath, name string, tuple []any) error {
+	if err := os.MkdirAll(filepath.Dir(shardPath), 0o755); err != nil {
+		return err
+	}
+	entries := make(map[string]json.RawMessage)
+	if data, err := os.ReadFile(shardPath); err == nil && len(strings.TrimSpace(string(data))) > 0 {
+		if err := json.Unmarshal(data, &entries); err != nil {
+			return fmt.Errorf("parsing existing shard %s: %w", shardPath, err)
+		}
+	}
+
+	encoded, err := json.Marshal(tuple)
+	if err != nil {
+		return err
+	}
+	entries[name] = json.RawMessage(encoded)
+
+	keys := make([]string, 0, len(entries))
+	for k := range entries {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+
 	var b strings.Builder
-	b.WriteString("{ mkPackage, ... }:\n")
-	b.WriteString("mkPackage {\n")
-	fmt.Fprintf(&b, "  pname = %q;\n", name)
-	fmt.Fprintf(&b, "  version = %q;\n", version)
-	fmt.Fprintf(&b, "  ecosystem = %q;\n", eco)
-	b.WriteString("  src = ./src;\n")
-
-	if len(deps) > 0 {
-		b.WriteString("  deps = [\n")
-		for _, d := range deps {
-			fmt.Fprintf(&b, "    %q\n", d)
+	b.WriteString("{\n")
+	for i, k := range keys {
+		keyJSON, _ := json.Marshal(k)
+		// Re-compact existing raw message onto a single line for clean 1-line diffs
+		var compact any
+		valBytes := []byte(entries[k])
+		if err := json.Unmarshal(valBytes, &compact); err == nil {
+			if c, err := json.Marshal(compact); err == nil {
+				valBytes = c
+			}
 		}
-		b.WriteString("  ];\n")
+		comma := ","
+		if i == len(keys)-1 {
+			comma = ""
+		}
+		fmt.Fprintf(&b, "  %s: %s%s\n", string(keyJSON), string(valBytes), comma)
 	}
-
-	b.WriteString("\n  config = {\n")
-	switch eco {
-	case "js":
-		pn := pkgName
-		if pn == "" {
-			pn = name
-		}
-		fmt.Fprintf(&b, "    packageName = %q;\n", pn)
-		b.WriteString("    moduleType = \"module\";\n")
-		if ts {
-			b.WriteString("    typescript = true;\n")
-			b.WriteString("    entry = \"index.js\";\n")
-			b.WriteString("    types = \"index.d.ts\";\n")
-		} else {
-			b.WriteString("    entry = \"index.mjs\";\n")
-		}
-	case "go":
-		ip := importPath
-		if ip == "" {
-			ip = "nixpm.dev/" + name
-		}
-		fmt.Fprintf(&b, "    importPath = %q;\n", ip)
-		fmt.Fprintf(&b, "    packageName = %q;\n", strings.ReplaceAll(name, "-", ""))
-	case "rust":
-		fmt.Fprintf(&b, "    crateName = %q;\n", strings.ReplaceAll(name, "-", "_"))
-		if crateType != "" && crateType != "rlib" {
-			fmt.Fprintf(&b, "    crateType = %q;\n", crateType)
-		}
-		b.WriteString("    edition = \"2021\";\n")
-		b.WriteString("    entry = \"lib.rs\";\n")
-	}
-	b.WriteString("  };\n\n")
-
-	b.WriteString("  meta = {\n")
-	fmt.Fprintf(&b, "    description = %q;\n", desc)
-	fmt.Fprintf(&b, "    license = %q;\n", license)
-	b.WriteString("  };\n")
 	b.WriteString("}\n")
-	return b.String()
+	return os.WriteFile(shardPath, []byte(b.String()), 0o644)
 }
 
 func copyDir(src, dst string) error {

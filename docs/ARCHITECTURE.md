@@ -101,7 +101,7 @@ Library Author                     Shared CI / Hydra                    Develope
 ──────────────                     ─────────────────                    ─────────────────────
 nixpm publish                      nix build .#all                      nixpm install
   └─> PR to nixpm-registry           └─> Hermetic Nix sandbox builds      ├─> Single parallel `nix build`
-      pkg/<eco>/<xx>/<name>/             JS/TS, Go (.a), Rust (.rlib/.so) │   (substitutes from binary cache)
+      pkg/<eco>/<xx>.json (+1 line)      JS/TS, Go (.a), Rust (.rlib/.so) │   (substitutes from binary cache)
       package.nix                    └─> nix copy --to <binary-cache>     ├─> Writes unified nixpm.lock
                                                                           └─> Runs minimal local shims:
                                                                                 • JS:   zero-copy node_modules symlinks

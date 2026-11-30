@@ -1,0 +1,3 @@
+{
+  "derive-greet": ["1.0.0", "local:rust/derive-greet", "", [], {"type": "proc-macro", "desc": "Pre-compiled Rust procedural macro crate (.so cached in Nix binary cache)", "license": "MIT"}]
+}

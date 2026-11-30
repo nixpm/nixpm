@@ -205,9 +205,9 @@ pass "Author publish -> binary cache -> consumer init/add/run workflow passed"
 step "8. Multi-snapshot pinning & surgical transitive CVE overrides (zero SAT solver, 100% cache hit outside cone)"
 HOTFIX_REG="$TMP/reg-hotfix"
 cp -r "$ROOT/registry" "$HOTFIX_REG"
-# Simulate an urgent CVE patch in hotfix registry: bump rust/hexutil 1.0.0 -> 1.0.1 and go/hashutil 1.1.0 -> 1.1.1
-sed -i 's/version = "1.0.0";/version = "1.0.1";/' "$HOTFIX_REG/pkg/rust/he/hexutil/package.nix"
-sed -i 's/version = "1.1.0";/version = "1.1.1";/' "$HOTFIX_REG/pkg/go/ha/hashutil/package.nix"
+# Simulate an urgent CVE patch in hotfix registry: 1-line JSON tuple bump in pkg/<eco>/<xx>.json!
+sed -i 's/"1.0.0"/"1.0.1"/' "$HOTFIX_REG/pkg/rust/he.json"
+sed -i 's/"1.1.0"/"1.1.1"/' "$HOTFIX_REG/pkg/go/ha.json"
 
 OV_WORK="$TMP/override-app"
 mkdir -p "$OV_WORK/src"
@@ -259,8 +259,18 @@ EOF
 
   # Also test local patch override (--path) and clean removal (--remove)
   LOCAL_PATCH="$TMP/local-hexutil"
-  cp -r "$HOTFIX_REG/pkg/rust/he/hexutil" "$LOCAL_PATCH"
-  sed -i 's/version = "1.0.1";/version = "1.0.2-local";/' "$LOCAL_PATCH/package.nix"
+  mkdir -p "$LOCAL_PATCH"
+  cp -r "$HOTFIX_REG/src/rust/hexutil" "$LOCAL_PATCH/src"
+  cat > "$LOCAL_PATCH/package.nix" <<'EOF'
+{ mkPackage, ... }:
+mkPackage {
+  pname = "hexutil";
+  version = "1.0.2-local";
+  ecosystem = "rust";
+  src = ./src;
+  config = { crateName = "hexutil"; edition = "2021"; entry = "lib.rs"; };
+}
+EOF
   "$NIXPM" override rust/hexutil --path "$LOCAL_PATCH"
   LOCAL_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
   [ "$LOCAL_VER" = "1.0.2-local" ] || { echo "expected hexutil 1.0.2-local, got $LOCAL_VER" >&2; exit 1; }

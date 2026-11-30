@@ -419,7 +419,7 @@ func realizeWithOverrides(
 				if srcPkg == "" {
 					srcPkg = ov.Target
 				}
-				fmt.Fprintf(&b, "      %s = reg_%s.packageFiles.%s.%s;\n",
+				fmt.Fprintf(&b, "      %s = reg_%s.packageSpecs.%s.%s;\n",
 					strconv.Quote(ov.Target), sanitizeNixIdent(ov.Registry), eco, strconv.Quote(srcPkg))
 			}
 		}

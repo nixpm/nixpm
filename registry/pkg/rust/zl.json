@@ -1,0 +1,3 @@
+{
+  "zlib-ffi": ["1.0.0", "local:rust/zlib-ffi", "", [], {"desc": "Rust FFI wrapper over native C zlib (uses named override for pkgs.zlib)", "license": "MIT"}]
+}
