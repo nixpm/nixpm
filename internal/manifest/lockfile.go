@@ -1,0 +1,87 @@
+package manifest
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+)
+
+const (
+	LockfileFilename = "nixpm.lock"
+	LockfileSchema   = "nixpm.lock/v1"
+)
+
+type LockedRegistry struct {
+	URL          string `json:"url"`
+	LockedURL    string `json:"lockedUrl,omitempty"`
+	Rev          string `json:"rev,omitempty"`
+	NarHash      string `json:"narHash,omitempty"`
+	LastModified int64  `json:"lastModified,omitempty"`
+}
+
+type LockedToolchains struct {
+	NodeJS        string `json:"nodejs,omitempty"`
+	TypeScript    string `json:"typescript,omitempty"`
+	Go            string `json:"go,omitempty"`
+	GoStdlibCache string `json:"goStdlibCache,omitempty"`
+	Rustc         string `json:"rustc,omitempty"`
+	LinkerCC      string `json:"linkerCC,omitempty"`
+}
+
+type LockedPackage struct {
+	ID        string   `json:"id"`
+	Ecosystem string   `json:"ecosystem"`
+	Name      string   `json:"name"`
+	Version   string   `json:"version"`
+	StorePath string   `json:"storePath"`
+	NarHash   string   `json:"narHash,omitempty"`
+	NarSize   int64    `json:"narSize,omitempty"`
+	Direct    bool     `json:"direct"`
+	Alias     string   `json:"alias,omitempty"`
+	Deps      []string `json:"deps,omitempty"`
+}
+
+type Lockfile struct {
+	Schema     string           `json:"schema"`
+	System     string           `json:"system"`
+	Registry   LockedRegistry   `json:"registry"`
+	Toolchains LockedToolchains `json:"toolchains"`
+	Packages   []LockedPackage  `json:"packages"`
+}
+
+func LoadLockfile(dir string) (*Lockfile, error) {
+	p := filepath.Join(dir, LockfileFilename)
+	data, err := os.ReadFile(p)
+	if err != nil {
+		return nil, err
+	}
+	var lf Lockfile
+	if err := json.Unmarshal(data, &lf); err != nil {
+		return nil, fmt.Errorf("parsing %s: %w", p, err)
+	}
+	if lf.Schema != LockfileSchema {
+		return nil, fmt.Errorf("unsupported lockfile schema %q (expected %q)", lf.Schema, LockfileSchema)
+	}
+	return &lf, nil
+}
+
+func (lf *Lockfile) Save(dir string) error {
+	lf.Schema = LockfileSchema
+	sort.Slice(lf.Packages, func(i, j int) bool {
+		if lf.Packages[i].Ecosystem != lf.Packages[j].Ecosystem {
+			return lf.Packages[i].Ecosystem < lf.Packages[j].Ecosystem
+		}
+		if lf.Packages[i].Name != lf.Packages[j].Name {
+			return lf.Packages[i].Name < lf.Packages[j].Name
+		}
+		return lf.Packages[i].StorePath < lf.Packages[j].StorePath
+	})
+	data, err := json.MarshalIndent(lf, "", "  ")
+	if err != nil {
+		return err
+	}
+	data = append(data, '\n')
+	return os.WriteFile(filepath.Join(dir, LockfileFilename), data, 0o644)
+}

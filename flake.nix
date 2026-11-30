@@ -1,0 +1,90 @@
+{
+  description = "nixpm — Universal Nix-backed Package Manager for JS, Go, and Rust (Zero npm, Zero Cargo, Zero GOPROXY)";
+
+  inputs = {
+    nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
+  };
+
+  outputs =
+    { self, nixpkgs }:
+    let
+      supportedSystems = [
+        "x86_64-linux"
+        "aarch64-linux"
+        "x86_64-darwin"
+        "aarch64-darwin"
+      ];
+      forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+    in
+    {
+      packages = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          # Zero-dependency stdlib-only Go binary — builds offline without buildGoModule or vendorHash!
+          nixpm = pkgs.stdenvNoCC.mkDerivation {
+            pname = "nixpm";
+            version = "0.1.0";
+            src = pkgs.lib.cleanSource ./.;
+
+            nativeBuildInputs = [ pkgs.go ];
+            dontConfigure = true;
+
+            buildPhase = ''
+              export HOME="$TMPDIR/home"
+              export GOCACHE="$TMPDIR/gocache"
+              export GOPATH="$TMPDIR/gopath"
+              export GOPROXY=off
+              export CGO_ENABLED=0
+              mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
+
+              go build -trimpath -o nixpm ./cmd/nixpm
+            '';
+
+            checkPhase = ''
+              go test ./cmd/... ./internal/...
+            '';
+            doCheck = true;
+
+            installPhase = ''
+              mkdir -p "$out/bin"
+              cp nixpm "$out/bin/nixpm"
+            '';
+
+            meta = {
+              description = "Universal Nix-backed Package Manager (JS, Go, Rust)";
+              mainProgram = "nixpm";
+            };
+          };
+        in
+        {
+          default = nixpm;
+          inherit nixpm;
+        }
+      );
+
+      devShells = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShell {
+            packages = [
+              self.packages.${system}.nixpm
+              pkgs.go
+              pkgs.nodejs
+              pkgs.typescript
+              pkgs.rustc
+              pkgs.stdenv.cc
+              pkgs.jq
+            ];
+          };
+        }
+      );
+
+      checks = forAllSystems (system: {
+        nixpm-build-and-unit-tests = self.packages.${system}.nixpm;
+      });
+    };
+}

@@ -1,0 +1,205 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export NIXPM_SUBSTITUTERS="${NIXPM_SUBSTITUTERS:-https://cache.nixos.org/}"
+
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+
+pass() { printf "\033[32m[PASS]\033[0m %s\n" "$1"; }
+step() { printf "\n\033[1;36m==> %s\033[0m\n" "$1"; }
+
+# ---------------------------------------------------------------------------
+# 0. Poison PATH with failing npm/yarn/pnpm/cargo stubs to PROVE zero usage!
+# ---------------------------------------------------------------------------
+POISON_BIN="$TMP/poison-bin"
+mkdir -p "$POISON_BIN"
+for forbidden in npm yarn pnpm npx cargo rustup; do
+  cat > "$POISON_BIN/$forbidden" <<EOF
+#!/usr/bin/env sh
+echo "FATAL: forbidden language package manager '$forbidden' was invoked!" >&2
+exit 99
+EOF
+  chmod +x "$POISON_BIN/$forbidden"
+done
+export PATH="$POISON_BIN:$PATH"
+export GOPROXY=off
+
+step "1. Go unit tests + Hermetic Nix build of nixpm"
+(cd "$ROOT" && go test -v ./cmd/... ./internal/...)
+pass "All Go unit tests passed"
+
+NIXPM_STORE="$(cd "$ROOT" && nix build .#nixpm --no-link --print-out-paths --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 5)"
+NIXPM="$NIXPM_STORE/bin/nixpm"
+"$NIXPM" --version
+pass "Hermetic Nix build of nixpm succeeded: $NIXPM"
+
+step "2. Universal registry catalog & hermetic build of all 18 packages"
+"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 18 packages"
+"$NIXPM" info --registry "path:$ROOT/registry" rust/derive-greet | grep -q "proc-macro"
+nix build "path:$ROOT/registry#all" --no-link --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 5
+pass "All 18 JS, Go, and Rust registry packages built hermetically via Nix"
+
+step "3. JS/TS example: diamond deps, scoped pkg, TS build, phantom dep blocking, raw node/tsc"
+JS_WORK="$TMP/js-app"
+cp -r "$ROOT/examples/js-app" "$JS_WORK"
+sed -i "s|path:../../registry|path:$ROOT/registry|g" "$JS_WORK/nixpm.toml"
+rm -rf "$JS_WORK/.nixpm" "$JS_WORK/node_modules" "$JS_WORK/dist" "$JS_WORK/nixpm.lock"
+
+(
+  cd "$JS_WORK"
+  "$NIXPM" install
+  OUT="$("$NIXPM" run)"
+  echo "$OUT"
+  echo "$OUT" | grep -q "logfmt_ansi=1.2.0 table_ansi=2.0.0"
+
+  # Pre-compiled package CLI binary
+  "$NIXPM" run --bin nixpm-banner -- "Banner OK" | grep -q "| Banner OK |"
+
+  # Direct raw `node` invocation via nixpm exec (zero nixpm build wrapper)
+  "$NIXPM" exec -- node dist/index.js | grep -q "logfmt_ansi=1.2.0"
+
+  # Strict phantom dependency rejection: ansi-colors is transitive, NOT direct!
+  cat > phantom_test.mjs <<'EOF'
+import { red } from "ansi-colors";
+console.log(red("should fail"));
+EOF
+  if "$NIXPM" exec -- node phantom_test.mjs >/dev/null 2>&1; then
+    echo "ERROR: phantom JS dependency 'ansi-colors' was unexpectedly importable!" >&2
+    exit 1
+  fi
+)
+pass "JS/TS app passed (diamond deps, scoped @nixpm/validate, TS compile, CLI bin, phantom blocked)"
+
+step "4. Go example: pre-compiled .a importcfg build, raw go tool compile/link, zero GOPROXY"
+GO_WORK="$TMP/go-app"
+cp -r "$ROOT/examples/go-app" "$GO_WORK"
+sed -i "s|path:../../registry|path:$ROOT/registry|g" "$GO_WORK/nixpm.toml"
+rm -rf "$GO_WORK/.nixpm" "$GO_WORK/bin" "$GO_WORK/nixpm.lock"
+
+(
+  cd "$GO_WORK"
+  "$NIXPM" install
+  OUT="$("$NIXPM" run)"
+  echo "$OUT"
+  echo "$OUT" | grep -q "Hello, go-without-goproxy!"
+  echo "$OUT" | grep -q '"service_name":"billing-service"'
+
+  # Pre-compiled package CLI binary
+  "$NIXPM" run --bin greet-cli -- "Binary Cache" | grep -q "Hello, binary-cache!"
+
+  # Direct raw compiler invocation using assembled .nixpm/go/importcfg.*
+  "$NIXPM" exec -- go tool compile -p main -complete -pack -importcfg .nixpm/go/importcfg.compile -o "$TMP/raw_main.a" cmd/app/main.go
+  "$NIXPM" exec -- go tool link -importcfg .nixpm/go/importcfg.link -o "$TMP/raw_go_bin" "$TMP/raw_main.a"
+  "$TMP/raw_go_bin" | grep -q "Hello, go-without-goproxy!"
+)
+pass "Go app passed (pre-compiled .a importcfg, raw go tool compile/link, zero go.mod/go.sum/GOPROXY)"
+
+step "5. Rust example: diamond deps, proc-macro .so, native C zlib FFI, phantom blocked, raw rustc"
+RS_WORK="$TMP/rust-app"
+cp -r "$ROOT/examples/rust-app" "$RS_WORK"
+sed -i "s|path:../../registry|path:$ROOT/registry|g" "$RS_WORK/nixpm.toml"
+rm -rf "$RS_WORK/.nixpm" "$RS_WORK/bin" "$RS_WORK/nixpm.lock"
+
+(
+  cd "$RS_WORK"
+  "$NIXPM" install
+  OUT="$("$NIXPM" run)"
+  echo "$OUT"
+  echo "$OUT" | grep -q "<<< RUST WITHOUT CARGO >>>"
+  echo "$OUT" | grep -q "Hello from NixpmEngine"
+  echo "$OUT" | grep -q "diamond: slugify->strcase@1.0.0 | badge->strcase@2.0.0"
+  echo "$OUT" | grep -q "zlib:    v1.3"
+
+  # Direct raw rustc @.nixpm/rust/rustc.args invocation
+  "$NIXPM" exec -- rustc @.nixpm/rust/rustc.args --edition 2021 src/main.rs -o "$TMP/raw_rs_bin"
+  "$TMP/raw_rs_bin" | grep -q "diamond: slugify->strcase@1.0.0 | badge->strcase@2.0.0"
+
+  # Verify rust-project.json for rust-analyzer
+  jq -e '.crates | length >= 7' .nixpm/rust/rust-project.json >/dev/null
+
+  # Strict phantom dependency rejection: hexutil is transitive, NOT direct!
+  cat > "$TMP/phantom.rs" <<'EOF'
+fn main() { println!("{}", hexutil::encode(b"hi")); }
+EOF
+  if "$NIXPM" exec -- rustc @.nixpm/rust/rustc.args --edition 2021 "$TMP/phantom.rs" -o "$TMP/phantom_bin" >/dev/null 2>&1; then
+    echo "ERROR: phantom Rust crate 'hexutil' was unexpectedly accessible!" >&2
+    exit 1
+  fi
+)
+pass "Rust app passed (diamond deps, proc-macro .so, native zlib FFI, rust-project.json, raw rustc, phantom blocked)"
+
+step "6. Polyglot monorepo + Shared Binary Cache push/status/frozen offline install"
+POLY_WORK="$TMP/polyglot"
+cp -r "$ROOT/examples/polyglot-monorepo" "$POLY_WORK"
+sed -i "s|path:../../registry|path:$ROOT/registry|g" "$POLY_WORK/nixpm.toml"
+rm -rf "$POLY_WORK/.nixpm" "$POLY_WORK/node_modules" "$POLY_WORK/bin" "$POLY_WORK/nixpm.lock"
+
+SHARED_CACHE="$TMP/shared-binary-cache"
+mkdir -p "$SHARED_CACHE"
+
+(
+  cd "$POLY_WORK"
+  "$NIXPM" install
+  "$NIXPM" graph | grep -q "rust/zlib-ffi"
+  "$NIXPM" doctor | grep -q "Status: HEALTHY"
+  "$NIXPM" build
+  "$NIXPM" run --js | grep -q "component=frontend"
+  "$NIXPM" run --go | grep -q '"service_name":"polyglot-api"'
+  "$NIXPM" run --rust | grep -q "component=worker lang=rust"
+
+  # Push all pre-compiled artifacts to the shared Nix binary cache!
+  "$NIXPM" cache push "file://$SHARED_CACHE"
+  STATUS_OUT="$("$NIXPM" cache status "file://$SHARED_CACHE")"
+  echo "$STATUS_OUT"
+  echo "$STATUS_OUT" | grep -q "100.0%"
+
+  # Wipe local assembled .nixpm & node_modules, then re-assemble via --frozen --offline!
+  rm -rf .nixpm node_modules
+  "$NIXPM" install --frozen --offline --cache "file://$SHARED_CACHE"
+  "$NIXPM" run --rust | grep -q "component=worker lang=rust"
+)
+pass "Polyglot monorepo + shared binary cache (100% hit) + frozen offline install passed"
+
+step "7. Library author publishing workflow (nixpm publish -> nixpm init -> nixpm add -> run)"
+REG_COPY="$TMP/reg-pr"
+cp -r "$ROOT/registry" "$REG_COPY"
+
+NEW_CRATE_SRC="$TMP/greeter-ext-src"
+mkdir -p "$NEW_CRATE_SRC"
+cat > "$NEW_CRATE_SRC/lib.rs" <<'EOF'
+pub fn fancy_slug(name: &str) -> String {
+    format!("published::{}", slugify::slug_with_hash(name))
+}
+EOF
+
+"$NIXPM" publish \
+  --registry "$REG_COPY" \
+  --eco rust \
+  --name greeter-ext \
+  --version 0.2.0 \
+  --src "$NEW_CRATE_SRC" \
+  --deps slugify \
+  --desc "Author-published Rust crate depending on slugify" \
+  --cache "file://$SHARED_CACHE"
+
+CONSUMER="$TMP/consumer-app"
+mkdir -p "$CONSUMER/src"
+cat > "$CONSUMER/src/main.rs" <<'EOF'
+fn main() {
+    println!("{}", greeter_ext::fancy_slug("Published To Shared Git Registry"));
+}
+EOF
+
+(
+  cd "$CONSUMER"
+  "$NIXPM" init --name consumer-app --registry "path:$REG_COPY" --lang rust
+  "$NIXPM" add rust/greeter-ext
+  OUT="$("$NIXPM" run)"
+  echo "$OUT"
+  echo "$OUT" | grep -q "published::published-to-shared-git-registry-"
+)
+pass "Author publish -> binary cache -> consumer init/add/run workflow passed"
+
+printf "\n\033[1;32mALL 7 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

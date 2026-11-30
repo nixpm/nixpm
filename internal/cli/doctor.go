@@ -1,0 +1,125 @@
+package cli
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+
+	"nixpm.dev/nixpm/internal/manifest"
+	"nixpm.dev/nixpm/internal/nix"
+	"nixpm.dev/nixpm/internal/shim"
+)
+
+func cmdDoctor(args []string) error {
+	dir, err := findProjectDir()
+	if err != nil {
+		return err
+	}
+	m, err := manifest.Load(dir)
+	if err != nil {
+		return err
+	}
+	lf, err := manifest.LoadLockfile(dir)
+	if err != nil {
+		return fmt.Errorf("missing %s — run 'nixpm install' first: %w", manifest.LockfileFilename, err)
+	}
+
+	issues := 0
+	var totalNarBytes int64
+	fmt.Printf("nixpm doctor — %s@%s (%s)\n", m.Project.Name, m.Project.Version, lf.System)
+	fmt.Printf("Registry: %s\n", lf.Registry.URL)
+
+	// 1. Verify every locked package exists in /nix/store & passes ABI v1 validation
+	for _, pkg := range lf.Packages {
+		totalNarBytes += pkg.NarSize
+		pm, err := nix.LoadPkgManifest(pkg.StorePath)
+		if err != nil {
+			fmt.Printf("  [FAIL] %s: %v\n", pkg.ID, err)
+			issues++
+			continue
+		}
+		artPath := filepath.Join(pkg.StorePath, pm.Artifacts.Lib)
+		if _, err := os.Stat(artPath); err != nil {
+			fmt.Printf("  [FAIL] %s: missing artifact %s\n", pkg.ID, artPath)
+			issues++
+		}
+	}
+	if issues == 0 {
+		fmt.Printf("  [OK]   All %d locked packages verified in /nix/store (ABI %s)\n", len(lf.Packages), nix.PkgABISchema)
+	}
+
+	// 2. Verify pinned toolchains match
+	tcChecks := map[string]string{
+		"node":            lf.Toolchains.NodeJS,
+		"tsc":             lf.Toolchains.TypeScript,
+		"go":              lf.Toolchains.Go,
+		"go-stdlib-cache": lf.Toolchains.GoStdlibCache,
+		"rustc":           lf.Toolchains.Rustc,
+		"cc":              lf.Toolchains.LinkerCC,
+	}
+	tcOK := 0
+	for name, p := range tcChecks {
+		if p == "" {
+			continue
+		}
+		if _, err := os.Stat(p); err != nil {
+			fmt.Printf("  [FAIL] toolchain %s missing at %s\n", name, p)
+			issues++
+		} else {
+			tcOK++
+		}
+	}
+	fmt.Printf("  [OK]   %d pinned toolchain components verified (ABI-locked to binary cache)\n", tcOK)
+
+	// 3. Measure local .nixpm/ footprint vs deduplicated Nix store payload
+	localBytes := dirRegularFileBytes(filepath.Join(dir, shim.NixpmDir))
+	fmt.Printf("  [OK]   Deduplicated /nix/store payload: %s | Local .nixpm/ shim footprint: %s\n",
+		formatBytes(totalNarBytes), formatBytes(localBytes))
+
+	// 4. Verify zero legacy language package manager lockfiles required
+	legacy := []string{"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "Cargo.lock", "go.sum"}
+	foundLegacy := 0
+	for _, f := range legacy {
+		if _, err := os.Stat(filepath.Join(dir, f)); err == nil {
+			fmt.Printf("  [WARN] Legacy lockfile present: %s (not needed by nixpm)\n", f)
+			foundLegacy++
+		}
+	}
+	if foundLegacy == 0 {
+		fmt.Printf("  [OK]   Zero legacy package manager lockfiles (no npm/Cargo/go.sum)\n")
+	}
+
+	if issues > 0 {
+		return fmt.Errorf("doctor found %d issue(s)", issues)
+	}
+	fmt.Println("\nStatus: HEALTHY")
+	return nil
+}
+
+func dirRegularFileBytes(root string) int64 {
+	var total int64
+	_ = filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return nil
+		}
+		// Only count actual local regular files, NOT symlink targets in /nix/store
+		if info.Mode().IsRegular() {
+			total += info.Size()
+		}
+		return nil
+	})
+	return total
+}
+
+func formatBytes(b int64) string {
+	const kb = 1024
+	const mb = 1024 * kb
+	switch {
+	case b >= mb:
+		return fmt.Sprintf("%.2f MiB", float64(b)/float64(mb))
+	case b >= kb:
+		return fmt.Sprintf("%.1f KiB", float64(b)/float64(kb))
+	default:
+		return fmt.Sprintf("%d B", b)
+	}
+}

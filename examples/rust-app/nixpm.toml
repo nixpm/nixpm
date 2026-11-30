@@ -1,0 +1,18 @@
+[project]
+name = "rust-app"
+version = "0.1.0"
+
+[registry]
+url = "path:../../registry"
+
+[deps.rust]
+badge = "*"
+derive-greet = "*"
+slugify = "*"
+zlib-ffi = "*"
+
+[build.rust]
+entry = "src/main.rs"
+edition = "2021"
+output = "bin/rust-app"
+opt_level = "2"

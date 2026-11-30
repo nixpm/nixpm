@@ -1,0 +1,15 @@
+[project]
+name = "go-app"
+version = "0.1.0"
+
+[registry]
+url = "path:../../registry"
+
+[deps.go]
+greetd = "*"
+logger = "*"
+
+[build.go]
+module = "example.com/go-app"
+entry = "cmd/app"
+output = "bin/go-app"

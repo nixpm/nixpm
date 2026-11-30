@@ -1,0 +1,30 @@
+[project]
+name = "polyglot-monorepo"
+version = "0.1.0"
+
+[registry]
+url = "path:../../registry"
+
+[deps.js]
+logfmt = "*"
+validate = "*"
+
+[deps.go]
+logger = "*"
+
+[deps.rust]
+slugify = "*"
+zlib-ffi = "*"
+
+[build.js]
+entry = "js/index.mjs"
+
+[build.go]
+module = "example.com/polyglot"
+entry = "go/cmd/service"
+output = "bin/service-go"
+
+[build.rust]
+entry = "rust/src/main.rs"
+edition = "2021"
+output = "bin/worker-rs"

@@ -1,0 +1,140 @@
+package cli
+
+import (
+	"fmt"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"nixpm.dev/nixpm/internal/manifest"
+)
+
+const Version = "0.1.0"
+
+func Run(args []string) int {
+	if len(args) == 0 {
+		printUsage()
+		return 0
+	}
+
+	cmd := args[0]
+	rest := args[1:]
+
+	var err error
+	switch cmd {
+	case "-h", "--help", "help":
+		printUsage()
+		return 0
+	case "-v", "--version", "version":
+		fmt.Printf("nixpm %s (Universal Nix Package Manager — ABI nixpm.pkg/v1)\n", Version)
+		return 0
+	case "init":
+		err = cmdInit(rest)
+	case "install", "sync", "i":
+		err = cmdInstall(rest)
+	case "update", "up":
+		err = cmdUpdate(rest)
+	case "add":
+		err = cmdAdd(rest)
+	case "remove", "rm":
+		err = cmdRemove(rest)
+	case "build":
+		err = cmdBuild(rest)
+	case "run":
+		err = cmdRun(rest)
+	case "env":
+		err = cmdEnv(rest)
+	case "exec":
+		err = cmdExec(rest)
+	case "search":
+		err = cmdSearch(rest)
+	case "info":
+		err = cmdInfo(rest)
+	case "graph":
+		err = cmdGraph(rest)
+	case "cache":
+		err = cmdCache(rest)
+	case "publish":
+		err = cmdPublish(rest)
+	case "doctor":
+		err = cmdDoctor(rest)
+	default:
+		fmt.Fprintf(os.Stderr, "nixpm: unknown command %q\n\n", cmd)
+		printUsage()
+		return 1
+	}
+
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "error: %v\n", err)
+		return 1
+	}
+	return 0
+}
+
+func printUsage() {
+	fmt.Print(`nixpm — Universal Nix-backed Package Manager (JS, Go, Rust)
+
+Zero npm. Zero Cargo. Zero GOPROXY.
+All packages are pre-compiled Nix derivations fetched from a shared binary cache
+and assembled locally via minimal zero-copy compiler shims.
+
+USAGE:
+  nixpm <command> [flags]
+
+PROJECT COMMANDS:
+  init       Scaffold a new nixpm.toml manifest
+  install    Resolve deps from registry, fetch from binary cache, assemble shims (alias: sync)
+  update     Re-resolve against the latest registry snapshot and show package diffs
+  add        Add a dependency (<eco>/<pkg>) to nixpm.toml and install
+  remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync
+  build      Compile local project targets directly with pinned compilers (node/tsc, go tool, rustc)
+  run        Build & execute a project target or installed package binary
+  env        Print shell exports for pinned toolchains & shims (eval "$(nixpm env)")
+  exec       Run a command inside the nixpm toolchain + shim environment
+
+DISCOVERY & INSPECTION:
+  search     Search the universal shared registry catalog (instant pure-eval)
+  info       Show package metadata from the universal registry
+  graph      Display the unified multi-language dependency graph
+  doctor     Audit store integrity, ABI v1 conformance, and zero-copy disk savings
+
+BINARY CACHE & PUBLISHING:
+  cache      Manage shared Nix binary caches (push | pull | status)
+  publish    Scaffold, verify hermetically, and prepare a package.nix PR for the shared registry
+
+Run 'nixpm <command> --help' for details on any command.
+`)
+}
+
+// findProjectDir finds the nearest directory containing nixpm.toml (starting at cwd).
+func findProjectDir() (string, error) {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "", err
+	}
+	dir := cwd
+	for {
+		if _, err := os.Stat(filepath.Join(dir, manifest.ManifestFilename)); err == nil {
+			return dir, nil
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir {
+			return "", fmt.Errorf("no %s found in %s or any parent directory (run 'nixpm init')", manifest.ManifestFilename, cwd)
+		}
+		dir = parent
+	}
+}
+
+func parseEcoPkg(spec string) (string, string, error) {
+	parts := strings.SplitN(spec, "/", 2)
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return "", "", fmt.Errorf("expected <ecosystem>/<package> (e.g. rust/slugify, js/logfmt, go/logger), got %q", spec)
+	}
+	eco := parts[0]
+	switch eco {
+	case "js", "go", "rust":
+		return eco, parts[1], nil
+	default:
+		return "", "", fmt.Errorf("unsupported ecosystem %q (supported: js, go, rust)", eco)
+	}
+}

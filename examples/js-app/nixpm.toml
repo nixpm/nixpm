@@ -1,0 +1,17 @@
+[project]
+name = "js-app"
+version = "0.1.0"
+
+[registry]
+url = "path:../../registry"
+
+[deps.js]
+cli-banner = "*"
+logfmt = "*"
+pretty-table = "*"
+validate = "*"
+
+[build.js]
+entry = "src/index.ts"
+typescript = true
+out_dir = "dist"

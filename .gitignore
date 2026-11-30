@@ -1,0 +1,11 @@
+# nixpm local assembled artifacts (recreated deterministically from /nix/store)
+.nixpm/
+node_modules
+result
+result-*
+/nixpm
+/bin/
+/dist/
+/target/
+*.out
+.cache/
