@@ -104,6 +104,7 @@ type CatalogEntry struct {
 	CrateName    string   `json:"crateName,omitempty"`
 	CrateType    string   `json:"crateType,omitempty"`
 	Edition      string   `json:"edition,omitempty"`
+	PublishedAt  int64    `json:"publishedAt,omitempty"`
 	Deprecated   string   `json:"deprecated,omitempty"`
 	Insecure     []string `json:"insecure,omitempty"`
 }

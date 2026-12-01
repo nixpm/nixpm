@@ -1,3 +1,3 @@
 {
-  "pretty-table": ["1.0.0","local:js/pretty-table","",[["ansi-colors@2","ansi-colors"]],{"desc":"TypeScript ASCII table renderer pre-compiled via Nix (uses ansi-colors v2)","license":"MIT","ts":true}]
+  "pretty-table": ["1.0.0","local:js/pretty-table","",0,[["ansi-colors@2","ansi-colors"]],{"desc":"TypeScript ASCII table renderer pre-compiled via Nix (uses ansi-colors v2)","license":"MIT","ts":true}]
 }

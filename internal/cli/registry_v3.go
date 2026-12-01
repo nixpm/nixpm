@@ -236,11 +236,12 @@ func cmdRegistryCheck(args []string) error {
 				if relSlash != wantRel {
 					addErr("%s/%s lives in %s, must be in canonical v3 shard %s", eco, name, relSlash, wantRel)
 				}
-				if len(tuple) < 3 || len(tuple) > 5 {
-					addErr("%s/%s: tuple must have 3..5 elements, got %d", eco, name, len(tuple))
+				if len(tuple) < 4 || len(tuple) > 6 {
+					addErr("%s/%s: tuple must have 4..6 elements [version,srcSpec,hash,publishedAt,deps?,extra?], got %d", eco, name, len(tuple))
 					continue
 				}
 				var ver, srcSpec, hash string
+				var publishedAt int64
 				if err := json.Unmarshal(tuple[0], &ver); err != nil || ver == "" {
 					addErr("%s/%s: invalid version", eco, name)
 				}
@@ -250,18 +251,21 @@ func cmdRegistryCheck(args []string) error {
 				if err := json.Unmarshal(tuple[2], &hash); err != nil {
 					addErr("%s/%s: invalid hash", eco, name)
 				}
+				if err := json.Unmarshal(tuple[3], &publishedAt); err != nil || publishedAt < 0 {
+					addErr("%s/%s: publishedAt (tuple[3]) must be a non-negative Unix timestamp integer (use 0 if unknown)", eco, name)
+				}
 				if !strings.HasPrefix(srcSpec, "local:") && !reSRIHash.MatchString(hash) {
 					addErr("%s/%s: remote srcSpec %q requires valid SRI sha256-... hash, got %q", eco, name, srcSpec, hash)
 				}
 
 				var allDeps []string
-				if len(tuple) >= 4 && string(tuple[3]) != "null" {
-					allDeps = append(allDeps, extractDepNamesFromRaw(tuple[3])...)
-				}
 				if len(tuple) >= 5 && string(tuple[4]) != "null" {
+					allDeps = append(allDeps, extractDepNamesFromRaw(tuple[4])...)
+				}
+				if len(tuple) >= 6 && string(tuple[5]) != "null" {
 					var extra map[string]json.RawMessage
-					if err := json.Unmarshal(tuple[4], &extra); err != nil {
-						addErr("%s/%s: extra (tuple[4]) must be a JSON object", eco, name)
+					if err := json.Unmarshal(tuple[5], &extra); err != nil {
+						addErr("%s/%s: extra (tuple[5]) must be a JSON object", eco, name)
 					} else {
 						for _, e := range lintKnownExtraTypes(eco, name, extra) {
 							addErr("%s", e)
@@ -442,8 +446,8 @@ func cmdRegistryAffected(args []string) error {
 				if changedShards[relSlash] {
 					seeds[id] = true
 				}
-				if len(tuple) >= 4 && string(tuple[3]) != "null" {
-					for _, dep := range extractDepNamesFromRaw(tuple[3]) {
+				if len(tuple) >= 5 && string(tuple[4]) != "null" {
+					for _, dep := range extractDepNamesFromRaw(tuple[4]) {
 						depID := eco + "/" + dep
 						revDeps[depID] = append(revDeps[depID], id)
 					}

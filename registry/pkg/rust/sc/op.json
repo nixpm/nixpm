@@ -1,3 +1,3 @@
 {
-  "scopeguard": ["1.2.0","crate:scopeguard@1.2.0","sha256-1xO+CU6/LFPa/L4ysLG8FKJyCZt29/YaqraoltEsTbc=",[],{"desc":"A RAII scope guard that will run a given closure when it goes out of scope, even if the code between","edition":"2018","license":"MIT OR Apache-2.0"}]
+  "scopeguard": ["1.2.0","crate:scopeguard@1.2.0","sha256-1xO+CU6/LFPa/L4ysLG8FKJyCZt29/YaqraoltEsTbc=",0,[],{"desc":"A RAII scope guard that will run a given closure when it goes out of scope, even if the code between","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

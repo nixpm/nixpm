@@ -21,6 +21,7 @@ func cmdPublish(args []string) error {
 	srcDir := fs.String("src", "", "Local source directory (stored under registry/src/<eco>/<name>)")
 	srcSpec := fs.String("src-spec", "", "Compact remote source spec (e.g. npm:pkg@ver, crate:name@ver, gh:org/repo@rev, url:https://...)")
 	hash := fs.String("hash", "", "SRI hash for remote src-spec (e.g. sha256-...)")
+	publishedAtFlag := fs.String("published-at", "", "Optional release publish timestamp (Unix epoch seconds or RFC3339; defaults to 0)")
 	desc := fs.String("desc", "", "Short package description")
 	license := fs.String("license", "MIT", "SPDX license identifier")
 	depsCSV := fs.String("deps", "", "Comma-separated registry dependency names")
@@ -114,8 +115,13 @@ func cmdPublish(args []string) error {
 		}
 	}
 
-	// Build compact tuple: [version, srcSpec, hash, deps?, extra?]
-	tuple := []any{*version, effectiveSrcSpec, effectiveHash}
+	publishedAt, err := parsePublishedAtValue(*publishedAtFlag)
+	if err != nil {
+		return err
+	}
+
+	// Build compact tuple: [version, srcSpec, hash, publishedAt, deps?, extra?]
+	tuple := []any{*version, effectiveSrcSpec, effectiveHash, publishedAt}
 	if len(deps) > 0 || len(extra) > 0 {
 		tuple = append(tuple, deps)
 	}

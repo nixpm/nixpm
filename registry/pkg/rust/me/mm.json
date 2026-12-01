@@ -1,3 +1,3 @@
 {
-  "memmap2": ["0.9.12","crate:memmap2@0.9.12","sha256-1jENdHGvIvbJM+CNTkcOQMLiHDOU2ySC+wPmW2c9k1E=",["libc"],{"desc":"Cross-platform Rust API for memory-mapped file IO","license":"MIT OR Apache-2.0"}]
+  "memmap2": ["0.9.12","crate:memmap2@0.9.12","sha256-1jENdHGvIvbJM+CNTkcOQMLiHDOU2ySC+wPmW2c9k1E=",0,["libc"],{"desc":"Cross-platform Rust API for memory-mapped file IO","license":"MIT OR Apache-2.0"}]
 }

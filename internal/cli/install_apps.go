@@ -254,6 +254,15 @@ func runAppsInstall(
 		allStorePaths = append(allStorePaths, sp)
 	}
 	sort.Strings(allStorePaths)
+
+	// Enforce minimum release age policy (default 5d) across all target apps before updating lockfile
+	orderedForAge := make([]*nix.PkgManifest, 0, len(allStorePaths))
+	for _, sp := range allStorePaths {
+		orderedForAge = append(orderedForAge, allPkgByPath[sp])
+	}
+	if err := enforceMinReleaseAge(orderedForAge, m.Security, opts.MinAge, opts.IgnoreMinAge, time.Now()); err != nil {
+		return err
+	}
 	pathInfos, err := runner.PathInfos(allStorePaths)
 	if err != nil {
 		return fmt.Errorf("querying Nix store path-info: %w", err)

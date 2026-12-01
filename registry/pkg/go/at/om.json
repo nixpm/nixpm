@@ -1,3 +1,3 @@
 {
-  "go.uber.org/atomic": ["v1.12.0","gomod:go.uber.org/atomic@v1.12.0","sha256-9HZbMdTLdlFuYJKJId7W2M9+BSiu1taqFAYYQAGQ4vY="]
+  "go.uber.org/atomic": ["v1.12.0","gomod:go.uber.org/atomic@v1.12.0","sha256-9HZbMdTLdlFuYJKJId7W2M9+BSiu1taqFAYYQAGQ4vY=",0]
 }

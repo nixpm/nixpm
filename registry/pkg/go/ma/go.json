@@ -1,7 +1,7 @@
 {
-  "github.com/mattermost/go-i18n": ["v1.11.1-0.20211013152124-5c415071e404","gomod:github.com/mattermost/go-i18n@v1.11.1-0.20211013152124-5c415071e404","sha256-lqsKKLHHZ1ncZCOwYuk4LK7tV6ETkcIzoPFLOfmA4MQ=",["github.com/pelletier/go-toml","gopkg.in/yaml.v2"]],
-  "github.com/mattermost/gosaml2": ["v0.10.0","gomod:github.com/mattermost/gosaml2@v0.10.0","sha256-oDlsrOjshcViu03EYljpCWh1Qeqely3kXD5u7FucYWU=",["github.com/beevik/etree","github.com/mattermost/xml-roundtrip-validator","github.com/russellhaering/goxmldsig"]],
-  "github.com/mattn/go-colorable": ["v0.1.16","gomod:github.com/mattn/go-colorable@v0.1.16","sha256-Dpoot6Y0cU5pGYp9D07Bi0a/rPwB5UsOxLD0zlD9mVA=",["github.com/mattn/go-isatty"]],
-  "github.com/mattn/go-isatty": ["v0.0.24","gomod:github.com/mattn/go-isatty@v0.0.24","sha256-etsD83gamxBZkLzAz/NPfYj746ANr88/j+iZCm10IE0=",["golang.org/x/sys"]],
-  "github.com/mattn/go-runewidth": ["v0.0.31","gomod:github.com/mattn/go-runewidth@v0.0.31","sha256-Ol7gUliiT0Ek73ECYYVdA1Uwj6UGxTqHmF2GOewJ9Xk=",["github.com/clipperhouse/uax29/v2"]]
+  "github.com/mattermost/go-i18n": ["v1.11.1-0.20211013152124-5c415071e404","gomod:github.com/mattermost/go-i18n@v1.11.1-0.20211013152124-5c415071e404","sha256-lqsKKLHHZ1ncZCOwYuk4LK7tV6ETkcIzoPFLOfmA4MQ=",0,["github.com/pelletier/go-toml","gopkg.in/yaml.v2"]],
+  "github.com/mattermost/gosaml2": ["v0.10.0","gomod:github.com/mattermost/gosaml2@v0.10.0","sha256-oDlsrOjshcViu03EYljpCWh1Qeqely3kXD5u7FucYWU=",0,["github.com/beevik/etree","github.com/mattermost/xml-roundtrip-validator","github.com/russellhaering/goxmldsig"]],
+  "github.com/mattn/go-colorable": ["v0.1.16","gomod:github.com/mattn/go-colorable@v0.1.16","sha256-Dpoot6Y0cU5pGYp9D07Bi0a/rPwB5UsOxLD0zlD9mVA=",0,["github.com/mattn/go-isatty"]],
+  "github.com/mattn/go-isatty": ["v0.0.24","gomod:github.com/mattn/go-isatty@v0.0.24","sha256-etsD83gamxBZkLzAz/NPfYj746ANr88/j+iZCm10IE0=",0,["golang.org/x/sys"]],
+  "github.com/mattn/go-runewidth": ["v0.0.31","gomod:github.com/mattn/go-runewidth@v0.0.31","sha256-Ol7gUliiT0Ek73ECYYVdA1Uwj6UGxTqHmF2GOewJ9Xk=",0,["github.com/clipperhouse/uax29/v2"]]
 }

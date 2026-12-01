@@ -1,12 +1,20 @@
 package cli
 
 import (
+	"flag"
 	"fmt"
 
 	"nixpm.dev/nixpm/internal/manifest"
 )
 
 func cmdUpdate(args []string) error {
+	fs := flag.NewFlagSet("update", flag.ContinueOnError)
+	minAge := fs.String("min-age", "", "Override minimum release age policy (default 5d; e.g. 0, 7d, 48h)")
+	ignoreMinAge := fs.Bool("ignore-min-age", false, "Bypass minimum release age cooldown (e.g. for urgent CVE hotfixes)")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"ignore-min-age": true})); err != nil {
+		return err
+	}
+
 	dir, err := findProjectDir()
 	if err != nil {
 		return err
@@ -20,7 +28,10 @@ func cmdUpdate(args []string) error {
 		}
 	}
 
-	if err := runInstall(dir, InstallOptions{}); err != nil {
+	if err := runInstall(dir, InstallOptions{
+		MinAge:       *minAge,
+		IgnoreMinAge: *ignoreMinAge,
+	}); err != nil {
 		return err
 	}
 

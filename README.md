@@ -12,7 +12,7 @@
    - Rust `.rlib` crates, pre-compiled Rust `proc-macro` `.so` plugins, Go `.a` archives (+ cached Go stdlib), and transpiled TypeScript + `.d.ts` libraries are **pre-compiled once in CI** and fetched from the shared Nix binary cache.
    - Because Nix hashes the exact compiler toolchain into every derivation and `nixpm` links the exact matching compiler binaries into `.nixpm/bin/`, Rust `.rlib` and Go `.a` binary caching is **100% ABI-safe**.
 2. **O(deps) Lazy Snapshot Resolution + v3 Two-Level Sharding (Scales to 1M+ Packages)**
-   - 99% of packages — including native C library FFI (`"native": ["zlib"], "libs": ["z"]`), CGO (`"cgo": true`), platform-conditional deps (`"depsByPlatform"`), and security advisories (`"deprecated"`, `"insecure"`) — are a **single JSON line** (`[version, srcSpec, hash, deps?, extra?]`) inside a deterministic **two-level shard** (`pkg/<eco>/<d1>/<d2>.json`, ~90 bytes/package!), preventing hot-shard skew (`@types/*`, `github.com/aws/*`).
+   - 99% of packages — including native C library FFI (`"native": ["zlib"], "libs": ["z"]`), CGO (`"cgo": true`), platform-conditional deps (`"depsByPlatform"`), and security advisories (`"deprecated"`, `"insecure"`) — are a **single JSON line** (`[version,srcSpec,hash,publishedAt,deps?,extra?]`) inside a deterministic **two-level shard** (`pkg/<eco>/<d1>/<d2>.json`, ~90 bytes/package!), preventing hot-shard skew (`@types/*`, `github.com/aws/*`).
    - A generated `registry/index.json` enables **O(deps) lazy evaluation** in Nix (~195 ms for a single package), parsing ONLY the exact shards your project touches.
    - Major versions coexist cleanly with collision-free `@` version slots (`strcase` + `strcase@2`, `ansi-colors` + `ansi-colors@2`).
    - **Private package manifests (`nixpm-pkg.toml` / `package.nix`)** let teams host proprietary libraries in their own private Git repos (`{ git = "git+ssh://...", rev = "..." }`) or local paths (`{ path = "../acme-auth" }`) and compile them hermetically inside the consumer's exact registry fixpoint & binary cache.
@@ -24,8 +24,9 @@
      - **Rust**: Native `@.nixpm/rust/rustc.args` (`--extern`, `-L dependency=`, `-L native=`, `-l`, `-Wl,-rpath`, `-C linker=`) + `buildDeps` for sandboxed `build.rs` + declarative `--features` overrides + first-class `[workspace.rust]` multi-crate workspaces + `.nixpm/rust/rust-project.json` for `rust-analyzer`.
 4. **Unified Native C + Polyglot Dependency Graph**
    - One `nixpm.toml` and one `nixpm.lock` manage JS, Go, Rust, AND native C system libraries (`pkgs.zlib`, `pkgs.openssl`, `pkgs.sqlite`) in a single Nix DAG.
-5. **Hermetic Supply-Chain Security**
+5. **Hermetic Supply-Chain Security + 5-Day Minimum Release Age Policy**
    - No `npm postinstall` or host `build.rs` execution; all builds happen inside the network-isolated Nix sandbox with content-addressed hashes.
+   - **Minimum release age cooldown (default `5d`)**: `nixpm ingest` records each release's exact upstream Unix publish timestamp (`publishedAt`) and refuses releases younger than `5d` (overridable via `--min-age` / `--allow-young`); `nixpm install` / `add` / `update` enforce the same `5d` default (configurable via `[security].min_release_age`, `[security].min_release_age_exclude`, or `--ignore-min-age`).
 
 ---
 

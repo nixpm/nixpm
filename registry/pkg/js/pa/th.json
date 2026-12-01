@@ -1,4 +1,4 @@
 {
-  "path-exists": ["4.0.0","npm:path-exists@4.0.0","sha256-QmsShSY8p68eX9bNeinv/8VO0/+P2c+Rv82mtPqtpjE="],
-  "path-key": ["3.1.1","npm:path-key@3.1.1","sha256-gj4CYT2AeZ5jyhV6m/eAq4pETAxmqd5kAcw/Iw0yxiI="]
+  "path-exists": ["4.0.0","npm:path-exists@4.0.0","sha256-QmsShSY8p68eX9bNeinv/8VO0/+P2c+Rv82mtPqtpjE=",0],
+  "path-key": ["3.1.1","npm:path-key@3.1.1","sha256-gj4CYT2AeZ5jyhV6m/eAq4pETAxmqd5kAcw/Iw0yxiI=",0]
 }

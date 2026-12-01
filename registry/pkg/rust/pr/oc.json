@@ -1,3 +1,3 @@
 {
-  "proc-macro2": ["1.0.107","crate:proc-macro2@1.0.107","sha256-lnZW6+iEkJqaPzpiYC1KKHyXkSmgcKZLLa7V/onUD8s=",["unicode-ident"],{"desc":"A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries fro","features":["default","proc-macro"],"license":"MIT OR Apache-2.0"}]
+  "proc-macro2": ["1.0.107","crate:proc-macro2@1.0.107","sha256-lnZW6+iEkJqaPzpiYC1KKHyXkSmgcKZLLa7V/onUD8s=",0,["unicode-ident"],{"desc":"A substitute implementation of the compiler's `proc_macro` API to decouple token-based libraries fro","features":["default","proc-macro"],"license":"MIT OR Apache-2.0"}]
 }

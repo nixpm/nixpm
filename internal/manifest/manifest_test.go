@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func TestParseTOMLAndRoundTripManifest(t *testing.T) {
@@ -548,5 +549,72 @@ foo = { path = "../foo", git = "https://example.com/foo.git" }
 `
 	if _, err := ParseManifest(bad); err == nil {
 		t.Fatalf("expected error when both path and git are specified")
+	}
+}
+
+func TestSecurityMinReleaseAgeParsingAndRoundTrip(t *testing.T) {
+	// Default is 5 days
+	if d, err := ParseAgeDuration(""); err != nil || d != 5*24*time.Hour {
+		t.Fatalf("ParseAgeDuration(\"\") = %v, %v (want 5d)", d, err)
+	}
+	cases := map[string]time.Duration{
+		"5d":    5 * 24 * time.Hour,
+		"2w":    14 * 24 * time.Hour,
+		"72h":   72 * time.Hour,
+		"1d12h": 36 * time.Hour,
+		"30m":   30 * time.Minute,
+		"0":     0,
+		"0d":    0,
+		"off":   0,
+		"false": 0,
+	}
+	for in, want := range cases {
+		got, err := ParseAgeDuration(in)
+		if err != nil || got != want {
+			t.Errorf("ParseAgeDuration(%q) = %v, %v; want %v", in, got, err, want)
+		}
+	}
+	for _, bad := range []string{"-5d", "abc", "5x"} {
+		if _, err := ParseAgeDuration(bad); err == nil {
+			t.Errorf("ParseAgeDuration(%q) expected error, got nil", bad)
+		}
+	}
+
+	raw := `
+[project]
+name = "sec-app"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[security]
+min_release_age = "7d"
+min_release_age_exclude = ["rust/hexutil", "js/ms@2.1.3"]
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if m.Security.MinReleaseAge != "7d" || len(m.Security.MinReleaseAgeExclude) != 2 {
+		t.Fatalf("unexpected security config: %+v", m.Security)
+	}
+	if !m.Security.IsExcludedFromMinAge("rust", "hexutil", "1.0.1") {
+		t.Fatalf("expected rust/hexutil to be excluded")
+	}
+	if !m.Security.IsExcludedFromMinAge("js", "ms", "2.1.3") || m.Security.IsExcludedFromMinAge("js", "ms", "2.1.4") {
+		t.Fatalf("version-pinned exclusion check failed")
+	}
+
+	tmp := t.TempDir()
+	if err := m.Save(tmp); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if reloaded.Security.MinReleaseAge != "7d" || len(reloaded.Security.MinReleaseAgeExclude) != 2 {
+		t.Fatalf("security config did not round-trip: %+v", reloaded.Security)
 	}
 }

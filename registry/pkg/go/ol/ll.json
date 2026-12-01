@@ -1,3 +1,3 @@
 {
-  "github.com/olekukonko/ll": ["v0.1.9","gomod:github.com/olekukonko/ll@v0.1.9","sha256-xIbD/0qp+5bR3ijDpCgXXP7trL7HKSy+UoMDKp7tJAw=",["github.com/cespare/xxhash/v2","github.com/goccy/go-json","github.com/olekukonko/cat"]]
+  "github.com/olekukonko/ll": ["v0.1.9","gomod:github.com/olekukonko/ll@v0.1.9","sha256-xIbD/0qp+5bR3ijDpCgXXP7trL7HKSy+UoMDKp7tJAw=",0,["github.com/cespare/xxhash/v2","github.com/goccy/go-json","github.com/olekukonko/cat"]]
 }

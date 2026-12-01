@@ -6,6 +6,7 @@ import (
 	"os"
 	"sort"
 	"strings"
+	"time"
 
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/nix"
@@ -141,6 +142,10 @@ func cmdInfo(args []string) error {
 	}
 	if len(entry.Binaries) > 0 {
 		fmt.Printf("Binaries:     %s\n", strings.Join(entry.Binaries, ", "))
+	}
+	if entry.PublishedAt > 0 {
+		pubTime := time.Unix(entry.PublishedAt, 0).UTC()
+		fmt.Printf("Published:    %s (%s ago)\n", pubTime.Format(time.RFC3339), formatHumanAge(time.Since(pubTime)))
 	}
 	if entry.Deprecated != "" {
 		fmt.Printf("Deprecated:   %s\n", entry.Deprecated)

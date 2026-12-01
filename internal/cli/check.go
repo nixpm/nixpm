@@ -36,10 +36,13 @@ func cmdCheck(args []string) error {
 		errs = append(errs, fmt.Sprintf(format, a...))
 	}
 
-	// 1. Validate registry config
+	// 1. Validate registry & security config
 	regs := m.AllRegistries()
 	if regs["default"] == "" {
 		addErr("missing [registry].url or [registries].default")
+	}
+	if _, _, err := m.Security.EffectiveMinReleaseAge("", false); err != nil {
+		addErr("[security].min_release_age: %v", err)
 	}
 
 	// 2. Validate workspace graphs (acyclicity + existing paths)

@@ -604,8 +604,13 @@ let
         version = builtins.elemAt tuple 0;
         srcSpec = builtins.elemAt tuple 1;
         hash = builtins.elemAt tuple 2;
-        rawDeps = if len >= 4 && builtins.elemAt tuple 3 != null then builtins.elemAt tuple 3 else [ ];
-        extra = if len >= 5 && builtins.elemAt tuple 4 != null then builtins.elemAt tuple 4 else { };
+        publishedAt =
+          let
+            raw = if len >= 4 then builtins.elemAt tuple 3 else 0;
+          in
+          if builtins.isInt raw && raw > 0 then raw else 0;
+        rawDeps = if len >= 5 && builtins.elemAt tuple 4 != null then builtins.elemAt tuple 4 else [ ];
+        extra = if len >= 6 && builtins.elemAt tuple 5 != null then builtins.elemAt tuple 5 else { };
 
         expanded = expandExtra eco name extra;
 
@@ -627,7 +632,7 @@ let
             expanded.config
             // (spec.configPatch or { })
             // lib.optionalAttrs (gomodSubdir != "") { srcSubdir = gomodSubdir; };
-          meta = expanded.meta;
+          meta = expanded.meta // lib.optionalAttrs (publishedAt > 0) { inherit publishedAt; };
         };
 
         finalArgs =
@@ -676,6 +681,9 @@ let
         license = nx.license or "";
         defaultAlias = nx.defaultAlias or name;
         binaries = nx.binaries or [ ];
+      }
+      // lib.optionalAttrs ((nx.publishedAt or 0) > 0) {
+        publishedAt = nx.publishedAt;
       }
       // lib.optionalAttrs ((nx.deprecated or "") != "") {
         deprecated = nx.deprecated;

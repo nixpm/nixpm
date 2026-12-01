@@ -5,6 +5,10 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
+
+	"nixpm.dev/nixpm/internal/manifest"
+	"nixpm.dev/nixpm/internal/nix"
 )
 
 func TestRegistryV3ShardingAndSlots(t *testing.T) {
@@ -65,6 +69,7 @@ func TestRegistryFmtCanonicalForwardCompatAndDuplicateRejection(t *testing.T) {
     "1.0.0",
     "local:rust/beta",
     "",
+    0,
     [],
     {}
   ]
@@ -75,6 +80,7 @@ func TestRegistryFmtCanonicalForwardCompatAndDuplicateRejection(t *testing.T) {
     "2.0.0",
     "local:rust/alpha",
     "",
+    1763640000,
     ["beta", "beta"],
     {
       "futureField": {"z": 1, "a": 2},
@@ -105,26 +111,26 @@ func TestRegistryFmtCanonicalForwardCompatAndDuplicateRejection(t *testing.T) {
 	}
 
 	betaBytes, _ := os.ReadFile(filepath.Join(tmp, "pkg", "rust", "be", "ta.json"))
-	wantBeta := "{\n  \"beta\": [\"1.0.0\",\"local:rust/beta\",\"\"]\n}\n"
+	wantBeta := "{\n  \"beta\": [\"1.0.0\",\"local:rust/beta\",\"\",0]\n}\n"
 	if string(betaBytes) != wantBeta {
 		t.Fatalf("beta.json mismatch:\ngot:\n%s\nwant:\n%s", string(betaBytes), wantBeta)
 	}
 
 	alphaBytes, _ := os.ReadFile(filepath.Join(tmp, "pkg", "rust", "al", "ph.json"))
-	wantAlpha := "{\n  \"alpha\": [\"2.0.0\",\"local:rust/alpha\",\"\",[\"beta\"],{\"desc\":\"A & B <test>\",\"futureField\":{\"a\":2,\"z\":1},\"license\":\"MIT\"}]\n}\n"
+	wantAlpha := "{\n  \"alpha\": [\"2.0.0\",\"local:rust/alpha\",\"\",1763640000,[\"beta\"],{\"desc\":\"A & B <test>\",\"futureField\":{\"a\":2,\"z\":1},\"license\":\"MIT\"}]\n}\n"
 	if string(alphaBytes) != wantAlpha {
 		t.Fatalf("alpha.json mismatch:\ngot:\n%s\nwant:\n%s", string(alphaBytes), wantAlpha)
 	}
 
 	// Reject duplicate JSON keys
 	dupPath := filepath.Join(tmp, "pkg", "rust", "be", "ta.json")
-	_ = os.WriteFile(dupPath, []byte("{\n  \"beta\": [\"1.0.0\",\"local:rust/beta\",\"\"],\n  \"beta\": [\"1.0.1\",\"local:rust/beta\",\"\"]\n}\n"), 0o644)
+	_ = os.WriteFile(dupPath, []byte("{\n  \"beta\": [\"1.0.0\",\"local:rust/beta\",\"\",0],\n  \"beta\": [\"1.0.1\",\"local:rust/beta\",\"\",0]\n}\n"), 0o644)
 	if err := cmdRegistryCheck([]string{"--registry", tmp}); err == nil || !strings.Contains(err.Error(), "registry check failed") {
 		t.Fatalf("expected registry check to reject duplicate JSON keys, got: %v", err)
 	}
 
 	// Reject wrong type on a KNOWN extra key (e.g. build = "yes" instead of bool)
-	_ = os.WriteFile(dupPath, []byte("{\n  \"beta\": [\"1.0.0\",\"local:rust/beta\",\"\",[],{\"build\":\"yes\"}]\n}\n"), 0o644)
+	_ = os.WriteFile(dupPath, []byte("{\n  \"beta\": [\"1.0.0\",\"local:rust/beta\",\"\",0,[],{\"build\":\"yes\"}]\n}\n"), 0o644)
 	if err := cmdRegistryCheck([]string{"--registry", tmp}); err == nil {
 		t.Fatalf("expected registry check to reject non-bool extra.build")
 	}
@@ -136,7 +142,7 @@ func TestRegistryForwardCompatFutureSchemaAndExtraFields(t *testing.T) {
 	v4 := t.TempDir()
 	_ = os.MkdirAll(filepath.Join(v4, "pkg", "js", "ms"), 0o755)
 	_ = os.WriteFile(filepath.Join(v4, "meta.json"), []byte(`{"schemaVersion":4,"sharding":"two-level-v3","futureMetaFlag":true}`), 0o644)
-	_ = os.WriteFile(filepath.Join(v4, "pkg", "js", "ms", "__.json"), []byte(`{"ms":["2.1.3","local:js/ms","",[],{"futureKey":{"b":2,"a":1}}]}`), 0o644)
+	_ = os.WriteFile(filepath.Join(v4, "pkg", "js", "ms", "__.json"), []byte(`{"ms":["2.1.3","local:js/ms","",1700000000,[],{"futureKey":{"b":2,"a":1}}]}`), 0o644)
 	if err := cmdRegistryFmt([]string{"--registry", v4}); err != nil {
 		t.Fatalf("fmt on future v4 registry failed: %v", err)
 	}
@@ -146,5 +152,33 @@ func TestRegistryForwardCompatFutureSchemaAndExtraFields(t *testing.T) {
 	shardBytes, _ := os.ReadFile(filepath.Join(v4, "pkg", "js", "ms", "__.json"))
 	if !strings.Contains(string(shardBytes), `"futureKey":{"a":1,"b":2}`) {
 		t.Fatalf("expected unknown futureKey preserved and sorted, got:\n%s", string(shardBytes))
+	}
+}
+
+func TestEnforceMinReleaseAgePolicy(t *testing.T) {
+	now := time.Unix(1770000000, 0).UTC()
+	oldPkg := &nix.PkgManifest{ID: "rust/old@1.0.0", Ecosystem: "rust", Name: "old", Version: "1.0.0", Meta: nix.PkgMeta{PublishedAt: now.Add(-6 * 24 * time.Hour).Unix()}}
+	youngPkg := &nix.PkgManifest{ID: "rust/fresh@1.0.1", Ecosystem: "rust", Name: "fresh", Version: "1.0.1", Meta: nix.PkgMeta{PublishedAt: now.Add(-2 * time.Hour).Unix()}}
+	localPkg := &nix.PkgManifest{ID: "rust/local@0.1.0", Ecosystem: "rust", Name: "local", Version: "0.1.0", Meta: nix.PkgMeta{PublishedAt: 0}}
+
+	// Default 5d policy allows old & local(0) packages
+	if err := enforceMinReleaseAge([]*nix.PkgManifest{oldPkg, localPkg}, manifest.SecurityConfig{}, "", false, now); err != nil {
+		t.Fatalf("expected old + local packages to pass default 5d policy, got: %v", err)
+	}
+	// Default 5d policy blocks 2h-old package
+	if err := enforceMinReleaseAge([]*nix.PkgManifest{oldPkg, youngPkg}, manifest.SecurityConfig{}, "", false, now); err == nil {
+		t.Fatalf("expected 2h-old package to be blocked by default 5d policy")
+	}
+	// Exclusion list allows it
+	if err := enforceMinReleaseAge([]*nix.PkgManifest{youngPkg}, manifest.SecurityConfig{MinReleaseAgeExclude: []string{"rust/fresh"}}, "", false, now); err != nil {
+		t.Fatalf("expected excluded package to pass, got: %v", err)
+	}
+	// --min-age 1h allows 2h-old package
+	if err := enforceMinReleaseAge([]*nix.PkgManifest{youngPkg}, manifest.SecurityConfig{}, "1h", false, now); err != nil {
+		t.Fatalf("expected --min-age 1h to allow 2h-old package, got: %v", err)
+	}
+	// --ignore-min-age bypasses policy
+	if err := enforceMinReleaseAge([]*nix.PkgManifest{youngPkg}, manifest.SecurityConfig{}, "", true, now); err != nil {
+		t.Fatalf("expected --ignore-min-age to bypass policy, got: %v", err)
 	}
 }

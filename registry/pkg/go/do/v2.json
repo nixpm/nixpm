@@ -1,3 +1,3 @@
 {
-  "code.sajari.com/docconv/v2": ["v2.0.0-pre.4","gomod:code.sajari.com/docconv/v2@v2.0.0-pre.4","sha256-QgtptFv0asHETCasxTl3ak2MuqiFcHd+sBJ/y1/UgSg=",["github.com/JalfResi/justext","github.com/advancedlogic/GoOse","github.com/richardlehane/mscfb","github.com/richardlehane/msoleps","golang.org/x/net","google.golang.org/protobuf"]]
+  "code.sajari.com/docconv/v2": ["v2.0.0-pre.4","gomod:code.sajari.com/docconv/v2@v2.0.0-pre.4","sha256-QgtptFv0asHETCasxTl3ak2MuqiFcHd+sBJ/y1/UgSg=",0,["github.com/JalfResi/justext","github.com/advancedlogic/GoOse","github.com/richardlehane/mscfb","github.com/richardlehane/msoleps","golang.org/x/net","google.golang.org/protobuf"]]
 }

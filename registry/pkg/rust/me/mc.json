@@ -1,3 +1,3 @@
 {
-  "memchr": ["2.8.3","crate:memchr@2.8.3","sha256-kFqEpDSFGuLDWFECp8ySxqYSPlo6otrKaXm6UuJVhCo=",[],{"desc":"Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search","features":["alloc","std"],"license":"Unlicense OR MIT"}]
+  "memchr": ["2.8.3","crate:memchr@2.8.3","sha256-kFqEpDSFGuLDWFECp8ySxqYSPlo6otrKaXm6UuJVhCo=",0,[],{"desc":"Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search","features":["alloc","std"],"license":"Unlicense OR MIT"}]
 }

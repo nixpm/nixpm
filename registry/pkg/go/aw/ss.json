@@ -1,4 +1,4 @@
 {
-  "github.com/aws/aws-sdk-go-v2/service/sso": ["v1.39.1","gomod:github.com/aws/aws-sdk-go-v2/service/sso@v1.39.1","sha256-KV2reZBWJHkxUBaHb8fH2+YrRGsb0DERxhW9G+skhUQ=",["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]],
-  "github.com/aws/aws-sdk-go-v2/service/ssooidc": ["v1.44.1","gomod:github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.1","sha256-5mGaj1j2WU8zROziipHPqPy4FO0PJUS0zaIjnlzVcbk=",["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
+  "github.com/aws/aws-sdk-go-v2/service/sso": ["v1.39.1","gomod:github.com/aws/aws-sdk-go-v2/service/sso@v1.39.1","sha256-KV2reZBWJHkxUBaHb8fH2+YrRGsb0DERxhW9G+skhUQ=",0,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]],
+  "github.com/aws/aws-sdk-go-v2/service/ssooidc": ["v1.44.1","gomod:github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.44.1","sha256-5mGaj1j2WU8zROziipHPqPy4FO0PJUS0zaIjnlzVcbk=",0,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
 }

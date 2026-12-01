@@ -6,5 +6,6 @@
   ],
   "schemaVersion": 3,
   "sharding": "two-level-v3",
+  "tupleFormat": "[version,srcSpec,hash,publishedAt,deps?,extra?]",
   "versionSlotSeparator": "@"
 }

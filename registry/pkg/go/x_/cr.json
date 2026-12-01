@@ -1,3 +1,3 @@
 {
-  "golang.org/x/crypto": ["v0.58.0","gomod:golang.org/x/crypto@v0.58.0","sha256-Y4OH2ckJ2VZ314EJcHcVQc59tp5E7AzeuT2zKFD7ymQ=",["golang.org/x/net","golang.org/x/sys"]]
+  "golang.org/x/crypto": ["v0.58.0","gomod:golang.org/x/crypto@v0.58.0","sha256-Y4OH2ckJ2VZ314EJcHcVQc59tp5E7AzeuT2zKFD7ymQ=",0,["golang.org/x/net","golang.org/x/sys"]]
 }

@@ -1,3 +1,3 @@
 {
-  "github.com/mattermost/logr/v2": ["v2.0.26","gomod:github.com/mattermost/logr/v2@v2.0.26","sha256-2YP9tehPAOZptUcX1APQFIrNB0EKtG1zvja0KMi4TLo=",["github.com/francoispqt/gojay","github.com/wiggin77/merror","github.com/wiggin77/srslog"]]
+  "github.com/mattermost/logr/v2": ["v2.0.26","gomod:github.com/mattermost/logr/v2@v2.0.26","sha256-2YP9tehPAOZptUcX1APQFIrNB0EKtG1zvja0KMi4TLo=",0,["github.com/francoispqt/gojay","github.com/wiggin77/merror","github.com/wiggin77/srslog"]]
 }

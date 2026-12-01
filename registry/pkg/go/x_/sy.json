@@ -1,4 +1,4 @@
 {
-  "golang.org/x/sync": ["v0.24.0","gomod:golang.org/x/sync@v0.24.0","sha256-H9UJMd7zzra4wt24bLTr3y/ooOhJeXlTmULNtrm3gdc="],
-  "golang.org/x/sys": ["v0.49.0","gomod:golang.org/x/sys@v0.49.0","sha256-itEUsWuGyqJGZ+CsIm2R1OUpVj1qcZ2LIPvI/0qpgks="]
+  "golang.org/x/sync": ["v0.24.0","gomod:golang.org/x/sync@v0.24.0","sha256-H9UJMd7zzra4wt24bLTr3y/ooOhJeXlTmULNtrm3gdc=",0],
+  "golang.org/x/sys": ["v0.49.0","gomod:golang.org/x/sys@v0.49.0","sha256-itEUsWuGyqJGZ+CsIm2R1OUpVj1qcZ2LIPvI/0qpgks=",0]
 }

@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/nix"
 )
 
@@ -37,10 +38,21 @@ func cmdIngest(args []string) error {
 	libsCSV := fs.String("libs", "", "Optional comma-separated C linker libs for -l (e.g. z,ssl)")
 	recursive := fs.Bool("recursive", false, "Recursively ingest all missing transitive dependencies in topological order")
 	maxDepth := fs.Int("max-depth", 8, "Maximum recursion depth for --recursive")
+	minAgeFlag := fs.String("min-age", "", "Minimum upstream release age before ingestion (default 5d; set 0 to disable)")
+	allowYoung := fs.Bool("allow-young", false, "Override minimum release age check (e.g. for urgent CVE patches)")
+	excludeMinAgeCSV := fs.String("exclude-min-age", "", "Comma-separated package names exempt from --min-age")
 	verify := fs.Bool("verify", true, "Hermetically build and verify nixpm.pkg/v1 ABI via Nix after writing shard")
 	dryRun := fs.Bool("dry-run", false, "Print the generated compact JSON tuple without modifying registry files")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"verify": true, "dry-run": true, "recursive": true})); err != nil {
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"verify": true, "dry-run": true, "recursive": true, "allow-young": true})); err != nil {
 		return err
+	}
+
+	ingestSec := manifest.SecurityConfig{
+		MinReleaseAgeExclude: splitCSV(*excludeMinAgeCSV),
+	}
+	minAgeDur, minAgeLabel, err := ingestSec.EffectiveMinReleaseAge(*minAgeFlag, *allowYoung)
+	if err != nil {
+		return fmt.Errorf("--min-age: %w", err)
 	}
 
 	if fs.NArg() != 1 || (*regDir == "" && !*dryRun) {
@@ -105,6 +117,18 @@ func cmdIngest(args []string) error {
 			pkgName = *customName
 			if res.Ecosystem == "js" && pkgName != res.DefaultName {
 				res.Extra["pkg"] = res.DefaultName
+			}
+		}
+
+		// Enforce minimum release age policy (default 5d) before adopting upstream release!
+		if minAgeDur > 0 && res.PublishedAt > 0 && !ingestSec.IsExcludedFromMinAge(res.Ecosystem, pkgName, res.Version) {
+			pubTime := time.Unix(res.PublishedAt, 0).UTC()
+			age := time.Since(pubTime)
+			if age < minAgeDur {
+				return "", fmt.Errorf(
+					"refusing to ingest %s/%s@%s: published %s ago (%s), younger than minimum release age %s (override with --allow-young or --min-age 0 for urgent CVE patches)",
+					res.Ecosystem, pkgName, res.Version, formatHumanAge(age), pubTime.Format(time.RFC3339), minAgeLabel,
+				)
 			}
 		}
 
@@ -187,10 +211,10 @@ func cmdIngest(args []string) error {
 		}
 
 		// Build compact 1-line JSON tuple: [version, srcSpec, hash, deps?, extra?]
-		tuple := []any{res.Version, res.SrcSpec, res.Hash}
+		tuple := []any{res.Version, res.SrcSpec, res.Hash, res.PublishedAt}
 		if len(deps) > 0 || len(res.Extra) > 0 {
 			if len(deps) == 0 {
-				tuple = append(tuple, nil)
+				tuple = append(tuple, []string{})
 			} else {
 				tuple = append(tuple, deps)
 			}
@@ -271,6 +295,7 @@ type ingestedPkg struct {
 	Version           string
 	SrcSpec           string
 	Hash              string
+	PublishedAt       int64
 	DetectedDeps      []detectedDep
 	DetectedBuildDeps []detectedDep
 	Extra             map[string]any
@@ -318,6 +343,23 @@ func ingestNPM(body string) (*ingestedPkg, error) {
 	name, ver := splitSpecVersion(body)
 	if name == "" {
 		return nil, fmt.Errorf("empty npm package name")
+	}
+	var publishedAt int64
+	if metaBytes, err := httpGetBytes("https://registry.npmjs.org/" + name); err == nil {
+		var meta struct {
+			DistTags map[string]string `json:"dist-tags"`
+			Time     map[string]string `json:"time"`
+		}
+		if err := json.Unmarshal(metaBytes, &meta); err == nil {
+			if ver == "" {
+				ver = meta.DistTags["latest"]
+			}
+			if ts, ok := meta.Time[ver]; ok && ts != "" {
+				if parsed, err := parsePublishedAtValue(ts); err == nil {
+					publishedAt = parsed
+				}
+			}
+		}
 	}
 	if ver == "" {
 		metaBytes, err := httpGetBytes("https://registry.npmjs.org/" + name + "/latest")
@@ -402,6 +444,7 @@ func ingestNPM(body string) (*ingestedPkg, error) {
 		Version:      ver,
 		SrcSpec:      fmt.Sprintf("npm:%s@%s", name, ver),
 		Hash:         hash,
+		PublishedAt:  publishedAt,
 		DetectedDeps: deps,
 		Extra:        extra,
 	}, nil
@@ -427,6 +470,7 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 		return nil, fmt.Errorf("empty Go module path")
 	}
 	escaped := escapeGoModPath(modPath)
+	var publishedAt int64
 	if ver == "" {
 		metaBytes, err := httpGetBytes(fmt.Sprintf("https://proxy.golang.org/%s/@latest", escaped))
 		if err != nil {
@@ -434,11 +478,26 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 		}
 		var meta struct {
 			Version string `json:"Version"`
+			Time    string `json:"Time"`
 		}
 		if err := json.Unmarshal(metaBytes, &meta); err != nil || meta.Version == "" {
 			return nil, fmt.Errorf("could not parse latest version for %s", modPath)
 		}
 		ver = meta.Version
+		if parsed, err := parsePublishedAtValue(meta.Time); err == nil {
+			publishedAt = parsed
+		}
+	} else {
+		if infoBytes, err := httpGetBytes(fmt.Sprintf("https://proxy.golang.org/%s/@v/%s.info", escaped, ver)); err == nil {
+			var info struct {
+				Time string `json:"Time"`
+			}
+			if err := json.Unmarshal(infoBytes, &info); err == nil {
+				if parsed, err := parsePublishedAtValue(info.Time); err == nil {
+					publishedAt = parsed
+				}
+			}
+		}
 	}
 
 	zipURL := fmt.Sprintf("https://proxy.golang.org/%s/@v/%s.zip", escaped, ver)
@@ -474,6 +533,7 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 		Version:      ver,
 		SrcSpec:      fmt.Sprintf("gomod:%s@%s", modPath, ver),
 		Hash:         hash,
+		PublishedAt:  publishedAt,
 		DetectedDeps: deps,
 		Extra:        map[string]any{},
 	}, nil
@@ -523,6 +583,7 @@ func ingestCrate(body string) (*ingestedPkg, error) {
 	}
 
 	var apiDesc string
+	var publishedAt int64
 	if ver == "" {
 		metaBytes, err := httpGetBytes("https://crates.io/api/v1/crates/" + name)
 		if err != nil {
@@ -534,6 +595,10 @@ func ingestCrate(body string) (*ingestedPkg, error) {
 				NewestVersion    string `json:"newest_version"`
 				Description      string `json:"description"`
 			} `json:"crate"`
+			Versions []struct {
+				Num       string `json:"num"`
+				CreatedAt string `json:"created_at"`
+			} `json:"versions"`
 		}
 		if err := json.Unmarshal(metaBytes, &resp); err != nil {
 			return nil, fmt.Errorf("parsing crates.io metadata for %s: %w", name, err)
@@ -546,6 +611,27 @@ func ingestCrate(body string) (*ingestedPkg, error) {
 			return nil, fmt.Errorf("could not resolve version for crate %s", name)
 		}
 		apiDesc = strings.TrimSpace(resp.Crate.Description)
+		for _, v := range resp.Versions {
+			if v.Num == ver {
+				if parsed, err := parsePublishedAtValue(v.CreatedAt); err == nil {
+					publishedAt = parsed
+				}
+				break
+			}
+		}
+	} else {
+		if verBytes, err := httpGetBytes(fmt.Sprintf("https://crates.io/api/v1/crates/%s/%s", name, ver)); err == nil {
+			var vResp struct {
+				Version struct {
+					CreatedAt string `json:"created_at"`
+				} `json:"version"`
+			}
+			if err := json.Unmarshal(verBytes, &vResp); err == nil {
+				if parsed, err := parsePublishedAtValue(vResp.Version.CreatedAt); err == nil {
+					publishedAt = parsed
+				}
+			}
+		}
 	}
 
 	crateURL := fmt.Sprintf("https://static.crates.io/crates/%s/%s-%s.crate", name, name, ver)
@@ -616,6 +702,7 @@ func ingestCrate(body string) (*ingestedPkg, error) {
 		Version:           ver,
 		SrcSpec:           fmt.Sprintf("crate:%s@%s", name, ver),
 		Hash:              hash,
+		PublishedAt:       publishedAt,
 		DetectedDeps:      deps,
 		DetectedBuildDeps: buildDeps,
 		Extra:             extra,

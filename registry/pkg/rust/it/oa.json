@@ -1,3 +1,3 @@
 {
-  "itoa": ["1.0.19","crate:itoa@1.0.19","sha256-qmpxbD0i5OgwIUhxa9Z+hAU2trp/fy/yB45CR7kkEPw=",[],{"desc":"Fast integer primitive to string conversion","license":"MIT OR Apache-2.0"}]
+  "itoa": ["1.0.19","crate:itoa@1.0.19","sha256-qmpxbD0i5OgwIUhxa9Z+hAU2trp/fy/yB45CR7kkEPw=",0,[],{"desc":"Fast integer primitive to string conversion","license":"MIT OR Apache-2.0"}]
 }

@@ -5,10 +5,24 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
+	"time"
 )
 
-const ManifestFilename = "nixpm.toml"
+const (
+	ManifestFilename       = "nixpm.toml"
+	DefaultMinReleaseAge   = 5 * 24 * time.Hour // 5 days cooldown for upstream supply-chain scanners
+	DefaultMinReleaseAgeOp = "5d"
+)
+
+type SecurityConfig struct {
+	// Minimum age an upstream release must have before adoption (default "5d").
+	// Set to "0", "0d", "off", or "false" to disable; supports "5d", "72h", "2w", "1d12h", etc.
+	MinReleaseAge string
+	// Explicit per-package exemptions from min_release_age (e.g. "rust/hexutil", "js/ms@2.1.3", or "hexutil").
+	MinReleaseAgeExclude []string
+}
 
 type ProjectConfig struct {
 	Name    string
@@ -146,6 +160,7 @@ type Manifest struct {
 	Registry   RegistryConfig            // backwards-compatible single [registry] url
 	Registries map[string]string         // named multi-snapshot pins under [registries]
 	Cache      CacheConfig
+	Security   SecurityConfig            // supply-chain policies under [security] (min_release_age default 5d)
 	Deps       map[string][]DepSpec      // ecosystem -> sorted list of DepSpec
 	Overrides  map[string][]OverrideSpec // ecosystem -> sorted list of OverrideSpec
 	Workspace  WorkspaceConfig           // local monorepo submodules/crates/packages
@@ -387,6 +402,10 @@ func ParseManifest(content string) (*Manifest, error) {
 	if cache, ok := doc.Sections["cache"]; ok {
 		m.Cache.Substituters = asStringSlice(cache["substituters"])
 		m.Cache.TrustedPublicKeys = asStringSlice(cache["trusted_public_keys"])
+	}
+	if sec, ok := doc.Sections["security"]; ok {
+		m.Security.MinReleaseAge = asString(sec["min_release_age"])
+		m.Security.MinReleaseAgeExclude = asStringSlice(sec["min_release_age_exclude"])
 	}
 
 	for _, eco := range []string{"js", "go", "rust", "native"} {
@@ -1510,6 +1529,16 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
+	if m.Security.MinReleaseAge != "" || len(m.Security.MinReleaseAgeExclude) > 0 {
+		b.WriteString("\n[security]\n")
+		if m.Security.MinReleaseAge != "" {
+			fmt.Fprintf(&b, "min_release_age = %s\n", formatValue(m.Security.MinReleaseAge))
+		}
+		if len(m.Security.MinReleaseAgeExclude) > 0 {
+			fmt.Fprintf(&b, "min_release_age_exclude = %s\n", formatValue(m.Security.MinReleaseAgeExclude))
+		}
+	}
+
 	for _, eco := range []string{"js", "go", "rust", "native"} {
 		deps := m.Deps[eco]
 		if len(deps) == 0 {
@@ -1874,4 +1903,97 @@ func asStringSlice(v any) []string {
 		return s
 	}
 	return nil
+}
+
+// ParseAgeDuration parses human-readable release-age durations such as:
+// "5d", "2w", "72h", "1d12h", "30m", "0", "0d", "off", "false", or "" (defaults to 5d).
+func ParseAgeDuration(raw string) (time.Duration, error) {
+	s := strings.ToLower(strings.TrimSpace(raw))
+	if s == "" {
+		return DefaultMinReleaseAge, nil
+	}
+	switch s {
+	case "0", "0s", "0m", "0h", "0d", "0w", "off", "none", "false", "disabled":
+		return 0, nil
+	}
+	if strings.HasPrefix(s, "-") {
+		return 0, fmt.Errorf("min_release_age %q cannot be negative", raw)
+	}
+	var total time.Duration
+	rest := s
+	for len(rest) > 0 {
+		i := 0
+		for i < len(rest) && rest[i] >= '0' && rest[i] <= '9' {
+			i++
+		}
+		if i == 0 || i == len(rest) {
+			return 0, fmt.Errorf("invalid duration %q (examples: \"5d\", \"72h\", \"1d12h\", \"0\")", raw)
+		}
+		n, err := strconv.ParseInt(rest[:i], 10, 64)
+		if err != nil || n < 0 {
+			return 0, fmt.Errorf("invalid duration %q", raw)
+		}
+		unitEnd := i
+		for unitEnd < len(rest) && rest[unitEnd] >= 'a' && rest[unitEnd] <= 'z' {
+			unitEnd++
+		}
+		unit := rest[i:unitEnd]
+		var mult time.Duration
+		switch unit {
+		case "s", "sec", "secs":
+			mult = time.Second
+		case "m", "min", "mins":
+			mult = time.Minute
+		case "h", "hr", "hrs":
+			mult = time.Hour
+		case "d", "day", "days":
+			mult = 24 * time.Hour
+		case "w", "wk", "wks", "week", "weeks":
+			mult = 7 * 24 * time.Hour
+		default:
+			return 0, fmt.Errorf("unknown duration unit %q in %q (supported: s, m, h, d, w)", unit, raw)
+		}
+		total += time.Duration(n) * mult
+		rest = rest[unitEnd:]
+	}
+	return total, nil
+}
+
+// EffectiveMinReleaseAge resolves the active minimum release age policy with clear precedence:
+//   1. --ignore-min-age CLI flag (-> 0)
+//   2. --min-age CLI flag
+//   3. [security].min_release_age in nixpm.toml
+//   4. NIXPM_MIN_RELEASE_AGE environment variable
+//   5. Default: 5d (120h)
+func (s SecurityConfig) EffectiveMinReleaseAge(cliOverride string, ignoreFlag bool) (time.Duration, string, error) {
+	if ignoreFlag {
+		return 0, "0 (--ignore-min-age)", nil
+	}
+	if strings.TrimSpace(cliOverride) != "" {
+		d, err := ParseAgeDuration(cliOverride)
+		return d, strings.TrimSpace(cliOverride), err
+	}
+	if strings.TrimSpace(s.MinReleaseAge) != "" {
+		d, err := ParseAgeDuration(s.MinReleaseAge)
+		return d, strings.TrimSpace(s.MinReleaseAge), err
+	}
+	if envVal := strings.TrimSpace(os.Getenv("NIXPM_MIN_RELEASE_AGE")); envVal != "" {
+		d, err := ParseAgeDuration(envVal)
+		return d, envVal, err
+	}
+	return DefaultMinReleaseAge, DefaultMinReleaseAgeOp, nil
+}
+
+// IsExcludedFromMinAge reports whether eco/name@version is explicitly exempted under
+// [security].min_release_age_exclude (matches "eco/name", "eco/name@version", or "name").
+func (s SecurityConfig) IsExcludedFromMinAge(eco, name, version string) bool {
+	full := eco + "/" + name
+	fullVer := full + "@" + version
+	for _, ex := range s.MinReleaseAgeExclude {
+		ex = strings.TrimSpace(ex)
+		if ex == full || ex == fullVer || ex == name || ex == "*" {
+			return true
+		}
+	}
+	return false
 }

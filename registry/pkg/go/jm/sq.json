@@ -1,3 +1,3 @@
 {
-  "github.com/jmoiron/sqlx": ["v1.4.0","gomod:github.com/jmoiron/sqlx@v1.4.0","sha256-6Kgst9hUkByxXsaF2Zh2jtBYXyqEg8sPMAIQvch4kps="]
+  "github.com/jmoiron/sqlx": ["v1.4.0","gomod:github.com/jmoiron/sqlx@v1.4.0","sha256-6Kgst9hUkByxXsaF2Zh2jtBYXyqEg8sPMAIQvch4kps=",0]
 }

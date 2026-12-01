@@ -13,7 +13,9 @@ func cmdAdd(args []string) error {
 	regName := fs.String("registry", "", "Optional named registry pin from [registries]")
 	appFlag := fs.String("app", "", "Target monorepo app under [apps.<name>] (auto-detected from cwd)")
 	noInstall := fs.Bool("no-install", false, "Update nixpm.toml without running install")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"no-install": true})); err != nil {
+	minAge := fs.String("min-age", "", "Override minimum release age policy (default 5d; e.g. 0, 7d, 48h)")
+	ignoreMinAge := fs.Bool("ignore-min-age", false, "Bypass minimum release age cooldown (e.g. for urgent CVE hotfixes)")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"no-install": true, "ignore-min-age": true})); err != nil {
 		return err
 	}
 	if fs.NArg() < 1 {
@@ -64,11 +66,14 @@ func cmdAdd(args []string) error {
 	if *noInstall {
 		return nil
 	}
-	installOpts := InstallOptions{}
-	if targetApp != nil {
-		installOpts.App = targetApp.Name
+	addOpts := InstallOptions{
+		MinAge:       *minAge,
+		IgnoreMinAge: *ignoreMinAge,
 	}
-	return runInstall(dir, installOpts)
+	if targetApp != nil {
+		addOpts.App = targetApp.Name
+	}
+	return runInstall(dir, addOpts)
 }
 
 func cmdRemove(args []string) error {
@@ -124,9 +129,9 @@ func cmdRemove(args []string) error {
 	if *noInstall {
 		return nil
 	}
-	installOpts := InstallOptions{}
+	rmOpts := InstallOptions{}
 	if targetApp != nil {
-		installOpts.App = targetApp.Name
+		rmOpts.App = targetApp.Name
 	}
-	return runInstall(dir, installOpts)
+	return runInstall(dir, rmOpts)
 }

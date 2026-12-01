@@ -227,39 +227,44 @@ func canonicalizeExtra(extra map[string]any) map[string]any {
 	return out
 }
 
-// canonicalizeTuple normalizes a 3..5 element package tuple into its canonical compact form:
-//   - strips trailing empty extra ({} / null) and trailing empty deps ([] / null)
-//   - converts null deps before a non-empty extra into []
-//   - sorts deps and canonicalizes extra while preserving unknown extra keys
+// canonicalizeTuple normalizes a 4..6 element package tuple:
+//   [version, srcSpec, hash, publishedAt, deps?, extra?]
+// - normalizes null publishedAt -> 0 (integer Unix epoch seconds)
+// - strips trailing empty extra ({} / null) and trailing empty deps ([] / null)
+// - converts null deps before a non-empty extra into []
+// - sorts deps and canonicalizes extra while preserving unknown extra keys
 func canonicalizeTuple(raw []any) []any {
-	if len(raw) < 3 {
+	if len(raw) < 4 {
 		return raw
 	}
 	t := make([]any, len(raw))
 	copy(t, raw)
 
-	if len(t) >= 4 {
-		if t[3] == nil {
-			t[3] = []any{}
-		} else {
-			t[3] = canonicalizeDepsList(t[3])
-		}
+	if t[3] == nil {
+		t[3] = int64(0)
 	}
 	if len(t) >= 5 {
 		if t[4] == nil {
-			t = t[:4]
-		} else if extraMap, ok := t[4].(map[string]any); ok {
+			t[4] = []any{}
+		} else {
+			t[4] = canonicalizeDepsList(t[4])
+		}
+	}
+	if len(t) >= 6 {
+		if t[5] == nil {
+			t = t[:5]
+		} else if extraMap, ok := t[5].(map[string]any); ok {
 			canon := canonicalizeExtra(extraMap)
 			if len(canon) == 0 {
-				t = t[:4]
+				t = t[:5]
 			} else {
-				t[4] = canon
+				t[5] = canon
 			}
 		}
 	}
-	if len(t) == 4 {
-		if deps, ok := t[3].([]any); ok && len(deps) == 0 {
-			t = t[:3]
+	if len(t) == 5 {
+		if deps, ok := t[4].([]any); ok && len(deps) == 0 {
+			t = t[:4]
 		}
 	}
 	return t

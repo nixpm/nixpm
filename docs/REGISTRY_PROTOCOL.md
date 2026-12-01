@@ -44,13 +44,13 @@ registry/
 
 ## 2. Standard Compact Tuple Schema (`pkg/<eco>/<d1>/<d2>.json`)
 
-Every standard package is a 3-to-5 element JSON tuple:
+Every standard package is a 4-to-6 element compact JSON tuple:
 
 ```json
 {
-  "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]],
-  "pretty-table": ["1.0.0", "npm:pretty-table@1.0.0", "sha256-...", [["ansi-colors@2", "ansi-colors"]], {"ts": true}],
-  "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}]
+  "slugify": ["1.2.0","crate:slugify@1.2.0","sha256-...",1763640000,["hexutil","strcase"]],
+  "pretty-table": ["1.0.0","npm:pretty-table@1.0.0","sha256-...",1763640000,[["ansi-colors@2","ansi-colors"]],{"ts":true}],
+  "zlib-ffi": ["1.0.0","crate:zlib-ffi@1.0.0","sha256-...",1763640000,[],{"libs":["z"],"native":["zlib"]}]
 }
 ```
 
@@ -63,8 +63,9 @@ Every standard package is a 3-to-5 element JSON tuple:
   - `url:<https://...>` -> `fetchzip`
   - `local:<relpath>` -> self-contained local path under `src/<relpath>`
 - `[2]` `hash`: Content-addressed SRI hash (`sha256-...`)
-- `[3]` `deps` *(optional)*: List of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors@2", "ansi-colors"]`)
-- `[4]` `extra` *(optional)*: Standard metadata including native C libraries, cross-platform rules, and advisories:
+- `[3]` `publishedAt`: Upstream release publish timestamp in Unix epoch seconds (`0` for local fixtures / unknown). Automatically extracted by `nixpm ingest` and enforced against the **5-day default minimum release age** policy (`--min-age`, `[security].min_release_age`, `[security].min_release_age_exclude`, `--ignore-min-age`).
+- `[4]` `deps` *(optional)*: Sorted list of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors@2","ansi-colors"]`)
+- `[5]` `extra` *(optional)*: Extensible object (unknown keys preserved for forward compatibility) including native C libraries, cross-platform rules, and advisories:
   - `native`: list of `nixpkgs` attribute paths (e.g. `["zlib"]`, `["openssl", "sqlite"]`, `["xorg.libX11"]`)
   - `libs`: list of C linker library names for `-l` (e.g. `["z"]`, `["ssl", "crypto"]`)
   - `cgo`: boolean enabling CGO (`CGO_ENABLED=1` + `stdenv.cc` + `CGO_CFLAGS`/`CGO_LDFLAGS`) for Go modules

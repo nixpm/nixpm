@@ -56,6 +56,7 @@ let
         else
           builtins.head (lib.splitString "@" pname);
       packageName = config.packageName or basePname;
+      publishedAtInt = meta.publishedAt or 0;
       deprecatedMsg = meta.deprecated or "";
       insecureList = meta.insecure or [ ];
       safePname = sanitizeDrvName pname;
@@ -286,6 +287,7 @@ let
           --argjson nativeDeps '${nativeDepsJson}' \
           --arg description "${meta.description or ""}" \
           --arg license "${meta.license or ""}" \
+          --argjson publishedAt ${toString publishedAtInt} \
           --arg deprecated "${deprecatedMsg}" \
           --argjson insecure '${builtins.toJSON insecureList}' \
           '{
@@ -313,6 +315,7 @@ let
               description: $description,
               license: $license
             }
+            + (if $publishedAt > 0 then { publishedAt: $publishedAt } else {} end)
             + (if $deprecated != "" then { deprecated: $deprecated } else {} end)
             + (if ($insecure | length) > 0 then { insecure: $insecure } else {} end))
           }' > "$out/nixpm-pkg.json"
@@ -333,6 +336,7 @@ let
         binaries = builtins.attrNames bins;
         description = meta.description or "";
         license = meta.license or "";
+        publishedAt = publishedAtInt;
         deprecated = deprecatedMsg;
         insecure = insecureList;
       };

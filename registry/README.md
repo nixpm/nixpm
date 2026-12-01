@@ -40,13 +40,13 @@ pkg/
 
 ```json
 {
-  "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]],
-  "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}],
-  "ansi-colors@2": ["2.0.0", "npm:ansi-colors@2.0.0", "sha256-..."]
+  "slugify": ["1.2.0","crate:slugify@1.2.0","sha256-...",1763640000,["hexutil","strcase"]],
+  "zlib-ffi": ["1.0.0","crate:zlib-ffi@1.0.0","sha256-...",1763640000,[],{"libs":["z"],"native":["zlib"]}],
+  "ansi-colors@2": ["2.0.0","npm:ansi-colors@2.0.0","sha256-...",1763640000]
 }
 ```
 
-Format: `[version, srcSpec, hash, deps?, extra?]`
+Format: `[version,srcSpec,hash,publishedAt,deps?,extra?]` (where `publishedAt` is Unix epoch seconds, or `0` for local fixtures, enabling the 5-day default minimum release age supply-chain cooldown!)
 
 Supported compact `srcSpec` schemes (expanded purely inside Nix with optional `sourceMirrors` fallback — zero language package managers):
 - `npm:<pkg>@<ver>` — fetches tarball from `registry.npmjs.org` via `pkgs.fetchzip`

@@ -52,6 +52,7 @@ type NativeDepRef struct {
 type PkgMeta struct {
 	Description string   `json:"description,omitempty"`
 	License     string   `json:"license,omitempty"`
+	PublishedAt int64    `json:"publishedAt,omitempty"`
 	Deprecated  string   `json:"deprecated,omitempty"`
 	Insecure    []string `json:"insecure,omitempty"`
 }

@@ -1,3 +1,3 @@
 {
-  "@eslint/plugin-kit": ["0.7.3","npm:@eslint/plugin-kit@0.7.3","sha256-IdGSnxoX7V1bqHpDvfVK2vfB3p4MnfMS2+V63g9U4Ps=",["@eslint/core","levn"]]
+  "@eslint/plugin-kit": ["0.7.3","npm:@eslint/plugin-kit@0.7.3","sha256-IdGSnxoX7V1bqHpDvfVK2vfB3p4MnfMS2+V63g9U4Ps=",0,["@eslint/core","levn"]]
 }

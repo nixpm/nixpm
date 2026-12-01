@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/nix"
@@ -75,6 +76,7 @@ func cmdDoctor(args []string) error {
 
 	// 1. Verify every locked package in scope exists in /nix/store & passes ABI v1 validation
 	advisories := 0
+	var loadedManifests []*nix.PkgManifest
 	for _, pkg := range pkgsToCheck {
 		totalNarBytes += pkg.NarSize
 		pm, err := nix.LoadPkgManifest(pkg.StorePath)
@@ -83,6 +85,7 @@ func cmdDoctor(args []string) error {
 			issues++
 			continue
 		}
+		loadedManifests = append(loadedManifests, pm)
 		artPath := filepath.Join(pkg.StorePath, pm.Artifacts.Lib)
 		if _, err := os.Stat(artPath); err != nil {
 			fmt.Printf("  [FAIL] %s: missing artifact %s\n", pkg.ID, artPath)
@@ -104,6 +107,19 @@ func cmdDoctor(args []string) error {
 		fmt.Printf("  [OK]   Zero deprecation or security advisories\n")
 	} else {
 		fmt.Printf("  [WARN] %d deprecation/security advisory warning(s) reported above\n", advisories)
+	}
+	if minAge, label, err := m.Security.EffectiveMinReleaseAge("", false); err != nil {
+		fmt.Printf("  [FAIL] invalid [security].min_release_age: %v\n", err)
+		issues++
+	} else if minAge > 0 {
+		ageViolations := findMinReleaseAgeViolations(loadedManifests, m.Security, minAge, time.Now())
+		if len(ageViolations) == 0 {
+			fmt.Printf("  [OK]   Minimum release age policy (%s) satisfied\n", label)
+		} else {
+			for _, v := range ageViolations {
+				fmt.Printf("  [WARN] %s published %s ago (< min_release_age %s)\n", v.ID, formatHumanAge(v.Age), label)
+			}
+		}
 	}
 
 	// 2. Verify pinned toolchains for active ecosystems in scope

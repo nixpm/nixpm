@@ -17,14 +17,16 @@ import (
 )
 
 type InstallOptions struct {
-	Frozen   bool
-	Offline  bool
-	WithSrc  bool
-	Cache    string
-	App      string // Optional comma-separated app names (e.g. "web" or "web,api")
-	Affected bool   // Install ONLY apps affected by git diff against Base
-	Base     string // Git base ref for --affected (default HEAD)
-	All      bool   // Force installing all apps even when invoked inside an app subdirectory
+	Frozen       bool
+	Offline      bool
+	WithSrc      bool
+	Cache        string
+	App          string // Optional comma-separated app names (e.g. "web" or "web,api")
+	Affected     bool   // Install ONLY apps affected by git diff against Base
+	Base         string // Git base ref for --affected (default HEAD)
+	All          bool   // Force installing all apps even when invoked inside an app subdirectory
+	MinAge       string // Optional override for [security].min_release_age (default 5d; e.g. "0", "7d", "48h")
+	IgnoreMinAge bool   // Bypass minimum release age policy (equivalent to --min-age 0)
 }
 
 func cmdInstall(args []string) error {
@@ -37,7 +39,9 @@ func cmdInstall(args []string) error {
 	affected := fs.Bool("affected", false, "Install ONLY monorepo apps affected by git changes")
 	base := fs.String("base", "HEAD", "Git base ref for --affected (e.g. origin/main)")
 	all := fs.Bool("all", false, "Install all monorepo apps even when running inside an app subdirectory")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"frozen": true, "offline": true, "with-src": true, "affected": true, "all": true})); err != nil {
+	minAge := fs.String("min-age", "", "Override minimum release age policy (default 5d; e.g. 0, 7d, 48h)")
+	ignoreMinAge := fs.Bool("ignore-min-age", false, "Bypass minimum release age cooldown (e.g. for urgent CVE hotfixes)")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"frozen": true, "offline": true, "with-src": true, "affected": true, "all": true, "ignore-min-age": true})); err != nil {
 		return err
 	}
 
@@ -46,14 +50,16 @@ func cmdInstall(args []string) error {
 		return err
 	}
 	return runInstall(dir, InstallOptions{
-		Frozen:   *frozen,
-		Offline:  *offline,
-		WithSrc:  *withSrc,
-		Cache:    *cache,
-		App:      *app,
-		Affected: *affected,
-		Base:     *base,
-		All:      *all,
+		Frozen:       *frozen,
+		Offline:      *offline,
+		WithSrc:      *withSrc,
+		Cache:        *cache,
+		App:          *app,
+		Affected:     *affected,
+		Base:         *base,
+		All:          *all,
+		MinAge:       *minAge,
+		IgnoreMinAge: *ignoreMinAge,
 	})
 }
 
@@ -270,6 +276,11 @@ func runInstall(projectDir string, opts InstallOptions) error {
 
 	// Verify compiler toolchain ABI consistency across Go & Rust packages (critical for multi-registry picks!)
 	if err := verifyToolchainABI(graph); err != nil {
+		return err
+	}
+
+	// Enforce minimum release age policy (default 5d, overridable via [security] or --min-age/--ignore-min-age)
+	if err := enforceMinReleaseAge(graph.Ordered, m.Security, opts.MinAge, opts.IgnoreMinAge, time.Now()); err != nil {
 		return err
 	}
 

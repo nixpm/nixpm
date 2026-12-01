@@ -1,3 +1,3 @@
 {
-  "glob-parent": ["6.0.2","npm:glob-parent@6.0.2","sha256-vvuqFaFPDyQ16dP8E52w8+seROdq79wwdXAV/g2BLPo=",["is-glob"]]
+  "glob-parent": ["6.0.2","npm:glob-parent@6.0.2","sha256-vvuqFaFPDyQ16dP8E52w8+seROdq79wwdXAV/g2BLPo=",0,["is-glob"]]
 }

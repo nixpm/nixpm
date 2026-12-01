@@ -1,3 +1,3 @@
 {
-  "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url": ["v1.14.8","gomod:github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.8","sha256-+yUa/qsO3D2cA5Hm863qr0e6vg74sAlUMKzz1nR5U10=",["github.com/aws/aws-sdk-go-v2","github.com/aws/smithy-go"]]
+  "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url": ["v1.14.8","gomod:github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.8","sha256-+yUa/qsO3D2cA5Hm863qr0e6vg74sAlUMKzz1nR5U10=",0,["github.com/aws/aws-sdk-go-v2","github.com/aws/smithy-go"]]
 }

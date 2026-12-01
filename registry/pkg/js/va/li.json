@@ -1,3 +1,3 @@
 {
-  "validate": ["1.3.0","local:js/validate","",[],{"desc":"Lightweight runtime TypeScript schema validator (@nixpm/validate)","license":"MIT","pkg":"@nixpm/validate","ts":true}]
+  "validate": ["1.3.0","local:js/validate","",0,[],{"desc":"Lightweight runtime TypeScript schema validator (@nixpm/validate)","license":"MIT","pkg":"@nixpm/validate","ts":true}]
 }

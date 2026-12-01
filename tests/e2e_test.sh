@@ -393,6 +393,8 @@ ING_REG="$TMP/reg-ingest"
 cp -r "$ROOT/registry" "$ING_REG"
 "$NIXPM" ingest --registry "$ING_REG" crate:fnv@1.0.7 --verify | grep -q "Verified ABI nixpm.pkg/v1: rust/fnv@1.0.7"
 grep -q '"fnv"' "$ING_REG/pkg/rust/fn/v_.json"
+# Verify real crates.io publish Unix timestamp was automatically extracted into tuple[3]!
+jq -e '.fnv[3] > 1500000000' "$ING_REG/pkg/rust/fn/v_.json" >/dev/null
 "$NIXPM" registry check --registry "$ING_REG" | grep -q "nixpm registry check: OK"
 pass "Automated upstream package ingestion (nixpm ingest) verified hermetically via Nix"
 
@@ -856,7 +858,7 @@ step "13. Registry v3 (2-level sharding, lazy index, registry check/affected, re
 BAD_REG="$TMP/reg-bad"
 cp -r "$ROOT/registry" "$BAD_REG"
 # Pretty-print a shard & add an unknown forward-compatible extra key -> check must fail on formatting, fmt fixes it & preserves the extra key!
-jq '.slugify[4].futureCompatTag = "v4-ready"' "$BAD_REG/pkg/rust/sl/ug.json" > "$BAD_REG/pkg/rust/sl/ug.json.tmp"
+jq '.slugify[5].futureCompatTag = "v4-ready"' "$BAD_REG/pkg/rust/sl/ug.json" > "$BAD_REG/pkg/rust/sl/ug.json.tmp"
 mv "$BAD_REG/pkg/rust/sl/ug.json.tmp" "$BAD_REG/pkg/rust/sl/ug.json"
 if "$NIXPM" registry fmt --check --registry "$BAD_REG" >/dev/null 2>&1; then
   echo "ERROR: registry fmt --check failed to detect non-compact shard!" >&2
@@ -875,7 +877,7 @@ fi
 "$NIXPM" registry check --registry "$BAD_REG" --fix-index | grep -q "nixpm registry check: OK"
 
 # Inject dangling dep -> must fail check!
-jq '.slugify[3] += ["does-not-exist"]' "$BAD_REG/pkg/rust/sl/ug.json" > "$BAD_REG/pkg/rust/sl/ug.json.tmp"
+jq '.slugify[4] += ["does-not-exist"]' "$BAD_REG/pkg/rust/sl/ug.json" > "$BAD_REG/pkg/rust/sl/ug.json.tmp"
 mv "$BAD_REG/pkg/rust/sl/ug.json.tmp" "$BAD_REG/pkg/rust/sl/ug.json"
 if "$NIXPM" registry check --registry "$BAD_REG" >/dev/null 2>&1; then
   echo "ERROR: registry check failed to detect dangling dependency!" >&2
@@ -913,7 +915,7 @@ grep -q '"debug"' "$REC_REG/index.json"
 # 13d. Security advisories (`deprecated`, `insecure`) & platform-conditional deps (`depsByPlatform`)
 ADV_REG="$TMP/reg-advisory"
 cp -r "$ROOT/registry" "$ADV_REG"
-jq '.strutil[4] = ((.strutil[4] // {}) + {deprecated: "use strutil@2 instead", insecure: ["CVE-2026-9999: demo advisory"], depsByPlatform: {linux: ["hashutil"], darwin: ["hashutil"]}})' \
+jq '.strutil[4] = (.strutil[4] // []) | .strutil[5] = ((.strutil[5] // {}) + {deprecated: "use strutil@2 instead", insecure: ["CVE-2026-9999: demo advisory"], depsByPlatform: {linux: ["hashutil"], darwin: ["hashutil"]}})' \
   "$ADV_REG/pkg/go/st/ru.json" > "$ADV_REG/pkg/go/st/ru.json.tmp"
 mv "$ADV_REG/pkg/go/st/ru.json.tmp" "$ADV_REG/pkg/go/st/ru.json"
 ADV_WORK="$TMP/advisory-app"
@@ -1083,7 +1085,7 @@ FWD_REG="$TMP/reg-forward-v4"
 cp -r "$ROOT/registry" "$FWD_REG"
 jq '.schemaVersion = 4 | .futureRegistryCap = ["sbom", "attestations"]' "$FWD_REG/meta.json" > "$FWD_REG/meta.json.tmp"
 mv "$FWD_REG/meta.json.tmp" "$FWD_REG/meta.json"
-jq '.slugify[4].sbom = {"spdx": "2.3", "verified": true}' "$FWD_REG/pkg/rust/sl/ug.json" > "$FWD_REG/pkg/rust/sl/ug.json.tmp"
+jq '.slugify[5].sbom = {"spdx": "2.3", "verified": true}' "$FWD_REG/pkg/rust/sl/ug.json" > "$FWD_REG/pkg/rust/sl/ug.json.tmp"
 mv "$FWD_REG/pkg/rust/sl/ug.json.tmp" "$FWD_REG/pkg/rust/sl/ug.json"
 "$NIXPM" registry fmt --registry "$FWD_REG"
 "$NIXPM" registry check --registry "$FWD_REG" | grep -q "nixpm registry check: OK"
@@ -1099,6 +1101,44 @@ EOF
   "$NIXPM" doctor | grep -q "Status: HEALTHY"
   "$NIXPM" run | grep -q "fwd-compat::future-extra-fields-"
 )
-pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos & forward compat) passed"
+
+# 13g. Minimum release age policy (default 5d cooldown, overridable via --ignore-min-age, --min-age, or [security])
+AGE_REG="$TMP/reg-min-age"
+cp -r "$ROOT/registry" "$AGE_REG"
+RECENT_TS="$(( $(date +%s) - 3600 ))" # 1 hour ago (< 5d default!)
+jq --argjson ts "$RECENT_TS" '.strutil[3] = $ts' "$AGE_REG/pkg/go/st/ru.json" > "$AGE_REG/pkg/go/st/ru.json.tmp"
+mv "$AGE_REG/pkg/go/st/ru.json.tmp" "$AGE_REG/pkg/go/st/ru.json"
+"$NIXPM" registry fmt --registry "$AGE_REG"
+"$NIXPM" registry check --registry "$AGE_REG" | grep -q "nixpm registry check: OK"
+"$NIXPM" info --registry "path:$AGE_REG" go/strutil | grep -q "Published:"
+
+AGE_APP="$TMP/min-age-consumer"
+mkdir -p "$AGE_APP"
+(
+  cd "$AGE_APP"
+  "$NIXPM" init --name min-age-consumer --registry "path:$AGE_REG" --lang go
+  # Default 5d policy MUST block adopting a 1h-old package!
+  if "$NIXPM" add go/strutil >/dev/null 2>&1; then
+    echo "ERROR: default 5d minimum release age policy failed to block 1h-old go/strutil!" >&2
+    exit 1
+  fi
+  test ! -f nixpm.lock
+
+  # Override via --ignore-min-age for an urgent hotfix
+  "$NIXPM" install --ignore-min-age
+  "$NIXPM" doctor | grep -q "min_release_age 5d"
+
+  # Or override declaratively via [security].min_release_age_exclude in nixpm.toml
+  cat >> nixpm.toml <<'EOF'
+
+[security]
+min_release_age = "5d"
+min_release_age_exclude = ["go/strutil"]
+EOF
+  "$NIXPM" install
+  "$NIXPM" check | grep -q "nixpm check: OK"
+  "$NIXPM" doctor | grep -q "Minimum release age policy (5d) satisfied"
+)
+pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos, forward compat & 5d min-age policy) passed"
 
 printf "\n\033[1;32mALL 13 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

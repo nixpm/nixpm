@@ -1,5 +1,5 @@
 {
-  "github.com/splitio/go-client/v6": ["v6.10.0","gomod:github.com/splitio/go-client/v6@v6.10.0","sha256-kLE7ZlxAW8EsPy5rXncOxcF8ne0zm9scuAwznxveOTM=",["github.com/splitio/go-split-commons/v9","github.com/splitio/go-toolkit/v5"]],
-  "github.com/splitio/go-split-commons/v9": ["v9.1.0","gomod:github.com/splitio/go-split-commons/v9@v9.1.0","sha256-V4dgpe7zqq6NaHsneE3gLtq/fLIbtIl0tmllaSuaORE=",["github.com/bits-and-blooms/bloom/v3","github.com/splitio/go-toolkit/v5","github.com/stretchr/testify","golang.org/x/exp","golang.org/x/sync","gopkg.in/yaml.v3"]],
-  "github.com/splitio/go-toolkit/v5": ["v5.6.0","gomod:github.com/splitio/go-toolkit/v5@v5.6.0","sha256-MzJ0K3rkzwXRVJLfcLtoR0zHj+ZLLxn7djcnDdLYZs8=",["github.com/redis/go-redis/v9"]]
+  "github.com/splitio/go-client/v6": ["v6.10.0","gomod:github.com/splitio/go-client/v6@v6.10.0","sha256-kLE7ZlxAW8EsPy5rXncOxcF8ne0zm9scuAwznxveOTM=",0,["github.com/splitio/go-split-commons/v9","github.com/splitio/go-toolkit/v5"]],
+  "github.com/splitio/go-split-commons/v9": ["v9.1.0","gomod:github.com/splitio/go-split-commons/v9@v9.1.0","sha256-V4dgpe7zqq6NaHsneE3gLtq/fLIbtIl0tmllaSuaORE=",0,["github.com/bits-and-blooms/bloom/v3","github.com/splitio/go-toolkit/v5","github.com/stretchr/testify","golang.org/x/exp","golang.org/x/sync","gopkg.in/yaml.v3"]],
+  "github.com/splitio/go-toolkit/v5": ["v5.6.0","gomod:github.com/splitio/go-toolkit/v5@v5.6.0","sha256-MzJ0K3rkzwXRVJLfcLtoR0zHj+ZLLxn7djcnDdLYZs8=",0,["github.com/redis/go-redis/v9"]]
 }

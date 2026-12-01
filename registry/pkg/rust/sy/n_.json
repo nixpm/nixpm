@@ -1,3 +1,3 @@
 {
-  "syn": ["3.0.10","crate:syn@3.0.10","sha256-97cV14iYaG1AnSg+srFJg4JEVERXYGDoewq+YsM/F3g=",["proc-macro2","quote","unicode-ident"],{"desc":"Parser for Rust source code","features":["clone-impls","default","derive","parsing","printing","proc-macro"],"license":"MIT OR Apache-2.0"}]
+  "syn": ["3.0.10","crate:syn@3.0.10","sha256-97cV14iYaG1AnSg+srFJg4JEVERXYGDoewq+YsM/F3g=",0,["proc-macro2","quote","unicode-ident"],{"desc":"Parser for Rust source code","features":["clone-impls","default","derive","parsing","printing","proc-macro"],"license":"MIT OR Apache-2.0"}]
 }

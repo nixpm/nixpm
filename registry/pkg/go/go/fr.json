@@ -1,3 +1,3 @@
 {
-  "github.com/golang/freetype": ["v0.0.0-20170609003504-e2365dfdc4a0","gomod:github.com/golang/freetype@v0.0.0-20170609003504-e2365dfdc4a0","sha256-vcKuwxPJnHZJkeq/ms+LWg5kTxqaK8u5PT61/uZSLf8=",["golang.org/x/image"]]
+  "github.com/golang/freetype": ["v0.0.0-20170609003504-e2365dfdc4a0","gomod:github.com/golang/freetype@v0.0.0-20170609003504-e2365dfdc4a0","sha256-vcKuwxPJnHZJkeq/ms+LWg5kTxqaK8u5PT61/uZSLf8=",0,["golang.org/x/image"]]
 }

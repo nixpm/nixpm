@@ -1,4 +1,4 @@
 {
-  "github.com/go-resty/resty/v2": ["v2.17.2","gomod:github.com/go-resty/resty/v2@v2.17.2","sha256-gYb+3iHwhfsFUwaYpYkftutc63GaPcOS/nk9m2KBHXA=",["golang.org/x/net"]],
-  "github.com/google/renameio/v2": ["v2.0.2","gomod:github.com/google/renameio/v2@v2.0.2","sha256-sFglk/VzUEV2kdSWo4pR4RasjoBHT/UeNLc56qQUNRI="]
+  "github.com/go-resty/resty/v2": ["v2.17.2","gomod:github.com/go-resty/resty/v2@v2.17.2","sha256-gYb+3iHwhfsFUwaYpYkftutc63GaPcOS/nk9m2KBHXA=",0,["golang.org/x/net"]],
+  "github.com/google/renameio/v2": ["v2.0.2","gomod:github.com/google/renameio/v2@v2.0.2","sha256-sFglk/VzUEV2kdSWo4pR4RasjoBHT/UeNLc56qQUNRI=",0]
 }

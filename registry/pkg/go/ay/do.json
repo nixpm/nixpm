@@ -1,3 +1,3 @@
 {
-  "github.com/aymerick/douceur": ["v0.2.0","gomod:github.com/aymerick/douceur@v0.2.0","sha256-tnytGIAQ+OqSE8vphnQADuuoi3PrIAe10r2J/Bc4v1w=",["github.com/gorilla/css"]]
+  "github.com/aymerick/douceur": ["v0.2.0","gomod:github.com/aymerick/douceur@v0.2.0","sha256-tnytGIAQ+OqSE8vphnQADuuoi3PrIAe10r2J/Bc4v1w=",0,["github.com/gorilla/css"]]
 }
