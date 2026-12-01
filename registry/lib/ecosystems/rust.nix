@@ -1,9 +1,11 @@
-# Minimal Rust Ecosystem Builder (nixpm.pkg/v1)
+# Production Rust Ecosystem Builder (nixpm.pkg/v1)
 #
-# - ZERO Cargo, ZERO crates.io, ZERO build.rs host execution!
+# - ZERO Cargo, ZERO crates.io network access during build!
 # - Invokes `rustc` directly inside the Nix sandbox to produce pre-compiled
 #   `.rlib` + `.rmeta` (or `.so` for `proc-macro` crates) cached in the shared
 #   Nix binary cache.
+# - Runs `build.rs` hermetically inside the Nix sandbox when present (capturing
+#   `cargo:rustc-cfg`, `cargo:rustc-env`, and `$OUT_DIR`).
 # - Uses the Nix store path hash prefix for `-C metadata` and `-C extra-filename`
 #   so multiple versions / diamond dependencies coexist natively in `rustc`.
 # - Propagates native C library dependencies (`nativeDeps` + `config.nativeLibs`)
@@ -14,19 +16,24 @@ let
   inherit (pkgs) lib rustc stdenv jq;
 
   ccPath = "${stdenv.cc}/bin/cc";
+  rustTarget = pkgs.stdenv.hostPlatform.rust.rustcTarget;
 
   # Pure ABI metadata embedded in $out/nixpm-pkg.json (keeps crate Nix closures ~100 KiB
   # instead of dragging in 1+ GiB of rustc/llvm/gcc!)
   pkgToolchainMeta = {
     compiler = "rustc";
     version = rustc.version;
-    abi = pkgs.stdenv.hostPlatform.rust.rustcTarget;
+    abi = rustTarget;
   };
 
   toolchainInfo = pkgToolchainMeta // {
     rustcPath = "${rustc}/bin/rustc";
     linkerPath = ccPath;
   };
+
+  sanitizeDrvName =
+    s:
+    builtins.replaceStrings [ "/" "+" ":" "@" ] [ "-" "-" "-" "-" ] s;
 
   buildPackage =
     {
@@ -43,14 +50,23 @@ let
     let
       crateName = config.crateName or (builtins.replaceStrings [ "-" ] [ "_" ] pname);
       crateType = config.crateType or "rlib"; # "rlib" | "proc-macro"
-      edition = config.edition or "2021";
+      edition = toString (config.edition or "2021");
       entry = config.entry or "src/lib.rs";
       optLevel = toString (config.optLevel or 2);
       features = config.features or [ ];
+      extraCfgs = config.cfg or [ ];
+      runBuildRs = config.runBuildRs or true;
       directNativeLibs = config.nativeLibs or [ ];
       bins = config.bins or [ ];
 
-      # Collect transitive native -l flags from transitive Rust deps
+      safePname = sanitizeDrvName pname;
+      safeVersion = sanitizeDrvName version;
+
+      verParts = lib.splitString "." (builtins.head (lib.splitString "-" (builtins.head (lib.splitString "+" version))));
+      verMajor = if builtins.length verParts >= 1 then builtins.elemAt verParts 0 else "0";
+      verMinor = if builtins.length verParts >= 2 then builtins.elemAt verParts 1 else "0";
+      verPatch = if builtins.length verParts >= 3 then builtins.elemAt verParts 2 else "0";
+
       allNativeLibs = lib.unique (
         directNativeLibs
         ++ lib.concatMap (p: p.passthru.nixpm.nativeLibs or [ ]) transitiveDeps
@@ -76,7 +92,21 @@ let
         }) allNativeDeps
       );
 
-      featureFlags = lib.concatMapStringsSep " " (f: ''--cfg 'feature="${f}"' '') features;
+      featureEnvExports = lib.concatMapStringsSep "\n" (
+        f:
+        let
+          upper = lib.toUpper (builtins.replaceStrings [ "-" "." ] [ "_" "_" ] f);
+        in
+        ''export CARGO_FEATURE_${upper}=1''
+      ) features;
+
+      featureFlagsScript = lib.concatMapStringsSep "\n" (
+        f: ''RUSTC_ARGS+=(--cfg 'feature="${f}"')''
+      ) features;
+
+      extraCfgScript = lib.concatMapStringsSep "\n" (
+        c: ''RUSTC_ARGS+=(--cfg '${c}')''
+      ) extraCfgs;
 
       # Read each direct dependency's compiled artifact from its universal nixpm-pkg.json!
       externArgsScript = lib.concatMapStringsSep "\n" (d:
@@ -117,7 +147,7 @@ let
           --crate-type bin \
           --edition "${edition}" \
           -C "opt-level=${optLevel}" \
-          ${featureFlags} \
+          --cap-lints allow \
           "''${BIN_ARGS[@]}" \
           "${b.entry}" \
           -o "$out/bin/${b.name}"
@@ -133,8 +163,9 @@ let
       );
     in
     pkgs.stdenvNoCC.mkDerivation {
-      pname = "nixpm-rust-${pname}";
-      inherit version src;
+      pname = "nixpm-rust-${safePname}";
+      version = safeVersion;
+      inherit src;
 
       nativeBuildInputs = [ rustc jq ];
       dontConfigure = true;
@@ -144,14 +175,73 @@ let
 
         HASH="$(basename "$out" | cut -c1-8)"
         export NIXPM_CRATE_HASH="$HASH"
+        export OUT_DIR="$TMPDIR/out_dir"
+        mkdir -p "$OUT_DIR" "$TMPDIR/out_lib"
 
-        RUSTC_ARGS=()
+        export CARGO_MANIFEST_DIR="$PWD"
+        export CARGO_PKG_NAME="${pname}"
+        export CARGO_PKG_VERSION="${version}"
+        export CARGO_PKG_VERSION_MAJOR="${verMajor}"
+        export CARGO_PKG_VERSION_MINOR="${verMinor}"
+        export CARGO_PKG_VERSION_PATCH="${verPatch}"
+        export CARGO_PKG_VERSION_PRE=""
+        export CARGO_PKG_DESCRIPTION="${meta.description or ""}"
+        export CARGO_PKG_HOMEPAGE=""
+        export CARGO_PKG_REPOSITORY=""
+        export CARGO_PKG_AUTHORS=""
+        export RUSTC="${rustc}/bin/rustc"
+        export RUSTDOC="${rustc}/bin/rustdoc"
+        export TARGET="${rustTarget}"
+        export HOST="${rustTarget}"
+        export OPT_LEVEL="${optLevel}"
+        export DEBUG="false"
+        export PROFILE="release"
+        export NUM_JOBS="1"
+        export CARGO_CFG_TARGET_OS="linux"
+        export CARGO_CFG_TARGET_ARCH="x86_64"
+        export CARGO_CFG_TARGET_FAMILY="unix"
+        export CARGO_CFG_TARGET_ENV="gnu"
+        export CARGO_CFG_TARGET_VENDOR="unknown"
+        export CARGO_CFG_TARGET_POINTER_WIDTH="64"
+        export CARGO_CFG_TARGET_ENDIAN="little"
+        export CARGO_CFG_TARGET_HAS_ATOMIC="8,16,32,64,ptr"
+        export CARGO_CFG_TARGET_HAS_ATOMIC_PTR="64"
+        export CARGO_CFG_UNIX=""
+        export CARGO_CFG_TARGET_FEATURE="fxsr,sse,sse2"
+        ${featureEnvExports}
+
+        RUSTC_ARGS=(--cap-lints allow)
+        ${featureFlagsScript}
+        ${extraCfgScript}
         ${externArgsScript}
         ${depSearchArgsScript}
         ${nativeSearchArgsScript}
         ${nativeLinkArgsScript}
 
-        mkdir -p "$TMPDIR/out_lib"
+        # Execute build.rs hermetically inside the Nix sandbox when present!
+        ${lib.optionalString runBuildRs ''
+          if [ -f build.rs ]; then
+            ${rustc}/bin/rustc \
+              --crate-name build_script_build \
+              --edition "${edition}" \
+              --cap-lints allow \
+              -C "linker=${ccPath}" \
+              build.rs -o "$TMPDIR/build_script_build"
+            "$TMPDIR/build_script_build" > "$TMPDIR/build_script.out"
+            while IFS= read -r line; do
+              case "$line" in
+                cargo:rustc-cfg=*|cargo::rustc-cfg=*)
+                  cfg_val="''${line#*=}"
+                  RUSTC_ARGS+=(--cfg "$cfg_val")
+                  ;;
+                cargo:rustc-env=*|cargo::rustc-env=*)
+                  env_kv="''${line#*=}"
+                  export "$env_kv"
+                  ;;
+              esac
+            done < "$TMPDIR/build_script.out"
+          fi
+        ''}
 
         ENTRY="${entry}"
         if [ ! -f "$ENTRY" ] && [ -f "lib.rs" ]; then
@@ -171,7 +261,6 @@ let
                 -C "extra-filename=-$HASH" \
                 -C "linker=${ccPath}" \
                 --extern proc_macro \
-                ${featureFlags} \
                 "''${RUSTC_ARGS[@]}" \
                 --out-dir "$TMPDIR/out_lib" \
                 "$ENTRY"
@@ -186,7 +275,6 @@ let
                 -C "metadata=$HASH" \
                 -C "extra-filename=-$HASH" \
                 --emit=metadata,link \
-                ${featureFlags} \
                 "''${RUSTC_ARGS[@]}" \
                 --out-dir "$TMPDIR/out_lib" \
                 "$ENTRY"
@@ -204,7 +292,6 @@ let
 
         cp -r "$TMPDIR/out_lib"/. "$out/lib/"
 
-        # Copy canonical sources for rust-analyzer (rust-project.json) & debugging
         if [ -d src ]; then
           cp -r src/. "$out/src/"
         else
@@ -226,15 +313,8 @@ let
 
         test -f "$out/$ARTIFACT_REL"
 
-        # Rebuild RUSTC_ARGS for optional bin targets
-        RUSTC_ARGS=()
-        ${externArgsScript}
-        ${depSearchArgsScript}
-        ${nativeSearchArgsScript}
-        ${nativeLinkArgsScript}
         ${buildBinsScript}
 
-        # Emit Universal Package ABI v1 manifest ($out/nixpm-pkg.json)
         jq -n \
           --arg schema "nixpm.pkg/v1" \
           --arg id "rust/${pname}@${version}" \
@@ -250,7 +330,7 @@ let
           --arg crateType "${crateType}" \
           --arg edition "${edition}" \
           --arg crateHash "$HASH" \
-          --arg entry "${entry}" \
+          --arg entry "$NIXPM_RUST_ENTRY" \
           --argjson features '${builtins.toJSON features}' \
           --argjson nativeLibDirs '${builtins.toJSON nativeLibDirs}' \
           --argjson nativeLibs '${builtins.toJSON allNativeLibs}' \

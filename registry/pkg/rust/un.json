@@ -1,0 +1,3 @@
+{
+  "unicode-ident": ["1.0.27","crate:unicode-ident@1.0.27","sha256-bRUtw8cGjIVRR6+Nl2d3J3G6eggw0tb2BFN2fEqjQ5o=",[],{"desc":"Determine whether characters have the XID_Start or XID_Continue properties according to Unicode Stan","license":"(MIT OR Apache-2.0) AND Unicode-3.0"}]
+}

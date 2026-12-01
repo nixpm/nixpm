@@ -26,6 +26,10 @@ let
     tscPath = "${typescript}/bin/tsc";
   };
 
+  sanitizeDrvName =
+    s:
+    builtins.replaceStrings [ "/" "@" "+" ":" ] [ "-" "" "-" "-" ] s;
+
   buildPackage =
     {
       pname,
@@ -40,6 +44,8 @@ let
     }:
     let
       packageName = config.packageName or pname;
+      safePname = sanitizeDrvName pname;
+      safeVersion = sanitizeDrvName version;
       moduleType = config.moduleType or "module";
       isTypeScript = config.typescript or false;
       defaultEntry =
@@ -134,8 +140,9 @@ let
       );
     in
     pkgs.stdenvNoCC.mkDerivation {
-      pname = "nixpm-js-${pname}";
-      inherit version src;
+      pname = "nixpm-js-${safePname}";
+      version = safeVersion;
+      inherit src;
 
       nativeBuildInputs = [ jq ] ++ lib.optional isTypeScript typescript;
 
@@ -150,20 +157,19 @@ let
         }
 
         mkdir -p build_lib _src
-        if [ -d src ]; then
-          cp -r src/. _src/
-        else
-          for item in *; do
-            case "$item" in
-              build_lib|_src|dist|node_modules|tsconfig.json|package.nix) ;;
-              *) cp -r "$item" _src/ ;;
-            esac
-          done
-        fi
-
         ${
           if isTypeScript then
             ''
+              if [ -d src ]; then
+                cp -r src/. _src/
+              else
+                for item in *; do
+                  case "$item" in
+                    build_lib|_src|dist|node_modules|tsconfig.json|package.nix) ;;
+                    *) cp -r "$item" _src/ ;;
+                  esac
+                done
+              fi
               link_deps "$PWD/node_modules"
               cat > package.json <<'EOF'
               {"type":"${moduleType}"}
@@ -176,7 +182,28 @@ let
             ''
           else
             ''
-              cp -r _src/. build_lib/
+              if [ -f package.json ]; then
+                # Real npm tarball: preserve full package layout & upstream package.json!
+                for item in * .[!.]* ..?*; do
+                  [ -e "$item" ] || continue
+                  case "$item" in
+                    build_lib|_src|node_modules) ;;
+                    *) cp -r "$item" build_lib/ ;;
+                  esac
+                done
+                cp -r build_lib/. _src/
+              elif [ -d src ]; then
+                cp -r src/. _src/
+                cp -r _src/. build_lib/
+              else
+                for item in *; do
+                  case "$item" in
+                    build_lib|_src|dist|node_modules|tsconfig.json|package.nix) ;;
+                    *) cp -r "$item" _src/ ;;
+                  esac
+                done
+                cp -r _src/. build_lib/
+              fi
             ''
         }
 
@@ -194,10 +221,10 @@ let
         # Pre-compiled runnable JS + .d.ts artifacts
         cp -r build_lib/. "$out/lib/"
 
-        # Minimal generated package.json for Node ESM/CJS & tsc resolution (NO npm)
-        cat > "$out/lib/package.json" <<'EOF'
-        ${generatedPkgJson}
-        EOF
+        # Generate minimal package.json ONLY when upstream package did not ship one
+        if [ ! -f "$out/lib/package.json" ]; then
+          printf '%s\n' ${lib.escapeShellArg generatedPkgJson} > "$out/lib/package.json"
+        fi
 
         # Strict per-package dependency isolation inside /nix/store
         ${lib.optionalString (resolvedDeps != [ ]) ''

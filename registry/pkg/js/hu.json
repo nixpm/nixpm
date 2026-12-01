@@ -1,0 +1,7 @@
+{
+  "@humanfs/core": ["0.19.2","npm:@humanfs/core@0.19.2","sha256-7/Zx7AejIqL46dFMYIwawRITbFyVqxGir1UG3oi2esQ=",["@humanfs/types"]],
+  "@humanfs/node": ["0.16.8","npm:@humanfs/node@0.16.8","sha256-bAka5F+Jy66hWxtgt+rDhC+6PUfHf0DnzlzgxOexcs4=",["@humanfs/core","@humanfs/types","@humanwhocodes/retry"]],
+  "@humanfs/types": ["0.15.0","npm:@humanfs/types@0.15.0","sha256-0Ck2qo6yFEGGyV4SIm1RcjyMXCauWsvkkdhbvE0VeKI="],
+  "@humanwhocodes/module-importer": ["1.0.1","npm:@humanwhocodes/module-importer@1.0.1","sha256-Nb94n00/pTJV4WS5mfDfrZZ8nM1AISYpZdus3DdqhCk="],
+  "@humanwhocodes/retry": ["0.4.3","npm:@humanwhocodes/retry@0.4.3","sha256-eLZYxNsqa3F4Dy3ZyszoXxTJcH8mHyC0Gjx8CJYwFuQ="]
+}

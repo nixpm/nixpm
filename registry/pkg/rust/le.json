@@ -1,0 +1,3 @@
+{
+  "lexopt": ["0.3.2","crate:lexopt@0.3.2","sha256-NX3V0qTK6aMqC1+q9CL9yJUrFcxya2RO6YYqzi+0Vhk=",[],{"edition":"2018","desc":"Minimalist pedantic command line parser","license":"MIT"}]
+}

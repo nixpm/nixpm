@@ -1,0 +1,4 @@
+{
+  "json-schema-traverse": ["0.4.1","npm:json-schema-traverse@0.4.1","sha256-6yxGXpY70Yc8jAAxR3YYhEXUc0SHZ3Peg+laVwXK9nQ="],
+  "json-stable-stringify-without-jsonify": ["1.0.1","npm:json-stable-stringify-without-jsonify@1.0.1","sha256-cxsnkpGiO9yUbm8LuBVJrbV2c3Pflghlra6EO35WgdM="]
+}

@@ -1,0 +1,4 @@
+{
+  "file-entry-cache": ["11.1.5","npm:file-entry-cache@11.1.5","sha256-QQnhjvwLrnr9y9mCSXS0MSerJY+bjed5p9BNVpwsxMs=",["flat-cache"]],
+  "find-up": ["5.0.0","npm:find-up@5.0.0","sha256-WZuEghlt11JSbLWajuil1Gnm7yIUKnq2vCUvT7Xydrg=",["locate-path","path-exists"]]
+}

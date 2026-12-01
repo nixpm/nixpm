@@ -1,0 +1,6 @@
+{
+  "@isaacs/nonrecursive-glob-match": ["1.1.0","npm:@isaacs/nonrecursive-glob-match@1.1.0","sha256-rNXl/UjlErBMG97I5EpOranquziszEeEeRsSQE+t1Nk="],
+  "is-extglob": ["2.1.1","npm:is-extglob@2.1.1","sha256-vY1Bx1tKKhqfbF3itxnDzWl3wA8dMl1GiNL93Bdb+1A="],
+  "is-glob": ["4.0.3","npm:is-glob@4.0.3","sha256-7FIQemaZXYPFuIoAykkbzU8g5B2TlAUoymUpYM0QO9A=",["is-extglob"]],
+  "isexe": ["2.0.0","npm:isexe@2.0.0","sha256-l3Fv+HpHS6H1TqfC1WSGjsGlX08oDHyHdsEu9JQkvhE="]
+}

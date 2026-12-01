@@ -1,4 +1,4 @@
 {
-  "strcase": ["1.0.0", "local:rust/strcase", "", [], {"desc": "Zero-dependency Rust string case conversion crate (v1)", "license": "MIT"}],
-  "strcase_2": ["2.0.0", "local:rust/strcase_2", "", [], {"crate": "strcase", "desc": "Zero-dependency Rust string case conversion crate (v2 major slot)", "license": "MIT"}]
+  "strcase": ["1.0.0","local:rust/strcase","",[],{"desc":"Zero-dependency Rust string case conversion crate (v1)","license":"MIT"}],
+  "strcase_2": ["2.0.0","local:rust/strcase_2","",[],{"crate":"strcase","desc":"Zero-dependency Rust string case conversion crate (v2 major slot)","license":"MIT"}]
 }

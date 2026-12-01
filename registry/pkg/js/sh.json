@@ -1,0 +1,4 @@
+{
+  "shebang-command": ["2.0.0","npm:shebang-command@2.0.0","sha256-hQ8ZmBxEUTBeAoFsrXtJSMXkxZPNJhOEvKatEpvbpaE=",["shebang-regex"]],
+  "shebang-regex": ["3.0.0","npm:shebang-regex@3.0.0","sha256-20gU7k4uzL2AgOQ9iw2L1KH8sC6GaQCZtjyUBY5ayQ0="]
+}

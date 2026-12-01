@@ -1,0 +1,4 @@
+{
+  "debug": ["4.4.3","npm:debug@4.4.3","sha256-YYOx1Qo9w6ZBFPbBSvXY4URys7f5F6a0D6RxzW3i/VM=",["ms"]],
+  "deep-is": ["0.1.4","npm:deep-is@0.1.4","sha256-lCUSf2gkAHrLYjZ2TnOMaZM+uviLCB/UwkWf/dAZ5BE="]
+}

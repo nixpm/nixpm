@@ -1,0 +1,3 @@
+{
+  "ignore": ["0.4.35","crate:ignore@0.4.35","sha256-tNPXyyZHqCrAVQKb4ws79n0FND0qbBnDymeXP0b8SPk=",["crossbeam-deque","globset","log","memchr","regex-automata","same-file","walkdir"],{"edition":"2024","desc":"A fast library for efficiently matching ignore files such as `.gitignore` against file paths.","license":"Unlicense OR MIT"}]
+}

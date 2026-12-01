@@ -48,7 +48,8 @@ let
   shardPrefixFor =
     name:
     let
-      parts = lib.splitString "/" name;
+      cleanName = lib.removePrefix "@" name;
+      parts = lib.splitString "/" cleanName;
       first = builtins.elemAt parts 0;
       keySeg =
         if builtins.length parts >= 2 && lib.hasInfix "." first then
@@ -188,6 +189,8 @@ let
           // (lib.optionalAttrs (extra ? edition) { edition = extra.edition; })
           // (lib.optionalAttrs (extra ? entry) { entry = extra.entry; })
           // (lib.optionalAttrs (extra ? features) { features = extra.features; })
+          // (lib.optionalAttrs (extra ? cfg) { cfg = extra.cfg; })
+          // (lib.optionalAttrs (extra ? build) { runBuildRs = extra.build; })
           // (lib.optionalAttrs (libs != null) { nativeLibs = libs; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
         else

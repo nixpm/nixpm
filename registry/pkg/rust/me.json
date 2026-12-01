@@ -1,0 +1,4 @@
+{
+  "memchr": ["2.8.3","crate:memchr@2.8.3","sha256-kFqEpDSFGuLDWFECp8ySxqYSPlo6otrKaXm6UuJVhCo=",[],{"features":["alloc","std"],"desc":"Provides extremely fast (uses SIMD on x86_64, aarch64 and wasm32) routines for 1, 2 or 3 byte search","license":"Unlicense OR MIT"}],
+  "memmap2": ["0.9.12","crate:memmap2@0.9.12","sha256-1jENdHGvIvbJM+CNTkcOQMLiHDOU2ySC+wPmW2c9k1E=",["libc"],{"desc":"Cross-platform Rust API for memory-mapped file IO","license":"MIT OR Apache-2.0"}]
+}

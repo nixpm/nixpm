@@ -1,3 +1,4 @@
 {
-  "pretty-table": ["1.0.0", "local:js/pretty-table", "", [["ansi-colors_2", "ansi-colors"]], {"ts": true, "desc": "TypeScript ASCII table renderer pre-compiled via Nix (uses ansi-colors v2)", "license": "MIT"}]
+  "prelude-ls": ["1.2.1","npm:prelude-ls@1.2.1","sha256-jC9FXbfy9euuL95bO+VZT03+rR3CqpwVKxBmj5hSYls="],
+  "pretty-table": ["1.0.0","local:js/pretty-table","",[["ansi-colors_2","ansi-colors"]],{"ts":true,"desc":"TypeScript ASCII table renderer pre-compiled via Nix (uses ansi-colors v2)","license":"MIT"}]
 }

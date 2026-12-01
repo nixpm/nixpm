@@ -1,0 +1,3 @@
+{
+  "log": ["0.4.35","crate:log@0.4.35","sha256-pbbvU9h15TfOM5hIeqI3L4yMkaE54KRlz+ViExREY3I=",[],{"desc":"A lightweight logging facade for Rust","license":"MIT OR Apache-2.0"}]
+}

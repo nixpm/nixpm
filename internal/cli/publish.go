@@ -245,6 +245,7 @@ func upsertShardEntry(shardPath, name string, tuple []any) error {
 }
 
 func shardPrefixFor(name string) string {
+	name = strings.TrimPrefix(name, "@")
 	parts := strings.Split(name, "/")
 	keySeg := parts[0]
 	if len(parts) >= 2 && strings.Contains(parts[0], ".") {

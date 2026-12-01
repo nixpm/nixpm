@@ -1,0 +1,3 @@
+{
+  "cross-spawn": ["7.1.2","npm:cross-spawn@7.1.2","sha256-iXOr2M1GOrlEOP+rk5ilpsVEpYczOrjTfYg/fMe0jSw=",["path-key","shebang-command","which"]]
+}

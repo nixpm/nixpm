@@ -1,0 +1,3 @@
+{
+  "scopeguard": ["1.2.0","crate:scopeguard@1.2.0","sha256-1xO+CU6/LFPa/L4ysLG8FKJyCZt29/YaqraoltEsTbc=",[],{"edition":"2018","desc":"A RAII scope guard that will run a given closure when it goes out of scope, even if the code between","license":"MIT OR Apache-2.0"}]
+}

@@ -1,4 +1,4 @@
 {
-  "ansi-colors": ["1.2.0", "local:js/ansi-colors", "", [], {"types": "index.d.ts", "desc": "Zero-dependency ANSI terminal color styling utilities (v1)", "license": "MIT"}],
-  "ansi-colors_2": ["2.0.0", "local:js/ansi-colors_2", "", [], {"pkg": "ansi-colors", "types": "index.d.ts", "desc": "Zero-dependency ANSI terminal color styling utilities (v2 major slot)", "license": "MIT"}]
+  "ansi-colors": ["1.2.0","local:js/ansi-colors","",[],{"types":"index.d.ts","desc":"Zero-dependency ANSI terminal color styling utilities (v1)","license":"MIT"}],
+  "ansi-colors_2": ["2.0.0","local:js/ansi-colors_2","",[],{"pkg":"ansi-colors","types":"index.d.ts","desc":"Zero-dependency ANSI terminal color styling utilities (v2 major slot)","license":"MIT"}]
 }
