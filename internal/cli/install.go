@@ -127,6 +127,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		case "go":
 			addTC("go")
 			addTC("go-stdlib-cache")
+			addTC("go-compile")
 		case "rust":
 			addTC("rustc")
 			addTC("cc")
@@ -200,6 +201,9 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 	if p := tcPaths["go-stdlib-cache"]; p != "" {
 		lockedTC.GoStdlibCache = p
+	}
+	if p := tcPaths["go-compile"]; p != "" {
+		lockedTC.GoCompile = filepath.Join(p, "bin", "nixpm-go-compile")
 	}
 	if p := tcPaths["rustc"]; p != "" {
 		lockedTC.Rustc = filepath.Join(p, "bin", "rustc")
@@ -529,6 +533,7 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 	checkPath(lf.Toolchains.TypeScript)
 	checkPath(lf.Toolchains.Go)
 	checkPath(lf.Toolchains.GoStdlibCache)
+	checkPath(lf.Toolchains.GoCompile)
 	checkPath(lf.Toolchains.Rustc)
 	checkPath(lf.Toolchains.LinkerCC)
 	for _, pkg := range lf.Packages {

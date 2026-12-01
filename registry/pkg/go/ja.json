@@ -1,0 +1,4 @@
+{
+  "github.com/JalfResi/justext": ["v0.0.0-20221106200834-be571e3e3052","gomod:github.com/JalfResi/justext@v0.0.0-20221106200834-be571e3e3052","sha256-pIC/gRwgh+KaxQNQAZDJFNjG3AtBpCXghTLuNCEr2hA=",["github.com/levigross/exp-html"]],
+  "github.com/jaytaylor/html2text": ["v0.0.0-20260303211410-1a4bdc82ecec","gomod:github.com/jaytaylor/html2text@v0.0.0-20260303211410-1a4bdc82ecec","sha256-8QAPXV/sjSKalQTJspYY+335jmD2EXOGkpbOtMx8cn0=",["github.com/olekukonko/tablewriter","github.com/ssor/bom","golang.org/x/net"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/sirupsen/logrus": ["v1.10.2","gomod:github.com/sirupsen/logrus@v1.10.2","sha256-5WcsiChSDVL/4uIp7b0ghmHFZu6uMNLdrqykU+wwpJw=",["golang.org/x/sys"]]
+}

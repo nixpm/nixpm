@@ -1,0 +1,4 @@
+{
+  "github.com/fatih/color": ["v1.19.0","gomod:github.com/fatih/color@v1.19.0","sha256-g+UkgVpPucYoQRWag9N3O+3JeTGJjxREe8xftWaEWAc=",["github.com/mattn/go-colorable","github.com/mattn/go-isatty"]],
+  "github.com/fatih/set": ["v0.2.1","gomod:github.com/fatih/set@v0.2.1","sha256-0nHKzRJDyei9RDUOdOnum5oNfdmv0AZOSgvBcFWEXe4="]
+}

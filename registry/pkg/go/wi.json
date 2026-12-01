@@ -1,0 +1,4 @@
+{
+  "github.com/wiggin77/merror": ["v1.0.5","gomod:github.com/wiggin77/merror@v1.0.5","sha256-fzblDr9mhz9nDrR9IjIEMKkTAoa6/6zhiGYtDDBCaSE="],
+  "github.com/wiggin77/srslog": ["v1.0.1","gomod:github.com/wiggin77/srslog@v1.0.1","sha256-3XOrwkZ2BkntcydE5tklfskEP4JmYkfZZEojdCblA10="]
+}

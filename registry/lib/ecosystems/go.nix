@@ -1,12 +1,11 @@
-# Minimal Go Ecosystem Builder (nixpm.pkg/v1)
+# Production Go Ecosystem Builder (nixpm.pkg/v1)
 #
 # - ZERO `go get`, ZERO `GOPROXY`, ZERO `go.sum`, ZERO `go mod download`.
 # - Pre-builds a single cached Go standard-library archive set (`stdlibCache`)
 #   once per Go toolchain version and caches it in the shared Nix binary cache.
-# - Compiles every Go library directly into a pre-compiled `.a` package archive
-#   via `go tool compile -importcfg` so downstream projects NEVER recompile
-#   dependencies — they compile only their own `.go` files and link directly
-#   against pre-compiled `/nix/store/.../lib/pkg.a` archives!
+# - Compiles multi-package Go modules (with full build tags, `.s` assembly via
+#   `go tool asm`, and `//go:embed` via `-embedcfg`) directly into pre-compiled
+#   `$out/lib/*.a` archives + `$out/lib/importcfg`!
 { pkgs }:
 
 let
@@ -45,7 +44,30 @@ let
     '';
   };
 
-  # Pure ABI metadata embedded in $out/nixpm-pkg.json (keeps library Nix closures ~50 KiB!)
+  # Pure-stdlib Go multi-package compiler helper (built ONCE per Go version!)
+  goCompileHelper = pkgs.stdenvNoCC.mkDerivation {
+    pname = "nixpm-go-compile";
+    version = go.version;
+    dontUnpack = true;
+    dontConfigure = true;
+
+    buildPhase = ''
+      export HOME="$TMPDIR/home"
+      export GOCACHE="$TMPDIR/gocache"
+      export GOPATH="$TMPDIR/gopath"
+      export GOPROXY=off
+      export CGO_ENABLED=0
+      mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/bin"
+      cp ${./go-compile.go} "$TMPDIR/go-compile.go"
+      ${go}/bin/go build -trimpath -o "$out/bin/nixpm-go-compile" "$TMPDIR/go-compile.go"
+    '';
+
+    installPhase = ''
+      test -x "$out/bin/nixpm-go-compile"
+    '';
+  };
+
+  # Pure ABI metadata embedded in $out/nixpm-pkg.json (keeps library Nix closures tiny!)
   pkgToolchainMeta = {
     compiler = "go";
     version = go.version;
@@ -55,7 +77,13 @@ let
   toolchainInfo = pkgToolchainMeta // {
     goPath = "${go}/bin/go";
     stdlibCache = "${stdlibCache}";
+    goCompilePath = "${goCompileHelper}/bin/nixpm-go-compile";
   };
+
+  # Sanitize Go module path for Nix derivation pname (slashes/plus not allowed in store names)
+  sanitizeDrvName =
+    s:
+    builtins.replaceStrings [ "/" "+" ":" "@" ] [ "-" "-" "-" "-" ] s;
 
   buildPackage =
     {
@@ -70,10 +98,19 @@ let
       meta,
     }:
     let
-      importPath = config.importPath or "nixpm.dev/${pname}";
-      packageName = config.packageName or (builtins.replaceStrings [ "-" ] [ "" ] pname);
+      hasDotHost = lib.hasInfix "." (builtins.head (lib.splitString "/" pname));
+      importPath =
+        config.importPath or (if hasDotHost then pname else "nixpm.dev/${pname}");
+      packageName =
+        config.packageName or (builtins.replaceStrings [ "-" "." ] [ "" "" ] (lib.last (lib.splitString "/" pname)));
       srcDir = config.srcDir or ".";
+      srcSubdir = config.srcSubdir or "";
+      onlyPkgs = config.pkgs or [ ];
+      skipPkgs = config.skip or [ ];
       bins = config.bins or [ ];
+
+      safePname = sanitizeDrvName pname;
+      safeVersion = sanitizeDrvName version;
 
       depsMetaJson = builtins.toJSON (
         map (d: {
@@ -93,30 +130,29 @@ let
       );
 
       depImportCfgLines = lib.concatMapStringsSep "\n" (p: ''
-        printf 'packagefile %s=%s/lib/pkg.a\n' "${p.passthru.nixpm.importPath}" "${p}" >> "$TMPDIR/compile.importcfg"
+        if [ -f "${p}/lib/importcfg" ]; then
+          cat "${p}/lib/importcfg" >> "$TMPDIR/compile.importcfg"
+        elif [ -f "${p}/lib/pkg.a" ]; then
+          printf 'packagefile %s=%s/lib/pkg.a\n' "${p.passthru.nixpm.importPath}" "${p}" >> "$TMPDIR/compile.importcfg"
+        fi
       '') transitiveDeps;
 
+      pkgsFlag = lib.optionalString (onlyPkgs != [ ]) ''-pkgs "${lib.concatStringsSep "," onlyPkgs}"'';
+      skipFlag = lib.optionalString (skipPkgs != [ ]) ''-skip "${lib.concatStringsSep "," skipPkgs}"'';
+
       buildBinsScript = lib.concatMapStringsSep "\n" (b: ''
-        mkdir -p "$out/bin" "$TMPDIR/bin_${b.name}"
+        mkdir -p "$out/bin"
         cp "$TMPDIR/compile.importcfg" "$TMPDIR/bin_${b.name}.importcfg"
         chmod u+w "$TMPDIR/bin_${b.name}.importcfg"
-        printf 'packagefile %s=%s/lib/pkg.a\n' "${importPath}" "$out" >> "$TMPDIR/bin_${b.name}.importcfg"
-        mapfile -t bin_files < <(find "${b.dir}" -maxdepth 1 -name '*.go' ! -name '*_test.go' | sort)
-        if [ "''${#bin_files[@]}" -eq 0 ]; then
-          echo "nixpm-go: no .go files found in ${b.dir} for bin ${b.name}" >&2
-          exit 1
-        fi
-        ${go}/bin/go tool compile \
-          -p main \
-          -complete \
-          -pack \
+        cat "$out/lib/importcfg" >> "$TMPDIR/bin_${b.name}.importcfg"
+        ${goCompileHelper}/bin/nixpm-go-compile \
+          -go "${go}/bin/go" \
+          -module "${importPath}" \
+          -src "$WORK_SRC" \
+          -out-lib "$TMPDIR/bin_work_${b.name}" \
           -importcfg "$TMPDIR/bin_${b.name}.importcfg" \
-          -o "$TMPDIR/bin_${b.name}/main.a" \
-          "''${bin_files[@]}"
-        ${go}/bin/go tool link \
-          -importcfg "$TMPDIR/bin_${b.name}.importcfg" \
-          -o "$out/bin/${b.name}" \
-          "$TMPDIR/bin_${b.name}/main.a"
+          -link-main "${b.dir}" \
+          -link-out "$out/bin/${b.name}"
       '') bins;
 
       binsManifestJson = builtins.toJSON (
@@ -129,11 +165,28 @@ let
       );
     in
     pkgs.stdenvNoCC.mkDerivation {
-      pname = "nixpm-go-${pname}";
-      inherit version src;
+      pname = "nixpm-go-${safePname}";
+      version = safeVersion;
+      inherit src;
 
-      nativeBuildInputs = [ go jq ];
+      nativeBuildInputs = [ go jq goCompileHelper ];
       dontConfigure = true;
+
+      # Do not run default unpack on read-only store dirs when srcSubdir exists
+      unpackPhase = ''
+        runHook preUnpack
+        mkdir -p work_src
+        if [ -n "${srcSubdir}" ] && [ -d "${src}/${srcSubdir}" ]; then
+          cp -r "${src}/${srcSubdir}"/. work_src/
+        elif [ -d "${src}/${srcDir}" ]; then
+          cp -r "${src}/${srcDir}"/. work_src/
+        else
+          cp -r "${src}"/. work_src/
+        fi
+        chmod -R u+w work_src
+        export WORK_SRC="$PWD/work_src"
+        runHook postUnpack
+      '';
 
       buildPhase = ''
         runHook preBuild
@@ -143,26 +196,20 @@ let
         export GOPATH="$TMPDIR/gopath"
         export GOPROXY=off
         export CGO_ENABLED=0
-        mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
+        mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/lib" "$out/src" "$out/include"
 
         cp "${stdlibCache}/stdlib.importcfg" "$TMPDIR/compile.importcfg"
         chmod u+w "$TMPDIR/compile.importcfg"
         ${depImportCfgLines}
 
-        mapfile -t go_files < <(find "${srcDir}" -maxdepth 1 -name '*.go' ! -name '*_test.go' | sort)
-        if [ "''${#go_files[@]}" -eq 0 ]; then
-          echo "nixpm-go: no .go source files found in ${srcDir}" >&2
-          exit 1
-        fi
-
-        mkdir -p "$TMPDIR/built"
-        ${go}/bin/go tool compile \
-          -p "${importPath}" \
-          -complete \
-          -pack \
+        ${goCompileHelper}/bin/nixpm-go-compile \
+          -go "${go}/bin/go" \
+          -module "${importPath}" \
+          -src "$WORK_SRC" \
+          -out-lib "$out/lib" \
           -importcfg "$TMPDIR/compile.importcfg" \
-          -o "$TMPDIR/built/pkg.a" \
-          "''${go_files[@]}"
+          ${pkgsFlag} \
+          ${skipFlag}
 
         runHook postBuild
       '';
@@ -170,11 +217,8 @@ let
       installPhase = ''
         runHook preInstall
 
-        mkdir -p "$out/lib" "$out/src" "$out/include"
-        cp "$TMPDIR/built/pkg.a" "$out/lib/pkg.a"
-
         # Copy canonical sources for IDE (gopls) / offline vendor mirror / debugging
-        cp -r "${srcDir}"/. "$out/src/"
+        cp -r "$WORK_SRC"/. "$out/src/"
 
         # Build any declared CLI executables
         ${buildBinsScript}
@@ -188,7 +232,7 @@ let
           --arg version "${version}" \
           --arg storePath "$out" \
           --argjson toolchain '${builtins.toJSON pkgToolchainMeta}' \
-          --arg libArchive "lib/pkg.a" \
+          --arg libImportCfg "lib/importcfg" \
           --argjson binaries '${binsManifestJson}' \
           --arg importPath "${importPath}" \
           --arg packageName "${packageName}" \
@@ -206,8 +250,8 @@ let
             storePath: $storePath,
             toolchain: $toolchain,
             artifacts: {
-              lib: $libArchive,
-              entry: $libArchive,
+              lib: $libImportCfg,
+              entry: $libImportCfg,
               binaries: $binaries
             },
             ecosystemMeta: {
@@ -247,5 +291,5 @@ let
     };
 in
 {
-  inherit buildPackage toolchainInfo stdlibCache;
+  inherit buildPackage toolchainInfo stdlibCache goCompileHelper;
 }

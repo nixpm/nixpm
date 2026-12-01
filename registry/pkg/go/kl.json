@@ -1,0 +1,6 @@
+{
+  "github.com/klauspost/compress": ["v1.20.3","gomod:github.com/klauspost/compress@v1.20.3","sha256-bLa9YUG4x4XoDNyik4hwI+Zo1rJKmMJMYrrJkG8NBVs="],
+  "github.com/klauspost/cpuid/v2": ["v2.4.1","gomod:github.com/klauspost/cpuid/v2@v2.4.1","sha256-o4rSnauCt7+XOtVAmstmolojXgDsKQQpZgzXXTI6S84=",["golang.org/x/sys"]],
+  "github.com/klauspost/crc32": ["v1.3.0","gomod:github.com/klauspost/crc32@v1.3.0","sha256-h7q6rOwZqJc+SYgovA7tGoLjmFyA0LFKo4d6Bvu9jf0=",["golang.org/x/sys"]],
+  "github.com/klauspost/pgzip": ["v1.3.0","gomod:github.com/klauspost/pgzip@v1.3.0","sha256-JIFcM0ieHp1Goe8x8IViMU+8xDYBtcr38ERyYzNixMQ=",["github.com/klauspost/compress"]]
+}

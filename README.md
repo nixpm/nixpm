@@ -31,10 +31,11 @@
 
 | Scenario | Measured Time / Size | Notes |
 |---|---|---|
-| TypeScript app compile (`examples/js-app`) | **49 ms** | Scoped `@nixpm/validate`, diamond `ansi-colors` v1 & v2, zero `npm` |
-| Go app compile + link (`examples/go-app`) | **109 ms** | 5 packages pre-compiled `.a` archives, zero `go get`/`go.mod`/`GOPROXY` |
-| Rust app compile + link (`examples/rust-app`) | **121 ms** | 7 crates incl. diamond deps, pre-compiled proc-macro `.so`, native C `zlib` FFI, zero Cargo |
-| Frozen offline install (`nixpm install --frozen --offline`) | **2 ms** | 11 packages across JS + Go + Rust, 24 symlinks, 0 Nix evals, 0 builds |
+| TypeScript app compile (`examples/js-app`) | **41 ms** | Scoped `@nixpm/validate`, diamond `ansi-colors` v1 & v2, zero `npm` |
+| Go app compile + link (`examples/go-app`) | **88 ms** | Pre-compiled `.a` archives, zero `go get`/`go.mod`/`GOPROXY` |
+| Rust app compile + link (`examples/rust-app`) | **106 ms** | 7 crates incl. diamond deps, pre-compiled proc-macro `.so`, native C `zlib` FFI, zero Cargo |
+| **Real Mattermost Server v12.2.0 (`./cmd/mattermost`)** | **23.5 s (137 MiB binary)** | **187 external Go modules (871 pkgs, 17 `.s` asm modules, 5 `//go:embed` modules) pre-compiled in `/nix/store`, zero `go.mod`/`go.sum`/`GOPROXY`!** |
+| Frozen offline install (`nixpm install --frozen --offline`) | **1–2 ms** | 11 packages across JS + Go + Rust, 24 symlinks, 0 Nix evals, 0 builds |
 | Full Nix closure sizes (`nix path-info -Sh`) | **10.5 KiB** (JS) / **83.5 KiB** (Go) / **81.0 KiB** (Rust) | Tiny pre-compiled library closures (compiler toolchains stay separate!) |
 
 ---

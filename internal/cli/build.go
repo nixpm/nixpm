@@ -126,8 +126,48 @@ func buildGo(dir string, m *manifest.Manifest) error {
 	start := time.Now()
 	nixpmDir := filepath.Join(dir, shim.NixpmDir)
 	goBin := filepath.Join(nixpmDir, "bin", "go")
+	goCompileBin := filepath.Join(nixpmDir, "bin", "nixpm-go-compile")
 	compileCfg := filepath.Join(nixpmDir, "go", "importcfg.compile")
 	linkCfg := filepath.Join(nixpmDir, "go", "importcfg.link")
+
+	outRel := m.Build.Go.Output
+	if outRel == "" {
+		outRel = filepath.Join("bin", m.Project.Name)
+	}
+	outPath := filepath.Join(dir, outRel)
+	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
+		return err
+	}
+
+	objDir := filepath.Join(nixpmDir, "go", "build")
+	if err := os.MkdirAll(objDir, 0o755); err != nil {
+		return err
+	}
+
+	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0")
+
+	// Multi-package Go build via pinned nixpm-go-compile (handles multi-pkg repos, .s asm, //go:embed!)
+	if _, err := os.Stat(goCompileBin); err == nil && m.Build.Go.Module != "" {
+		cmd := exec.Command(goCompileBin,
+			"-go", goBin,
+			"-module", m.Build.Go.Module,
+			"-src", dir,
+			"-out-lib", objDir,
+			"-importcfg", compileCfg,
+			"-link-main", m.Build.Go.Entry,
+			"-link-out", outPath,
+		)
+		cmd.Dir = dir
+		cmd.Env = env
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		if err := cmd.Run(); err != nil {
+			return fmt.Errorf("nixpm-go-compile failed: %w", err)
+		}
+		fmt.Printf("nixpm build [go]: compiled & linked -> %s in %s (0 dependencies recompiled!)\n",
+			outRel, time.Since(start).Round(time.Millisecond))
+		return nil
+	}
 
 	entryPath := filepath.Join(dir, m.Build.Go.Entry)
 	var goFiles []string
@@ -154,22 +194,7 @@ func buildGo(dir string, m *manifest.Manifest) error {
 		return fmt.Errorf("no .go source files found in %s", entryPath)
 	}
 
-	outRel := m.Build.Go.Output
-	if outRel == "" {
-		outRel = filepath.Join("bin", m.Project.Name)
-	}
-	outPath := filepath.Join(dir, outRel)
-	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
-		return err
-	}
-
-	objDir := filepath.Join(nixpmDir, "go", "build")
-	if err := os.MkdirAll(objDir, 0o755); err != nil {
-		return err
-	}
 	mainObj := filepath.Join(objDir, "main.a")
-
-	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0")
 
 	// Step 1: `go tool compile` directly against pre-compiled /nix/store/*.a archives!
 	compileArgs := append([]string{

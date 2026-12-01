@@ -1,0 +1,3 @@
+{
+  "modernc.org/sqlite": ["v1.61.1","gomod:modernc.org/sqlite@v1.61.1","sha256-g5rZZ/KiTPZb+wXq9k4bfO/SSZXXPHNvADMRkK3M+uI=",["golang.org/x/sys","modernc.org/libc"]]
+}

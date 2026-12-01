@@ -1,0 +1,8 @@
+{
+  "github.com/microcosm-cc/bluemonday": ["v1.0.27","gomod:github.com/microcosm-cc/bluemonday@v1.0.27","sha256-AkIBrNXOKIYhlc0KYcRQ5Q2KJq0q008htP7hPtkYuEo=",["github.com/aymerick/douceur","golang.org/x/net"]],
+  "github.com/mikelolasagasti/xz": ["v1.0.1","gomod:github.com/mikelolasagasti/xz@v1.0.1","sha256-Ld82coP81px5+6jok+Zsr2ltU76AVEJk7hIuTewop2I="],
+  "github.com/minio/crc64nvme": ["v1.1.1","gomod:github.com/minio/crc64nvme@v1.1.1","sha256-Ql8o+EyKU/TMuXoftU8XetaDqffylz2D6JtCmEigCd4=",["github.com/klauspost/cpuid/v2"]],
+  "github.com/minio/md5-simd": ["v1.1.2","gomod:github.com/minio/md5-simd@v1.1.2","sha256-T4FTf8r9vHeknn0PB0tc2yINOi9VPc71lur03ZA/PkQ=",["github.com/klauspost/cpuid/v2"]],
+  "github.com/minio/minio-go/v7": ["v7.4.1","gomod:github.com/minio/minio-go/v7@v7.4.1","sha256-MHT6/9W2/5B3LINaJQXD1dKMsCDmdVsKMoRdvQW4PbQ=",["github.com/cespare/xxhash/v2","github.com/dustin/go-humanize","github.com/google/uuid","github.com/klauspost/compress","github.com/klauspost/crc32","github.com/minio/crc64nvme","github.com/minio/md5-simd","github.com/rs/xid","github.com/tinylib/msgp","github.com/zeebo/xxh3","go.yaml.in/yaml/v3","golang.org/x/crypto","golang.org/x/net","gopkg.in/ini.v1"]],
+  "github.com/minio/minlz": ["v1.2.3","gomod:github.com/minio/minlz@v1.2.3","sha256-baCeeux6I/vp1usMNEtB2fDkWeWtGlzFuhooAwaxYgI=",["github.com/klauspost/compress"]]
+}

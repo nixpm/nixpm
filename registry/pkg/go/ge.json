@@ -1,0 +1,4 @@
+{
+  "github.com/getsentry/sentry-go": ["v0.50.0","gomod:github.com/getsentry/sentry-go@v0.50.0","sha256-JW5SEDkEQxSGsQn4FN1aN6cuSjvoCOPnRVOdfZzzcNk=",["golang.org/x/sys","golang.org/x/text"]],
+  "google.golang.org/genproto/googleapis/rpc": ["v0.0.0-20261026165753-2ffab32bce7e","gomod:google.golang.org/genproto/googleapis/rpc@v0.0.0-20261026165753-2ffab32bce7e","sha256-+Jlk56/HeJNgFMMJYzX0d1I6lAe4nc3M4v72gviHTzA=",["google.golang.org/protobuf"]]
+}

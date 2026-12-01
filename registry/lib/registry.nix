@@ -32,6 +32,40 @@ let
 
   mkPkgLib = import ./mkPackage.nix { inherit pkgs ecosystems; };
 
+  # Go module proxy path escaping: uppercase ASCII letter 'A' -> "!a"
+  escapeGoModPath =
+    s:
+    let
+      upper = [ "A" "B" "C" "D" "E" "F" "G" "H" "I" "J" "K" "L" "M" "N" "O" "P" "Q" "R" "S" "T" "U" "V" "W" "X" "Y" "Z" ];
+      escaped = map (c: "!" + lib.toLower c) upper;
+    in
+    builtins.replaceStrings upper escaped s;
+
+  # Compute deterministic 2-char shard prefix:
+  #   - Simple names ("strutil", "slugify") -> first 2 chars ("st", "sl")
+  #   - Domain-prefixed Go paths ("github.com/gorilla/mux", "golang.org/x/crypto",
+  #     "gopkg.in/yaml.v3") -> skip host (and single-char "x" segment), take first 2 chars!
+  shardPrefixFor =
+    name:
+    let
+      parts = lib.splitString "/" name;
+      first = builtins.elemAt parts 0;
+      keySeg =
+        if builtins.length parts >= 2 && lib.hasInfix "." first then
+          let
+            second = builtins.elemAt parts 1;
+          in
+          if builtins.stringLength second < 2 && builtins.length parts >= 3 then
+            builtins.elemAt parts 2
+          else
+            second
+        else
+          first;
+      lower = lib.toLower keySeg;
+      raw2 = builtins.substring 0 2 lower;
+    in
+    builtins.replaceStrings [ "." "-" "_" ] [ "_" "_" "_" ] raw2;
+
   # Expand a compact srcSpec string + SRI hash into a Nix source path/derivation
   resolveSource =
     effectiveSrcRoot: srcSpec: hash:
@@ -39,6 +73,19 @@ let
       srcSpec
     else if lib.hasPrefix "local:" srcSpec then
       effectiveSrcRoot + "/${lib.removePrefix "local:" srcSpec}"
+    else if lib.hasPrefix "gomod:" srcSpec then
+      let
+        body = lib.removePrefix "gomod:" srcSpec;
+        atParts = lib.splitString "@" body;
+        version = lib.last atParts;
+        modPath = lib.concatStringsSep "@" (lib.init atParts);
+        escapedMod = escapeGoModPath modPath;
+      in
+      pkgs.fetchzip {
+        url = "https://proxy.golang.org/${escapedMod}/@v/${version}.zip";
+        stripRoot = false;
+        inherit hash;
+      }
     else if lib.hasPrefix "gh:" srcSpec then
       let
         body = lib.removePrefix "gh:" srcSpec;
@@ -132,6 +179,8 @@ let
         else if eco == "go" then
           (lib.optionalAttrs (extra ? imp) { importPath = extra.imp; })
           // (lib.optionalAttrs (extra ? pkg) { packageName = extra.pkg; })
+          // (lib.optionalAttrs (extra ? pkgs) { pkgs = extra.pkgs; })
+          // (lib.optionalAttrs (extra ? skip) { skip = extra.skip; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
         else if eco == "rust" then
           (lib.optionalAttrs (extra ? crate) { crateName = extra.crate; })
@@ -174,7 +223,7 @@ let
           lib.mapAttrs (
             name: tuple:
             let
-              expectedPrefix = lib.toLower (builtins.substring 0 2 name);
+              expectedPrefix = shardPrefixFor name;
             in
             assert lib.assertMsg (prefix == expectedPrefix)
               "nixpm-registry: package '${eco}/${name}' must live in shard '${expectedPrefix}.json', found '${fname}'";
@@ -265,6 +314,12 @@ let
 
         expanded = expandExtra eco name extra;
 
+        gomodSubdir =
+          if builtins.isString srcSpec && lib.hasPrefix "gomod:" srcSpec then
+            lib.removePrefix "gomod:" srcSpec
+          else
+            "";
+
         baseArgs = {
           pname = name;
           inherit version;
@@ -272,7 +327,9 @@ let
           src = resolveSource spec.srcRoot srcSpec hash;
           deps = normalizeTupleDeps rawDeps;
           nativeDeps = expanded.nativeDeps;
-          config = expanded.config;
+          config =
+            expanded.config
+            // lib.optionalAttrs (gomodSubdir != "") { srcSubdir = gomodSubdir; };
           meta = expanded.meta;
         };
 
@@ -348,6 +405,7 @@ let
     typescript = pkgs.typescript;
     go = pkgs.go;
     go-stdlib-cache = ecosystems.go.stdlibCache;
+    go-compile = ecosystems.go.goCompileHelper;
     rustc = pkgs.rustc;
     cc = pkgs.stdenv.cc;
   };

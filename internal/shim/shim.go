@@ -48,7 +48,8 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 
 	// 1. Symlink every resolved package store path into .nixpm/store/ (zero-copy inspection + GC visibility)
 	for _, pkg := range ctx.Graph.Ordered {
-		linkName := fmt.Sprintf("%s-%s-%s", pkg.Ecosystem, pkg.Name, pkg.Version)
+		safeName := strings.NewReplacer("/", "__", "@", "_").Replace(pkg.Name)
+		linkName := fmt.Sprintf("%s-%s-%s", pkg.Ecosystem, safeName, pkg.Version)
 		target := filepath.Join(nixpmRoot, "store", linkName)
 		if err := os.Symlink(pkg.StorePath, target); err != nil {
 			return nil, fmt.Errorf("symlinking store path %s: %w", pkg.StorePath, err)
@@ -58,11 +59,12 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 
 	// 2. Link pinned toolchain binaries into .nixpm/bin/ so every compiler matches the binary cache ABI!
 	tcBins := map[string]string{
-		"node":  ctx.Lockfile.Toolchains.NodeJS,
-		"tsc":   ctx.Lockfile.Toolchains.TypeScript,
-		"go":    ctx.Lockfile.Toolchains.Go,
-		"rustc": ctx.Lockfile.Toolchains.Rustc,
-		"cc":    ctx.Lockfile.Toolchains.LinkerCC,
+		"node":             ctx.Lockfile.Toolchains.NodeJS,
+		"tsc":              ctx.Lockfile.Toolchains.TypeScript,
+		"go":               ctx.Lockfile.Toolchains.Go,
+		"nixpm-go-compile": ctx.Lockfile.Toolchains.GoCompile,
+		"rustc":            ctx.Lockfile.Toolchains.Rustc,
+		"cc":               ctx.Lockfile.Toolchains.LinkerCC,
 	}
 	for name, binPath := range tcBins {
 		if binPath == "" {

@@ -34,6 +34,7 @@ type LockedToolchains struct {
 	TypeScript    string `json:"typescript,omitempty"`
 	Go            string `json:"go,omitempty"`
 	GoStdlibCache string `json:"goStdlibCache,omitempty"`
+	GoCompile     string `json:"goCompile,omitempty"`
 	Rustc         string `json:"rustc,omitempty"`
 	LinkerCC      string `json:"linkerCC,omitempty"`
 }

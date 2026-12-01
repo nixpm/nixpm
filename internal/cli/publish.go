@@ -125,7 +125,7 @@ func cmdPublish(args []string) error {
 	}
 
 	// Upsert the single compact JSON line into pkg/<eco>/<xx>.json
-	prefix := strings.ToLower((*name)[:2])
+	prefix := shardPrefixFor(*name)
 	shardRel := filepath.Join("pkg", *eco, prefix+".json")
 	shardPath := filepath.Join(absReg, shardRel)
 	if err := upsertShardEntry(shardPath, *name, tuple); err != nil {
@@ -242,6 +242,24 @@ func upsertShardEntry(shardPath, name string, tuple []any) error {
 	}
 	b.WriteString("}\n")
 	return os.WriteFile(shardPath, []byte(b.String()), 0o644)
+}
+
+func shardPrefixFor(name string) string {
+	parts := strings.Split(name, "/")
+	keySeg := parts[0]
+	if len(parts) >= 2 && strings.Contains(parts[0], ".") {
+		if len(parts[1]) < 2 && len(parts) >= 3 {
+			keySeg = parts[2]
+		} else {
+			keySeg = parts[1]
+		}
+	}
+	lower := strings.ToLower(keySeg)
+	if len(lower) > 2 {
+		lower = lower[:2]
+	}
+	repl := strings.NewReplacer(".", "_", "-", "_", "_", "_")
+	return repl.Replace(lower)
 }
 
 func splitCSV(raw string) []string {

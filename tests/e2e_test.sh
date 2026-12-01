@@ -35,11 +35,12 @@ NIXPM="$NIXPM_STORE/bin/nixpm"
 "$NIXPM" --version
 pass "Hermetic Nix build of nixpm succeeded: $NIXPM"
 
-step "2. Universal registry catalog & hermetic build of all 18 packages"
-"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 18 packages"
+step "2. Universal registry catalog & hermetic build of core + Mattermost Go packages"
+"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 205 packages"
 "$NIXPM" info --registry "path:$ROOT/registry" rust/derive-greet | grep -q "proc-macro"
-nix build "path:$ROOT/registry#all" --no-link --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 5
-pass "All 18 JS, Go, and Rust registry packages built hermetically via Nix"
+"$NIXPM" info --registry "path:$ROOT/registry" go/github.com/gorilla/mux | grep -q "v1.8.1"
+nix build "path:$ROOT/registry#all" --no-link --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 10
+pass "All 205 registry packages (incl. 187 Mattermost Go modules) built hermetically via Nix"
 
 step "3. JS/TS example: diamond deps, scoped pkg, TS build, phantom dep blocking, raw node/tsc"
 JS_WORK="$TMP/js-app"

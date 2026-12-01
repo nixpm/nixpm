@@ -1,0 +1,3 @@
+{
+  "github.com/russellhaering/goxmldsig": ["v1.6.1","gomod:github.com/russellhaering/goxmldsig@v1.6.1","sha256-62BUNa6EzGJ0EGV6jIyAwP6YR8vZ01d6Tf0TEF5SOF8=",["github.com/beevik/etree","github.com/jonboulle/clockwork"]]
+}

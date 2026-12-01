@@ -1,0 +1,6 @@
+{
+  "github.com/olekukonko/cat": ["v0.0.0-20250911104152-50322a0618f6","gomod:github.com/olekukonko/cat@v0.0.0-20250911104152-50322a0618f6","sha256-Aqnj2wWPdR/+JlB3312L+cSXKjBILUEsT2EMjt7E+GY="],
+  "github.com/olekukonko/errors": ["v1.3.0","gomod:github.com/olekukonko/errors@v1.3.0","sha256-aR4WCdLCcEyf7ZMbu53AXaLjK9G4AKON+86LiryFg/U="],
+  "github.com/olekukonko/ll": ["v0.1.9","gomod:github.com/olekukonko/ll@v0.1.9","sha256-xIbD/0qp+5bR3ijDpCgXXP7trL7HKSy+UoMDKp7tJAw=",["github.com/cespare/xxhash/v2","github.com/goccy/go-json","github.com/olekukonko/cat"]],
+  "github.com/olekukonko/tablewriter": ["v1.1.5","gomod:github.com/olekukonko/tablewriter@v1.1.5","sha256-oVbPpcKv22xxVLnZmTMV1TjdYZGl4J8NY8G4JKYYP3M=",["github.com/clipperhouse/displaywidth","github.com/clipperhouse/uax29/v2","github.com/fatih/color","github.com/mattn/go-runewidth","github.com/olekukonko/errors","github.com/olekukonko/ll"]]
+}
