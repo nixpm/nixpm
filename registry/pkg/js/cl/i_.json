@@ -1,3 +1,3 @@
 {
-  "cli-banner": ["1.0.0","local:js/cli-banner","",["ansi-colors"],{"types":"index.d.ts","bin":{"nixpm-banner":"cli.mjs"},"desc":"Terminal banner renderer with library API and CLI executable","license":"MIT"}]
+  "cli-banner": ["1.0.0","local:js/cli-banner","",["ansi-colors"],{"bin":{"nixpm-banner":"cli.mjs"},"desc":"Terminal banner renderer with library API and CLI executable","license":"MIT","types":"index.d.ts"}]
 }

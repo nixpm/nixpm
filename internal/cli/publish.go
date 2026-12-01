@@ -7,7 +7,6 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
 
 	"nixpm.dev/nixpm/internal/nix"
@@ -200,50 +199,37 @@ base // {
 }
 
 // upsertShardEntry reads a compact shard JSON file (each package = 1 compact line),
-// updates/inserts `name`, and writes keys back in deterministic sorted order.
+// updates/inserts `name`, and writes canonical compact JSON via formatShardEntries.
 func upsertShardEntry(shardPath, name string, tuple []any) error {
 	if err := os.MkdirAll(filepath.Dir(shardPath), 0o755); err != nil {
 		return err
 	}
-	entries := make(map[string]json.RawMessage)
+	entries := make(map[string]any)
 	if data, err := os.ReadFile(shardPath); err == nil && len(strings.TrimSpace(string(data))) > 0 {
+		if err := checkNoDuplicateJSONKeys(data); err != nil {
+			return fmt.Errorf("parsing existing shard %s: %w", shardPath, err)
+		}
 		if err := json.Unmarshal(data, &entries); err != nil {
 			return fmt.Errorf("parsing existing shard %s: %w", shardPath, err)
 		}
 	}
 
-	encoded, err := json.Marshal(tuple)
+	// Round-trip `tuple` through JSON so typed slices/maps normalize identically to loaded shards.
+	encoded, err := marshalCompactNoEscape(tuple)
 	if err != nil {
 		return err
 	}
-	entries[name] = json.RawMessage(encoded)
-
-	keys := make([]string, 0, len(entries))
-	for k := range entries {
-		keys = append(keys, k)
+	var normalized any
+	if err := json.Unmarshal(encoded, &normalized); err != nil {
+		return err
 	}
-	sort.Strings(keys)
+	entries[name] = normalized
 
-	var b strings.Builder
-	b.WriteString("{\n")
-	for i, k := range keys {
-		keyJSON, _ := json.Marshal(k)
-		// Re-compact existing raw message onto a single line for clean 1-line diffs
-		var compact any
-		valBytes := []byte(entries[k])
-		if err := json.Unmarshal(valBytes, &compact); err == nil {
-			if c, err := json.Marshal(compact); err == nil {
-				valBytes = c
-			}
-		}
-		comma := ","
-		if i == len(keys)-1 {
-			comma = ""
-		}
-		fmt.Fprintf(&b, "  %s: %s%s\n", string(keyJSON), string(valBytes), comma)
+	formatted, err := formatShardEntries(entries)
+	if err != nil {
+		return err
 	}
-	b.WriteString("}\n")
-	return os.WriteFile(shardPath, []byte(b.String()), 0o644)
+	return os.WriteFile(shardPath, formatted, 0o644)
 }
 
 func shardPrefixFor(name string) string {

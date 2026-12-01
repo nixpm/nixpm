@@ -102,7 +102,8 @@ nixpm ingest --registry ./registry --recursive npm:debug@4.4.3
 nixpm ingest --registry ./registry gomod:github.com/gorilla/mux@v1.8.1
 nixpm ingest --registry ./registry --recursive crate:itoa@1.0.19
 
-# Validate registry integrity (v3 schema, 2-level shard placement, dangling deps, cycles, index.json)
+# Format & validate registry integrity (canonical compact 1-line JSON, v3 schema, 2-level shards, 0 dangling deps, 0 cycles)
+nixpm registry fmt --registry ./registry
 nixpm registry check --registry ./registry
 
 # Compute PR-scoped reverse-dependency cone for CI

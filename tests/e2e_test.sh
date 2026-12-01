@@ -849,11 +849,23 @@ pass "All 9 monorepo features passed (split manifests, [workspace.js], ws-cache,
 
 step "13. Registry v3 (2-level sharding, lazy index, registry check/affected, recursive ingest, advisories, platform deps & private nixpm-pkg.toml repos)"
 
-# 13a. Verify registry v3 check passes on real registry and catches corruption
+# 13a. Verify registry v3 fmt --check & check pass on real registry, catch drift/corruption & allow future extra keys
+"$NIXPM" registry fmt --check --registry "$ROOT/registry" | grep -q "nixpm registry fmt --check: OK"
 "$NIXPM" registry check --registry "$ROOT/registry" | grep -q "nixpm registry check: OK"
 
 BAD_REG="$TMP/reg-bad"
 cp -r "$ROOT/registry" "$BAD_REG"
+# Pretty-print a shard & add an unknown forward-compatible extra key -> check must fail on formatting, fmt fixes it & preserves the extra key!
+jq '.slugify[4].futureCompatTag = "v4-ready"' "$BAD_REG/pkg/rust/sl/ug.json" > "$BAD_REG/pkg/rust/sl/ug.json.tmp"
+mv "$BAD_REG/pkg/rust/sl/ug.json.tmp" "$BAD_REG/pkg/rust/sl/ug.json"
+if "$NIXPM" registry fmt --check --registry "$BAD_REG" >/dev/null 2>&1; then
+  echo "ERROR: registry fmt --check failed to detect non-compact shard!" >&2
+  exit 1
+fi
+"$NIXPM" registry fmt --registry "$BAD_REG" | grep -q "formatted"
+grep -q '"futureCompatTag":"v4-ready"' "$BAD_REG/pkg/rust/sl/ug.json"
+"$NIXPM" registry check --registry "$BAD_REG" | grep -q "nixpm registry check: OK"
+
 # Corrupt index.json -> must fail check, then --fix-index repairs it!
 echo '{"js":[],"go":[],"rust":[]}' > "$BAD_REG/index.json"
 if "$NIXPM" registry check --registry "$BAD_REG" >/dev/null 2>&1; then

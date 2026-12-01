@@ -138,7 +138,11 @@ nixpm ingest --registry ./registry --recursive npm:debug@4.4.3
 nixpm ingest --registry ./registry gomod:github.com/gorilla/mux@v1.8.1
 nixpm ingest --registry ./registry --recursive crate:rustversion@1.0.23
 
-# Lint the entire registry (schema v3, 2-level shard placement, SRI hashes, 0 dangling deps, 0 cycles, index.json)
+# Format all shards, meta.json, and index.json into canonical compact 1-line JSON (forward-compatible with unknown extra keys)
+nixpm registry fmt --registry ./registry
+nixpm registry fmt --check --registry ./registry
+
+# Lint the entire registry (schema v3, canonical compact formatting, zero duplicate keys, 2-level shards, SRI hashes, 0 dangling deps, 0 cycles, index.json)
 nixpm registry check --registry ./registry
 
 # Compute PR-scoped reverse-dependency cone (used by registry/.github/workflows/ci.yml)

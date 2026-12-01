@@ -11,11 +11,13 @@ import (
 
 func cmdRegistry(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: nixpm registry <list|add|remove|check|affected> ...")
+		return fmt.Errorf("usage: nixpm registry <list|add|remove|check|fmt|affected> ...")
 	}
 	switch args[0] {
 	case "check":
 		return cmdRegistryCheck(args[1:])
+	case "fmt", "format":
+		return cmdRegistryFmt(args[1:])
 	case "affected":
 		return cmdRegistryAffected(args[1:])
 	}

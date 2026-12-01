@@ -1,5 +1,5 @@
 {
-  "crossbeam-deque": ["0.8.8","crate:crossbeam-deque@0.8.8","sha256-w+8s9szmlXwJVXRyW0kByNff/+gyiRIoH9UuknLim3k=",["crossbeam-epoch","crossbeam-utils"],{"features":["std"],"desc":"Concurrent work-stealing deque","license":"MIT OR Apache-2.0"}],
-  "crossbeam-epoch": ["0.9.21","crate:crossbeam-epoch@0.9.21","sha256-pfgrllPobT/UGtNaBJ0PnsQrSL0yL7GjA8XG/Gx9RPQ=",["crossbeam-utils"],{"features":["alloc","std"],"desc":"Epoch-based garbage collection","license":"MIT OR Apache-2.0"}],
-  "crossbeam-utils": ["0.8.23","crate:crossbeam-utils@0.8.23","sha256-R87IZte4ytUgsJI94VOz8F3mnvh0eZCJmMuKCHqAjG0=",[],{"features":["std"],"desc":"Utilities for concurrent programming","license":"MIT OR Apache-2.0"}]
+  "crossbeam-deque": ["0.8.8","crate:crossbeam-deque@0.8.8","sha256-w+8s9szmlXwJVXRyW0kByNff/+gyiRIoH9UuknLim3k=",["crossbeam-epoch","crossbeam-utils"],{"desc":"Concurrent work-stealing deque","features":["std"],"license":"MIT OR Apache-2.0"}],
+  "crossbeam-epoch": ["0.9.21","crate:crossbeam-epoch@0.9.21","sha256-pfgrllPobT/UGtNaBJ0PnsQrSL0yL7GjA8XG/Gx9RPQ=",["crossbeam-utils"],{"desc":"Epoch-based garbage collection","features":["alloc","std"],"license":"MIT OR Apache-2.0"}],
+  "crossbeam-utils": ["0.8.23","crate:crossbeam-utils@0.8.23","sha256-R87IZte4ytUgsJI94VOz8F3mnvh0eZCJmMuKCHqAjG0=",[],{"desc":"Utilities for concurrent programming","features":["std"],"license":"MIT OR Apache-2.0"}]
 }

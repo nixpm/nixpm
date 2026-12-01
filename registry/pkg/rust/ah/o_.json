@@ -1,3 +1,3 @@
 {
-  "aho-corasick": ["1.1.5","crate:aho-corasick@1.1.5","sha256-kBaZfkaJladqzTZb2Fq3CiKcZ1IA9Yac9lf+PR8ZTrQ=",["memchr"],{"features":["perf-literal","std"],"desc":"Fast multiple substring searching.","license":"Unlicense OR MIT"}]
+  "aho-corasick": ["1.1.5","crate:aho-corasick@1.1.5","sha256-kBaZfkaJladqzTZb2Fq3CiKcZ1IA9Yac9lf+PR8ZTrQ=",["memchr"],{"desc":"Fast multiple substring searching.","features":["perf-literal","std"],"license":"Unlicense OR MIT"}]
 }

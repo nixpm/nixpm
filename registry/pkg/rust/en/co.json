@@ -1,4 +1,4 @@
 {
-  "encoding_rs": ["0.8.44","crate:encoding_rs@0.8.44","sha256-H01y8OIg91/d7s8nAuf7jZ+5OIRsQ/cI3SWkk7f1qeU=",["cfg-if","core_detect","multiversion_no_op","scopeguard","simdutf8"],{"edition":"2024","buildDeps":["rustversion"],"features":["alloc"],"desc":"A Gecko-oriented implementation of the Encoding Standard","license":"(Apache-2.0 OR MIT) AND BSD-3-Clause"}],
-  "encoding_rs_io": ["0.1.8","crate:encoding_rs_io@0.1.8","sha256-cNTkxQFZfKkb7AjuDCWJXVX90cXxsueUgtx+UL5/XHs=",["encoding_rs"],{"edition":"2018","desc":"Streaming transcoding for encoding_rs","license":"MIT OR Apache-2.0"}]
+  "encoding_rs": ["0.8.44","crate:encoding_rs@0.8.44","sha256-H01y8OIg91/d7s8nAuf7jZ+5OIRsQ/cI3SWkk7f1qeU=",["cfg-if","core_detect","multiversion_no_op","scopeguard","simdutf8"],{"buildDeps":["rustversion"],"desc":"A Gecko-oriented implementation of the Encoding Standard","edition":"2024","features":["alloc"],"license":"(Apache-2.0 OR MIT) AND BSD-3-Clause"}],
+  "encoding_rs_io": ["0.1.8","crate:encoding_rs_io@0.1.8","sha256-cNTkxQFZfKkb7AjuDCWJXVX90cXxsueUgtx+UL5/XHs=",["encoding_rs"],{"desc":"Streaming transcoding for encoding_rs","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

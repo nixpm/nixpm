@@ -107,7 +107,7 @@ PROJECT COMMANDS:
   remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync (supports --app)
   apps       List monorepo apps declared under [apps.<name>] and their install status
   affected   Compute monorepo apps affected by git diff (--base, --json)
-  registry   Manage registry pins & validate/lint v3 shards (list | add | remove | check | affected)
+  registry   Manage registry pins & format/lint v3 shards (list | add | remove | fmt | check | affected)
   override   Surgically override a transitive package from another registry, local patch, or --features
   build      Compile local project or --app/--affected targets in parallel (-j) with incremental WS cache
   test       Run native unit tests (node --test, go tool testing.Main, rustc --test) with zero PMs
