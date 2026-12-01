@@ -3,10 +3,14 @@
 
   inputs = {
     nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
+    nix2container = {
+      url = "github:nlewo/nix2container";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { self, nixpkgs }:
+    { self, nixpkgs, nix2container }:
     let
       supportedSystems = [
         "x86_64-linux"
@@ -37,6 +41,10 @@
       toolchains = forAllSystems (system: (loadFor system).toolchains);
 
       toolchainPackages = forAllSystems (system: (loadFor system).toolchainPackages);
+
+      # Pinned nixpkgs & nix2container (for zero-tarball layered OCI images via `nixpm package --oci`)
+      pkgs = nixpkgs.legacyPackages;
+      nix2container = forAllSystems (system: nix2container.packages.${system}.nix2container);
 
       # Flat `packages.<system>` exposure following standard flake conventions:
       #   packages.<system>."js/<name>"

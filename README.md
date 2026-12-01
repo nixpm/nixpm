@@ -124,39 +124,44 @@ nixpm override rust/hexutil --path ./patches/hexutil
 nixpm override --remove rust/hexutil
 ```
 
-Monorepo workspaces & multi-app scoping work natively in `nixpm.toml` with zero `go.work` or `Cargo.toml` — each app downloads, shims, and builds **only** its own dependencies, toolchain, and workspace subset:
+Monorepo workspaces, split manifests, affected analysis, native testing, tasks, CI checks, and `nix2container` OCI packaging work natively in `nixpm.toml` with zero `go.work`, `Cargo.toml`, or `npm` workspaces:
 ```toml
+[project]
+name = "acme-monorepo"
+version = "0.1.0"
+include = ["apps/*/nixpm.toml", "services/*/nixpm.toml"]   # split per-app manifests (zero merge conflicts!)
+
+[workspace.js]
+"@acme/types" = { path = "packages/types", typescript = true }
+"@acme/ui"    = { path = "packages/ui", typescript = true, deps = ["@acme/types"], external = ["logfmt"] }
+
 [workspace.go]
 "github.com/myorg/repo/public" = { path = "public", external = ["strutil"] }
 
 [workspace.rust]
 my_core = { path = "crates/core", external = ["hexutil"] }
-
-[apps.web]
-dir = "apps/web"
-entry = "src/index.ts"
-typescript = true
-[apps.web.deps.js]
-logfmt = "*"
-
-[apps.api]
-dir = "services/api"
-module = "github.com/myorg/repo/api"
-entry = "cmd/api"
-workspace = ["github.com/myorg/repo/public"]
-[apps.api.deps.go]
-jsonfmt = "*"
 ```
 ```bash
-# Install & build ONLY `web` (skips Go/Rust toolchains & other apps completely!)
-nixpm install --app web && nixpm build --app web
+# Install, build, and test ONLY `web` (skips Go/Rust toolchains & other apps completely!)
+nixpm install --app web && nixpm build --app web && nixpm test --app web
 
-# Or cd into an app directory — nixpm auto-detects the app!
-cd services/api && nixpm install && nixpm run
+# Or cd into an app directory — nixpm walks up past child manifests and auto-detects the app!
+cd services/api && nixpm install && nixpm test && nixpm run
 
-# CI job using the committed root nixpm.lock: pulls ONLY `web`'s locked store paths!
-nixpm install --frozen --offline --app web --cache file:///srv/nixpm-cache
-nixpm apps
+# Git-diff affected analysis & parallel execution (-j) for CI
+nixpm affected --base origin/main --json
+nixpm install --affected --base origin/main
+nixpm build --affected -j 4
+nixpm test --affected -j 4
+nixpm task lint --affected -j 4
+
+# CI lockfile & workspace graph linting
+nixpm check
+
+# Hermetic /nix/store runtime package & layered nix2container OCI image (zero intermediate tarball!)
+nixpm package --app api --out-link ./result-api
+nixpm package --app api --oci --image-name acme/api --tag v1 --oci-archive ./api.oci.tar
+nixpm package --app api --oci --load-docker
 ```
 
 ---

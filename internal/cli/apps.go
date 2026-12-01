@@ -66,6 +66,25 @@ func resolveTargetApps(m *manifest.Manifest, projectDir string, appFlag string, 
 	return all, false, nil
 }
 
+// resolveTargetAppsWithAffected extends resolveTargetApps with `--affected` git-diff scoping.
+func resolveTargetAppsWithAffected(m *manifest.Manifest, projectDir, appFlag string, affectedFlag bool, baseRef string, allFlag bool) ([]*manifest.AppConfig, bool, error) {
+	if affectedFlag {
+		if !m.HasApps() {
+			return nil, false, fmt.Errorf("--affected requires [apps.<name>] sections in %s", manifest.ManifestFilename)
+		}
+		if baseRef == "" {
+			baseRef = "HEAD"
+		}
+		changed, err := detectChangedFiles(projectDir, baseRef, true)
+		if err != nil {
+			return nil, false, err
+		}
+		apps, _ := computeAffectedApps(m, changed)
+		return apps, len(apps) < len(m.Apps), nil
+	}
+	return resolveTargetApps(m, projectDir, appFlag, allFlag)
+}
+
 // resolveSingleApp resolves a single app for commands that target exactly one app (run, env, exec, add, remove).
 // Returns (nil, nil) if the project has no [apps.*] and no --app was requested.
 func resolveSingleApp(m *manifest.Manifest, projectDir string, appFlag string, requireIfMulti bool) (*manifest.AppConfig, error) {

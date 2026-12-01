@@ -58,6 +58,16 @@ func Run(args []string) int {
 		err = cmdRegistry(rest)
 	case "apps":
 		err = cmdApps(rest)
+	case "affected":
+		err = cmdAffected(rest)
+	case "test":
+		err = cmdTest(rest)
+	case "task":
+		err = cmdTask(rest)
+	case "check":
+		err = cmdCheck(rest)
+	case "package":
+		err = cmdPackage(rest)
 	case "override":
 		err = cmdOverride(rest)
 	case "publish":
@@ -91,15 +101,20 @@ USAGE:
 
 PROJECT COMMANDS:
   init       Scaffold a new nixpm.toml manifest
-  install    Resolve deps from registry, fetch from binary cache, assemble shims (supports --app)
+  install    Resolve deps from registry, fetch from binary cache, assemble shims (--app, --affected)
   update     Re-resolve against the latest registry snapshot and show package diffs
   add        Add a dependency (<eco>/<pkg>) to nixpm.toml and install (supports --app)
   remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync (supports --app)
   apps       List monorepo apps declared under [apps.<name>] and their install status
+  affected   Compute monorepo apps affected by git diff (--base, --json)
   registry   Manage named multi-snapshot registry pins (list | add | remove)
   override   Surgically override a transitive package from another registry, local patch, or --features
-  build      Compile local project or --app targets directly with pinned compilers
+  build      Compile local project or --app/--affected targets in parallel (-j) with incremental WS cache
+  test       Run native unit tests (node --test, go tool testing.Main, rustc --test) with zero PMs
+  task       Run named tasks under [tasks] or [apps.<name>.tasks] (--app, --affected, -j)
   run        Build & execute a project or --app target (or installed --bin)
+  check      Validate manifests, workspace graphs, entry paths, and nixpm.lock drift for CI
+  package    Build a hermetic /nix/store runtime derivation or nix2container OCI image (--oci)
   env        Print shell exports for pinned toolchains & shims (eval "$(nixpm env [--app <name>])")
   exec       Run a command inside the nixpm toolchain + shim environment (supports --app)
 
@@ -118,19 +133,31 @@ Run 'nixpm <command> --help' for details on any command.
 `)
 }
 
-// findProjectDir finds the nearest directory containing nixpm.toml (starting at cwd).
+// findProjectDir finds the nearest root directory containing a root nixpm.toml
+// (skipping split child `[app]` manifests inside monorepo subdirectories so running
+// commands inside `apps/web/` resolves the monorepo root and auto-detects the app!).
 func findProjectDir() (string, error) {
 	cwd, err := os.Getwd()
 	if err != nil {
 		return "", err
 	}
 	dir := cwd
+	var fallbackChildDir string
 	for {
-		if _, err := os.Stat(filepath.Join(dir, manifest.ManifestFilename)); err == nil {
-			return dir, nil
+		cand := filepath.Join(dir, manifest.ManifestFilename)
+		if _, err := os.Stat(cand); err == nil {
+			if !manifest.IsChildAppManifest(cand) {
+				return dir, nil
+			}
+			if fallbackChildDir == "" {
+				fallbackChildDir = dir
+			}
 		}
 		parent := filepath.Dir(dir)
 		if parent == dir {
+			if fallbackChildDir != "" {
+				return fallbackChildDir, nil
+			}
 			return "", fmt.Errorf("no %s found in %s or any parent directory (run 'nixpm init')", manifest.ManifestFilename, cwd)
 		}
 		dir = parent

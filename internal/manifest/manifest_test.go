@@ -381,3 +381,99 @@ slugify = "*"
 		t.Fatalf("unexpected reloaded apps: %+v", reloaded.Apps)
 	}
 }
+
+func TestSplitIncludeManifestsJSWorkspaceAndTasks(t *testing.T) {
+	root := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(root, "apps", "web"), 0o755)
+	_ = os.MkdirAll(filepath.Join(root, "services", "api"), 0o755)
+
+	rootToml := `
+[project]
+name = "split-mono"
+version = "0.1.0"
+include = ["apps/*/nixpm.toml", "services/*/nixpm.toml"]
+
+[registry]
+url = "path:./registry"
+
+[workspace.js]
+"@acme/types" = { path = "packages/types", typescript = true }
+"@acme/ui" = { path = "packages/ui", typescript = true, deps = ["@acme/types"], external = ["logfmt"] }
+
+[tasks]
+hello = "echo hi"
+`
+	webToml := `
+[app]
+name = "web"
+entry = "src/index.ts"
+typescript = true
+workspace = ["@acme/ui"]
+
+[deps.js]
+validate = "*"
+
+[tasks]
+lint = "echo lint-web"
+`
+	apiToml := `
+[app]
+module = "example.com/split/api"
+entry = "cmd/api"
+
+[deps.go]
+logger = "*"
+`
+	_ = os.WriteFile(filepath.Join(root, "nixpm.toml"), []byte(rootToml), 0o644)
+	_ = os.WriteFile(filepath.Join(root, "apps", "web", "nixpm.toml"), []byte(webToml), 0o644)
+	_ = os.WriteFile(filepath.Join(root, "services", "api", "nixpm.toml"), []byte(apiToml), 0o644)
+
+	if !IsChildAppManifest(filepath.Join(root, "apps", "web", "nixpm.toml")) {
+		t.Fatalf("expected apps/web/nixpm.toml to be detected as child app manifest")
+	}
+	if IsChildAppManifest(filepath.Join(root, "nixpm.toml")) {
+		t.Fatalf("root nixpm.toml must NOT be detected as child app manifest")
+	}
+
+	m, err := Load(root)
+	if err != nil {
+		t.Fatalf("Load split monorepo failed: %v", err)
+	}
+	if len(m.Apps) != 2 {
+		t.Fatalf("expected 2 included apps, got %+v", m.Apps)
+	}
+	web, ok := m.GetApp("web")
+	if !ok || web.Dir != "apps/web" || web.SourceFile != "apps/web/nixpm.toml" || web.Tasks["lint"] != "echo lint-web" {
+		t.Fatalf("unexpected web app: %+v", web)
+	}
+	api, ok := m.GetApp("api")
+	if !ok || api.Dir != "services/api" || api.Lang != "go" {
+		t.Fatalf("unexpected api app (name defaulted from dir): %+v", api)
+	}
+
+	// Verify [workspace.js] transitive pruning + external dep propagation
+	jws, err := m.JSWorkspaceForApp(web)
+	if err != nil || len(jws) != 2 {
+		t.Fatalf("expected 2 pruned JS workspace pkgs for web, got %+v, err=%v", jws, err)
+	}
+	webDeps, err := m.EffectiveDepsForApp(web)
+	if err != nil || len(webDeps["js"]) != 2 {
+		t.Fatalf("expected 2 effective JS deps (validate + logfmt from @acme/ui), got %+v, err=%v", webDeps, err)
+	}
+
+	// Mutating child app & Save must write back to apps/web/nixpm.toml without inlining into root!
+	if err := m.AddAppDepWithRegistry("web", "js", "cli-banner", "cli-banner", "", ""); err != nil {
+		t.Fatalf("AddAppDep failed: %v", err)
+	}
+	if err := m.Save(root); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	rootBytes, _ := os.ReadFile(filepath.Join(root, "nixpm.toml"))
+	if strings.Contains(string(rootBytes), "[apps.web]") {
+		t.Fatalf("root nixpm.toml should not inline included child app:\n%s", string(rootBytes))
+	}
+	childBytes, _ := os.ReadFile(filepath.Join(root, "apps", "web", "nixpm.toml"))
+	if !strings.Contains(string(childBytes), "cli-banner") {
+		t.Fatalf("child apps/web/nixpm.toml missing added dep:\n%s", string(childBytes))
+	}
+}

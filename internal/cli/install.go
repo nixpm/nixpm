@@ -17,12 +17,14 @@ import (
 )
 
 type InstallOptions struct {
-	Frozen  bool
-	Offline bool
-	WithSrc bool
-	Cache   string
-	App     string // Optional comma-separated app names (e.g. "web" or "web,api")
-	All     bool   // Force installing all apps even when invoked inside an app subdirectory
+	Frozen   bool
+	Offline  bool
+	WithSrc  bool
+	Cache    string
+	App      string // Optional comma-separated app names (e.g. "web" or "web,api")
+	Affected bool   // Install ONLY apps affected by git diff against Base
+	Base     string // Git base ref for --affected (default HEAD)
+	All      bool   // Force installing all apps even when invoked inside an app subdirectory
 }
 
 func cmdInstall(args []string) error {
@@ -32,8 +34,10 @@ func cmdInstall(args []string) error {
 	withSrc := fs.Bool("with-src", false, "Also realize separate $src outputs for IDE navigation (gopls/rust-analyzer) and vendor mirrors")
 	cache := fs.String("cache", "", "Additional binary cache substituter URI (e.g. file:///tmp/nixpm-cache)")
 	app := fs.String("app", "", "Install ONLY the specified monorepo app(s), comma-separated (skips unrelated apps & toolchains)")
+	affected := fs.Bool("affected", false, "Install ONLY monorepo apps affected by git changes")
+	base := fs.String("base", "HEAD", "Git base ref for --affected (e.g. origin/main)")
 	all := fs.Bool("all", false, "Install all monorepo apps even when running inside an app subdirectory")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"frozen": true, "offline": true, "with-src": true, "all": true})); err != nil {
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"frozen": true, "offline": true, "with-src": true, "affected": true, "all": true})); err != nil {
 		return err
 	}
 
@@ -42,12 +46,14 @@ func cmdInstall(args []string) error {
 		return err
 	}
 	return runInstall(dir, InstallOptions{
-		Frozen:  *frozen,
-		Offline: *offline,
-		WithSrc: *withSrc,
-		Cache:   *cache,
-		App:     *app,
-		All:     *all,
+		Frozen:   *frozen,
+		Offline:  *offline,
+		WithSrc:  *withSrc,
+		Cache:    *cache,
+		App:      *app,
+		Affected: *affected,
+		Base:     *base,
+		All:      *all,
 	})
 }
 
@@ -73,9 +79,13 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	runner.Offline = opts.Offline
 
 	// Check if this is a multi-app monorepo (`[apps.<name>]`)
-	targetApps, isScopedApps, err := resolveTargetApps(m, projectDir, opts.App, opts.All)
+	targetApps, isScopedApps, err := resolveTargetAppsWithAffected(m, projectDir, opts.App, opts.Affected, opts.Base, opts.All)
 	if err != nil {
 		return err
+	}
+	if opts.Affected && len(targetApps) == 0 {
+		fmt.Printf("nixpm install: no apps affected (base=%s) — nothing to download or assemble.\n", opts.Base)
+		return nil
 	}
 	if len(targetApps) > 0 {
 		if opts.Frozen {

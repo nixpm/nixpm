@@ -13,6 +13,7 @@ const ManifestFilename = "nixpm.toml"
 type ProjectConfig struct {
 	Name    string
 	Version string
+	Include []string // Glob patterns for split per-app manifests (e.g. ["apps/*/nixpm.toml"])
 }
 
 type RegistryConfig struct {
@@ -77,6 +78,17 @@ type BuildConfig struct {
 	Rust RustBuildConfig
 }
 
+// JSWorkspaceMember describes a local JS/TS library package in a monorepo under [workspace.js].
+type JSWorkspaceMember struct {
+	Name       string   // Package import name (e.g. "@acme/ui", "utils")
+	Path       string   // Relative directory path from monorepo root (e.g. "packages/ui")
+	Entry      string   // Relative entry file inside Path (default "src/index.ts" if TS, else "index.mjs")
+	TypeScript bool     // Compile with pinned tsc before downstream apps build
+	OutDir     string   // Compiled output dir inside Path when TypeScript=true (default "dist")
+	Deps       []string // Sibling [workspace.js] package names this package depends on
+	External   []string // Optional external registry JS packages required by this workspace package
+}
+
 // GoWorkspaceMember describes a local Go submodule in a monorepo under [workspace.go].
 type GoWorkspaceMember struct {
 	Module   string   // Go import path (e.g. "github.com/myorg/repo/public")
@@ -99,6 +111,7 @@ type RustWorkspaceMember struct {
 }
 
 type WorkspaceConfig struct {
+	JS   []JSWorkspaceMember
 	Go   []GoWorkspaceMember
 	Rust []RustWorkspaceMember
 }
@@ -106,12 +119,14 @@ type WorkspaceConfig struct {
 // AppConfig defines an independently installable & buildable app inside a monorepo ([apps.<name>]).
 // Each app downloads and builds ONLY its own dependencies, toolchains, and workspace subset!
 type AppConfig struct {
-	Name      string
-	Dir       string               // Relative directory inside monorepo (defaults to ".")
-	Lang      string               // "js" | "go" | "rust" (inferred automatically if omitted)
-	Workspace []string             // Subset of [workspace.go] / [workspace.rust] members used by this app
-	Deps      map[string][]DepSpec // Per-app direct deps ([apps.<name>.deps.<eco>])
-	Build     BuildConfig          // Per-app build configuration
+	Name       string
+	Dir        string               // Relative directory inside monorepo (defaults to ".")
+	Lang       string               // "js" | "go" | "rust" (inferred automatically if omitted)
+	Workspace  []string             // Subset of [workspace.{js,go,rust}] members used by this app
+	Deps       map[string][]DepSpec // Per-app direct deps ([apps.<name>.deps.<eco>])
+	Tasks      map[string]string    // Per-app named shell tasks ([apps.<name>.tasks])
+	Build      BuildConfig          // Per-app build configuration
+	SourceFile string               // Non-empty when loaded from an included child manifest (e.g. "apps/web/nixpm.toml")
 }
 
 type Manifest struct {
@@ -121,8 +136,9 @@ type Manifest struct {
 	Cache      CacheConfig
 	Deps       map[string][]DepSpec      // ecosystem -> sorted list of DepSpec
 	Overrides  map[string][]OverrideSpec // ecosystem -> sorted list of OverrideSpec
-	Workspace  WorkspaceConfig           // local monorepo submodules/crates
-	Apps       map[string]*AppConfig     // named monorepo apps under [apps.<name>]
+	Workspace  WorkspaceConfig           // local monorepo submodules/crates/packages
+	Apps       map[string]*AppConfig     // named monorepo apps under [apps.<name>] or included child manifests
+	Tasks      map[string]string         // root-level named shell tasks ([tasks])
 	Build      BuildConfig
 }
 
@@ -147,8 +163,28 @@ func NewDefault(name, registryURL string) *Manifest {
 			"go":   {},
 			"rust": {},
 		},
-		Apps: map[string]*AppConfig{},
+		Apps:  map[string]*AppConfig{},
+		Tasks: map[string]string{},
 	}
+}
+
+// IsChildAppManifest reports whether the nixpm.toml at path is a split child app manifest
+// (defines [app] without [registry]/[registries]/[project]), so findProjectDir walks up to
+// the monorepo root instead of stopping in a subdirectory.
+func IsChildAppManifest(path string) bool {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return false
+	}
+	doc, err := ParseTOML(string(data))
+	if err != nil {
+		return false
+	}
+	_, hasApp := doc.Sections["app"]
+	_, hasReg := doc.Sections["registry"]
+	_, hasRegs := doc.Sections["registries"]
+	_, hasProj := doc.Sections["project"]
+	return hasApp && !hasReg && !hasRegs && !hasProj
 }
 
 func Load(dir string) (*Manifest, error) {
@@ -157,7 +193,136 @@ func Load(dir string) (*Manifest, error) {
 	if err != nil {
 		return nil, fmt.Errorf("reading %s: %w", p, err)
 	}
-	return ParseManifest(string(data))
+	m, err := ParseManifest(string(data))
+	if err != nil {
+		return nil, err
+	}
+	if len(m.Project.Include) > 0 {
+		if err := loadIncludedApps(dir, m); err != nil {
+			return nil, err
+		}
+	}
+	return m, nil
+}
+
+func loadIncludedApps(rootDir string, m *Manifest) error {
+	seenFiles := make(map[string]bool)
+	for _, pattern := range m.Project.Include {
+		absPat := pattern
+		if !filepath.IsAbs(absPat) {
+			absPat = filepath.Join(rootDir, pattern)
+		}
+		matches, err := filepath.Glob(absPat)
+		if err != nil {
+			return fmt.Errorf("[project].include pattern %q: %w", pattern, err)
+		}
+		sort.Strings(matches)
+		for _, match := range matches {
+			relFile, err := filepath.Rel(rootDir, match)
+			if err != nil {
+				return err
+			}
+			relFile = filepath.ToSlash(filepath.Clean(relFile))
+			if relFile == ManifestFilename || seenFiles[relFile] {
+				continue
+			}
+			seenFiles[relFile] = true
+
+			data, err := os.ReadFile(match)
+			if err != nil {
+				return fmt.Errorf("reading included manifest %s: %w", relFile, err)
+			}
+			app, err := parseChildAppManifest(string(data), relFile)
+			if err != nil {
+				return fmt.Errorf("parsing included manifest %s: %w", relFile, err)
+			}
+			if existing, dup := m.Apps[app.Name]; dup {
+				return fmt.Errorf("duplicate app %q in %s (already defined in %s)", app.Name, relFile, existing.SourceFile)
+			}
+			m.Apps[app.Name] = app
+		}
+	}
+	return nil
+}
+
+func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
+	doc, err := ParseTOML(content)
+	if err != nil {
+		return nil, err
+	}
+	appSec, ok := doc.Sections["app"]
+	if !ok {
+		return nil, fmt.Errorf("included manifest must contain an [app] section")
+	}
+	relDir := filepath.ToSlash(filepath.Dir(relFile))
+	if relDir == "" {
+		relDir = "."
+	}
+	name := asString(appSec["name"])
+	if name == "" {
+		name = filepath.Base(relDir)
+	}
+	if name == "" || name == "." {
+		return nil, fmt.Errorf("[app].name is required")
+	}
+	app := newAppConfig(name)
+	app.Dir = relDir
+	app.SourceFile = relFile
+	if d := asString(appSec["dir"]); d != "" {
+		app.Dir = filepath.ToSlash(filepath.Join(relDir, d))
+	}
+	if l := asString(appSec["lang"]); l != "" {
+		app.Lang = l
+	}
+	if ws := asStringSlice(appSec["workspace"]); len(ws) > 0 {
+		app.Workspace = ws
+	}
+
+	for _, eco := range []string{"js", "go", "rust", "native"} {
+		sec, ok := doc.Sections["deps."+eco]
+		if !ok {
+			continue
+		}
+		for _, k := range sortedKeys(sec) {
+			spec, err := parseDepSpec(k, sec[k])
+			if err != nil {
+				return nil, fmt.Errorf("[deps.%s].%s: %w", eco, k, err)
+			}
+			app.Deps[eco] = append(app.Deps[eco], spec)
+		}
+	}
+	if tasksSec, ok := doc.Sections["tasks"]; ok {
+		for _, k := range sortedKeys(tasksSec) {
+			cmd := asString(tasksSec[k])
+			if cmd == "" {
+				return nil, fmt.Errorf("[tasks].%s: expected non-empty command string", k)
+			}
+			app.Tasks[k] = cmd
+		}
+	}
+	if bjs, ok := doc.Sections["build.js"]; ok {
+		app.Build.JS.Entry = asString(bjs["entry"])
+		app.Build.JS.TypeScript = asBool(bjs["typescript"])
+		app.Build.JS.OutDir = asString(bjs["out_dir"])
+	}
+	if bgo, ok := doc.Sections["build.go"]; ok {
+		app.Build.Go.Module = asString(bgo["module"])
+		app.Build.Go.Entry = asString(bgo["entry"])
+		app.Build.Go.Output = asString(bgo["output"])
+		app.Build.Go.GenerateVendor = asBool(bgo["generate_vendor"])
+	}
+	if brs, ok := doc.Sections["build.rust"]; ok {
+		app.Build.Rust.Entry = asString(brs["entry"])
+		app.Build.Rust.Edition = asString(brs["edition"])
+		app.Build.Rust.Output = asString(brs["output"])
+		app.Build.Rust.CrateName = asString(brs["crate_name"])
+		app.Build.Rust.OptLevel = asString(brs["opt_level"])
+	}
+	if app.Lang == "" {
+		app.Lang = inferAppLang(app, appSec)
+	}
+	applyFlatAppBuildFields(app, appSec)
+	return app, nil
 }
 
 func ParseManifest(content string) (*Manifest, error) {
@@ -178,12 +343,14 @@ func ParseManifest(content string) (*Manifest, error) {
 			"go":   {},
 			"rust": {},
 		},
-		Apps: make(map[string]*AppConfig),
+		Apps:  make(map[string]*AppConfig),
+		Tasks: make(map[string]string),
 	}
 
 	if proj, ok := doc.Sections["project"]; ok {
 		m.Project.Name = asString(proj["name"])
 		m.Project.Version = asString(proj["version"])
+		m.Project.Include = asStringSlice(proj["include"])
 	}
 	if m.Project.Version == "" {
 		m.Project.Version = "0.1.0"
@@ -240,6 +407,15 @@ func ParseManifest(content string) (*Manifest, error) {
 		}
 	}
 
+	if wsJS, ok := doc.Sections["workspace.js"]; ok {
+		for _, pkgName := range sortedKeys(wsJS) {
+			mem, err := parseJSWorkspaceMember(pkgName, wsJS[pkgName])
+			if err != nil {
+				return nil, fmt.Errorf("[workspace.js].%s: %w", pkgName, err)
+			}
+			m.Workspace.JS = append(m.Workspace.JS, mem)
+		}
+	}
 	if wsGo, ok := doc.Sections["workspace.go"]; ok {
 		for _, modPath := range sortedKeys(wsGo) {
 			mem, err := parseGoWorkspaceMember(modPath, wsGo[modPath])
@@ -278,7 +454,17 @@ func ParseManifest(content string) (*Manifest, error) {
 		m.Build.Rust.OptLevel = asString(brs["opt_level"])
 	}
 
-	// Parse [apps.<name>], [apps.<name>.deps.<eco>], and [apps.<name>.build.<eco>]
+	if tasksSec, ok := doc.Sections["tasks"]; ok {
+		for _, k := range sortedKeys(tasksSec) {
+			cmd := asString(tasksSec[k])
+			if cmd == "" {
+				return nil, fmt.Errorf("[tasks].%s: expected non-empty command string", k)
+			}
+			m.Tasks[k] = cmd
+		}
+	}
+
+	// Parse [apps.<name>], [apps.<name>.deps.<eco>], [apps.<name>.build.<eco>], and [apps.<name>.tasks]
 	if err := parseAppsSections(doc, m); err != nil {
 		return nil, err
 	}
@@ -296,6 +482,7 @@ func newAppConfig(name string) *AppConfig {
 			"rust":   {},
 			"native": {},
 		},
+		Tasks: map[string]string{},
 	}
 }
 
@@ -344,6 +531,19 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 				app.Workspace = ws
 			}
 			flatFields[appName] = sec
+
+		case 2:
+			if parts[1] == "tasks" {
+				for _, k := range sortedKeys(sec) {
+					cmd := asString(sec[k])
+					if cmd == "" {
+						return fmt.Errorf("[%s].%s: expected non-empty command string", secName, k)
+					}
+					app.Tasks[k] = cmd
+				}
+			} else {
+				return fmt.Errorf("[%s]: unsupported app subsection %q", secName, parts[1])
+			}
 
 		case 3:
 			switch parts[1] {
@@ -397,52 +597,56 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 		if app.Lang == "" {
 			app.Lang = inferAppLang(app, sec)
 		}
-		if sec == nil {
-			continue
-		}
-		switch app.Lang {
-		case "js":
-			if app.Build.JS.Entry == "" {
-				app.Build.JS.Entry = asString(sec["entry"])
-			}
-			if !app.Build.JS.TypeScript {
-				app.Build.JS.TypeScript = asBool(sec["typescript"])
-			}
-			if app.Build.JS.OutDir == "" {
-				app.Build.JS.OutDir = asString(sec["out_dir"])
-			}
-		case "go":
-			if app.Build.Go.Module == "" {
-				app.Build.Go.Module = asString(sec["module"])
-			}
-			if app.Build.Go.Entry == "" {
-				app.Build.Go.Entry = asString(sec["entry"])
-			}
-			if app.Build.Go.Output == "" {
-				app.Build.Go.Output = asString(sec["output"])
-			}
-			if !app.Build.Go.GenerateVendor {
-				app.Build.Go.GenerateVendor = asBool(sec["generate_vendor"])
-			}
-		case "rust":
-			if app.Build.Rust.Entry == "" {
-				app.Build.Rust.Entry = asString(sec["entry"])
-			}
-			if app.Build.Rust.Edition == "" {
-				app.Build.Rust.Edition = asString(sec["edition"])
-			}
-			if app.Build.Rust.Output == "" {
-				app.Build.Rust.Output = asString(sec["output"])
-			}
-			if app.Build.Rust.CrateName == "" {
-				app.Build.Rust.CrateName = asString(sec["crate_name"])
-			}
-			if app.Build.Rust.OptLevel == "" {
-				app.Build.Rust.OptLevel = asString(sec["opt_level"])
-			}
-		}
+		applyFlatAppBuildFields(app, sec)
 	}
 	return nil
+}
+
+func applyFlatAppBuildFields(app *AppConfig, sec map[string]any) {
+	if sec == nil {
+		return
+	}
+	switch app.Lang {
+	case "js":
+		if app.Build.JS.Entry == "" {
+			app.Build.JS.Entry = asString(sec["entry"])
+		}
+		if !app.Build.JS.TypeScript {
+			app.Build.JS.TypeScript = asBool(sec["typescript"])
+		}
+		if app.Build.JS.OutDir == "" {
+			app.Build.JS.OutDir = asString(sec["out_dir"])
+		}
+	case "go":
+		if app.Build.Go.Module == "" {
+			app.Build.Go.Module = asString(sec["module"])
+		}
+		if app.Build.Go.Entry == "" {
+			app.Build.Go.Entry = asString(sec["entry"])
+		}
+		if app.Build.Go.Output == "" {
+			app.Build.Go.Output = asString(sec["output"])
+		}
+		if !app.Build.Go.GenerateVendor {
+			app.Build.Go.GenerateVendor = asBool(sec["generate_vendor"])
+		}
+	case "rust":
+		if app.Build.Rust.Entry == "" {
+			app.Build.Rust.Entry = asString(sec["entry"])
+		}
+		if app.Build.Rust.Edition == "" {
+			app.Build.Rust.Edition = asString(sec["edition"])
+		}
+		if app.Build.Rust.Output == "" {
+			app.Build.Rust.Output = asString(sec["output"])
+		}
+		if app.Build.Rust.CrateName == "" {
+			app.Build.Rust.CrateName = asString(sec["crate_name"])
+		}
+		if app.Build.Rust.OptLevel == "" {
+			app.Build.Rust.OptLevel = asString(sec["opt_level"])
+		}
+	}
 }
 
 func inferAppLang(app *AppConfig, sec map[string]any) string {
@@ -714,6 +918,38 @@ func (m *Manifest) RemoveOverride(eco, target string) bool {
 	return false
 }
 
+func parseJSWorkspaceMember(pkgName string, val any) (JSWorkspaceMember, error) {
+	switch v := val.(type) {
+	case string:
+		if strings.TrimSpace(v) == "" {
+			return JSWorkspaceMember{}, fmt.Errorf("expected non-empty package directory path")
+		}
+		return JSWorkspaceMember{Name: pkgName, Path: v}, nil
+	case map[string]any:
+		p := asString(v["path"])
+		if p == "" {
+			return JSWorkspaceMember{}, fmt.Errorf("JS workspace package must specify 'path'")
+		}
+		ts := asBool(v["typescript"])
+		outDir := asString(v["out_dir"])
+		if ts && outDir == "" {
+			outDir = "dist"
+		}
+		entry := asString(v["entry"])
+		return JSWorkspaceMember{
+			Name:       pkgName,
+			Path:       p,
+			Entry:      entry,
+			TypeScript: ts,
+			OutDir:     outDir,
+			Deps:       asStringSlice(v["deps"]),
+			External:   asStringSlice(v["external"]),
+		}, nil
+	default:
+		return JSWorkspaceMember{}, fmt.Errorf("expected string or inline table, got %T", val)
+	}
+}
+
 func parseGoWorkspaceMember(modPath string, val any) (GoWorkspaceMember, error) {
 	switch v := val.(type) {
 	case string:
@@ -833,6 +1069,58 @@ func (m *Manifest) DetectAppForDir(projectDir, cwd string) string {
 		}
 	}
 	return bestName
+}
+
+// JSWorkspaceForApp returns ONLY the transitive closure of [workspace.js] packages
+// required by the given app's `workspace` declarations.
+func (m *Manifest) JSWorkspaceForApp(app *AppConfig) ([]JSWorkspaceMember, error) {
+	if app == nil {
+		return m.Workspace.JS, nil
+	}
+	if len(app.Workspace) == 0 || len(m.Workspace.JS) == 0 {
+		return nil, nil
+	}
+	byName := make(map[string]JSWorkspaceMember, len(m.Workspace.JS))
+	for _, jm := range m.Workspace.JS {
+		byName[jm.Name] = jm
+	}
+	needed := make(map[string]bool)
+	var visit func(name string) error
+	visit = func(name string) error {
+		if needed[name] {
+			return nil
+		}
+		jm, ok := byName[name]
+		if !ok {
+			return nil
+		}
+		needed[name] = true
+		for _, dep := range jm.Deps {
+			if _, ok := byName[dep]; !ok {
+				return fmt.Errorf("[workspace.js].%s depends on unknown JS workspace package %q", name, dep)
+			}
+			if err := visit(dep); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+	for _, ref := range app.Workspace {
+		if _, ok := byName[ref]; ok {
+			if err := visit(ref); err != nil {
+				return nil, err
+			}
+		} else if app.Lang == "js" {
+			return nil, fmt.Errorf("[apps.%s].workspace references unknown JS workspace package %q", app.Name, ref)
+		}
+	}
+	var out []JSWorkspaceMember
+	for _, jm := range m.Workspace.JS {
+		if needed[jm.Name] {
+			out = append(out, jm)
+		}
+	}
+	return out, nil
 }
 
 // GoWorkspaceForApp returns ONLY the transitive closure of [workspace.go] modules
@@ -961,6 +1249,9 @@ func (m *Manifest) ActiveEcosystemsForApp(app *AppConfig) []string {
 			has[eco] = true
 		}
 	}
+	if jws, _ := m.JSWorkspaceForApp(app); len(jws) > 0 {
+		has["js"] = true
+	}
 	if gws, _ := m.GoWorkspaceForApp(app); len(gws) > 0 {
 		has["go"] = true
 	}
@@ -1003,7 +1294,16 @@ func (m *Manifest) EffectiveDepsForApp(app *AppConfig) (map[string][]DepSpec, er
 		}
 	}
 
-	// 2. External registry deps declared on this app's workspace modules/crates
+	// 2. External registry deps declared on this app's workspace modules/crates/packages
+	jws, err := m.JSWorkspaceForApp(app)
+	if err != nil {
+		return nil, err
+	}
+	for _, jm := range jws {
+		for _, ext := range jm.External {
+			addSpec("js", DepSpec{Key: ext, Package: ext})
+		}
+	}
 	gws, err := m.GoWorkspaceForApp(app)
 	if err != nil {
 		return nil, err
@@ -1088,7 +1388,7 @@ func (m *Manifest) ActiveEcosystems() []string {
 			has[eco] = true
 		}
 	}
-	if m.Build.JS.Entry != "" {
+	if m.Build.JS.Entry != "" || len(m.Workspace.JS) > 0 {
 		has["js"] = true
 	}
 	if m.Build.Go.Entry != "" || len(m.Workspace.Go) > 0 {
@@ -1116,6 +1416,9 @@ func (m *Manifest) Serialize() string {
 	b.WriteString("[project]\n")
 	fmt.Fprintf(&b, "name = %s\n", formatValue(m.Project.Name))
 	fmt.Fprintf(&b, "version = %s\n", formatValue(m.Project.Version))
+	if len(m.Project.Include) > 0 {
+		fmt.Fprintf(&b, "include = %s\n", formatValue(m.Project.Include))
+	}
 
 	regs := m.AllRegistries()
 	if len(regs) <= 1 {
@@ -1187,6 +1490,33 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
+	if len(m.Workspace.JS) > 0 {
+		b.WriteString("\n[workspace.js]\n")
+		for _, mem := range m.Workspace.JS {
+			if !mem.TypeScript && mem.Entry == "" && mem.OutDir == "" && len(mem.Deps) == 0 && len(mem.External) == 0 {
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(mem.Name), formatValue(mem.Path))
+			} else {
+				tbl := map[string]any{"path": mem.Path}
+				if mem.TypeScript {
+					tbl["typescript"] = true
+				}
+				if mem.Entry != "" {
+					tbl["entry"] = mem.Entry
+				}
+				if mem.OutDir != "" {
+					tbl["out_dir"] = mem.OutDir
+				}
+				if len(mem.Deps) > 0 {
+					tbl["deps"] = mem.Deps
+				}
+				if len(mem.External) > 0 {
+					tbl["external"] = mem.External
+				}
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(mem.Name), formatValue(tbl))
+			}
+		}
+	}
+
 	if len(m.Workspace.Go) > 0 {
 		b.WriteString("\n[workspace.go]\n")
 		for _, mem := range m.Workspace.Go {
@@ -1240,57 +1570,11 @@ func (m *Manifest) Serialize() string {
 
 	for _, appName := range m.AppNames() {
 		app := m.Apps[appName]
+		if app.SourceFile != "" {
+			continue // Stored in its own included child manifest!
+		}
 		fmt.Fprintf(&b, "\n[apps.%s]\n", appName)
-		if app.Lang != "" {
-			fmt.Fprintf(&b, "lang = %s\n", formatValue(app.Lang))
-		}
-		if app.Dir != "" && app.Dir != "." {
-			fmt.Fprintf(&b, "dir = %s\n", formatValue(app.Dir))
-		}
-		if len(app.Workspace) > 0 {
-			fmt.Fprintf(&b, "workspace = %s\n", formatValue(app.Workspace))
-		}
-		switch app.Lang {
-		case "js":
-			if app.Build.JS.Entry != "" {
-				fmt.Fprintf(&b, "entry = %s\n", formatValue(app.Build.JS.Entry))
-			}
-			if app.Build.JS.TypeScript {
-				fmt.Fprintf(&b, "typescript = true\n")
-			}
-			if app.Build.JS.OutDir != "" {
-				fmt.Fprintf(&b, "out_dir = %s\n", formatValue(app.Build.JS.OutDir))
-			}
-		case "go":
-			if app.Build.Go.Module != "" {
-				fmt.Fprintf(&b, "module = %s\n", formatValue(app.Build.Go.Module))
-			}
-			if app.Build.Go.Entry != "" {
-				fmt.Fprintf(&b, "entry = %s\n", formatValue(app.Build.Go.Entry))
-			}
-			if app.Build.Go.Output != "" {
-				fmt.Fprintf(&b, "output = %s\n", formatValue(app.Build.Go.Output))
-			}
-			if app.Build.Go.GenerateVendor {
-				fmt.Fprintf(&b, "generate_vendor = true\n")
-			}
-		case "rust":
-			if app.Build.Rust.Entry != "" {
-				fmt.Fprintf(&b, "entry = %s\n", formatValue(app.Build.Rust.Entry))
-			}
-			if app.Build.Rust.Edition != "" {
-				fmt.Fprintf(&b, "edition = %s\n", formatValue(app.Build.Rust.Edition))
-			}
-			if app.Build.Rust.Output != "" {
-				fmt.Fprintf(&b, "output = %s\n", formatValue(app.Build.Rust.Output))
-			}
-			if app.Build.Rust.CrateName != "" {
-				fmt.Fprintf(&b, "crate_name = %s\n", formatValue(app.Build.Rust.CrateName))
-			}
-			if app.Build.Rust.OptLevel != "" {
-				fmt.Fprintf(&b, "opt_level = %s\n", formatValue(app.Build.Rust.OptLevel))
-			}
-		}
+		writeAppBody(&b, app, true)
 		for _, eco := range []string{"js", "go", "rust", "native"} {
 			deps := app.Deps[eco]
 			if len(deps) == 0 {
@@ -1300,6 +1584,29 @@ func (m *Manifest) Serialize() string {
 			for _, d := range deps {
 				writeDepLine(&b, d)
 			}
+		}
+		if len(app.Tasks) > 0 {
+			fmt.Fprintf(&b, "\n[apps.%s.tasks]\n", appName)
+			taskKeys := make([]string, 0, len(app.Tasks))
+			for k := range app.Tasks {
+				taskKeys = append(taskKeys, k)
+			}
+			sort.Strings(taskKeys)
+			for _, k := range taskKeys {
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(k), formatValue(app.Tasks[k]))
+			}
+		}
+	}
+
+	if len(m.Tasks) > 0 {
+		b.WriteString("\n[tasks]\n")
+		taskKeys := make([]string, 0, len(m.Tasks))
+		for k := range m.Tasks {
+			taskKeys = append(taskKeys, k)
+		}
+		sort.Strings(taskKeys)
+		for _, k := range taskKeys {
+			fmt.Fprintf(&b, "%s = %s\n", formatKey(k), formatValue(m.Tasks[k]))
 		}
 	}
 
@@ -1374,9 +1681,107 @@ func writeDepLine(b *strings.Builder, d DepSpec) {
 	}
 }
 
+func writeAppBody(b *strings.Builder, app *AppConfig, includeDir bool) {
+	if !includeDir {
+		fmt.Fprintf(b, "name = %s\n", formatValue(app.Name))
+	}
+	if app.Lang != "" {
+		fmt.Fprintf(b, "lang = %s\n", formatValue(app.Lang))
+	}
+	if includeDir && app.Dir != "" && app.Dir != "." {
+		fmt.Fprintf(b, "dir = %s\n", formatValue(app.Dir))
+	}
+	if len(app.Workspace) > 0 {
+		fmt.Fprintf(b, "workspace = %s\n", formatValue(app.Workspace))
+	}
+	switch app.Lang {
+	case "js":
+		if app.Build.JS.Entry != "" {
+			fmt.Fprintf(b, "entry = %s\n", formatValue(app.Build.JS.Entry))
+		}
+		if app.Build.JS.TypeScript {
+			fmt.Fprintf(b, "typescript = true\n")
+		}
+		if app.Build.JS.OutDir != "" {
+			fmt.Fprintf(b, "out_dir = %s\n", formatValue(app.Build.JS.OutDir))
+		}
+	case "go":
+		if app.Build.Go.Module != "" {
+			fmt.Fprintf(b, "module = %s\n", formatValue(app.Build.Go.Module))
+		}
+		if app.Build.Go.Entry != "" {
+			fmt.Fprintf(b, "entry = %s\n", formatValue(app.Build.Go.Entry))
+		}
+		if app.Build.Go.Output != "" {
+			fmt.Fprintf(b, "output = %s\n", formatValue(app.Build.Go.Output))
+		}
+		if app.Build.Go.GenerateVendor {
+			fmt.Fprintf(b, "generate_vendor = true\n")
+		}
+	case "rust":
+		if app.Build.Rust.Entry != "" {
+			fmt.Fprintf(b, "entry = %s\n", formatValue(app.Build.Rust.Entry))
+		}
+		if app.Build.Rust.Edition != "" {
+			fmt.Fprintf(b, "edition = %s\n", formatValue(app.Build.Rust.Edition))
+		}
+		if app.Build.Rust.Output != "" {
+			fmt.Fprintf(b, "output = %s\n", formatValue(app.Build.Rust.Output))
+		}
+		if app.Build.Rust.CrateName != "" {
+			fmt.Fprintf(b, "crate_name = %s\n", formatValue(app.Build.Rust.CrateName))
+		}
+		if app.Build.Rust.OptLevel != "" {
+			fmt.Fprintf(b, "opt_level = %s\n", formatValue(app.Build.Rust.OptLevel))
+		}
+	}
+}
+
+func serializeChildApp(app *AppConfig) string {
+	var b strings.Builder
+	b.WriteString("[app]\n")
+	writeAppBody(&b, app, false)
+	for _, eco := range []string{"js", "go", "rust", "native"} {
+		deps := app.Deps[eco]
+		if len(deps) == 0 {
+			continue
+		}
+		fmt.Fprintf(&b, "\n[deps.%s]\n", eco)
+		for _, d := range deps {
+			writeDepLine(&b, d)
+		}
+	}
+	if len(app.Tasks) > 0 {
+		b.WriteString("\n[tasks]\n")
+		taskKeys := make([]string, 0, len(app.Tasks))
+		for k := range app.Tasks {
+			taskKeys = append(taskKeys, k)
+		}
+		sort.Strings(taskKeys)
+		for _, k := range taskKeys {
+			fmt.Fprintf(&b, "%s = %s\n", formatKey(k), formatValue(app.Tasks[k]))
+		}
+	}
+	return b.String()
+}
+
 func (m *Manifest) Save(dir string) error {
 	p := filepath.Join(dir, ManifestFilename)
-	return os.WriteFile(p, []byte(m.Serialize()), 0o644)
+	if err := os.WriteFile(p, []byte(m.Serialize()), 0o644); err != nil {
+		return err
+	}
+	// Save any included split child manifests back to their own files!
+	for _, name := range m.AppNames() {
+		app := m.Apps[name]
+		if app.SourceFile == "" {
+			continue
+		}
+		childPath := filepath.Join(dir, filepath.FromSlash(app.SourceFile))
+		if err := os.WriteFile(childPath, []byte(serializeChildApp(app)), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func asString(v any) string {

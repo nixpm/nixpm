@@ -45,6 +45,32 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 		report.SymlinksCreated++
 	}
 
+	// Link ONLY this app's pruned [workspace.js] local packages into <shimRoot>/js/node_modules!
+	jsWS, err := ctx.Manifest.JSWorkspaceForApp(ctx.App)
+	if err != nil {
+		return err
+	}
+	for _, ws := range jsWS {
+		linkPath := filepath.Join(nmDir, filepath.FromSlash(ws.Name))
+		if err := os.MkdirAll(filepath.Dir(linkPath), 0o755); err != nil {
+			return err
+		}
+		_ = os.Remove(linkPath)
+		wsTarget := filepath.Join(ctx.ProjectDir, ws.Path)
+		if ws.TypeScript {
+			outDir := ws.OutDir
+			if outDir == "" {
+				outDir = "dist"
+			}
+			wsTarget = filepath.Join(wsTarget, outDir)
+			_ = os.MkdirAll(wsTarget, 0o755)
+		}
+		if err := os.Symlink(wsTarget, linkPath); err != nil {
+			return fmt.Errorf("linking JS workspace package %q -> %s: %w", ws.Name, wsTarget, err)
+		}
+		report.SymlinksCreated++
+	}
+
 	// Maintain node_modules symlink inside the app's directory (or project root)
 	// pointing cleanly to <shimRoot>/js/node_modules so each app ONLY sees its own direct deps!
 	nmParent := ctx.nodeModulesLinkDir()

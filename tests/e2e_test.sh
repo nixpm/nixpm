@@ -571,4 +571,279 @@ EOF
 )
 pass "Multi-app monorepo scoping (--app, cwd auto-detect, zero cross-app downloads/leaks, workspace pruning, frozen CI pull) passed"
 
-printf "\n\033[1;32mALL 11 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "12. Full monorepo suite: split include manifests, [workspace.js], incremental ws-cache, nixpm affected, nixpm test, -j parallel, nixpm task, nixpm check, and nixpm package --oci (nix2container)"
+FULL_MONO="$TMP/full-monorepo"
+mkdir -p \
+  "$FULL_MONO/packages/types/src" \
+  "$FULL_MONO/packages/ui/src" \
+  "$FULL_MONO/libs/shared" \
+  "$FULL_MONO/crates/core/src" \
+  "$FULL_MONO/apps/web/src" \
+  "$FULL_MONO/services/api/cmd/api" \
+  "$FULL_MONO/workers/search/src"
+
+# 1. JS/TS local workspace libraries (`@acme/types` -> `@acme/ui` -> `apps/web`)
+cat > "$FULL_MONO/packages/types/src/index.ts" <<'EOF'
+export interface Badge {
+  service: string;
+  ok: boolean;
+}
+export function makeBadge(service: string): Badge {
+  return { service, ok: true };
+}
+EOF
+
+cat > "$FULL_MONO/packages/ui/src/index.ts" <<'EOF'
+import { makeBadge } from "@acme/types";
+import { formatRecord } from "logfmt";
+export function renderStatus(service: string): string {
+  const b = makeBadge(service);
+  return formatRecord("info", { service: b.service, ok: b.ok });
+}
+EOF
+
+cat > "$FULL_MONO/apps/web/package.json" <<'EOF'
+{"type":"module"}
+EOF
+cat > "$FULL_MONO/apps/web/src/index.ts" <<'EOF'
+import { renderStatus } from "@acme/ui";
+console.log(renderStatus("web-ui"));
+EOF
+cat > "$FULL_MONO/apps/web/src/web.test.ts" <<'EOF'
+import test from "node:test";
+import assert from "node:assert/strict";
+import { renderStatus } from "@acme/ui";
+test("renderStatus formats badge via workspace libs", () => {
+  assert.match(renderStatus("ci"), /service=ci ok=true/);
+});
+EOF
+
+# 2. Go workspace lib + Go app + unit tests (both library test & main package test!)
+cat > "$FULL_MONO/libs/shared/shared.go" <<'EOF'
+package shared
+import "nixpm.dev/strutil"
+func FormatTag(s string) string { return "tag:" + strutil.Slugify(s) }
+EOF
+cat > "$FULL_MONO/libs/shared/shared_test.go" <<'EOF'
+package shared
+import "testing"
+func TestFormatTag(t *testing.T) {
+	if got := FormatTag("Hello World"); got != "tag:hello-world" {
+		t.Fatalf("got %q", got)
+	}
+}
+EOF
+cat > "$FULL_MONO/services/api/cmd/api/main.go" <<'EOF'
+package main
+import (
+	"fmt"
+	"example.com/full/shared"
+	"nixpm.dev/jsonfmt"
+)
+func greeting() string {
+	out, _ := jsonfmt.CanonicalJSON(map[string]any{"service": "api", "tag": shared.FormatTag("OCI Ready")})
+	return out
+}
+func main() { fmt.Println(greeting()) }
+EOF
+cat > "$FULL_MONO/services/api/cmd/api/main_test.go" <<'EOF'
+package main
+import (
+	"strings"
+	"testing"
+)
+func TestGreeting(t *testing.T) {
+	if !strings.Contains(greeting(), `"tag":"tag:oci-ready"`) {
+		t.Fatalf("unexpected greeting: %s", greeting())
+	}
+}
+EOF
+
+# 3. Rust workspace crate + Rust app + unit tests
+cat > "$FULL_MONO/crates/core/src/lib.rs" <<'EOF'
+pub fn digest(s: &str) -> String {
+    format!("core:{}", hexutil::encode(s.as_bytes()))
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn test_digest() {
+        assert_eq!(digest("hi"), "core:6869");
+    }
+}
+EOF
+cat > "$FULL_MONO/workers/search/src/main.rs" <<'EOF'
+fn summary() -> String {
+    format!("{} {}", acme_core::digest("ok"), slugify::slug_with_hash("Rust OCI"))
+}
+fn main() {
+    println!("{}", summary());
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn test_summary() {
+        assert!(summary().starts_with("core:6f6b rust-oci-"));
+    }
+}
+EOF
+
+# Root manifest using split `include = [...]` per-app manifests!
+cat > "$FULL_MONO/nixpm.toml" <<EOF
+[project]
+name = "full-mono"
+version = "0.1.0"
+include = ["apps/*/nixpm.toml", "services/*/nixpm.toml", "workers/*/nixpm.toml"]
+
+[registry]
+url = "path:$ROOT/registry"
+
+[workspace.js]
+"@acme/types" = { path = "packages/types", typescript = true }
+"@acme/ui" = { path = "packages/ui", typescript = true, deps = ["@acme/types"], external = ["logfmt"] }
+
+[workspace.go]
+"example.com/full/shared" = { path = "libs/shared", external = ["strutil"] }
+
+[workspace.rust]
+acme_core = { path = "crates/core", external = ["hexutil"] }
+
+[tasks]
+banner = "echo ROOT_TASK_OK"
+EOF
+
+cat > "$FULL_MONO/apps/web/nixpm.toml" <<'EOF'
+[app]
+name = "web"
+entry = "src/index.ts"
+typescript = true
+out_dir = "dist"
+workspace = ["@acme/ui"]
+
+[tasks]
+check-env = "node -e 'console.log(\"TASK_WEB_OK\")'"
+EOF
+
+cat > "$FULL_MONO/services/api/nixpm.toml" <<'EOF'
+[app]
+name = "api"
+module = "example.com/full/api"
+entry = "cmd/api"
+output = "bin/api"
+workspace = ["example.com/full/shared"]
+
+[deps.go]
+jsonfmt = "*"
+
+[tasks]
+check-env = "echo TASK_API_OK"
+EOF
+
+cat > "$FULL_MONO/workers/search/nixpm.toml" <<'EOF'
+[app]
+name = "worker"
+entry = "src/main.rs"
+edition = "2021"
+output = "bin/worker"
+workspace = ["acme_core"]
+
+[deps.rust]
+slugify = "*"
+
+[tasks]
+check-env = "echo TASK_WORKER_OK"
+EOF
+
+(
+  cd "$FULL_MONO"
+
+  # Initialize git repo for `nixpm affected` testing!
+  cat > .gitignore <<'EOF'
+.nixpm/
+node_modules/
+dist/
+bin/
+nixpm.lock
+EOF
+  git init -q
+  git config user.email "ci@nixpm.dev"
+  git config user.name "nixpm CI"
+  git add -A
+  git commit -q -m "initial monorepo"
+
+  # Full install across all 3 split-manifest apps & verify `nixpm check` passes!
+  "$NIXPM" install --all
+  "$NIXPM" check | grep -q "nixpm check: OK"
+
+  # Subdirectory auto-detection walking past child `apps/web/nixpm.toml` to root!
+  (
+    cd apps/web
+    "$NIXPM" run | grep -q "service=web-ui ok=true"
+  )
+
+  # Parallel build (-j 3) across JS/Go/Rust + incremental workspace build cache hit on 2nd build!
+  "$NIXPM" build --all -j 3
+  "$NIXPM" build --app web | grep -q "100% cached"
+  "$NIXPM" build --app api | grep -q "100% cached"
+  "$NIXPM" build --app worker | grep -q "100% cached"
+
+  # Native `nixpm test` in parallel (-j 3) across JS (`node --test`), Go (`testing.Main`), and Rust (`rustc --test`)!
+  "$NIXPM" test --all -j 3
+
+  # App-scoped & parallel `nixpm task`
+  TASK_OUT="$("$NIXPM" task check-env --all -j 3)"
+  echo "$TASK_OUT" | grep -q "TASK_WEB_OK"
+  echo "$TASK_OUT" | grep -q "TASK_API_OK"
+  echo "$TASK_OUT" | grep -q "TASK_WORKER_OK"
+  BANNER_OUT="$("$NIXPM" task banner)"
+  echo "$BANNER_OUT" | grep -q "ROOT_TASK_OK"
+
+  # Git-diff `nixpm affected`: edit `@acme/types` -> ONLY `web` affected!
+  echo "// touch types" >> packages/types/src/index.ts
+  "$NIXPM" affected --json | jq -e '.apps == ["web"]' >/dev/null
+  AFF_TEST="$("$NIXPM" test --affected)"
+  echo "$AFF_TEST" | grep -q "web:js"
+  git checkout -- packages/types/src/index.ts
+
+  # Edit Go shared workspace lib -> ONLY `api` affected!
+  echo "// touch shared" >> libs/shared/shared.go
+  "$NIXPM" affected --json | jq -e '.apps == ["api"]' >/dev/null
+  git checkout -- libs/shared/shared.go
+
+  # Verify `nixpm check` catches lockfile drift when a dep is added without installing
+  "$NIXPM" add --app api go/hashutil --no-install
+  if "$NIXPM" check >/dev/null 2>&1; then
+    echo "ERROR: nixpm check failed to detect lockfile drift!" >&2
+    exit 1
+  fi
+  "$NIXPM" remove --app api go/hashutil --no-install
+  CHECK_OUT="$("$NIXPM" check)"
+  echo "$CHECK_OUT" | grep -q "nixpm check: OK"
+
+  # Hermetic app packaging (`nixpm package`) for JS, Go, and Rust + REAL `nix2container` OCI image!
+  "$NIXPM" package --app web --out-link "$TMP/pkg-web"
+  "$TMP/pkg-web/bin/web" | grep -q "service=web-ui ok=true"
+
+  "$NIXPM" package --app worker --out-link "$TMP/pkg-worker"
+  "$TMP/pkg-worker/bin/worker" | grep -q "core:6f6b rust-oci-"
+
+  OCI_TAR="$TMP/api.oci.tar"
+  "$NIXPM" package --app api --oci --image-name acme/api --tag v1 --oci-archive "$OCI_TAR" --out-link "$TMP/pkg-api-oci"
+  test -s "$OCI_TAR"
+  # Verify OCI archive structure (oci-layout, index.json, Entrypoint=/bin/api, and layer binary!)
+  TAR_LIST="$(tar -tf "$OCI_TAR")"
+  echo "$TAR_LIST" | grep -q '^oci-layout$'
+  echo "$TAR_LIST" | grep -q '^index.json$'
+  OCI_EXTRACT="$TMP/oci-extract"
+  mkdir -p "$OCI_EXTRACT"
+  tar -xf "$OCI_TAR" -C "$OCI_EXTRACT"
+  jq -e '.manifests | length >= 1' "$OCI_EXTRACT/index.json" >/dev/null
+  MANIFEST_DIGEST="$(jq -r '.manifests[0].digest | sub("^sha256:"; "")' "$OCI_EXTRACT/index.json")"
+  CONFIG_DIGEST="$(jq -r '.config.digest | sub("^sha256:"; "")' "$OCI_EXTRACT/blobs/sha256/$MANIFEST_DIGEST")"
+  jq -e '.config.Entrypoint == ["/bin/api"]' "$OCI_EXTRACT/blobs/sha256/$CONFIG_DIGEST" >/dev/null
+)
+pass "All 9 monorepo features passed (split manifests, [workspace.js], ws-cache, affected, native test, -j parallel, task, check, and nix2container OCI image!)"
+
+printf "\n\033[1;32mALL 12 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

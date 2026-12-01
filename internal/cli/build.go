@@ -20,8 +20,11 @@ func cmdBuild(args []string) error {
 	onlyGo := fs.Bool("go", false, "Build only the Go target")
 	onlyRust := fs.Bool("rust", false, "Build only the Rust target")
 	appFlag := fs.String("app", "", "Build ONLY the specified monorepo app(s), comma-separated")
+	affected := fs.Bool("affected", false, "Build ONLY monorepo apps affected by git changes")
+	baseRef := fs.String("base", "HEAD", "Git base ref for --affected (e.g. origin/main)")
 	allApps := fs.Bool("all", false, "Build all monorepo apps even when running inside an app subdirectory")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"js": true, "go": true, "rust": true, "all": true})); err != nil {
+	jobs := fs.Int("j", 0, "Parallel concurrency across apps (default: NumCPU)")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"js": true, "go": true, "rust": true, "affected": true, "all": true})); err != nil {
 		return err
 	}
 
@@ -35,17 +38,18 @@ func cmdBuild(args []string) error {
 	}
 
 	// Multi-app monorepo mode ([apps.<name>])
-	targetApps, _, err := resolveTargetApps(m, dir, *appFlag, *allApps)
+	targetApps, _, err := resolveTargetAppsWithAffected(m, dir, *appFlag, *affected, *baseRef, *allApps)
 	if err != nil {
 		return err
 	}
-	if len(targetApps) > 0 {
-		for _, app := range targetApps {
-			if err := buildAppTarget(dir, m, app); err != nil {
-				return err
-			}
-		}
+	if *affected && len(targetApps) == 0 {
+		fmt.Printf("nixpm build: no apps affected (base=%s) — nothing to build.\n", *baseRef)
 		return nil
+	}
+	if len(targetApps) > 0 {
+		return runAppsConcurrently(targetApps, *jobs, func(app *manifest.AppConfig) error {
+			return buildAppTarget(dir, m, app)
+		})
 	}
 
 	if _, err := os.Stat(filepath.Join(dir, shim.NixpmDir)); err != nil {
@@ -59,7 +63,7 @@ func cmdBuild(args []string) error {
 		if m.Build.JS.Entry == "" {
 			return fmt.Errorf("[build.js].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildJSWith(dir, filepath.Join(dir, shim.NixpmDir), m.Build.JS, ""); err != nil {
+		if err := buildJSWith(dir, dir, filepath.Join(dir, shim.NixpmDir), m.Build.JS, m.Workspace.JS, ""); err != nil {
 			return err
 		}
 		builtAny = true
@@ -103,7 +107,11 @@ func buildAppTarget(projectDir string, m *manifest.Manifest, app *manifest.AppCo
 
 	builtAny := false
 	if app.Build.JS.Entry != "" {
-		if err := buildJSWith(appDir, shimDir, app.Build.JS, app.Name); err != nil {
+		jws, err := m.JSWorkspaceForApp(app)
+		if err != nil {
+			return err
+		}
+		if err := buildJSWith(projectDir, appDir, shimDir, app.Build.JS, jws, app.Name); err != nil {
 			return err
 		}
 		builtAny = true
@@ -134,7 +142,7 @@ func buildAppTarget(projectDir string, m *manifest.Manifest, app *manifest.AppCo
 	return nil
 }
 
-func buildJSWith(workDir, nixpmDir string, cfg manifest.JSBuildConfig, appLabel string) error {
+func buildJSWith(projectDir, workDir, nixpmDir string, cfg manifest.JSBuildConfig, wsMembers []manifest.JSWorkspaceMember, appLabel string) error {
 	start := time.Now()
 	binDir := filepath.Join(nixpmDir, "bin")
 	tag := "js"
@@ -143,6 +151,15 @@ func buildJSWith(workDir, nixpmDir string, cfg manifest.JSBuildConfig, appLabel 
 	}
 	if appLabel != "" {
 		tag = appLabel + ":" + tag
+	}
+
+	wsBuilt, wsCached := 0, 0
+	if len(wsMembers) > 0 {
+		var err error
+		wsBuilt, wsCached, err = buildJSWorkspace(projectDir, nixpmDir, binDir, wsMembers)
+		if err != nil {
+			return err
+		}
 	}
 
 	if cfg.TypeScript {
@@ -172,7 +189,8 @@ func buildJSWith(workDir, nixpmDir string, cfg manifest.JSBuildConfig, appLabel 
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("tsc build failed: %w", err)
 		}
-		fmt.Printf("nixpm build [%s]: type-checked & compiled via pinned tsc in %s\n", tag, time.Since(start).Round(time.Millisecond))
+		wsNote := formatWSCacheNote(wsBuilt, wsCached, "JS workspace pkgs")
+		fmt.Printf("nixpm build [%s]: type-checked & compiled via pinned tsc in %s%s\n", tag, time.Since(start).Round(time.Millisecond), wsNote)
 		return nil
 	}
 
@@ -185,8 +203,175 @@ func buildJSWith(workDir, nixpmDir string, cfg manifest.JSBuildConfig, appLabel 
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("node syntax check failed: %w", err)
 	}
-	fmt.Printf("nixpm build [%s]: verified %s via pinned node in %s\n", tag, cfg.Entry, time.Since(start).Round(time.Millisecond))
+	wsNote := formatWSCacheNote(wsBuilt, wsCached, "JS workspace pkgs")
+	fmt.Printf("nixpm build [%s]: verified %s via pinned node in %s%s\n", tag, cfg.Entry, time.Since(start).Round(time.Millisecond), wsNote)
 	return nil
+}
+
+func formatWSCacheNote(rebuilt, cached int, unit string) string {
+	total := rebuilt + cached
+	if total == 0 {
+		return ""
+	}
+	if cached > 0 && rebuilt == 0 {
+		return fmt.Sprintf(" (%d %s: 100%% cached)", total, unit)
+	}
+	if cached > 0 {
+		return fmt.Sprintf(" (%d %s: %d rebuilt, %d cached)", total, unit, rebuilt, cached)
+	}
+	return fmt.Sprintf(" (%d %s)", total, unit)
+}
+
+func buildJSWorkspace(projectDir, nixpmDir, binDir string, members []manifest.JSWorkspaceMember) (int, int, error) {
+	ordered, err := topoSortJSWorkspace(members)
+	if err != nil {
+		return 0, 0, err
+	}
+	tscBin := filepath.Join(binDir, "tsc")
+	nmDir := filepath.Join(nixpmDir, "js", "node_modules")
+	nmHash := hashNodeModulesLinks(nmDir)
+
+	rebuilt, cached := 0, 0
+	depHashes := make(map[string]string, len(ordered))
+
+	for _, mem := range ordered {
+		pkgDir := filepath.Join(projectDir, mem.Path)
+		extra := []string{"name=" + mem.Name, "entry=" + mem.Entry, "out=" + mem.OutDir, "nm=" + nmHash}
+		if mem.TypeScript {
+			extra = append(extra, "ts=true")
+		}
+		for _, dep := range mem.Deps {
+			extra = append(extra, "dep:"+dep+"="+depHashes[dep])
+		}
+		fp, err := computeWorkspaceFingerprint(pkgDir, extra...)
+		if err != nil {
+			return 0, 0, fmt.Errorf("[workspace.js].%s fingerprint: %w", mem.Name, err)
+		}
+		depHashes[mem.Name] = fp
+
+		if !mem.TypeScript {
+			// Ensure minimal package.json exists if needed for ESM resolution
+			pkgJSON := filepath.Join(pkgDir, "package.json")
+			if _, err := os.Stat(pkgJSON); err != nil {
+				entry := mem.Entry
+				if entry == "" {
+					entry = "index.mjs"
+				}
+				content := fmt.Sprintf("{\"name\":%q,\"type\":\"module\",\"main\":\"./%s\",\"exports\":{\".\":{\"import\":\"./%s\",\"default\":\"./%s\"}}}\n",
+					mem.Name, entry, entry, entry)
+				_ = os.WriteFile(pkgJSON, []byte(content), 0o644)
+			}
+			cached++
+			continue
+		}
+
+		outDirRel := mem.OutDir
+		if outDirRel == "" {
+			outDirRel = "dist"
+		}
+		outDir := filepath.Join(pkgDir, outDirRel)
+		stampPath := filepath.Join(outDir, ".nixpm-ws-hash")
+		if existing, err := os.ReadFile(stampPath); err == nil && strings.TrimSpace(string(existing)) == fp {
+			cached++
+			continue
+		}
+
+		// Link workspace package's node_modules -> app's isolated node_modules so tsc sees external + sibling deps
+		wsNM := filepath.Join(pkgDir, "node_modules")
+		if fi, err := os.Lstat(wsNM); err == nil && fi.Mode()&os.ModeSymlink != 0 {
+			_ = os.Remove(wsNM)
+		}
+		if _, err := os.Lstat(wsNM); err != nil {
+			if relNM, err := filepath.Rel(pkgDir, nmDir); err == nil {
+				_ = os.Symlink(relNM, wsNM)
+			}
+		}
+
+		_ = os.RemoveAll(outDir)
+		if err := os.MkdirAll(outDir, 0o755); err != nil {
+			return 0, 0, err
+		}
+
+		entry := mem.Entry
+		if entry == "" {
+			if _, err := os.Stat(filepath.Join(pkgDir, "src", "index.ts")); err == nil {
+				entry = "src/index.ts"
+			} else {
+				entry = "index.ts"
+			}
+		}
+		tsconfig := filepath.Join(pkgDir, "tsconfig.json")
+		var cmd *exec.Cmd
+		if _, err := os.Stat(tsconfig); err == nil {
+			cmd = exec.Command(tscBin, "-p", tsconfig)
+		} else {
+			cmd = exec.Command(tscBin,
+				"--target", "ES2022",
+				"--module", "ESNext",
+				"--moduleResolution", "bundler",
+				"--declaration",
+				"--strict",
+				"--skipLibCheck",
+				"--outDir", outDir,
+				filepath.Join(pkgDir, entry),
+			)
+		}
+		cmd.Dir = pkgDir
+		cmd.Stdout = os.Stdout
+		cmd.Stderr = os.Stderr
+		if err := cmd.Run(); err != nil {
+			return 0, 0, fmt.Errorf("[workspace.js] compiling %s (%s): %w", mem.Name, mem.Path, err)
+		}
+
+		// Write package.json inside outDir with "types" FIRST so tsc & node resolve cleanly!
+		baseJS := strings.TrimSuffix(filepath.Base(entry), ".ts") + ".js"
+		baseDTS := strings.TrimSuffix(filepath.Base(entry), ".ts") + ".d.ts"
+		pkgJSON := fmt.Sprintf("{\"name\":%q,\"type\":\"module\",\"main\":\"./%s\",\"types\":\"./%s\",\"exports\":{\".\":{\"types\":\"./%s\",\"import\":\"./%s\",\"default\":\"./%s\"}}}\n",
+			mem.Name, baseJS, baseDTS, baseDTS, baseJS, baseJS)
+		if err := os.WriteFile(filepath.Join(outDir, "package.json"), []byte(pkgJSON), 0o644); err != nil {
+			return 0, 0, err
+		}
+		_ = os.WriteFile(stampPath, []byte(fp+"\n"), 0o644)
+		rebuilt++
+	}
+	return rebuilt, cached, nil
+}
+
+func topoSortJSWorkspace(members []manifest.JSWorkspaceMember) ([]manifest.JSWorkspaceMember, error) {
+	byName := make(map[string]manifest.JSWorkspaceMember, len(members))
+	for _, m := range members {
+		byName[m.Name] = m
+	}
+	state := make(map[string]int, len(members))
+	var out []manifest.JSWorkspaceMember
+	var visit func(name string) error
+	visit = func(name string) error {
+		switch state[name] {
+		case 2:
+			return nil
+		case 1:
+			return fmt.Errorf("[workspace.js]: cyclic package dependency involving %q", name)
+		}
+		state[name] = 1
+		mem := byName[name]
+		for _, dep := range mem.Deps {
+			if _, ok := byName[dep]; !ok {
+				return fmt.Errorf("[workspace.js].%s depends on unknown JS workspace package %q", name, dep)
+			}
+			if err := visit(dep); err != nil {
+				return err
+			}
+		}
+		state[name] = 2
+		out = append(out, mem)
+		return nil
+	}
+	for _, m := range members {
+		if err := visit(m.Name); err != nil {
+			return nil, err
+		}
+	}
+	return out, nil
 }
 
 func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manifest.GoBuildConfig, wsMembers []manifest.GoWorkspaceMember, appLabel string) error {
@@ -224,12 +409,13 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 	activeCompileCfg := compileCfg
 	activeLinkCfg := linkCfg
 	var rootSkipDirs []string
+	wsRebuilt, wsCached := 0, 0
 	if len(wsMembers) > 0 {
 		if _, err := os.Stat(goCompileBin); err != nil {
 			return fmt.Errorf("[workspace.go] requires nixpm-go-compile helper in %s/bin (run 'nixpm install')", nixpmDir)
 		}
 		var err error
-		activeCompileCfg, rootSkipDirs, err = buildGoWorkspace(projectDir, workDir, nixpmDir, goBin, goCompileBin, compileCfg, wsMembers, env)
+		activeCompileCfg, rootSkipDirs, wsRebuilt, wsCached, err = buildGoWorkspace(projectDir, workDir, nixpmDir, goBin, goCompileBin, compileCfg, wsMembers, env)
 		if err != nil {
 			return err
 		}
@@ -258,11 +444,8 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("nixpm-go-compile failed: %w", err)
 		}
-		wsNote := ""
-		if len(wsMembers) > 0 {
-			wsNote = fmt.Sprintf(", %d workspace modules", len(wsMembers))
-		}
-		fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external deps recompiled%s)\n",
+		wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace modules")
+		fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external deps recompiled)%s\n",
 			tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
 		return nil
 	}
@@ -326,26 +509,26 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 }
 
 // buildGoWorkspace compiles local Go monorepo submodules in topological dependency order,
-// shadowing any older registry entries for those module paths.
+// using the content-hashed `.nixpm/ws-cache/go/` incremental cache so unchanged local
+// modules skip recompilation completely!
 func buildGoWorkspace(
 	projectDir, workDir, nixpmDir, goBin, goCompileBin, baseImportCfg string,
 	members []manifest.GoWorkspaceMember,
 	env []string,
-) (string, []string, error) {
+) (string, []string, int, int, error) {
 	ordered, err := topoSortGoWorkspace(members)
 	if err != nil {
-		return "", nil, err
+		return "", nil, 0, 0, err
 	}
 
 	wsRoot := filepath.Join(nixpmDir, "go", "workspace")
-	_ = os.RemoveAll(wsRoot)
 	if err := os.MkdirAll(wsRoot, 0o755); err != nil {
-		return "", nil, err
+		return "", nil, 0, 0, err
 	}
 
 	baseBytes, err := os.ReadFile(baseImportCfg)
 	if err != nil {
-		return "", nil, err
+		return "", nil, 0, 0, err
 	}
 	var filteredLines []string
 	for _, line := range strings.Split(string(baseBytes), "\n") {
@@ -370,11 +553,14 @@ func buildGoWorkspace(
 
 	workCfgPath := filepath.Join(wsRoot, "workspace.importcfg")
 	if err := os.WriteFile(workCfgPath, []byte(strings.Join(filteredLines, "\n")+"\n"), 0o644); err != nil {
-		return "", nil, err
+		return "", nil, 0, 0, err
 	}
 
+	goRealPath, _ := filepath.EvalSymlinks(goBin)
+	rebuilt, cached := 0, 0
 	var rootSkipDirs []string
-	for idx, mem := range ordered {
+
+	for _, mem := range ordered {
 		modDir := mem.Path
 		if !filepath.IsAbs(modDir) {
 			modDir = filepath.Join(projectDir, modDir)
@@ -384,42 +570,68 @@ func buildGoWorkspace(
 			rootSkipDirs = append(rootSkipDirs, filepath.ToSlash(relFromWork))
 		}
 
-		outLib := filepath.Join(wsRoot, fmt.Sprintf("mod-%02d", idx))
-		args := []string{
-			"-go", goBin,
-			"-module", mem.Module,
-			"-src", modDir,
-			"-out-lib", outLib,
-			"-importcfg", workCfgPath,
-		}
-		if len(mem.Skip) > 0 {
-			args = append(args, "-skip", strings.Join(mem.Skip, ","))
-		}
-		cmd := exec.Command(goCompileBin, args...)
-		cmd.Dir = projectDir
-		cmd.Env = env
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		if err := cmd.Run(); err != nil {
-			return "", nil, fmt.Errorf("[workspace.go] building %s (%s): %w", mem.Module, mem.Path, err)
+		cfgHash := hashFileBytes(workCfgPath)
+		fp, err := computeWorkspaceFingerprint(modDir,
+			"mod="+mem.Module,
+			"skip="+strings.Join(mem.Skip, ","),
+			"go="+goRealPath,
+			"cfg="+cfgHash,
+		)
+		if err != nil {
+			return "", nil, 0, 0, fmt.Errorf("[workspace.go].%s fingerprint: %w", mem.Module, err)
 		}
 
-		modCfg, err := os.ReadFile(filepath.Join(outLib, "importcfg"))
+		outLib := wsCacheEntryDir(projectDir, "go", mem.Module, fp)
+		unlock := lockWSCacheEntry(outLib)
+		cachedCfgPath := filepath.Join(outLib, "importcfg")
+		if _, err := os.Stat(cachedCfgPath); err == nil {
+			cached++
+		} else {
+			_ = os.RemoveAll(outLib)
+			if err := os.MkdirAll(outLib, 0o755); err != nil {
+				unlock()
+				return "", nil, 0, 0, err
+			}
+			args := []string{
+				"-go", goBin,
+				"-module", mem.Module,
+				"-src", modDir,
+				"-out-lib", outLib,
+				"-importcfg", workCfgPath,
+			}
+			if len(mem.Skip) > 0 {
+				args = append(args, "-skip", strings.Join(mem.Skip, ","))
+			}
+			cmd := exec.Command(goCompileBin, args...)
+			cmd.Dir = projectDir
+			cmd.Env = env
+			cmd.Stdout = os.Stdout
+			cmd.Stderr = os.Stderr
+			if err := cmd.Run(); err != nil {
+				_ = os.RemoveAll(outLib)
+				unlock()
+				return "", nil, 0, 0, fmt.Errorf("[workspace.go] building %s (%s): %w", mem.Module, mem.Path, err)
+			}
+			rebuilt++
+		}
+		unlock()
+
+		modCfg, err := os.ReadFile(cachedCfgPath)
 		if err != nil {
-			return "", nil, fmt.Errorf("[workspace.go] reading compiled importcfg for %s: %w", mem.Module, err)
+			return "", nil, 0, 0, fmt.Errorf("[workspace.go] reading compiled importcfg for %s: %w", mem.Module, err)
 		}
 		f, err := os.OpenFile(workCfgPath, os.O_APPEND|os.O_WRONLY, 0o644)
 		if err != nil {
-			return "", nil, err
+			return "", nil, 0, 0, err
 		}
 		_, wErr := f.Write(modCfg)
 		_ = f.Close()
 		if wErr != nil {
-			return "", nil, wErr
+			return "", nil, 0, 0, wErr
 		}
 	}
 
-	return workCfgPath, rootSkipDirs, nil
+	return workCfgPath, rootSkipDirs, rebuilt, cached, nil
 }
 
 func topoSortGoWorkspace(members []manifest.GoWorkspaceMember) ([]manifest.GoWorkspaceMember, error) {
@@ -491,11 +703,13 @@ func buildRustWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg man
 	}
 
 	// Compile ONLY the local [workspace.rust] crates needed by this target in topological order!
+	wsRebuilt, wsCached := 0, 0
 	if len(wsMembers) > 0 {
-		wsArgs, err := buildRustWorkspace(projectDir, nixpmDir, rustcBin, argsFile, edition, cfg.OptLevel, wsMembers)
+		wsArgs, rebuilt, cached, err := buildRustWorkspace(projectDir, nixpmDir, rustcBin, argsFile, edition, cfg.OptLevel, wsMembers)
 		if err != nil {
 			return err
 		}
+		wsRebuilt, wsCached = rebuilt, cached
 		rustcArgs = append(rustcArgs, wsArgs...)
 	}
 
@@ -515,34 +729,36 @@ func buildRustWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg man
 		return fmt.Errorf("rustc build failed: %w", err)
 	}
 
-	wsNote := ""
-	if len(wsMembers) > 0 {
-		wsNote = fmt.Sprintf(", %d workspace crates", len(wsMembers))
-	}
-	fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external crates recompiled%s)\n",
+	wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace crates")
+	fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external crates recompiled)%s\n",
 		tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
 	return nil
 }
 
 // buildRustWorkspace compiles local Rust library/proc-macro crates declared under
-// [workspace.rust] in topological order into .nixpm/rust/workspace/ and returns the
-// extra rustc flags (-L dependency=... + --extern <crate>=<artifact>) for downstream targets.
+// [workspace.rust] in topological order using the content-hashed `.nixpm/ws-cache/rust/`
+// incremental cache, returning the extra rustc flags for downstream targets.
 func buildRustWorkspace(
 	projectDir, nixpmDir, rustcBin, baseArgsFile, defaultEdition, defaultOptLevel string,
 	members []manifest.RustWorkspaceMember,
-) ([]string, error) {
+) ([]string, int, int, error) {
 	ordered, err := topoSortRustWorkspace(members)
 	if err != nil {
-		return nil, err
+		return nil, 0, 0, err
 	}
 
 	wsDir := filepath.Join(nixpmDir, "rust", "workspace")
-	_ = os.RemoveAll(wsDir)
 	if err := os.MkdirAll(wsDir, 0o755); err != nil {
-		return nil, err
+		return nil, 0, 0, err
 	}
 
-	artifacts := make(map[string]string, len(ordered)) // normalized crate name -> artifact path
+	rustcReal, _ := filepath.EvalSymlinks(rustcBin)
+	baseArgsHash := hashFileBytes(baseArgsFile)
+
+	artifacts := make(map[string]string, len(ordered))
+	depHashes := make(map[string]string, len(ordered))
+	rebuilt, cached := 0, 0
+
 	for _, mem := range ordered {
 		crateIdent := strings.ReplaceAll(mem.Name, "-", "_")
 		ed := mem.Edition
@@ -557,52 +773,97 @@ func buildRustWorkspace(
 		if entry == "" {
 			entry = "src/lib.rs"
 		}
-		entryPath := filepath.Join(projectDir, mem.Path, entry)
-
-		args := []string{
-			"@" + baseArgsFile,
-			"--crate-name", crateIdent,
-			"--crate-type", ct,
-			"--edition", ed,
-			"-L", "dependency=" + wsDir,
-			"--out-dir", wsDir,
-		}
-		if defaultOptLevel != "" {
-			args = append(args, "-C", "opt-level="+defaultOptLevel)
-		}
-		if ct == "proc-macro" {
-			args = append(args, "--extern", "proc_macro")
-		}
-		for _, f := range mem.Features {
-			args = append(args, "--cfg", fmt.Sprintf(`feature=%q`, f))
-		}
-		for _, dep := range mem.Deps {
-			depIdent := strings.ReplaceAll(dep, "-", "_")
-			art := artifacts[depIdent]
-			if art == "" {
-				return nil, fmt.Errorf("[workspace.rust].%s: missing compiled artifact for workspace dep %q", mem.Name, dep)
-			}
-			args = append(args, "--extern", fmt.Sprintf("%s=%s", depIdent, art))
-		}
-		args = append(args, entryPath)
-
-		cmd := exec.Command(rustcBin, args...)
-		cmd.Dir = projectDir
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		if err := cmd.Run(); err != nil {
-			return nil, fmt.Errorf("[workspace.rust] compiling %s (%s): %w", mem.Name, entryPath, err)
-		}
+		crateDir := filepath.Join(projectDir, mem.Path)
+		entryPath := filepath.Join(crateDir, entry)
 
 		ext := ".rlib"
 		if ct == "proc-macro" {
 			ext = ".so"
 		}
-		artPath := filepath.Join(wsDir, "lib"+crateIdent+ext)
-		if _, err := os.Stat(artPath); err != nil {
-			return nil, fmt.Errorf("[workspace.rust] expected compiled artifact %s not found: %w", artPath, err)
+
+		extra := []string{
+			"crate=" + crateIdent,
+			"type=" + ct,
+			"ed=" + ed,
+			"opt=" + defaultOptLevel,
+			"feats=" + strings.Join(mem.Features, ","),
+			"rustc=" + rustcReal,
+			"args=" + baseArgsHash,
 		}
-		artifacts[crateIdent] = artPath
+		for _, dep := range mem.Deps {
+			depIdent := strings.ReplaceAll(dep, "-", "_")
+			extra = append(extra, "dep:"+depIdent+"="+depHashes[depIdent])
+		}
+		fp, err := computeWorkspaceFingerprint(crateDir, extra...)
+		if err != nil {
+			return nil, 0, 0, fmt.Errorf("[workspace.rust].%s fingerprint: %w", mem.Name, err)
+		}
+		depHashes[crateIdent] = fp
+
+		cacheDir := wsCacheEntryDir(projectDir, "rust", crateIdent, fp)
+		unlock := lockWSCacheEntry(cacheDir)
+		cachedArt := filepath.Join(cacheDir, "lib"+crateIdent+ext)
+		wsArt := filepath.Join(wsDir, "lib"+crateIdent+ext)
+
+		if _, err := os.Stat(cachedArt); err == nil {
+			cached++
+		} else {
+			_ = os.RemoveAll(cacheDir)
+			if err := os.MkdirAll(cacheDir, 0o755); err != nil {
+				unlock()
+				return nil, 0, 0, err
+			}
+			args := []string{
+				"@" + baseArgsFile,
+				"--crate-name", crateIdent,
+				"--crate-type", ct,
+				"--edition", ed,
+				"-L", "dependency=" + wsDir,
+				"--out-dir", cacheDir,
+			}
+			if defaultOptLevel != "" {
+				args = append(args, "-C", "opt-level="+defaultOptLevel)
+			}
+			if ct == "proc-macro" {
+				args = append(args, "--extern", "proc_macro")
+			}
+			for _, f := range mem.Features {
+				args = append(args, "--cfg", fmt.Sprintf(`feature=%q`, f))
+			}
+			for _, dep := range mem.Deps {
+				depIdent := strings.ReplaceAll(dep, "-", "_")
+				art := artifacts[depIdent]
+				if art == "" {
+					unlock()
+					return nil, 0, 0, fmt.Errorf("[workspace.rust].%s: missing compiled artifact for workspace dep %q", mem.Name, dep)
+				}
+				args = append(args, "--extern", fmt.Sprintf("%s=%s", depIdent, art))
+			}
+			args = append(args, entryPath)
+
+			cmd := exec.Command(rustcBin, args...)
+			cmd.Dir = projectDir
+			cmd.Stdout = os.Stdout
+			cmd.Stderr = os.Stderr
+			if err := cmd.Run(); err != nil {
+				_ = os.RemoveAll(cacheDir)
+				unlock()
+				return nil, 0, 0, fmt.Errorf("[workspace.rust] compiling %s (%s): %w", mem.Name, entryPath, err)
+			}
+			if _, err := os.Stat(cachedArt); err != nil {
+				unlock()
+				return nil, 0, 0, fmt.Errorf("[workspace.rust] expected compiled artifact %s not found: %w", cachedArt, err)
+			}
+			rebuilt++
+		}
+		unlock()
+
+		// Zero-copy symlink from wsDir -> content-addressed cache artifact!
+		_ = os.Remove(wsArt)
+		if err := os.Symlink(cachedArt, wsArt); err != nil {
+			return nil, 0, 0, err
+		}
+		artifacts[crateIdent] = wsArt
 	}
 
 	extraArgs := []string{"-L", "dependency=" + wsDir}
@@ -610,7 +871,7 @@ func buildRustWorkspace(
 		crateIdent := strings.ReplaceAll(mem.Name, "-", "_")
 		extraArgs = append(extraArgs, "--extern", fmt.Sprintf("%s=%s", crateIdent, artifacts[crateIdent]))
 	}
-	return extraArgs, nil
+	return extraArgs, rebuilt, cached, nil
 }
 
 func topoSortRustWorkspace(members []manifest.RustWorkspaceMember) ([]manifest.RustWorkspaceMember, error) {
@@ -756,16 +1017,22 @@ func runTarget(
 
 	if runJS {
 		entry := filepath.Join(workDir, buildCfg.JS.Entry)
-		if buildCfg.JS.TypeScript {
-			if err := buildJSWith(workDir, nixpmDir, buildCfg.JS, appLabel); err != nil {
+		jws, err := m.JSWorkspaceForApp(app)
+		if err != nil {
+			return err
+		}
+		if buildCfg.JS.TypeScript || len(jws) > 0 {
+			if err := buildJSWith(projectDir, workDir, nixpmDir, buildCfg.JS, jws, appLabel); err != nil {
 				return err
 			}
-			outDir := buildCfg.JS.OutDir
-			if outDir == "" {
-				outDir = "dist"
+			if buildCfg.JS.TypeScript {
+				outDir := buildCfg.JS.OutDir
+				if outDir == "" {
+					outDir = "dist"
+				}
+				base := strings.TrimSuffix(filepath.Base(buildCfg.JS.Entry), ".ts") + ".js"
+				entry = filepath.Join(workDir, outDir, base)
 			}
-			base := strings.TrimSuffix(filepath.Base(buildCfg.JS.Entry), ".ts") + ".js"
-			entry = filepath.Join(workDir, outDir, base)
 		}
 		nodeBin := filepath.Join(nixpmDir, "bin", "node")
 		return execPassthrough(workDir, nixpmDir, nodeBin, append([]string{entry}, passArgs...))
