@@ -123,17 +123,23 @@ func cmdPublish(args []string) error {
 		tuple = append(tuple, extra)
 	}
 
-	// Upsert the single compact JSON line into canonical v3 2-level shard pkg/<eco>/<d1>/<d2>.json
-	shardRel := shardRelPathFor(*eco, *name)
+	// Upsert the single compact JSON line into the registry's detected schema shard (v2 flat or v3 two-level)
+	schema := detectRegistrySchema(absReg)
+	shardRel := shardRelPathForSchema(schema, *eco, *name)
 	shardPath := filepath.Join(absReg, shardRel)
 	if err := upsertShardEntry(shardPath, *name, tuple); err != nil {
 		return err
 	}
-	if _, err := regenerateRegistryIndex(absReg); err != nil {
-		return fmt.Errorf("updating index.json: %w", err)
+	stagedPaths = append(stagedPaths, shardRel)
+	if schema.HasIndex {
+		if _, err := regenerateRegistryIndex(absReg); err != nil {
+			return fmt.Errorf("updating index.json: %w", err)
+		}
+		stagedPaths = append(stagedPaths, "index.json")
+		fmt.Printf("Updated compact v%d shard %s (+1 line for %s/%s@%s) & index.json\n", schema.Version, shardPath, *eco, *name, *version)
+	} else {
+		fmt.Printf("Updated compact v%d shard %s (+1 line for %s/%s@%s)\n", schema.Version, shardPath, *eco, *name, *version)
 	}
-	stagedPaths = append(stagedPaths, shardRel, "index.json")
-	fmt.Printf("Updated compact v3 shard %s (+1 line for %s/%s@%s) & index.json\n", shardPath, *eco, *name, *version)
 
 	if *withOverride {
 		ovRel := filepath.Join("pkg", *eco, "overrides", *name+".nix")

@@ -531,8 +531,15 @@ func realizeWithExpr(
 			if err != nil {
 				return nil, nil, nil, err
 			}
-			fmt.Fprintf(&b, "      %s = { kind = \"privateSrc\"; src = %s; };\n",
-				strconv.Quote(req.spec.Package), srcExpr)
+			// Backward-compatible with older v2 registry pins:
+			// - v3+ registries evaluate { kind = "privateSrc"; src = ...; } (supports nixpm-pkg.toml & package.nix)
+			// - older v2 registries still work natively if the private repo has package.nix,
+			//   or fail with a clear upgrade hint if it only has nixpm-pkg.toml!
+			fmt.Fprintf(&b, "      %s = let privSrc = %s; in if ((reg_default.meta or {}).schemaVersion or 2) >= 3 then { kind = \"privateSrc\"; src = privSrc; } else if builtins.pathExists (privSrc + \"/package.nix\") then privSrc + \"/package.nix\" else throw %s;\n",
+				strconv.Quote(req.spec.Package),
+				srcExpr,
+				strconv.Quote(fmt.Sprintf("nixpm: private package '%s/%s' uses nixpm-pkg.toml, which requires a schema v3+ registry pin (your pinned registry is v2; upgrade [registry].url or provide package.nix in the private repo)", eco, req.spec.Package)),
+			)
 		}
 		b.WriteString("    };\n")
 	}

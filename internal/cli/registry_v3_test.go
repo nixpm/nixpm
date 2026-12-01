@@ -129,3 +129,51 @@ func TestRegistryFmtCanonicalForwardCompatAndDuplicateRejection(t *testing.T) {
 		t.Fatalf("expected registry check to reject non-bool extra.build")
 	}
 }
+
+func TestRegistryBackwardCompatV2AndForwardCompatV4(t *testing.T) {
+	// 1. Legacy v2 flat-shard registry (no meta.json, no index.json, flat pkg/<eco>/<xx>.json, _2 slots)
+	v2 := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(v2, "pkg", "rust"), 0o755)
+	_ = os.WriteFile(filepath.Join(v2, "pkg", "rust", "st.json"), []byte(`{
+  "strcase": ["1.0.0", "local:rust/strcase", ""],
+  "strcase_2": ["2.0.0", "local:rust/strcase_2", ""]
+}
+`), 0o644)
+	_ = os.WriteFile(filepath.Join(v2, "pkg", "rust", "sl.json"), []byte(`{
+  "slugify": ["1.2.0", "local:rust/slugify", "", ["strcase"]]
+}
+`), 0o644)
+
+	schema := detectRegistrySchema(v2)
+	if schema.Version != 2 || schema.Sharding != "flat-v2" || schema.HasIndex {
+		t.Fatalf("expected v2 flat-shard schema, got %+v", schema)
+	}
+	if err := cmdRegistryFmt([]string{"--registry", v2}); err != nil {
+		t.Fatalf("fmt on v2 registry failed: %v", err)
+	}
+	// fmt MUST NOT pollute a v2 registry with meta.json or index.json!
+	if _, err := os.Stat(filepath.Join(v2, "meta.json")); err == nil {
+		t.Fatalf("fmt unexpectedly created meta.json in legacy v2 registry")
+	}
+	if _, err := os.Stat(filepath.Join(v2, "index.json")); err == nil {
+		t.Fatalf("fmt unexpectedly created index.json in legacy v2 registry")
+	}
+	if err := cmdRegistryCheck([]string{"--registry", v2}); err != nil {
+		t.Fatalf("check on legacy v2 registry failed: %v", err)
+	}
+	if got := filepath.ToSlash(shardRelPathForSchema(schema, "rust", "hexutil")); got != "pkg/rust/he.json" {
+		t.Fatalf("v2 shard path = %q, want pkg/rust/he.json", got)
+	}
+
+	// 2. Future v4 registry (schemaVersion=4 with unknown extra field) must validate cleanly with warning!
+	v4 := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(v4, "pkg", "js", "ms"), 0o755)
+	_ = os.WriteFile(filepath.Join(v4, "meta.json"), []byte(`{"schemaVersion":4,"sharding":"two-level-v3","futureMetaFlag":true}`), 0o644)
+	_ = os.WriteFile(filepath.Join(v4, "pkg", "js", "ms", "__.json"), []byte(`{"ms":["2.1.3","local:js/ms","",[],{"futureKey":"ok"}]}`), 0o644)
+	if err := cmdRegistryFmt([]string{"--registry", v4}); err != nil {
+		t.Fatalf("fmt on future v4 registry failed: %v", err)
+	}
+	if err := cmdRegistryCheck([]string{"--registry", v4}); err != nil {
+		t.Fatalf("check on future v4 registry failed: %v", err)
+	}
+}

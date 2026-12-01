@@ -28,6 +28,9 @@
         };
     in
     {
+      # Registry schema metadata (allows nixpm CLI to feature-detect v3+ capabilities in pure Nix)
+      meta = builtins.fromJSON (builtins.readFile ./meta.json);
+
       # Per-system structured package sets:
       #   registry.<system>.js.<pkg>
       #   registry.<system>.go.<pkg>
