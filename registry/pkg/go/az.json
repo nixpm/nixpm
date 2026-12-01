@@ -1,8 +1,0 @@
-{
-  "github.com/Azure/azure-sdk-for-go/sdk/azcore": ["v1.23.3","gomod:github.com/Azure/azure-sdk-for-go/sdk/azcore@v1.23.3","sha256-EX9QzPueZvMYXphq0Za4eryef5Wj/Omny0+ZuyMh+4g=",["github.com/Azure/azure-sdk-for-go/sdk/internal"]],
-  "github.com/Azure/azure-sdk-for-go/sdk/azidentity": ["v1.15.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/azidentity@v1.15.0","sha256-my9RUv1hMH5IDAQNL3tw6KTw/AfQsqHNjuPe+sMYfL0=",["github.com/Azure/azure-sdk-for-go/sdk/azcore","github.com/Azure/azure-sdk-for-go/sdk/internal","github.com/AzureAD/microsoft-authentication-library-for-go","golang.org/x/crypto"]],
-  "github.com/Azure/azure-sdk-for-go/sdk/internal": ["v1.13.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.0","sha256-Oil9RK4ax61WuT1pNUKPz3r/wq+XZ3f8heJrilHghdI=",["golang.org/x/net"]],
-  "github.com/Azure/azure-sdk-for-go/sdk/storage/azblob": ["v1.8.2","gomod:github.com/Azure/azure-sdk-for-go/sdk/storage/azblob@v1.8.2","sha256-vfiSPcac8CwTsfUgtbdXp5FWRCcE/iHLckD6H9IRT08=",["github.com/Azure/azure-sdk-for-go/sdk/azcore","github.com/Azure/azure-sdk-for-go/sdk/internal","github.com/Azure/azure-sdk-for-go/sdk/storage/internal","github.com/apache/arrow-go/v18"]],
-  "github.com/Azure/azure-sdk-for-go/sdk/storage/internal": ["v0.1.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/storage/internal@v0.1.0","sha256-2wJOqBP88R9t0hHzD+Wnv6V6FzdvpJp++YaX1bTZ9ik="],
-  "github.com/AzureAD/microsoft-authentication-library-for-go": ["v1.10.1","gomod:github.com/AzureAD/microsoft-authentication-library-for-go@v1.10.1","sha256-n6CyIHWq4s/5kh5O2jPdYpwk2qDaf0S8ZTWQC/uoGDs=",["github.com/golang-jwt/jwt/v5","github.com/google/uuid","github.com/kylelemons/godebug","github.com/pkg/browser","golang.org/x/sync"]]
-}

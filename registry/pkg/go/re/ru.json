@@ -1,0 +1,3 @@
+{
+  "github.com/redis/rueidis": ["v1.0.79","gomod:github.com/redis/rueidis@v1.0.79","sha256-10fLnen5WFbU9Kc1BS024EDhJULKWW29i0nq5SVJ1Ks=",["golang.org/x/sys"]]
+}

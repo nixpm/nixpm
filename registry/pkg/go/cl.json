@@ -1,5 +1,0 @@
-{
-  "github.com/clipperhouse/displaywidth": ["v0.11.0","gomod:github.com/clipperhouse/displaywidth@v0.11.0","sha256-dZwHNXBKxFLaJs9oaq/CaR5/jlgCT1LDALgHEMXo500=",["github.com/clipperhouse/uax29/v2"]],
-  "github.com/clipperhouse/uax29/v2": ["v2.7.0","gomod:github.com/clipperhouse/uax29/v2@v2.7.0","sha256-awOSiNCB32Te3+RGmHEgOThlCr7uiFQH0UCd3iaoBIc="],
-  "github.com/cloudflare/circl": ["v1.6.3","gomod:github.com/cloudflare/circl@v1.6.3","sha256-lYEgqxSAO/00T1mnZYTkpRcz6R7xYYgdwqYD4TDr5v4=",["golang.org/x/crypto","golang.org/x/sys"]]
-}

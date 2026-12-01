@@ -1,6 +1,0 @@
-{
-  "github.com/bodgit/plumbing": ["v1.3.0","gomod:github.com/bodgit/plumbing@v1.3.0","sha256-3lvLChg+eSPhloi27zLlT3QsedO894gwzAtt5sp2erE="],
-  "github.com/bodgit/sevenzip": ["v1.6.5","gomod:github.com/bodgit/sevenzip@v1.6.5","sha256-nviSN6qsCpeCY0ErLRvbBBEhf4YBryIVwPYLX9fNsRk=",["github.com/andybalholm/brotli","github.com/bodgit/plumbing","github.com/bodgit/windows","github.com/hashicorp/golang-lru/v2","github.com/klauspost/compress","github.com/pierrec/lz4/v4","github.com/spf13/afero","github.com/stangelandcl/ppmd","github.com/ulikunitz/xz","go4.org","golang.org/x/text"]],
-  "github.com/bodgit/windows": ["v1.0.1","gomod:github.com/bodgit/windows@v1.0.1","sha256-t9AM8u70MkZBjsNawhM+iOUNWoRkQED+TcRQDsVnflo="],
-  "github.com/boxes-ltd/imaging": ["v1.7.5","gomod:github.com/boxes-ltd/imaging@v1.7.5","sha256-7injRmQX0FeJ+xhx49Q1fkpo4FOZkepNRbP5b1niN8A=",["golang.org/x/image"]]
-}

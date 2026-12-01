@@ -118,12 +118,14 @@
           {
             system,
             overrides ? { },
+            sourceMirrors ? [ ],
           }:
           import ./lib/registry.nix {
             pkgs = nixpkgs.legacyPackages.${system};
             pkgRoot = ./pkg;
             srcRoot = ./src;
-            inherit overrides;
+            indexFile = ./index.json;
+            inherit overrides sourceMirrors;
           };
       };
     };

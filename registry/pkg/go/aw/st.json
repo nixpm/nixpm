@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/sts": ["v1.51.6","gomod:github.com/aws/aws-sdk-go-v2/service/sts@v1.51.6","sha256-Ffg5ECbNUDAifMVGvyO7hn/sTtUyeojOSg8WMmtZBIc=",["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/aws-sdk-go-v2/internal/v4a","github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding","github.com/aws/aws-sdk-go-v2/service/internal/presigned-url","github.com/aws/smithy-go"]]
+}

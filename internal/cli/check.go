@@ -74,8 +74,35 @@ func cmdCheck(args []string) error {
 		}
 	}
 
-	// 3. Validate overrides reference valid registries
+	// 3. Validate overrides & root deps reference valid registries / private paths
+	validateDep := func(scope, eco string, d manifest.DepSpec) {
+		if d.IsPrivate() {
+			if d.Path != "" {
+				absPath := d.Path
+				if !filepath.IsAbs(absPath) {
+					absPath = filepath.Join(dir, absPath)
+				}
+				fi, err := os.Stat(absPath)
+				if err != nil || !fi.IsDir() {
+					addErr("%s.%s: private package path %q does not exist", scope, d.Key, d.Path)
+				} else {
+					_, hasToml := os.Stat(filepath.Join(absPath, "nixpm-pkg.toml"))
+					_, hasNix := os.Stat(filepath.Join(absPath, "package.nix"))
+					if hasToml != nil && hasNix != nil {
+						addErr("%s.%s: private package path %q must contain 'nixpm-pkg.toml' or 'package.nix'", scope, d.Key, d.Path)
+					}
+				}
+			}
+			return
+		}
+		if d.Registry != "" && regs[d.Registry] == "" {
+			addErr("%s.%s references unknown registry %q", scope, d.Key, d.Registry)
+		}
+	}
 	for _, eco := range []string{"js", "go", "rust"} {
+		for _, d := range m.Deps[eco] {
+			validateDep(fmt.Sprintf("[deps.%s]", eco), eco, d)
+		}
 		for _, ov := range m.Overrides[eco] {
 			if ov.Registry != "" && regs[ov.Registry] == "" {
 				addErr("[overrides.%s].%s references unknown registry %q", eco, ov.Target, ov.Registry)
@@ -120,9 +147,7 @@ func cmdCheck(args []string) error {
 		} else {
 			for _, eco := range []string{"js", "go", "rust"} {
 				for _, d := range effDeps[eco] {
-					if d.Registry != "" && regs[d.Registry] == "" {
-						addErr("[apps.%s.deps.%s].%s references unknown registry %q", appName, eco, d.Key, d.Registry)
-					}
+					validateDep(fmt.Sprintf("[apps.%s.deps.%s]", appName, eco), eco, d)
 				}
 			}
 		}
@@ -180,9 +205,9 @@ func cmdCheck(args []string) error {
 					p := pkgByID[d.ID]
 					name := p.Name
 					if name == "" {
-						// Fallback parse from eco/name@ver
+						// Fallback parse from eco/name@ver (use LastIndexByte for @ version slots like ansi-colors@2@2.0.0)
 						rest := strings.TrimPrefix(d.ID, d.Ecosystem+"/")
-						if at := strings.IndexByte(rest, '@'); at > 0 {
+						if at := strings.LastIndexByte(rest, '@'); at > 0 {
 							name = rest[:at]
 						}
 					}

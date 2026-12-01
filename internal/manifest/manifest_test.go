@@ -22,7 +22,7 @@ substituters = ["file:///tmp/cache", "https://cache.nixos.org"]
 
 [deps.js]
 logfmt = "*"
-ansi2 = "ansi-colors_2"
+ansi2 = "ansi-colors@2"
 custom = { pkg = "pretty-table", alias = "pt" }
 
 [deps.go]
@@ -475,5 +475,78 @@ logger = "*"
 	childBytes, _ := os.ReadFile(filepath.Join(root, "apps", "web", "nixpm.toml"))
 	if !strings.Contains(string(childBytes), "cli-banner") {
 		t.Fatalf("child apps/web/nixpm.toml missing added dep:\n%s", string(childBytes))
+	}
+}
+
+func TestPrivateDepsRoundTripAndValidation(t *testing.T) {
+	raw := `
+[project]
+name = "priv-consumer"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[deps.js]
+"@acme/auth" = { path = "../acme-auth" }
+logfmt = "*"
+
+[deps.go]
+"github.com/acme/vault" = { git = "git+ssh://git@github.com/acme/vault.git", rev = "0123456789abcdef", subdir = "pkg/vault" }
+
+[deps.rust]
+acme-core = { git = "file:///tmp/acme-core", ref = "main" }
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if !m.HasPrivateDeps() {
+		t.Fatalf("expected HasPrivateDeps() == true")
+	}
+
+	tmp := t.TempDir()
+	if err := m.Save(tmp); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if !reloaded.HasPrivateDeps() {
+		t.Fatalf("expected HasPrivateDeps() == true after reload")
+	}
+
+	var foundJS, foundGo, foundRust bool
+	for _, d := range reloaded.Deps["js"] {
+		if d.Key == "@acme/auth" && d.Path == "../acme-auth" && d.IsPrivate() {
+			foundJS = true
+		}
+	}
+	for _, d := range reloaded.Deps["go"] {
+		if d.Key == "github.com/acme/vault" && d.Git == "git+ssh://git@github.com/acme/vault.git" && d.Rev == "0123456789abcdef" && d.Subdir == "pkg/vault" && d.IsPrivate() {
+			foundGo = true
+		}
+	}
+	for _, d := range reloaded.Deps["rust"] {
+		if d.Key == "acme-core" && d.Git == "file:///tmp/acme-core" && d.Ref == "main" && d.IsPrivate() {
+			foundRust = true
+		}
+	}
+	if !foundJS || !foundGo || !foundRust {
+		t.Fatalf("private deps did not round-trip cleanly: js=%v go=%v rust=%v (deps=%+v)", foundJS, foundGo, foundRust, reloaded.Deps)
+	}
+
+	// Reject conflicting path + git
+	bad := `
+[project]
+name = "bad"
+[registry]
+url = "path:./reg"
+[deps.js]
+foo = { path = "../foo", git = "https://example.com/foo.git" }
+`
+	if _, err := ParseManifest(bad); err == nil {
+		t.Fatalf("expected error when both path and git are specified")
 	}
 }

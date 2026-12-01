@@ -45,7 +45,19 @@ let
       meta,
     }:
     let
-      packageName = config.packageName or pname;
+      basePname =
+        if lib.hasPrefix "@" pname then
+          let
+            parts = lib.splitString "/" pname;
+            scope = builtins.elemAt parts 0;
+            rest = lib.concatStringsSep "/" (builtins.tail parts);
+          in
+          "${scope}/${builtins.head (lib.splitString "@" rest)}"
+        else
+          builtins.head (lib.splitString "@" pname);
+      packageName = config.packageName or basePname;
+      deprecatedMsg = meta.deprecated or "";
+      insecureList = meta.insecure or [ ];
       safePname = sanitizeDrvName pname;
       safeVersion = sanitizeDrvName version;
       moduleType = config.moduleType or "module";
@@ -57,7 +69,12 @@ let
           "index.cjs"
         else
           "index.mjs";
-      entry = config.entry or defaultEntry;
+      rawEntry = config.entry or defaultEntry;
+      entry =
+        if isTypeScript && lib.hasSuffix ".ts" rawEntry then
+          "${lib.removeSuffix ".ts" (lib.removePrefix "src/" rawEntry)}.js"
+        else
+          rawEntry;
       types = config.types or (if isTypeScript then "index.d.ts" else null);
       bins = config.bin or { };
       extraTsConfig = config.tsconfig or { };
@@ -269,6 +286,8 @@ let
           --argjson nativeDeps '${nativeDepsJson}' \
           --arg description "${meta.description or ""}" \
           --arg license "${meta.license or ""}" \
+          --arg deprecated "${deprecatedMsg}" \
+          --argjson insecure '${builtins.toJSON insecureList}' \
           '{
             schema: $schema,
             id: $id,
@@ -290,10 +309,12 @@ let
             deps: $deps,
             transitiveClosure: $transitiveClosure,
             nativeDeps: $nativeDeps,
-            meta: {
+            meta: ({
               description: $description,
               license: $license
             }
+            + (if $deprecated != "" then { deprecated: $deprecated } else {} end)
+            + (if ($insecure | length) > 0 then { insecure: $insecure } else {} end))
           }' > "$out/nixpm-pkg.json"
 
         runHook postInstall
@@ -312,6 +333,8 @@ let
         binaries = builtins.attrNames bins;
         description = meta.description or "";
         license = meta.license or "";
+        deprecated = deprecatedMsg;
+        insecure = insecureList;
       };
 
       meta = meta;

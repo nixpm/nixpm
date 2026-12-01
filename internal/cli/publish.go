@@ -124,15 +124,17 @@ func cmdPublish(args []string) error {
 		tuple = append(tuple, extra)
 	}
 
-	// Upsert the single compact JSON line into pkg/<eco>/<xx>.json
-	prefix := shardPrefixFor(*name)
-	shardRel := filepath.Join("pkg", *eco, prefix+".json")
+	// Upsert the single compact JSON line into canonical v3 2-level shard pkg/<eco>/<d1>/<d2>.json
+	shardRel := shardRelPathFor(*eco, *name)
 	shardPath := filepath.Join(absReg, shardRel)
 	if err := upsertShardEntry(shardPath, *name, tuple); err != nil {
 		return err
 	}
-	stagedPaths = append(stagedPaths, shardRel)
-	fmt.Printf("Updated compact shard %s (+1 line for %s/%s@%s)\n", shardPath, *eco, *name, *version)
+	if _, err := regenerateRegistryIndex(absReg); err != nil {
+		return fmt.Errorf("updating index.json: %w", err)
+	}
+	stagedPaths = append(stagedPaths, shardRel, "index.json")
+	fmt.Printf("Updated compact v3 shard %s (+1 line for %s/%s@%s) & index.json\n", shardPath, *eco, *name, *version)
 
 	if *withOverride {
 		ovRel := filepath.Join("pkg", *eco, "overrides", *name+".nix")

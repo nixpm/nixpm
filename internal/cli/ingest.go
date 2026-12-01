@@ -23,25 +23,28 @@ import (
 const ingestUserAgent = "nixpm/0.1 (+https://github.com/nixpm/nixpm)"
 
 // cmdIngest automates onboarding or updating upstream packages from npm, Go module proxy,
-// or crates.io directly into the ultra-compact nixpm/registry 2-char JSON shards.
+// or crates.io directly into the ultra-compact nixpm/registry v3 2-level JSON shards.
+// Supports `--recursive` to ingest an entire missing transitive dependency closure in one pass!
 // Uses pure Go stdlib + `nix hash path --sri` (zero npm, zero Cargo, zero `go get`, zero Python!).
 func cmdIngest(args []string) error {
 	fs := flag.NewFlagSet("ingest", flag.ContinueOnError)
 	regDir := fs.String("registry", "", "Path to local checkout of nixpm/registry (required)")
-	customName := fs.String("name", "", "Optional registry package name override (e.g. version slot like hookified_1)")
+	customName := fs.String("name", "", "Optional registry package name override (e.g. version slot like hookified@1)")
 	depsCSV := fs.String("deps", "", "Explicit comma-separated registry dependency names (overrides auto-detection)")
 	buildDepsCSV := fs.String("build-deps", "", "Optional comma-separated Rust build.rs dependency names")
 	featuresCSV := fs.String("features", "", "Optional comma-separated Rust crate features")
 	nativeCSV := fs.String("native", "", "Optional comma-separated nixpkgs native C deps (e.g. zlib,openssl)")
 	libsCSV := fs.String("libs", "", "Optional comma-separated C linker libs for -l (e.g. z,ssl)")
+	recursive := fs.Bool("recursive", false, "Recursively ingest all missing transitive dependencies in topological order")
+	maxDepth := fs.Int("max-depth", 8, "Maximum recursion depth for --recursive")
 	verify := fs.Bool("verify", true, "Hermetically build and verify nixpm.pkg/v1 ABI via Nix after writing shard")
 	dryRun := fs.Bool("dry-run", false, "Print the generated compact JSON tuple without modifying registry files")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"verify": true, "dry-run": true})); err != nil {
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"verify": true, "dry-run": true, "recursive": true})); err != nil {
 		return err
 	}
 
 	if fs.NArg() != 1 || (*regDir == "" && !*dryRun) {
-		return fmt.Errorf("usage: nixpm ingest --registry <dir> <npm:pkg[@ver] | gomod:mod[@ver] | crate:name[@ver]> [flags]")
+		return fmt.Errorf("usage: nixpm ingest --registry <dir> <npm:pkg[@ver] | gomod:mod[@ver] | crate:name[@ver]> [--recursive] [flags]")
 	}
 	rawSpec := fs.Arg(0)
 
@@ -61,95 +64,180 @@ func cmdIngest(args []string) error {
 	scheme := rawSpec[:colon]
 	body := rawSpec[colon+1:]
 
-	var res *ingestedPkg
-	var err error
+	eco := ""
 	switch scheme {
 	case "npm":
-		res, err = ingestNPM(body)
+		eco = "js"
 	case "gomod":
-		res, err = ingestGoMod(body)
+		eco = "go"
 	case "crate":
-		res, err = ingestCrate(body)
+		eco = "rust"
 	default:
 		return fmt.Errorf("unsupported ingest scheme %q (supported: npm:, gomod:, crate:)", scheme)
 	}
-	if err != nil {
-		return err
+
+	existing := map[string]bool{}
+	if absReg != "" {
+		existing = listExistingRegistryPackages(absReg, eco)
 	}
 
-	pkgName := res.DefaultName
-	if *customName != "" {
-		pkgName = *customName
-		if res.Ecosystem == "js" && pkgName != res.DefaultName {
-			res.Extra["pkg"] = res.DefaultName
+	inProgress := map[string]bool{}
+	ingestedCount := 0
+
+	var ingestOne func(specBody string, depth int, isRoot bool) (string, error)
+	ingestOne = func(specBody string, depth int, isRoot bool) (string, error) {
+		var res *ingestedPkg
+		var err error
+		switch scheme {
+		case "npm":
+			res, err = ingestNPM(specBody)
+		case "gomod":
+			res, err = ingestGoMod(specBody)
+		case "crate":
+			res, err = ingestCrate(specBody)
 		}
-	}
+		if err != nil {
+			return "", err
+		}
 
-	// Determine final dependency list
-	var deps []string
-	var missingDeps []string
-	if strings.TrimSpace(*depsCSV) != "" {
-		deps = splitCSV(*depsCSV)
-	} else if len(res.DetectedDeps) > 0 && absReg != "" {
-		existing := listExistingRegistryPackages(absReg, res.Ecosystem)
-		for _, d := range res.DetectedDeps {
-			if existing[d] {
-				deps = append(deps, d)
-			} else {
-				missingDeps = append(missingDeps, d)
+		pkgName := res.DefaultName
+		if isRoot && *customName != "" {
+			pkgName = *customName
+			if res.Ecosystem == "js" && pkgName != res.DefaultName {
+				res.Extra["pkg"] = res.DefaultName
 			}
 		}
-		sort.Strings(deps)
-		sort.Strings(missingDeps)
-	}
 
-	if bd := splitCSV(*buildDepsCSV); len(bd) > 0 {
-		res.Extra["buildDeps"] = bd
-	}
-	if feats := splitCSV(*featuresCSV); len(feats) > 0 {
-		res.Extra["features"] = feats
-	}
-	if native := splitCSV(*nativeCSV); len(native) > 0 {
-		res.Extra["native"] = native
-	}
-	if libs := splitCSV(*libsCSV); len(libs) > 0 {
-		res.Extra["libs"] = libs
-	}
-
-	// Build compact 1-line JSON tuple: [version, srcSpec, hash, deps?, extra?]
-	tuple := []any{res.Version, res.SrcSpec, res.Hash}
-	if len(deps) > 0 || len(res.Extra) > 0 {
-		if len(deps) == 0 {
-			tuple = append(tuple, nil)
-		} else {
-			tuple = append(tuple, deps)
+		// Recursively ingest missing transitive dependencies first (post-order!)
+		if *recursive && !*dryRun && depth < *maxDepth {
+			for _, dep := range res.DetectedDeps {
+				if existing[dep.Name] || inProgress[dep.Name] {
+					continue
+				}
+				inProgress[dep.Name] = true
+				childSpec := dep.Name
+				if dep.VersionHint != "" {
+					childSpec = dep.Name + "@" + dep.VersionHint
+				}
+				fmt.Printf("  [recursive depth=%d] ingesting missing dependency %s:%s...\n", depth+1, scheme, childSpec)
+				if _, err := ingestOne(childSpec, depth+1, false); err != nil {
+					fmt.Printf("  [warn] skipped recursive dep %s: %v\n", dep.Name, err)
+				}
+			}
+			for _, bdep := range res.DetectedBuildDeps {
+				if existing[bdep.Name] || inProgress[bdep.Name] {
+					continue
+				}
+				inProgress[bdep.Name] = true
+				fmt.Printf("  [recursive depth=%d] ingesting missing build-dep %s:%s...\n", depth+1, scheme, bdep.Name)
+				if _, err := ingestOne(bdep.Name, depth+1, false); err != nil {
+					fmt.Printf("  [warn] skipped recursive build-dep %s: %v\n", bdep.Name, err)
+				}
+			}
 		}
-	}
-	if len(res.Extra) > 0 {
-		tuple = append(tuple, res.Extra)
+
+		// Determine final dependency list
+		var deps []string
+		var missingDeps []string
+		if isRoot && strings.TrimSpace(*depsCSV) != "" {
+			deps = splitCSV(*depsCSV)
+		} else if len(res.DetectedDeps) > 0 && absReg != "" {
+			seen := map[string]bool{}
+			for _, d := range res.DetectedDeps {
+				if seen[d.Name] {
+					continue
+				}
+				seen[d.Name] = true
+				if existing[d.Name] {
+					deps = append(deps, d.Name)
+				} else {
+					missingDeps = append(missingDeps, d.Name)
+				}
+			}
+			sort.Strings(deps)
+			sort.Strings(missingDeps)
+		}
+
+		// Auto-wire detected Rust buildDeps when present in registry
+		if isRoot && strings.TrimSpace(*buildDepsCSV) != "" {
+			res.Extra["buildDeps"] = splitCSV(*buildDepsCSV)
+		} else if len(res.DetectedBuildDeps) > 0 && absReg != "" {
+			var bdeps []string
+			for _, bd := range res.DetectedBuildDeps {
+				if existing[bd.Name] {
+					bdeps = append(bdeps, bd.Name)
+				}
+			}
+			sort.Strings(bdeps)
+			if len(bdeps) > 0 {
+				res.Extra["buildDeps"] = bdeps
+			}
+		}
+
+		if isRoot {
+			if feats := splitCSV(*featuresCSV); len(feats) > 0 {
+				res.Extra["features"] = feats
+			}
+			if native := splitCSV(*nativeCSV); len(native) > 0 {
+				res.Extra["native"] = native
+			}
+			if libs := splitCSV(*libsCSV); len(libs) > 0 {
+				res.Extra["libs"] = libs
+			}
+		}
+
+		// Build compact 1-line JSON tuple: [version, srcSpec, hash, deps?, extra?]
+		tuple := []any{res.Version, res.SrcSpec, res.Hash}
+		if len(deps) > 0 || len(res.Extra) > 0 {
+			if len(deps) == 0 {
+				tuple = append(tuple, nil)
+			} else {
+				tuple = append(tuple, deps)
+			}
+		}
+		if len(res.Extra) > 0 {
+			tuple = append(tuple, res.Extra)
+		}
+
+		encoded, err := json.Marshal(tuple)
+		if err != nil {
+			return "", err
+		}
+		fmt.Printf("Ingested %s/%s@%s:\n  %q: %s\n", res.Ecosystem, pkgName, res.Version, pkgName, string(encoded))
+		if len(missingDeps) > 0 {
+			fmt.Printf("  Note: %d upstream deps not yet in registry (%s) — re-run with --recursive or pass --deps\n",
+				len(missingDeps), strings.Join(missingDeps, ", "))
+		}
+
+		if *dryRun {
+			return pkgName, nil
+		}
+
+		shardRel := shardRelPathFor(res.Ecosystem, pkgName)
+		shardPath := filepath.Join(absReg, shardRel)
+		if err := upsertShardEntry(shardPath, pkgName, tuple); err != nil {
+			return "", err
+		}
+		existing[pkgName] = true
+		ingestedCount++
+		fmt.Printf("Updated v3 shard %s\n", shardPath)
+		return pkgName, nil
 	}
 
-	encoded, err := json.Marshal(tuple)
+	rootName, err := ingestOne(body, 0, true)
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Ingested %s/%s@%s:\n  %q: %s\n", res.Ecosystem, pkgName, res.Version, pkgName, string(encoded))
-	if len(missingDeps) > 0 {
-		fmt.Printf("  Note: %d upstream deps not yet in registry (%s) — ingest them too or pass --deps\n",
-			len(missingDeps), strings.Join(missingDeps, ", "))
-	}
-
 	if *dryRun {
 		return nil
 	}
 
-	prefix := shardPrefixFor(pkgName)
-	shardRel := filepath.Join("pkg", res.Ecosystem, prefix+".json")
-	shardPath := filepath.Join(absReg, shardRel)
-	if err := upsertShardEntry(shardPath, pkgName, tuple); err != nil {
-		return err
+	if _, err := regenerateRegistryIndex(absReg); err != nil {
+		return fmt.Errorf("updating index.json: %w", err)
 	}
-	fmt.Printf("Updated shard %s\n", shardPath)
+	if ingestedCount > 1 {
+		fmt.Printf("Recursive ingest complete: wrote %d packages and updated %s\n", ingestedCount, filepath.Join(absReg, "index.json"))
+	}
 
 	if *verify {
 		runner := nix.NewRunner(nil, nil)
@@ -157,7 +245,7 @@ func cmdIngest(args []string) error {
 		if err != nil {
 			return err
 		}
-		installable := fmt.Sprintf("path:%s#packages.%s.\"%s/%s\"", absReg, system, res.Ecosystem, pkgName)
+		installable := fmt.Sprintf("path:%s#packages.%s.\"%s/%s\"", absReg, system, eco, rootName)
 		fmt.Printf("Verifying hermetic Nix build: %s...\n", installable)
 		outPaths, err := runner.BuildInstallables([]string{installable})
 		if err != nil {
@@ -172,14 +260,20 @@ func cmdIngest(args []string) error {
 	return nil
 }
 
+type detectedDep struct {
+	Name        string
+	VersionHint string // optional exact version hint (e.g. from go.mod require)
+}
+
 type ingestedPkg struct {
-	Ecosystem    string
-	DefaultName  string
-	Version      string
-	SrcSpec      string
-	Hash         string
-	DetectedDeps []string
-	Extra        map[string]any
+	Ecosystem         string
+	DefaultName       string
+	Version           string
+	SrcSpec           string
+	Hash              string
+	DetectedDeps      []detectedDep
+	DetectedBuildDeps []detectedDep
+	Extra             map[string]any
 }
 
 func splitSpecVersion(body string) (string, string) {
@@ -265,7 +359,7 @@ func ingestNPM(body string) (*ingestedPkg, error) {
 	}
 
 	extra := map[string]any{}
-	var deps []string
+	var deps []detectedDep
 	if pkgBytes, err := os.ReadFile(filepath.Join(unpacked, "package.json")); err == nil {
 		var pj struct {
 			Description  string            `json:"description"`
@@ -297,7 +391,7 @@ func ingestNPM(body string) (*ingestedPkg, error) {
 				}
 			}
 			for d := range pj.Dependencies {
-				deps = append(deps, d)
+				deps = append(deps, detectedDep{Name: d})
 			}
 		}
 	}
@@ -368,8 +462,7 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 		return nil, err
 	}
 
-	// Parse direct requires from go.mod if present
-	var deps []string
+	var deps []detectedDep
 	goModFile := filepath.Join(tmp, filepath.FromSlash(modPath+"@"+ver), "go.mod")
 	if gmBytes, err := os.ReadFile(goModFile); err == nil {
 		deps = parseGoModRequires(string(gmBytes))
@@ -386,8 +479,8 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 	}, nil
 }
 
-func parseGoModRequires(content string) []string {
-	var deps []string
+func parseGoModRequires(content string) []detectedDep {
+	var deps []detectedDep
 	inBlock := false
 	for _, rawLine := range strings.Split(content, "\n") {
 		line := strings.TrimSpace(rawLine)
@@ -411,12 +504,12 @@ func parseGoModRequires(content string) []string {
 		if strings.HasPrefix(line, "require ") && !inBlock {
 			fields := strings.Fields(strings.TrimPrefix(line, "require "))
 			if len(fields) >= 2 {
-				deps = append(deps, fields[0])
+				deps = append(deps, detectedDep{Name: fields[0], VersionHint: fields[1]})
 			}
 		} else if inBlock {
 			fields := strings.Fields(line)
 			if len(fields) >= 2 {
-				deps = append(deps, fields[0])
+				deps = append(deps, detectedDep{Name: fields[0], VersionHint: fields[1]})
 			}
 		}
 	}
@@ -429,7 +522,7 @@ func ingestCrate(body string) (*ingestedPkg, error) {
 		return nil, fmt.Errorf("empty Rust crate name")
 	}
 
-	var apiDesc, apiLicense string
+	var apiDesc string
 	if ver == "" {
 		metaBytes, err := httpGetBytes("https://crates.io/api/v1/crates/" + name)
 		if err != nil {
@@ -477,45 +570,80 @@ func ingestCrate(body string) (*ingestedPkg, error) {
 	}
 
 	extra := map[string]any{}
-	var deps []string
+	var deps []detectedDep
+	var buildDeps []detectedDep
 	if ctBytes, err := os.ReadFile(filepath.Join(unpacked, "Cargo.toml")); err == nil {
-		edition, desc, lic, isProcMacro, libPath, cargoDeps := parseBasicCargoToml(string(ctBytes))
-		if edition != "" && edition != "2021" {
-			extra["edition"] = edition
+		parsed := parseCargoTomlMetadata(string(ctBytes))
+		if parsed.Edition != "" && parsed.Edition != "2021" {
+			extra["edition"] = parsed.Edition
 		}
-		if isProcMacro {
+		if parsed.IsProcMacro {
 			extra["type"] = "proc-macro"
 		}
-		if libPath != "" && libPath != "src/lib.rs" {
-			extra["entry"] = libPath
+		if parsed.LibName != "" && parsed.LibName != strings.ReplaceAll(name, "-", "_") {
+			extra["crate"] = parsed.LibName
 		}
-		if desc != "" {
-			extra["desc"] = desc
+		if parsed.LibPath != "" && parsed.LibPath != "src/lib.rs" {
+			extra["entry"] = parsed.LibPath
+		}
+		if parsed.BuildDisabled {
+			extra["build"] = false
+		} else if parsed.BuildScript != "" && parsed.BuildScript != "build.rs" {
+			extra["buildScript"] = parsed.BuildScript
+		}
+		if len(parsed.DefaultFeatures) > 0 {
+			extra["features"] = parsed.DefaultFeatures
+		}
+		if parsed.Description != "" {
+			extra["desc"] = parsed.Description
 		} else if apiDesc != "" {
 			extra["desc"] = apiDesc
 		}
-		if lic != "" {
-			extra["license"] = lic
-		} else if apiLicense != "" {
-			extra["license"] = apiLicense
+		if parsed.License != "" {
+			extra["license"] = parsed.License
 		}
-		deps = cargoDeps
+		for _, d := range parsed.Deps {
+			deps = append(deps, detectedDep{Name: d})
+		}
+		for _, bd := range parsed.BuildDeps {
+			buildDeps = append(buildDeps, detectedDep{Name: bd})
+		}
 	}
 
 	return &ingestedPkg{
-		Ecosystem:    "rust",
-		DefaultName:  name,
-		Version:      ver,
-		SrcSpec:      fmt.Sprintf("crate:%s@%s", name, ver),
-		Hash:         hash,
-		DetectedDeps: deps,
-		Extra:        extra,
+		Ecosystem:         "rust",
+		DefaultName:       name,
+		Version:           ver,
+		SrcSpec:           fmt.Sprintf("crate:%s@%s", name, ver),
+		Hash:              hash,
+		DetectedDeps:      deps,
+		DetectedBuildDeps: buildDeps,
+		Extra:             extra,
 	}, nil
 }
 
-func parseBasicCargoToml(content string) (edition, desc, license string, isProcMacro bool, libPath string, deps []string) {
+type cargoTomlMeta struct {
+	Edition         string
+	Description     string
+	License         string
+	IsProcMacro     bool
+	LibName         string
+	LibPath         string
+	BuildScript     string
+	BuildDisabled   bool
+	DefaultFeatures []string
+	Deps            []string
+	BuildDeps       []string
+}
+
+func parseCargoTomlMetadata(content string) cargoTomlMeta {
+	var out cargoTomlMeta
 	section := ""
 	seenDep := map[string]bool{}
+	seenBuildDep := map[string]bool{}
+	featureDefs := map[string][]string{}
+	optionalDeps := map[string]bool{}
+
 	for _, rawLine := range strings.Split(content, "\n") {
 		line := strings.TrimSpace(rawLine)
 		if line == "" || strings.HasPrefix(line, "#") {
@@ -537,56 +665,141 @@ func parseBasicCargoToml(content string) (edition, desc, license string, isProcM
 		case "package":
 			switch k {
 			case "edition":
-				edition = unq
+				out.Edition = unq
 			case "description":
-				desc = unq
+				out.Description = unq
 			case "license":
-				license = unq
+				out.License = unq
+			case "build":
+				if v == "false" {
+					out.BuildDisabled = true
+				} else if unq != "" && unq != "true" {
+					out.BuildScript = unq
+				}
 			}
 		case "lib":
 			switch k {
 			case "proc-macro":
 				if v == "true" {
-					isProcMacro = true
+					out.IsProcMacro = true
 				}
+			case "name":
+				out.LibName = unq
 			case "path":
-				libPath = unq
+				out.LibPath = unq
+			}
+		case "features":
+			if strings.HasPrefix(v, "[") && strings.HasSuffix(v, "]") {
+				inner := strings.TrimSpace(v[1 : len(v)-1])
+				var items []string
+				for _, part := range strings.Split(inner, ",") {
+					item := strings.Trim(strings.TrimSpace(part), `"'`)
+					if item != "" {
+						items = append(items, item)
+					}
+				}
+				featureDefs[k] = items
 			}
 		case "dependencies":
-			// Skip clearly optional deps unless user passes --deps
 			if strings.Contains(v, "optional = true") || strings.Contains(v, "optional=true") {
+				optionalDeps[k] = true
 				continue
 			}
 			if !seenDep[k] {
 				seenDep[k] = true
-				deps = append(deps, k)
+				out.Deps = append(out.Deps, k)
+			}
+		case "build-dependencies":
+			if strings.Contains(v, "optional = true") || strings.Contains(v, "optional=true") {
+				continue
+			}
+			if !seenBuildDep[k] {
+				seenBuildDep[k] = true
+				out.BuildDeps = append(out.BuildDeps, k)
 			}
 		}
 		if strings.HasPrefix(section, "dependencies.") {
 			depName := strings.TrimPrefix(section, "dependencies.")
-			if !strings.Contains(depName, ".") && !seenDep[depName] && k != "optional" {
-				seenDep[depName] = true
-				deps = append(deps, depName)
+			if !strings.Contains(depName, ".") {
+				if k == "optional" && v == "true" {
+					optionalDeps[depName] = true
+				} else if !seenDep[depName] && !optionalDeps[depName] {
+					seenDep[depName] = true
+					out.Deps = append(out.Deps, depName)
+				}
+			}
+		} else if strings.HasPrefix(section, "build-dependencies.") {
+			depName := strings.TrimPrefix(section, "build-dependencies.")
+			if !strings.Contains(depName, ".") && !seenBuildDep[depName] && k != "optional" {
+				seenBuildDep[depName] = true
+				out.BuildDeps = append(out.BuildDeps, depName)
 			}
 		}
 	}
-	return
+
+	// Remove deps marked optional in table form
+	if len(optionalDeps) > 0 {
+		filtered := out.Deps[:0]
+		for _, d := range out.Deps {
+			if !optionalDeps[d] {
+				filtered = append(filtered, d)
+			}
+		}
+		out.Deps = filtered
+	}
+
+	// Expand [features] default = [...] (including any optional deps activated by default!)
+	if defFeats, ok := featureDefs["default"]; ok && len(defFeats) > 0 {
+		featSet := map[string]bool{}
+		var expand func(f string)
+		expand = func(f string) {
+			f = strings.TrimPrefix(f, "dep:")
+			if idx := strings.IndexByte(f, '/'); idx >= 0 {
+				dep := strings.TrimSuffix(f[:idx], "?")
+				if optionalDeps[dep] && !seenDep[dep] {
+					seenDep[dep] = true
+					out.Deps = append(out.Deps, dep)
+				}
+				return
+			}
+			if optionalDeps[f] {
+				if !seenDep[f] {
+					seenDep[f] = true
+					out.Deps = append(out.Deps, f)
+				}
+				featSet[f] = true
+				return
+			}
+			if featSet[f] {
+				return
+			}
+			featSet[f] = true
+			for _, sub := range featureDefs[f] {
+				expand(sub)
+			}
+		}
+		for _, f := range defFeats {
+			expand(f)
+		}
+		for f := range featSet {
+			out.DefaultFeatures = append(out.DefaultFeatures, f)
+		}
+		sort.Strings(out.DefaultFeatures)
+	}
+
+	return out
 }
 
 func listExistingRegistryPackages(absReg, eco string) map[string]bool {
 	out := make(map[string]bool)
 	ecoDir := filepath.Join(absReg, "pkg", eco)
-	entries, err := os.ReadDir(ecoDir)
-	if err != nil {
-		return out
-	}
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".json") {
-			continue
+	_ = filepath.Walk(ecoDir, func(path string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() || !strings.HasSuffix(info.Name(), ".json") {
+			return nil
 		}
-		data, err := os.ReadFile(filepath.Join(ecoDir, e.Name()))
+		data, err := os.ReadFile(path)
 		if err != nil {
-			continue
+			return nil
 		}
 		var m map[string]json.RawMessage
 		if err := json.Unmarshal(data, &m); err == nil {
@@ -594,7 +807,8 @@ func listExistingRegistryPackages(absReg, eco string) map[string]bool {
 				out[k] = true
 			}
 		}
-	}
+		return nil
+	})
 	return out
 }
 

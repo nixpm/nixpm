@@ -1,5 +1,0 @@
-{
-  "go.yaml.in/yaml/v3": ["v3.0.6","gomod:go.yaml.in/yaml/v3@v3.0.6","sha256-XGnGVduNWiJ6Duz+76XzMGWtypCEoH78tiURG0i++BY="],
-  "gopkg.in/yaml.v2": ["v2.4.0","gomod:gopkg.in/yaml.v2@v2.4.0","sha256-mvp0hw2MftGwhCXoUEB7UvckiLszrZfsNv9sxtAnvOI="],
-  "gopkg.in/yaml.v3": ["v3.0.1","gomod:gopkg.in/yaml.v3@v3.0.1","sha256-3uHtEFXjnf/FPvQHEkzGpmWno2VTEKtSuqTFiXZiCHc="]
-}

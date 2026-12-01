@@ -4,56 +4,58 @@
 
 ---
 
-## 1. Two-Tier Layout: Compact JSON Shards + Named Overrides
+## 1. Schema v3 Layout: Two-Level Shards + Lazy `index.json` + Named Overrides
 
-Instead of creating 200,000+ directories and `.nix` files, the registry separates the **95% standard packages** from the **5% bespoke packages**:
+Instead of creating 200,000+ directories and `.nix` files — or flat 1-level shards that suffer hot-shard skew on `@types/*` and `github.com/aws/*` — Registry Schema v3 (`meta.json`) combines **deterministic two-level JSON shards**, a **lazy `index.json`**, and **named `.nix` overrides** strictly for the ~5% bespoke packages:
 
 ```
 registry/
 ├── flake.nix
+├── meta.json                    # {"schemaVersion": 3, "sharding": "two-level-v3", "versionSlotSeparator": "@"}
+├── index.json                   # Fast O(deps) lazy package-name index (avoids reading untouched shards!)
 ├── lib/
-│   ├── mkPackage.nix            # Universal standard builder (ABI v1)
-│   ├── registry.nix             # Fast JSON shard loader + srcSpec expander + override merger
+│   ├── mkPackage.nix            # Universal standard builder (ABI v1, multi-output out + source)
+│   ├── registry.nix             # Lazy 2-level shard loader + srcSpec/mirror expander + privateSrc evaluator
 │   └── ecosystems/{js,go,rust}.nix
 └── pkg/
     ├── js/
-    │   ├── an.json              # 1 line per package: [version, srcSpec, hash, deps?, extra?]
-    │   ├── lo.json
+    │   ├── @ty/no.json          # Scoped npm: @<scope2>/<pkg2>.json
+    │   ├── an/si.json           # 1 line per package: [version, srcSpec, hash, deps?, extra?]
     │   └── overrides/           # ONLY for non-standard packages
     ├── go/
-    │   ├── ha.json
-    │   ├── lo.json
+    │   ├── aw/aw.json           # Domain-prefixed Go: <org2>/<sub2>.json
+    │   ├── ha/sh.json
     │   └── overrides/
     └── rust/
-        ├── he.json
-        ├── sl.json
-        ├── zl.json
+        ├── he/xu.json
+        ├── sl/ug.json
+        ├── zl/ib.json
         └── overrides/
-            └── zlib-ffi.nix     # Adds pkgs.zlib + -l z while version/hash stay in zl.json!
+            └── zlib-ffi.nix     # Adds pkgs.zlib + -l z while version/hash stay in zl/ib.json!
 ```
 
-### Why This Scales 100x Better Than Per-Package `.nix` Files
-- **Bounded file count**: At most `26 × 26 = 676` shard files per ecosystem even at 1,000,000 packages.
-- **~90 bytes/package (~35 bytes compressed)**: 50,000 packages fit in ~1.7 MB compressed; 1,000,000 packages fit in ~35 MB.
-- **1-line Git diffs**: Every version bump touches a single sorted line (`"1.0.0"` -> `"1.0.1"`, `"sha256-old"` -> `"sha256-new"`), minimizing merge conflicts across automated update trains.
-- **Fast Nix evaluation**: `builtins.fromJSON` parses thousands of entries in C++ in milliseconds instead of constructing Nix ASTs for every file.
+### Why Schema v3 Scales Cleanly to 1,000,000+ Packages
+- **Balanced 2-level sharding**: Uniformly distributes scoped npm packages (`@<scope2>/<pkg2>.json`), domain-prefixed Go modules (`<org2>/<sub2>.json`), and unscoped packages (`<c0c1>/<c2c3>.json`), eliminating hot shards.
+- **O(deps) lazy Nix evaluation**: `registry/index.json` lets `registry.nix` declare the full attrset in ~2 ms and parse **only** the shard files touched by a project's dependency closure (~195 ms single-package eval even at 100k+ packages).
+- **Collision-free `@` version slots**: Major versions coexist as `ansi-colors` + `ansi-colors@2` and `strcase` + `strcase@2`, never colliding with upstream package names containing underscores.
+- **~90 bytes/package (~35 bytes compressed)** + **1-line Git diffs**: Automated update bots edit a single sorted line per release.
 
 ---
 
-## 2. Standard Compact Tuple Schema (`pkg/<eco>/<xx>.json`)
+## 2. Standard Compact Tuple Schema (`pkg/<eco>/<d1>/<d2>.json`)
 
 Every standard package is a 3-to-5 element JSON tuple:
 
 ```json
 {
   "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]],
-  "pretty-table": ["1.0.0", "npm:pretty-table@1.0.0", "sha256-...", [["ansi-colors_2", "ansi-colors"]], {"ts": true}],
+  "pretty-table": ["1.0.0", "npm:pretty-table@1.0.0", "sha256-...", [["ansi-colors@2", "ansi-colors"]], {"ts": true}],
   "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}]
 }
 ```
 
 - `[0]` `version`: SemVer version string
-- `[1]` `srcSpec`: Compact source URI expanded inside Nix (zero language PMs!):
+- `[1]` `srcSpec`: Compact source URI expanded inside Nix (with optional `sourceMirrors` fallback URLs for resilience against upstream takedowns!):
   - `npm:<pkg>@<ver>` -> `fetchzip` from `registry.npmjs.org`
   - `gomod:<mod>@<ver>` -> `fetchzip` from `proxy.golang.org`
   - `crate:<name>@<ver>` -> `fetchzip` from `static.crates.io`
@@ -61,11 +63,14 @@ Every standard package is a 3-to-5 element JSON tuple:
   - `url:<https://...>` -> `fetchzip`
   - `local:<relpath>` -> self-contained local path under `src/<relpath>`
 - `[2]` `hash`: Content-addressed SRI hash (`sha256-...`)
-- `[3]` `deps` *(optional)*: List of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors_2", "ansi-colors"]`)
-- `[4]` `extra` *(optional)*: Standard metadata including native C libraries & Rust `build.rs` deps:
+- `[3]` `deps` *(optional)*: List of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors@2", "ansi-colors"]`)
+- `[4]` `extra` *(optional)*: Standard metadata including native C libraries, cross-platform rules, and advisories:
   - `native`: list of `nixpkgs` attribute paths (e.g. `["zlib"]`, `["openssl", "sqlite"]`, `["xorg.libX11"]`)
   - `libs`: list of C linker library names for `-l` (e.g. `["z"]`, `["ssl", "crypto"]`)
-  - `buildDeps`: list of Rust `build.rs` crate dependencies (e.g. `["rustversion"]`), compiled & linked hermetically inside Nix!
+  - `cgo`: boolean enabling CGO (`CGO_ENABLED=1` + `stdenv.cc` + `CGO_CFLAGS`/`CGO_LDFLAGS`) for Go modules
+  - `buildDeps`: list of Rust `build.rs` crate dependencies (e.g. `["rustversion"]`), compiled & linked hermetically inside Nix (including `cc-rs` C/C++ static lib compilation with `CC`/`CXX`/`AR`!)
+  - Platform-conditional metadata: `platforms` (`["linux", "darwin"]`), `depsByPlatform`, `nativeByPlatform`, `libsByPlatform`, `featuresByPlatform` (keyed by `"linux"`, `"darwin"`, `"x86_64-linux"`, `"aarch64-darwin"`, etc.)
+  - Security & lifecycle advisories: `deprecated` (string warning) and `insecure` (array of CVE/advisory strings surfaced by `nixpm install`, `nixpm doctor`, and `nixpm info`)
   - Ecosystem flags: `ts`, `pkg`, `bin`, `imp`, `pkgs`, `skip`, `bins`, `crate`, `type`, `edition`, `features`, `cfg`, `build`, `buildScript`, `desc`, `license`
 
 ### Multi-Output Derivations (`out` + `source`)
@@ -77,7 +82,7 @@ Every package in `nixpm/registry` uses `outputs = [ "out" "source" ]`:
 
 ## 3. Named Override Escape Hatch (`pkg/<eco>/overrides/<name>.nix`)
 
-Reserved strictly for genuinely unusual packages (custom C codegen, upstream patches, custom build hooks, or platform-specific conditionals):
+Reserved strictly for genuinely unusual packages (custom C codegen, upstream patches, or custom build hooks):
 
 ```nix
 # pkg/rust/overrides/zlib-ffi.nix
@@ -91,19 +96,55 @@ base // {
 }
 ```
 
-Because the override patches `base` (generated from `pkg/rust/zl.json`), automated update bots still only edit **1 line in `zl.json`** when `zlib-ffi` releases a new version! Standalone bespoke `.nix` derivations (`{ mkPackage, pkgs, ... }: mkPackage { ... }`) are also supported when a package has no shard tuple.
+Because the override patches `base` (generated from `pkg/rust/zl/ib.json`), automated update bots still only edit **1 line in `zl/ib.json`** when `zlib-ffi` releases a new version! Standalone bespoke `.nix` derivations (`{ mkPackage, pkgs, ... }: mkPackage { ... }`) are also supported when a package has no shard tuple.
 
 ---
 
-## 4. Automated Ingestion & Publishing Workflow (`nixpm ingest` / `nixpm publish`)
+## 4. Private Package Manifests (`nixpm-pkg.toml` in User/Org Repos)
+
+Proprietary or internal libraries do **not** need to be published to the public registry or wrapped in a private registry fork. Place a lightweight `nixpm-pkg.toml` (or `package.nix`) directly in the package's own Git repo or directory:
+
+```toml
+# nixpm-pkg.toml
+[package]
+name = "@acme/auth"
+version = "0.4.0"
+ecosystem = "js"          # js | go | rust
+entry = "src/index.ts"
+typescript = true
+desc = "Private org auth helper"
+
+[deps]
+logfmt = "*"              # Resolves against the consumer's public registry & other private pkgs!
+```
+
+Consumers reference it in `nixpm.toml` via `{ path = "..." }` or `{ git = "...", rev = "...", ref = "...", subdir = "..." }`:
+```toml
+[deps.js]
+"@acme/auth" = { path = "../acme-auth" }
+
+[deps.rust]
+acme-core = { git = "git+ssh://git@github.com/acme/acme-core.git", rev = "0123456789abcdef" }
+```
+`nixpm` injects these as `privateSrc` entries into `loadWithOverrides`, compiling them hermetically inside the consumer's exact pinned compiler toolchain and lockfile!
+
+---
+
+## 5. Automated Ingestion, Linting, PR-Scoped CI & Publishing
 
 ```bash
-# Auto-ingest an upstream package (fetches metadata, computes verified Nix SRI hash, updates shard & verifies build)
-nixpm ingest --registry ./registry npm:ms@2.1.3
+# Auto-ingest a package or entire transitive dependency graph into v3 shards + index.json
+nixpm ingest --registry ./registry --recursive npm:debug@4.4.3
 nixpm ingest --registry ./registry gomod:github.com/gorilla/mux@v1.8.1
-nixpm ingest --registry ./registry crate:rustversion@1.0.23
+nixpm ingest --registry ./registry --recursive crate:rustversion@1.0.23
 
-# Publish a standard package (+1 line in pkg/rust/se.json, verifies hermetic Nix build & ABI v1)
+# Lint the entire registry (schema v3, 2-level shard placement, SRI hashes, 0 dangling deps, 0 cycles, index.json)
+nixpm registry check --registry ./registry
+
+# Compute PR-scoped reverse-dependency cone (used by registry/.github/workflows/ci.yml)
+nixpm registry affected --registry ./registry --base origin/main
+
+# Publish a standard package (+1 line in pkg/rust/se/rd.json, verifies hermetic Nix build & ABI v1)
 nixpm publish \
   --registry ./registry \
   --eco rust \
@@ -112,12 +153,8 @@ nixpm publish \
   --src-spec crate:serde@1.0.215 \
   --hash sha256-... \
   --cache file:///srv/nixpm-cache
-
-# Publish a package that also needs a custom named override
-nixpm publish --registry ./registry --eco rust --name sqlite-ffi --version 1.0.0 \
-  --src-spec gh:org/sqlite-ffi@v1.0.0 --hash sha256-... --override
 ```
 
-## 5. Stabilized Release Channels
+## 6. Stabilized Release Channels
 - **`main`**: Rolling snapshot tracking the latest tested compiler & package versions.
 - **`release-26.11`**: Stabilized compiler ABI channel — only backports security/bug fixes without compiler ABI churn, maximizing long-lived binary cache hit rates for teams.

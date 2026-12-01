@@ -104,6 +104,8 @@ type CatalogEntry struct {
 	CrateName    string   `json:"crateName,omitempty"`
 	CrateType    string   `json:"crateType,omitempty"`
 	Edition      string   `json:"edition,omitempty"`
+	Deprecated   string   `json:"deprecated,omitempty"`
+	Insecure     []string `json:"insecure,omitempty"`
 }
 
 func (r *Runner) EvalCatalog(flakeRef, system string) (map[string]map[string]CatalogEntry, error) {

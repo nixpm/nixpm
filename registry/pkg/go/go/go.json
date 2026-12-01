@@ -1,0 +1,4 @@
+{
+  "github.com/goccy/go-json": ["v0.12.0","gomod:github.com/goccy/go-json@v0.12.0","sha256-1QjTdL/Fb0+llkV2FNDzyHnzs7pMowc35kpFJIWDskQ="],
+  "github.com/goccy/go-yaml": ["v1.19.2","gomod:github.com/goccy/go-yaml@v1.19.2","sha256-FwQMCdj/E0WN8kZIM5ZjWuFaq0I5/F9BBJYl0H9zQlo="]
+}

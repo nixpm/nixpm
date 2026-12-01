@@ -1,4 +1,0 @@
-{
-  "github.com/lib/pq": ["v1.12.3","gomod:github.com/lib/pq@v1.12.3","sha256-FKR1Xv9/fSnK0AD/CqpDOaqAmMtx9TLEKmW7n/drOOk="],
-  "modernc.org/libc": ["v1.79.1","gomod:modernc.org/libc@v1.79.1","sha256-7GiCw81qzmlEd5MYFcg559udBSZIIhOSFr1fcqh3YDQ=",["github.com/dustin/go-humanize","github.com/google/uuid","golang.org/x/sys","modernc.org/mathutil","modernc.org/memory"]]
-}

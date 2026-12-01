@@ -15,8 +15,39 @@
 let
   inherit (pkgs) lib rustc stdenv jq;
 
+  hp = pkgs.stdenv.hostPlatform;
   ccPath = "${stdenv.cc}/bin/cc";
-  rustTarget = pkgs.stdenv.hostPlatform.rust.rustcTarget;
+  cxxPath = "${stdenv.cc}/bin/c++";
+  arPath = "${stdenv.cc.bintools}/bin/ar";
+  rustTarget = hp.rust.rustcTarget;
+  dylibExt = hp.extensions.sharedLibrary; # ".so" on Linux, ".dylib" on macOS
+
+  targetOS =
+    if hp.isDarwin then
+      "macos"
+    else if hp.isLinux then
+      "linux"
+    else
+      hp.parsed.kernel.name;
+  targetArch = hp.parsed.cpu.name;
+  targetFamily = if hp.isWindows then "windows" else "unix";
+  targetEnv =
+    if hp.isDarwin then
+      ""
+    else if hp.isMusl then
+      "musl"
+    else
+      "gnu";
+  targetVendor = if hp.isDarwin then "apple" else "unknown";
+  targetPtrWidth = toString hp.parsed.cpu.bits;
+  targetEndian = if hp.isBigEndian then "big" else "little";
+  targetFeatures =
+    if hp.isx86_64 then
+      "fxsr,sse,sse2"
+    else if hp.isAarch64 then
+      "neon"
+    else
+      "";
 
   # Pure ABI metadata embedded in $out/nixpm-pkg.json (keeps crate Nix closures ~100 KiB
   # instead of dragging in 1+ GiB of rustc/llvm/gcc!)
@@ -50,7 +81,8 @@ let
       meta,
     }:
     let
-      crateName = config.crateName or (builtins.replaceStrings [ "-" ] [ "_" ] pname);
+      basePname = builtins.head (lib.splitString "@" pname);
+      crateName = config.crateName or (builtins.replaceStrings [ "-" ] [ "_" ] basePname);
       crateType = config.crateType or "rlib"; # "rlib" | "proc-macro"
       edition = toString (config.edition or "2021");
       entry = config.entry or "src/lib.rs";
@@ -61,6 +93,8 @@ let
       buildScript = config.buildScript or "";
       directNativeLibs = config.nativeLibs or [ ];
       bins = config.bins or [ ];
+      deprecatedMsg = meta.deprecated or "";
+      insecureList = meta.insecure or [ ];
 
       safePname = sanitizeDrvName pname;
       safeVersion = sanitizeDrvName version;
@@ -76,6 +110,9 @@ let
       );
 
       nativeLibDirs = map (n: "${lib.getLib n}/lib") allNativeDeps;
+      nativeIncDirs = map (n: "${lib.getDev n}/include") allNativeDeps;
+      cFlagsStr = lib.concatMapStringsSep " " (d: "-I${d}") nativeIncDirs;
+      ldFlagsStr = lib.concatMapStringsSep " " (d: "-L${d}") nativeLibDirs;
 
       depsMetaJson = builtins.toJSON (
         map (d: {
@@ -216,17 +253,24 @@ let
         export DEBUG="false"
         export PROFILE="release"
         export NUM_JOBS="1"
-        export CARGO_CFG_TARGET_OS="linux"
-        export CARGO_CFG_TARGET_ARCH="x86_64"
-        export CARGO_CFG_TARGET_FAMILY="unix"
-        export CARGO_CFG_TARGET_ENV="gnu"
-        export CARGO_CFG_TARGET_VENDOR="unknown"
-        export CARGO_CFG_TARGET_POINTER_WIDTH="64"
-        export CARGO_CFG_TARGET_ENDIAN="little"
+        export CARGO_CFG_TARGET_OS="${targetOS}"
+        export CARGO_CFG_TARGET_ARCH="${targetArch}"
+        export CARGO_CFG_TARGET_FAMILY="${targetFamily}"
+        export CARGO_CFG_TARGET_ENV="${targetEnv}"
+        export CARGO_CFG_TARGET_VENDOR="${targetVendor}"
+        export CARGO_CFG_TARGET_POINTER_WIDTH="${targetPtrWidth}"
+        export CARGO_CFG_TARGET_ENDIAN="${targetEndian}"
         export CARGO_CFG_TARGET_HAS_ATOMIC="8,16,32,64,ptr"
-        export CARGO_CFG_TARGET_HAS_ATOMIC_PTR="64"
-        export CARGO_CFG_UNIX=""
-        export CARGO_CFG_TARGET_FEATURE="fxsr,sse,sse2"
+        export CARGO_CFG_TARGET_HAS_ATOMIC_PTR="${targetPtrWidth}"
+        ${lib.optionalString (targetFamily == "unix") ''export CARGO_CFG_UNIX=""''}
+        export CARGO_CFG_TARGET_FEATURE="${targetFeatures}"
+        export CC="${ccPath}"
+        export CXX="${cxxPath}"
+        export AR="${arPath}"
+        export HOST_CC="${ccPath}"
+        export PATH="${stdenv.cc}/bin:${stdenv.cc.bintools}/bin:$PATH"
+        ${lib.optionalString (cFlagsStr != "") ''export CFLAGS="${cFlagsStr} ''${CFLAGS:-}"''}
+        ${lib.optionalString (ldFlagsStr != "") ''export LDFLAGS="${ldFlagsStr} ''${LDFLAGS:-}"''}
         ${featureEnvExports}
 
         RUSTC_ARGS=(--cap-lints allow --remap-path-prefix="$PWD=/src/${pname}-${version}")
@@ -274,8 +318,17 @@ let
                 cargo:rustc-link-search=*|cargo::rustc-link-search=*)
                   RUSTC_ARGS+=(-L "''${line#*=}")
                   ;;
+                cargo:rustc-flags=*|cargo::rustc-flags=*)
+                  for flg in ''${line#*=}; do
+                    RUSTC_ARGS+=("$flg")
+                  done
+                  ;;
               esac
             done < "$TMPDIR/build_script.out"
+            # Expose any static C libraries built by cc-rs inside $OUT_DIR!
+            if ls "$OUT_DIR"/*.a >/dev/null 2>&1; then
+              RUSTC_ARGS+=(-L "native=$OUT_DIR")
+            fi
           fi
         ''}
 
@@ -338,7 +391,7 @@ let
         ${
           if crateType == "proc-macro" then
             ''
-              ARTIFACT_REL="lib/lib${crateName}-$HASH.so"
+              ARTIFACT_REL="lib/lib${crateName}-$HASH${dylibExt}"
               META_REL=""
             ''
           else
@@ -376,6 +429,8 @@ let
           --argjson nativeDeps '${nativeDepsJson}' \
           --arg description "${meta.description or ""}" \
           --arg license "${meta.license or ""}" \
+          --arg deprecated "${deprecatedMsg}" \
+          --argjson insecure '${builtins.toJSON insecureList}' \
           '{
             schema: $schema,
             id: $id,
@@ -402,10 +457,12 @@ let
             deps: $deps,
             transitiveClosure: $transitiveClosure,
             nativeDeps: $nativeDeps,
-            meta: {
+            meta: ({
               description: $description,
               license: $license
             }
+            + (if $deprecated != "" then { deprecated: $deprecated } else {} end)
+            + (if ($insecure | length) > 0 then { insecure: $insecure } else {} end))
           }' > "$out/nixpm-pkg.json"
 
         runHook postInstall
@@ -428,6 +485,8 @@ let
         binaries = map (b: b.name) bins;
         description = meta.description or "";
         license = meta.license or "";
+        deprecated = deprecatedMsg;
+        insecure = insecureList;
       };
 
       meta = meta;

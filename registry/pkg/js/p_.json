@@ -1,4 +1,0 @@
-{
-  "p-limit": ["3.1.0","npm:p-limit@3.1.0","sha256-AMCtIV7mGwSuZn7PDlsDCHQ4n/pm5S5WG4H1FJC/sR8=",["yocto-queue"]],
-  "p-locate": ["5.0.0","npm:p-locate@5.0.0","sha256-trcSEXcZAqQr13/oSsJmVMRbMAMi6flvssbXHUsG9PY=",["p-limit"]]
-}

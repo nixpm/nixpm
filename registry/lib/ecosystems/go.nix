@@ -110,6 +110,20 @@ let
       onlyPkgs = config.pkgs or [ ];
       skipPkgs = config.skip or [ ];
       bins = config.bins or [ ];
+      useCgo = config.cgo or false;
+      directNativeLibs = config.nativeLibs or [ ];
+      allNativeLibs = lib.unique (
+        directNativeLibs
+        ++ lib.concatMap (p: p.passthru.nixpm.nativeLibs or [ ]) transitiveDeps
+      );
+      nativeLibDirs = map (n: "${lib.getLib n}/lib") allNativeDeps;
+      nativeIncDirs = map (n: "${lib.getDev n}/include") allNativeDeps;
+      cgoCFlags = lib.concatMapStringsSep " " (d: "-I${d}") nativeIncDirs;
+      cgoLdFlags =
+        lib.concatMapStringsSep " " (d: "-L${d} -Wl,-rpath,${d}") nativeLibDirs
+        + lib.optionalString (allNativeLibs != [ ]) (" " + lib.concatMapStringsSep " " (l: "-l${l}") allNativeLibs);
+      deprecatedMsg = meta.deprecated or "";
+      insecureList = meta.insecure or [ ];
 
       safePname = sanitizeDrvName pname;
       safeVersion = sanitizeDrvName version;
@@ -172,7 +186,7 @@ let
       inherit src;
       outputs = [ "out" "source" ];
 
-      nativeBuildInputs = [ go jq goCompileHelper ];
+      nativeBuildInputs = [ go jq goCompileHelper ] ++ lib.optional useCgo pkgs.stdenv.cc;
       dontConfigure = true;
 
       # Do not run default unpack on read-only store dirs when srcSubdir exists
@@ -198,21 +212,52 @@ let
         export GOCACHE="$TMPDIR/gocache"
         export GOPATH="$TMPDIR/gopath"
         export GOPROXY=off
-        export CGO_ENABLED=0
+        export CGO_ENABLED=${if useCgo then "1" else "0"}
+        ${lib.optionalString useCgo ''
+          export CC="${pkgs.stdenv.cc}/bin/cc"
+          export CGO_CFLAGS="${cgoCFlags} ''${CGO_CFLAGS:-}"
+          export CGO_LDFLAGS="${cgoLdFlags} ''${CGO_LDFLAGS:-}"
+        ''}
         mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/lib" "$out/include"
 
         cp "${stdlibCache}/stdlib.importcfg" "$TMPDIR/compile.importcfg"
         chmod u+w "$TMPDIR/compile.importcfg"
         ${depImportCfgLines}
 
-        ${goCompileHelper}/bin/nixpm-go-compile \
-          -go "${go}/bin/go" \
-          -module "${importPath}" \
-          -src "$WORK_SRC" \
-          -out-lib "$out/lib" \
-          -importcfg "$TMPDIR/compile.importcfg" \
-          ${pkgsFlag} \
-          ${skipFlag}
+        ${
+          if useCgo then
+            ''
+              # CGO-enabled Go module: assemble offline vendor from transitive deps' $source
+              # and run `go list -export` with CGO_ENABLED=1 to produce pre-compiled .a archives!
+              (
+                cd "$WORK_SRC"
+                if [ ! -f go.mod ]; then
+                  printf 'module %s\n\ngo 1.24\n' "${importPath}" > go.mod
+                fi
+                ${go}/bin/go list -export -f '{{if .Export}}{{.ImportPath}}={{.Export}}{{end}}' ./... > "$TMPDIR/cgo.list"
+                : > "$out/lib/importcfg"
+                while IFS='=' read -r imp path; do
+                  [ -z "$imp" ] && continue
+                  [ -z "$path" ] && continue
+                  [ ! -f "$path" ] && continue
+                  safe="$(printf '%s' "$imp" | sed 's|/|__|g')"
+                  cp "$path" "$out/lib/$safe.a"
+                  printf 'packagefile %s=%s/lib/%s.a\n' "$imp" "$out" "$safe" >> "$out/lib/importcfg"
+                done < "$TMPDIR/cgo.list"
+              )
+            ''
+          else
+            ''
+              ${goCompileHelper}/bin/nixpm-go-compile \
+                -go "${go}/bin/go" \
+                -module "${importPath}" \
+                -src "$WORK_SRC" \
+                -out-lib "$out/lib" \
+                -importcfg "$TMPDIR/compile.importcfg" \
+                ${pkgsFlag} \
+                ${skipFlag}
+            ''
+        }
 
         runHook postBuild
       '';
@@ -240,11 +285,16 @@ let
           --argjson binaries '${binsManifestJson}' \
           --arg importPath "${importPath}" \
           --arg packageName "${packageName}" \
+          --argjson cgo ${if useCgo then "true" else "false"} \
+          --argjson nativeLibDirs '${builtins.toJSON nativeLibDirs}' \
+          --argjson nativeLibs '${builtins.toJSON allNativeLibs}' \
           --argjson deps '${depsMetaJson}' \
           --argjson transitiveClosure '${transitivePathsJson}' \
           --argjson nativeDeps '${nativeDepsJson}' \
           --arg description "${meta.description or ""}" \
           --arg license "${meta.license or ""}" \
+          --arg deprecated "${deprecatedMsg}" \
+          --argjson insecure '${builtins.toJSON insecureList}' \
           '{
             schema: $schema,
             id: $id,
@@ -260,15 +310,20 @@ let
             },
             ecosystemMeta: {
               importPath: $importPath,
-              packageName: $packageName
+              packageName: $packageName,
+              cgo: $cgo,
+              nativeLibDirs: $nativeLibDirs,
+              nativeLibs: $nativeLibs
             },
             deps: $deps,
             transitiveClosure: $transitiveClosure,
             nativeDeps: $nativeDeps,
-            meta: {
+            meta: ({
               description: $description,
               license: $license
             }
+            + (if $deprecated != "" then { deprecated: $deprecated } else {} end)
+            + (if ($insecure | length) > 0 then { insecure: $insecure } else {} end))
           }' > "$out/nixpm-pkg.json"
 
         runHook postInstall
@@ -286,9 +341,12 @@ let
         name = pname;
         defaultAlias = importPath;
         nativeDeps = allNativeDeps;
+        nativeLibs = allNativeLibs;
         binaries = map (b: b.name) bins;
         description = meta.description or "";
         license = meta.license or "";
+        deprecated = deprecatedMsg;
+        insecure = insecureList;
       };
 
       meta = meta;

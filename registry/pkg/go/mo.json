@@ -1,4 +1,0 @@
-{
-  "github.com/molecule-man/go-brrr": ["v1.3.1","gomod:github.com/molecule-man/go-brrr@v1.3.1","sha256-yEQ13Ri+sbqTi2ntZNy9FTkuQy3dfqCzwbFlDtN+OFQ="],
-  "golang.org/x/mod": ["v0.42.0","gomod:golang.org/x/mod@v0.42.0","sha256-jT97Pl+WNjdUjerIg64EwpYQYtEOGwoyHA7kp7z41qA="]
-}

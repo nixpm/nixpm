@@ -11,9 +11,11 @@
 1. **Zero Local Dependency Compilation (Toolchain-Coupled Binary Cache)**
    - Rust `.rlib` crates, pre-compiled Rust `proc-macro` `.so` plugins, Go `.a` archives (+ cached Go stdlib), and transpiled TypeScript + `.d.ts` libraries are **pre-compiled once in CI** and fetched from the shared Nix binary cache.
    - Because Nix hashes the exact compiler toolchain into every derivation and `nixpm` links the exact matching compiler binaries into `.nixpm/bin/`, Rust `.rlib` and Go `.a` binary caching is **100% ABI-safe**.
-2. **O(1) Snapshot Resolution + Ultra-Compact Sharded Index (Scales to 1M+ Packages)**
-   - 99% of packages — including native C library FFI (`"native": ["zlib"], "libs": ["z"]`) — are a **single JSON line** (`[version, srcSpec, hash, deps?, extra?]`) inside a 2-char shard file (`pkg/<eco>/<xx>.json`, ~90 bytes/package!), saving `pkg/<eco>/overrides/<name>.nix` strictly for truly bespoke builds.
-   - A single Git commit defines a tested, mutually compatible package set across JS, Go, and Rust. Major versions coexist cleanly via version slots (`strcase` + `strcase_2`, `ansi-colors` + `ansi-colors_2`).
+2. **O(deps) Lazy Snapshot Resolution + v3 Two-Level Sharding (Scales to 1M+ Packages)**
+   - 99% of packages — including native C library FFI (`"native": ["zlib"], "libs": ["z"]`), CGO (`"cgo": true`), platform-conditional deps (`"depsByPlatform"`), and security advisories (`"deprecated"`, `"insecure"`) — are a **single JSON line** (`[version, srcSpec, hash, deps?, extra?]`) inside a deterministic **two-level shard** (`pkg/<eco>/<d1>/<d2>.json`, ~90 bytes/package!), preventing hot-shard skew (`@types/*`, `github.com/aws/*`).
+   - A generated `registry/index.json` enables **O(deps) lazy evaluation** in Nix (~195 ms for a single package), parsing ONLY the exact shards your project touches.
+   - Major versions coexist cleanly with collision-free `@` version slots (`strcase` + `strcase@2`, `ansi-colors` + `ansi-colors@2`).
+   - **Private package manifests (`nixpm-pkg.toml` / `package.nix`)** let teams host proprietary libraries in their own private Git repos (`{ git = "git+ssh://...", rev = "..." }`) or local paths (`{ path = "../acme-auth" }`) and compile them hermetically inside the consumer's exact registry fixpoint & binary cache.
 3. **One Standard Package Format (`nixpm.pkg/v1`, Multi-Output) + Minimal Local Shims**
    - Every package in every ecosystem produces a split multi-output `/nix/store/` layout (`$out`: `nixpm-pkg.json`, `lib/`, `bin/`, `include/`; separate `$source` output opt-in via `nixpm install --with-src` for IDEs & vendor mirrors — cutting binary-cache closure sizes dramatically!).
    - Minimal shims (~80–180 LOC each) wire raw compilers directly into `/nix/store/` with zero file copying:
@@ -95,13 +97,43 @@ nixpm cache status file:///tmp/shared-nixpm-cache
 # Re-assemble offline from lockfile + binary cache in milliseconds (or add --with-src for IDE sources)
 nixpm install --frozen --offline --cache file:///tmp/shared-nixpm-cache
 
-# Auto-ingest an upstream npm / Go module / crates.io package with verified Nix SRI hash!
-nixpm ingest --registry ./registry npm:ms@2.1.3
+# Auto-ingest an upstream npm / Go module / crates.io package (or entire transitive graph with --recursive!)
+nixpm ingest --registry ./registry --recursive npm:debug@4.4.3
 nixpm ingest --registry ./registry gomod:github.com/gorilla/mux@v1.8.1
-nixpm ingest --registry ./registry crate:itoa@1.0.19
+nixpm ingest --registry ./registry --recursive crate:itoa@1.0.19
 
-# Library author publishing workflow (+1 line in compact shard + hermetic Nix verification!)
+# Validate registry integrity (v3 schema, 2-level shard placement, dangling deps, cycles, index.json)
+nixpm registry check --registry ./registry
+
+# Compute PR-scoped reverse-dependency cone for CI
+nixpm registry affected --registry ./registry --base origin/main
+
+# Library author publishing workflow (+1 line in v3 2-level shard + hermetic Nix verification!)
 nixpm publish --registry ./registry --eco rust --name my-crate --version 0.1.0 --src ./src --deps slugify
+```
+
+### 5b. Private Packages in User / Org Repos (`nixpm-pkg.toml`)
+Packages that cannot be published to the public registry live in their own private Git repo (or local path) with a tiny `nixpm-pkg.toml` (or `package.nix`), and depend directly on public registry packages:
+
+```toml
+# Inside private repo git@github.com:acme/acme-core.git -> nixpm-pkg.toml
+[package]
+name = "acme-core"
+version = "0.9.0"
+ecosystem = "rust"
+edition = "2021"
+
+[deps]
+slugify = "*"
+```
+
+Consume it in any project's `nixpm.toml` — built hermetically under the consumer's exact pinned compiler & pushed to your private Nix binary cache:
+```toml
+[deps.js]
+"@acme/auth" = { path = "../acme-auth" }
+
+[deps.rust]
+acme-core = { git = "git+ssh://git@github.com/acme/acme-core.git", rev = "a1b2c3d4" }
 ```
 
 ### 6. Incremental Upgrades, Declarative Feature Overrides & Monorepo Workspaces

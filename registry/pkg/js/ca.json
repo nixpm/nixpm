@@ -1,5 +1,0 @@
-{
-  "@cacheable/memory": ["2.2.0","npm:@cacheable/memory@2.2.0","sha256-lO1Ce7EoFf7cpUgS//GU+DmePZrJh3laYv9N0Jp1Qbk=",["@cacheable/utils","@keyv/bigmap",["hookified_1","hookified"],"keyv"]],
-  "@cacheable/utils": ["2.5.0","npm:@cacheable/utils@2.5.0","sha256-/NRKOkRA+g/oxSG6V42oToZ3HSoE/xbSK8ID4Pvr3ts=",["hashery","keyv"]],
-  "cacheable": ["2.5.0","npm:cacheable@2.5.0","sha256-6ZeMyJvTswU3MKS02qvF1Zb/LLn+xOxJ4KEM2u7Z2Rk=",["@cacheable/memory","@cacheable/utils",["hookified_1","hookified"],"keyv","qified"]]
-}

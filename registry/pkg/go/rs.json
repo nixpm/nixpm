@@ -1,4 +1,0 @@
-{
-  "github.com/rs/cors": ["v1.11.1","gomod:github.com/rs/cors@v1.11.1","sha256-MLyypJoHnyMmnX/clT+hoodY09xP8+5McTWngXAzzQ8="],
-  "github.com/rs/xid": ["v1.6.0","gomod:github.com/rs/xid@v1.6.0","sha256-gR2Kp5+8J048VxTldsbab8hW8E6ka70FWR72IvAd1yg="]
-}

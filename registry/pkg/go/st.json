@@ -1,7 +1,0 @@
-{
-  "github.com/STARRY-S/zip": ["v0.2.3","gomod:github.com/STARRY-S/zip@v0.2.3","sha256-fN3pw+qoag09or5+O14L2oITG+0IYmG2pWMvqEEF9Cs="],
-  "github.com/stangelandcl/ppmd": ["v0.1.1","gomod:github.com/stangelandcl/ppmd@v0.1.1","sha256-S6z3RRCZoBG9BQ/MPfdywkoQstTx1qAIO2mwixMgmpQ="],
-  "github.com/stretchr/objx": ["v0.8.0","gomod:github.com/stretchr/objx@v0.8.0","sha256-C/0Th7uX4HX8qHaXcUJE6WbgQicZ35Xnvhnk4x3KHRs="],
-  "github.com/stretchr/testify": ["v1.12.1","gomod:github.com/stretchr/testify@v1.12.1","sha256-8d2lJDghv+Ul0mgCNkbz7i0RjhzU/CPGT6+TAKVV+5o=",["github.com/stretchr/objx","go.yaml.in/yaml/v3"]],
-  "strutil": ["1.0.0","local:go/strutil","",[],{"desc":"Pure Go string formatting and slugification utilities","license":"MIT"}]
-}

@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 3,
+  "sharding": "two-level-v3",
+  "versionSlotSeparator": "@",
+  "ecosystems": ["js", "go", "rust"]
+}

@@ -213,9 +213,9 @@ pass "Author publish -> binary cache -> consumer init/add/run workflow passed"
 step "8. Multi-snapshot pinning & surgical transitive CVE overrides (zero SAT solver, 100% cache hit outside cone)"
 HOTFIX_REG="$TMP/reg-hotfix"
 cp -r "$ROOT/registry" "$HOTFIX_REG"
-# Simulate an urgent CVE patch in hotfix registry: 1-line JSON tuple bump in pkg/<eco>/<xx>.json!
-sed -i 's/"1.0.0"/"1.0.1"/' "$HOTFIX_REG/pkg/rust/he.json"
-sed -i 's/"1.1.0"/"1.1.1"/' "$HOTFIX_REG/pkg/go/ha.json"
+# Simulate an urgent CVE patch in hotfix registry: 1-line JSON tuple bump in v3 2-level shard!
+sed -i 's/"1.0.0"/"1.0.1"/' "$HOTFIX_REG/pkg/rust/he/xu.json"
+sed -i 's/"1.1.0"/"1.1.1"/' "$HOTFIX_REG/pkg/go/ha/sh.json"
 
 OV_WORK="$TMP/override-app"
 mkdir -p "$OV_WORK/src"
@@ -392,7 +392,8 @@ step "10. Automated pure-Go upstream ingestion (nixpm ingest)"
 ING_REG="$TMP/reg-ingest"
 cp -r "$ROOT/registry" "$ING_REG"
 "$NIXPM" ingest --registry "$ING_REG" crate:fnv@1.0.7 --verify | grep -q "Verified ABI nixpm.pkg/v1: rust/fnv@1.0.7"
-grep -q '"fnv"' "$ING_REG/pkg/rust/fn.json"
+grep -q '"fnv"' "$ING_REG/pkg/rust/fn/v_.json"
+"$NIXPM" registry check --registry "$ING_REG" | grep -q "nixpm registry check: OK"
 pass "Automated upstream package ingestion (nixpm ingest) verified hermetically via Nix"
 
 step "11. Multi-app monorepo scoping (--app, cwd auto-detect, zero cross-app downloads/leaks, workspace pruning, frozen CI pull)"
@@ -846,4 +847,224 @@ EOF
 )
 pass "All 9 monorepo features passed (split manifests, [workspace.js], ws-cache, affected, native test, -j parallel, task, check, and nix2container OCI image!)"
 
-printf "\n\033[1;32mALL 12 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "13. Registry v3 (2-level sharding, lazy index, registry check/affected, recursive ingest, advisories, platform deps & private nixpm-pkg.toml repos)"
+
+# 13a. Verify registry v3 check passes on real registry and catches corruption
+"$NIXPM" registry check --registry "$ROOT/registry" | grep -q "nixpm registry check: OK"
+
+BAD_REG="$TMP/reg-bad"
+cp -r "$ROOT/registry" "$BAD_REG"
+# Corrupt index.json -> must fail check, then --fix-index repairs it!
+echo '{"js":[],"go":[],"rust":[]}' > "$BAD_REG/index.json"
+if "$NIXPM" registry check --registry "$BAD_REG" >/dev/null 2>&1; then
+  echo "ERROR: registry check failed to detect stale index.json!" >&2
+  exit 1
+fi
+"$NIXPM" registry check --registry "$BAD_REG" --fix-index | grep -q "nixpm registry check: OK"
+
+# Inject dangling dep -> must fail check!
+jq '.slugify[3] += ["does-not-exist"]' "$BAD_REG/pkg/rust/sl/ug.json" > "$BAD_REG/pkg/rust/sl/ug.json.tmp"
+mv "$BAD_REG/pkg/rust/sl/ug.json.tmp" "$BAD_REG/pkg/rust/sl/ug.json"
+if "$NIXPM" registry check --registry "$BAD_REG" >/dev/null 2>&1; then
+  echo "ERROR: registry check failed to detect dangling dependency!" >&2
+  exit 1
+fi
+
+# 13b. PR-scoped `nixpm registry affected` reverse-dependency cone
+AFF_REG="$TMP/reg-affected"
+cp -r "$ROOT/registry" "$AFF_REG"
+(
+  cd "$AFF_REG"
+  git init -q
+  git config user.email "ci@nixpm.dev"
+  git config user.name "nixpm CI"
+  git add -A
+  git commit -q -m "base v3 registry"
+  # Touch rust/hexutil -> reverse-dep cone MUST include rust/hexutil AND rust/slugify!
+  sed -i 's/"1.0.0"/"1.0.2"/' pkg/rust/he/xu.json
+  AFF_LIST="$("$NIXPM" registry affected --registry "$AFF_REG" --base HEAD)"
+  echo "$AFF_LIST" | grep -q '^rust/hexutil$'
+  echo "$AFF_LIST" | grep -q '^rust/slugify$'
+)
+
+# 13c. Recursive upstream ingestion (`nixpm ingest --recursive`) into v3 2-level shards + index.json
+REC_REG="$TMP/reg-recursive"
+cp -r "$ROOT/registry" "$REC_REG"
+rm -f "$REC_REG/pkg/js/ms/__.json" "$REC_REG/pkg/js/de/bu.json"
+"$NIXPM" registry check --registry "$REC_REG" --fix-index >/dev/null 2>&1 || true
+"$NIXPM" ingest --registry "$REC_REG" --recursive npm:debug@4.4.3 --verify | grep -q "Verified ABI nixpm.pkg/v1: js/debug@4.4.3"
+grep -q '"ms"' "$REC_REG/pkg/js/ms/__.json"
+grep -q '"debug"' "$REC_REG/pkg/js/de/bu.json"
+grep -q '"ms"' "$REC_REG/index.json"
+grep -q '"debug"' "$REC_REG/index.json"
+
+# 13d. Security advisories (`deprecated`, `insecure`) & platform-conditional deps (`depsByPlatform`)
+ADV_REG="$TMP/reg-advisory"
+cp -r "$ROOT/registry" "$ADV_REG"
+jq '.strutil[4] = ((.strutil[4] // {}) + {deprecated: "use strutil@2 instead", insecure: ["CVE-2026-9999: demo advisory"], depsByPlatform: {linux: ["hashutil"], darwin: ["hashutil"]}})' \
+  "$ADV_REG/pkg/go/st/ru.json" > "$ADV_REG/pkg/go/st/ru.json.tmp"
+mv "$ADV_REG/pkg/go/st/ru.json.tmp" "$ADV_REG/pkg/go/st/ru.json"
+ADV_WORK="$TMP/advisory-app"
+mkdir -p "$ADV_WORK"
+(
+  cd "$ADV_WORK"
+  "$NIXPM" init --name advisory-app --registry "path:$ADV_REG" --lang go
+  INST_OUT="$("$NIXPM" add go/strutil)"
+  echo "$INST_OUT"
+  echo "$INST_OUT" | grep -q "ADVISORY.*deprecated: use strutil@2 instead"
+  echo "$INST_OUT" | grep -q "ADVISORY.*CVE-2026-9999: demo advisory"
+  # Platform-conditional dep go/hashutil MUST be pulled transitively on linux/darwin!
+  jq -e '.packages | map(.name) | index("hashutil") != null' nixpm.lock >/dev/null
+  DOC_OUT="$("$NIXPM" doctor)"
+  echo "$DOC_OUT" | grep -q "CVE-2026-9999: demo advisory"
+  INFO_OUT="$("$NIXPM" info --registry "path:$ADV_REG" go/strutil)"
+  echo "$INFO_OUT" | grep -q "CVE-2026-9999: demo advisory"
+)
+
+# 13e. Private package manifests (`nixpm-pkg.toml`) stored in user repos (JS path, Go path, Rust Git repo!)
+PRIV_JS="$TMP/priv-acme-auth"
+mkdir -p "$PRIV_JS/src"
+cat > "$PRIV_JS/nixpm-pkg.toml" <<'EOF'
+[package]
+name = "@acme/auth"
+version = "0.4.0"
+ecosystem = "js"
+entry = "src/index.ts"
+typescript = true
+desc = "Private org auth helper"
+
+[deps]
+logfmt = "*"
+EOF
+cat > "$PRIV_JS/src/index.ts" <<'EOF'
+import { formatRecord } from "logfmt";
+export function auditLogin(user: string): string {
+  return formatRecord("auth", { user, privatePkg: true });
+}
+EOF
+
+PRIV_GO="$TMP/priv-acme-vault"
+mkdir -p "$PRIV_GO"
+cat > "$PRIV_GO/nixpm-pkg.toml" <<'EOF'
+[package]
+name = "github.com/acme/vault"
+version = "0.7.0"
+ecosystem = "go"
+import_path = "github.com/acme/vault"
+desc = "Private org Go vault helper"
+
+[deps]
+strutil = "*"
+EOF
+cat > "$PRIV_GO/vault.go" <<'EOF'
+package vault
+import "nixpm.dev/strutil"
+func KeyID(raw string) string { return "vault:" + strutil.Slugify(raw) }
+EOF
+
+PRIV_RS="$TMP/priv-acme-core"
+mkdir -p "$PRIV_RS/src"
+cat > "$PRIV_RS/nixpm-pkg.toml" <<'EOF'
+[package]
+name = "acme-core"
+version = "0.9.0"
+ecosystem = "rust"
+edition = "2021"
+desc = "Private org Rust crate hosted in Git"
+
+[deps]
+slugify = "*"
+EOF
+cat > "$PRIV_RS/src/lib.rs" <<'EOF'
+pub fn tag(input: &str) -> String {
+    format!("priv-git::{}", slugify::slug_with_hash(input))
+}
+EOF
+(
+  cd "$PRIV_RS"
+  git init -q
+  git config user.email "dev@acme.internal"
+  git config user.name "Acme Dev"
+  git add -A
+  git commit -q -m "initial private rust crate"
+)
+PRIV_RS_REV="$(git -C "$PRIV_RS" rev-parse HEAD)"
+
+PRIV_CONSUMER="$TMP/priv-consumer"
+mkdir -p "$PRIV_CONSUMER/src" "$PRIV_CONSUMER/cmd/app" "$PRIV_CONSUMER/rs/src"
+cat > "$PRIV_CONSUMER/package.json" <<'EOF'
+{"type":"module"}
+EOF
+cat > "$PRIV_CONSUMER/src/index.ts" <<'EOF'
+import { auditLogin } from "@acme/auth";
+console.log(auditLogin("alice"));
+EOF
+cat > "$PRIV_CONSUMER/cmd/app/main.go" <<'EOF'
+package main
+import (
+	"fmt"
+	"github.com/acme/vault"
+)
+func main() { fmt.Println(vault.KeyID("Top Secret Key")) }
+EOF
+cat > "$PRIV_CONSUMER/rs/src/main.rs" <<'EOF'
+fn main() { println!("{}", acme_core::tag("Private Crate Repo")); }
+EOF
+
+cat > "$PRIV_CONSUMER/nixpm.toml" <<EOF
+[project]
+name = "priv-consumer"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[deps.js]
+"@acme/auth" = { path = "$PRIV_JS" }
+
+[deps.go]
+"github.com/acme/vault" = { path = "$PRIV_GO" }
+
+[deps.rust]
+acme-core = { git = "file://$PRIV_RS", rev = "$PRIV_RS_REV" }
+
+[build.js]
+entry = "src/index.ts"
+typescript = true
+out_dir = "dist"
+
+[build.go]
+module = "example.com/priv-consumer"
+entry = "cmd/app"
+output = "bin/go-priv"
+
+[build.rust]
+entry = "rs/src/main.rs"
+edition = "2021"
+output = "bin/rs-priv"
+EOF
+
+(
+  cd "$PRIV_CONSUMER"
+  "$NIXPM" install
+  "$NIXPM" check | grep -q "nixpm check: OK"
+  GRAPH_OUT="$("$NIXPM" graph)"
+  echo "$GRAPH_OUT"
+  echo "$GRAPH_OUT" | grep -q "private:path:"
+  echo "$GRAPH_OUT" | grep -q "private:git:"
+
+  "$NIXPM" build
+  "$NIXPM" run --js | grep -q "user=alice privatePkg=true"
+  "$NIXPM" run --go | grep -q "vault:top-secret-key"
+  "$NIXPM" run --rust | grep -q "priv-git::private-crate-repo-"
+
+  # Push private + public closure to binary cache and verify offline --frozen restore!
+  PRIV_CACHE="$TMP/priv-cache"
+  "$NIXPM" cache push "file://$PRIV_CACHE"
+  rm -rf .nixpm node_modules
+  "$NIXPM" install --frozen --offline --cache "file://$PRIV_CACHE"
+  "$NIXPM" run --rust | grep -q "priv-git::private-crate-repo-"
+)
+pass "Registry v3 (2-level shards, lazy index, check/affected, recursive ingest, advisories, platform deps & private nixpm-pkg.toml repos) passed"
+
+printf "\n\033[1;32mALL 13 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

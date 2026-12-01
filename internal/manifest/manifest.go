@@ -28,12 +28,24 @@ type CacheConfig struct {
 type DepSpec struct {
 	// Key in nixpm.toml (defaults to Package name if not aliased)
 	Key string
-	// Registry package attribute name (e.g., "ansi-colors_2", "slugify")
+	// Registry package attribute name (e.g., "ansi-colors@2", "slugify")
 	Package string
 	// Optional local alias override (e.g., "ansi-colors", "my_slug")
 	Alias string
 	// Optional named registry pin from [registries] (defaults to "default")
 	Registry string
+	// Private package source fields (package stored outside public registry with nixpm-pkg.toml or package.nix)
+	Path   string // Local path to private package directory
+	Git    string // Git repo URL (e.g. git+ssh://..., https://..., file:///...)
+	Rev    string // Exact Git commit SHA
+	Ref    string // Git branch or tag ref (e.g. main, refs/tags/v1.0.0)
+	Subdir string // Optional subdirectory inside Git repository
+}
+
+// IsPrivate reports whether this dependency is sourced directly from a private user repo
+// or local directory containing nixpm-pkg.toml / package.nix rather than a public registry.
+func (d DepSpec) IsPrivate() bool {
+	return d.Path != "" || d.Git != ""
 }
 
 // OverrideSpec defines a surgical transitive DAG override under [overrides.<eco>].
@@ -707,7 +719,7 @@ func parseDepSpec(key string, val any) (DepSpec, error) {
 		if v == "*" || v == "" || v == "latest" {
 			return DepSpec{Key: key, Package: key}, nil
 		}
-		// String value names an explicit registry package slot (e.g. ansi = "ansi-colors_2")
+		// String value names an explicit registry package slot (e.g. ansi = "ansi-colors@2")
 		return DepSpec{Key: key, Package: v, Alias: key}, nil
 	case map[string]any:
 		pkg := asString(v["pkg"])
@@ -719,7 +731,31 @@ func parseDepSpec(key string, val any) (DepSpec, error) {
 		}
 		alias := asString(v["alias"])
 		reg := asString(v["registry"])
-		return DepSpec{Key: key, Package: pkg, Alias: alias, Registry: reg}, nil
+		p := strings.TrimPrefix(asString(v["path"]), "path:")
+		gitURL := asString(v["git"])
+		rev := asString(v["rev"])
+		ref := asString(v["ref"])
+		subdir := asString(v["subdir"])
+		if p != "" && gitURL != "" {
+			return DepSpec{}, fmt.Errorf("dependency cannot specify both 'path' and 'git'")
+		}
+		if (p != "" || gitURL != "") && reg != "" {
+			return DepSpec{}, fmt.Errorf("private dependency ('path'/'git') cannot also specify 'registry'")
+		}
+		if (rev != "" || ref != "" || subdir != "") && gitURL == "" {
+			return DepSpec{}, fmt.Errorf("'rev', 'ref', and 'subdir' require 'git'")
+		}
+		return DepSpec{
+			Key:      key,
+			Package:  pkg,
+			Alias:    alias,
+			Registry: reg,
+			Path:     p,
+			Git:      gitURL,
+			Rev:      rev,
+			Ref:      ref,
+			Subdir:   subdir,
+		}, nil
 	default:
 		return DepSpec{}, fmt.Errorf("expected string or inline table, got %T", val)
 	}
@@ -823,6 +859,26 @@ func (m *Manifest) HasOverrides() bool {
 	for _, list := range m.Overrides {
 		if len(list) > 0 {
 			return true
+		}
+	}
+	return false
+}
+
+func (m *Manifest) HasPrivateDeps() bool {
+	for _, list := range m.Deps {
+		for _, d := range list {
+			if d.IsPrivate() {
+				return true
+			}
+		}
+	}
+	for _, app := range m.Apps {
+		for _, list := range app.Deps {
+			for _, d := range list {
+				if d.IsPrivate() {
+					return true
+				}
+			}
 		}
 	}
 	return false
@@ -1662,13 +1718,13 @@ func (m *Manifest) Serialize() string {
 }
 
 func writeDepLine(b *strings.Builder, d DepSpec) {
-	if d.Registry == "" && d.Alias == "" && d.Package == d.Key {
+	if !d.IsPrivate() && d.Registry == "" && d.Alias == "" && d.Package == d.Key {
 		fmt.Fprintf(b, "%s = \"*\"\n", formatKey(d.Key))
-	} else if d.Registry == "" && d.Alias == d.Key && d.Package != d.Key {
+	} else if !d.IsPrivate() && d.Registry == "" && d.Alias == d.Key && d.Package != d.Key {
 		fmt.Fprintf(b, "%s = %s\n", formatKey(d.Key), formatValue(d.Package))
 	} else {
 		tbl := map[string]any{}
-		if d.Package != d.Key || (d.Registry == "" && d.Alias == "") {
+		if d.Package != d.Key || (!d.IsPrivate() && d.Registry == "" && d.Alias == "") {
 			tbl["pkg"] = d.Package
 		}
 		if d.Alias != "" {
@@ -1676,6 +1732,21 @@ func writeDepLine(b *strings.Builder, d DepSpec) {
 		}
 		if d.Registry != "" {
 			tbl["registry"] = d.Registry
+		}
+		if d.Path != "" {
+			tbl["path"] = d.Path
+		}
+		if d.Git != "" {
+			tbl["git"] = d.Git
+		}
+		if d.Rev != "" {
+			tbl["rev"] = d.Rev
+		}
+		if d.Ref != "" {
+			tbl["ref"] = d.Ref
+		}
+		if d.Subdir != "" {
+			tbl["subdir"] = d.Subdir
 		}
 		fmt.Fprintf(b, "%s = %s\n", formatKey(d.Key), formatValue(tbl))
 	}

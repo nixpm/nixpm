@@ -1,0 +1,4 @@
+{
+  "@types/esrecurse": ["4.3.1","npm:@types/esrecurse@4.3.1","sha256-N4ml1Ora9iq1LOgOHa1sg1pDmj68rWfk4jl19Le+Z6Y="],
+  "@types/estree": ["1.0.11","npm:@types/estree@1.0.11","sha256-3VNmAJcnruEjaCEgmkp6iqcnica3yALjz4F7pwXcL2U="]
+}

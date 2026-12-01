@@ -67,7 +67,7 @@ func runAppsInstall(
 						app.Name, eco, dep.Key, regName)
 				}
 				neededRegs[regName] = true
-				dedupKey := eco + "|" + regName + "|" + dep.Package
+				dedupKey := eco + "|" + regName + "|" + dep.Package + "|" + dep.Path + "|" + dep.Git + "|" + dep.Rev + "|" + dep.Ref + "|" + dep.Subdir
 				idx, exists := reqIdxByKey[dedupKey]
 				if !exists {
 					idx = len(uniqueReqs)
@@ -155,7 +155,7 @@ func runAppsInstall(
 	var directStorePaths []string
 	var srcPaths map[string]string
 
-	if !m.HasOverrides() && !opts.WithSrc {
+	if !m.HasOverrides() && !opts.WithSrc && !hasPrivateReqs(uniqueReqs) {
 		tcPaths, directStorePaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, uniqueReqs)
 	} else {
 		tcPaths, directStorePaths, srcPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, opts.WithSrc)
@@ -271,8 +271,17 @@ func runAppsInstall(
 		pi := pathInfos[sp]
 
 		regLabel := "default"
-		if isDirect && req.registry != "" {
-			regLabel = req.registry
+		if isDirect {
+			if req.spec.Path != "" {
+				regLabel = "private:path:" + req.spec.Path
+			} else if req.spec.Git != "" {
+				regLabel = "private:git:" + req.spec.Git
+				if req.spec.Rev != "" {
+					regLabel += "@" + req.spec.Rev
+				}
+			} else if req.registry != "" {
+				regLabel = req.registry
+			}
 		}
 		ov, isOverridden := overrideTargets[pm.Ecosystem+"/"+pm.Name]
 		if isOverridden {
@@ -372,6 +381,11 @@ func runAppsInstall(
 	}
 	fmt.Printf("       %d zero-copy symlinks -> /nix/store (isolated under .nixpm/apps/, 0 files copied)\n",
 		totalSymlinks)
+	orderedAll := make([]*nix.PkgManifest, 0, len(allPkgByPath))
+	for _, sp := range allStorePaths {
+		orderedAll = append(orderedAll, allPkgByPath[sp])
+	}
+	printAdvisoryWarnings(orderedAll)
 	return nil
 }
 

@@ -11,8 +11,15 @@ import (
 
 func cmdRegistry(args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: nixpm registry <list|add|remove> ...")
+		return fmt.Errorf("usage: nixpm registry <list|add|remove|check|affected> ...")
 	}
+	switch args[0] {
+	case "check":
+		return cmdRegistryCheck(args[1:])
+	case "affected":
+		return cmdRegistryAffected(args[1:])
+	}
+
 	dir, err := findProjectDir()
 	if err != nil {
 		return err

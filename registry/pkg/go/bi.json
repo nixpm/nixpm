@@ -1,4 +1,0 @@
-{
-  "github.com/bits-and-blooms/bitset": ["v1.29.0","gomod:github.com/bits-and-blooms/bitset@v1.29.0","sha256-UrsLWIKaT/tV1PimwW/SQ2NtLrqGEszXWkwOSOnxV90="],
-  "github.com/bits-and-blooms/bloom/v3": ["v3.7.1","gomod:github.com/bits-and-blooms/bloom/v3@v3.7.1","sha256-D7Ib8MalI6alyDmOYQxVKqdN2nQroF8H0O5ZZWw0kJk=",["github.com/bits-and-blooms/bitset"]]
-}

@@ -1,0 +1,3 @@
+{
+  "@cacheable/memory": ["2.2.0","npm:@cacheable/memory@2.2.0","sha256-lO1Ce7EoFf7cpUgS//GU+DmePZrJh3laYv9N0Jp1Qbk=",["@cacheable/utils","@keyv/bigmap",["hookified@1","hookified"],"keyv"]]
+}

@@ -1,0 +1,3 @@
+{
+  "termcolor": ["1.4.1","crate:termcolor@1.4.1","sha256-n3GElWuhHQvTifwj5dPxTeSZjnhIPbQ6A8yiyYu36co=",[],{"edition":"2018","desc":"A simple cross platform library for writing colored text to a terminal.","license":"Unlicense OR MIT"}]
+}

@@ -1,4 +1,0 @@
-{
-  "github.com/beevik/etree": ["v1.8.1","gomod:github.com/beevik/etree@v1.8.1","sha256-kYUrQhpm0YmteKYUMAcNpY3GyYmnAdbaze3uRlZ69Nw="],
-  "github.com/bep/imagemeta": ["v1.1.0","gomod:github.com/bep/imagemeta@v1.1.0","sha256-ZlxE8BpgzYUW+TqMirw9H56R39k7/HUzty6OVKzMtbA=",["golang.org/x/text"]]
-}

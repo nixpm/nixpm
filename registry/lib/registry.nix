@@ -1,24 +1,22 @@
-# Ultra-Compact Sharded Registry Loader (nixpm-registry v2)
+# Ultra-Compact Two-Level Sharded Registry Loader (nixpm-registry v3)
 #
-# Scales to 1,000,000+ packages without inode/AST explosion:
-#   - 95% of packages live as a single-line JSON tuple in a 2-char shard file:
-#       pkg/<ecosystem>/<two-char-prefix>.json
-#       { "<name>": [version, srcSpec, hash, deps?, extra?] }
-#   - Only the ~5% of packages needing native C deps, custom patches, or bespoke
-#     builds add a small named override file:
-#       pkg/<ecosystem>/overrides/<name>.nix
-#
-# Supported compact srcSpec schemes:
-#   "npm:<pkg>@<ver>"           -> fetchzip from registry.npmjs.org (ZERO npm CLI!)
-#   "crate:<name>@<ver>"        -> fetchzip from static.crates.io (ZERO Cargo!)
-#   "gh:<owner>/<repo>@<rev>"   -> fetchFromGitHub
-#   "url:<https://...>"         -> fetchzip
-#   "local:<relpath>"           -> local path under srcRoot (self-contained / offline)
+# Designed to scale cleanly to 1,000,000+ packages:
+#   - 2-level deterministic sharding: pkg/<eco>/<d1>/<d2>.json
+#     (splits hot scopes like @types/*, @babel/*, github.com/aws/* into tiny files!)
+#   - Lazy O(deps) evaluation via index.json: `nixpm install` parses ONLY the tiny
+#     shard files actually referenced by your dependency graph!
+#   - Collision-free `@` version slots (`eslint-visitor-keys@3`, `strcase@2`).
+#   - Platform-conditional metadata (`platforms`, `depsByPlatform`, `nativeByPlatform`,
+#     `libsByPlatform`, `featuresByPlatform`).
+#   - Security advisories (`deprecated`, `insecure`), source mirror fallback (`sourceMirrors`),
+#     CGO (`cgo = true`), Rust `buildDeps`, and private repo manifests (`nixpm-pkg.toml`)!
 {
   pkgs,
   pkgRoot,
   srcRoot ? (pkgRoot + "/../src"),
+  indexFile ? (pkgRoot + "/../index.json"),
   overrides ? { },
+  sourceMirrors ? [ ],
 }:
 
 let
@@ -32,6 +30,22 @@ let
 
   mkPkgLib = import ./mkPackage.nix { inherit pkgs ecosystems; };
 
+  hostSystem = pkgs.stdenv.hostPlatform.system;
+  hostOS =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      "darwin"
+    else if pkgs.stdenv.hostPlatform.isLinux then
+      "linux"
+    else
+      pkgs.stdenv.hostPlatform.parsed.kernel.name;
+
+  pickByPlatform =
+    byPlat:
+    if !builtins.isAttrs byPlat then
+      [ ]
+    else
+      (byPlat.${hostOS} or [ ]) ++ (byPlat.${hostSystem} or [ ]);
+
   # Go module proxy path escaping: uppercase ASCII letter 'A' -> "!a"
   escapeGoModPath =
     s:
@@ -41,33 +55,125 @@ let
     in
     builtins.replaceStrings upper escaped s;
 
-  # Compute deterministic 2-char shard prefix:
-  #   - Simple names ("strutil", "slugify") -> first 2 chars ("st", "sl")
-  #   - Domain-prefixed Go paths ("github.com/gorilla/mux", "golang.org/x/crypto",
-  #     "gopkg.in/yaml.v3") -> skip host (and single-char "x" segment), take first 2 chars!
-  shardPrefixFor =
+  # Strip collision-free `@<slot>` version suffix while preserving npm `@scope/` prefix
+  stripVersionSlot =
+    name:
+    if lib.hasPrefix "@" name then
+      let
+        parts = lib.splitString "/" name;
+        scope = builtins.elemAt parts 0;
+        rest = lib.concatStringsSep "/" (builtins.tail parts);
+        baseRest = builtins.head (lib.splitString "@" rest);
+      in
+      "${scope}/${baseRest}"
+    else
+      builtins.head (lib.splitString "@" name);
+
+  # Normalize a string into a deterministic 2-char filesystem-safe shard bucket
+  bucket2 =
+    s:
+    let
+      lower = lib.toLower s;
+      clean = builtins.replaceStrings [ "." "-" "_" "/" "@" "+" ":" ] [ "_" "_" "_" "_" "_" "_" "_" ] lower;
+      len = builtins.stringLength clean;
+    in
+    if len == 0 then
+      "__"
+    else if len == 1 then
+      "${clean}_"
+    else
+      builtins.substring 0 2 clean;
+
+  isGoMajorVersionSeg =
+    seg: builtins.match "v[0-9]+" seg != null;
+
+  # Deterministic 2-level shard path `{ d1, d2 }` for v3 registry layout:
+  #   - Scoped JS `@scope/pkg`             -> { d1 = "@<scope2>"; d2 = "<pkg2>"; }
+  #   - Go domain path `host/org/.../sub`  -> { d1 = "<org2>";    d2 = "<sub2>"; }
+  #   - Unscoped JS / Rust / simple Go     -> { d1 = "<c0c1>";    d2 = "<c2c3>"; }
+  shardPartsFor =
     name:
     let
-      cleanName = lib.removePrefix "@" name;
-      parts = lib.splitString "/" cleanName;
-      first = builtins.elemAt parts 0;
-      keySeg =
-        if builtins.length parts >= 2 && lib.hasInfix "." first then
-          let
-            second = builtins.elemAt parts 1;
-          in
-          if builtins.stringLength second < 2 && builtins.length parts >= 3 then
-            builtins.elemAt parts 2
-          else
-            second
-        else
-          first;
-      lower = lib.toLower keySeg;
-      raw2 = builtins.substring 0 2 lower;
+      base = stripVersionSlot name;
     in
-    builtins.replaceStrings [ "." "-" "_" ] [ "_" "_" "_" ] raw2;
+    if lib.hasPrefix "@" base && lib.hasInfix "/" base then
+      let
+        parts = lib.splitString "/" base;
+        scope = lib.removePrefix "@" (builtins.elemAt parts 0);
+        pkg = lib.concatStringsSep "/" (builtins.tail parts);
+      in
+      {
+        d1 = "@${bucket2 scope}";
+        d2 = bucket2 pkg;
+      }
+    else
+      let
+        parts = lib.splitString "/" base;
+        first = builtins.elemAt parts 0;
+      in
+      if builtins.length parts >= 2 && lib.hasInfix "." first then
+        let
+          segs = builtins.tail parts;
+          orgSeg = builtins.elemAt segs 0;
+        in
+        if builtins.length segs == 1 then
+          let
+            rest =
+              if builtins.stringLength orgSeg > 2 then
+                builtins.substring 2 (builtins.stringLength orgSeg - 2) orgSeg
+              else
+                "";
+          in
+          {
+            d1 = bucket2 orgSeg;
+            d2 = bucket2 rest;
+          }
+        else
+          let
+            nonVer = builtins.filter (s: !isGoMajorVersionSeg s) (builtins.tail segs);
+            subSeg = if nonVer != [ ] then lib.last nonVer else builtins.elemAt segs 1;
+          in
+          {
+            d1 = bucket2 orgSeg;
+            d2 = bucket2 subSeg;
+          }
+      else
+        let
+          rest =
+            if builtins.stringLength base > 2 then
+              builtins.substring 2 (builtins.stringLength base - 2) base
+            else
+              "";
+        in
+        {
+          d1 = bucket2 base;
+          d2 = bucket2 rest;
+        };
 
-  # Expand a compact srcSpec string + SRI hash into a Nix source path/derivation
+  # Expand a compact srcSpec string + SRI hash into a Nix source path/derivation,
+  # supporting optional mirror fallback URLs for resilience against upstream outages!
+  fetchWithMirrors =
+    {
+      url,
+      hash,
+      mirrorRel ? "",
+      stripRoot ? true,
+      extension ? null,
+    }:
+    let
+      urls =
+        [ url ]
+        ++ lib.optionals (mirrorRel != "" && sourceMirrors != [ ]) (
+          map (m: "${lib.removeSuffix "/" m}/${mirrorRel}") sourceMirrors
+        );
+    in
+    pkgs.fetchzip (
+      {
+        inherit urls hash stripRoot;
+      }
+      // lib.optionalAttrs (extension != null) { inherit extension; }
+    );
+
   resolveSource =
     effectiveSrcRoot: srcSpec: hash:
     if builtins.isPath srcSpec || (builtins.isAttrs srcSpec && srcSpec ? outPath) then
@@ -82,8 +188,9 @@ let
         modPath = lib.concatStringsSep "@" (lib.init atParts);
         escapedMod = escapeGoModPath modPath;
       in
-      pkgs.fetchzip {
+      fetchWithMirrors {
         url = "https://proxy.golang.org/${escapedMod}/@v/${version}.zip";
+        mirrorRel = "gomod/${escapedMod}/@v/${version}.zip";
         stripRoot = false;
         inherit hash;
       }
@@ -102,14 +209,14 @@ let
     else if lib.hasPrefix "npm:" srcSpec then
       let
         body = lib.removePrefix "npm:" srcSpec;
-        # Handle scoped packages like @scope/pkg@1.2.3 by splitting on last '@'
         atParts = lib.splitString "@" body;
         version = lib.last atParts;
         pkgName = lib.concatStringsSep "@" (lib.init atParts);
         tarBase = lib.last (lib.splitString "/" pkgName);
       in
-      pkgs.fetchzip {
+      fetchWithMirrors {
         url = "https://registry.npmjs.org/${pkgName}/-/${tarBase}-${version}.tgz";
+        mirrorRel = "npm/${pkgName}/-/${tarBase}-${version}.tgz";
         inherit hash;
       }
     else if lib.hasPrefix "crate:" srcSpec then
@@ -119,22 +226,20 @@ let
         name = builtins.elemAt parts 0;
         version = builtins.elemAt parts 1;
       in
-      pkgs.fetchzip {
+      fetchWithMirrors {
         url = "https://static.crates.io/crates/${name}/${name}-${version}.crate";
+        mirrorRel = "crate/${name}/${name}-${version}.crate";
         extension = "tar.gz";
         inherit hash;
       }
     else if lib.hasPrefix "url:" srcSpec then
-      pkgs.fetchzip {
+      fetchWithMirrors {
         url = lib.removePrefix "url:" srcSpec;
         inherit hash;
       }
     else
-      throw "nixpm-registry: unsupported srcSpec '${srcSpec}' (expected local:, gh:, npm:, crate:, or url:)";
+      throw "nixpm-registry: unsupported srcSpec '${srcSpec}' (expected local:, gomod:, gh:, npm:, crate:, or url:)";
 
-  # Normalize dependency entries from compact JSON shard:
-  #   "strcase"                      -> "strcase"
-  #   ["ansi-colors_2", "ansi-colors"] -> { name = "ansi-colors_2"; alias = "ansi-colors"; }
   normalizeTupleDeps =
     deps:
     map (
@@ -150,7 +255,6 @@ let
         d
     ) deps;
 
-  # Resolve native C/system dependency names from nixpkgs (supports dotted paths like "xorg.libX11")
   resolveNativeDep =
     attrName:
     let
@@ -160,16 +264,45 @@ let
       (throw "nixpm-registry: unknown native nixpkgs dependency '${attrName}'")
       pkgs;
 
-  # Expand compact JSON extra flags into standard mkPackage config, nativeDeps & meta
+  resolvePlatforms =
+    plats:
+    lib.concatMap (
+      p:
+      if p == "linux" then
+        lib.platforms.linux
+      else if p == "darwin" || p == "macos" then
+        lib.platforms.darwin
+      else if p == "unix" then
+        lib.platforms.unix
+      else
+        [ p ]
+    ) plats;
+
+  # Expand compact JSON extra flags (including platform-conditional deps/native/libs/features
+  # and security advisories!) into standard mkPackage arguments.
   expandExtra =
     eco: name: extra:
     let
       meta =
         lib.optionalAttrs (extra ? desc) { description = extra.desc; }
-        // lib.optionalAttrs (extra ? license) { license = extra.license; };
-      nativeDeps = map resolveNativeDep (extra.native or [ ]);
+        // lib.optionalAttrs (extra ? license) { license = extra.license; }
+        // lib.optionalAttrs (extra ? platforms) { platforms = resolvePlatforms extra.platforms; }
+        // lib.optionalAttrs (extra ? deprecated) { deprecated = extra.deprecated; }
+        // lib.optionalAttrs (extra ? insecure) { insecure = extra.insecure; };
+
+      extraDeps = normalizeTupleDeps (pickByPlatform (extra.depsByPlatform or { }));
+      rawNative = (extra.native or [ ]) ++ pickByPlatform (extra.nativeByPlatform or { });
+      nativeDeps = map resolveNativeDep rawNative;
       buildDeps = normalizeTupleDeps (extra.buildDeps or [ ]);
-      libs = extra.libs or (extra.nativeLibs or null);
+
+      baseLibs = extra.libs or (extra.nativeLibs or [ ]);
+      platLibs = pickByPlatform (extra.libsByPlatform or { });
+      allLibs = baseLibs ++ platLibs;
+
+      baseFeats = extra.features or [ ];
+      platFeats = pickByPlatform (extra.featuresByPlatform or { });
+      allFeats = lib.unique (baseFeats ++ platFeats);
+
       config =
         if eco == "js" then
           (lib.optionalAttrs (extra ? pkg) { packageName = extra.pkg; })
@@ -184,26 +317,68 @@ let
           // (lib.optionalAttrs (extra ? pkgs) { pkgs = extra.pkgs; })
           // (lib.optionalAttrs (extra ? skip) { skip = extra.skip; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
+          // (lib.optionalAttrs (extra ? cgo) { cgo = extra.cgo; })
+          // (lib.optionalAttrs (extra ? srcSubdir) { srcSubdir = extra.srcSubdir; })
+          // (lib.optionalAttrs (allLibs != [ ]) { nativeLibs = allLibs; })
         else if eco == "rust" then
           (lib.optionalAttrs (extra ? crate) { crateName = extra.crate; })
           // (lib.optionalAttrs (extra ? type) { crateType = extra.type; })
           // (lib.optionalAttrs (extra ? edition) { edition = extra.edition; })
           // (lib.optionalAttrs (extra ? entry) { entry = extra.entry; })
-          // (lib.optionalAttrs (extra ? features) { features = extra.features; })
+          // (lib.optionalAttrs (allFeats != [ ] || extra ? features) { features = allFeats; })
           // (lib.optionalAttrs (extra ? cfg) { cfg = extra.cfg; })
           // (lib.optionalAttrs (extra ? build) { runBuildRs = extra.build; })
           // (lib.optionalAttrs (extra ? buildScript) { buildScript = extra.buildScript; })
-          // (lib.optionalAttrs (libs != null) { nativeLibs = libs; })
+          // (lib.optionalAttrs (allLibs != [ ]) { nativeLibs = allLibs; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
         else
           { };
     in
     {
-      inherit config buildDeps nativeDeps meta;
+      inherit
+        config
+        extraDeps
+        buildDeps
+        nativeDeps
+        meta
+        ;
     };
 
-  # Discover all compact shard entries & named overrides under pkg/<eco>/
-  discoverEcosystemSpecs =
+  safeOverrideFilename =
+    name: builtins.replaceStrings [ "/" ] [ "__" ] name;
+
+  # Lazy per-shard spec loader: reads ONLY the single shard JSON file for `name` when forced!
+  loadSpecLazy =
+    eco: name:
+    let
+      ecoDir = pkgRoot + "/${eco}";
+      sp = shardPartsFor name;
+      v3ShardPath = ecoDir + "/${sp.d1}/${sp.d2}.json";
+      ovPath = ecoDir + "/overrides/${safeOverrideFilename name}.nix";
+      hasOv = builtins.pathExists ovPath;
+    in
+    if builtins.pathExists v3ShardPath then
+      let
+        raw = builtins.fromJSON (builtins.readFile v3ShardPath);
+        tuple =
+          raw.${name}
+            or (throw "nixpm-registry: '${eco}/${name}' missing from shard '${sp.d1}/${sp.d2}.json'");
+      in
+      {
+        kind = "tuple";
+        inherit tuple srcRoot;
+        overrideFile = if hasOv then ovPath else null;
+      }
+    else if hasOv then
+      {
+        kind = "nixFile";
+        file = ovPath;
+      }
+    else
+      throw "nixpm-registry: package '${eco}/${name}' not found (expected shard '${sp.d1}/${sp.d2}.json')";
+
+  # Full directory discovery fallback (used when index.json is absent, e.g. custom registries)
+  discoverEcosystemSpecsByWalk =
     eco:
     let
       ecoDir = pkgRoot + "/${eco}";
@@ -214,41 +389,52 @@ let
       let
         entries = builtins.readDir ecoDir;
 
-        # 1. Read all <xx>.json shard files
-        shardFiles = lib.filterAttrs (
-          fname: ftype: ftype == "regular" && lib.hasSuffix ".json" fname
-        ) entries;
-
-        loadShard =
-          fname: _:
+        loadShardFile =
+          shardPath:
           let
-            prefix = lib.removeSuffix ".json" fname;
-            raw = builtins.fromJSON (builtins.readFile (ecoDir + "/${fname}"));
+            raw = builtins.fromJSON (builtins.readFile shardPath);
           in
           lib.mapAttrs (
             name: tuple:
             let
-              expectedPrefix = shardPrefixFor name;
+              ovPath = ecoDir + "/overrides/${safeOverrideFilename name}.nix";
             in
-            assert lib.assertMsg (prefix == expectedPrefix)
-              "nixpm-registry: package '${eco}/${name}' must live in shard '${expectedPrefix}.json', found '${fname}'";
-            assert lib.assertMsg (builtins.isList tuple && builtins.length tuple >= 3)
-              "nixpm-registry: '${eco}/${name}' tuple must be [version, srcSpec, hash, deps?, extra?]";
             {
               kind = "tuple";
-              inherit tuple;
-              srcRoot = srcRoot;
-              overrideFile =
-                let
-                  ovPath = ecoDir + "/overrides/${name}.nix";
-                in
-                if builtins.pathExists ovPath then ovPath else null;
+              inherit tuple srcRoot;
+              overrideFile = if builtins.pathExists ovPath then ovPath else null;
             }
           ) raw;
 
-        fromShards = lib.foldl' (acc: x: acc // x) { } (lib.attrValues (lib.mapAttrs loadShard shardFiles));
+        # 2-level v3 shard dirs: pkg/<eco>/<d1>/<d2>.json
+        shardDirs = lib.filterAttrs (
+          dname: dtype: dtype == "directory" && dname != "overrides"
+        ) entries;
 
-        # 2. Discover standalone named overrides (overrides/<name>.nix with no JSON tuple entry)
+        fromV3 = lib.foldl' (acc: x: acc // x) { } (
+          lib.concatLists (
+            lib.mapAttrsToList (
+              d1: _:
+              let
+                subEntries = lib.filterAttrs (
+                  fname: ftype: ftype == "regular" && lib.hasSuffix ".json" fname
+                ) (builtins.readDir (ecoDir + "/${d1}"));
+              in
+              lib.mapAttrsToList (fname: _: loadShardFile (ecoDir + "/${d1}/${fname}")) subEntries
+            ) shardDirs
+          )
+        );
+
+        # Backwards-compatible flat v2 shards: pkg/<eco>/<xx>.json
+        flatShards = lib.filterAttrs (
+          fname: ftype: ftype == "regular" && lib.hasSuffix ".json" fname
+        ) entries;
+        fromV2 = lib.foldl' (acc: x: acc // x) { } (
+          lib.mapAttrsToList (fname: _: loadShardFile (ecoDir + "/${fname}")) flatShards
+        );
+
+        fromShards = fromV2 // fromV3;
+
         ovDir = ecoDir + "/overrides";
         standaloneOverrides =
           if !builtins.pathExists ovDir then
@@ -279,12 +465,24 @@ let
       in
       fromShards // standaloneOverrides;
 
-  discoveredSpecs = lib.genAttrs (builtins.attrNames ecosystems) discoverEcosystemSpecs;
+  # Fast O(deps) lazy discovery when `index.json` exists!
+  # Builds the attrset of package names in ~2 ms without parsing ANY shard JSON until demanded.
+  hasIndex = builtins.pathExists indexFile;
+  parsedIndex = if hasIndex then builtins.fromJSON (builtins.readFile indexFile) else { };
 
-  # Normalize external override entries passed to loadWithOverrides:
-  #   - A packageSpecs entry from another registry ({ kind = "tuple"; ... })
-  #   - A configPatch override ({ kind = "configPatch"; config = { features = [...]; }; base? = ...; })
-  #   - A raw path to a local package.nix file
+  discoveredSpecs = lib.genAttrs (builtins.attrNames ecosystems) (
+    eco:
+    if hasIndex && parsedIndex ? ${eco} then
+      lib.genAttrs parsedIndex.${eco} (name: loadSpecLazy eco name)
+    else
+      discoverEcosystemSpecsByWalk eco
+  );
+
+  # Normalize external override / private package entries passed to loadWithOverrides:
+  #   - { kind = "privateSrc"; src = ...; }         -> private user repo with nixpm-pkg.toml or package.nix!
+  #   - { kind = "configPatch"; config = ...; ... } -> declarative feature/config patch
+  #   - { kind = "tuple"; ... }                     -> packageSpecs entry from another registry
+  #   - /path/to/package.nix                        -> raw local package.nix
   applyExternalOverride =
     eco: specs: name: ov:
     if builtins.isAttrs ov && (ov.kind or "") == "configPatch" then
@@ -313,6 +511,92 @@ let
     specs // (lib.mapAttrs (applyExternalOverride eco specs) (overrides.${eco} or { }))
   ) discoveredSpecs;
 
+  # Parse a private package repository's `nixpm-pkg.toml` (or `package.nix`) into a
+  # standard mkPackage derivation built inside the consumer's exact compiler & registry fixpoint!
+  evalPrivateSrc =
+    self: mkPackage: eco: name: src:
+    let
+      pkgNix = src + "/package.nix";
+      pkgToml = src + "/nixpm-pkg.toml";
+    in
+    if builtins.pathExists pkgNix then
+      import pkgNix {
+        inherit mkPackage pkgs lib;
+        packages = self;
+      }
+    else if builtins.pathExists pkgToml then
+      let
+        doc = builtins.fromTOML (builtins.readFile pkgToml);
+        p = doc.package or { };
+        pkgEco = p.ecosystem or eco;
+        pkgName = p.name or name;
+        version = p.version or "0.0.0-private";
+
+        parseTomlDepMap =
+          depMap:
+          lib.mapAttrsToList (
+            k: v:
+            if builtins.isString v then
+              if v == "*" || v == "" || v == "latest" then k else { name = v; alias = k; }
+            else if builtins.isAttrs v then
+              {
+                name = v.pkg or (v.package or k);
+                alias = v.alias or k;
+              }
+            else
+              k
+          ) depMap;
+
+        rawDeps =
+          if doc ? deps && builtins.isAttrs doc.deps then
+            if doc.deps ? ${pkgEco} && builtins.isAttrs doc.deps.${pkgEco} then
+              parseTomlDepMap doc.deps.${pkgEco}
+            else
+              parseTomlDepMap doc.deps
+          else
+            [ ];
+
+        rawBuildDeps =
+          if doc ? build_deps && builtins.isAttrs doc.build_deps then
+            parseTomlDepMap doc.build_deps
+          else if p ? buildDeps then
+            normalizeTupleDeps p.buildDeps
+          else
+            [ ];
+
+        extra =
+          p
+          // lib.optionalAttrs (p ? description && !(p ? desc)) { desc = p.description; }
+          // lib.optionalAttrs (p ? typescript && !(p ? ts)) { ts = p.typescript; }
+          // lib.optionalAttrs (p ? import_path && !(p ? imp)) { imp = p.import_path; }
+          // lib.optionalAttrs (p ? package_name && !(p ? pkg)) { pkg = p.package_name; }
+          // lib.optionalAttrs (p ? crate_name && !(p ? crate)) { crate = p.crate_name; }
+          // lib.optionalAttrs (p ? crate_type && !(p ? type)) { type = p.crate_type; }
+          // lib.optionalAttrs (doc ? bin && builtins.isAttrs doc.bin) { bin = doc.bin; };
+
+        expanded = expandExtra pkgEco pkgName extra;
+      in
+      mkPackage {
+        pname = name;
+        inherit version;
+        ecosystem = pkgEco;
+        inherit src;
+        deps = rawDeps ++ expanded.extraDeps;
+        buildDeps = rawBuildDeps ++ expanded.buildDeps;
+        nativeDeps = expanded.nativeDeps;
+        config =
+          expanded.config
+          // lib.optionalAttrs (pkgEco == "js" && !(expanded.config ? packageName) && pkgName != name) {
+            packageName = pkgName;
+          }
+          // lib.optionalAttrs (pkgEco == "go" && !(expanded.config ? importPath) && lib.hasInfix "." pkgName) {
+            importPath = pkgName;
+          };
+        meta = expanded.meta;
+      }
+    else
+      throw "nixpm: private package '${eco}/${name}' at ${toString src} must contain either 'nixpm-pkg.toml' or 'package.nix'";
+
   # Evaluate a single normalized spec into a Nix derivation via mkPackage
   evalSpec =
     self: mkPackage: eco: name: spec:
@@ -321,6 +605,8 @@ let
         inherit mkPackage pkgs lib;
         packages = self;
       }
+    else if spec.kind == "privateSrc" then
+      evalPrivateSrc self mkPackage eco name spec.src
     else
       let
         tuple = spec.tuple;
@@ -344,7 +630,7 @@ let
           inherit version;
           ecosystem = eco;
           src = resolveSource spec.srcRoot srcSpec hash;
-          deps = normalizeTupleDeps rawDeps;
+          deps = (normalizeTupleDeps rawDeps) ++ expanded.extraDeps;
           buildDeps = expanded.buildDeps;
           nativeDeps = expanded.nativeDeps;
           config =
@@ -401,6 +687,12 @@ let
         defaultAlias = nx.defaultAlias or name;
         binaries = nx.binaries or [ ];
       }
+      // lib.optionalAttrs ((nx.deprecated or "") != "") {
+        deprecated = nx.deprecated;
+      }
+      // lib.optionalAttrs ((nx.insecure or [ ]) != [ ]) {
+        insecure = nx.insecure;
+      }
       // lib.optionalAttrs (eco == "js") {
         packageName = nx.importName or name;
       }
@@ -440,6 +732,7 @@ in
     toolchainPackages
     discoveredSpecs
     effectiveSpecs
+    shardPartsFor
     ;
   writeText = pkgs.writeText;
   lib = mkPkgLib;

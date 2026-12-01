@@ -142,6 +142,12 @@ func cmdInfo(args []string) error {
 	if len(entry.Binaries) > 0 {
 		fmt.Printf("Binaries:     %s\n", strings.Join(entry.Binaries, ", "))
 	}
+	if entry.Deprecated != "" {
+		fmt.Printf("Deprecated:   %s\n", entry.Deprecated)
+	}
+	if len(entry.Insecure) > 0 {
+		fmt.Printf("Advisories:   %s\n", strings.Join(entry.Insecure, "; "))
+	}
 	return nil
 }
 
@@ -236,6 +242,9 @@ func cmdGraph(args []string) error {
 func provenanceTag(p manifest.LockedPackage) string {
 	if p.Overridden {
 		return fmt.Sprintf(" [override: %s]", p.Registry)
+	}
+	if strings.HasPrefix(p.Registry, "private:") {
+		return fmt.Sprintf(" [%s]", p.Registry)
 	}
 	if p.Registry != "" && p.Registry != "default" {
 		return fmt.Sprintf(" [registry: %s]", p.Registry)

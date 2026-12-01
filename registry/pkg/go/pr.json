@@ -1,6 +1,0 @@
-{
-  "github.com/ProtonMail/go-crypto": ["v1.5.2","gomod:github.com/ProtonMail/go-crypto@v1.5.2","sha256-DZTEAhQCBgX3sroQldIoyHTNOx9EAVcbnpzaYLsJkdc=",["github.com/cloudflare/circl","golang.org/x/crypto"]],
-  "github.com/prometheus/client_model": ["v0.6.3","gomod:github.com/prometheus/client_model@v0.6.3","sha256-pC9OzsykxyFK1wWi01FBeai/2W+BE55SPPt7UdcNsJA=",["google.golang.org/protobuf"]],
-  "github.com/prometheus/common": ["v0.73.1","gomod:github.com/prometheus/common@v0.73.1","sha256-E+5TnV28Frx0l4OQwQgPur/Ru9fAAs5wEHw1EQsrd3s=",["github.com/munnerz/goautoneg","github.com/pandatix/go-abnf","github.com/prometheus/client_model","google.golang.org/protobuf"]],
-  "google.golang.org/protobuf": ["v1.36.12","gomod:google.golang.org/protobuf@v1.36.12","sha256-ItTjfhFemklRT67dDG5MllpIVWzn96vZQ+jYyUqD1VU="]
-}

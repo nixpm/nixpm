@@ -74,6 +74,7 @@ func cmdDoctor(args []string) error {
 	}
 
 	// 1. Verify every locked package in scope exists in /nix/store & passes ABI v1 validation
+	advisories := 0
 	for _, pkg := range pkgsToCheck {
 		totalNarBytes += pkg.NarSize
 		pm, err := nix.LoadPkgManifest(pkg.StorePath)
@@ -87,9 +88,22 @@ func cmdDoctor(args []string) error {
 			fmt.Printf("  [FAIL] %s: missing artifact %s\n", pkg.ID, artPath)
 			issues++
 		}
+		if pm.Meta.Deprecated != "" {
+			fmt.Printf("  [WARN] %s is deprecated: %s\n", pkg.ID, pm.Meta.Deprecated)
+			advisories++
+		}
+		if len(pm.Meta.Insecure) > 0 {
+			fmt.Printf("  [WARN] %s security advisory: %s\n", pkg.ID, strings.Join(pm.Meta.Insecure, "; "))
+			advisories++
+		}
 	}
 	if issues == 0 {
 		fmt.Printf("  [OK]   All %d locked packages verified in /nix/store (ABI %s)\n", len(pkgsToCheck), nix.PkgABISchema)
+	}
+	if advisories == 0 {
+		fmt.Printf("  [OK]   Zero deprecation or security advisories\n")
+	} else {
+		fmt.Printf("  [WARN] %d deprecation/security advisory warning(s) reported above\n", advisories)
 	}
 
 	// 2. Verify pinned toolchains for active ecosystems in scope

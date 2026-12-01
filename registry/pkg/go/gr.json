@@ -1,4 +1,0 @@
-{
-  "google.golang.org/grpc": ["v1.85.0","gomod:google.golang.org/grpc@v1.85.0","sha256-0UANZpfrndt+qjm+j3OSdsr99wbLW9YJXNH2OTejGDs=",["golang.org/x/net","golang.org/x/sys","google.golang.org/genproto/googleapis/rpc","google.golang.org/protobuf"]],
-  "greetd": ["1.0.0","local:go/greetd","",["strutil"],{"bins":[{"name":"greet-cli","dir":"cmd/greet-cli"}],"desc":"Greeting formatter library with pre-compiled CLI binary","license":"MIT"}]
-}

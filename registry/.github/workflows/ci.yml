@@ -2,17 +2,37 @@ name: Registry CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release-*"]
   pull_request:
 
 jobs:
-  build-registry:
+  validate-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: DeterminateSystems/nix-installer-action@main
       - uses: DeterminateSystems/magic-nix-cache-action@main
-      - name: Verify all packages build hermetically (nix flake check)
-        run: nix flake check --print-build-logs
-      - name: Build complete universal package set
-        run: nix build .#all --print-build-logs
+      - name: Validate v3 schema, canonical shards, SRI hashes, index.json, and DAG acyclicity
+        run: |
+          nix run github:nixpm/nixpm -- registry check --registry .
+      - name: Build affected packages + reverse-dependency cone (PR) or full set (main)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            BASE="origin/${{ github.base_ref }}"
+            PKGS="$(nix run github:nixpm/nixpm -- registry affected --registry . --base "$BASE")"
+            if [ -z "$PKGS" ]; then
+              echo "No package shards or builders changed — skipping builds."
+              exit 0
+            fi
+            echo "Building affected cone:"
+            echo "$PKGS"
+            ARGS=()
+            while IFS= read -r id; do
+              [ -n "$id" ] && ARGS+=(".#packages.x86_64-linux.\"$id\"")
+            done <<< "$PKGS"
+            nix build --no-link --print-build-logs "${ARGS[@]}"
+          else
+            nix build .#all --no-link --print-build-logs
+          fi

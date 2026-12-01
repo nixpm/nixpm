@@ -207,13 +207,13 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 
 	// Realize toolchains + direct packages via Nix!
-	// - Pure fast-path when no [overrides] and no --with-src (supports both single & multi-registry direct picks)
-	// - Expression resolver path when [overrides] or --with-src is requested
+	// - Pure fast-path when no [overrides], no private package repos, and no --with-src
+	// - Expression resolver path when [overrides], private packages, or --with-src is requested
 	var tcPaths map[string]string
 	var directStorePaths []string
 	var srcPaths map[string]string
 
-	if !m.HasOverrides() && !opts.WithSrc {
+	if !m.HasOverrides() && !opts.WithSrc && !hasPrivateReqs(directReqs) {
 		tcPaths, directStorePaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs)
 	} else {
 		tcPaths, directStorePaths, srcPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, opts.WithSrc)
@@ -302,8 +302,17 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		pi := pathInfos[pm.StorePath]
 
 		regLabel := "default"
-		if isDirect && req.registry != "" {
-			regLabel = req.registry
+		if isDirect {
+			if req.spec.Path != "" {
+				regLabel = "private:path:" + req.spec.Path
+			} else if req.spec.Git != "" {
+				regLabel = "private:git:" + req.spec.Git
+				if req.spec.Rev != "" {
+					regLabel += "@" + req.spec.Rev
+				}
+			} else if req.registry != "" {
+				regLabel = req.registry
+			}
 		}
 		ov, isOverridden := overrideTargets[pm.Ecosystem+"/"+pm.Name]
 		if isOverridden {
@@ -366,7 +375,28 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	if len(report.BinariesLinked) > 0 {
 		fmt.Printf("       binaries in .nixpm/bin: %s\n", strings.Join(report.BinariesLinked, ", "))
 	}
+	printAdvisoryWarnings(graph.Ordered)
 	return nil
+}
+
+func hasPrivateReqs(reqs []directReq) bool {
+	for _, r := range reqs {
+		if r.spec.IsPrivate() {
+			return true
+		}
+	}
+	return false
+}
+
+func printAdvisoryWarnings(pkgs []*nix.PkgManifest) {
+	for _, pm := range pkgs {
+		if pm.Meta.Deprecated != "" {
+			fmt.Printf("  [ADVISORY] %s is deprecated: %s\n", pm.ID, pm.Meta.Deprecated)
+		}
+		if len(pm.Meta.Insecure) > 0 {
+			fmt.Printf("  [ADVISORY] %s has security advisory: %s\n", pm.ID, strings.Join(pm.Meta.Insecure, "; "))
+		}
+	}
 }
 
 func realizePureInstallables(
@@ -438,7 +468,18 @@ func realizeWithExpr(
 	b.WriteString("  overrideFiles = {\n")
 	for _, eco := range []string{"js", "go", "rust"} {
 		list := overrides[eco]
-		if len(list) == 0 {
+		ovSeen := make(map[string]bool, len(list))
+		var privReqs []directReq
+		for _, ov := range list {
+			ovSeen[ov.Target] = true
+		}
+		for _, req := range directReqs {
+			if req.eco == eco && req.spec.IsPrivate() && !ovSeen[req.spec.Package] {
+				ovSeen[req.spec.Package] = true
+				privReqs = append(privReqs, req)
+			}
+		}
+		if len(list) == 0 && len(privReqs) == 0 {
 			continue
 		}
 		fmt.Fprintf(&b, "    %s = {\n", eco)
@@ -484,6 +525,14 @@ func realizeWithExpr(
 				fmt.Fprintf(&b, "      %s = reg_%s.packageSpecs.%s.%s;\n",
 					strconv.Quote(ov.Target), sanitizeNixIdent(ov.Registry), eco, strconv.Quote(srcPkg))
 			}
+		}
+		for _, req := range privReqs {
+			srcExpr, err := privateSrcNixExpr(projectDir, req)
+			if err != nil {
+				return nil, nil, nil, err
+			}
+			fmt.Fprintf(&b, "      %s = { kind = \"privateSrc\"; src = %s; };\n",
+				strconv.Quote(req.spec.Package), srcExpr)
 		}
 		b.WriteString("    };\n")
 	}
@@ -548,6 +597,66 @@ func sanitizeNixIdent(s string) string {
 		}
 	}
 	return b.String()
+}
+
+func sanitizeStoreName(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '-' || r == '_' || r == '.' || r == '+' {
+			b.WriteRune(r)
+		} else {
+			b.WriteByte('-')
+		}
+	}
+	res := strings.TrimLeft(b.String(), ".-")
+	if res == "" {
+		return "pkg"
+	}
+	return res
+}
+
+func privateSrcNixExpr(projectDir string, req directReq) (string, error) {
+	if req.spec.Path != "" {
+		absPath := req.spec.Path
+		if !filepath.IsAbs(absPath) {
+			var err error
+			absPath, err = filepath.Abs(filepath.Join(projectDir, absPath))
+			if err != nil {
+				return "", err
+			}
+		}
+		fi, err := os.Stat(absPath)
+		if err != nil || !fi.IsDir() {
+			return "", fmt.Errorf("private package [deps.%s].%s: directory %s does not exist", req.eco, req.spec.Key, absPath)
+		}
+		_, hasToml := os.Stat(filepath.Join(absPath, "nixpm-pkg.toml"))
+		_, hasNix := os.Stat(filepath.Join(absPath, "package.nix"))
+		if hasToml != nil && hasNix != nil {
+			return "", fmt.Errorf("private package [deps.%s].%s at %s must contain 'nixpm-pkg.toml' or 'package.nix'", req.eco, req.spec.Key, absPath)
+		}
+		storeName := "nixpm-priv-" + sanitizeStoreName(req.eco+"-"+req.spec.Package)
+		return fmt.Sprintf(`(builtins.path { path = /. + %s; name = %s; filter = p: _: let bn = builtins.baseNameOf p; in bn != ".git" && bn != ".nixpm" && bn != "node_modules" && bn != "target" && bn != "dist" && bn != "bin"; })`,
+			strconv.Quote(absPath), strconv.Quote(storeName)), nil
+	}
+
+	// Git-hosted private repository (supports SSH, HTTPS, file:// via Nix's builtins.fetchGit)
+	var fields []string
+	fields = append(fields, fmt.Sprintf("url = %s;", strconv.Quote(req.spec.Git)))
+	if req.spec.Rev != "" {
+		fields = append(fields, fmt.Sprintf("rev = %s;", strconv.Quote(req.spec.Rev)))
+		if req.spec.Ref == "" {
+			fields = append(fields, "allRefs = true;")
+		}
+	}
+	if req.spec.Ref != "" {
+		fields = append(fields, fmt.Sprintf("ref = %s;", strconv.Quote(req.spec.Ref)))
+	}
+	fetchExpr := fmt.Sprintf("builtins.fetchGit { %s }", strings.Join(fields, " "))
+	if req.spec.Subdir != "" {
+		sub := strings.TrimPrefix(filepath.ToSlash(filepath.Clean(req.spec.Subdir)), "/")
+		return fmt.Sprintf(`(let f = %s; in "${f}/%s")`, fetchExpr, sub), nil
+	}
+	return fmt.Sprintf(`(let f = %s; in "${f}")`, fetchExpr), nil
 }
 
 // verifyToolchainABI ensures all Go and Rust packages in the resolved graph share

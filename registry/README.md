@@ -12,22 +12,27 @@ nixpm search --registry github:nixpm/registry
 nix build github:nixpm/registry#all
 ```
 
-## Ultra-Compact Sharded Format + Named Overrides
+## Ultra-Compact v3 Two-Level Sharded Format + Lazy Index
 
-Instead of one directory and one `package.nix` file per package (which would create 2,000,000+ inodes at 1M packages), **99% of packages — including native C FFI libraries — are a single JSON line** inside a 2-character shard file (`pkg/<eco>/<xx>.json`), saving `pkg/<eco>/overrides/<name>.nix` strictly for truly bespoke cases (custom codegen, patches, non-standard build steps):
+Instead of one directory and one `package.nix` file per package (which would create 2,000,000+ inodes at 1M packages) or flat 2-char shards that skew heavily on `@types/*` and `github.com/aws/*`, **99% of packages — including native C FFI, CGO, `cc-rs`, platform-conditional deps, and advisories — are a single JSON line** inside a deterministic **two-level shard** (`pkg/<eco>/<d1>/<d2>.json`), indexed by `index.json` for **O(deps) lazy Nix evaluation**:
 
 ```
+meta.json                        # schemaVersion: 3, sharding: "two-level-v3", versionSlotSeparator: "@"
+index.json                       # O(deps) lazy package-name index (~195 ms single-pkg eval)
 pkg/
 ├── js/
-│   ├── an.json                  # 1 line per package!
-│   └── lo.json
+│   ├── @ty/no.json              # Scoped npm: @<scope2>/<pkg2>.json (prevents @types/* hot shard!)
+│   ├── an/si.json               # Includes ansi-colors & ansi-colors@2 (collision-free @ slot!)
+│   └── lo/gf.json
 ├── go/
-│   ├── ha.json
-│   └── lo.json
+│   ├── aw/aw.json               # Domain-prefixed Go: <org2>/<sub2>.json (prevents github.com/* skew!)
+│   ├── ha/sh.json
+│   └── lo/gg.json
 └── rust/
-    ├── he.json
-    ├── sl.json
-    ├── zl.json                  # includes native C deps ("native": ["zlib"], "libs": ["z"])!
+    ├── he/xu.json
+    ├── sl/ug.json
+    ├── st/rc.json               # Includes strcase & strcase@2
+    ├── zl/ib.json               # Native C deps ("native": ["zlib"], "libs": ["z"])!
     └── overrides/               # ONLY for truly unusual packages needing custom Nix
 ```
 
@@ -36,13 +41,14 @@ pkg/
 ```json
 {
   "slugify": ["1.2.0", "crate:slugify@1.2.0", "sha256-...", ["strcase", "hexutil"]],
-  "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}]
+  "zlib-ffi": ["1.0.0", "crate:zlib-ffi@1.0.0", "sha256-...", [], {"native": ["zlib"], "libs": ["z"]}],
+  "ansi-colors@2": ["2.0.0", "npm:ansi-colors@2.0.0", "sha256-..."]
 }
 ```
 
 Format: `[version, srcSpec, hash, deps?, extra?]`
 
-Supported compact `srcSpec` schemes (expanded purely inside Nix — zero language package managers):
+Supported compact `srcSpec` schemes (expanded purely inside Nix with optional `sourceMirrors` fallback — zero language package managers):
 - `npm:<pkg>@<ver>` — fetches tarball from `registry.npmjs.org` via `pkgs.fetchzip`
 - `gomod:<mod>@<ver>` — fetches module zip from `proxy.golang.org` via `pkgs.fetchzip`
 - `crate:<name>@<ver>` — fetches crate from `static.crates.io` via `pkgs.fetchzip`
@@ -50,19 +56,30 @@ Supported compact `srcSpec` schemes (expanded purely inside Nix — zero languag
 - `url:<https://...>` — fetches archive via `pkgs.fetchzip`
 - `local:<relpath>` — self-contained fixture under `src/<relpath>`
 
+Supported `extra` fields include:
+- **Platform-conditional metadata**: `platforms`, `depsByPlatform`, `nativeByPlatform`, `libsByPlatform`, `featuresByPlatform`
+- **Native C / CGO / `cc-rs`**: `native`, `libs`, `cgo` (Go), `build` / `buildDeps` (Rust `build.rs` + `cc-rs`)
+- **Security & lifecycle advisories**: `deprecated` (string), `insecure` (array of CVE/advisory strings)
+
 ### Multi-Output Derivations (`out` + `source`) & Release Channels
 - Every package builds with `outputs = [ "out" "source" ]`: CI and standard `nixpm install` download ONLY pre-compiled artifacts (`$out`), while `nixpm install --with-src` realizes `$source` on demand for IDEs (`gopls`, `rust-analyzer`) and offline vendor mirrors.
 - Pin `github:nixpm/registry/release-26.11` for a stabilized compiler ABI channel, or `github:nixpm/registry` (`main`) for rolling updates.
 
-### Automated Ingestion & Publishing (`nixpm ingest` / `nixpm publish`)
+### Automated Ingestion, Validation & Publishing (`nixpm ingest` / `registry check` / `publish`)
 
 ```bash
-# Automatically fetch metadata, compute verified Nix SRI hash, upsert shard & verify build:
-nixpm ingest --registry . npm:ms@2.1.3
+# Automatically ingest a package (or its full transitive graph with --recursive!) into v3 shards + index.json:
+nixpm ingest --registry . --recursive npm:debug@4.4.3
 nixpm ingest --registry . gomod:github.com/gorilla/mux@v1.8.1
-nixpm ingest --registry . crate:rustversion@1.0.23
+nixpm ingest --registry . --recursive crate:rustversion@1.0.23
 
-# Or publish a local/manual package (+1 line in pkg/rust/se.json, zero .nix boilerplate!)
+# Lint the entire registry (meta.json v3, 2-level shard placement, SRI hashes, 0 dangling deps, 0 cycles, index.json)
+nixpm registry check --registry .
+
+# Compute PR-scoped reverse-dependency cone for CI
+nixpm registry affected --registry . --base origin/main
+
+# Or publish a local/manual package (+1 line in pkg/rust/se/rd.json, zero .nix boilerplate!)
 nixpm publish --registry . --eco rust --name serde --version 1.0.215 \
   --src-spec crate:serde@1.0.215 --hash sha256-...
 ```

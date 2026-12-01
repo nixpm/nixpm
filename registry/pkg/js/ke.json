@@ -1,5 +1,0 @@
-{
-  "@keyv/bigmap": ["1.3.1","npm:@keyv/bigmap@1.3.1","sha256-GQPGqqAsn8yXx7pBK9Kr/ob6uEBlBLCbAWMtJawOv2U=",["hashery",["hookified_1","hookified"]]],
-  "@keyv/serialize": ["1.1.1","npm:@keyv/serialize@1.1.1","sha256-f+HdolTdOBieRCemhCy54QGS1tNhKGCpgLaIsdCUjHg="],
-  "keyv": ["5.6.0","npm:keyv@5.6.0","sha256-dqN24HWtvLEJDacYL+HXIknPjJjgWbmG+eJ+Cu6cvWs=",["@keyv/serialize"]]
-}

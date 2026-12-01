@@ -131,6 +131,6 @@ Instead of solving SemVer constraints on developer laptops at install time, `nix
 2. **Surgical Transitive DAG Overrides (`[overrides.<eco>]`)**: Replace a single transitive dependency anywhere in the DAG from a secondary registry (`nixpm override rust/hexutil --registry hotfix`) or a local hot-patch directory (`nixpm override rust/hexutil --path ./patches/hexutil`).
    - Uses `registry.lib.loadWithOverrides` to inject the replacement `package.nix` directly into the primary registry's Nix fixpoint **under the primary compiler toolchain ABI**.
    - **Zero cache busting outside the cone**: Every package not depending on the overridden node keeps its exact original `/nix/store/` hash (100% binary cache hit).
-3. **Explicit Major Version Slots**: Breaking v1/v2 APIs coexist simultaneously (`strcase` + `strcase_2`, `ansi-colors` + `ansi-colors_2`), allowing gradual migration one package at a time.
+3. **Explicit Major Version Slots**: Breaking v1/v2 APIs coexist simultaneously (`strcase` + `strcase@2`, `ansi-colors` + `ansi-colors@2`), allowing gradual migration one package at a time.
 4. **Automatic Compiler ABI Verification**: `nixpm install` checks compiler ABI uniformity across Go and Rust packages when mixing packages from multiple registries, catching ABI mismatches immediately.
 

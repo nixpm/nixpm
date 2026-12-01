@@ -1,0 +1,3 @@
+{
+  "find-up": ["5.0.0","npm:find-up@5.0.0","sha256-WZuEghlt11JSbLWajuil1Gnm7yIUKnq2vCUvT7Xydrg=",["locate-path","path-exists"]]
+}

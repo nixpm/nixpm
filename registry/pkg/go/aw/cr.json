@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/credentials": ["v1.20.13","gomod:github.com/aws/aws-sdk-go-v2/credentials@v1.20.13","sha256-RU5fqUvnzM279ZFa/CmLo980OyghLK17dpGwvnRnwYk=",["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/feature/ec2/imds","github.com/aws/aws-sdk-go-v2/service/signin","github.com/aws/aws-sdk-go-v2/service/sso","github.com/aws/aws-sdk-go-v2/service/ssooidc","github.com/aws/aws-sdk-go-v2/service/sts","github.com/aws/smithy-go"]]
+}

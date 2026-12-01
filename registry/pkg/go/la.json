@@ -1,4 +1,0 @@
-{
-  "github.com/lann/builder": ["v0.0.0-20180802200727-47ae307949d0","gomod:github.com/lann/builder@v0.0.0-20180802200727-47ae307949d0","sha256-4jB3na2aaIthxvrRVzJyCp2Zu2ac52eI/yoPeiSLCHY=",["github.com/lann/ps"]],
-  "github.com/lann/ps": ["v0.0.0-20150810152359-62de8c46ede0","gomod:github.com/lann/ps@v0.0.0-20150810152359-62de8c46ede0","sha256-AEDF9QaY8G2rYxcNrUjD6uAgT7Dtbym8BgpxQA4nsDw="]
-}

@@ -1,0 +1,3 @@
+{
+  "github.com/prometheus/client_model": ["v0.6.3","gomod:github.com/prometheus/client_model@v0.6.3","sha256-pC9OzsykxyFK1wWi01FBeai/2W+BE55SPPt7UdcNsJA=",["google.golang.org/protobuf"]]
+}

@@ -1,0 +1,5 @@
+{
+  "@eslint/config-array": ["0.23.7","npm:@eslint/config-array@0.23.7","sha256-i3SaOzjL32jh6uD16BD1KzxFXOizwD8rRMyzk+Sdwco=",["@eslint/object-schema","debug","minimatch"]],
+  "@eslint/config-helpers": ["0.7.0","npm:@eslint/config-helpers@0.7.0","sha256-LbZyZLQt0e9Y4jKHdRBm6uGhl5nfZjiEQKi5yKpPqpw=",["@eslint/core"]],
+  "@eslint/core": ["1.2.1","npm:@eslint/core@1.2.1","sha256-W0hsBTQEv9JZ6V3LKmxGQZHKYHV84y2uYHbQW1sxiMw=",["@types/json-schema"]]
+}

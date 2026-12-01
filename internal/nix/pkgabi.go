@@ -50,8 +50,10 @@ type NativeDepRef struct {
 }
 
 type PkgMeta struct {
-	Description string `json:"description,omitempty"`
-	License     string `json:"license,omitempty"`
+	Description string   `json:"description,omitempty"`
+	License     string   `json:"license,omitempty"`
+	Deprecated  string   `json:"deprecated,omitempty"`
+	Insecure    []string `json:"insecure,omitempty"`
 }
 
 func LoadPkgManifest(storePath string) (*PkgManifest, error) {

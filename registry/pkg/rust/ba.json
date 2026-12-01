@@ -1,3 +1,0 @@
-{
-  "badge": ["1.0.0","local:rust/badge","",[["strcase_2","strcase"]],{"desc":"Status badge renderer using strcase v2 (proves diamond deps in rustc)","license":"MIT"}]
-}
