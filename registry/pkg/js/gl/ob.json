@@ -1,3 +1,4 @@
 {
-  "glob-parent": ["6.0.2","npm:glob-parent@6.0.2","sha256-vvuqFaFPDyQ16dP8E52w8+seROdq79wwdXAV/g2BLPo=",1632953664,["is-glob"]]
+  "glob-parent": ["6.0.2","npm:glob-parent@6.0.2","sha256-vvuqFaFPDyQ16dP8E52w8+seROdq79wwdXAV/g2BLPo=",1632953664,["is-glob"]],
+  "glob-parent@5": ["5.1.2","npm:glob-parent@5.1.2","sha256-mBzP81bqsUi8ynclBz+RKWEXbDPwkIyeOayR4oTzrsI=",1615065704,["is-glob"],{"desc":"Extract the non-magic parent path from a glob string.","license":"ISC","pkg":"glob-parent"}]
 }

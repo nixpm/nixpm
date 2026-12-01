@@ -1,0 +1,3 @@
+{
+  "zod": ["4.6.7","npm:zod@4.6.7","sha256-A/QixWHNjdXaDi0y+IJyNTtG/gJSFcnkD38c0HG5siY=",1791822577,[],{"desc":"TypeScript-first schema declaration and validation library with static type inference","license":"MIT"}]
+}

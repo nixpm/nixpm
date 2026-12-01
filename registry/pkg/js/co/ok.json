@@ -1,0 +1,6 @@
+{
+  "cookie": ["2.0.2","npm:cookie@2.0.2","sha256-Dlayp1ZbIo1hsnhFl35ogyEEIzbSVN/s0Wh6GbXYLW0=",1793911701,[],{"desc":"HTTP server cookie parsing and serialization","license":"MIT"}],
+  "cookie-signature": ["1.2.2","npm:cookie-signature@1.2.2","sha256-OeuUnbNyFfCTWj8+dlpmjF0UaZIN0qHwdCsLdUOjdp8=",1730230787,[],{"desc":"Sign and unsign cookies","license":"MIT"}],
+  "cookie@0.7": ["0.7.2","npm:cookie@0.7.2","sha256-ObNXHr+CyJ4BT2Wew1UTokjcE6eysTJ5+T9AqUZJqTs=",1728272488,[],{"desc":"HTTP server cookie parsing and serialization","license":"MIT","pkg":"cookie"}],
+  "cookies": ["0.9.2","npm:cookies@0.9.2","sha256-i1q7+KRnTzGp+dljIYfFzIgzQAYsa8pqk1BZZRyVgsI=",1788996213,["depd","keygrip"],{"desc":"Cookies, optionally signed using Keygrip.","license":"MIT"}]
+}

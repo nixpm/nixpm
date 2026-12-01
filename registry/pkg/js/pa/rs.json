@@ -1,0 +1,4 @@
+{
+  "parse-ms": ["4.0.0","npm:parse-ms@4.0.0","sha256-fenoyWMkUmqwYfqrnE6E8TW8/JawASYLJBKzaiwlau0=",1704636849,[],{"desc":"Parse milliseconds into an object","license":"MIT"}],
+  "parseurl": ["1.3.3","npm:parseurl@1.3.3","sha256-p7OaK8elbWQP8uIQjum9DmZXJmQ3Z8Md4s+a/pYfVD4=",1555388186,[],{"desc":"parse a url with memoization","license":"MIT"}]
+}

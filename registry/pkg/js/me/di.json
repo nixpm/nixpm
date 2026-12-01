@@ -1,0 +1,3 @@
+{
+  "media-typer": ["1.1.1","npm:media-typer@1.1.1","sha256-kdqWOsh+u22lf9Zu8d+G9t+0PToKwuMZHhnjtmfRUaI=",1784838025,[],{"desc":"Simple RFC 6838 media type parser and formatter","license":"MIT"}]
+}

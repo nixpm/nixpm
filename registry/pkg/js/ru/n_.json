@@ -1,0 +1,3 @@
+{
+  "run-parallel": ["1.2.0","npm:run-parallel@1.2.0","sha256-u5XLCbdOHvL+vVMeQBK5Ha1Y/ZkdCSQM9X8KZL4EvsM=",1612925888,["queue-microtask"],{"desc":"Run an array of functions in parallel","license":"MIT"}]
+}

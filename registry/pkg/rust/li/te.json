@@ -1,0 +1,3 @@
+{
+  "litemap": ["0.8.3","crate:litemap@0.8.3","sha256-QCMI2wrY5jk7Uw7qUfhENxPQIRQnE0Q2X/T5mWhk5GU=",1786663677,[],{"build":false,"desc":"A key-value Map implementation based on a flat, sorted Vec.","features":["alloc","default"],"license":"Unicode-3.0"}]
+}

@@ -1,3 +1,4 @@
 {
-  "which": ["2.0.2","npm:which@2.0.2","sha256-u114pFUXCCiUamLVVZma0Au+didZhD6RCoGTbrh2OhU=",1574115975,["isexe"]]
+  "which": ["2.0.2","npm:which@2.0.2","sha256-u114pFUXCCiUamLVVZma0Au+didZhD6RCoGTbrh2OhU=",1574115975,["isexe"]],
+  "which-command": ["0.1.0","npm:which-command@0.1.0","sha256-lSuKb9Do70cwGR/CYMRVOyJKSHOT2LWSA9wRDxu8qVg=",1783299641,[],{"bin":{"which-command":"cli.js"},"desc":"Find the absolute path to a command's executable, like the Unix `which` command","license":"MIT"}]
 }

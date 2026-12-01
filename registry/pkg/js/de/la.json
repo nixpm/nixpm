@@ -1,0 +1,3 @@
+{
+  "delayed-stream": ["1.0.0","npm:delayed-stream@1.0.0","sha256-kUE7OC4/g4RzhwzxU7Cj6hP07jok78tJwAsYWxWIQOc=",1430431829,[],{"desc":"Buffers events from a stream until you are ready to handle them.","license":"MIT"}]
+}

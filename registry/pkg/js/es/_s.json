@@ -1,0 +1,3 @@
+{
+  "es-set-tostringtag": ["2.1.0","npm:es-set-tostringtag@2.1.0","sha256-fu3MNy5BvU5sDlu9PNgaQBDj467JbT+29f677St299k=",1735793054,["es-errors","get-intrinsic","has-tostringtag","hasown"],{"desc":"A helper to optimistically set Symbol.toStringTag, when possible.","license":"MIT"}]
+}

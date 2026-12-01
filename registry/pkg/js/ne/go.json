@@ -1,0 +1,4 @@
+{
+  "negotiator": ["1.1.0","npm:negotiator@1.1.0","sha256-LaWzlbNQcvjQuf3P0ZYwKC3sX4tdxVTLZoQ8ultFcIg=",1787244305,["content-type"],{"desc":"HTTP content negotiation","license":"MIT"}],
+  "negotiator@0.6": ["0.6.3","npm:negotiator@0.6.3","sha256-DUoNvtWFVWjTl64o46Lz1IqWVQA+AUtnsufCUJ6d1F8=",1642902613,[],{"desc":"HTTP content negotiation","license":"MIT","pkg":"negotiator"}]
+}

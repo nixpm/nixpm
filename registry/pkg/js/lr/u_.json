@@ -1,0 +1,3 @@
+{
+  "lru-cache": ["11.5.3","npm:lru-cache@11.5.3","sha256-Nhijl+wEjEWuMEHW5OcqcSjxUg0uesrxKB5JsQCPwPo=",1789775193,[],{"desc":"A cache object that deletes the least-recently-used items.","license":"BlueOak-1.0.0"}]
+}

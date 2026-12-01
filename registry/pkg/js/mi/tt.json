@@ -1,0 +1,3 @@
+{
+  "mitt": ["3.0.1","npm:mitt@3.0.1","sha256-LS56DpgjjxG08X2tnf/e1gcGDqpPUFuhChNTDzuNsM4=",1688491907,[],{"desc":"Tiny 200b functional Event Emitter / pubsub.","license":"MIT"}]
+}

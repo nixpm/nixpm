@@ -1,0 +1,3 @@
+{
+  "uuid": ["1.29.3","crate:uuid@1.29.3","sha256-2xkGKXfvubvNzJ1EiR+OxlcGAmL9sz6MfiWAEeRqLz0=",1794878384,[],{"build":false,"desc":"A library to generate and parse UUIDs.","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
+}

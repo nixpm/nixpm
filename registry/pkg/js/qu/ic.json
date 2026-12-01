@@ -1,0 +1,3 @@
+{
+  "quick-format-unescaped": ["4.0.4","npm:quick-format-unescaped@4.0.4","sha256-rfCMUTKIHg0LFYoIng8uoIGclAJNtecvA1CKwz6J5rE=",1632233918,[],{"desc":"Solves a problem with util.format","license":"MIT"}]
+}

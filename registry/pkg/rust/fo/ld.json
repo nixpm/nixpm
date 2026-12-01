@@ -1,0 +1,3 @@
+{
+  "foldhash": ["0.2.0","crate:foldhash@0.2.0","sha256-YonVWSqqb8kkS+dyldw3r7tVltu1FqqlL9RAL+jyGoE=",1755976441,[],{"build":false,"desc":"A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.","features":["default","std"],"license":"Zlib"}]
+}

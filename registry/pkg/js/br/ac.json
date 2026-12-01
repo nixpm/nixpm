@@ -1,3 +1,4 @@
 {
-  "brace-expansion": ["5.1.2","npm:brace-expansion@5.1.2","sha256-ml0//MON/fR67sb+YaLYo/GgUvEENj0afs6yqHCb3yE=",1796019249,["balanced-match"]]
+  "brace-expansion": ["5.1.2","npm:brace-expansion@5.1.2","sha256-ml0//MON/fR67sb+YaLYo/GgUvEENj0afs6yqHCb3yE=",1796019249,["balanced-match"]],
+  "braces": ["3.0.3","npm:braces@3.0.3","sha256-YyBMvyCy3tCfy6QE4QazyIreYxo+6AeipVRfFYtvrIA=",1716281951,["fill-range"],{"desc":"Bash-like brace expansion, implemented in JavaScript. Safer than other brace expansion libs, with complete support for the Bash 4.3 braces specification, withou","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "go.uber.org/mock": ["v0.5.2","gomod:go.uber.org/mock@v0.5.2","sha256-UYaZ+w2EeWgBtwalmiufWhExb+MWlUp6NCOfTo6dacU=",1745857204,["golang.org/x/mod","golang.org/x/tools"]]
+}

@@ -1,0 +1,3 @@
+{
+  "sha1": ["0.11.0","crate:sha1@0.11.0","sha256-ID4nZZTH3LeOwJDAG5JXVQpOchzDpc8Ssjtim3XCOBU=",1774620470,["cfg-if","cpufeatures","digest"],{"build":false,"desc":"SHA-1 hash function","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,6 @@
+{
+  "side-channel": ["1.1.1","npm:side-channel@1.1.1","sha256-DSpOfo/PN4G21gFmHjX9H1LqboG8JVJENPoS5uiJMI4=",1780950887,["es-errors","object-inspect","side-channel-list","side-channel-map","side-channel-weakmap"],{"desc":"Store information about any JS value in a side channel. Uses WeakMap if available.","license":"MIT"}],
+  "side-channel-list": ["1.0.1","npm:side-channel-list@1.0.1","sha256-jKbFXMqti8pb8143ZMHvMYC+Zffx7qQSXr6biWKD0TA=",1775667313,["es-errors","object-inspect"],{"desc":"Store information about any JS value in a side channel, using a linked list","license":"MIT"}],
+  "side-channel-map": ["1.0.1","npm:side-channel-map@1.0.1","sha256-P+T1+Cdo0Iq2lmDEFzWmBFF8DagbB/9+qjhjbWHlX4c=",1733892798,["call-bound","es-errors","get-intrinsic","object-inspect"],{"desc":"Store information about any JS value in a side channel, using a Map","license":"MIT"}],
+  "side-channel-weakmap": ["1.0.2","npm:side-channel-weakmap@1.0.2","sha256-BvsP2PYJryLDhbVIo7RRfghX7DyerbLW3IhZBTKsicg=",1733895551,["call-bound","es-errors","get-intrinsic","object-inspect","side-channel-map"],{"desc":"Store information about any JS value in a side channel. Uses WeakMap if available.","license":"MIT"}]
+}

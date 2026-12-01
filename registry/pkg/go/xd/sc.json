@@ -1,0 +1,3 @@
+{
+  "github.com/xdg-go/scram": ["v1.2.0","gomod:github.com/xdg-go/scram@v1.2.0","sha256-b2cSwjFwdP4/zkg7Mm9ATs2J+QS1m4GgNgQcULFXeA4=",1763991620,["github.com/xdg-go/pbkdf2","github.com/xdg-go/stringprep"]]
+}

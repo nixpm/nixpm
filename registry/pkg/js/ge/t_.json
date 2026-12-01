@@ -1,0 +1,7 @@
+{
+  "get-caller-file": ["2.0.5","npm:get-caller-file@2.0.5","sha256-6s6ASytSaJ0gB+1O75bM58qa3ql1fpWpA8ayznW3F+I=",1552168110,[],{"license":"ISC"}],
+  "get-east-asian-width": ["1.7.0","npm:get-east-asian-width@1.7.0","sha256-R+7nx23JKfWHys2obbqNtaOkfuIIfd4NPK8Gu7x7lX0=",1789621469,[],{"desc":"Determine the East Asian Width of a Unicode character","license":"MIT"}],
+  "get-intrinsic": ["1.3.1","npm:get-intrinsic@1.3.1","sha256-UXWGZQVtcNbs2Hu2CrsDSZNucLc571pOfjQH0hzqA4o=",1759188007,["async-function","async-generator-function","call-bind-apply-helpers","es-define-property","es-errors","es-object-atoms","function-bind","generator-function","get-proto","gopd","has-symbols","hasown","math-intrinsics"],{"desc":"Get and robustly cache all JS language-level intrinsics at first require time","license":"MIT"}],
+  "get-proto": ["1.0.1","npm:get-proto@1.0.1","sha256-rA9wo9lYjeC9dw4j9nwIhY0k02dXoyuuq6CxRjWz45o=",1735848482,["dunder-proto","es-object-atoms"],{"desc":"Robustly get the [[Prototype]] of an object","license":"MIT"}],
+  "get-stream": ["9.0.1","npm:get-stream@9.0.1","sha256-ubXTEkufZIJceon3C13R0q13abztgExe12uZA2xtd58=",1710612350,["@sec-ant/readable-stream","is-stream"],{"desc":"Get a stream as a string, Buffer, ArrayBuffer or array","license":"MIT"}]
+}

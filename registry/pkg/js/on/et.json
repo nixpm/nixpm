@@ -1,0 +1,3 @@
+{
+  "onetime": ["7.0.0","npm:onetime@7.0.0","sha256-TAZW9RajakZjMjRyFrv3acojz0gb9ahHuzEGtqWfM74=",1699216923,["mimic-function"],{"desc":"Ensure a function is only called once","license":"MIT"}]
+}

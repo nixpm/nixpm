@@ -1,0 +1,3 @@
+{
+  "pin-project-lite": ["0.2.18","crate:pin-project-lite@0.2.18","sha256-l1/Hw6ylMhtzDWW2zYjEVXTRc1QDZ+Truw/TIIVZwz8=",1795106912,[],{"build":false,"desc":"A lightweight version of pin-project written with declarative macros.","edition":"2018","license":"Apache-2.0 OR MIT"}]
+}

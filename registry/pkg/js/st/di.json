@@ -1,0 +1,3 @@
+{
+  "stdin-discarder": ["0.3.2","npm:stdin-discarder@0.3.2","sha256-SiyH/lJnmG4k/LXVWf8jCCUf4IQMYx5jZ/3SsxpuV2c=",1776152135,[],{"desc":"Discard stdin input except for Ctrl+C","license":"MIT"}]
+}

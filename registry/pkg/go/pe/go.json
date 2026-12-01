@@ -1,3 +1,4 @@
 {
-  "github.com/pelletier/go-toml": ["v1.9.5","gomod:github.com/pelletier/go-toml@v1.9.5","sha256-3WnYJ23DTNDAx1B2BLcrtiHkOvGP5HfjTS8fob2QHEA=",1641392252]
+  "github.com/pelletier/go-toml": ["v1.9.5","gomod:github.com/pelletier/go-toml@v1.9.5","sha256-3WnYJ23DTNDAx1B2BLcrtiHkOvGP5HfjTS8fob2QHEA=",1641392252],
+  "github.com/pelletier/go-toml/v2": ["v2.2.4","gomod:github.com/pelletier/go-toml/v2@v2.2.4","sha256-Qe5lu0EXjcQaIfUDQ1HLxQJ6OGPKTcWPUkZ1prfvxZI=",1744024298]
 }

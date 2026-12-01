@@ -1,3 +1,4 @@
 {
-  "punycode": ["2.3.1","npm:punycode@2.3.1","sha256-OgpkafF6f9FQpU9+lNycgysTnSNSSmyQoxKddT65yU8=",1698690512]
+  "punycode": ["2.3.1","npm:punycode@2.3.1","sha256-OgpkafF6f9FQpU9+lNycgysTnSNSSmyQoxKddT65yU8=",1698690512],
+  "punycode.js": ["2.3.1","npm:punycode.js@2.3.1","sha256-tnKEcxe8bmu8O3oFm7zCftp1qmuXTWS35uWtdwsJBcU=",1698690516,[],{"desc":"A robust Punycode converter that fully complies to RFC 3492 and RFC 5891, and works on nearly all JavaScript platforms.","license":"MIT"}]
 }

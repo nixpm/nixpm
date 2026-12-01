@@ -1,0 +1,3 @@
+{
+  "encodeurl": ["2.0.3","npm:encodeurl@2.0.3","sha256-HAgDFvkLaXAiVuu8LlxxS+3SfzY7PqX7tlQnbQI3CZI=",1794507330,[],{"desc":"Encode a URL to a percent-encoded form, excluding already-encoded sequences","license":"MIT"}]
+}

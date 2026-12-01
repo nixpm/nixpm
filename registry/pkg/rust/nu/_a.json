@@ -1,0 +1,3 @@
+{
+  "nu-ansi-term": ["0.50.3","crate:nu-ansi-term@0.50.3","sha256-82TsqtW+Sj/hB+XzwTijymXB5lq0qRfTuJTn24nXbR8=",1760117658,[],{"build":false,"desc":"Library for ANSI terminal colors and styles (bold, underline)","features":["default","std"],"license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "strsim": ["0.11.1","crate:strsim@0.11.1","sha256-RqMWnA9H7bWXrkWFtsp+ImypxBEuJpIeWAcdy5u+W8A=",1712096289,[],{"desc":"Implementations of string similarity metrics. Includes Hamming, Levenshtein, OSA, Damerau-Levenshtein, Jaro, Jaro-Winkler, and Sørensen-Dice.","license":"MIT"}]
+}

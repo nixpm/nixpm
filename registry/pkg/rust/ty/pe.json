@@ -1,0 +1,3 @@
+{
+  "typenum": ["1.20.1","crate:typenum@1.20.1","sha256-ifF1C9eh3LWJNd3GZhZ/YcIXvKG2Nfx6wglzfm3EWCw=",1780070441,[],{"build":false,"desc":"Typenum is a Rust library for type-level numbers evaluated at compile time. It currently supports bits, unsigned integers, and signed integers. It also provides","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

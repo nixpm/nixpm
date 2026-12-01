@@ -1,0 +1,3 @@
+{
+  "tslib": ["2.9.1","npm:tslib@2.9.1","sha256-KA3NpQOPIPopsCZMq6PwEtid8HaQcxLTT9It9D0OaTs=",1793391628,[],{"desc":"Runtime library for TypeScript helper functions","license":"0BSD"}]
+}

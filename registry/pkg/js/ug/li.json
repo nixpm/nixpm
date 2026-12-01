@@ -1,0 +1,3 @@
+{
+  "uglify-js": ["3.19.3","npm:uglify-js@3.19.3","sha256-1a8GekWd5GbK4R0doBfB3PRMDTZ7rquu3iMYhddVzCw=",1724939341,[],{"bin":{"uglifyjs":"bin/uglifyjs"},"desc":"JavaScript parser, mangler/compressor and beautifier toolkit","license":"BSD-2-Clause"}]
+}

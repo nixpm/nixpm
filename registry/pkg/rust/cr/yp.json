@@ -1,0 +1,3 @@
+{
+  "crypto-common": ["0.2.2","crate:crypto-common@0.2.2","sha256-0uVnAHsgnH3Fn7pl1YReNhpGuAAM6um6lspXnLzLXKs=",1779206482,["hybrid-array"],{"build":false,"desc":"Common traits used by cryptographic algorithms","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

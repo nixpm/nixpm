@@ -1,0 +1,6 @@
+{
+  "safe-buffer": ["5.2.1","npm:safe-buffer@5.2.1","sha256-wXBrp88QpZPUzawZ33OaWsjCtWTVMsflFJRBg2/U4y8=",1589128650,[],{"desc":"Safer Node.js Buffer API","license":"MIT"}],
+  "safe-regex2": ["5.1.2","npm:safe-regex2@5.1.2","sha256-0yh4NjHH8ZXJyL6OTLAImXmtI7pjf+cAffDmrzaT/m8=",1791628365,["ret"],{"bin":{"safe-regex2":"bin/safe-regex2.js"},"desc":"detect possibly catastrophic, exponential-time regular expressions","license":"MIT"}],
+  "safe-stable-stringify": ["2.5.0","npm:safe-stable-stringify@2.5.0","sha256-AdlhpMgg8oQB03PB4j53duACk87jxFnR59JS1psHNu4=",1724535077,[],{"desc":"Deterministic and safely JSON.stringify to quickly serialize JavaScript objects","license":"MIT"}],
+  "safer-buffer": ["2.1.2","npm:safer-buffer@2.1.2","sha256-3h6PTqFTKFv3m2ETKDUSOB1rI9KcqogKnSfrV1qnJc0=",1523184162,[],{"desc":"Modern Buffer API polyfill without footguns","license":"MIT"}]
+}

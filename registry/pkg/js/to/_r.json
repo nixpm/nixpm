@@ -1,0 +1,3 @@
+{
+  "to-regex-range": ["5.0.1","npm:to-regex-range@5.0.1","sha256-+vtC2A5vM5ixOFrv1pRteDxoFLswFln/YcK09AmMbQM=",1554617077,["is-number"],{"desc":"Pass two numbers, get a regex-compatible source string for matching ranges. Validated against more than 2.78 million test assertions.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "send": ["1.2.1","npm:send@1.2.1","sha256-kONguemnp+LmWYXJ7Y7a/DSDtwRA8potfCvyEgkRNWk=",1765827371,["debug","encodeurl","escape-html",["etag@1","etag"],["fresh@2","fresh"],"http-errors","mime-types","ms","on-finished",["range-parser@1","range-parser"],"statuses"],{"desc":"Better streaming static file server with Range and conditional-GET support","license":"MIT"}]
+}

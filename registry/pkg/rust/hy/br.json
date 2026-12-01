@@ -1,0 +1,3 @@
+{
+  "hybrid-array": ["0.4.15","crate:hybrid-array@0.4.15","sha256-YyOHVzVv0ccyDytiqbDXCCMtamfjzV/AIxxSeinHtvg=",1788891699,["typenum"],{"build":false,"desc":"Hybrid typenum-based and const generic array types designed to provide the flexibility of typenum-based expressions while also allowing interoperability and a t","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

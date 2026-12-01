@@ -1,0 +1,3 @@
+{
+  "potential_utf": ["0.1.6","crate:potential_utf@0.1.6","sha256-jdnrtk9zscS99+DdgI1p/JrgdvSmaCA59zOG1H99YJk=",1786663694,["writeable"],{"build":false,"desc":"Unvalidated string and character types","features":["alloc","default","writeable"],"license":"Unicode-3.0"}]
+}

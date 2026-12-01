@@ -1,0 +1,5 @@
+{
+  "@nodelib/fs.scandir": ["2.1.5","npm:@nodelib/fs.scandir@2.1.5","sha256-XkaO6o9trImz7QHxNe8P0l09Kmn8rsFIP5W/s1+HV7w=",1622792604,["@nodelib/fs.stat","run-parallel"],{"desc":"List files and directories inside the specified directory","license":"MIT"}],
+  "@nodelib/fs.stat": ["2.0.5","npm:@nodelib/fs.stat@2.0.5","sha256-9D6qDZ0i0QJCngfEgCsDkX1/BFc1UpQ7Yy8b3jMLDCk=",1622792600,[],{"desc":"Get the status of a file with some features","license":"MIT"}],
+  "@nodelib/fs.walk": ["1.2.8","npm:@nodelib/fs.walk@1.2.8","sha256-kB5uDfcwF+SIjAkm1mY/corry0eyTrSmQsacQjtgf5U=",1625769665,["@nodelib/fs.scandir","fastq"],{"desc":"A library for efficiently walking a directory recursively","license":"MIT"}]
+}

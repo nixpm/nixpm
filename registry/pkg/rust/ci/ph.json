@@ -1,0 +1,3 @@
+{
+  "cipher": ["0.5.2","crate:cipher@0.5.2","sha256-0RqVO/A6DXJQiKAvoU51vQlMrHvqFP7rSDZU+hEnGIc=",1779206793,["block-buffer",["crypto-common","common"],"inout"],{"build":false,"desc":"Traits for describing block ciphers and stream ciphers","edition":"2024","features":["alloc","stream-wrapper"],"license":"MIT OR Apache-2.0"}]
+}

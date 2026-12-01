@@ -1,0 +1,3 @@
+{
+  "slab": ["0.4.12","crate:slab@0.4.12","sha256-lmYIBXDcJh7sxnh47aSMbJgX6NJq1JWggCqnpmeWCdM=",1769864362,[],{"build":false,"desc":"Pre-allocated storage for a uniform data type","edition":"2018","features":["default","std"],"license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "diff": ["9.0.0","npm:diff@9.0.0","sha256-cW9eX7r0oy9cABMNiBQixDcPfGaUxLDRuiWioD7Hqrg=",1776083964,[],{"desc":"A JavaScript text diff implementation.","license":"BSD-3-Clause"}]
+}

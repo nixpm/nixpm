@@ -1,0 +1,3 @@
+{
+  "thread-stream": ["4.2.1","npm:thread-stream@4.2.1","sha256-XbD6TrK+DU8fL50yuG5/TCRlfpZMNi4G0ni5/6VEs0M=",1793640608,["real-require"],{"desc":"A streaming way to send data to a Node.js Worker Thread","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "on-headers": ["1.1.0","npm:on-headers@1.1.0","sha256-SWY/16wlIwOeyulEtpBrF1CicpHkduxp74bGbcK3vOM=",1752766891,[],{"desc":"Execute a listener when a response is about to write headers","license":"MIT"}]
+}

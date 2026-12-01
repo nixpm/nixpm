@@ -1,0 +1,3 @@
+{
+  "github.com/bytedance/gopkg": ["v0.1.3","gomod:github.com/bytedance/gopkg@v0.1.3","sha256-YQ0eA90uLdu5x//bS/UeGONsCIjFvfkfQUcBoKAaT3g=",1755056063,["golang.org/x/net","golang.org/x/sync","golang.org/x/sys"]]
+}

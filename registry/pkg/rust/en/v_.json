@@ -1,0 +1,4 @@
+{
+  "env_filter": ["2.1.0","crate:env_filter@2.1.0","sha256-E1YlDJTcioiDuM6w8UGt6Y6qKuRF9dLqQZ/l3mAe8b8=",1795203716,["log","regex"],{"build":false,"desc":"Filter log events using environment variables","edition":"2024","features":["default","regex","std"],"license":"MIT OR Apache-2.0"}],
+  "env_logger": ["0.11.12","crate:env_logger@0.11.12","sha256-uGXVhJVs5TkqVC70syFl2Z9uwKjGN0vdTl54blShTpM=",1795203741,["anstream","anstyle","env_filter","jiff","log"],{"build":false,"desc":"A logging implementation for `log` which is configured via an environment variable.","edition":"2024","features":["anstream","auto-color","color","default","humantime","regex"],"license":"MIT OR Apache-2.0"}]
+}

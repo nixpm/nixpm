@@ -1,0 +1,3 @@
+{
+  "tempfile": ["3.27.0","crate:tempfile@3.27.0","sha256-GiBxYVHKAzv+cKEHBusB6p7Na1lBYacQodV3Hm6xU9M=",1773188404,["fastrand","getrandom","once_cell","rustix"],{"build":false,"desc":"A library for managing temporary files and directories.","features":["default","getrandom"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "dequal": ["2.0.3","npm:dequal@2.0.3","sha256-GF9YabxZ1aw5srUlFpZEbKyc+cuNz1vJGKtR+vSE7Yc=",1657582144,[],{"desc":"A tiny (304B to 489B) utility for check for deep equality","license":"MIT"}]
+}

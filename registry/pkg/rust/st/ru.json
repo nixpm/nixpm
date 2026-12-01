@@ -1,0 +1,3 @@
+{
+  "strum": ["0.28.0","crate:strum@0.28.0","sha256-Lza72NPsi49qZ4/3wBvoXiWmyW2IMNo5vlDHxE4AFf4=",1771775176,[],{"build":false,"desc":"Helpful macros for working with enums and strings","features":["default","std"],"license":"MIT"}]
+}

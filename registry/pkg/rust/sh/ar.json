@@ -1,0 +1,3 @@
+{
+  "sharded-slab": ["0.1.7","crate:sharded-slab@0.1.7","sha256-g14x3XUvJ8eeVezBq0T62dlZpKA8g78T2NyhyDJ4Uhg=",1696448275,["lazy_static"],{"desc":"A lock-free concurrent slab.","edition":"2018","license":"MIT"}]
+}

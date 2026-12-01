@@ -1,0 +1,3 @@
+{
+  "linux-raw-sys": ["0.12.1","crate:linux-raw-sys@0.12.1","sha256-syk6TlGevol6xQAS8HtCnIjDGBcLKcZ762areCAhvGM=",1766448007,[],{"build":false,"desc":"Generated bindings for Linux's userspace API","features":["auxvec","default","elf","errno","general","ioctl","net","no_std","std","system"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}]
+}

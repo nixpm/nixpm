@@ -1,0 +1,3 @@
+{
+  "tinyglobby": ["0.2.17","npm:tinyglobby@0.2.17","sha256-vOU60pox7GhHUIu6N+8/3ebqEl8k31xiVfWEVYIOsoo=",1780171041,["fdir","picomatch"],{"desc":"A fast and minimal alternative to globby and fast-glob","license":"MIT"}]
+}

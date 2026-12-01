@@ -1,0 +1,3 @@
+{
+  "log-symbols": ["7.0.1","npm:log-symbols@7.0.1","sha256-Z7vAKbtPD+iK18K3EKInmMy339/5F3lA29MrythaFpE=",1747835259,["is-unicode-supported","yoctocolors"],{"desc":"Colored symbols for various log levels. Example: `✔︎ Success`","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "ora": ["10.0.0","npm:ora@10.0.0","sha256-N3qWt3RjonSs6aVf1zpGPVrSHg1ytHrq5+mklCnS+qc=",1793430060,["chalk","cli-cursor","cli-spinners","is-interactive","is-unicode-supported","log-symbols","stdin-discarder",["string-width@8","string-width"]],{"desc":"Elegant terminal spinner","license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
+  "crossbeam-channel": ["0.5.17","crate:crossbeam-channel@0.5.17","sha256-AsQBISmfo0AGJEYJ/HkedNPEotBbuyeUXH0e/2/YEPY=",1788630441,["crossbeam-utils"],{"build":false,"desc":"Multi-producer multi-consumer channels for message passing","features":["default","std"],"license":"MIT OR Apache-2.0"}],
   "crossbeam-deque": ["0.8.8","crate:crossbeam-deque@0.8.8","sha256-w+8s9szmlXwJVXRyW0kByNff/+gyiRIoH9UuknLim3k=",1788630428,["crossbeam-epoch","crossbeam-utils"],{"desc":"Concurrent work-stealing deque","features":["std"],"license":"MIT OR Apache-2.0"}],
   "crossbeam-epoch": ["0.9.21","crate:crossbeam-epoch@0.9.21","sha256-pfgrllPobT/UGtNaBJ0PnsQrSL0yL7GjA8XG/Gx9RPQ=",1788630409,["crossbeam-utils"],{"desc":"Epoch-based garbage collection","features":["alloc","std"],"license":"MIT OR Apache-2.0"}],
   "crossbeam-utils": ["0.8.23","crate:crossbeam-utils@0.8.23","sha256-R87IZte4ytUgsJI94VOz8F3mnvh0eZCJmMuKCHqAjG0=",1788630374,[],{"desc":"Utilities for concurrent programming","features":["std"],"license":"MIT OR Apache-2.0"}]

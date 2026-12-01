@@ -1,0 +1,3 @@
+{
+  "handlebars": ["4.7.10","npm:handlebars@4.7.10","sha256-9GHZenfPahS5XxlrBmQE9DSd6kQxpY5+6ev3sTPSe3M=",1791239857,["minimist","neo-async","source-map","uglify-js","wordwrap"],{"bin":{"handlebars":"bin/handlebars"},"desc":"Handlebars provides the power necessary to let you build semantic templates effectively with no frustration","license":"MIT"}]
+}

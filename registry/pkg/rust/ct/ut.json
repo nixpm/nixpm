@@ -1,0 +1,3 @@
+{
+  "ctutils": ["0.4.8","crate:ctutils@0.4.8","sha256-dBMKdDCJHYVHhR3p2IkdGBeW8Ad/b7lp7q9fDBv5EVw=",1793650049,["cmov"],{"build":false,"desc":"Constant-time utility library with selection and equality testing support targeting cryptographic\napplications. Supports `const fn` where appropriate. Built on the `cmov` crate which provides\narchitecture-specific predication intrinsics. Heavily inspired by the `subtle` crate.","edition":"2024","license":"Apache-2.0 OR MIT"}]
+}

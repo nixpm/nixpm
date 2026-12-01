@@ -1,0 +1,3 @@
+{
+  "chrono": ["0.4.45","crate:chrono@0.4.45","sha256-zV2zgobhOlzp1NHycBfnYUGNvp6Ubvi3hjlIbbVP2HI=",1780575402,["iana-time-zone","num-traits"],{"build":false,"desc":"Date and time library for Rust","features":["alloc","clock","default","iana-time-zone","js-sys","now","oldtime","std","wasm-bindgen","wasmbind","winapi","windows-link"],"license":"MIT OR Apache-2.0"}]
+}

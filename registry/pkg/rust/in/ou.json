@@ -1,0 +1,3 @@
+{
+  "inout": ["0.2.6","crate:inout@0.2.6","sha256-HPaelEqB2HrigQWs+QBJZvNat/PZ5nICd7n14+uZ3zI=",1794049040,["hybrid-array"],{"build":false,"desc":"Custom reference types for code generic over in-place and buffer-to-buffer modes of operation.","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

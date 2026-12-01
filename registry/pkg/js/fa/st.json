@@ -1,5 +1,13 @@
 {
+  "fast-decode-uri-component": ["1.0.1","npm:fast-decode-uri-component@1.0.1","sha256-1AwrOj9cFjTOyah+Cxniw4YPfrEEUTQiCA6i9vTui3Q=",1552662978,[],{"desc":"Fast and safe decodeURIComponent","license":"MIT"}],
   "fast-deep-equal": ["3.1.3","npm:fast-deep-equal@3.1.3","sha256-KpUhRWsLDBdqgjClgxbRoAtbWsUvY7JhVil6+dMUqwE=",1591601248],
+  "fast-glob": ["3.3.3","npm:fast-glob@3.3.3","sha256-li2z+KRKU45hEVJUGF1lakvMQOCht9HGoBMrHd9A2Us=",1736073522,["@nodelib/fs.stat","@nodelib/fs.walk",["glob-parent@5","glob-parent"],"merge2","micromatch"],{"desc":"It's a very fast and efficient glob library for Node.js","license":"MIT"}],
   "fast-json-stable-stringify": ["2.1.0","npm:fast-json-stable-stringify@2.1.0","sha256-nvrcRKamdCbRlzJK0Bh6NkK5zpCoFhkizKEov4yK2oI=",1576340277],
-  "fast-levenshtein": ["2.0.6","npm:fast-levenshtein@2.0.6","sha256-ecbIyMHylbbr7yuhLAsB/amPAPjjzF0rZw6qZDni7b8=",1482873307]
+  "fast-json-stringify": ["7.3.10","npm:fast-json-stringify@7.3.10","sha256-JmDtMxjj9aSlxAljb0HYThZ4V7QyYP+0gAb5T0NP2iM=",1795357567,["@fastify/merge-json-schemas","ajv-formats",["ajv@8","ajv"],["fast-uri@4","fast-uri"],"json-schema-ref-resolver","rfdc"],{"desc":"Stringify your JSON at max speed","license":"MIT"}],
+  "fast-levenshtein": ["2.0.6","npm:fast-levenshtein@2.0.6","sha256-ecbIyMHylbbr7yuhLAsB/amPAPjjzF0rZw6qZDni7b8=",1482873307],
+  "fast-querystring": ["1.1.2","npm:fast-querystring@1.1.2","sha256-f9l9/EhcOFxfGzVEPJ1EtgUVIi6PGW7u4aTJYEsWt+U=",1685999728,["fast-decode-uri-component"],{"desc":"A fast alternative to legacy querystring module","license":"MIT"}],
+  "fast-uri": ["3.1.9","npm:fast-uri@3.1.9","sha256-nDeAk7CwJuJ5v6O950byKX5fwyh7puukha/DPLh44i0=",1792451126,[],{"desc":"Dependency-free RFC 3986 URI toolbox","license":"BSD-3-Clause"}],
+  "fast-uri@4": ["4.2.4","npm:fast-uri@4.2.4","sha256-vvPfhSc4rCcLdiR2omUILy+O62d1gze0xPFD61q4S9s=",1795540188,[],{"desc":"Dependency-free RFC 3986 URI toolbox","license":"BSD-3-Clause","pkg":"fast-uri"}],
+  "fastify": ["5.12.8","npm:fastify@5.12.8","sha256-XnqoKhIChGH74N5nrWpG9kCng1YBAugGrszASGZJRBo=",1793616399,["@fastify/ajv-compiler","@fastify/error","@fastify/fast-json-stringify-compiler","@fastify/proxy-addr","abstract-logging","avvio","fast-json-stringify","find-my-way","light-my-request","pino","process-warning","rfdc","secure-json-parse","semver","toad-cache"],{"desc":"Fast and low overhead web framework, for Node.js","license":"MIT"}],
+  "fastq": ["1.20.3","npm:fastq@1.20.3","sha256-x0YTu7/n7lnBOYYZRSbOBoWJeDUeV/ZI0m8EpnuEyto=",1787985120,["reusify"],{"desc":"Fast, in memory work queue","license":"ISC"}]
 }

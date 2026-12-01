@@ -1,0 +1,4 @@
+{
+  "etag": ["2.0.0","npm:etag@2.0.0","sha256-9lVq+8DQIil+u5MmQME0wpmHdDdFYds5fWMcleBZnRs=",1795219856,[],{"desc":"Create simple HTTP ETags","license":"MIT"}],
+  "etag@1": ["1.8.1","npm:etag@1.8.1","sha256-qsOY1U0CAOgRR/Wy6KkWmJSmgAV4EX4FgBabe860eEc=",1505270624,[],{"desc":"Create simple HTTP ETags","license":"MIT","pkg":"etag"}]
+}

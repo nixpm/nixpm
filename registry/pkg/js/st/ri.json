@@ -1,0 +1,7 @@
+{
+  "string-width": ["9.0.0","npm:string-width@9.0.0","sha256-5emlmjf5liIjLU4dfLXsPshiDMgMbX4FmvhG02N4DO8=",1794414757,["get-east-asian-width","strip-ansi"],{"desc":"Get the visual width of a string - the number of columns required to display it","license":"MIT"}],
+  "string-width@7": ["7.2.0","npm:string-width@7.2.0","sha256-b3zcl20wrCKEgmv1Gioim8C4yFsRauvpnn5Flf4Wpac=",1719758896,["emoji-regex","get-east-asian-width","strip-ansi"],{"desc":"Get the visual width of a string - the number of columns required to display it","license":"MIT","pkg":"string-width"}],
+  "string-width@8": ["8.3.0","npm:string-width@8.3.0","sha256-I2Y26doREzIMaGQJzGS+FVO12CJJnezeKbnCOM3DmRU=",1790260672,["get-east-asian-width","strip-ansi"],{"desc":"Get the visual width of a string - the number of columns required to display it","license":"MIT","pkg":"string-width"}],
+  "strip-ansi": ["7.2.0","npm:strip-ansi@7.2.0","sha256-Bw10BJrZKhh3pnbiJwYyOHFHCp28wBs09GQo5W3IGL4=",1772113871,["ansi-regex"],{"desc":"Strip ANSI escape codes from a string","license":"MIT"}],
+  "strip-final-newline": ["4.0.0","npm:strip-final-newline@4.0.0","sha256-IQ8lJ+nTYIyzRFJcpLAzwC+Yn5iFj++ZnUtDfiLnquo=",1702495910,[],{"desc":"Strip the final newline character from a string or Uint8Array","license":"MIT"}]
+}

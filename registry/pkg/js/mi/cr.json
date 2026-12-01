@@ -1,0 +1,3 @@
+{
+  "micromatch": ["4.0.8","npm:micromatch@4.0.8","sha256-vycVDYRu0lAtl7oXhV0CnmVIqo4hwZm+tDNo2PPcb8o=",1724430678,["braces",["picomatch@2","picomatch"]],{"desc":"Glob matching for javascript/node.js. A replacement and faster alternative to minimatch and multimatch.","license":"MIT"}]
+}

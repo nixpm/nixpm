@@ -1,0 +1,4 @@
+{
+  "portable-atomic": ["1.15.0","crate:portable-atomic@1.15.0","sha256-VwE8pGslkeLfR4IjDKls9hPuDkIHdUG9PHNsK+6Hkbk=",1786296687,[],{"desc":"Portable atomic types including support for 128-bit atomics, atomic float, etc.","edition":"2018","features":["default","fallback"],"license":"Apache-2.0 OR MIT"}],
+  "portable-atomic-util": ["0.2.8","crate:portable-atomic-util@0.2.8","sha256-jRhB93nUX5cEWgVY6nD8APfN5fEcm9I2B6XhpRbRdnU=",1788532607,["portable-atomic"],{"desc":"Synchronization primitives built with portable-atomic.","edition":"2018","features":["default"],"license":"Apache-2.0 OR MIT"}]
+}

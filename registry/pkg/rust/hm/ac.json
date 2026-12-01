@@ -1,0 +1,3 @@
+{
+  "hmac": ["0.13.0","crate:hmac@0.13.0","sha256-KELx5E4kEWA9B9qG3YFgGU/eka5ZOIxKp09QlMjhZnQ=",1774826361,["digest"],{"build":false,"desc":"Generic implementation of Hash-based Message Authentication Code (HMAC)","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

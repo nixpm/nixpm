@@ -1,3 +1,4 @@
 {
-  "yocto-queue": ["0.1.0","npm:yocto-queue@0.1.0","sha256-DpbkBR6X0fZcRRdqavXuN5z2r2EfhSO5pbc2PuZwDFY=",1606197935]
+  "yocto-queue": ["0.1.0","npm:yocto-queue@0.1.0","sha256-DpbkBR6X0fZcRRdqavXuN5z2r2EfhSO5pbc2PuZwDFY=",1606197935],
+  "yoctocolors": ["2.2.0","npm:yoctocolors@2.2.0","sha256-3fr3yitO/Jh57ppF27H8SZ0vB6v6uq9yd1/iHqyF5EU=",1785073175,[],{"desc":"The smallest and fastest command-line coloring package on the internet","license":"MIT"}]
 }

@@ -1,0 +1,6 @@
+{
+  "mime-db": ["1.54.0","npm:mime-db@1.54.0","sha256-SHD47QYb32Nuf+uw9McwLC0WN86TTmXsb9S3zsAWkD8=",1742310404,[],{"desc":"Media Type Database","license":"MIT"}],
+  "mime-db@1": ["1.52.0","npm:mime-db@1.52.0","sha256-NWkhw5USnQpCVdzynhDEG/VbDLOdjy0JtGgopd89jr8=",1645472511,[],{"desc":"Media Type Database","license":"MIT","pkg":"mime-db"}],
+  "mime-types": ["3.0.2","npm:mime-types@3.0.2","sha256-m7VkXCb2RP9HwJf2JDyqnqeBU6JjCJc2C0aa0JR/YsA=",1763637149,["mime-db"],{"desc":"The ultimate javascript content-type utility.","license":"MIT"}],
+  "mime-types@2": ["2.1.35","npm:mime-types@2.1.35","sha256-OT0LH+QO5JfJrh7X0Lzsv3l/WurbpxPx/nztSX7DeI8=",1647108283,[["mime-db@1","mime-db"]],{"desc":"The ultimate javascript content-type utility.","license":"MIT","pkg":"mime-types"}]
+}

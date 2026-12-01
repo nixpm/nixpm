@@ -1,0 +1,3 @@
+{
+  "mime": ["0.3.18","crate:mime@0.3.18","sha256-YFXZfDNvGbKOfvXzmLEZcW+t8N+KjNa9R8aJO2IiLhQ=",1793887191,[],{"build":false,"desc":"Strongly Typed Mimes","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

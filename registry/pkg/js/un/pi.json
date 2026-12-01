@@ -1,0 +1,3 @@
+{
+  "unpipe": ["1.0.0","npm:unpipe@1.0.0","sha256-bBPabs5uQY/6/wyuCm1y8ij8j6q9kfV1aiQZw0X8YBY=",1434313819,[],{"desc":"Unpipe a stream from all destinations","license":"MIT"}]
+}

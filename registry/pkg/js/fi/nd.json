@@ -1,3 +1,4 @@
 {
+  "find-my-way": ["9.10.2","npm:find-my-way@9.10.2","sha256-Vf8i7TgJ50jaaG3wTeLBL+dYkQW4NrCYrcVvo0CPq4E=",1795098435,["fast-deep-equal","fast-querystring","safe-regex2"],{"desc":"Crazy fast http radix based router","license":"MIT"}],
   "find-up": ["5.0.0","npm:find-up@5.0.0","sha256-WZuEghlt11JSbLWajuil1Gnm7yIUKnq2vCUvT7Xydrg=",1597171464,["locate-path","path-exists"]]
 }

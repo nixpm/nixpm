@@ -1,4 +1,6 @@
 {
+  "json-schema-ref-resolver": ["3.0.1","npm:json-schema-ref-resolver@3.0.1","sha256-xnaxu2Pps3hBTRs9xnvvaUJ3e4e1nko9IJMpDPpa8NM=",1791628024,["dequal"],{"desc":"JSON schema reference resolver","license":"MIT"}],
   "json-schema-traverse": ["0.4.1","npm:json-schema-traverse@0.4.1","sha256-6yxGXpY70Yc8jAAxR3YYhEXUc0SHZ3Peg+laVwXK9nQ=",1528620125],
+  "json-schema-traverse@1": ["1.0.0","npm:json-schema-traverse@1.0.0","sha256-oFBdQYJbyzJo1poFuGBgYzTLpPZgBC9Xi3c8TXqQkS4=",1607857014,[],{"desc":"Traverse JSON Schema passing each schema object to callback","license":"MIT","pkg":"json-schema-traverse"}],
   "json-stable-stringify-without-jsonify": ["1.0.1","npm:json-stable-stringify-without-jsonify@1.0.1","sha256-cxsnkpGiO9yUbm8LuBVJrbV2c3Pflghlra6EO35WgdM=",1481839235]
 }

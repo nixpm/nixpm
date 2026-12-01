@@ -1,0 +1,4 @@
+{
+  "tower-layer": ["0.3.3","crate:tower-layer@0.3.3","sha256-Y0euED89DHrvcp+y8dd4dSGOOkH0lWV8P3s8nOWZTkM=",1723568034,[],{"build":false,"desc":"Decorates a `Service` to allow easy composition between `Service`s.","edition":"2018","license":"MIT"}],
+  "tower-service": ["0.3.3","crate:tower-service@0.3.3","sha256-wMPFFvexVadOAOFDv9thLFOCbR3zhmJNRa7gqqB1srk=",1723566213,[],{"build":false,"desc":"Trait representing an asynchronous, request / response based, client or server.","edition":"2018","license":"MIT"}]
+}

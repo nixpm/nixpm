@@ -1,0 +1,5 @@
+{
+  "zerofrom": ["0.1.8","crate:zerofrom@0.1.8","sha256-Uf7q1I9O6ANafs/vR1x0Gmi6CK/XdH0apaYk2WGq6JA=",1778576898,[],{"build":false,"desc":"ZeroFrom trait for constructing","features":["alloc","default"],"license":"Unicode-3.0"}],
+  "zerotrie": ["0.2.5","crate:zerotrie@0.2.5","sha256-9q0RVY/Z1SRyN2Fx/dE9Ow8DpWzWVhw0FfcLcEXDEZs=",1786663699,["displaydoc"],{"build":false,"desc":"A data structure that efficiently maps strings to integers","features":["default"],"license":"Unicode-3.0"}],
+  "zerovec": ["0.11.9","crate:zerovec@0.11.9","sha256-LqUjH5UxsmKaLvHr4lgR1KHj0UfSQkIHwNxurG9ZeXE=",1792659103,["zerofrom"],{"build":false,"desc":"Zero-copy vector backed by a byte array","features":["alloc"],"license":"Unicode-3.0"}]
+}

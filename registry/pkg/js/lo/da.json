@@ -1,0 +1,4 @@
+{
+  "lodash": ["4.18.1","npm:lodash@4.18.1","sha256-Wzb/JW3WUO759xL0sYy0LaftjlzvHVdFdoipK1XU0KY=",1775077280,[],{"desc":"Lodash modular utilities.","license":"MIT"}],
+  "lodash-es": ["4.18.1","npm:lodash-es@4.18.1","sha256-xqZIhGWlY4jdowTTIbyw9oXHte+rcEG2nDtsKMCnabQ=",1775077455,[],{"desc":"Lodash exported as ES modules.","license":"MIT"}]
+}

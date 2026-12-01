@@ -1,0 +1,3 @@
+{
+  "sha2": ["0.11.1","crate:sha2@0.11.1","sha256-+MDvcnBuemWssTlhd99KILXpJrs8lbwcpiGdt99GVoI=",1791831502,["cfg-if","cpufeatures","digest"],{"build":false,"desc":"Pure Rust implementation of the SHA-2 hash function family including SHA-224, SHA-256, SHA-384, and SHA-512.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

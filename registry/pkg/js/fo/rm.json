@@ -1,0 +1,3 @@
+{
+  "form-data": ["4.0.6","npm:form-data@4.0.6","sha256-/DkLjQ0/jED59i17OUE24/cLkzD4I4mgiuOmCObO1BA=",1781285873,["asynckit","combined-stream","es-set-tostringtag","hasown",["mime-types@2","mime-types"]],{"desc":"A library to create readable \"multipart/form-data\" streams. Can be used to submit forms and file uploads to other web applications.","license":"MIT"}]
+}

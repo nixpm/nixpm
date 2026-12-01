@@ -1,0 +1,3 @@
+{
+  "errno": ["0.3.15","crate:errno@0.3.15","sha256-7cTxV8TDU+pMvTgK73WcJfs6NT09CrC04IhczLZwXpk=",1794477275,["libc"],{"build":false,"desc":"Cross-platform interface to the `errno` variable.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

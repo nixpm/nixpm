@@ -1,4 +1,7 @@
 {
   "ansi-colors": ["1.2.0","local:js/ansi-colors","",0,[],{"desc":"Zero-dependency ANSI terminal color styling utilities (v1)","license":"MIT","types":"index.d.ts"}],
-  "ansi-colors@2": ["2.0.0","local:js/ansi-colors_2","",0,[],{"desc":"Zero-dependency ANSI terminal color styling utilities (v2 major slot)","license":"MIT","pkg":"ansi-colors","types":"index.d.ts"}]
+  "ansi-colors@2": ["2.0.0","local:js/ansi-colors_2","",0,[],{"desc":"Zero-dependency ANSI terminal color styling utilities (v2 major slot)","license":"MIT","pkg":"ansi-colors","types":"index.d.ts"}],
+  "ansi-regex": ["6.6.0","npm:ansi-regex@6.6.0","sha256-okMWkBEXDhJJFvTG2SGdv3KMN+Cpyhqtk+WJzfuoclU=",1794137490,[],{"desc":"Regular expression for matching ANSI escape codes","license":"MIT"}],
+  "ansi-styles": ["7.0.0","npm:ansi-styles@7.0.0","sha256-sz9C4NxTysSAlfzsRhF+BPjcNTzEvJmGKMjTEAIyyUs=",1785077856,[],{"desc":"ANSI escape codes for styling strings in the terminal","license":"MIT"}],
+  "ansi-styles@6": ["6.2.3","npm:ansi-styles@6.2.3","sha256-oP2gBCAO5+qOujywqkp8oF+OI3OUI5Wy5I2odogm8Cw=",1757343135,[],{"desc":"ANSI escape codes for styling strings in the terminal","license":"MIT","pkg":"ansi-styles"}]
 }

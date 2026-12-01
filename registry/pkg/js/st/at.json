@@ -1,0 +1,4 @@
+{
+  "statuses": ["2.0.2","npm:statuses@2.0.2","sha256-u1Bz2/B/aqyVFT5lkk48RNV/zlrbHjRvVsudaWgsdA8=",1749239761,[],{"desc":"HTTP status utility","license":"MIT"}],
+  "statuses@1": ["1.5.0","npm:statuses@1.5.0","sha256-qwQGUMGgHvt1NwXlkESPyv/+WzTRyStIMhX8+2YRiWc=",1522201397,[],{"desc":"HTTP status utility","license":"MIT","pkg":"statuses"}]
+}

@@ -1,0 +1,3 @@
+{
+  "smallvec": ["1.16.6","crate:smallvec@1.16.6","sha256-eLMNeE8Uxk54cSr2xQk8gvuL5ohw3j3lS1jiXpPPxtw=",1794989380,[],{"build":false,"desc":"'Small vector' optimization: store up to a small number of items on the stack","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "proxy-addr": ["2.0.8","npm:proxy-addr@2.0.8","sha256-fGXelBlJGXB6uMNtd2Vv8lLP+19f8Clh0llBABLXeUA=",1789452765,["forwarded","ipaddr.js"],{"desc":"Determine address of proxied request","license":"MIT"}],
+  "proxy-from-env": ["2.1.0","npm:proxy-from-env@2.1.0","sha256-L20brRcF39KsxqbsGyEhKC1FXAyjtcYb6awS7EC/PMk=",1773513167,[],{"desc":"Offers getProxyForUrl to get the proxy URL for a URL, respecting the *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables.","license":"MIT"}]
+}

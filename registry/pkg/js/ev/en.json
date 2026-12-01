@@ -1,0 +1,3 @@
+{
+  "eventemitter3": ["5.0.4","npm:eventemitter3@5.0.4","sha256-4+ImYExVXOnR4PF/jiyM49ub2r0XDmoCmiwdBRgYFvY=",1768835336,[],{"desc":"EventEmitter3 focuses on performance while maintaining a Node.js AND browser compatible interface.","license":"MIT"}]
+}

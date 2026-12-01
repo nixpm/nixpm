@@ -1,0 +1,3 @@
+{
+  "avvio": ["9.3.1","npm:avvio@9.3.1","sha256-n3tIqx5bBc3fDtBbsu6rlmQ1x2xbbQiBqd7QjePbcKg=",1791626571,["@fastify/error","fastq"],{"desc":"Asynchronous bootstrapping of Node applications","license":"MIT"}]
+}

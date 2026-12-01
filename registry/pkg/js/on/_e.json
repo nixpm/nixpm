@@ -1,0 +1,3 @@
+{
+  "on-exit-leak-free": ["2.1.2","npm:on-exit-leak-free@2.1.2","sha256-WoyNwKC+pfUHF4XwDQQK8hh7w2BI9gpZWxmz9fHkY0Q=",1696344126,[],{"desc":"Execute a function on exit without leaking memory, allowing all objects to be garbage collected","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "is-plain-obj": ["4.1.0","npm:is-plain-obj@4.1.0","sha256-0BUSxtQOguybk3imCXRgzQWWgHmlVKR746VJsMsCZQI=",1655308033,[],{"desc":"Check if a value is a plain object","license":"MIT"}],
+  "is-promise": ["4.0.0","npm:is-promise@4.0.0","sha256-ee+G6/Jp7deF2t1gd2J3NQRxRrc+tEXM/skNLhn5dQ0=",1588001663,[],{"desc":"Test whether an object looks like a promises-a+ promise","license":"MIT"}]
+}

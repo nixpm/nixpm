@@ -1,0 +1,3 @@
+{
+  "body-parser": ["2.4.0","npm:body-parser@2.4.0","sha256-zCDlJ0o4WciEF7Kttqlfi0uPwgqxVewY26oF4m7i3Kw=",1792669178,["bytes","content-type","debug","http-errors","iconv-lite","on-finished","qs",["raw-body@3","raw-body"],["type-is@2","type-is"]],{"desc":"Node.js body parsing middleware","license":"MIT"}]
+}

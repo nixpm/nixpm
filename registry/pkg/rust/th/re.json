@@ -1,0 +1,3 @@
+{
+  "thread_local": ["1.1.10","crate:thread_local@1.1.10","sha256-5XAxuGhRgck8C/UbWSKoYdNyrFB9HZYJlkZ9EUL4AZc=",1783718429,["cfg-if"],{"build":false,"desc":"Per-object thread-local storage","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "depd": ["2.0.0","npm:depd@2.0.0","sha256-PNXHgwArB+0nhiBJbDPLhgaHdbG14XA28X3XySkAsc4=",1540576375,[],{"desc":"Deprecate all the things","license":"MIT"}],
+  "depd@1": ["1.1.2","npm:depd@1.1.2","sha256-/mmHmickQMCJUhJfBGpuSMQhwECyUQ/MUfC6ruC9AhM=",1515736023,[],{"desc":"Deprecate all the things","license":"MIT","pkg":"depd"}]
+}

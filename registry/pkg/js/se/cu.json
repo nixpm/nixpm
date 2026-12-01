@@ -1,0 +1,3 @@
+{
+  "secure-json-parse": ["4.1.1","npm:secure-json-parse@4.1.1","sha256-dGsxv88LvTnWjxDw6RMHUIrkJsHErVWIcXwOFZRoxZ4=",1791628281,[],{"desc":"JSON parse with prototype poisoning protection","license":"BSD-3-Clause"}]
+}

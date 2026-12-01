@@ -1,0 +1,3 @@
+{
+  "combined-stream": ["1.0.8","npm:combined-stream@1.0.8","sha256-+RCvzsa/ScK8HQNe6L6WRdxOuiJuqU1cRvV7qUfEbks=",1557683385,["delayed-stream"],{"desc":"A stream that emits multiple other streams one after another.","license":"MIT"}]
+}

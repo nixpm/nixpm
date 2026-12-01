@@ -1,0 +1,3 @@
+{
+  "iana-time-zone": ["0.1.65","crate:iana-time-zone@0.1.65","sha256-96ALKuOIdwUp1ToTazS2msNuc8QqX9vcz0BaEfF8bMQ=",1769589652,[],{"build":false,"desc":"get the IANA time zone for the current system","license":"MIT OR Apache-2.0"}]
+}

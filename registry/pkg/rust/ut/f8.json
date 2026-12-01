@@ -1,0 +1,4 @@
+{
+  "utf8_iter": ["1.1.0","crate:utf8_iter@1.1.0","sha256-LsjRx975LuOlCRzEqFMxU+711uMSJPCNNDydUoZ6yj0=",1793299673,["utf_types"],{"build":false,"desc":"Iterator by char over potentially-invalid UTF-8 in &[u8]","license":"Apache-2.0 OR MIT"}],
+  "utf8parse": ["0.2.2","crate:utf8parse@0.2.2","sha256-h+XZ48STfds73DVffc3YFS3S0fJrK9xWXoSdow7auk4=",1717830461,[],{"build":false,"desc":"Table-driven UTF-8 parser","edition":"2018","features":["default"],"license":"Apache-2.0 OR MIT"}]
+}

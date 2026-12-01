@@ -1,0 +1,3 @@
+{
+  "tsscmp": ["1.0.6","npm:tsscmp@1.0.6","sha256-52kCCQcci7xfI66uHIK8yUc9y+CnkguyA6n5jaf6IOE=",1533003113,[],{"desc":"Timing safe string compare using double HMAC","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "yoke": ["0.8.4","crate:yoke@0.8.4","sha256-CfLA1o1xoiEsbbfDLMDpYj2/NDjnFryVVRT567Dtci8=",1792659094,["stable_deref_trait","zerofrom"],{"build":false,"desc":"Abstraction allowing borrowed data to be carried along with the backing data it borrows from","features":["alloc","default","zerofrom"],"license":"Unicode-3.0"}]
+}

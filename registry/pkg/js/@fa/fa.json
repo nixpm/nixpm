@@ -1,0 +1,3 @@
+{
+  "@fastify/fast-json-stringify-compiler": ["5.2.0","npm:@fastify/fast-json-stringify-compiler@5.2.0","sha256-GBBH1QJK2K49NkMlDw9UwH+GZJxf83fS/DdzEOjMRfs=",1794487706,["fast-json-stringify"],{"desc":"Build and manage the fast-json-stringify instances for the fastify framework","license":"MIT"}]
+}

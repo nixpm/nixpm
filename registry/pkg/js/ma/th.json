@@ -1,0 +1,3 @@
+{
+  "math-intrinsics": ["1.1.0","npm:math-intrinsics@1.1.0","sha256-ILg+h9Ne8i4onZXQ9lv6Q9FICTIOhVSqecj0sz12H+o=",1734587889,[],{"desc":"ES Math-related intrinsics and helpers, robustly cached.","license":"MIT"}]
+}

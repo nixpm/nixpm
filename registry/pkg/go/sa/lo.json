@@ -1,0 +1,4 @@
+{
+  "github.com/sagikazarmark/locafero": ["v0.11.0","gomod:github.com/sagikazarmark/locafero@v0.11.0","sha256-fTmciVN2S61zAAY9duNyoECfrAso5j5aluN/LWDgRLM=",1757349740,["github.com/sourcegraph/conc","github.com/spf13/afero"]],
+  "github.com/samber/lo": ["v1.53.0","gomod:github.com/samber/lo@v1.53.0","sha256-5Eyhkyo8Qdg67P0JWW7AtM6EzFPGFa/zY5q1zNENNsA=",1772464224,["golang.org/x/text"]]
+}

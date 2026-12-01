@@ -1,0 +1,4 @@
+{
+  "ipaddr.js": ["1.9.1","npm:ipaddr.js@1.9.1","sha256-40Yge81LXDYkX3g3Bm0fIN9z+Ol6wjiBc3RjqXXUaRM=",1563330499,[],{"desc":"A library for manipulating IPv4 and IPv6 addresses in JavaScript.","license":"MIT"}],
+  "ipaddr.js@2": ["2.5.0","npm:ipaddr.js@2.5.0","sha256-Tw7mLvMCSKavjO+/NYQ8wpFr0aQ511E/hk6sGPdCgU0=",1785849760,[],{"desc":"A library for manipulating IPv4 and IPv6 addresses in JavaScript.","license":"MIT","pkg":"ipaddr.js"}]
+}

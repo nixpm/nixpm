@@ -1,0 +1,3 @@
+{
+  "equivalent": ["1.0.3","crate:equivalent@1.0.3","sha256-9jZgqIRqwsitVtcQMS9vlSqEe9WHrkR+pgeLpCX8DJo=",1791932809,[],{"build":false,"desc":"Traits for key comparison in maps.","license":"Apache-2.0 OR MIT"}]
+}

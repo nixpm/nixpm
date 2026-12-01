@@ -1,0 +1,3 @@
+{
+  "cors": ["2.8.6","npm:cors@2.8.6","sha256-RUJY34jvFraCtNtdVSiVbbJPk68LHH8mzfVi19NSjZM=",1769092890,["object-assign","vary"],{"desc":"Node.js CORS middleware","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
+  "deep-equal": ["1.0.1","npm:deep-equal@1.0.1","sha256-XjkqgEMCe3mNauGYlhkTzeWjAFDudEAWKeHTcP3UGTw=",1440882148,[],{"desc":"node's assert.deepEqual algorithm","license":"MIT"}],
   "deep-is": ["0.1.4","npm:deep-is@0.1.4","sha256-lCUSf2gkAHrLYjZ2TnOMaZM+uviLCB/UwkWf/dAZ5BE=",1630774520]
 }

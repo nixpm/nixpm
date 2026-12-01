@@ -1,0 +1,4 @@
+{
+  "merge-descriptors": ["2.0.0","npm:merge-descriptors@2.0.0","sha256-R4WZydLe8HOucaH/8ypVSFLGv/a9LON72DrBA7r6u2I=",1700160560,[],{"desc":"Merge objects using their property descriptors","license":"MIT"}],
+  "merge2": ["1.4.1","npm:merge2@1.4.1","sha256-EzedluwbDyO4GYNtgb6NskqXg5w/gF/jdYO2UNyiUDc=",1591169950,[],{"desc":"Merge multiple streams into one stream in sequence or parallel.","license":"MIT"}]
+}

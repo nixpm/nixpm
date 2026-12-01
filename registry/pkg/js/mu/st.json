@@ -1,0 +1,3 @@
+{
+  "mustache": ["4.2.0","npm:mustache@4.2.0","sha256-qHYM17RY6GB7sqB0nrkG9VBbeMVuu2szt8oSpUWJ+3o=",1616959679,[],{"bin":{"mustache":"bin/mustache"},"desc":"Logic-less {{mustache}} templates with JavaScript","license":"MIT"}]
+}

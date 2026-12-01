@@ -1,0 +1,3 @@
+{
+  "es-errors": ["1.3.0","npm:es-errors@1.3.0","sha256-qMWUUAwWE/WoJ5ypyTLmp0LGsVwv/C3cMaDFvSQBugU=",1707120351,[],{"desc":"A simple cache for a few of the JS Error constructors.","license":"MIT"}]
+}

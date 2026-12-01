@@ -1,0 +1,3 @@
+{
+  "tokio": ["1.54.1","crate:tokio@1.54.1","sha256-KcJwd3Up98JUitlpy51lPhU+mjiC+oDuJadcpgCHNug=",1792616743,["bytes","pin-project-lite"],{"build":false,"desc":"An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications.","features":["default","io-util","rt","sync","time"],"license":"MIT"}]
+}

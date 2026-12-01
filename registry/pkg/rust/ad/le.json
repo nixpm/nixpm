@@ -1,0 +1,3 @@
+{
+  "adler2": ["2.0.1","crate:adler2@2.0.1","sha256-m2FCS1KYVPuEQGVfcXtV4OaglqfrHH7zh4T41Ea7wyQ=",1749508313,[],{"build":false,"desc":"A simple clean-room implementation of the Adler-32 checksum","features":["default","std"],"license":"0BSD OR MIT OR Apache-2.0"}]
+}

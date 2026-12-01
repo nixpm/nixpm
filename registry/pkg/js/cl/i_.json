@@ -1,3 +1,5 @@
 {
-  "cli-banner": ["1.0.0","local:js/cli-banner","",0,["ansi-colors"],{"bin":{"nixpm-banner":"cli.mjs"},"desc":"Terminal banner renderer with library API and CLI executable","license":"MIT","types":"index.d.ts"}]
+  "cli-banner": ["1.0.0","local:js/cli-banner","",0,["ansi-colors"],{"bin":{"nixpm-banner":"cli.mjs"},"desc":"Terminal banner renderer with library API and CLI executable","license":"MIT","types":"index.d.ts"}],
+  "cli-cursor": ["5.0.0","npm:cli-cursor@5.0.0","sha256-J+9UJWTerO8R1WQy86bQSXj6PBrgEJElGzOlb22uRsU=",1722002546,["restore-cursor"],{"desc":"Toggle the CLI cursor","license":"MIT"}],
+  "cli-spinners": ["3.4.0","npm:cli-spinners@3.4.0","sha256-pFhTJ7lvDw4Wu1G6aFopAQYt7L9bZk0AIdiVqDt1Oig=",1768316986,[],{"desc":"Spinners for use in the terminal","license":"MIT"}]
 }

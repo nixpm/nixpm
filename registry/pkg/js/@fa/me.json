@@ -1,0 +1,3 @@
+{
+  "@fastify/merge-json-schemas": ["0.2.2","npm:@fastify/merge-json-schemas@0.2.2","sha256-7CoSd5is5bFeYS0Z27fvjG+cwPsZbfgWDTvONAnyhWc=",1791628116,["dequal"],{"desc":"Builds a logical conjunction (AND) of multiple JSON schemas","license":"MIT"}]
+}

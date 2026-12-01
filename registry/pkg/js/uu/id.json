@@ -1,0 +1,3 @@
+{
+  "uuid": ["14.0.3","npm:uuid@14.0.3","sha256-gLHDfnAzm8XNA5Pkos0c9xbgPjtEwXXSucPY7zQuYAg=",1791592219,[],{"bin":{"uuid":"dist-node/bin/uuid"},"desc":"RFC9562 UUIDs","license":"MIT"}]
+}

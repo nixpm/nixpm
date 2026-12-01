@@ -1,0 +1,3 @@
+{
+  "clsx": ["2.1.1","npm:clsx@2.1.1","sha256-T9IM89pcLuoWX/3ksI8AG8wqxxxOBSij9bewZ18UP3Y=",1713849964,[],{"desc":"A tiny (239B) utility for constructing className strings conditionally.","license":"MIT"}]
+}

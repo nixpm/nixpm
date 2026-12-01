@@ -1,0 +1,4 @@
+{
+  "markdown-it": ["15.0.3","npm:markdown-it@15.0.3","sha256-SofWjMMFgVtD/SPqCVEJWV6IZaneTJBSESXIQY7vim4=",1792113915,["argparse","entities","linkify-it","mdurl","punycode.js","uc.micro"],{"bin":{"markdown-it":"bin/markdown-it.mjs"},"desc":"Markdown-it - modern pluggable markdown parser.","license":"MIT"}],
+  "marked": ["18.3.0","npm:marked@18.3.0","sha256-WfAvCn59Svggsyebqa0KuiFDaQCmL6KrHyz1xA1FEpU=",1795488759,[],{"bin":{"marked":"bin/marked.js"},"desc":"A markdown parser built for speed","license":"MIT"}]
+}

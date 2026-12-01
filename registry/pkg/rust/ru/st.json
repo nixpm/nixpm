@@ -1,3 +1,4 @@
 {
+  "rustix": ["1.1.6","crate:rustix@1.1.6","sha256-v7ZyiFVnXw0Nlo6ZzA5Y2KDtw2/gizKnUDvIzZ4guIM=",1793062143,["bitflags",["errno","libc_errno"],"libc","linux-raw-sys"],{"desc":"Safe Rust bindings to POSIX/Unix/Linux/Winsock-like syscalls","features":["alloc","default","fs","std","system","termios","time"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}],
   "rustversion": ["1.0.23","crate:rustversion@1.0.23","sha256-+goDIgQeexee4aKyw9dqpZOeKIVei7/+f6h92FBKIWo=",1783390226,[],{"desc":"Conditional compilation according to rustc compiler version","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
 }

@@ -1,0 +1,3 @@
+{
+  "p-queue": ["10.0.0","npm:p-queue@10.0.0","sha256-8fzBiCNrQQKAgFCv0Bt0WDEETjbWeYKYxdOq63shzRU=",1791827902,[],{"desc":"Promise queue with concurrency control","license":"MIT"}]
+}

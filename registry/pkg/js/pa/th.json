@@ -1,4 +1,8 @@
 {
   "path-exists": ["4.0.0","npm:path-exists@4.0.0","sha256-QmsShSY8p68eX9bNeinv/8VO0/+P2c+Rv82mtPqtpjE=",1554348556],
-  "path-key": ["3.1.1","npm:path-key@3.1.1","sha256-gj4CYT2AeZ5jyhV6m/eAq4pETAxmqd5kAcw/Iw0yxiI=",1574441238]
+  "path-key": ["3.1.1","npm:path-key@3.1.1","sha256-gj4CYT2AeZ5jyhV6m/eAq4pETAxmqd5kAcw/Iw0yxiI=",1574441238],
+  "path-key@4": ["4.0.0","npm:path-key@4.0.0","sha256-2HXLMzFak6A8L5GRL1FWro0lEmQjs/x+a/7oEWvTPig=",1617969891,[],{"desc":"Get the PATH environment variable key cross-platform","license":"MIT","pkg":"path-key"}],
+  "path-to-regexp": ["9.0.0","npm:path-to-regexp@9.0.0","sha256-rvnj/C9IH5fDRMPf+iZVwrg+bZPvMRZAI1TWAlxNF7M=",1792693336,[],{"desc":"Express style path to RegExp utility","license":"MIT"}],
+  "path-to-regexp@8": ["8.4.2","npm:path-to-regexp@8.4.2","sha256-/Q2A7YPkM2W/BZQfrzrVJpJQ4bDG9IkRCespfXjUpX4=",1775078225,[],{"desc":"Express style path to RegExp utility","license":"MIT","pkg":"path-to-regexp"}],
+  "pathe": ["2.0.3","npm:pathe@2.0.3","sha256-th6yMc9z8GxlFwRt32KtGbiVtQPzklT6OAUQuo+3S1Y=",1739303255,[],{"desc":"Universal filesystem path utils","license":"MIT"}]
 }

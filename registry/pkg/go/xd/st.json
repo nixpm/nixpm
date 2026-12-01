@@ -1,0 +1,3 @@
+{
+  "github.com/xdg-go/stringprep": ["v1.0.4","gomod:github.com/xdg-go/stringprep@v1.0.4","sha256-vM/c4bSmNCJV3+Hd6sCypNLpqRWrcKwYEKmMy8KnXQY=",1670425031,["golang.org/x/text"]]
+}

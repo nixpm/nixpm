@@ -1,0 +1,3 @@
+{
+  "csv-parse": ["7.0.3","npm:csv-parse@7.0.3","sha256-N77Gg/ESkTCO6I3fdM6xD4jAAFymVI4GExlYhl/X41w=",1790338578,[],{"desc":"CSV parsing implementing the Node.js `stream.Transform` API","license":"MIT"}]
+}

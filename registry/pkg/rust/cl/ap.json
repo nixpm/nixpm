@@ -1,0 +1,5 @@
+{
+  "clap": ["4.6.10","crate:clap@4.6.10","sha256-Txi9CLsdmO93hM3xkwsyOpxApx1pc8UaTINAsYaVa98=",1795556479,["clap_builder"],{"build":false,"desc":"A simple to use, efficient, and full-featured Command Line Argument Parser","edition":"2024","features":["color","default","error-context","help","std","suggestions","usage"],"license":"MIT OR Apache-2.0"}],
+  "clap_builder": ["4.6.10","crate:clap_builder@4.6.10","sha256-kTp/8FCj1Es9yMC3VjcMRfLgJTZXvyTvYrsGjAKbJ/w=",1795556477,["anstream","anstyle","clap_lex","strsim"],{"build":false,"desc":"A simple to use, efficient, and full-featured Command Line Argument Parser","edition":"2024","features":["color","default","error-context","help","std","suggestions","usage"],"license":"MIT OR Apache-2.0"}],
+  "clap_lex": ["1.1.2","crate:clap_lex@1.1.2","sha256-bQOzx2XiMIIdfeYeMVAEYzDf/6JKNdIAr8kXqaZBTSg=",1794873278,[],{"build":false,"desc":"Minimal, flexible command line parser","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

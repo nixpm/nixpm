@@ -1,0 +1,5 @@
+{
+  "pino": ["10.4.0","npm:pino@10.4.0","sha256-EyJX3BRuTkFewU37YRq5vXFJ4QE/swPrNzL4cZUBlNw=",1790965134,["@pinojs/redact","atomic-sleep","on-exit-leak-free","pino-abstract-transport","pino-std-serializers","process-warning","quick-format-unescaped","real-require","safe-stable-stringify","sonic-boom","thread-stream"],{"bin":{"pino":"bin.js"},"desc":"super fast, all natural json logger","license":"MIT"}],
+  "pino-abstract-transport": ["3.0.0","npm:pino-abstract-transport@3.0.0","sha256-71Pxrp87Yi12OaOzgo44o4VoFz/q4trS5eJiSTo282U=",1759753266,["split2"],{"desc":"Write Pino transports easily","license":"MIT"}],
+  "pino-std-serializers": ["7.1.0","npm:pino-std-serializers@7.1.0","sha256-JozDlqg13Oq6+So3n8kSzvqgnxVdrbrui9LMRne7+7c=",1768308619,[],{"desc":"A collection of standard object serializers for Pino","license":"MIT"}]
+}

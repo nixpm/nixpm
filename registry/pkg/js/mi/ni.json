@@ -1,3 +1,4 @@
 {
-  "minimatch": ["11.0.10","npm:minimatch@11.0.10","sha256-KiVr5kEW+TkccQTRSb27VTaFcTD9nKP8FiQGPwq1Grg=",1796067555,["@isaacs/nonrecursive-glob-match","brace-expansion"]]
+  "minimatch": ["11.0.10","npm:minimatch@11.0.10","sha256-KiVr5kEW+TkccQTRSb27VTaFcTD9nKP8FiQGPwq1Grg=",1796067555,["@isaacs/nonrecursive-glob-match","brace-expansion"]],
+  "minimist": ["1.2.8","npm:minimist@1.2.8","sha256-odj63qvs7TXmqy6XlhjY4qtPK5MUF5SZP4bznCdKSKY=",1675976389,[],{"desc":"parse argument options","license":"MIT"}]
 }

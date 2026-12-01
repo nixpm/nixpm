@@ -1,0 +1,3 @@
+{
+  "qs": ["6.17.1","npm:qs@6.17.1","sha256-QsbgKwm3FmYhigcHRJEI0WbZDxfR6CphW7lYnXrfEmI=",1793230907,["es-define-property","side-channel"],{"desc":"A querystring parser that supports nesting and arrays, with a depth limit","license":"BSD-3-Clause"}]
+}

@@ -1,0 +1,3 @@
+{
+  "fdir": ["6.5.0","npm:fdir@6.5.0","sha256-2t2c4NX4urTdqXB0MRm5ngtA69Pxtz/OqAjoYG81nVI=",1755190563,[],{"desc":"The fastest directory crawler & globbing alternative to glob, fast-glob, & tiny-glob. Crawls 1m files in < 1s","license":"MIT"}]
+}

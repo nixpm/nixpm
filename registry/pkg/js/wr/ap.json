@@ -1,0 +1,5 @@
+{
+  "wrap-ansi": ["10.0.2","npm:wrap-ansi@10.0.2","sha256-WZQZQMm0cZjy+q536MPsa5acy3mgRZliAorXMOMPRjA=",1789963772,[["ansi-styles@6","ansi-styles"],["string-width@8","string-width"]],{"desc":"Wordwrap a string with ANSI escape codes","license":"MIT"}],
+  "wrap-ansi@9": ["9.0.2","npm:wrap-ansi@9.0.2","sha256-fADnNVIXXZ9zlIJXnP7a6jHXLPDV0GMOCMl74nCrLW8=",1757344249,[["ansi-styles@6","ansi-styles"],["string-width@7","string-width"],"strip-ansi"],{"desc":"Wordwrap a string with ANSI escape codes","license":"MIT","pkg":"wrap-ansi"}],
+  "wrappy": ["1.0.2","npm:wrappy@1.0.2","sha256-8EvxGsoK2efCTAOoAHPbfbCoPOJvkmOLPM4XA1rEcVU=",1463527852,[],{"desc":"Callback wrapping utility","license":"ISC"}]
+}

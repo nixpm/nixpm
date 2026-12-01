@@ -1,0 +1,3 @@
+{
+  "@fastify/error": ["4.3.0","npm:@fastify/error@4.3.0","sha256-1KGW4UIGrw/5DVb/dyXwnSRvrvY/uonBzUzXv/eI+1I=",1795211460,[],{"desc":"A small utility, used by Fastify itself, for generating consistent error objects across your codebase and plugins.","license":"MIT"}]
+}

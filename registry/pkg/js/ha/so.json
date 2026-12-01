@@ -1,0 +1,3 @@
+{
+  "hasown": ["2.0.4","npm:hasown@2.0.4","sha256-4U8TE6AV2akaiRxuFgO/uH4pFG+5M227bwAXcgww5VA=",1779991899,["function-bind"],{"desc":"A robust, ES3 compatible, \"has own property\" predicate.","license":"MIT"}]
+}

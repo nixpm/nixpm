@@ -1,0 +1,3 @@
+{
+  "tar": ["0.4.46","crate:tar@0.4.46","sha256-6tJGJLE04B/ZAM/dUVGOVqljVj020kx1SCkhcwFz7+s=",1779131531,["filetime","libc","xattr"],{"build":false,"desc":"A Rust implementation of a TAR file reader and writer. This library does not currently handle compression, but it is abstract over all I/O readers and writers. ","features":["default","xattr"],"license":"MIT OR Apache-2.0"}]
+}

@@ -242,7 +242,7 @@ let
         export CARGO_PKG_VERSION_MINOR="${verMinor}"
         export CARGO_PKG_VERSION_PATCH="${verPatch}"
         export CARGO_PKG_VERSION_PRE=""
-        export CARGO_PKG_DESCRIPTION="${meta.description or ""}"
+        export CARGO_PKG_DESCRIPTION=${lib.escapeShellArg (meta.description or "")}
         export CARGO_PKG_HOMEPAGE=""
         export CARGO_PKG_REPOSITORY=""
         export CARGO_PKG_AUTHORS=""
@@ -428,11 +428,11 @@ let
           --argjson deps '${depsMetaJson}' \
           --argjson transitiveClosure '${transitivePathsJson}' \
           --argjson nativeDeps '${nativeDepsJson}' \
-          --arg description "${meta.description or ""}" \
-          --arg license "${meta.license or ""}" \
+          --arg description ${lib.escapeShellArg (meta.description or "")} \
+          --arg license ${lib.escapeShellArg (meta.license or "")} \
           --argjson publishedAt ${toString publishedAtInt} \
-          --arg deprecated "${deprecatedMsg}" \
-          --argjson insecure '${builtins.toJSON insecureList}' \
+          --arg deprecated ${lib.escapeShellArg deprecatedMsg} \
+          --argjson insecure ${lib.escapeShellArg (builtins.toJSON insecureList)} \
           '{
             schema: $schema,
             id: $id,

@@ -1,0 +1,4 @@
+{
+  "write16": ["1.0.0","crate:write16@1.0.0","sha256-MzXzagt9u2pQjjf/lcnSLGRJg1WZJs+hzSLyrLR/e5U=",1658150601,[],{"desc":"A UTF-16 analog of the Write trait","license":"Apache-2.0 OR MIT"}],
+  "writeable": ["0.6.4","crate:writeable@0.6.4","sha256-wkyEfD/sxHS1B9dAnwMTyYHTVbSmy+R7UETgEwPyleg=",1786663689,[],{"build":false,"desc":"A more efficient alternative to fmt::Display","features":["alloc","default"],"license":"Unicode-3.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "generator-function": ["2.0.1","npm:generator-function@2.0.1","sha256-XUImzQlx4XTbs6TW1E55pyE0u9xfC+CxnZ/Oh6ouujw=",1759256613,[],{"desc":"A function that returns the normally hidden `GeneratorFunction` constructor","license":"MIT"}]
+}

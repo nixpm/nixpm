@@ -1,0 +1,6 @@
+{
+  "http-assert": ["1.5.0","npm:http-assert@1.5.0","sha256-WeJJ5qY3pWjdhKY6AjGW+cagTUSjfzWxm+2M3A2fa5Q=",1629871439,["deep-equal",["http-errors@1","http-errors"]],{"desc":"assert with status codes","license":"MIT"}],
+  "http-errors": ["2.0.1","npm:http-errors@2.0.1","sha256-WY16QKHutrI0ejDP/Ebi4Vqhx1lxOq85+2VIZzhPu/M=",1763665942,["depd","inherits","setprototypeof","statuses","toidentifier"],{"desc":"Create HTTP error objects","license":"MIT"}],
+  "http-errors@1": ["1.8.1","npm:http-errors@1.8.1","sha256-T9eqt5Sdd8EyKrzPolsEIm0cjenU3ZherCzqFAKVa08=",1636932034,[["depd@1","depd"],"inherits","setprototypeof",["statuses@1","statuses"],"toidentifier"],{"desc":"Create HTTP error objects","license":"MIT","pkg":"http-errors"}],
+  "https-proxy-agent": ["5.0.1","npm:https-proxy-agent@5.0.1","sha256-02M71F+3Y2l1gbLk9upzpL6IU7T0t6cbtIgaQzGFQW8=",1649961720,["agent-base","debug"],{"desc":"An HTTP(s) proxy `http.Agent` implementation for HTTPS","license":"MIT"}]
+}

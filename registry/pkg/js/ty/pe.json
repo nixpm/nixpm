@@ -1,3 +1,5 @@
 {
-  "type-check": ["0.4.0","npm:type-check@0.4.0","sha256-c7oK/LdUUDXwdCUbkbLmNDixyLJR9avZVfBbfOupE8g=",1585882957,["prelude-ls"]]
+  "type-check": ["0.4.0","npm:type-check@0.4.0","sha256-c7oK/LdUUDXwdCUbkbLmNDixyLJR9avZVfBbfOupE8g=",1585882957,["prelude-ls"]],
+  "type-is": ["3.0.0","npm:type-is@3.0.0","sha256-4UWGBw5Pfg7WaU6bsqryui/uEwrvOO0EtLXqM2CA6MY=",1790033528,[["content-type@3","content-type"]],{"desc":"Infer the content-type of a request.","license":"MIT"}],
+  "type-is@2": ["2.1.0","npm:type-is@2.1.0","sha256-C5NR9oxVZSdttGyq9ngwrFTMYykb7FHm0NcLEty9ffY=",1778686224,["content-type","media-typer","mime-types"],{"desc":"Infer the content-type of a request.","license":"MIT","pkg":"type-is"}]
 }

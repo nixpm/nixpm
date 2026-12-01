@@ -1,0 +1,6 @@
+{
+  "num-conv": ["0.2.2","crate:num-conv@0.2.2","sha256-dS9sjzrteVR4O0KqVGc2PpDUYedwN27ClMJrYkpD/UE=",1779129352,[],{"build":false,"desc":"`num_conv` is a crate to convert between integer types without using `as` casts. This provides better certainty when refactoring, makes the exact behavior of co","license":"MIT OR Apache-2.0"}],
+  "num-integer": ["0.1.47","crate:num-integer@0.1.47","sha256-Lo6bxRhd+HN9Cv7wCxjnhhKoJXDewfx42Jlf7D/+/LY=",1786493517,["num-traits"],{"build":false,"desc":"Integer traits and functions","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "num-traits": ["0.2.19","crate:num-traits@0.2.19","sha256-5L0mKAem8o1xs1FxPfdG39Eiogz5oKWWzEuYz1nJFUk=",1714771659,[],{"buildDeps":["autocfg"],"desc":"Numeric traits for generic mathematics","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "num_cpus": ["1.17.0","crate:num_cpus@1.17.0","sha256-zqL3P9IZLIJx6P8G+cr8EJsRj+aUeG+UWYnhmawvWIY=",1748631582,["libc"],{"build":false,"desc":"Get the number of CPUs on a machine.","license":"MIT OR Apache-2.0"}]
+}

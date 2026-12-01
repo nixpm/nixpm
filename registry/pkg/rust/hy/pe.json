@@ -1,0 +1,3 @@
+{
+  "hyper": ["1.13.0","crate:hyper@1.13.0","sha256-vMHkj7iEuVVaymN69ubMYvz5cnUvxwQGgZSs6SJ8C0A=",1795468951,["bytes","http","http-body","tokio"],{"build":false,"desc":"A protective and efficient HTTP library for all.","features":["default"],"license":"MIT"}]
+}

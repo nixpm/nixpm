@@ -1,0 +1,3 @@
+{
+  "semver": ["1.0.28","crate:semver@1.0.28","sha256-Xlh4qcbYXMpTz82k/lUYLlMwzLl/dRNe2+bTffsxBjI=",1775262314,[],{"build":false,"desc":"Parser and evaluator for Cargo's flavor of Semantic Versioning","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

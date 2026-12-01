@@ -1,0 +1,3 @@
+{
+  "queue-microtask": ["1.2.3","npm:queue-microtask@1.2.3","sha256-toA5eXCuEXuopI11sr2erVOgFPTNlS3krZO/l7Ob2CQ=",1616391430,[],{"desc":"fast, tiny `queueMicrotask` shim for modern engines","license":"MIT"}]
+}

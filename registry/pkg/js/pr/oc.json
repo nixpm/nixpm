@@ -1,0 +1,3 @@
+{
+  "process-warning": ["5.1.1","npm:process-warning@5.1.1","sha256-N6x0Rg27QSXo7ISf/1LzZbyIlaJLK/L+Sj9Zeegys5o=",1791628462,[],{"desc":"A small utility for creating warnings and emitting them.","license":"MIT"}]
+}

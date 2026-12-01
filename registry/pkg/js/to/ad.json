@@ -1,0 +1,3 @@
+{
+  "toad-cache": ["3.7.4","npm:toad-cache@3.7.4","sha256-JW9uNLmw557Tum0ds+5jdfrsbod67VUYTqhVOfFhR8A=",1783083512,[],{"desc":"LRU and FIFO caches for Client or Server","license":"MIT"}]
+}

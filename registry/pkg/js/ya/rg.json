@@ -1,0 +1,4 @@
+{
+  "yargs": ["18.2.0","npm:yargs@18.2.0","sha256-G5/kTywL9KZlxYQuiiaS9l89Cqtf1FZy8UPUaXWEP2A=",1789943651,["cliui","escalade","get-caller-file",["string-width@8","string-width"],"y18n","yargs-parser"],{"desc":"yargs the modern, pirate-themed, successor to optimist.","license":"MIT"}],
+  "yargs-parser": ["22.0.0","npm:yargs-parser@22.0.0","sha256-m0DFSwXMylBjKLXNVLwDl97XhBtklXq6ksF0PnM1Gqs=",1748290320,[],{"desc":"the mighty option parser used by yargs","license":"ISC"}]
+}

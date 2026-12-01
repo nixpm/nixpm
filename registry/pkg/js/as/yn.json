@@ -1,0 +1,5 @@
+{
+  "async-function": ["1.0.0","npm:async-function@1.0.0","sha256-4CIFihu2iYqDWkMI7g1UveUZ60gih9eTyvzx5EEFWW4=",1737602154,[],{"desc":"A function that returns the normally hidden `AsyncFunction` constructor","license":"MIT"}],
+  "async-generator-function": ["1.0.0","npm:async-generator-function@1.0.0","sha256-XWoax6oyIptqS46KeYQb3IC7EX0vpW4YKQwXr9UByQA=",1739558117,[],{"desc":"A function that returns the normally hidden `AsyncGeneratorFunction` constructor","license":"MIT"}],
+  "asynckit": ["0.4.0","npm:asynckit@0.4.0","sha256-ySX1KUru2VwlCX4xMQynwHNOtbX8yyqtirHD2ILEuyc=",1465928945,[],{"desc":"Minimal async jobs utility library, with streams support","license":"MIT"}]
+}

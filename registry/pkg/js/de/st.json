@@ -1,0 +1,4 @@
+{
+  "destr": ["2.0.5","npm:destr@2.0.5","sha256-FD8CQqELl+LHO0B5Wu6NV0/4D9NsSHoVs01rAgz9+5E=",1743698475,[],{"desc":"A faster, secure and convenient alternative for JSON.parse","license":"MIT"}],
+  "destroy": ["1.2.0","npm:destroy@1.2.0","sha256-K0cf/ZkRkR615qFCdks/haubA5d1JjnS0923RDx54QA=",1647802992,[],{"desc":"destroy a stream if possible","license":"MIT"}]
+}

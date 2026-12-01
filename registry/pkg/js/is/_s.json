@@ -1,0 +1,3 @@
+{
+  "is-stream": ["4.0.1","npm:is-stream@4.0.1","sha256-4KwXB52nU6MxJXn4pCwl9jNREthjdCd4PFwKUdxZa6A=",1708370052,[],{"desc":"Check if something is a Node.js stream","license":"MIT"}]
+}

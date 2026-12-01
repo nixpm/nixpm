@@ -1,0 +1,3 @@
+{
+  "getrandom": ["0.4.3","crate:getrandom@0.4.3","sha256-mrq7A2TXUKj7Bq72bae8Os3IFmrYvr3a8JssWKNiYNA=",1781719319,["cfg-if","libc","rand_core"],{"desc":"A small cross-platform library for retrieving random data from system source","edition":"2024","features":["std","sys_rng"],"license":"MIT OR Apache-2.0"}]
+}

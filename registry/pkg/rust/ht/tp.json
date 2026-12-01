@@ -1,0 +1,7 @@
+{
+  "http": ["1.5.0","crate:http@1.5.0","sha256-sVSaYUbwSqSUpAqMZgyPHx/c5oZSlCYsBmsIjQHvKUw=",1785337041,["bytes","itoa"],{"build":false,"desc":"A set of types for representing HTTP requests and responses.","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "http-body": ["1.1.0","crate:http-body@1.1.0","sha256-s1sMNNAPq3DU6oVi5m5Oj9lTgI3/piUVQJP8XT+1Eu8=",1783963506,["bytes","http"],{"build":false,"desc":"Trait representing an asynchronous, streaming, HTTP request or response body.","edition":"2018","license":"MIT"}],
+  "http-body-util": ["0.1.5","crate:http-body-util@0.1.5","sha256-8VZzJmi6FUP93qRlEDD0/M0OYduAYuh5/9jXcwzR1og=",1786548141,["bytes","futures-core","http","http-body","pin-project-lite"],{"build":false,"desc":"Combinators and adapters for HTTP request or response bodies.","edition":"2018","features":["default"],"license":"MIT"}],
+  "httparse": ["1.10.1","crate:httparse@1.10.1","sha256-M9Efi3GO/PZdF3QzC7wcc/sEa08GokXJFUVBwK+BfC4=",1741013049,[],{"desc":"A tiny, safe, speedy, zero-copy HTTP/1.x parser.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "httpdate": ["1.0.3","crate:httpdate@1.0.3","sha256-F/aESFhBbC+M1KWz8nWOeh28sig6RNbi0f6j0+1zrGI=",1691924154,[],{"desc":"HTTP date parsing and formatting","license":"MIT OR Apache-2.0"}]
+}

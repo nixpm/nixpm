@@ -1,0 +1,5 @@
+{
+  "github.com/jackc/pgpassfile": ["v1.0.0","gomod:github.com/jackc/pgpassfile@v1.0.0","sha256-u419vJ+1SgXW6YD+XGBQuLnzRqee48lTS6VyFNxvOBc=",1553962142],
+  "github.com/jackc/pgservicefile": ["v0.0.0-20240606120523-5a60cdf6a761","gomod:github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761","sha256-BzUO/2TTBXEDvyctL5SDLQjmeT3TiY2LpBBQeqYkHIc=",1717675523],
+  "github.com/jackc/pgx/v5": ["v5.13.0","gomod:github.com/jackc/pgx/v5@v5.13.0","sha256-mIbCUc3ljlkgA8A6/heOUGskislO6/PpTfOQZW332tk=",1794421578,["github.com/jackc/pgpassfile","github.com/jackc/pgservicefile","github.com/jackc/puddle/v2","golang.org/x/text"]]
+}

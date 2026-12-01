@@ -1,0 +1,3 @@
+{
+  "utf16_iter": ["1.1.0","crate:utf16_iter@1.1.0","sha256-elewVAA+SVtaZLtNolEDll3h9e+sijpmLCwo8oPQ9Co=",1793299570,["utf_types"],{"build":false,"desc":"Iterator by char over potentially-invalid UTF-16 in &[u16]","license":"Apache-2.0 OR MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "itertools": ["0.15.0","crate:itertools@0.15.0","sha256-fc5grlWjQidY/GpZKRtHNeBTUvRU0U4cGhmUJlvVbDQ=",1781622568,["either"],{"build":false,"desc":"Extra iterator adaptors, iterator methods, free functions, and macros.","edition":"2018","features":["default","use_alloc","use_std"],"license":"MIT OR Apache-2.0"}]
+}

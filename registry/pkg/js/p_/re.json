@@ -1,0 +1,3 @@
+{
+  "p-retry": ["9.0.0","npm:p-retry@9.0.0","sha256-LYqot612wa4szXFO8sLz7Kz+axnDqDZtjjt1wA7OkNE=",1793651995,["is-network-error"],{"desc":"Retry a promise-returning or async function","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "gopd": ["1.2.0","npm:gopd@1.2.0","sha256-NJyWcQIqSsdCfolBCNw+cdx2XIjlvSOXIUKNIAkpde0=",1733329312,[],{"desc":"`Object.getOwnPropertyDescriptor`, but accounts for IE's broken implementation.","license":"MIT"}]
+}

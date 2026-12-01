@@ -1,0 +1,3 @@
+{
+  "jose": ["6.2.18","npm:jose@6.2.18","sha256-6d94MzwTMPKjGWsmbj+v0DwO2cQ0+MFjFcHjE4Nvwhg=",1795038071,[],{"desc":"JWA, JWS, JWE, JWT, JWK, JWKS for Node.js, Browser, Cloudflare Workers, Deno, Bun, and other Web-interoperable runtimes","license":"MIT"}]
+}

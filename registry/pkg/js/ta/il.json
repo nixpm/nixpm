@@ -1,0 +1,3 @@
+{
+  "tailwind-merge": ["3.7.1","npm:tailwind-merge@3.7.1","sha256-8S5+Fqr0aK5Lc5ljailqU+ULcscWk8qXxk8+cciE7M8=",1795129725,[],{"desc":"Merge Tailwind CSS classes without style conflicts","license":"MIT"}]
+}

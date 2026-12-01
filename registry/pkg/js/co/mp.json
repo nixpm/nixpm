@@ -1,0 +1,4 @@
+{
+  "compressible": ["2.0.18","npm:compressible@2.0.18","sha256-mtOhvPKjp6bdoPJfIERQsCyJAU09ERkLTe9bS49dq98=",1578286209,["mime-db"],{"desc":"Compressible Content-Type / mime checking","license":"MIT"}],
+  "compression": ["1.8.2","npm:compression@1.8.2","sha256-/UD61NA7C0KjUOamXe48o5VsAwWqrzCLUV4YEqUt520=",1789125407,["bytes","compressible",["debug@2","debug"],"destroy",["negotiator@0.6","negotiator"],"on-headers","safe-buffer","vary"],{"desc":"Node.js compression middleware","license":"MIT"}]
+}

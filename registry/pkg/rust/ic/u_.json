@@ -1,0 +1,5 @@
+{
+  "icu_locale_core": ["2.4.0","crate:icu_locale_core@2.4.0","sha256-YemCPjTNAK5URpf9NCnHXsguqYYmvr/LwTzF6SLJ5wo=",1792659114,["displaydoc","litemap","tinystr","writeable"],{"build":false,"desc":"API for managing Unicode Language and Locale Identifiers","edition":"2024","license":"Unicode-3.0"}],
+  "icu_normalizer_data": ["2.4.0","crate:icu_normalizer_data@2.4.0","sha256-YfamJwGWOAOq1IjcpmtdkU4MLhqecVxb0KFMiRYVaT8=",1792659397,[],{"desc":"Data for the icu_normalizer crate","edition":"2024","license":"Unicode-3.0"}],
+  "icu_properties_data": ["2.4.0","crate:icu_properties_data@2.4.0","sha256-rWXTwTtSwoeBBuTYTOY69AqAP2QzWf0rdQCPeZjAoNo=",1792659375,[],{"desc":"Data for the icu_properties crate","edition":"2024","license":"Unicode-3.0"}]
+}

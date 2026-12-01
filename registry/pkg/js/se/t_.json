@@ -1,0 +1,3 @@
+{
+  "set-cookie-parser": ["3.2.3","npm:set-cookie-parser@3.2.3","sha256-qozIZ7jEQGPxAz5Xb0RQzLdpKKqv3wu8OvhXwic/QVQ=",1794842410,[],{"desc":"Parses set-cookie headers into objects","license":"MIT"}]
+}

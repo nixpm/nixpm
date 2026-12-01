@@ -1,0 +1,4 @@
+{
+  "call-bind-apply-helpers": ["1.0.2","npm:call-bind-apply-helpers@1.0.2","sha256-0liY9CXIa+xJY9Sji9GCtQQ29QJbV7rUYP62JeOpUpM=",1739388296,["es-errors","function-bind"],{"desc":"Helper functions around Function call/apply/bind, for use in `call-bind`","license":"MIT"}],
+  "call-bound": ["1.0.4","npm:call-bound@1.0.4","sha256-TdC8ZxD9pl89mNP7sLeHluaIC8lQePLzHMg0a99Mt+M=",1741024203,["call-bind-apply-helpers","get-intrinsic"],{"desc":"Robust call-bound JavaScript intrinsics, using `call-bind` and `get-intrinsic`.","license":"MIT"}]
+}

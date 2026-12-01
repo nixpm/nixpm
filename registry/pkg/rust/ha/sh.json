@@ -1,0 +1,3 @@
+{
+  "hashbrown": ["0.17.2","crate:hashbrown@0.17.2","sha256-ha5NOsL9nxVtr6qrgoZQsfOU+F0LSuv1A9rCCNXtSBE=",1795309682,["allocator-api2","equivalent","foldhash"],{"build":false,"desc":"A Rust port of Google's SwissTable hash map","edition":"2024","features":["allocator-api2","default","default-hasher","equivalent","inline-more","raw-entry"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,3 +1,4 @@
 {
-  "word-wrap": ["1.2.5","npm:word-wrap@1.2.5","sha256-Hfd+yq/GTYPFAVVjTdUeQSBQhRvj3VZQUpWtcu2eNdg=",1690036658]
+  "word-wrap": ["1.2.5","npm:word-wrap@1.2.5","sha256-Hfd+yq/GTYPFAVVjTdUeQSBQhRvj3VZQUpWtcu2eNdg=",1690036658],
+  "wordwrap": ["1.0.0","npm:wordwrap@1.0.0","sha256-WaWNUrhwYZHhwDowUV9OJb9MqQbULTfGBYeyUtBNDO8=",1431018445,[],{"desc":"Wrap those words. Show them at what columns to start and stop.","license":"MIT"}]
 }

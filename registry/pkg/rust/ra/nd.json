@@ -1,0 +1,4 @@
+{
+  "rand": ["0.10.4","crate:rand@0.10.4","sha256-cQMAPXTSEbyPOQFr3FXsknu9JkWc4AgjgE1ANxY7kzg=",1794750866,["chacha20","getrandom","rand_core"],{"build":false,"desc":"Random number generators and other randomness functionality.","edition":"2024","features":["alloc","default","getrandom","std","std_rng","sys_rng","thread_rng"],"license":"MIT OR Apache-2.0"}],
+  "rand_core": ["0.10.1","crate:rand_core@0.10.1","sha256-V+BZkd7qDg6MidHFg0zCiAKG2VwE0Qltg8+MCzJcSVU=",1776094003,[],{"build":false,"desc":"Core random number generation traits and tools for implementation.","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

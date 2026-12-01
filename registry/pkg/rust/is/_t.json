@@ -1,0 +1,3 @@
+{
+  "is_terminal_polyfill": ["1.70.2","crate:is_terminal_polyfill@1.70.2","sha256-Vu3w/R5fOvlv74BYClKfP+q03lxvPlIaufJC0+OnwhE=",1761066014,[],{"build":false,"desc":"Polyfill for `is_terminal` stdlib feature for use with older MSRVs","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

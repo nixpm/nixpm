@@ -1,0 +1,4 @@
+{
+  "koa": ["3.3.0","npm:koa@3.3.0","sha256-fO4+qOccLUYhMWHyRXwIzYA7VuWFovXMeH3gz6Z5j/Y=",1793669338,[["accepts@1","accepts"],"content-disposition",["content-type@1","content-type"],"cookies","delegates","destroy","encodeurl","escape-html","fresh","http-assert","http-errors","koa-compose","mime-types","on-finished","parseurl","statuses",["type-is@2","type-is"],"vary"],{"desc":"Koa web app framework","license":"MIT"}],
+  "koa-compose": ["4.2.0","npm:koa-compose@4.2.0","sha256-e+Xk5u2d90QL9LkoFf9EZNlF7tZrgoaXXRa35VGwqvg=",1599759188,[],{"desc":"compose Koa middleware","license":"MIT"}]
+}

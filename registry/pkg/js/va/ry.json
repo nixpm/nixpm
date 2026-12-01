@@ -1,0 +1,3 @@
+{
+  "vary": ["1.1.2","npm:vary@1.1.2","sha256-okBmBTEoien/SfqsT2vUKPQki4RnGDJ/bo9hA7uGDq4=",1506217631,[],{"desc":"Manipulate the HTTP Vary header","license":"MIT"}]
+}

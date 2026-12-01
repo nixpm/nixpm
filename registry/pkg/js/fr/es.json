@@ -1,0 +1,4 @@
+{
+  "fresh": ["0.5.2","npm:fresh@0.5.2","sha256-cmyMZ2FMiqNBNdj33lS9JCCQAGhm0r7OPB9GBM36UOo=",1505365392,[],{"desc":"HTTP response freshness testing","license":"MIT"}],
+  "fresh@2": ["2.0.0","npm:fresh@2.0.0","sha256-hlRka504Vn10EZH1rfiCYg58JsOTTP8Bn4QaGr/dWc8=",1725492288,[],{"desc":"HTTP response freshness testing","license":"MIT","pkg":"fresh"}]
+}

@@ -1,3 +1,5 @@
 {
-  "ajv": ["6.15.0","npm:ajv@6.15.0","sha256-p9s/NiSya+Uwj0CVRFRqDDU4HV9nJeRaxfigL6mpC5s=",1776956364,["fast-deep-equal","fast-json-stable-stringify","json-schema-traverse","uri-js"]]
+  "ajv": ["6.15.0","npm:ajv@6.15.0","sha256-p9s/NiSya+Uwj0CVRFRqDDU4HV9nJeRaxfigL6mpC5s=",1776956364,["fast-deep-equal","fast-json-stable-stringify","json-schema-traverse","uri-js"]],
+  "ajv-formats": ["3.0.1","npm:ajv-formats@3.0.1","sha256-3a25m/KjZkgSZZ1CpF9yzj7DpMvqTjR38MbFiiNJjcY=",1711798226,[["ajv@8","ajv"]],{"desc":"Format validation for Ajv v7+","license":"MIT"}],
+  "ajv@8": ["8.20.0","npm:ajv@8.20.0","sha256-Ow5I0BClcuLnZgVgoPJQ/ut3RoopAj5xdxQ01ni/Ywo=",1777044136,["fast-deep-equal","fast-uri",["json-schema-traverse@1","json-schema-traverse"],"require-from-string"],{"desc":"Another JSON Schema Validator","license":"MIT","pkg":"ajv"}]
 }

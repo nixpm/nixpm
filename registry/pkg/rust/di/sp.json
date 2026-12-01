@@ -1,0 +1,3 @@
+{
+  "displaydoc": ["0.2.7","crate:displaydoc@0.2.7","sha256-kl/n1Ck1q/4J1Tjwam2E/jc72yD1loe2XSJOax/w0ZQ=",1785247101,["proc-macro2","quote","syn"],{"build":false,"desc":"A derive macro for implementing the display Trait via a doc comment and string interpolation","features":["default","std"],"license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

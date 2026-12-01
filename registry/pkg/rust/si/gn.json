@@ -1,0 +1,3 @@
+{
+  "signal-hook-registry": ["1.4.8","crate:signal-hook-registry@1.4.8","sha256-JnqLmijNecwB3D7vBIxi9++z754b8nEWzE6a+XSU2aA=",1766684143,["errno","libc"],{"build":false,"desc":"Backend crate for signal-hook","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "chokidar": ["6.0.0","npm:chokidar@6.0.0","sha256-7C46XfaQx9EliWRitfbpOJ9EMfrRC2+hlc8g2QUyw6Q=",1792443161,["readdirp"],{"desc":"Minimal and efficient cross-platform file watching library","license":"MIT"}]
+}

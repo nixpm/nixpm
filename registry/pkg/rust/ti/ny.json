@@ -1,0 +1,3 @@
+{
+  "tinystr": ["0.8.5","crate:tinystr@0.8.5","sha256-sCHqdE5JCx/C39wZJC+t26VuxeHZpc+fu1/zo6w2cQ8=",1792659109,["displaydoc"],{"build":false,"desc":"A small ASCII-only bounded length string representation.","features":["alloc","default"],"license":"Unicode-3.0"}]
+}

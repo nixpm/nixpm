@@ -1,0 +1,3 @@
+{
+  "lazy_static": ["1.5.1","crate:lazy_static@1.5.1","sha256-GvqzShUjxDk4+Zsf8Nfz12+fEVXg1tctg9bs2ix/m6w=",1790839133,[],{"build":false,"desc":"A macro for declaring lazily evaluated statics in Rust.","license":"MIT OR Apache-2.0"}]
+}

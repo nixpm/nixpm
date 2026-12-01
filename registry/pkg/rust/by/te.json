@@ -1,0 +1,3 @@
+{
+  "bytes": ["1.12.2","crate:bytes@1.12.2","sha256-Lrbiz1wDZFtWyLLQrg10srcFy6eoK/syy5u+LmtQ1T8=",1794949139,[],{"build":false,"desc":"Types and traits for working with bytes","features":["default","std"],"license":"MIT"}]
+}

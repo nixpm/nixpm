@@ -1,3 +1,5 @@
 {
+  "pretty-bytes": ["7.2.0","npm:pretty-bytes@7.2.0","sha256-HH4Y+TUfEk8X5ctMe5NZ/46vAep4Yv7O1OUwvT7PypI=",1790421288,[],{"desc":"Convert bytes to a human readable string: 1337 → 1.34 kB","license":"MIT"}],
+  "pretty-ms": ["9.3.1","npm:pretty-ms@9.3.1","sha256-NkvNkSGOIu0z1HoMGw28LjCcEfRjkWKzF0C64qLbWOc=",1787920324,["parse-ms"],{"desc":"Convert milliseconds to a human readable string: `1337000000` → `15d 11h 23m 20s`","license":"MIT"}],
   "pretty-table": ["1.0.0","local:js/pretty-table","",0,[["ansi-colors@2","ansi-colors"]],{"desc":"TypeScript ASCII table renderer pre-compiled via Nix (uses ansi-colors v2)","license":"MIT","ts":true}]
 }

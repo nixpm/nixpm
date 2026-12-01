@@ -1,0 +1,3 @@
+{
+  "yaml": ["2.9.1","npm:yaml@2.9.1","sha256-1lYDT0Bi5ecchTe6Ll2S0N/Sc/cGR16XTQ0LYVb1tFk=",1789158610,[],{"bin":{"yaml":"bin.mjs"},"desc":"JavaScript parser and stringifier for YAML","license":"ISC"}]
+}

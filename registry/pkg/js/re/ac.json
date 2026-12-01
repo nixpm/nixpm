@@ -1,0 +1,4 @@
+{
+  "react": ["19.3.1","npm:react@19.3.1","sha256-8QZgWP7VtFKQ7ZMcHdG8Zp7pu5r6x6bygd86OdDd738=",1791996435,[],{"desc":"React is a JavaScript library for building user interfaces.","license":"MIT"}],
+  "react-dom": ["19.3.1","npm:react-dom@19.3.1","sha256-FmEC8SpShQMIRcJfMnYa0ALdgMBdjdWKNodDvTAqRt4=",1791996550,["scheduler"],{"desc":"React package for working with the DOM.","license":"MIT"}]
+}

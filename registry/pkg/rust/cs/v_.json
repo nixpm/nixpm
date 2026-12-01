@@ -1,0 +1,4 @@
+{
+  "csv": ["1.4.0","crate:csv@1.4.0","sha256-16RMosytzduIQTBNh5+K7Fsl3qXaRnbXS/nzPzCB2AE=",1760709367,["csv-core","itoa","ryu","serde_core"],{"build":false,"desc":"Fast CSV parsing with support for serde.","license":"Unlicense/MIT"}],
+  "csv-core": ["0.1.13","crate:csv-core@0.1.13","sha256-xR8z48/Atj+JwAtAhbH2DIVpRXbvu9J7lblQ1pH+xMs=",1760709335,["memchr"],{"build":false,"desc":"Bare bones CSV parsing with no_std support.","edition":"2018","features":["default"],"license":"Unlicense/MIT"}]
+}

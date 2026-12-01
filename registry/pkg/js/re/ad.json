@@ -1,0 +1,3 @@
+{
+  "readdirp": ["5.1.1","npm:readdirp@5.1.1","sha256-kFwDqVITPJGBwXAmX7hzIGWFMZcay+RwBqwA0q3Ejrk=",1785997598,[],{"desc":"Recursive version of fs.readdir with small RAM & CPU footprint","license":"MIT"}]
+}

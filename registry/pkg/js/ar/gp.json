@@ -1,0 +1,3 @@
+{
+  "argparse": ["3.0.4","npm:argparse@3.0.4","sha256-j2FxwVqf9LgTN3VSzGU3jy9n/ShSE0nqOhCQ+BoNzQM=",1792826182,[],{"desc":"CLI arguments parser. Native port of python's argparse.","license":"PSF-2.0"}]
+}

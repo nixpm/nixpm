@@ -1,3 +1,4 @@
 {
+  "valibot": ["1.5.0","npm:valibot@1.5.0","sha256-vvrCG/2Vrjrh0jOeppR09POsY9fu22KGXk2zTdeDRyE=",1788958703,[],{"desc":"The modular and type safe schema library for validating structural data","license":"MIT"}],
   "validate": ["1.3.0","local:js/validate","",0,[],{"desc":"Lightweight runtime TypeScript schema validator (@nixpm/validate)","license":"MIT","pkg":"@nixpm/validate","ts":true}]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/schollz/progressbar/v3": ["v3.19.1","gomod:github.com/schollz/progressbar/v3@v3.19.1","sha256-bPrBGDyoOwRz5R5BGcQKodxksqrlbN7pxvRLUoh+64Y=",1782843768,["github.com/mitchellh/colorstring","github.com/rivo/uniseg","golang.org/x/term"]]
+}

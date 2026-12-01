@@ -1,0 +1,3 @@
+{
+  "nanoid": ["6.0.2","npm:nanoid@6.0.2","sha256-iFQNw3Fm6pybJVjSbTHwGJ35E5ha4Xwgjv9oqTMMffk=",1791235380,[],{"bin":{"nanoid":"bin/nanoid.js"},"desc":"A tiny (117 bytes), secure URL-friendly unique string ID generator","license":"MIT"}]
+}

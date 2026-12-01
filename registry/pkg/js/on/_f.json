@@ -1,0 +1,3 @@
+{
+  "on-finished": ["2.4.2","npm:on-finished@2.4.2","sha256-R0tp6hSTpqTrfw67JADT4Tx/0dYI3Cydg7s6h2G3X1w=",1792675279,["ee-first"],{"desc":"Execute a callback when a request closes, finishes, or errors","license":"MIT"}]
+}

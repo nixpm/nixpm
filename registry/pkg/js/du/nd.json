@@ -1,0 +1,3 @@
+{
+  "dunder-proto": ["1.0.1","npm:dunder-proto@1.0.1","sha256-ocXfZM6tjQj1dSyyA5Dd9VfIz239tuV9yrnBrElM0LM=",1734401567,["call-bind-apply-helpers","es-errors","gopd"],{"desc":"If available, the `Object.prototype.__proto__` accessor and mutator, call-bound","license":"MIT"}]
+}

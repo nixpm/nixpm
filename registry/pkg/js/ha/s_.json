@@ -1,0 +1,4 @@
+{
+  "has-symbols": ["1.1.0","npm:has-symbols@1.1.0","sha256-o/chFRR7Q6Mq7EbHv+IDDvXcXdfI28/j1kKrcnUBRzs=",1733157257,[],{"desc":"Determine if the JS environment has Symbol support. Supports spec, or shams.","license":"MIT"}],
+  "has-tostringtag": ["1.0.2","npm:has-tostringtag@1.0.2","sha256-sY9maWMlopk3MIp7+kc0eRrsxnM866jVrcbVzoo3Sfg=",1706823840,["has-symbols"],{"desc":"Determine if the JS environment has `Symbol.toStringTag` support. Supports spec, or shams.","license":"MIT"}]
+}

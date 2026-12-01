@@ -1,0 +1,3 @@
+{
+  "delegates": ["1.0.0","npm:delegates@1.0.0","sha256-Ywqj6RmSWzMRJD5/oxk9aGAuHhCwUHiBWo1himFWKjA=",1450122969,[],{"desc":"delegate methods and accessors to another property","license":"MIT"}]
+}

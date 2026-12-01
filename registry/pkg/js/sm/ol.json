@@ -1,0 +1,3 @@
+{
+  "smol-toml": ["1.9.1","npm:smol-toml@1.9.1","sha256-7eCts4efw9UKcp4JZtN4Pc8zXZhtzxJqHd3OO7noPbo=",1791541299,[],{"desc":"A small, fast, and correct TOML parser/serializer","license":"BSD-3-Clause"}]
+}

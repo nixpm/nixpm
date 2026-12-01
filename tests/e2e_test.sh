@@ -36,18 +36,21 @@ NIXPM="$NIXPM_STORE/bin/nixpm"
 "$NIXPM" --version
 pass "Hermetic Nix build of nixpm succeeded: $NIXPM"
 
-step "2. Universal registry catalog & hermetic build of all 328 packages (ESLint + Mattermost + ripgrep + rustversion)"
-"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 328 packages"
+step "2. Universal registry catalog & hermetic build of all 853 packages (Wave 1 JS/Go/Rust + ESLint/Mattermost/ripgrep)"
+"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 853 packages"
 "$NIXPM" info --registry "path:$ROOT/registry" js/eslint | grep -q "10.16.0"
+"$NIXPM" info --registry "path:$ROOT/registry" js/express | grep -q "5.3.0"
 "$NIXPM" info --registry "path:$ROOT/registry" go/github.com/gorilla/mux | grep -q "v1.8.1"
+"$NIXPM" info --registry "path:$ROOT/registry" go/github.com/gin-gonic/gin | grep -q "v1.12.0"
 "$NIXPM" info --registry "path:$ROOT/registry" rust/serde_derive | grep -q "proc-macro"
 "$NIXPM" info --registry "path:$ROOT/registry" rust/rustversion | grep -q "proc-macro"
+"$NIXPM" info --registry "path:$ROOT/registry" rust/tokio | grep -q "1.54.1"
 nix build "path:$ROOT/registry#all" --no-link --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 10
 # Verify multi-output lean closure: js/eslint $out must NOT pull 200 MiB nodejs into its closure!
 ESLINT_OUT="$(nix build "path:$ROOT/registry#packages.x86_64-linux.\"js/eslint\"" --no-link --print-out-paths --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 10)"
 ESLINT_BYTES="$(nix path-info -S "$ESLINT_OUT" | awk '{print $2}')"
 [ "$ESLINT_BYTES" -lt 25000000 ] || { echo "ERROR: js/eslint closure unexpectedly bloated ($ESLINT_BYTES bytes)" >&2; exit 1; }
-pass "All 328 registry packages built hermetically (multi-output lean closure: js/eslint = ${ESLINT_BYTES} bytes)"
+pass "All 853 registry packages built hermetically (multi-output lean closure: js/eslint = ${ESLINT_BYTES} bytes)"
 
 step "3. JS/TS example: diamond deps, scoped pkg, TS build, phantom dep blocking, raw node/tsc"
 JS_WORK="$TMP/js-app"

@@ -1,0 +1,3 @@
+{
+  "iconv-lite": ["0.7.3","npm:iconv-lite@0.7.3","sha256-nug9GRBmRRozV1g8VR06VNUrFmtwR6NtbBKZAIczhI0=",1783101191,["safer-buffer"],{"desc":"Convert character encodings in pure javascript.","license":"MIT"}]
+}

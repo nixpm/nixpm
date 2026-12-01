@@ -1,0 +1,3 @@
+{
+  "axios": ["1.21.1","npm:axios@1.21.1","sha256-RzhmAllVTmemzZ6yiFitbTvPeXhrmSeHPDoginoji2U=",1794241075,["follow-redirects","form-data","https-proxy-agent","proxy-from-env"],{"desc":"Promise based HTTP client for the browser and node.js","license":"MIT"}]
+}
