@@ -96,95 +96,6 @@ func shardRelPathFor(eco, name string) string {
 	return filepath.Join("pkg", eco, d1, d2+".json")
 }
 
-// RegistrySchema describes the detected on-disk schema of a nixpm/registry checkout
-// so newer nixpm CLIs seamlessly support older v2 pins AND future v4+ registries.
-type RegistrySchema struct {
-	Version              int    // 2 (legacy flat shards), 3 (two-level shards + index.json), or >3 (future)
-	HasMetaFile          bool   // true when meta.json exists on disk
-	Sharding             string // "flat-v2" or "two-level-v3"
-	VersionSlotSeparator string // "_" (v2) or "@" (v3+)
-	HasIndex             bool   // true when schema >= 3 or index.json already exists
-}
-
-func detectRegistrySchema(absReg string) RegistrySchema {
-	metaPath := filepath.Join(absReg, "meta.json")
-	if data, err := os.ReadFile(metaPath); err == nil {
-		var raw struct {
-			SchemaVersion        int    `json:"schemaVersion"`
-			Sharding             string `json:"sharding"`
-			VersionSlotSeparator string `json:"versionSlotSeparator"`
-		}
-		if err := json.Unmarshal(data, &raw); err == nil && raw.SchemaVersion > 0 {
-			sharding := raw.Sharding
-			if sharding == "" {
-				if raw.SchemaVersion <= 2 {
-					sharding = "flat-v2"
-				} else {
-					sharding = "two-level-v3"
-				}
-			}
-			sep := raw.VersionSlotSeparator
-			if sep == "" {
-				if raw.SchemaVersion <= 2 {
-					sep = "_"
-				} else {
-					sep = "@"
-				}
-			}
-			_, hasIdx := os.Stat(filepath.Join(absReg, "index.json"))
-			return RegistrySchema{
-				Version:              raw.SchemaVersion,
-				HasMetaFile:          true,
-				Sharding:             sharding,
-				VersionSlotSeparator: sep,
-				HasIndex:             raw.SchemaVersion >= 3 || hasIdx == nil,
-			}
-		}
-	}
-
-	// No meta.json: inspect layout to distinguish legacy v2 flat shards from v3 two-level shards.
-	_, hasIdx := os.Stat(filepath.Join(absReg, "index.json"))
-	hasTwoLevel := false
-	for _, eco := range []string{"js", "go", "rust"} {
-		entries, err := os.ReadDir(filepath.Join(absReg, "pkg", eco))
-		if err != nil {
-			continue
-		}
-		for _, e := range entries {
-			if e.IsDir() && e.Name() != "overrides" {
-				hasTwoLevel = true
-				break
-			}
-		}
-		if hasTwoLevel {
-			break
-		}
-	}
-	if hasTwoLevel || hasIdx == nil {
-		return RegistrySchema{
-			Version:              3,
-			HasMetaFile:          false,
-			Sharding:             "two-level-v3",
-			VersionSlotSeparator: "@",
-			HasIndex:             true,
-		}
-	}
-	return RegistrySchema{
-		Version:              2,
-		HasMetaFile:          false,
-		Sharding:             "flat-v2",
-		VersionSlotSeparator: "_",
-		HasIndex:             false,
-	}
-}
-
-func shardRelPathForSchema(schema RegistrySchema, eco, name string) string {
-	if schema.Sharding == "flat-v2" {
-		return filepath.Join("pkg", eco, shardPrefixFor(name)+".json")
-	}
-	return shardRelPathFor(eco, name)
-}
-
 // regenerateRegistryIndex scans all v3 shards + standalone overrides under absReg/pkg/
 // and writes the deterministic sorted `index.json` used for O(deps) lazy Nix evaluation.
 func regenerateRegistryIndex(absReg string) (int, error) {
@@ -214,7 +125,6 @@ func cmdRegistryCheck(args []string) error {
 	if err != nil {
 		return err
 	}
-	schema := detectRegistrySchema(absReg)
 	if *fixAll {
 		changed, _, err := formatRegistryDir(absReg, false)
 		if err != nil {
@@ -223,8 +133,7 @@ func cmdRegistryCheck(args []string) error {
 		if len(changed) > 0 {
 			fmt.Printf("Formatted %d registry JSON file(s)\n", len(changed))
 		}
-		schema = detectRegistrySchema(absReg)
-	} else if *fixIndex && schema.HasIndex {
+	} else if *fixIndex {
 		n, err := regenerateRegistryIndex(absReg)
 		if err != nil {
 			return err
@@ -241,12 +150,11 @@ func cmdRegistryCheck(args []string) error {
 		warns = append(warns, fmt.Sprintf(format, a...))
 	}
 
-	// 1. Verify meta.json (required for v3+, optional for legacy v2 flat-shard registries)
+	// 1. Verify meta.json (schemaVersion >= 3; future schemaVersion > 3 warns instead of failing!)
+	schemaVersion := 3
 	metaBytes, err := os.ReadFile(filepath.Join(absReg, "meta.json"))
 	if err != nil {
-		if schema.Version >= 3 {
-			addErr("missing meta.json: %v", err)
-		}
+		addErr("missing meta.json: %v", err)
 	} else {
 		if err := checkNoDuplicateJSONKeys(metaBytes); err != nil {
 			addErr("meta.json: %v", err)
@@ -258,8 +166,9 @@ func cmdRegistryCheck(args []string) error {
 		if err := json.Unmarshal(metaBytes, &meta); err != nil {
 			addErr("invalid meta.json: %v", err)
 		} else {
-			if meta.SchemaVersion < 2 {
-				addErr("meta.json schemaVersion=%d is unsupported (expected >= 2)", meta.SchemaVersion)
+			schemaVersion = meta.SchemaVersion
+			if meta.SchemaVersion < 3 {
+				addErr("meta.json schemaVersion=%d, expected >= 3", meta.SchemaVersion)
 			} else if meta.SchemaVersion > 3 {
 				addWarn("meta.json schemaVersion=%d is newer than this nixpm CLI (supports up to v3); validating compatible subset", meta.SchemaVersion)
 			}
@@ -323,9 +232,9 @@ func cmdRegistryCheck(args []string) error {
 			}
 			for name, tuple := range raw {
 				totalPkgs++
-				wantRel := filepath.ToSlash(shardRelPathForSchema(schema, eco, name))
+				wantRel := filepath.ToSlash(shardRelPathFor(eco, name))
 				if relSlash != wantRel {
-					addErr("%s/%s lives in %s, must be in canonical %s shard %s", eco, name, relSlash, schema.Sharding, wantRel)
+					addErr("%s/%s lives in %s, must be in canonical v3 shard %s", eco, name, relSlash, wantRel)
 				}
 				if len(tuple) < 3 || len(tuple) > 5 {
 					addErr("%s/%s: tuple must have 3..5 elements, got %d", eco, name, len(tuple))
@@ -416,37 +325,35 @@ func cmdRegistryCheck(args []string) error {
 		}
 	}
 
-	// 4. Validate index.json matches exact canonical discovered package set (required for v3+, optional for v2)
-	if schema.HasIndex {
-		idxBytes, err := os.ReadFile(filepath.Join(absReg, "index.json"))
-		if err != nil {
-			addErr("missing index.json (run 'nixpm registry fmt --registry %s')", *regDir)
+	// 4. Validate index.json matches exact canonical discovered package set (and formatting)
+	idxBytes, err := os.ReadFile(filepath.Join(absReg, "index.json"))
+	if err != nil {
+		addErr("missing index.json (run 'nixpm registry fmt --registry %s')", *regDir)
+	} else {
+		if err := checkNoDuplicateJSONKeys(idxBytes); err != nil {
+			addErr("index.json: %v", err)
+		}
+		var idx map[string][]string
+		if err := json.Unmarshal(idxBytes, &idx); err != nil {
+			addErr("invalid index.json: %v", err)
 		} else {
-			if err := checkNoDuplicateJSONKeys(idxBytes); err != nil {
-				addErr("index.json: %v", err)
-			}
-			var idx map[string][]string
-			if err := json.Unmarshal(idxBytes, &idx); err != nil {
-				addErr("invalid index.json: %v", err)
-			} else {
-				outOfSync := false
-				for _, eco := range []string{"js", "go", "rust"} {
-					want := make([]string, 0, len(pkgsByEco[eco]))
-					for n := range pkgsByEco[eco] {
-						want = append(want, n)
-					}
-					sort.Strings(want)
-					got := append([]string{}, idx[eco]...)
-					sort.Strings(got)
-					if strings.Join(want, "\n") != strings.Join(got, "\n") {
-						outOfSync = true
-						addErr("index.json out of sync for %s (%d indexed vs %d in shards — run with --fix-index)", eco, len(got), len(want))
-					}
+			outOfSync := false
+			for _, eco := range []string{"js", "go", "rust"} {
+				want := make([]string, 0, len(pkgsByEco[eco]))
+				for n := range pkgsByEco[eco] {
+					want = append(want, n)
 				}
-				if !outOfSync {
-					if wantBytes, _, err := buildCanonicalIndexBytes(absReg); err == nil && !bytes.Equal(idxBytes, wantBytes) {
-						addErr("index.json is not canonically formatted (run 'nixpm registry fmt --registry %s')", *regDir)
-					}
+				sort.Strings(want)
+				got := append([]string{}, idx[eco]...)
+				sort.Strings(got)
+				if strings.Join(want, "\n") != strings.Join(got, "\n") {
+					outOfSync = true
+					addErr("index.json out of sync for %s (%d indexed vs %d in shards — run with --fix-index)", eco, len(got), len(want))
+				}
+			}
+			if !outOfSync {
+				if wantBytes, _, err := buildCanonicalIndexBytes(absReg); err == nil && !bytes.Equal(idxBytes, wantBytes) {
+					addErr("index.json is not canonically formatted (run 'nixpm registry fmt --registry %s')", *regDir)
 				}
 			}
 		}
@@ -463,16 +370,8 @@ func cmdRegistryCheck(args []string) error {
 		return fmt.Errorf("registry check failed (%d issue(s))", len(errs))
 	}
 
-	shardDesc := "two-level shards"
-	indexDesc := ", index.json in sync"
-	if schema.Sharding == "flat-v2" {
-		shardDesc = "legacy flat shards"
-	}
-	if !schema.HasIndex {
-		indexDesc = ""
-	}
-	fmt.Printf("nixpm registry check: OK (schema v%d, %d packages across %d %s, canonical compact JSON, 0 dangling deps, 0 cycles%s)\n",
-		schema.Version, totalPkgs, totalShards, shardDesc, indexDesc)
+	fmt.Printf("nixpm registry check: OK (schema v%d, %d packages across %d two-level shards, canonical compact JSON, 0 dangling deps, 0 cycles, index.json in sync)\n",
+		schemaVersion, totalPkgs, totalShards)
 	return nil
 }
 

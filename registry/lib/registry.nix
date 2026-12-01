@@ -411,7 +411,7 @@ let
           dname: dtype: dtype == "directory" && dname != "overrides"
         ) entries;
 
-        fromV3 = lib.foldl' (acc: x: acc // x) { } (
+        fromShards = lib.foldl' (acc: x: acc // x) { } (
           lib.concatLists (
             lib.mapAttrsToList (
               d1: _:
@@ -424,16 +424,6 @@ let
             ) shardDirs
           )
         );
-
-        # Backwards-compatible flat v2 shards: pkg/<eco>/<xx>.json
-        flatShards = lib.filterAttrs (
-          fname: ftype: ftype == "regular" && lib.hasSuffix ".json" fname
-        ) entries;
-        fromV2 = lib.foldl' (acc: x: acc // x) { } (
-          lib.mapAttrsToList (fname: _: loadShardFile (ecoDir + "/${fname}")) flatShards
-        );
-
-        fromShards = fromV2 // fromV3;
 
         ovDir = ecoDir + "/overrides";
         standaloneOverrides =

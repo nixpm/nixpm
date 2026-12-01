@@ -1078,37 +1078,27 @@ EOF
   "$NIXPM" run --rust | grep -q "priv-git::private-crate-repo-"
 )
 
-# 13f. Backward compatibility with an older legacy v2 flat-shard registry pin (no meta.json, no index.json, pkg/<eco>/<xx>.json)
-V2_REG="$TMP/reg-legacy-v2"
-mkdir -p "$V2_REG/pkg/rust"
-cp -r "$ROOT/registry/lib" "$ROOT/registry/src" "$ROOT/registry/flake.lock" "$V2_REG/"
-# Strip meta output from flake.nix to simulate an actual pre-v3 registry flake!
-grep -v 'meta = builtins.fromJSON' "$ROOT/registry/flake.nix" > "$V2_REG/flake.nix"
-cp "$ROOT/registry/pkg/rust/he/xu.json" "$V2_REG/pkg/rust/he.json"
-cp "$ROOT/registry/pkg/rust/sl/ug.json" "$V2_REG/pkg/rust/sl.json"
-# Use old v2 flat shard with single-level strcase + _2 slot!
-cat > "$V2_REG/pkg/rust/st.json" <<'EOF'
-{
-  "strcase": ["1.0.0", "local:rust/strcase", ""],
-  "strcase_2": ["2.0.0", "local:rust/strcase_2", ""]
-}
-EOF
-"$NIXPM" registry fmt --registry "$V2_REG"
-test ! -f "$V2_REG/meta.json"
-test ! -f "$V2_REG/index.json"
-"$NIXPM" registry check --registry "$V2_REG" | grep -q "schema v2"
-V2_APP="$TMP/legacy-v2-consumer"
-mkdir -p "$V2_APP/src"
-cat > "$V2_APP/src/main.rs" <<'EOF'
-fn main() { println!("v2-compat::{}", slugify::slug_with_hash("Old Registry Pin")); }
+# 13f. Forward compatibility: future schemaVersion + unknown fields in meta.json & package extra work end-to-end
+FWD_REG="$TMP/reg-forward-v4"
+cp -r "$ROOT/registry" "$FWD_REG"
+jq '.schemaVersion = 4 | .futureRegistryCap = ["sbom", "attestations"]' "$FWD_REG/meta.json" > "$FWD_REG/meta.json.tmp"
+mv "$FWD_REG/meta.json.tmp" "$FWD_REG/meta.json"
+jq '.slugify[4].sbom = {"spdx": "2.3", "verified": true}' "$FWD_REG/pkg/rust/sl/ug.json" > "$FWD_REG/pkg/rust/sl/ug.json.tmp"
+mv "$FWD_REG/pkg/rust/sl/ug.json.tmp" "$FWD_REG/pkg/rust/sl/ug.json"
+"$NIXPM" registry fmt --registry "$FWD_REG"
+"$NIXPM" registry check --registry "$FWD_REG" | grep -q "nixpm registry check: OK"
+FWD_APP="$TMP/fwd-consumer"
+mkdir -p "$FWD_APP/src"
+cat > "$FWD_APP/src/main.rs" <<'EOF'
+fn main() { println!("fwd-compat::{}", slugify::slug_with_hash("Future Extra Fields")); }
 EOF
 (
-  cd "$V2_APP"
-  "$NIXPM" init --name legacy-v2-consumer --registry "path:$V2_REG" --lang rust
+  cd "$FWD_APP"
+  "$NIXPM" init --name fwd-consumer --registry "path:$FWD_REG" --lang rust
   "$NIXPM" add rust/slugify
   "$NIXPM" doctor | grep -q "Status: HEALTHY"
-  "$NIXPM" run | grep -q "v2-compat::old-registry-pin-"
+  "$NIXPM" run | grep -q "fwd-compat::future-extra-fields-"
 )
-pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos & v2 backward compat) passed"
+pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos & forward compat) passed"
 
 printf "\n\033[1;32mALL 13 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

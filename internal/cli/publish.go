@@ -123,23 +123,17 @@ func cmdPublish(args []string) error {
 		tuple = append(tuple, extra)
 	}
 
-	// Upsert the single compact JSON line into the registry's detected schema shard (v2 flat or v3 two-level)
-	schema := detectRegistrySchema(absReg)
-	shardRel := shardRelPathForSchema(schema, *eco, *name)
+	// Upsert the single compact JSON line into canonical v3 2-level shard pkg/<eco>/<d1>/<d2>.json
+	shardRel := shardRelPathFor(*eco, *name)
 	shardPath := filepath.Join(absReg, shardRel)
 	if err := upsertShardEntry(shardPath, *name, tuple); err != nil {
 		return err
 	}
-	stagedPaths = append(stagedPaths, shardRel)
-	if schema.HasIndex {
-		if _, err := regenerateRegistryIndex(absReg); err != nil {
-			return fmt.Errorf("updating index.json: %w", err)
-		}
-		stagedPaths = append(stagedPaths, "index.json")
-		fmt.Printf("Updated compact v%d shard %s (+1 line for %s/%s@%s) & index.json\n", schema.Version, shardPath, *eco, *name, *version)
-	} else {
-		fmt.Printf("Updated compact v%d shard %s (+1 line for %s/%s@%s)\n", schema.Version, shardPath, *eco, *name, *version)
+	if _, err := regenerateRegistryIndex(absReg); err != nil {
+		return fmt.Errorf("updating index.json: %w", err)
 	}
+	stagedPaths = append(stagedPaths, shardRel, "index.json")
+	fmt.Printf("Updated compact v3 shard %s (+1 line for %s/%s@%s) & index.json\n", shardPath, *eco, *name, *version)
 
 	if *withOverride {
 		ovRel := filepath.Join("pkg", *eco, "overrides", *name+".nix")
@@ -236,25 +230,6 @@ func upsertShardEntry(shardPath, name string, tuple []any) error {
 		return err
 	}
 	return os.WriteFile(shardPath, formatted, 0o644)
-}
-
-func shardPrefixFor(name string) string {
-	name = strings.TrimPrefix(name, "@")
-	parts := strings.Split(name, "/")
-	keySeg := parts[0]
-	if len(parts) >= 2 && strings.Contains(parts[0], ".") {
-		if len(parts[1]) < 2 && len(parts) >= 3 {
-			keySeg = parts[2]
-		} else {
-			keySeg = parts[1]
-		}
-	}
-	lower := strings.ToLower(keySeg)
-	if len(lower) > 2 {
-		lower = lower[:2]
-	}
-	repl := strings.NewReplacer(".", "_", "-", "_", "_", "_")
-	return repl.Replace(lower)
 }
 
 func splitCSV(raw string) []string {

@@ -549,22 +549,19 @@ func formatRegistryDir(absReg string, checkOnly bool) ([]string, int, error) {
 		}
 	}
 
-	// 3. Format & sync index.json (only for v3+ registries or registries that already have index.json)
-	schema := detectRegistrySchema(absReg)
-	if schema.HasIndex {
-		idxPath := filepath.Join(absReg, "index.json")
-		idxFormatted, _, err := buildCanonicalIndexBytes(absReg)
-		if err != nil {
-			return nil, total, fmt.Errorf("building canonical index.json: %w", err)
-		}
-		total++
-		origIdx, err := os.ReadFile(idxPath)
-		if err != nil || !bytes.Equal(origIdx, idxFormatted) {
-			changed = append(changed, "index.json")
-			if !checkOnly {
-				if err := os.WriteFile(idxPath, idxFormatted, 0o644); err != nil {
-					return nil, total, err
-				}
+	// 3. Format & sync index.json
+	idxPath := filepath.Join(absReg, "index.json")
+	idxFormatted, _, err := buildCanonicalIndexBytes(absReg)
+	if err != nil {
+		return nil, total, fmt.Errorf("building canonical index.json: %w", err)
+	}
+	total++
+	origIdx, err := os.ReadFile(idxPath)
+	if err != nil || !bytes.Equal(origIdx, idxFormatted) {
+		changed = append(changed, "index.json")
+		if !checkOnly {
+			if err := os.WriteFile(idxPath, idxFormatted, 0o644); err != nil {
+				return nil, total, err
 			}
 		}
 	}

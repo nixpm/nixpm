@@ -213,15 +213,14 @@ func cmdIngest(args []string) error {
 			return pkgName, nil
 		}
 
-		schema := detectRegistrySchema(absReg)
-		shardRel := shardRelPathForSchema(schema, res.Ecosystem, pkgName)
+		shardRel := shardRelPathFor(res.Ecosystem, pkgName)
 		shardPath := filepath.Join(absReg, shardRel)
 		if err := upsertShardEntry(shardPath, pkgName, tuple); err != nil {
 			return "", err
 		}
 		existing[pkgName] = true
 		ingestedCount++
-		fmt.Printf("Updated v%d shard %s\n", schema.Version, shardPath)
+		fmt.Printf("Updated v3 shard %s\n", shardPath)
 		return pkgName, nil
 	}
 
@@ -233,18 +232,11 @@ func cmdIngest(args []string) error {
 		return nil
 	}
 
-	regSchema := detectRegistrySchema(absReg)
-	if regSchema.HasIndex {
-		if _, err := regenerateRegistryIndex(absReg); err != nil {
-			return fmt.Errorf("updating index.json: %w", err)
-		}
+	if _, err := regenerateRegistryIndex(absReg); err != nil {
+		return fmt.Errorf("updating index.json: %w", err)
 	}
 	if ingestedCount > 1 {
-		if regSchema.HasIndex {
-			fmt.Printf("Recursive ingest complete: wrote %d packages and updated %s\n", ingestedCount, filepath.Join(absReg, "index.json"))
-		} else {
-			fmt.Printf("Recursive ingest complete: wrote %d packages into v%d shards\n", ingestedCount, regSchema.Version)
-		}
+		fmt.Printf("Recursive ingest complete: wrote %d packages and updated %s\n", ingestedCount, filepath.Join(absReg, "index.json"))
 	}
 
 	if *verify {
