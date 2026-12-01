@@ -1,3 +1,3 @@
 {
-  "github.com/PuerkitoBio/goquery": ["v1.13.0","gomod:github.com/PuerkitoBio/goquery@v1.13.0","sha256-TuHXk6rsE1NZPVNgq7sXbVjOOn/+y/9X+4dv8oVt+Xo=",0,["github.com/andybalholm/cascadia","golang.org/x/net"]]
+  "github.com/PuerkitoBio/goquery": ["v1.13.0","gomod:github.com/PuerkitoBio/goquery@v1.13.0","sha256-TuHXk6rsE1NZPVNgq7sXbVjOOn/+y/9X+4dv8oVt+Xo=",1787836673,["github.com/andybalholm/cascadia","golang.org/x/net"]]
 }

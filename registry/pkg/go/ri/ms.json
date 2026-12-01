@@ -1,4 +1,4 @@
 {
-  "github.com/richardlehane/mscfb": ["v1.0.9","gomod:github.com/richardlehane/mscfb@v1.0.9","sha256-HxOrDNlannNK2ySSLG2WYAnIQUx5bfodZOKbU1rumwU=",0,["github.com/richardlehane/msoleps"]],
-  "github.com/richardlehane/msoleps": ["v1.0.6","gomod:github.com/richardlehane/msoleps@v1.0.6","sha256-rPqtu9fGnvIbIxvHFiF7dkjLrped7mINIkrZwkYDajE=",0]
+  "github.com/richardlehane/mscfb": ["v1.0.9","gomod:github.com/richardlehane/mscfb@v1.0.9","sha256-HxOrDNlannNK2ySSLG2WYAnIQUx5bfodZOKbU1rumwU=",1790472967,["github.com/richardlehane/msoleps"]],
+  "github.com/richardlehane/msoleps": ["v1.0.6","gomod:github.com/richardlehane/msoleps@v1.0.6","sha256-rPqtu9fGnvIbIxvHFiF7dkjLrped7mINIkrZwkYDajE=",1768217179]
 }

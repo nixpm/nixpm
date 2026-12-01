@@ -1,5 +1,5 @@
 {
-  "fast-deep-equal": ["3.1.3","npm:fast-deep-equal@3.1.3","sha256-KpUhRWsLDBdqgjClgxbRoAtbWsUvY7JhVil6+dMUqwE=",0],
-  "fast-json-stable-stringify": ["2.1.0","npm:fast-json-stable-stringify@2.1.0","sha256-nvrcRKamdCbRlzJK0Bh6NkK5zpCoFhkizKEov4yK2oI=",0],
-  "fast-levenshtein": ["2.0.6","npm:fast-levenshtein@2.0.6","sha256-ecbIyMHylbbr7yuhLAsB/amPAPjjzF0rZw6qZDni7b8=",0]
+  "fast-deep-equal": ["3.1.3","npm:fast-deep-equal@3.1.3","sha256-KpUhRWsLDBdqgjClgxbRoAtbWsUvY7JhVil6+dMUqwE=",1591601248],
+  "fast-json-stable-stringify": ["2.1.0","npm:fast-json-stable-stringify@2.1.0","sha256-nvrcRKamdCbRlzJK0Bh6NkK5zpCoFhkizKEov4yK2oI=",1576340277],
+  "fast-levenshtein": ["2.0.6","npm:fast-levenshtein@2.0.6","sha256-ecbIyMHylbbr7yuhLAsB/amPAPjjzF0rZw6qZDni7b8=",1482873307]
 }

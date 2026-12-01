@@ -1,3 +1,3 @@
 {
-  "github.com/throttled/throttled/v2": ["v2.15.0","gomod:github.com/throttled/throttled/v2@v2.15.0","sha256-ajilGvoQlVuPMnlhgUmbQ+zILaQKEiZo2cDU5cluR64=",0,["github.com/hashicorp/golang-lru"]]
+  "github.com/throttled/throttled/v2": ["v2.15.0","gomod:github.com/throttled/throttled/v2@v2.15.0","sha256-ajilGvoQlVuPMnlhgUmbQ+zILaQKEiZo2cDU5cluR64=",1755927186,["github.com/hashicorp/golang-lru"]]
 }

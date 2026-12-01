@@ -1,7 +1,7 @@
 {
-  "github.com/hashicorp/go-hclog": ["v1.6.3","gomod:github.com/hashicorp/go-hclog@v1.6.3","sha256-yBJPIbzEVReMWJDs1GfkyF8omuLc9HOsCjcuWo+rA80=",0,["github.com/fatih/color","github.com/mattn/go-isatty"]],
-  "github.com/hashicorp/go-multierror": ["v1.1.1","gomod:github.com/hashicorp/go-multierror@v1.1.1","sha256-t2LdmTQ9l2+lcs6/EN4jAmhhfFOelA5OyrDGDXtpgL4=",0,["github.com/hashicorp/errwrap"]],
-  "github.com/hashicorp/go-plugin": ["v1.8.0","gomod:github.com/hashicorp/go-plugin@v1.8.0","sha256-eh6q3iItzg2ZNAK2btvMU3vfEGe+bmJq/EzieJC8XXY=",0,["github.com/golang/protobuf","github.com/hashicorp/go-hclog","github.com/hashicorp/yamux","github.com/oklog/run","google.golang.org/grpc","google.golang.org/protobuf"]],
-  "github.com/hashicorp/golang-lru": ["v1.0.2","gomod:github.com/hashicorp/golang-lru@v1.0.2","sha256-Pl1Sa/xJ4XTi0/LrAQR4cnFvUOI437LWHVcwZOaeJME=",0],
-  "github.com/hashicorp/golang-lru/v2": ["v2.0.7","gomod:github.com/hashicorp/golang-lru/v2@v2.0.7","sha256-Sva7knNj4xo1cqvch51w2zjDirTdzVG0l8D/gSJ1qek=",0]
+  "github.com/hashicorp/go-hclog": ["v1.6.3","gomod:github.com/hashicorp/go-hclog@v1.6.3","sha256-yBJPIbzEVReMWJDs1GfkyF8omuLc9HOsCjcuWo+rA80=",1712001834,["github.com/fatih/color","github.com/mattn/go-isatty"]],
+  "github.com/hashicorp/go-multierror": ["v1.1.1","gomod:github.com/hashicorp/go-multierror@v1.1.1","sha256-t2LdmTQ9l2+lcs6/EN4jAmhhfFOelA5OyrDGDXtpgL4=",1615493832,["github.com/hashicorp/errwrap"]],
+  "github.com/hashicorp/go-plugin": ["v1.8.0","gomod:github.com/hashicorp/go-plugin@v1.8.0","sha256-eh6q3iItzg2ZNAK2btvMU3vfEGe+bmJq/EzieJC8XXY=",1777438499,["github.com/golang/protobuf","github.com/hashicorp/go-hclog","github.com/hashicorp/yamux","github.com/oklog/run","google.golang.org/grpc","google.golang.org/protobuf"]],
+  "github.com/hashicorp/golang-lru": ["v1.0.2","gomod:github.com/hashicorp/golang-lru@v1.0.2","sha256-Pl1Sa/xJ4XTi0/LrAQR4cnFvUOI437LWHVcwZOaeJME=",1691493819],
+  "github.com/hashicorp/golang-lru/v2": ["v2.0.7","gomod:github.com/hashicorp/golang-lru/v2@v2.0.7","sha256-Sva7knNj4xo1cqvch51w2zjDirTdzVG0l8D/gSJ1qek=",1695320800]
 }

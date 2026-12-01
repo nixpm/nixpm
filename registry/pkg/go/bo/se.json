@@ -1,3 +1,3 @@
 {
-  "github.com/bodgit/sevenzip": ["v1.6.5","gomod:github.com/bodgit/sevenzip@v1.6.5","sha256-nviSN6qsCpeCY0ErLRvbBBEhf4YBryIVwPYLX9fNsRk=",0,["github.com/andybalholm/brotli","github.com/bodgit/plumbing","github.com/bodgit/windows","github.com/hashicorp/golang-lru/v2","github.com/klauspost/compress","github.com/pierrec/lz4/v4","github.com/spf13/afero","github.com/stangelandcl/ppmd","github.com/ulikunitz/xz","go4.org","golang.org/x/text"]]
+  "github.com/bodgit/sevenzip": ["v1.6.5","gomod:github.com/bodgit/sevenzip@v1.6.5","sha256-nviSN6qsCpeCY0ErLRvbBBEhf4YBryIVwPYLX9fNsRk=",1783727548,["github.com/andybalholm/brotli","github.com/bodgit/plumbing","github.com/bodgit/windows","github.com/hashicorp/golang-lru/v2","github.com/klauspost/compress","github.com/pierrec/lz4/v4","github.com/spf13/afero","github.com/stangelandcl/ppmd","github.com/ulikunitz/xz","go4.org","golang.org/x/text"]]
 }

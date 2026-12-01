@@ -1,4 +1,4 @@
 {
-  "github.com/Azure/azure-sdk-for-go/sdk/internal": ["v1.13.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.0","sha256-Oil9RK4ax61WuT1pNUKPz3r/wq+XZ3f8heJrilHghdI=",0,["golang.org/x/net"]],
-  "github.com/Azure/azure-sdk-for-go/sdk/storage/internal": ["v0.1.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/storage/internal@v0.1.0","sha256-2wJOqBP88R9t0hHzD+Wnv6V6FzdvpJp++YaX1bTZ9ik=",0]
+  "github.com/Azure/azure-sdk-for-go/sdk/internal": ["v1.13.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/internal@v1.13.0","sha256-Oil9RK4ax61WuT1pNUKPz3r/wq+XZ3f8heJrilHghdI=",1790794247,["golang.org/x/net"]],
+  "github.com/Azure/azure-sdk-for-go/sdk/storage/internal": ["v0.1.0","gomod:github.com/Azure/azure-sdk-for-go/sdk/storage/internal@v0.1.0","sha256-2wJOqBP88R9t0hHzD+Wnv6V6FzdvpJp++YaX1bTZ9ik=",1790853833]
 }

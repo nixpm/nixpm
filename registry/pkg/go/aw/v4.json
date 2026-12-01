@@ -1,3 +1,3 @@
 {
-  "github.com/aws/aws-sdk-go-v2/internal/v4a": ["v1.5.8","gomod:github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.8","sha256-XZyWnaMJnZX4gloTxvArzXrCJFQ9BoipgYql9LXrrc8=",0,["github.com/aws/aws-sdk-go-v2","github.com/aws/smithy-go"]]
+  "github.com/aws/aws-sdk-go-v2/internal/v4a": ["v1.5.8","gomod:github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.8","sha256-XZyWnaMJnZX4gloTxvArzXrCJFQ9BoipgYql9LXrrc8=",1793124919,["github.com/aws/aws-sdk-go-v2","github.com/aws/smithy-go"]]
 }

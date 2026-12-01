@@ -1,3 +1,3 @@
 {
-  "github.com/aws/aws-sdk-go-v2": ["v1.47.5","gomod:github.com/aws/aws-sdk-go-v2@v1.47.5","sha256-P+/NE2yETHgdVQ5elI9rDaeUJ32fXsrUQSK/0hQzY1s=",0,["github.com/aws/smithy-go"]]
+  "github.com/aws/aws-sdk-go-v2": ["v1.47.5","gomod:github.com/aws/aws-sdk-go-v2@v1.47.5","sha256-P+/NE2yETHgdVQ5elI9rDaeUJ32fXsrUQSK/0hQzY1s=",1793124919,["github.com/aws/smithy-go"]]
 }

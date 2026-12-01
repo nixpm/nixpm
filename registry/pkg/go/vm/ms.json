@@ -1,3 +1,3 @@
 {
-  "github.com/vmihailenco/msgpack/v5": ["v5.0.0-20260813205620-e158e8d3647e","gomod:github.com/mattermost/msgpack/v5@v5.0.0-20260813205620-e158e8d3647e","sha256-rUxRC+C7svDD1d2QfojSnqKvJ8wJK/iBlJk+K4/Hhrs=",0,["github.com/vmihailenco/tagparser/v2"]]
+  "github.com/vmihailenco/msgpack/v5": ["v5.0.0-20260813205620-e158e8d3647e","gomod:github.com/mattermost/msgpack/v5@v5.0.0-20260813205620-e158e8d3647e","sha256-rUxRC+C7svDD1d2QfojSnqKvJ8wJK/iBlJk+K4/Hhrs=",1786654580,["github.com/vmihailenco/tagparser/v2"]]
 }

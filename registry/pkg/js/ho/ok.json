@@ -1,4 +1,4 @@
 {
-  "hookified": ["2.2.0","npm:hookified@2.2.0","sha256-jlW2nWxQGsrjNfOsaAVHtYGSx96C+Ar21ix9akJsUfc=",0],
-  "hookified@1": ["1.15.1","npm:hookified@1.15.1","sha256-d2hOftrxmk27o8ox6r0XvPAItLWizaa+0zp1vjyGyCw=",0,[],{"pkg":"hookified"}]
+  "hookified": ["2.2.0","npm:hookified@2.2.0","sha256-jlW2nWxQGsrjNfOsaAVHtYGSx96C+Ar21ix9akJsUfc=",1777241122],
+  "hookified@1": ["1.15.1","npm:hookified@1.15.1","sha256-d2hOftrxmk27o8ox6r0XvPAItLWizaa+0zp1vjyGyCw=",1769890784,[],{"pkg":"hookified"}]
 }

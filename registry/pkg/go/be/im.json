@@ -1,3 +1,3 @@
 {
-  "github.com/bep/imagemeta": ["v1.1.0","gomod:github.com/bep/imagemeta@v1.1.0","sha256-ZlxE8BpgzYUW+TqMirw9H56R39k7/HUzty6OVKzMtbA=",0,["golang.org/x/text"]]
+  "github.com/bep/imagemeta": ["v1.1.0","gomod:github.com/bep/imagemeta@v1.1.0","sha256-ZlxE8BpgzYUW+TqMirw9H56R39k7/HUzty6OVKzMtbA=",1791711124,["golang.org/x/text"]]
 }

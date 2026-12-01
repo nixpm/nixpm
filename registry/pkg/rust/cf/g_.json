@@ -1,3 +1,3 @@
 {
-  "cfg-if": ["1.0.5","crate:cfg-if@1.0.5","sha256-7R6Ocx3jgZmY4pWPBo9YyScfsGDiavkqfTkHTmkXzR4=",0,[],{"desc":"A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured","edition":"2018","license":"MIT OR Apache-2.0"}]
+  "cfg-if": ["1.0.5","crate:cfg-if@1.0.5","sha256-7R6Ocx3jgZmY4pWPBo9YyScfsGDiavkqfTkHTmkXzR4=",1789580171,[],{"desc":"A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured","edition":"2018","license":"MIT OR Apache-2.0"}]
 }
