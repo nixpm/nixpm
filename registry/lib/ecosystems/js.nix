@@ -38,6 +38,8 @@ let
       src,
       resolvedDeps,
       transitiveDeps,
+      resolvedBuildDeps ? [ ],
+      transitiveBuildDeps ? [ ],
       allNativeDeps,
       config,
       meta,
@@ -124,12 +126,22 @@ let
         ln -s "${d.pkg}/lib" "$target"
       '') resolvedDeps;
 
+      # Zero-closure-bloat CLI wrapper: resolves the pinned node binary from $NIXPM_ROOT/bin/node
+      # or the sibling `.nixpm/bin/node` symlink, avoiding a 200 MiB nodejs+bash closure reference
+      # inside every JS library package!
       binInstallScript = lib.concatStringsSep "\n" (
         lib.mapAttrsToList (binName: relPath: ''
           mkdir -p "$out/bin"
           cat > "$out/bin/${binName}" <<EOF
-          #!${pkgs.runtimeShell}
-          exec "${nodejs}/bin/node" "$out/lib/${relPath}" "\$@"
+          #!/bin/sh
+          _dir="\$(dirname "\$0")"
+          if [ -n "\''${NIXPM_ROOT:-}" ] && [ -x "\''${NIXPM_ROOT}/bin/node" ]; then
+            exec "\''${NIXPM_ROOT}/bin/node" "$out/lib/${relPath}" "\$@"
+          elif [ -x "\$_dir/node" ]; then
+            exec "\$_dir/node" "$out/lib/${relPath}" "\$@"
+          else
+            exec node "$out/lib/${relPath}" "\$@"
+          fi
           EOF
           chmod +x "$out/bin/${binName}"
         '') bins
@@ -143,10 +155,12 @@ let
       pname = "nixpm-js-${safePname}";
       version = safeVersion;
       inherit src;
+      outputs = [ "out" "source" ];
 
       nativeBuildInputs = [ jq ] ++ lib.optional isTypeScript typescript;
 
       dontConfigure = true;
+      dontPatchShebangs = true;
 
       buildPhase = ''
         runHook preBuild
@@ -213,10 +227,10 @@ let
       installPhase = ''
         runHook preInstall
 
-        mkdir -p "$out/lib" "$out/src" "$out/include"
+        mkdir -p "$out/lib" "$out/include" "$source"
 
-        # Canonical sources (for IDE navigation & debugging)
-        cp -r _src/. "$out/src/"
+        # Canonical sources in separate `$source` output (opt-in via `nixpm install --with-src`)
+        cp -r _src/. "$source/"
 
         # Pre-compiled runnable JS + .d.ts artifacts
         cp -r build_lib/. "$out/lib/"

@@ -213,3 +213,62 @@ strcase = { path = "./patches/strcase" }
 		t.Fatalf("unexpected js overrides after round-trip: %+v", reloaded.Overrides["js"])
 	}
 }
+
+func TestWorkspaceAndFeatureOverridesRoundTrip(t *testing.T) {
+	raw := `
+[project]
+name = "mono-ws"
+version = "0.2.0"
+
+[registry]
+url = "path:./registry"
+
+[overrides.rust]
+simdutf8 = { features = ["public_imp", "std"] }
+bstr = { registry = "hotfix", features = ["alloc", "std", "unicode"] }
+
+[workspace.go]
+"github.com/acme/mono/public" = "public"
+"github.com/acme/mono/shared" = { path = "shared", deps = ["github.com/acme/mono/public"], skip = ["tools"] }
+
+[workspace.rust]
+core_lib = "crates/core"
+fmt_lib = { path = "crates/fmt", entry = "src/lib.rs", deps = ["core_lib"], features = ["color"] }
+
+[build.go]
+module = "github.com/acme/mono"
+entry = "cmd/server"
+
+[build.rust]
+entry = "src/main.rs"
+edition = "2021"
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if len(m.Overrides["rust"]) != 2 {
+		t.Fatalf("expected 2 rust overrides, got %+v", m.Overrides["rust"])
+	}
+	if len(m.Workspace.Go) != 2 || len(m.Workspace.Rust) != 2 {
+		t.Fatalf("expected 2 go and 2 rust workspace members, got go=%+v rust=%+v", m.Workspace.Go, m.Workspace.Rust)
+	}
+
+	tmp := t.TempDir()
+	if err := m.Save(tmp); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if len(reloaded.Overrides["rust"]) != 2 || len(reloaded.Overrides["rust"][1].Features) != 2 {
+		t.Fatalf("unexpected reloaded rust overrides: %+v", reloaded.Overrides["rust"])
+	}
+	if len(reloaded.Workspace.Go) != 2 || len(reloaded.Workspace.Go[1].Deps) != 1 || reloaded.Workspace.Go[1].Skip[0] != "tools" {
+		t.Fatalf("unexpected reloaded go workspace: %+v", reloaded.Workspace.Go)
+	}
+	if len(reloaded.Workspace.Rust) != 2 || len(reloaded.Workspace.Rust[1].Deps) != 1 || reloaded.Workspace.Rust[1].Features[0] != "color" {
+		t.Fatalf("unexpected reloaded rust workspace: %+v", reloaded.Workspace.Rust)
+	}
+}

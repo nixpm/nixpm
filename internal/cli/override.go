@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"sort"
+	"strings"
 
 	"nixpm.dev/nixpm/internal/manifest"
 )
@@ -77,6 +78,7 @@ func cmdOverride(args []string) error {
 	regName := fs.String("registry", "", "Named registry pin from [registries] (e.g. hotfix)")
 	srcPkg := fs.String("pkg", "", "Package name inside the secondary registry (defaults to target name)")
 	localPath := fs.String("path", "", "Local patch directory (containing package.nix) or .nix file")
+	featuresCSV := fs.String("features", "", "Comma-separated Rust crate features to enable (e.g. alloc,std,unicode)")
 	remove := fs.Bool("remove", false, "Remove an existing override")
 	list := fs.Bool("list", false, "List active overrides")
 	noInstall := fs.Bool("no-install", false, "Update nixpm.toml without running install")
@@ -97,14 +99,20 @@ func cmdOverride(args []string) error {
 		count := 0
 		for _, eco := range []string{"js", "go", "rust"} {
 			for _, ov := range m.Overrides[eco] {
-				src := "registry:" + ov.Registry
-				if ov.Package != "" && ov.Package != ov.Target {
-					src += "/" + ov.Package
-				}
+				var parts []string
 				if ov.Path != "" {
-					src = "path:" + ov.Path
+					parts = append(parts, "path:"+ov.Path)
+				} else if ov.Registry != "" {
+					s := "registry:" + ov.Registry
+					if ov.Package != "" && ov.Package != ov.Target {
+						s += "/" + ov.Package
+					}
+					parts = append(parts, s)
 				}
-				fmt.Printf("  %s/%-20s -> %s\n", eco, ov.Target, src)
+				if len(ov.Features) > 0 {
+					parts = append(parts, "features=["+strings.Join(ov.Features, ",")+"]")
+				}
+				fmt.Printf("  %s/%-20s -> %s\n", eco, ov.Target, strings.Join(parts, " "))
 				count++
 			}
 		}
@@ -115,7 +123,7 @@ func cmdOverride(args []string) error {
 	}
 
 	if fs.NArg() != 1 {
-		return fmt.Errorf("usage: nixpm override <eco>/<pkg> (--registry <name> [--pkg <src>] | --path <dir> | --remove)")
+		return fmt.Errorf("usage: nixpm override <eco>/<pkg> (--registry <name> [--pkg <src>] | --path <dir> | --features f1,f2 | --remove)")
 	}
 	eco, target, err := parseEcoPkg(fs.Arg(0))
 	if err != nil {
@@ -136,11 +144,15 @@ func cmdOverride(args []string) error {
 		return runInstall(dir, InstallOptions{})
 	}
 
-	if *regName == "" && *localPath == "" {
-		return fmt.Errorf("specify either --registry <name> or --path <dir> (or --remove)")
+	features := splitCSV(*featuresCSV)
+	if *regName == "" && *localPath == "" && len(features) == 0 {
+		return fmt.Errorf("specify --registry <name>, --path <dir>, or --features f1,f2 (or --remove)")
 	}
 	if *regName != "" && *localPath != "" {
 		return fmt.Errorf("cannot specify both --registry and --path")
+	}
+	if *localPath != "" && len(features) > 0 {
+		return fmt.Errorf("cannot combine --path and --features (set features in package.nix)")
 	}
 
 	pkg := *srcPkg
@@ -152,6 +164,7 @@ func cmdOverride(args []string) error {
 		Registry: *regName,
 		Package:  pkg,
 		Path:     *localPath,
+		Features: features,
 	})
 	if err := m.Save(dir); err != nil {
 		return err
@@ -159,6 +172,8 @@ func cmdOverride(args []string) error {
 
 	if *localPath != "" {
 		fmt.Printf("Added surgical override %s/%s -> path:%s\n", eco, target, *localPath)
+	} else if len(features) > 0 && *regName == "" {
+		fmt.Printf("Added surgical feature override %s/%s -> features=[%s]\n", eco, target, strings.Join(features, ", "))
 	} else {
 		fmt.Printf("Added surgical override %s/%s -> registry:%s (%s)\n", eco, target, *regName, pkg)
 	}

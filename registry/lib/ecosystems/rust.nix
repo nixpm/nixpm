@@ -43,6 +43,8 @@ let
       src,
       resolvedDeps,
       transitiveDeps,
+      resolvedBuildDeps ? [ ],
+      transitiveBuildDeps ? [ ],
       allNativeDeps,
       config,
       meta,
@@ -56,6 +58,7 @@ let
       features = config.features or [ ];
       extraCfgs = config.cfg or [ ];
       runBuildRs = config.runBuildRs or true;
+      buildScript = config.buildScript or "";
       directNativeLibs = config.nativeLibs or [ ];
       bins = config.bins or [ ];
 
@@ -123,6 +126,21 @@ let
         RUSTC_ARGS+=(-L "dependency=${p}/lib")
       '') transitiveDeps;
 
+      # Dependencies for build.rs (e.g. rustversion, cc, syn, etc.)
+      buildDepExternArgsScript = lib.concatMapStringsSep "\n" (d:
+        let
+          aliasIdent = builtins.replaceStrings [ "-" ] [ "_" ] d.alias;
+        in
+        ''
+          bdep_rel="$(jq -r '.artifacts.lib' "${d.pkg}/nixpm-pkg.json")"
+          BUILD_RS_ARGS+=(--extern "${aliasIdent}=${d.pkg}/$bdep_rel")
+        ''
+      ) resolvedBuildDeps;
+
+      buildDepSearchArgsScript = lib.concatMapStringsSep "\n" (p: ''
+        BUILD_RS_ARGS+=(-L "dependency=${p}/lib")
+      '') transitiveBuildDeps;
+
       nativeSearchArgsScript = lib.concatMapStringsSep "\n" (dir: ''
         RUSTC_ARGS+=(-L "native=${dir}")
       '') nativeLibDirs;
@@ -166,6 +184,7 @@ let
       pname = "nixpm-rust-${safePname}";
       version = safeVersion;
       inherit src;
+      outputs = [ "out" "source" ];
 
       nativeBuildInputs = [ rustc jq ];
       dontConfigure = true;
@@ -210,7 +229,7 @@ let
         export CARGO_CFG_TARGET_FEATURE="fxsr,sse,sse2"
         ${featureEnvExports}
 
-        RUSTC_ARGS=(--cap-lints allow)
+        RUSTC_ARGS=(--cap-lints allow --remap-path-prefix="$PWD=/src/${pname}-${version}")
         ${featureFlagsScript}
         ${extraCfgScript}
         ${externArgsScript}
@@ -218,15 +237,26 @@ let
         ${nativeSearchArgsScript}
         ${nativeLinkArgsScript}
 
-        # Execute build.rs hermetically inside the Nix sandbox when present!
+        # Execute build.rs (or build/build.rs / config.buildScript) hermetically inside the Nix sandbox!
         ${lib.optionalString runBuildRs ''
-          if [ -f build.rs ]; then
+          BUILD_RS="${buildScript}"
+          if [ -z "$BUILD_RS" ]; then
+            if [ -f build.rs ]; then
+              BUILD_RS="build.rs"
+            elif [ -f build/build.rs ]; then
+              BUILD_RS="build/build.rs"
+            fi
+          fi
+          if [ -n "$BUILD_RS" ] && [ -f "$BUILD_RS" ]; then
+            BUILD_RS_ARGS=(--cap-lints allow)
+            ${buildDepExternArgsScript}
+            ${buildDepSearchArgsScript}
             ${rustc}/bin/rustc \
               --crate-name build_script_build \
               --edition "${edition}" \
-              --cap-lints allow \
               -C "linker=${ccPath}" \
-              build.rs -o "$TMPDIR/build_script_build"
+              "''${BUILD_RS_ARGS[@]}" \
+              "$BUILD_RS" -o "$TMPDIR/build_script_build"
             "$TMPDIR/build_script_build" > "$TMPDIR/build_script.out"
             while IFS= read -r line; do
               case "$line" in
@@ -237,6 +267,12 @@ let
                 cargo:rustc-env=*|cargo::rustc-env=*)
                   env_kv="''${line#*=}"
                   export "$env_kv"
+                  ;;
+                cargo:rustc-link-lib=*|cargo::rustc-link-lib=*)
+                  RUSTC_ARGS+=(-l "''${line#*=}")
+                  ;;
+                cargo:rustc-link-search=*|cargo::rustc-link-search=*)
+                  RUSTC_ARGS+=(-L "''${line#*=}")
                   ;;
               esac
             done < "$TMPDIR/build_script.out"
@@ -288,14 +324,15 @@ let
         runHook preInstall
 
         HASH="$NIXPM_CRATE_HASH"
-        mkdir -p "$out/lib" "$out/src" "$out/include"
+        mkdir -p "$out/lib" "$out/include" "$source"
 
         cp -r "$TMPDIR/out_lib"/. "$out/lib/"
 
+        # Canonical sources in separate `$source` output (opt-in via `nixpm install --with-src`)
         if [ -d src ]; then
-          cp -r src/. "$out/src/"
+          cp -r src/. "$source/"
         else
-          cp -r . "$out/src/"
+          cp -r . "$source/"
         fi
 
         ${

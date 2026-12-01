@@ -25,6 +25,7 @@ EOF
 done
 export PATH="$POISON_BIN:$PATH"
 export GOPROXY=off
+export CGO_ENABLED=0
 
 step "1. Go unit tests + Hermetic Nix build of nixpm"
 (cd "$ROOT" && go test -v ./cmd/... ./internal/...)
@@ -35,13 +36,18 @@ NIXPM="$NIXPM_STORE/bin/nixpm"
 "$NIXPM" --version
 pass "Hermetic Nix build of nixpm succeeded: $NIXPM"
 
-step "2. Universal registry catalog & hermetic build of all 327 packages (ESLint + Mattermost + ripgrep)"
-"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 327 packages"
+step "2. Universal registry catalog & hermetic build of all 328 packages (ESLint + Mattermost + ripgrep + rustversion)"
+"$NIXPM" search --registry "path:$ROOT/registry" | grep -q "Total: 328 packages"
 "$NIXPM" info --registry "path:$ROOT/registry" js/eslint | grep -q "10.16.0"
 "$NIXPM" info --registry "path:$ROOT/registry" go/github.com/gorilla/mux | grep -q "v1.8.1"
 "$NIXPM" info --registry "path:$ROOT/registry" rust/serde_derive | grep -q "proc-macro"
+"$NIXPM" info --registry "path:$ROOT/registry" rust/rustversion | grep -q "proc-macro"
 nix build "path:$ROOT/registry#all" --no-link --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 10
-pass "All 327 registry packages (ESLint JS, Mattermost Go, ripgrep Rust) built hermetically via Nix"
+# Verify multi-output lean closure: js/eslint $out must NOT pull 200 MiB nodejs into its closure!
+ESLINT_OUT="$(nix build "path:$ROOT/registry#packages.x86_64-linux.\"js/eslint\"" --no-link --print-out-paths --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 10)"
+ESLINT_BYTES="$(nix path-info -S "$ESLINT_OUT" | awk '{print $2}')"
+[ "$ESLINT_BYTES" -lt 25000000 ] || { echo "ERROR: js/eslint closure unexpectedly bloated ($ESLINT_BYTES bytes)" >&2; exit 1; }
+pass "All 328 registry packages built hermetically (multi-output lean closure: js/eslint = ${ESLINT_BYTES} bytes)"
 
 step "3. JS/TS example: diamond deps, scoped pkg, TS build, phantom dep blocking, raw node/tsc"
 JS_WORK="$TMP/js-app"
@@ -283,4 +289,110 @@ EOF
 )
 pass "Multi-snapshot pinning, surgical transitive CVE override (100% cache hit outside cone), local hot-patch, and removal passed"
 
-printf "\n\033[1;32mALL 8 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "9. First-class Go & Rust monorepo workspaces ([workspace.go] & [workspace.rust]), --with-src, and Rust --features override"
+WS_WORK="$TMP/workspace-monorepo"
+mkdir -p "$WS_WORK/public/greet" "$WS_WORK/shared/fmtmsg" "$WS_WORK/cmd/app"
+mkdir -p "$WS_WORK/crates/core/src" "$WS_WORK/crates/banner/src" "$WS_WORK/src"
+
+cat > "$WS_WORK/public/greet/greet.go" <<'EOF'
+package greet
+import "nixpm.dev/strutil"
+func Hello(name string) string { return "Hello, " + strutil.Slugify(name) }
+EOF
+
+cat > "$WS_WORK/shared/fmtmsg/fmtmsg.go" <<'EOF'
+package fmtmsg
+import "example.com/ws/public/greet"
+func Format(name string) string { return "[WS] " + greet.Hello(name) }
+EOF
+
+cat > "$WS_WORK/cmd/app/main.go" <<'EOF'
+package main
+import (
+	"fmt"
+	"example.com/ws/shared/fmtmsg"
+)
+func main() { fmt.Println(fmtmsg.Format("Go Monorepo Workspace")) }
+EOF
+
+cat > "$WS_WORK/crates/core/src/lib.rs" <<'EOF'
+pub fn tag(name: &str) -> String {
+    format!("core::{}", slugify::slug_with_hash(name))
+}
+EOF
+
+cat > "$WS_WORK/crates/banner/src/lib.rs" <<'EOF'
+pub fn render(name: &str) -> String {
+    #[cfg(feature = "shout")]
+    { return format!("BANNER[{}]", ws_core::tag(name).to_uppercase()); }
+    #[cfg(not(feature = "shout"))]
+    { format!("banner[{}]", ws_core::tag(name)) }
+}
+EOF
+
+cat > "$WS_WORK/src/main.rs" <<'EOF'
+fn main() {
+    println!("{}", ws_banner::render("Rust Workspace"));
+}
+EOF
+
+cat > "$WS_WORK/nixpm.toml" <<EOF
+[project]
+name = "ws-monorepo"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[deps.go]
+strutil = "*"
+
+[deps.rust]
+slugify = "*"
+simdutf8 = "*"
+
+[workspace.go]
+"example.com/ws/public" = "public"
+"example.com/ws/shared" = { path = "shared", deps = ["example.com/ws/public"] }
+
+[workspace.rust]
+ws_core = "crates/core"
+ws_banner = { path = "crates/banner", deps = ["ws_core"], features = ["shout"] }
+
+[build.go]
+module = "example.com/ws"
+entry = "cmd/app"
+output = "bin/ws-go"
+
+[build.rust]
+entry = "src/main.rs"
+edition = "2021"
+output = "bin/ws-rust"
+EOF
+
+(
+  cd "$WS_WORK"
+  # Install with --with-src and verify separate $source outputs are wired for IDE vendor & rust-project.json!
+  "$NIXPM" install --with-src
+  test -L .nixpm/go/vendor/nixpm.dev/strutil
+  jq -e '.crates | map(.display_name) | index("ws_core") != null and index("ws_banner") != null' .nixpm/rust/rust-project.json >/dev/null
+
+  "$NIXPM" build
+  "$NIXPM" run --go | grep -q "\[WS\] Hello, go-monorepo-workspace"
+  "$NIXPM" run --rust | grep -q "BANNER\[CORE::RUST-WORKSPACE-"
+
+  # Declarative Rust feature override without writing a single .nix file!
+  "$NIXPM" override rust/simdutf8 --features public_imp,std
+  SIMD_STORE="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "simdutf8") | .storePath' nixpm.lock)"
+  jq -e '.ecosystemMeta.features == ["public_imp", "std"]' "$SIMD_STORE/nixpm-pkg.json" >/dev/null
+)
+pass "Go & Rust monorepo workspaces, --with-src IDE sources, and declarative Rust --features override passed"
+
+step "10. Automated pure-Go upstream ingestion (nixpm ingest)"
+ING_REG="$TMP/reg-ingest"
+cp -r "$ROOT/registry" "$ING_REG"
+"$NIXPM" ingest --registry "$ING_REG" crate:fnv@1.0.7 --verify | grep -q "Verified ABI nixpm.pkg/v1: rust/fnv@1.0.7"
+grep -q '"fnv"' "$ING_REG/pkg/rust/fn.json"
+pass "Automated upstream package ingestion (nixpm ingest) verified hermetically via Nix"
+
+printf "\n\033[1;32mALL 10 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

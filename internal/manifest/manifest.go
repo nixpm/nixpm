@@ -36,9 +36,9 @@ type DepSpec struct {
 }
 
 // OverrideSpec defines a surgical transitive DAG override under [overrides.<eco>].
-// Exactly one of Registry (named pin in [registries]) or Path (local dir with package.nix) is set.
+// Supports replacing from a secondary Registry, a local Path, or patching config (e.g. Rust Features).
 type OverrideSpec struct {
-	// Target package name in the primary registry DAG to replace (e.g. "hexutil")
+	// Target package name in the primary registry DAG to replace or patch (e.g. "hexutil", "simdutf8")
 	Target string
 	// Named secondary registry from [registries] (e.g. "hotfix")
 	Registry string
@@ -46,6 +46,8 @@ type OverrideSpec struct {
 	Package string
 	// Local path to a package directory (containing package.nix) or direct .nix file
 	Path string
+	// Optional declarative Rust crate feature override (e.g. ["alloc", "std", "unicode"])
+	Features []string
 }
 
 type JSBuildConfig struct {
@@ -75,6 +77,30 @@ type BuildConfig struct {
 	Rust RustBuildConfig
 }
 
+// GoWorkspaceMember describes a local Go submodule in a monorepo under [workspace.go].
+type GoWorkspaceMember struct {
+	Module string   // Go import path (e.g. "github.com/myorg/repo/public")
+	Path   string   // Relative directory path (e.g. "public")
+	Deps   []string // Optional explicit workspace module dependencies
+	Skip   []string // Optional relative subdirs to skip
+}
+
+// RustWorkspaceMember describes a local Rust library/proc-macro crate under [workspace.rust].
+type RustWorkspaceMember struct {
+	Name      string   // Crate name (hyphens normalized to underscores at compile time)
+	Path      string   // Relative directory path (e.g. "crates/math")
+	Entry     string   // Relative entry file inside Path (default "src/lib.rs")
+	CrateType string   // "rlib" (default) or "proc-macro"
+	Edition   string   // Rust edition (defaults to [build.rust].edition or "2021")
+	Deps      []string // Sibling workspace crate names this crate depends on
+	Features  []string // Optional cargo features to enable
+}
+
+type WorkspaceConfig struct {
+	Go   []GoWorkspaceMember
+	Rust []RustWorkspaceMember
+}
+
 type Manifest struct {
 	Project    ProjectConfig
 	Registry   RegistryConfig            // backwards-compatible single [registry] url
@@ -82,6 +108,7 @@ type Manifest struct {
 	Cache      CacheConfig
 	Deps       map[string][]DepSpec      // ecosystem -> sorted list of DepSpec
 	Overrides  map[string][]OverrideSpec // ecosystem -> sorted list of OverrideSpec
+	Workspace  WorkspaceConfig           // local monorepo submodules/crates
 	Build      BuildConfig
 }
 
@@ -197,6 +224,25 @@ func ParseManifest(content string) (*Manifest, error) {
 		}
 	}
 
+	if wsGo, ok := doc.Sections["workspace.go"]; ok {
+		for _, modPath := range sortedKeys(wsGo) {
+			mem, err := parseGoWorkspaceMember(modPath, wsGo[modPath])
+			if err != nil {
+				return nil, fmt.Errorf("[workspace.go].%s: %w", modPath, err)
+			}
+			m.Workspace.Go = append(m.Workspace.Go, mem)
+		}
+	}
+	if wsRust, ok := doc.Sections["workspace.rust"]; ok {
+		for _, name := range sortedKeys(wsRust) {
+			mem, err := parseRustWorkspaceMember(name, wsRust[name])
+			if err != nil {
+				return nil, fmt.Errorf("[workspace.rust].%s: %w", name, err)
+			}
+			m.Workspace.Rust = append(m.Workspace.Rust, mem)
+		}
+	}
+
 	if bjs, ok := doc.Sections["build.js"]; ok {
 		m.Build.JS.Entry = asString(bjs["entry"])
 		m.Build.JS.TypeScript = asBool(bjs["typescript"])
@@ -270,13 +316,17 @@ func parseOverrideSpec(target string, val any) (OverrideSpec, error) {
 			pkg = target
 		}
 		p := strings.TrimPrefix(asString(v["path"]), "path:")
-		if reg == "" && p == "" {
-			return OverrideSpec{}, fmt.Errorf("override must specify either 'registry' or 'path'")
+		feats := asStringSlice(v["features"])
+		if reg == "" && p == "" && len(feats) == 0 {
+			return OverrideSpec{}, fmt.Errorf("override must specify 'registry', 'path', or 'features'")
 		}
 		if reg != "" && p != "" {
 			return OverrideSpec{}, fmt.Errorf("override cannot specify both 'registry' and 'path'")
 		}
-		return OverrideSpec{Target: target, Registry: reg, Package: pkg, Path: p}, nil
+		if p != "" && len(feats) > 0 {
+			return OverrideSpec{}, fmt.Errorf("override cannot combine 'path' and 'features' (set features inside package.nix)")
+		}
+		return OverrideSpec{Target: target, Registry: reg, Package: pkg, Path: p, Features: feats}, nil
 	default:
 		return OverrideSpec{}, fmt.Errorf("expected string or inline table, got %T", val)
 	}
@@ -441,6 +491,66 @@ func (m *Manifest) RemoveOverride(eco, target string) bool {
 	return false
 }
 
+func parseGoWorkspaceMember(modPath string, val any) (GoWorkspaceMember, error) {
+	switch v := val.(type) {
+	case string:
+		if strings.TrimSpace(v) == "" {
+			return GoWorkspaceMember{}, fmt.Errorf("expected non-empty directory path")
+		}
+		return GoWorkspaceMember{Module: modPath, Path: v}, nil
+	case map[string]any:
+		p := asString(v["path"])
+		if p == "" {
+			return GoWorkspaceMember{}, fmt.Errorf("workspace member must specify 'path'")
+		}
+		return GoWorkspaceMember{
+			Module: modPath,
+			Path:   p,
+			Deps:   asStringSlice(v["deps"]),
+			Skip:   asStringSlice(v["skip"]),
+		}, nil
+	default:
+		return GoWorkspaceMember{}, fmt.Errorf("expected string or inline table, got %T", val)
+	}
+}
+
+func parseRustWorkspaceMember(name string, val any) (RustWorkspaceMember, error) {
+	switch v := val.(type) {
+	case string:
+		if strings.TrimSpace(v) == "" {
+			return RustWorkspaceMember{}, fmt.Errorf("expected non-empty crate directory path")
+		}
+		return RustWorkspaceMember{Name: name, Path: v, Entry: "src/lib.rs", CrateType: "rlib"}, nil
+	case map[string]any:
+		p := asString(v["path"])
+		if p == "" {
+			return RustWorkspaceMember{}, fmt.Errorf("workspace crate must specify 'path'")
+		}
+		entry := asString(v["entry"])
+		if entry == "" {
+			entry = "src/lib.rs"
+		}
+		ct := asString(v["crate_type"])
+		if ct == "" {
+			ct = asString(v["type"])
+		}
+		if ct == "" {
+			ct = "rlib"
+		}
+		return RustWorkspaceMember{
+			Name:      name,
+			Path:      p,
+			Entry:     entry,
+			CrateType: ct,
+			Edition:   asString(v["edition"]),
+			Deps:      asStringSlice(v["deps"]),
+			Features:  asStringSlice(v["features"]),
+		}, nil
+	default:
+		return RustWorkspaceMember{}, fmt.Errorf("expected string or inline table, got %T", val)
+	}
+}
+
 func (m *Manifest) ActiveEcosystems() []string {
 	var out []string
 	for _, eco := range []string{"js", "go", "rust"} {
@@ -450,9 +560,9 @@ func (m *Manifest) ActiveEcosystems() []string {
 		}
 		if eco == "js" && m.Build.JS.Entry != "" {
 			out = append(out, eco)
-		} else if eco == "go" && m.Build.Go.Entry != "" {
+		} else if eco == "go" && (m.Build.Go.Entry != "" || len(m.Workspace.Go) > 0) {
 			out = append(out, eco)
-		} else if eco == "rust" && m.Build.Rust.Entry != "" {
+		} else if eco == "rust" && (m.Build.Rust.Entry != "" || len(m.Workspace.Rust) > 0) {
 			out = append(out, eco)
 		}
 	}
@@ -537,12 +647,62 @@ func (m *Manifest) Serialize() string {
 			if ov.Path != "" {
 				tbl["path"] = ov.Path
 			} else {
-				tbl["registry"] = ov.Registry
+				if ov.Registry != "" {
+					tbl["registry"] = ov.Registry
+				}
 				if ov.Package != "" && ov.Package != ov.Target {
 					tbl["pkg"] = ov.Package
 				}
+				if len(ov.Features) > 0 {
+					tbl["features"] = ov.Features
+				}
 			}
 			fmt.Fprintf(&b, "%s = %s\n", formatKey(ov.Target), formatValue(tbl))
+		}
+	}
+
+	if len(m.Workspace.Go) > 0 {
+		b.WriteString("\n[workspace.go]\n")
+		for _, mem := range m.Workspace.Go {
+			if len(mem.Deps) == 0 && len(mem.Skip) == 0 {
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(mem.Module), formatValue(mem.Path))
+			} else {
+				tbl := map[string]any{"path": mem.Path}
+				if len(mem.Deps) > 0 {
+					tbl["deps"] = mem.Deps
+				}
+				if len(mem.Skip) > 0 {
+					tbl["skip"] = mem.Skip
+				}
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(mem.Module), formatValue(tbl))
+			}
+		}
+	}
+
+	if len(m.Workspace.Rust) > 0 {
+		b.WriteString("\n[workspace.rust]\n")
+		for _, mem := range m.Workspace.Rust {
+			if (mem.Entry == "" || mem.Entry == "src/lib.rs") && (mem.CrateType == "" || mem.CrateType == "rlib") && mem.Edition == "" && len(mem.Deps) == 0 && len(mem.Features) == 0 {
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(mem.Name), formatValue(mem.Path))
+			} else {
+				tbl := map[string]any{"path": mem.Path}
+				if mem.Entry != "" && mem.Entry != "src/lib.rs" {
+					tbl["entry"] = mem.Entry
+				}
+				if mem.CrateType != "" && mem.CrateType != "rlib" {
+					tbl["crate_type"] = mem.CrateType
+				}
+				if mem.Edition != "" {
+					tbl["edition"] = mem.Edition
+				}
+				if len(mem.Deps) > 0 {
+					tbl["deps"] = mem.Deps
+				}
+				if len(mem.Features) > 0 {
+					tbl["features"] = mem.Features
+				}
+				fmt.Fprintf(&b, "%s = %s\n", formatKey(mem.Name), formatValue(tbl))
+			}
 		}
 	}
 

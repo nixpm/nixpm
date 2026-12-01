@@ -44,30 +44,25 @@ Format: `[version, srcSpec, hash, deps?, extra?]`
 
 Supported compact `srcSpec` schemes (expanded purely inside Nix — zero language package managers):
 - `npm:<pkg>@<ver>` — fetches tarball from `registry.npmjs.org` via `pkgs.fetchzip`
+- `gomod:<mod>@<ver>` — fetches module zip from `proxy.golang.org` via `pkgs.fetchzip`
 - `crate:<name>@<ver>` — fetches crate from `static.crates.io` via `pkgs.fetchzip`
 - `gh:<owner>/<repo>@<rev>` — fetches via `pkgs.fetchFromGitHub`
 - `url:<https://...>` — fetches archive via `pkgs.fetchzip`
 - `local:<relpath>` — self-contained fixture under `src/<relpath>`
 
-### Named Override Escape Hatch (`pkg/<eco>/overrides/<name>.nix`)
+### Multi-Output Derivations (`out` + `source`) & Release Channels
+- Every package builds with `outputs = [ "out" "source" ]`: CI and standard `nixpm install` download ONLY pre-compiled artifacts (`$out`), while `nixpm install --with-src` realizes `$source` on demand for IDEs (`gopls`, `rust-analyzer`) and offline vendor mirrors.
+- Pin `github:nixpm/registry/release-26.11` for a stabilized compiler ABI channel, or `github:nixpm/registry` (`main`) for rolling updates.
 
-When a package needs native system libraries (like `pkgs.zlib`), patches, or bespoke build logic, add a small named override while keeping version & hash in the 1-line JSON shard:
-
-```nix
-{ pkgs, ... }:
-base:
-base // {
-  nativeDeps = (base.nativeDeps or [ ]) ++ [ pkgs.zlib ];
-  config = (base.config or { }) // {
-    nativeLibs = [ "z" ];
-  };
-}
-```
-
-### Publishing with `nixpm publish`
+### Automated Ingestion & Publishing (`nixpm ingest` / `nixpm publish`)
 
 ```bash
-# Add a standard package (+1 line in pkg/rust/se.json, zero .nix boilerplate!)
+# Automatically fetch metadata, compute verified Nix SRI hash, upsert shard & verify build:
+nixpm ingest --registry . npm:ms@2.1.3
+nixpm ingest --registry . gomod:github.com/gorilla/mux@v1.8.1
+nixpm ingest --registry . crate:rustversion@1.0.23
+
+# Or publish a local/manual package (+1 line in pkg/rust/se.json, zero .nix boilerplate!)
 nixpm publish --registry . --eco rust --name serde --version 1.0.215 \
   --src-spec crate:serde@1.0.215 --hash sha256-...
 ```

@@ -60,6 +60,8 @@ func Run(args []string) int {
 		err = cmdOverride(rest)
 	case "publish":
 		err = cmdPublish(rest)
+	case "ingest":
+		err = cmdIngest(rest)
 	case "doctor":
 		err = cmdDoctor(rest)
 	default:
@@ -106,7 +108,8 @@ DISCOVERY & INSPECTION:
 
 BINARY CACHE & PUBLISHING:
   cache      Manage shared Nix binary caches (push | pull | status)
-  publish    Scaffold, verify hermetically, and prepare a package.nix PR for the shared registry
+  ingest     Auto-ingest an upstream package (npm:, gomod:, crate:) with verified Nix SRI hash
+  publish    Scaffold, verify hermetically, and prepare a compact shard PR for the shared registry
 
 Run 'nixpm <command> --help' for details on any command.
 `)

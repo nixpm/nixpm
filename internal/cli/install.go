@@ -19,6 +19,7 @@ import (
 type InstallOptions struct {
 	Frozen  bool
 	Offline bool
+	WithSrc bool
 	Cache   string
 }
 
@@ -26,6 +27,7 @@ func cmdInstall(args []string) error {
 	fs := flag.NewFlagSet("install", flag.ContinueOnError)
 	frozen := fs.Bool("frozen", false, "Use exact store paths from nixpm.lock without re-evaluating registries")
 	offline := fs.Bool("offline", false, "Do not access network (use local Nix store & configured file:// caches only)")
+	withSrc := fs.Bool("with-src", false, "Also realize separate $src outputs for IDE navigation (gopls/rust-analyzer) and vendor mirrors")
 	cache := fs.String("cache", "", "Additional binary cache substituter URI (e.g. file:///tmp/nixpm-cache)")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -38,6 +40,7 @@ func cmdInstall(args []string) error {
 	return runInstall(dir, InstallOptions{
 		Frozen:  *frozen,
 		Offline: *offline,
+		WithSrc: *withSrc,
 		Cache:   *cache,
 	})
 }
@@ -170,20 +173,22 @@ func runInstall(projectDir string, opts InstallOptions) error {
 				SourceRegistry: ov.Registry,
 				SourcePackage:  ov.Package,
 				SourcePath:     ov.Path,
+				Features:       ov.Features,
 			})
 		}
 	}
 
 	// Realize toolchains + direct packages via Nix!
-	// - Pure fast-path when no [overrides] exist (supports both single & multi-registry direct picks)
-	// - Fixpoint overlay path when [overrides] exist (rebuilds ONLY overridden cone under primary toolchain!)
+	// - Pure fast-path when no [overrides] and no --with-src (supports both single & multi-registry direct picks)
+	// - Expression resolver path when [overrides] or --with-src is requested
 	var tcPaths map[string]string
 	var directStorePaths []string
+	var srcPaths map[string]string
 
-	if !m.HasOverrides() {
+	if !m.HasOverrides() && !opts.WithSrc {
 		tcPaths, directStorePaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs)
 	} else {
-		tcPaths, directStorePaths, err = realizeWithOverrides(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs)
+		tcPaths, directStorePaths, srcPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, opts.WithSrc)
 	}
 	if err != nil {
 		return fmt.Errorf("realizing packages via Nix: %w", err)
@@ -278,6 +283,8 @@ func runInstall(projectDir string, opts InstallOptions) error {
 				regLabel = ov.Registry
 			} else if ov.Path != "" {
 				regLabel = "path:" + ov.Path
+			} else if len(ov.Features) > 0 {
+				regLabel = "features:" + strings.Join(ov.Features, ",")
 			}
 		}
 
@@ -287,6 +294,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			Name:       pm.Name,
 			Version:    pm.Version,
 			StorePath:  pm.StorePath,
+			SrcPath:    srcPaths[pm.StorePath],
 			NarHash:    pi.NarHash,
 			NarSize:    pi.NarSize,
 			Direct:     isDirect,
@@ -306,6 +314,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		Manifest:   m,
 		Lockfile:   lf,
 		Graph:      graph,
+		SrcPaths:   srcPaths,
 	})
 	if err != nil {
 		return fmt.Errorf("assembling local shims: %w", err)
@@ -367,12 +376,16 @@ func realizePureInstallables(
 type exprResolvedPlan struct {
 	Toolchains map[string]string `json:"toolchains"`
 	Deps       []string          `json:"deps"`
+	SrcPairs   []struct {
+		Out string `json:"out"`
+		Src string `json:"src"`
+	} `json:"srcPairs,omitempty"`
 }
 
-// realizeWithOverrides composes surgical transitive DAG overrides cleanly inside Nix
-// via `defaultFlake.lib.loadWithOverrides`. Only the overridden package and its
-// reverse-dependency cone rebuild — everything else stays 100% binary-cache hit!
-func realizeWithOverrides(
+// realizeWithExpr composes surgical transitive DAG overrides cleanly inside Nix
+// via `defaultFlake.lib.loadWithOverrides`, and optionally realizes separate `$src`
+// outputs when `withSrc` is true (keeping default installs lean!).
+func realizeWithExpr(
 	runner *nix.Runner,
 	projectDir string,
 	system string,
@@ -380,7 +393,8 @@ func realizeWithOverrides(
 	overrides map[string][]manifest.OverrideSpec,
 	tcSlots []string,
 	directReqs []directReq,
-) (map[string]string, []string, error) {
+	withSrc bool,
+) (map[string]string, []string, map[string]string, error) {
 	var b strings.Builder
 	b.WriteString("let\n")
 
@@ -407,7 +421,7 @@ func realizeWithOverrides(
 					var err error
 					absPath, err = filepath.Abs(filepath.Join(projectDir, absPath))
 					if err != nil {
-						return nil, nil, err
+						return nil, nil, nil, err
 					}
 				}
 				pkgFile := absPath
@@ -415,9 +429,25 @@ func realizeWithOverrides(
 					pkgFile = filepath.Join(absPath, "package.nix")
 				}
 				if _, err := os.Stat(pkgFile); err != nil {
-					return nil, nil, fmt.Errorf("override [overrides.%s].%s: %s not found", eco, ov.Target, pkgFile)
+					return nil, nil, nil, fmt.Errorf("override [overrides.%s].%s: %s not found", eco, ov.Target, pkgFile)
 				}
 				fmt.Fprintf(&b, "      %s = %s;\n", strconv.Quote(ov.Target), pkgFile)
+			} else if len(ov.Features) > 0 {
+				quotedFeats := make([]string, len(ov.Features))
+				for i, f := range ov.Features {
+					quotedFeats[i] = strconv.Quote(f)
+				}
+				baseExpr := "null"
+				if ov.Registry != "" {
+					srcPkg := ov.Package
+					if srcPkg == "" {
+						srcPkg = ov.Target
+					}
+					baseExpr = fmt.Sprintf("reg_%s.packageSpecs.%s.%s",
+						sanitizeNixIdent(ov.Registry), eco, strconv.Quote(srcPkg))
+				}
+				fmt.Fprintf(&b, "      %s = { kind = \"configPatch\"; base = %s; config = { features = [ %s ]; }; };\n",
+					strconv.Quote(ov.Target), baseExpr, strings.Join(quotedFeats, " "))
 			} else {
 				srcPkg := ov.Package
 				if srcPkg == "" {
@@ -432,6 +462,19 @@ func realizeWithOverrides(
 	b.WriteString("  };\n")
 
 	fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(system))
+	b.WriteString("  directDrvs = [\n")
+	for _, req := range directReqs {
+		if req.registry == "default" {
+			fmt.Fprintf(&b, "    merged.packageSets.%s.%s\n", req.eco, strconv.Quote(req.spec.Package))
+		} else {
+			fmt.Fprintf(&b, "    reg_%s.packages.%s.%s\n",
+				sanitizeNixIdent(req.registry), strconv.Quote(system), strconv.Quote(req.eco+"/"+req.spec.Package))
+		}
+	}
+	b.WriteString("  ];\n")
+	if withSrc {
+		b.WriteString("  allDrvs = builtins.concatMap (p: (p.passthru.nixpm.transitiveDeps or []) ++ [ p ]) directDrvs;\n")
+	}
 	b.WriteString("in\n")
 	b.WriteString("merged.writeText \"nixpm-resolved.json\" (builtins.toJSON {\n")
 	b.WriteString("  toolchains = {\n")
@@ -439,34 +482,32 @@ func realizeWithOverrides(
 		fmt.Fprintf(&b, "    %s = \"${merged.toolchainPackages.%s}\";\n", strconv.Quote(slot), strconv.Quote(slot))
 	}
 	b.WriteString("  };\n")
-	b.WriteString("  deps = [\n")
-	for _, req := range directReqs {
-		if req.registry == "default" {
-			fmt.Fprintf(&b, "    \"${merged.packageSets.%s.%s}\"\n", req.eco, strconv.Quote(req.spec.Package))
-		} else {
-			fmt.Fprintf(&b, "    \"${reg_%s.packages.%s.%s}\"\n",
-				sanitizeNixIdent(req.registry), strconv.Quote(system), strconv.Quote(req.eco+"/"+req.spec.Package))
-		}
+	b.WriteString("  deps = map (p: \"${p}\") directDrvs;\n")
+	if withSrc {
+		b.WriteString("  srcPairs = map (p: { out = \"${p}\"; src = if p ? source then \"${p.source}\" else \"${p}/src\"; }) allDrvs;\n")
 	}
-	b.WriteString("  ];\n")
 	b.WriteString("})\n")
 
 	planPath, err := runner.BuildExprOutPath(b.String())
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	data, err := os.ReadFile(planPath)
 	if err != nil {
-		return nil, nil, fmt.Errorf("reading resolved plan %s: %w", planPath, err)
+		return nil, nil, nil, fmt.Errorf("reading resolved plan %s: %w", planPath, err)
 	}
 	var plan exprResolvedPlan
 	if err := json.Unmarshal(data, &plan); err != nil {
-		return nil, nil, fmt.Errorf("parsing resolved plan JSON: %w", err)
+		return nil, nil, nil, fmt.Errorf("parsing resolved plan JSON: %w", err)
 	}
 	if len(plan.Deps) != len(directReqs) {
-		return nil, nil, fmt.Errorf("resolved plan returned %d deps for %d requests", len(plan.Deps), len(directReqs))
+		return nil, nil, nil, fmt.Errorf("resolved plan returned %d deps for %d requests", len(plan.Deps), len(directReqs))
 	}
-	return plan.Toolchains, plan.Deps, nil
+	srcMap := make(map[string]string, len(plan.SrcPairs))
+	for _, pair := range plan.SrcPairs {
+		srcMap[pair.Out] = pair.Src
+	}
+	return plan.Toolchains, plan.Deps, srcMap, nil
 }
 
 func sanitizeNixIdent(s string) string {
@@ -536,8 +577,13 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 	checkPath(lf.Toolchains.GoCompile)
 	checkPath(lf.Toolchains.Rustc)
 	checkPath(lf.Toolchains.LinkerCC)
+	srcPaths := make(map[string]string)
 	for _, pkg := range lf.Packages {
 		checkPath(pkg.StorePath)
+		if pkg.SrcPath != "" {
+			checkPath(pkg.SrcPath)
+			srcPaths[pkg.StorePath] = pkg.SrcPath
+		}
 	}
 
 	if len(missing) > 0 {
@@ -578,6 +624,7 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 		Manifest:   m,
 		Lockfile:   lf,
 		Graph:      graph,
+		SrcPaths:   srcPaths,
 	})
 	if err != nil {
 		return err

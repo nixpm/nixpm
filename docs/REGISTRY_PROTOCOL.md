@@ -55,16 +55,23 @@ Every standard package is a 3-to-5 element JSON tuple:
 - `[0]` `version`: SemVer version string
 - `[1]` `srcSpec`: Compact source URI expanded inside Nix (zero language PMs!):
   - `npm:<pkg>@<ver>` -> `fetchzip` from `registry.npmjs.org`
+  - `gomod:<mod>@<ver>` -> `fetchzip` from `proxy.golang.org`
   - `crate:<name>@<ver>` -> `fetchzip` from `static.crates.io`
   - `gh:<owner>/<repo>@<rev>` -> `fetchFromGitHub`
   - `url:<https://...>` -> `fetchzip`
   - `local:<relpath>` -> self-contained local path under `src/<relpath>`
 - `[2]` `hash`: Content-addressed SRI hash (`sha256-...`)
 - `[3]` `deps` *(optional)*: List of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors_2", "ansi-colors"]`)
-- `[4]` `extra` *(optional)*: Standard metadata including native C libraries:
+- `[4]` `extra` *(optional)*: Standard metadata including native C libraries & Rust `build.rs` deps:
   - `native`: list of `nixpkgs` attribute paths (e.g. `["zlib"]`, `["openssl", "sqlite"]`, `["xorg.libX11"]`)
   - `libs`: list of C linker library names for `-l` (e.g. `["z"]`, `["ssl", "crypto"]`)
-  - Ecosystem flags: `ts`, `pkg`, `bin`, `imp`, `bins`, `crate`, `type`, `edition`, `desc`, `license`
+  - `buildDeps`: list of Rust `build.rs` crate dependencies (e.g. `["rustversion"]`), compiled & linked hermetically inside Nix!
+  - Ecosystem flags: `ts`, `pkg`, `bin`, `imp`, `pkgs`, `skip`, `bins`, `crate`, `type`, `edition`, `features`, `cfg`, `build`, `buildScript`, `desc`, `license`
+
+### Multi-Output Derivations (`out` + `source`)
+Every package in `nixpm/registry` uses `outputs = [ "out" "source" ]`:
+- `$out` holds ONLY pre-compiled artifacts (`lib/`, `bin/`, `include/`, `nixpm-pkg.json`) with zero compiler/source references.
+- `$source` holds canonical sources, fetched on demand only when developers run `nixpm install --with-src`.
 
 ---
 
@@ -88,9 +95,14 @@ Because the override patches `base` (generated from `pkg/rust/zl.json`), automat
 
 ---
 
-## 4. Publishing Workflow (`nixpm publish`)
+## 4. Automated Ingestion & Publishing Workflow (`nixpm ingest` / `nixpm publish`)
 
 ```bash
+# Auto-ingest an upstream package (fetches metadata, computes verified Nix SRI hash, updates shard & verifies build)
+nixpm ingest --registry ./registry npm:ms@2.1.3
+nixpm ingest --registry ./registry gomod:github.com/gorilla/mux@v1.8.1
+nixpm ingest --registry ./registry crate:rustversion@1.0.23
+
 # Publish a standard package (+1 line in pkg/rust/se.json, verifies hermetic Nix build & ABI v1)
 nixpm publish \
   --registry ./registry \
@@ -105,3 +117,7 @@ nixpm publish \
 nixpm publish --registry ./registry --eco rust --name sqlite-ffi --version 1.0.0 \
   --src-spec gh:org/sqlite-ffi@v1.0.0 --hash sha256-... --override
 ```
+
+## 5. Stabilized Release Channels
+- **`main`**: Rolling snapshot tracking the latest tested compiler & package versions.
+- **`release-26.11`**: Stabilized compiler ABI channel — only backports security/bug fixes without compiler ABI churn, maximizing long-lived binary cache hit rates for teams.

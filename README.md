@@ -14,12 +14,12 @@
 2. **O(1) Snapshot Resolution + Ultra-Compact Sharded Index (Scales to 1M+ Packages)**
    - 99% of packages — including native C library FFI (`"native": ["zlib"], "libs": ["z"]`) — are a **single JSON line** (`[version, srcSpec, hash, deps?, extra?]`) inside a 2-char shard file (`pkg/<eco>/<xx>.json`, ~90 bytes/package!), saving `pkg/<eco>/overrides/<name>.nix` strictly for truly bespoke builds.
    - A single Git commit defines a tested, mutually compatible package set across JS, Go, and Rust. Major versions coexist cleanly via version slots (`strcase` + `strcase_2`, `ansi-colors` + `ansi-colors_2`).
-3. **One Standard Package Format (`nixpm.pkg/v1`) + Minimal Local Shims**
-   - Every package in every ecosystem produces the exact same `/nix/store/` layout (`nixpm-pkg.json`, `lib/`, `src/`, `bin/`, `include/`).
+3. **One Standard Package Format (`nixpm.pkg/v1`, Multi-Output) + Minimal Local Shims**
+   - Every package in every ecosystem produces a split multi-output `/nix/store/` layout (`$out`: `nixpm-pkg.json`, `lib/`, `bin/`, `include/`; separate `$source` output opt-in via `nixpm install --with-src` for IDEs & vendor mirrors — cutting binary-cache closure sizes dramatically!).
    - Minimal shims (~80–180 LOC each) wire raw compilers directly into `/nix/store/` with zero file copying:
-     - **JavaScript / TypeScript**: Strict zero-copy `node_modules` symlinks (blocks phantom deps, supports diamond deps natively!) + `.nixpm/js/tsconfig.nixpm.json`.
-     - **Go**: Pre-compiled `.nixpm/go/importcfg.compile` & `importcfg.link` pointing directly to `/nix/store/.../lib/pkg.a` + zero-copy `.nixpm/go/vendor/` for `gopls`.
-     - **Rust**: Native `@.nixpm/rust/rustc.args` (`--extern`, `-L dependency=`, `-L native=`, `-l`, `-Wl,-rpath`, `-C linker=`) + `.nixpm/rust/rust-project.json` for `rust-analyzer`.
+     - **JavaScript / TypeScript**: Strict zero-copy `node_modules` symlinks (blocks phantom deps, supports diamond deps natively!) + `.nixpm/js/tsconfig.nixpm.json`. CLI wrappers resolve `.nixpm/bin/node` without embedding a 200 MiB `nodejs` closure reference.
+     - **Go**: Pre-compiled `.nixpm/go/importcfg.compile` & `importcfg.link` pointing directly to `/nix/store/.../lib/*.a` + first-class `[workspace.go]` monorepo submodules + opt-in `.nixpm/go/vendor/` (`--with-src`) for `gopls`.
+     - **Rust**: Native `@.nixpm/rust/rustc.args` (`--extern`, `-L dependency=`, `-L native=`, `-l`, `-Wl,-rpath`, `-C linker=`) + `buildDeps` for sandboxed `build.rs` + declarative `--features` overrides + first-class `[workspace.rust]` multi-crate workspaces + `.nixpm/rust/rust-project.json` for `rust-analyzer`.
 4. **Unified Native C + Polyglot Dependency Graph**
    - One `nixpm.toml` and one `nixpm.lock` manage JS, Go, Rust, AND native C system libraries (`pkgs.zlib`, `pkgs.openssl`, `pkgs.sqlite`) in a single Nix DAG.
 5. **Hermetic Supply-Chain Security**
@@ -38,7 +38,7 @@
 | **Real Mattermost Server v12.2.0 (`./cmd/mattermost`)** | **23.5 s (137 MiB binary)** | **187 external Go modules (871 pkgs, 17 `.s` asm modules, 5 `//go:embed` modules) pre-compiled in `/nix/store`, zero `go.mod`/`go.sum`/`GOPROXY`!** |
 | **Real ripgrep v16.0.0 (`./crates/core/main.rs`)** | **3.6 s (6.7 MiB `-O2` binary)** | **43 crates.io crates (incl. `serde_derive` proc-macro, `syn`, `quote`, `regex-automata`, sandboxed `build.rs`) pre-compiled in `/nix/store`, zero `Cargo`!** |
 | Frozen offline install (`nixpm install --frozen --offline`) | **1–2 ms** | 11 packages across JS + Go + Rust, 24 symlinks, 0 Nix evals, 0 builds |
-| Full Nix closure sizes (`nix path-info -Sh`) | **10.5 KiB** (JS) / **83.5 KiB** (Go) / **81.0 KiB** (Rust) | Tiny pre-compiled library closures (compiler toolchains stay separate!) |
+| Multi-output Nix closure sizes (`$out`, skipping `$source`) | **11.9 MiB** (`js/eslint`, −94.7%) / **148.0 MiB** (`rust/grep`, −11.9%) / **358.4 MiB** (`go/mattermost/public`, −21.5%) | Separate `$source` output opt-in via `--with-src`; compiler toolchains stay decoupled! |
 
 ---
 
@@ -86,23 +86,28 @@ nixpm exec -- go tool link -importcfg .nixpm/go/importcfg.link -o app main.a
 nixpm exec -- rustc @.nixpm/rust/rustc.args --edition 2021 src/main.rs -o app
 ```
 
-### 5. Push/Pull Shared Nix Binary Cache & Publish a Package
+### 5. Push/Pull Shared Nix Binary Cache, Auto-Ingest & Publish Packages
 ```bash
 # Push pre-compiled closures to a shared binary cache
 nixpm cache push file:///tmp/shared-nixpm-cache
 nixpm cache status file:///tmp/shared-nixpm-cache
 
-# Re-assemble offline from lockfile + binary cache in milliseconds
+# Re-assemble offline from lockfile + binary cache in milliseconds (or add --with-src for IDE sources)
 nixpm install --frozen --offline --cache file:///tmp/shared-nixpm-cache
 
-# Library author publishing workflow (scaffolds by-name package.nix + verifies hermetically!)
+# Auto-ingest an upstream npm / Go module / crates.io package with verified Nix SRI hash!
+nixpm ingest --registry ./registry npm:ms@2.1.3
+nixpm ingest --registry ./registry gomod:github.com/gorilla/mux@v1.8.1
+nixpm ingest --registry ./registry crate:itoa@1.0.19
+
+# Library author publishing workflow (+1 line in compact shard + hermetic Nix verification!)
 nixpm publish --registry ./registry --eco rust --name my-crate --version 0.1.0 --src ./src --deps slugify
 ```
 
-### 6. Incremental Upgrades & Surgical Security Overrides (No SAT Solver!)
+### 6. Incremental Upgrades, Declarative Feature Overrides & Monorepo Workspaces
 ```bash
-# Pin a secondary hotfix or release registry alongside default
-nixpm registry add hotfix github:nixpm/registry/<rev>
+# Pin a stabilized release channel (zero surprise compiler ABI rebuilds!) or secondary hotfix snapshot
+nixpm registry add hotfix github:nixpm/registry/release-26.11
 
 # Cherry-pick a single direct package from hotfix
 nixpm add go/hashutil --registry hotfix
@@ -111,9 +116,22 @@ nixpm add go/hashutil --registry hotfix
 # (rebuilds ONLY the overridden cone under your primary toolchain; 100% cache hit everywhere else!)
 nixpm override rust/hexutil --registry hotfix
 
+# Declaratively override Rust crate features without writing a .nix file!
+nixpm override rust/simdutf8 --features public_imp,std
+
 # Or apply a local hot-patch directory while waiting for upstream PR merge
 nixpm override rust/hexutil --path ./patches/hexutil
 nixpm override --remove rust/hexutil
+```
+
+Monorepo workspaces work natively in `nixpm.toml` with zero `go.work` or `Cargo.toml`:
+```toml
+[workspace.go]
+"github.com/myorg/repo/public" = "public"
+
+[workspace.rust]
+my_core = "crates/core"
+my_cli  = { path = "crates/cli", deps = ["my_core"], features = ["color"] }
 ```
 
 ---

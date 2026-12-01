@@ -26,6 +26,25 @@ type Context struct {
 	Manifest   *manifest.Manifest
 	Lockfile   *manifest.Lockfile
 	Graph      *nix.ResolvedGraph
+	// Optional map of package $out storePath -> realized $src output storePath (populated by `nixpm install --with-src`)
+	SrcPaths map[string]string
+}
+
+// resolvePkgSrcDir returns the canonical source directory for a package if realized
+// (either via multi-output `$src` in ctx.SrcPaths or legacy `$out/src`), or "" if absent.
+func (c *Context) resolvePkgSrcDir(storePath string) string {
+	if c.SrcPaths != nil {
+		if sp := c.SrcPaths[storePath]; sp != "" {
+			if fi, err := os.Stat(sp); err == nil && fi.IsDir() {
+				return sp
+			}
+		}
+	}
+	legacy := filepath.Join(storePath, "src")
+	if fi, err := os.Stat(legacy); err == nil && fi.IsDir() {
+		return legacy
+	}
+	return ""
 }
 
 // AssembleAll runs the universal shared setup (.nixpm/bin, .nixpm/env.sh, store links)

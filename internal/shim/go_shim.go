@@ -131,7 +131,11 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 		if err := os.MkdirAll(filepath.Dir(linkTarget), 0o755); err != nil {
 			continue
 		}
-		if err := os.Symlink(filepath.Join(gm.storePath, "src"), linkTarget); err != nil {
+		srcDir := ctx.resolvePkgSrcDir(gm.storePath)
+		if srcDir == "" {
+			continue
+		}
+		if err := os.Symlink(srcDir, linkTarget); err != nil {
 			continue
 		}
 		report.SymlinksCreated++

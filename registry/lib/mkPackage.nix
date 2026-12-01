@@ -94,6 +94,7 @@ let
       ecosystem,
       src,
       deps ? [ ],
+      buildDeps ? [ ],
       nativeDeps ? [ ],
       config ? { },
       meta ? { },
@@ -106,6 +107,8 @@ let
       ecosystemSet = allSets.${ecosystem} or { };
       resolvedDeps = map (normalizeDep ecosystemSet) deps;
       transitiveDeps = collectTransitiveDeps resolvedDeps;
+      resolvedBuildDeps = map (normalizeDep ecosystemSet) buildDeps;
+      transitiveBuildDeps = collectTransitiveDeps resolvedBuildDeps;
       allNativeDeps = collectTransitiveNativeDeps nativeDeps transitiveDeps;
 
       # Validate required fields early at eval time
@@ -123,6 +126,8 @@ let
             src
             resolvedDeps
             transitiveDeps
+            resolvedBuildDeps
+            transitiveBuildDeps
             allNativeDeps
             config
             meta

@@ -22,11 +22,12 @@ type LockedRegistry struct {
 }
 
 type LockedOverride struct {
-	Ecosystem      string `json:"ecosystem"`
-	Target         string `json:"target"`
-	SourceRegistry string `json:"sourceRegistry,omitempty"`
-	SourcePackage  string `json:"sourcePackage,omitempty"`
-	SourcePath     string `json:"sourcePath,omitempty"`
+	Ecosystem      string   `json:"ecosystem"`
+	Target         string   `json:"target"`
+	SourceRegistry string   `json:"sourceRegistry,omitempty"`
+	SourcePackage  string   `json:"sourcePackage,omitempty"`
+	SourcePath     string   `json:"sourcePath,omitempty"`
+	Features       []string `json:"features,omitempty"`
 }
 
 type LockedToolchains struct {
@@ -45,6 +46,7 @@ type LockedPackage struct {
 	Name       string   `json:"name"`
 	Version    string   `json:"version"`
 	StorePath  string   `json:"storePath"`
+	SrcPath    string   `json:"srcPath,omitempty"`
 	NarHash    string   `json:"narHash,omitempty"`
 	NarSize    int64    `json:"narSize,omitempty"`
 	Direct     bool     `json:"direct"`

@@ -168,6 +168,7 @@ let
         lib.optionalAttrs (extra ? desc) { description = extra.desc; }
         // lib.optionalAttrs (extra ? license) { license = extra.license; };
       nativeDeps = map resolveNativeDep (extra.native or [ ]);
+      buildDeps = normalizeTupleDeps (extra.buildDeps or [ ]);
       libs = extra.libs or (extra.nativeLibs or null);
       config =
         if eco == "js" then
@@ -191,13 +192,14 @@ let
           // (lib.optionalAttrs (extra ? features) { features = extra.features; })
           // (lib.optionalAttrs (extra ? cfg) { cfg = extra.cfg; })
           // (lib.optionalAttrs (extra ? build) { runBuildRs = extra.build; })
+          // (lib.optionalAttrs (extra ? buildScript) { buildScript = extra.buildScript; })
           // (lib.optionalAttrs (libs != null) { nativeLibs = libs; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
         else
           { };
     in
     {
-      inherit config nativeDeps meta;
+      inherit config buildDeps nativeDeps meta;
     };
 
   # Discover all compact shard entries & named overrides under pkg/<eco>/
@@ -281,10 +283,24 @@ let
 
   # Normalize external override entries passed to loadWithOverrides:
   #   - A packageSpecs entry from another registry ({ kind = "tuple"; ... })
+  #   - A configPatch override ({ kind = "configPatch"; config = { features = [...]; }; base? = ...; })
   #   - A raw path to a local package.nix file
-  normalizeExternalOverride =
-    ov:
-    if builtins.isAttrs ov && ov ? kind then
+  applyExternalOverride =
+    eco: specs: name: ov:
+    if builtins.isAttrs ov && (ov.kind or "") == "configPatch" then
+      let
+        base =
+          if ov ? base && ov.base != null then
+            ov.base
+          else
+            specs.${name}
+              or (throw "nixpm-registry: cannot apply configPatch to unknown package '${eco}/${name}'");
+      in
+      base
+      // {
+        configPatch = (base.configPatch or { }) // (ov.config or { });
+      }
+    else if builtins.isAttrs ov && ov ? kind then
       ov
     else
       {
@@ -294,7 +310,7 @@ let
 
   effectiveSpecs = lib.mapAttrs (
     eco: specs:
-    specs // (lib.mapAttrs (_: normalizeExternalOverride) (overrides.${eco} or { }))
+    specs // (lib.mapAttrs (applyExternalOverride eco specs) (overrides.${eco} or { }))
   ) discoveredSpecs;
 
   # Evaluate a single normalized spec into a Nix derivation via mkPackage
@@ -329,9 +345,11 @@ let
           ecosystem = eco;
           src = resolveSource spec.srcRoot srcSpec hash;
           deps = normalizeTupleDeps rawDeps;
+          buildDeps = expanded.buildDeps;
           nativeDeps = expanded.nativeDeps;
           config =
             expanded.config
+            // (spec.configPatch or { })
             // lib.optionalAttrs (gomodSubdir != "") { srcSubdir = gomodSubdir; };
           meta = expanded.meta;
         };

@@ -93,6 +93,8 @@ let
       src,
       resolvedDeps,
       transitiveDeps,
+      resolvedBuildDeps ? [ ],
+      transitiveBuildDeps ? [ ],
       allNativeDeps,
       config,
       meta,
@@ -168,6 +170,7 @@ let
       pname = "nixpm-go-${safePname}";
       version = safeVersion;
       inherit src;
+      outputs = [ "out" "source" ];
 
       nativeBuildInputs = [ go jq goCompileHelper ];
       dontConfigure = true;
@@ -196,7 +199,7 @@ let
         export GOPATH="$TMPDIR/gopath"
         export GOPROXY=off
         export CGO_ENABLED=0
-        mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/lib" "$out/src" "$out/include"
+        mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/lib" "$out/include"
 
         cp "${stdlibCache}/stdlib.importcfg" "$TMPDIR/compile.importcfg"
         chmod u+w "$TMPDIR/compile.importcfg"
@@ -217,8 +220,9 @@ let
       installPhase = ''
         runHook preInstall
 
-        # Copy canonical sources for IDE (gopls) / offline vendor mirror / debugging
-        cp -r "$WORK_SRC"/. "$out/src/"
+        # Copy canonical sources into separate `$source` output (opt-in via `nixpm install --with-src`)
+        mkdir -p "$source"
+        cp -r "$WORK_SRC"/. "$source/"
 
         # Build any declared CLI executables
         ${buildBinsScript}

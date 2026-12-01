@@ -160,9 +160,13 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 		for _, f := range pkg.MetaStringSlice("features") {
 			cfgs = append(cfgs, fmt.Sprintf("feature=%q", f))
 		}
+		srcDir := ctx.resolvePkgSrcDir(pkg.StorePath)
+		if srcDir == "" {
+			srcDir = filepath.Join(pkg.StorePath, "src")
+		}
 		c := raCrate{
 			DisplayName: pkg.MetaString("crateName"),
-			RootModule:  filepath.Join(pkg.StorePath, "src", entry),
+			RootModule:  filepath.Join(srcDir, entry),
 			Edition:     edition,
 			Deps:        []raDep{},
 			Cfg:         cfgs,
@@ -190,6 +194,67 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 		}
 	}
 
+	// Add local [workspace.rust] crates so rust-analyzer indexes the entire monorepo!
+	wsIdx := make(map[string]int, len(ctx.Manifest.Workspace.Rust))
+	var directExtDeps []raDep
+	for _, d := range ctx.Graph.Direct {
+		if d.Ecosystem != "rust" {
+			continue
+		}
+		if depIdx, ok := idxByPath[d.Manifest.StorePath]; ok {
+			alias := d.Alias
+			if alias == "" {
+				alias = d.Manifest.MetaString("crateName")
+			}
+			directExtDeps = append(directExtDeps, raDep{
+				Crate: depIdx,
+				Name:  strings.ReplaceAll(alias, "-", "_"),
+			})
+		}
+	}
+	for _, ws := range ctx.Manifest.Workspace.Rust {
+		ident := strings.ReplaceAll(ws.Name, "-", "_")
+		wsIdx[ident] = len(crates)
+		ed := ws.Edition
+		if ed == "" {
+			ed = ctx.Manifest.Build.Rust.Edition
+		}
+		if ed == "" {
+			ed = "2021"
+		}
+		entry := ws.Entry
+		if entry == "" {
+			entry = "src/lib.rs"
+		}
+		var cfgs []string
+		for _, f := range ws.Features {
+			cfgs = append(cfgs, fmt.Sprintf("feature=%q", f))
+		}
+		deps := append([]raDep{}, directExtDeps...)
+		c := raCrate{
+			DisplayName: ident,
+			RootModule:  filepath.Join(ctx.ProjectDir, ws.Path, entry),
+			Edition:     ed,
+			Deps:        deps,
+			Cfg:         cfgs,
+		}
+		if ws.CrateType == "proc-macro" {
+			c.IsProcMacro = true
+			c.ProcMacroDylibPath = filepath.Join(rustRoot, "workspace", "lib"+ident+".so")
+		}
+		crates = append(crates, c)
+	}
+	for _, ws := range ctx.Manifest.Workspace.Rust {
+		ident := strings.ReplaceAll(ws.Name, "-", "_")
+		i := wsIdx[ident]
+		for _, dep := range ws.Deps {
+			depIdent := strings.ReplaceAll(dep, "-", "_")
+			if dIdx, ok := wsIdx[depIdent]; ok {
+				crates[i].Deps = append(crates[i].Deps, raDep{Crate: dIdx, Name: depIdent})
+			}
+		}
+	}
+
 	// Add local user crate if configured
 	if ctx.Manifest.Build.Rust.Entry != "" {
 		edition := ctx.Manifest.Build.Rust.Edition
@@ -200,21 +265,10 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 		if name == "" {
 			name = strings.ReplaceAll(ctx.Manifest.Project.Name, "-", "_")
 		}
-		var userDeps []raDep
-		for _, d := range ctx.Graph.Direct {
-			if d.Ecosystem != "rust" {
-				continue
-			}
-			if depIdx, ok := idxByPath[d.Manifest.StorePath]; ok {
-				alias := d.Alias
-				if alias == "" {
-					alias = d.Manifest.MetaString("crateName")
-				}
-				userDeps = append(userDeps, raDep{
-					Crate: depIdx,
-					Name:  strings.ReplaceAll(alias, "-", "_"),
-				})
-			}
+		userDeps := append([]raDep{}, directExtDeps...)
+		for _, ws := range ctx.Manifest.Workspace.Rust {
+			ident := strings.ReplaceAll(ws.Name, "-", "_")
+			userDeps = append(userDeps, raDep{Crate: wsIdx[ident], Name: ident})
 		}
 		crates = append(crates, raCrate{
 			DisplayName: name,
