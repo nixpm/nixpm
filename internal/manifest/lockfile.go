@@ -56,6 +56,21 @@ type LockedPackage struct {
 	Deps       []string `json:"deps,omitempty"`
 }
 
+type LockedAppDirect struct {
+	ID        string `json:"id"`
+	Ecosystem string `json:"ecosystem"`
+	StorePath string `json:"storePath"`
+	Alias     string `json:"alias,omitempty"`
+}
+
+type LockedApp struct {
+	Name       string            `json:"name"`
+	Dir        string            `json:"dir,omitempty"`
+	Ecosystems []string          `json:"ecosystems"`
+	Directs    []LockedAppDirect `json:"directs"`
+	PackageIDs []string          `json:"packageIds"`
+}
+
 type Lockfile struct {
 	Schema     string                    `json:"schema"`
 	System     string                    `json:"system"`
@@ -64,6 +79,7 @@ type Lockfile struct {
 	Overrides  []LockedOverride          `json:"overrides,omitempty"`
 	Toolchains LockedToolchains          `json:"toolchains"`
 	Packages   []LockedPackage           `json:"packages"`
+	Apps       map[string]LockedApp      `json:"apps,omitempty"`
 }
 
 func LoadLockfile(dir string) (*Lockfile, error) {

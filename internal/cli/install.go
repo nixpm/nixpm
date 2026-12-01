@@ -21,6 +21,8 @@ type InstallOptions struct {
 	Offline bool
 	WithSrc bool
 	Cache   string
+	App     string // Optional comma-separated app names (e.g. "web" or "web,api")
+	All     bool   // Force installing all apps even when invoked inside an app subdirectory
 }
 
 func cmdInstall(args []string) error {
@@ -29,7 +31,9 @@ func cmdInstall(args []string) error {
 	offline := fs.Bool("offline", false, "Do not access network (use local Nix store & configured file:// caches only)")
 	withSrc := fs.Bool("with-src", false, "Also realize separate $src outputs for IDE navigation (gopls/rust-analyzer) and vendor mirrors")
 	cache := fs.String("cache", "", "Additional binary cache substituter URI (e.g. file:///tmp/nixpm-cache)")
-	if err := fs.Parse(args); err != nil {
+	app := fs.String("app", "", "Install ONLY the specified monorepo app(s), comma-separated (skips unrelated apps & toolchains)")
+	all := fs.Bool("all", false, "Install all monorepo apps even when running inside an app subdirectory")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"frozen": true, "offline": true, "with-src": true, "all": true})); err != nil {
 		return err
 	}
 
@@ -42,6 +46,8 @@ func cmdInstall(args []string) error {
 		Offline: *offline,
 		WithSrc: *withSrc,
 		Cache:   *cache,
+		App:     *app,
+		All:     *all,
 	})
 }
 
@@ -65,6 +71,18 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 	runner := nix.NewRunner(substituters, m.Cache.TrustedPublicKeys)
 	runner.Offline = opts.Offline
+
+	// Check if this is a multi-app monorepo (`[apps.<name>]`)
+	targetApps, isScopedApps, err := resolveTargetApps(m, projectDir, opts.App, opts.All)
+	if err != nil {
+		return err
+	}
+	if len(targetApps) > 0 {
+		if opts.Frozen {
+			return runFrozenAppsInstall(projectDir, m, runner, targetApps, isScopedApps, opts, start)
+		}
+		return runAppsInstall(projectDir, m, runner, targetApps, isScopedApps, opts, start)
+	}
 
 	// Fast-path: --frozen uses exact store paths pinned in nixpm.lock!
 	if opts.Frozen {

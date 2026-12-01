@@ -12,15 +12,28 @@ import (
 
 func cmdCache(args []string) error {
 	if len(args) < 2 {
-		return fmt.Errorf("usage: nixpm cache <push|pull|status> <cache-uri> [--include-toolchains]")
+		return fmt.Errorf("usage: nixpm cache <push|pull|status> <cache-uri> [--app <name[,name2]>] [--include-toolchains]")
 	}
 	sub := args[0]
-	cacheURI := args[1]
+	cacheURI := ""
 	includeToolchains := false
-	for _, a := range args[2:] {
-		if a == "--include-toolchains" {
+	appFlag := ""
+	for i := 1; i < len(args); i++ {
+		a := args[i]
+		switch {
+		case a == "--include-toolchains":
 			includeToolchains = true
+		case a == "--app" && i+1 < len(args):
+			i++
+			appFlag = args[i]
+		case strings.HasPrefix(a, "--app="):
+			appFlag = strings.TrimPrefix(a, "--app=")
+		case cacheURI == "":
+			cacheURI = a
 		}
+	}
+	if cacheURI == "" {
+		return fmt.Errorf("usage: nixpm cache <push|pull|status> <cache-uri> [--app <name[,name2]>] [--include-toolchains]")
 	}
 
 	// Normalize local directory path into file:// binary cache URI
@@ -41,7 +54,11 @@ func cmdCache(args []string) error {
 		return fmt.Errorf("loading %s (run 'nixpm install' first): %w", manifest.LockfileFilename, err)
 	}
 
-	paths := collectLockedStorePaths(lf, includeToolchains)
+	pkgs, ecos, err := selectLockedScope(lf, appFlag)
+	if err != nil {
+		return err
+	}
+	paths := collectScopedStorePaths(lf, pkgs, ecos, includeToolchains)
 	runner := nix.NewRunner(nil, nil)
 
 	switch sub {
@@ -67,7 +84,7 @@ func cmdCache(args []string) error {
 
 	case "status":
 		hits := 0
-		for _, pkg := range lf.Packages {
+		for _, pkg := range pkgs {
 			ok := runner.ExistsInCache(cacheURI, pkg.StorePath)
 			state := "MISS"
 			if ok {
@@ -76,7 +93,7 @@ func cmdCache(args []string) error {
 			}
 			fmt.Printf("  [%s] %-28s %s\n", state, pkg.ID, shortStorePath(pkg.StorePath))
 		}
-		total := len(lf.Packages)
+		total := len(pkgs)
 		pct := 0.0
 		if total > 0 {
 			pct = float64(hits) * 100.0 / float64(total)
@@ -89,7 +106,35 @@ func cmdCache(args []string) error {
 	}
 }
 
-func collectLockedStorePaths(lf *manifest.Lockfile, includeToolchains bool) []string {
+func selectLockedScope(lf *manifest.Lockfile, appFlag string) ([]manifest.LockedPackage, map[string]bool, error) {
+	reqApps := splitCSV(appFlag)
+	if len(reqApps) == 0 {
+		return lf.Packages, map[string]bool{"js": true, "go": true, "rust": true}, nil
+	}
+	wantedIDs := make(map[string]bool)
+	ecos := make(map[string]bool)
+	for _, name := range reqApps {
+		la, ok := lf.Apps[name]
+		if !ok {
+			return nil, nil, fmt.Errorf("app %q not found in %s", name, manifest.LockfileFilename)
+		}
+		for _, id := range la.PackageIDs {
+			wantedIDs[id] = true
+		}
+		for _, eco := range la.Ecosystems {
+			ecos[eco] = true
+		}
+	}
+	var out []manifest.LockedPackage
+	for _, pkg := range lf.Packages {
+		if wantedIDs[pkg.ID] {
+			out = append(out, pkg)
+		}
+	}
+	return out, ecos, nil
+}
+
+func collectScopedStorePaths(lf *manifest.Lockfile, pkgs []manifest.LockedPackage, ecos map[string]bool, includeToolchains bool) []string {
 	seen := make(map[string]bool)
 	var out []string
 	add := func(p string) {
@@ -102,16 +147,23 @@ func collectLockedStorePaths(lf *manifest.Lockfile, includeToolchains bool) []st
 			out = append(out, root)
 		}
 	}
-	for _, pkg := range lf.Packages {
+	for _, pkg := range pkgs {
 		add(pkg.StorePath)
 	}
 	if includeToolchains {
-		add(lf.Toolchains.NodeJS)
-		add(lf.Toolchains.TypeScript)
-		add(lf.Toolchains.Go)
-		add(lf.Toolchains.GoStdlibCache)
-		add(lf.Toolchains.Rustc)
-		add(lf.Toolchains.LinkerCC)
+		if ecos["js"] {
+			add(lf.Toolchains.NodeJS)
+			add(lf.Toolchains.TypeScript)
+		}
+		if ecos["go"] {
+			add(lf.Toolchains.Go)
+			add(lf.Toolchains.GoStdlibCache)
+			add(lf.Toolchains.GoCompile)
+		}
+		if ecos["rust"] {
+			add(lf.Toolchains.Rustc)
+			add(lf.Toolchains.LinkerCC)
+		}
 	}
 	return out
 }

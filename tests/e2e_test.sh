@@ -395,4 +395,180 @@ cp -r "$ROOT/registry" "$ING_REG"
 grep -q '"fnv"' "$ING_REG/pkg/rust/fn.json"
 pass "Automated upstream package ingestion (nixpm ingest) verified hermetically via Nix"
 
-printf "\n\033[1;32mALL 10 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "11. Multi-app monorepo scoping (--app, cwd auto-detect, zero cross-app downloads/leaks, workspace pruning, frozen CI pull)"
+MONO_WORK="$TMP/multi-app-monorepo"
+mkdir -p \
+  "$MONO_WORK/apps/web/src" \
+  "$MONO_WORK/services/api/cmd/api" \
+  "$MONO_WORK/tools/admin/cmd/admin" \
+  "$MONO_WORK/workers/search/src" \
+  "$MONO_WORK/libs/shared" \
+  "$MONO_WORK/crates/core/src" \
+  "$MONO_WORK/crates/broken_unused/src"
+
+cat > "$MONO_WORK/apps/web/package.json" <<'EOF'
+{"type":"module"}
+EOF
+cat > "$MONO_WORK/apps/web/src/index.ts" <<'EOF'
+import { formatRecord } from "logfmt";
+console.log(formatRecord("info", { app: "web", scoped: true }));
+EOF
+
+cat > "$MONO_WORK/libs/shared/shared.go" <<'EOF'
+package shared
+import "nixpm.dev/strutil"
+func Tag(s string) string { return "shared:" + strutil.Slugify(s) }
+EOF
+
+cat > "$MONO_WORK/services/api/cmd/api/main.go" <<'EOF'
+package main
+import (
+	"fmt"
+	"example.com/acme/shared"
+	"nixpm.dev/jsonfmt"
+)
+func main() {
+	out, _ := jsonfmt.CanonicalJSON(map[string]any{"app": "api", "tag": shared.Tag("Multi App")})
+	fmt.Println(out)
+}
+EOF
+
+cat > "$MONO_WORK/tools/admin/cmd/admin/main.go" <<'EOF'
+package main
+import (
+	"fmt"
+	"nixpm.dev/hashutil"
+)
+func main() { fmt.Println("admin:" + hashutil.ShortID("ops")) }
+EOF
+
+cat > "$MONO_WORK/crates/core/src/lib.rs" <<'EOF'
+pub fn label(name: &str) -> String {
+    format!("core::{}", hexutil::encode(name.as_bytes()))
+}
+EOF
+
+# Intentionally broken unused workspace crate — MUST be pruned when building `worker`!
+cat > "$MONO_WORK/crates/broken_unused/src/lib.rs" <<'EOF'
+compile_error!("unused workspace crate must never be compiled by worker!");
+EOF
+
+cat > "$MONO_WORK/workers/search/src/main.rs" <<'EOF'
+fn main() {
+    println!("worker={} {}", acme_core::label("ok"), slugify::slug_with_hash("Scoped Worker"));
+}
+EOF
+
+cat > "$MONO_WORK/nixpm.toml" <<EOF
+[project]
+name = "acme-monorepo"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[workspace.go]
+"example.com/acme/shared" = { path = "libs/shared", external = ["strutil"] }
+
+[workspace.rust]
+acme_core = { path = "crates/core", external = ["hexutil"] }
+broken_unused = "crates/broken_unused"
+
+[apps.web]
+dir = "apps/web"
+entry = "src/index.ts"
+typescript = true
+out_dir = "dist"
+
+[apps.web.deps.js]
+logfmt = "*"
+
+[apps.api]
+dir = "services/api"
+module = "example.com/acme/api"
+entry = "cmd/api"
+output = "bin/api"
+workspace = ["example.com/acme/shared"]
+
+[apps.api.deps.go]
+jsonfmt = "*"
+
+[apps.admin-cli]
+dir = "tools/admin"
+module = "example.com/acme/admin"
+entry = "cmd/admin"
+output = "bin/admin"
+
+[apps.admin-cli.deps.go]
+hashutil = "*"
+
+[apps.worker]
+dir = "workers/search"
+entry = "src/main.rs"
+edition = "2021"
+output = "bin/worker"
+workspace = ["acme_core"]
+
+[apps.worker.deps.rust]
+slugify = "*"
+EOF
+
+(
+  cd "$MONO_WORK"
+
+  # 1. Install ONLY `web` -> ZERO Go/Rust toolchains or packages in lockfile or .nixpm!
+  "$NIXPM" install --app web
+  test -d .nixpm/apps/web
+  test ! -e .nixpm/apps/api
+  test ! -e .nixpm/apps/worker
+  test ! -e .nixpm/apps/admin-cli
+  jq -e '(.packages | map(select(.ecosystem != "js")) | length) == 0' nixpm.lock >/dev/null
+  jq -e '(.toolchains.go // "") == "" and (.toolchains.rustc // "") == ""' nixpm.lock >/dev/null
+  "$NIXPM" apps | grep -E '^web[[:space:]].*yes' >/dev/null
+  "$NIXPM" run --app web | grep -q "app=web scoped=true"
+  "$NIXPM" doctor --app web | grep -q "Status: HEALTHY"
+
+  # 2. Subdirectory auto-detection: `cd services/api && nixpm install && nixpm run`
+  #    Must install ONLY `api`, preserve `web`, and still pull ZERO Rust packages/toolchains!
+  (
+    cd services/api
+    "$NIXPM" install
+    "$NIXPM" run | grep -q '"tag":"shared:multi-app"'
+  )
+  test -d .nixpm/apps/web
+  test -d .nixpm/apps/api
+  test ! -e .nixpm/apps/worker
+  jq -e '(.packages | map(select(.ecosystem == "rust")) | length) == 0' nixpm.lock >/dev/null
+  jq -e '(.toolchains.rustc // "") == ""' nixpm.lock >/dev/null
+
+  # 3. Install & run `worker`: proves workspace pruning skips `broken_unused`!
+  "$NIXPM" install --app worker
+  "$NIXPM" run --app worker | grep -q "worker=core::6f6b scoped-worker-"
+
+  # 4. Install `admin-cli` and verify cross-app isolation (admin-cli does NOT have jsonfmt in its importcfg!)
+  "$NIXPM" install --app admin-cli
+  "$NIXPM" run --app admin-cli | grep -q "admin:"
+  if grep -q "nixpm.dev/jsonfmt" .nixpm/apps/admin-cli/go/importcfg.compile; then
+    echo "ERROR: cross-app Go dependency leaked from api into admin-cli!" >&2
+    exit 1
+  fi
+
+  # 5. Full monorepo lock + CI scoped cache push & --frozen --offline --app web!
+  "$NIXPM" install --all
+  jq -e '(.apps | keys | length) == 4' nixpm.lock >/dev/null
+  WEB_CACHE="$TMP/web-only-cache"
+  mkdir -p "$WEB_CACHE"
+  "$NIXPM" cache push --app web "file://$WEB_CACHE"
+  "$NIXPM" cache status --app web "file://$WEB_CACHE" | grep -q "100.0%"
+
+  rm -rf .nixpm apps/web/node_modules
+  "$NIXPM" install --frozen --offline --app web --cache "file://$WEB_CACHE"
+  test -d .nixpm/apps/web
+  test ! -e .nixpm/apps/api
+  test ! -e .nixpm/apps/worker
+  "$NIXPM" run --app web | grep -q "app=web scoped=true"
+  "$NIXPM" graph --app api | grep -q "jsonfmt"
+)
+pass "Multi-app monorepo scoping (--app, cwd auto-detect, zero cross-app downloads/leaks, workspace pruning, frozen CI pull) passed"
+
+printf "\n\033[1;32mALL 11 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

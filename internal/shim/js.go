@@ -16,7 +16,7 @@ import (
 //     $out/lib/node_modules/ for its direct deps, transitive diamond dependencies
 //     coexist cleanly and phantom dependencies are strictly blocked!
 func assembleJS(ctx *Context, report *AssemblyReport) error {
-	jsRoot := filepath.Join(ctx.ProjectDir, NixpmDir, "js")
+	jsRoot := filepath.Join(ctx.shimRoot(), "js")
 	nmDir := filepath.Join(jsRoot, "node_modules")
 	if err := os.MkdirAll(nmDir, 0o755); err != nil {
 		return err
@@ -45,8 +45,13 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 		report.SymlinksCreated++
 	}
 
-	// Maintain top-level node_modules symlink pointing to .nixpm/js/node_modules
-	topNM := filepath.Join(ctx.ProjectDir, "node_modules")
+	// Maintain node_modules symlink inside the app's directory (or project root)
+	// pointing cleanly to <shimRoot>/js/node_modules so each app ONLY sees its own direct deps!
+	nmParent := ctx.nodeModulesLinkDir()
+	if err := os.MkdirAll(nmParent, 0o755); err != nil {
+		return err
+	}
+	topNM := filepath.Join(nmParent, "node_modules")
 	if fi, err := os.Lstat(topNM); err == nil {
 		if fi.Mode()&os.ModeSymlink != 0 {
 			_ = os.Remove(topNM)
@@ -54,7 +59,11 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 			return fmt.Errorf("refusing to overwrite non-symlink directory %s (remove it or migrate to nixpm)", topNM)
 		}
 	}
-	if err := os.Symlink(filepath.Join(NixpmDir, "js", "node_modules"), topNM); err != nil {
+	relTarget, err := filepath.Rel(nmParent, nmDir)
+	if err != nil {
+		relTarget = nmDir
+	}
+	if err := os.Symlink(relTarget, topNM); err != nil {
 		return fmt.Errorf("creating node_modules symlink: %w", err)
 	}
 	report.SymlinksCreated++
@@ -79,6 +88,6 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 	if err := os.WriteFile(tsPath, tsData, 0o644); err != nil {
 		return err
 	}
-	report.FilesGenerated = append(report.FilesGenerated, ".nixpm/js/tsconfig.nixpm.json", "node_modules -> .nixpm/js/node_modules")
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/js/tsconfig.nixpm.json")
 	return nil
 }

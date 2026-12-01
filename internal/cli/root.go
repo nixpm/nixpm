@@ -56,6 +56,8 @@ func Run(args []string) int {
 		err = cmdCache(rest)
 	case "registry":
 		err = cmdRegistry(rest)
+	case "apps":
+		err = cmdApps(rest)
 	case "override":
 		err = cmdOverride(rest)
 	case "publish":
@@ -89,16 +91,17 @@ USAGE:
 
 PROJECT COMMANDS:
   init       Scaffold a new nixpm.toml manifest
-  install    Resolve deps from registry, fetch from binary cache, assemble shims (alias: sync)
+  install    Resolve deps from registry, fetch from binary cache, assemble shims (supports --app)
   update     Re-resolve against the latest registry snapshot and show package diffs
-  add        Add a dependency (<eco>/<pkg>) to nixpm.toml and install
-  remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync
+  add        Add a dependency (<eco>/<pkg>) to nixpm.toml and install (supports --app)
+  remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync (supports --app)
+  apps       List monorepo apps declared under [apps.<name>] and their install status
   registry   Manage named multi-snapshot registry pins (list | add | remove)
-  override   Surgically override a transitive package from another registry or local patch
-  build      Compile local project targets directly with pinned compilers (node/tsc, go tool, rustc)
-  run        Build & execute a project target or installed package binary
-  env        Print shell exports for pinned toolchains & shims (eval "$(nixpm env)")
-  exec       Run a command inside the nixpm toolchain + shim environment
+  override   Surgically override a transitive package from another registry, local patch, or --features
+  build      Compile local project or --app targets directly with pinned compilers
+  run        Build & execute a project or --app target (or installed --bin)
+  env        Print shell exports for pinned toolchains & shims (eval "$(nixpm env [--app <name>])")
+  exec       Run a command inside the nixpm toolchain + shim environment (supports --app)
 
 DISCOVERY & INSPECTION:
   search     Search the universal shared registry catalog (instant pure-eval)

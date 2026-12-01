@@ -272,3 +272,112 @@ edition = "2021"
 		t.Fatalf("unexpected reloaded rust workspace: %+v", reloaded.Workspace.Rust)
 	}
 }
+
+func TestMultiAppMonorepoManifestAndScoping(t *testing.T) {
+	raw := `
+[project]
+name = "acme-mono"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[workspace.go]
+"example.com/acme/base" = { path = "libs/base", external = ["strutil"] }
+"example.com/acme/auth" = { path = "libs/auth", deps = ["example.com/acme/base"] }
+"example.com/acme/unused" = "libs/unused"
+
+[workspace.rust]
+core_lib = { path = "crates/core", external = ["hexutil"] }
+search_lib = { path = "crates/search", deps = ["core_lib"] }
+unused_crate = "crates/unused"
+
+[apps.web]
+dir = "apps/web"
+entry = "src/index.ts"
+typescript = true
+out_dir = "dist"
+
+[apps.web.deps.js]
+logfmt = "*"
+
+[apps.api]
+dir = "services/api"
+module = "example.com/acme/api"
+entry = "cmd/api"
+output = "bin/api"
+workspace = ["example.com/acme/auth"]
+
+[apps.api.deps.go]
+logger = "*"
+
+[apps.worker]
+dir = "workers/search"
+entry = "src/main.rs"
+edition = "2021"
+output = "bin/worker"
+workspace = ["search_lib"]
+
+[apps.worker.deps.rust]
+slugify = "*"
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if !m.HasApps() || len(m.Apps) != 3 {
+		t.Fatalf("expected 3 apps, got %+v", m.Apps)
+	}
+
+	// Verify inferred langs and minimal active ecosystems per app
+	web, _ := m.GetApp("web")
+	api, _ := m.GetApp("api")
+	worker, _ := m.GetApp("worker")
+	if web.Lang != "js" || api.Lang != "go" || worker.Lang != "rust" {
+		t.Fatalf("unexpected inferred langs: web=%q api=%q worker=%q", web.Lang, api.Lang, worker.Lang)
+	}
+	if got := strings.Join(m.ActiveEcosystemsForApp(web), ","); got != "js" {
+		t.Fatalf("web active ecosystems = %q, want js", got)
+	}
+
+	// Verify workspace subgraph pruning: api gets base+auth (NOT unused), worker gets core_lib+search_lib (NOT unused_crate)
+	apiWS, err := m.GoWorkspaceForApp(api)
+	if err != nil || len(apiWS) != 2 {
+		t.Fatalf("api GoWorkspaceForApp = %+v, err=%v (want 2 pruned modules)", apiWS, err)
+	}
+	workerWS, err := m.RustWorkspaceForApp(worker)
+	if err != nil || len(workerWS) != 2 {
+		t.Fatalf("worker RustWorkspaceForApp = %+v, err=%v (want 2 pruned crates)", workerWS, err)
+	}
+
+	// Verify workspace `external` deps automatically flow into app effective deps!
+	apiDeps, err := m.EffectiveDepsForApp(api)
+	if err != nil || len(apiDeps["go"]) != 2 || len(apiDeps["js"]) != 0 || len(apiDeps["rust"]) != 0 {
+		t.Fatalf("unexpected api effective deps: %+v, err=%v", apiDeps, err)
+	}
+	workerDeps, err := m.EffectiveDepsForApp(worker)
+	if err != nil || len(workerDeps["rust"]) != 2 || len(workerDeps["go"]) != 0 {
+		t.Fatalf("unexpected worker effective deps: %+v, err=%v", workerDeps, err)
+	}
+
+	// Verify CWD auto-detection
+	root := t.TempDir()
+	if got := m.DetectAppForDir(root, filepath.Join(root, "services", "api", "cmd")); got != "api" {
+		t.Fatalf("DetectAppForDir(services/api/cmd) = %q, want api", got)
+	}
+	if got := m.DetectAppForDir(root, root); got != "" {
+		t.Fatalf("DetectAppForDir(root) = %q, want empty", got)
+	}
+
+	// Round-trip Save/Load preserves [apps.*] & workspace external deps
+	if err := m.Save(root); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(root)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if len(reloaded.Apps) != 3 || reloaded.Apps["api"].Workspace[0] != "example.com/acme/auth" {
+		t.Fatalf("unexpected reloaded apps: %+v", reloaded.Apps)
+	}
+}

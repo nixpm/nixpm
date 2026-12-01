@@ -1,9 +1,11 @@
 package cli
 
 import (
+	"flag"
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/nix"
@@ -11,6 +13,11 @@ import (
 )
 
 func cmdDoctor(args []string) error {
+	fs := flag.NewFlagSet("doctor", flag.ContinueOnError)
+	appFlag := fs.String("app", "", "Audit ONLY the specified monorepo app(s), comma-separated")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
 	dir, err := findProjectDir()
 	if err != nil {
 		return err
@@ -24,9 +31,26 @@ func cmdDoctor(args []string) error {
 		return fmt.Errorf("missing %s — run 'nixpm install' first: %w", manifest.LockfileFilename, err)
 	}
 
+	effectiveAppFlag := *appFlag
+	if effectiveAppFlag == "" && m.HasApps() {
+		if cwd, err := os.Getwd(); err == nil {
+			if det := m.DetectAppForDir(dir, cwd); det != "" {
+				effectiveAppFlag = det
+			}
+		}
+	}
+	pkgsToCheck, ecosToCheck, err := selectLockedScope(lf, effectiveAppFlag)
+	if err != nil {
+		return err
+	}
+
 	issues := 0
 	var totalNarBytes int64
-	fmt.Printf("nixpm doctor — %s@%s (%s)\n", m.Project.Name, m.Project.Version, lf.System)
+	scopeNote := ""
+	if effectiveAppFlag != "" {
+		scopeNote = fmt.Sprintf(" [app: %s]", effectiveAppFlag)
+	}
+	fmt.Printf("nixpm doctor — %s@%s%s (%s)\n", m.Project.Name, m.Project.Version, scopeNote, lf.System)
 	if len(lf.Registries) > 1 {
 		fmt.Printf("Registries (%d pinned snapshots):\n", len(lf.Registries))
 		for name, r := range lf.Registries {
@@ -42,12 +66,15 @@ func cmdDoctor(args []string) error {
 			if ov.SourcePath != "" {
 				src = "path:" + ov.SourcePath
 			}
+			if len(ov.Features) > 0 {
+				src = "features:[" + strings.Join(ov.Features, ",") + "]"
+			}
 			fmt.Printf("  - %s/%s -> %s\n", ov.Ecosystem, ov.Target, src)
 		}
 	}
 
-	// 1. Verify every locked package exists in /nix/store & passes ABI v1 validation
-	for _, pkg := range lf.Packages {
+	// 1. Verify every locked package in scope exists in /nix/store & passes ABI v1 validation
+	for _, pkg := range pkgsToCheck {
 		totalNarBytes += pkg.NarSize
 		pm, err := nix.LoadPkgManifest(pkg.StorePath)
 		if err != nil {
@@ -62,17 +89,22 @@ func cmdDoctor(args []string) error {
 		}
 	}
 	if issues == 0 {
-		fmt.Printf("  [OK]   All %d locked packages verified in /nix/store (ABI %s)\n", len(lf.Packages), nix.PkgABISchema)
+		fmt.Printf("  [OK]   All %d locked packages verified in /nix/store (ABI %s)\n", len(pkgsToCheck), nix.PkgABISchema)
 	}
 
-	// 2. Verify pinned toolchains match
-	tcChecks := map[string]string{
-		"node":            lf.Toolchains.NodeJS,
-		"tsc":             lf.Toolchains.TypeScript,
-		"go":              lf.Toolchains.Go,
-		"go-stdlib-cache": lf.Toolchains.GoStdlibCache,
-		"rustc":           lf.Toolchains.Rustc,
-		"cc":              lf.Toolchains.LinkerCC,
+	// 2. Verify pinned toolchains for active ecosystems in scope
+	tcChecks := map[string]string{}
+	if ecosToCheck["js"] {
+		tcChecks["node"] = lf.Toolchains.NodeJS
+		tcChecks["tsc"] = lf.Toolchains.TypeScript
+	}
+	if ecosToCheck["go"] {
+		tcChecks["go"] = lf.Toolchains.Go
+		tcChecks["go-stdlib-cache"] = lf.Toolchains.GoStdlibCache
+	}
+	if ecosToCheck["rust"] {
+		tcChecks["rustc"] = lf.Toolchains.Rustc
+		tcChecks["cc"] = lf.Toolchains.LinkerCC
 	}
 	tcOK := 0
 	for name, p := range tcChecks {

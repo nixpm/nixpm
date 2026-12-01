@@ -19,7 +19,9 @@ func cmdBuild(args []string) error {
 	onlyJS := fs.Bool("js", false, "Build only the JS/TS target")
 	onlyGo := fs.Bool("go", false, "Build only the Go target")
 	onlyRust := fs.Bool("rust", false, "Build only the Rust target")
-	if err := fs.Parse(args); err != nil {
+	appFlag := fs.String("app", "", "Build ONLY the specified monorepo app(s), comma-separated")
+	allApps := fs.Bool("all", false, "Build all monorepo apps even when running inside an app subdirectory")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"js": true, "go": true, "rust": true, "all": true})); err != nil {
 		return err
 	}
 
@@ -31,6 +33,21 @@ func cmdBuild(args []string) error {
 	if err != nil {
 		return err
 	}
+
+	// Multi-app monorepo mode ([apps.<name>])
+	targetApps, _, err := resolveTargetApps(m, dir, *appFlag, *allApps)
+	if err != nil {
+		return err
+	}
+	if len(targetApps) > 0 {
+		for _, app := range targetApps {
+			if err := buildAppTarget(dir, m, app); err != nil {
+				return err
+			}
+		}
+		return nil
+	}
+
 	if _, err := os.Stat(filepath.Join(dir, shim.NixpmDir)); err != nil {
 		return fmt.Errorf("shims not assembled yet — run 'nixpm install' first")
 	}
@@ -42,7 +59,7 @@ func cmdBuild(args []string) error {
 		if m.Build.JS.Entry == "" {
 			return fmt.Errorf("[build.js].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildJS(dir, m); err != nil {
+		if err := buildJSWith(dir, filepath.Join(dir, shim.NixpmDir), m.Build.JS, ""); err != nil {
 			return err
 		}
 		builtAny = true
@@ -52,7 +69,7 @@ func cmdBuild(args []string) error {
 		if m.Build.Go.Entry == "" {
 			return fmt.Errorf("[build.go].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildGo(dir, m); err != nil {
+		if err := buildGoWith(dir, dir, filepath.Join(dir, shim.NixpmDir), m.Project.Name, m.Build.Go, m.Workspace.Go, ""); err != nil {
 			return err
 		}
 		builtAny = true
@@ -62,7 +79,7 @@ func cmdBuild(args []string) error {
 		if m.Build.Rust.Entry == "" {
 			return fmt.Errorf("[build.rust].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildRust(dir, m); err != nil {
+		if err := buildRustWith(dir, dir, filepath.Join(dir, shim.NixpmDir), m.Project.Name, m.Build.Rust, m.Workspace.Rust, ""); err != nil {
 			return err
 		}
 		builtAny = true
@@ -74,18 +91,68 @@ func cmdBuild(args []string) error {
 	return nil
 }
 
-func buildJS(dir string, m *manifest.Manifest) error {
-	start := time.Now()
-	binDir := filepath.Join(dir, shim.NixpmDir, "bin")
+func buildAppTarget(projectDir string, m *manifest.Manifest, app *manifest.AppConfig) error {
+	shimDir := shim.AppShimDir(projectDir, app.Name)
+	if _, err := os.Stat(shimDir); err != nil {
+		return fmt.Errorf("app %q shims not assembled yet — run 'nixpm install --app %s' first", app.Name, app.Name)
+	}
+	appDir := projectDir
+	if app.Dir != "" && app.Dir != "." {
+		appDir = filepath.Join(projectDir, app.Dir)
+	}
 
-	if m.Build.JS.TypeScript {
+	builtAny := false
+	if app.Build.JS.Entry != "" {
+		if err := buildJSWith(appDir, shimDir, app.Build.JS, app.Name); err != nil {
+			return err
+		}
+		builtAny = true
+	}
+	if app.Build.Go.Entry != "" {
+		gws, err := m.GoWorkspaceForApp(app)
+		if err != nil {
+			return err
+		}
+		if err := buildGoWith(projectDir, appDir, shimDir, app.Name, app.Build.Go, gws, app.Name); err != nil {
+			return err
+		}
+		builtAny = true
+	}
+	if app.Build.Rust.Entry != "" {
+		rws, err := m.RustWorkspaceForApp(app)
+		if err != nil {
+			return err
+		}
+		if err := buildRustWith(projectDir, appDir, shimDir, app.Name, app.Build.Rust, rws, app.Name); err != nil {
+			return err
+		}
+		builtAny = true
+	}
+	if !builtAny {
+		return fmt.Errorf("[apps.%s] has no entry configured in %s", app.Name, manifest.ManifestFilename)
+	}
+	return nil
+}
+
+func buildJSWith(workDir, nixpmDir string, cfg manifest.JSBuildConfig, appLabel string) error {
+	start := time.Now()
+	binDir := filepath.Join(nixpmDir, "bin")
+	tag := "js"
+	if cfg.TypeScript {
+		tag = "js/ts"
+	}
+	if appLabel != "" {
+		tag = appLabel + ":" + tag
+	}
+
+	if cfg.TypeScript {
 		tscBin := filepath.Join(binDir, "tsc")
-		tsconfig := filepath.Join(dir, "tsconfig.json")
+		tsconfig := filepath.Join(workDir, "tsconfig.json")
 		var cmd *exec.Cmd
 		if _, err := os.Stat(tsconfig); err == nil {
 			cmd = exec.Command(tscBin, "-p", tsconfig)
 		} else {
-			outDir := m.Build.JS.OutDir
+			outDir := cfg.OutDir
 			if outDir == "" {
 				outDir = "dist"
 			}
@@ -95,46 +162,53 @@ func buildJS(dir string, m *manifest.Manifest) error {
 				"--moduleResolution", "NodeNext",
 				"--strict",
 				"--skipLibCheck",
-				"--outDir", filepath.Join(dir, outDir),
-				filepath.Join(dir, m.Build.JS.Entry),
+				"--outDir", filepath.Join(workDir, outDir),
+				filepath.Join(workDir, cfg.Entry),
 			)
 		}
-		cmd.Dir = dir
+		cmd.Dir = workDir
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("tsc build failed: %w", err)
 		}
-		fmt.Printf("nixpm build [js/ts]: type-checked & compiled via pinned tsc in %s\n", time.Since(start).Round(time.Millisecond))
+		fmt.Printf("nixpm build [%s]: type-checked & compiled via pinned tsc in %s\n", tag, time.Since(start).Round(time.Millisecond))
 		return nil
 	}
 
 	nodeBin := filepath.Join(binDir, "node")
-	entryPath := filepath.Join(dir, m.Build.JS.Entry)
+	entryPath := filepath.Join(workDir, cfg.Entry)
 	cmd := exec.Command(nodeBin, "--check", entryPath)
-	cmd.Dir = dir
+	cmd.Dir = workDir
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("node syntax check failed: %w", err)
 	}
-	fmt.Printf("nixpm build [js]: verified %s via pinned node in %s\n", m.Build.JS.Entry, time.Since(start).Round(time.Millisecond))
+	fmt.Printf("nixpm build [%s]: verified %s via pinned node in %s\n", tag, cfg.Entry, time.Since(start).Round(time.Millisecond))
 	return nil
 }
 
-func buildGo(dir string, m *manifest.Manifest) error {
+func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manifest.GoBuildConfig, wsMembers []manifest.GoWorkspaceMember, appLabel string) error {
 	start := time.Now()
-	nixpmDir := filepath.Join(dir, shim.NixpmDir)
 	goBin := filepath.Join(nixpmDir, "bin", "go")
 	goCompileBin := filepath.Join(nixpmDir, "bin", "nixpm-go-compile")
 	compileCfg := filepath.Join(nixpmDir, "go", "importcfg.compile")
 	linkCfg := filepath.Join(nixpmDir, "go", "importcfg.link")
 
-	outRel := m.Build.Go.Output
-	if outRel == "" {
-		outRel = filepath.Join("bin", m.Project.Name)
+	tag := "go"
+	if appLabel != "" {
+		tag = appLabel + ":go"
 	}
-	outPath := filepath.Join(dir, outRel)
+
+	outRel := cfg.Output
+	if outRel == "" {
+		outRel = filepath.Join("bin", defaultBinName)
+	}
+	outPath := outRel
+	if !filepath.IsAbs(outPath) {
+		outPath = filepath.Join(workDir, outRel)
+	}
 	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
 		return err
 	}
@@ -146,17 +220,16 @@ func buildGo(dir string, m *manifest.Manifest) error {
 
 	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0")
 
-	// Compile any local [workspace.go] submodules in topological order first!
-	// Their compiled archives shadow any older registry entries for the same module paths.
+	// Compile ONLY the local [workspace.go] submodules needed by this target in topological order!
 	activeCompileCfg := compileCfg
 	activeLinkCfg := linkCfg
 	var rootSkipDirs []string
-	if len(m.Workspace.Go) > 0 {
+	if len(wsMembers) > 0 {
 		if _, err := os.Stat(goCompileBin); err != nil {
-			return fmt.Errorf("[workspace.go] requires nixpm-go-compile helper in .nixpm/bin (run 'nixpm install')")
+			return fmt.Errorf("[workspace.go] requires nixpm-go-compile helper in %s/bin (run 'nixpm install')", nixpmDir)
 		}
 		var err error
-		activeCompileCfg, rootSkipDirs, err = buildGoWorkspace(dir, nixpmDir, goBin, goCompileBin, compileCfg, m.Workspace.Go, env)
+		activeCompileCfg, rootSkipDirs, err = buildGoWorkspace(projectDir, workDir, nixpmDir, goBin, goCompileBin, compileCfg, wsMembers, env)
 		if err != nil {
 			return err
 		}
@@ -164,21 +237,21 @@ func buildGo(dir string, m *manifest.Manifest) error {
 	}
 
 	// Multi-package Go build via pinned nixpm-go-compile (handles multi-pkg repos, .s asm, //go:embed!)
-	if _, err := os.Stat(goCompileBin); err == nil && m.Build.Go.Module != "" {
+	if _, err := os.Stat(goCompileBin); err == nil && cfg.Module != "" {
 		goCompileArgs := []string{
 			"-go", goBin,
-			"-module", m.Build.Go.Module,
-			"-src", dir,
+			"-module", cfg.Module,
+			"-src", workDir,
 			"-out-lib", objDir,
 			"-importcfg", activeCompileCfg,
-			"-link-main", m.Build.Go.Entry,
+			"-link-main", cfg.Entry,
 			"-link-out", outPath,
 		}
 		if len(rootSkipDirs) > 0 {
 			goCompileArgs = append(goCompileArgs, "-skip", strings.Join(rootSkipDirs, ","))
 		}
 		cmd := exec.Command(goCompileBin, goCompileArgs...)
-		cmd.Dir = dir
+		cmd.Dir = workDir
 		cmd.Env = env
 		cmd.Stdout = os.Stdout
 		cmd.Stderr = os.Stderr
@@ -186,19 +259,19 @@ func buildGo(dir string, m *manifest.Manifest) error {
 			return fmt.Errorf("nixpm-go-compile failed: %w", err)
 		}
 		wsNote := ""
-		if len(m.Workspace.Go) > 0 {
-			wsNote = fmt.Sprintf(", %d workspace modules", len(m.Workspace.Go))
+		if len(wsMembers) > 0 {
+			wsNote = fmt.Sprintf(", %d workspace modules", len(wsMembers))
 		}
-		fmt.Printf("nixpm build [go]: compiled & linked -> %s in %s (0 external deps recompiled%s)\n",
-			outRel, time.Since(start).Round(time.Millisecond), wsNote)
+		fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external deps recompiled%s)\n",
+			tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
 		return nil
 	}
 
-	entryPath := filepath.Join(dir, m.Build.Go.Entry)
+	entryPath := filepath.Join(workDir, cfg.Entry)
 	var goFiles []string
 	fi, err := os.Stat(entryPath)
 	if err != nil {
-		return fmt.Errorf("go entry %q: %w", m.Build.Go.Entry, err)
+		return fmt.Errorf("go entry %q: %w", cfg.Entry, err)
 	}
 	if fi.IsDir() {
 		entries, err := os.ReadDir(entryPath)
@@ -221,7 +294,6 @@ func buildGo(dir string, m *manifest.Manifest) error {
 
 	mainObj := filepath.Join(objDir, "main.a")
 
-	// Step 1: `go tool compile` directly against pre-compiled /nix/store/*.a archives!
 	compileArgs := append([]string{
 		"tool", "compile",
 		"-p", "main",
@@ -231,7 +303,7 @@ func buildGo(dir string, m *manifest.Manifest) error {
 		"-o", mainObj,
 	}, goFiles...)
 	c1 := exec.Command(goBin, compileArgs...)
-	c1.Dir = dir
+	c1.Dir = workDir
 	c1.Env = env
 	c1.Stdout = os.Stdout
 	c1.Stderr = os.Stderr
@@ -239,9 +311,8 @@ func buildGo(dir string, m *manifest.Manifest) error {
 		return fmt.Errorf("go tool compile failed: %w", err)
 	}
 
-	// Step 2: `go tool link` directly against pre-compiled /nix/store/*.a archives!
 	c2 := exec.Command(goBin, "tool", "link", "-importcfg", activeLinkCfg, "-o", outPath, mainObj)
-	c2.Dir = dir
+	c2.Dir = workDir
 	c2.Env = env
 	c2.Stdout = os.Stdout
 	c2.Stderr = os.Stderr
@@ -249,15 +320,15 @@ func buildGo(dir string, m *manifest.Manifest) error {
 		return fmt.Errorf("go tool link failed: %w", err)
 	}
 
-	fmt.Printf("nixpm build [go]: compiled & linked -> %s in %s (0 dependencies recompiled!)\n",
-		outRel, time.Since(start).Round(time.Millisecond))
+	fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 dependencies recompiled!)\n",
+		tag, outRel, time.Since(start).Round(time.Millisecond))
 	return nil
 }
 
-// buildGoWorkspace compiles local Go monorepo submodules declared under [workspace.go]
-// in topological dependency order, shadowing any older registry entries for those module paths.
+// buildGoWorkspace compiles local Go monorepo submodules in topological dependency order,
+// shadowing any older registry entries for those module paths.
 func buildGoWorkspace(
-	projectDir, nixpmDir, goBin, goCompileBin, baseImportCfg string,
+	projectDir, workDir, nixpmDir, goBin, goCompileBin, baseImportCfg string,
 	members []manifest.GoWorkspaceMember,
 	env []string,
 ) (string, []string, error) {
@@ -272,7 +343,6 @@ func buildGoWorkspace(
 		return "", nil, err
 	}
 
-	// Filter base importcfg to strip any older registry entries for local workspace modules
 	baseBytes, err := os.ReadFile(baseImportCfg)
 	if err != nil {
 		return "", nil, err
@@ -309,9 +379,9 @@ func buildGoWorkspace(
 		if !filepath.IsAbs(modDir) {
 			modDir = filepath.Join(projectDir, modDir)
 		}
-		relFromRoot, relErr := filepath.Rel(projectDir, modDir)
-		if relErr == nil && !strings.HasPrefix(relFromRoot, "..") && relFromRoot != "." {
-			rootSkipDirs = append(rootSkipDirs, filepath.ToSlash(relFromRoot))
+		relFromWork, relErr := filepath.Rel(workDir, modDir)
+		if relErr == nil && !strings.HasPrefix(relFromWork, "..") && relFromWork != "." {
+			rootSkipDirs = append(rootSkipDirs, filepath.ToSlash(relFromWork))
 		}
 
 		outLib := filepath.Join(wsRoot, fmt.Sprintf("mod-%02d", idx))
@@ -389,21 +459,28 @@ func topoSortGoWorkspace(members []manifest.GoWorkspaceMember) ([]manifest.GoWor
 	return out, nil
 }
 
-func buildRust(dir string, m *manifest.Manifest) error {
+func buildRustWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manifest.RustBuildConfig, wsMembers []manifest.RustWorkspaceMember, appLabel string) error {
 	start := time.Now()
-	nixpmDir := filepath.Join(dir, shim.NixpmDir)
 	rustcBin := filepath.Join(nixpmDir, "bin", "rustc")
 	argsFile := filepath.Join(nixpmDir, "rust", "rustc.args")
 
-	edition := m.Build.Rust.Edition
+	tag := "rust"
+	if appLabel != "" {
+		tag = appLabel + ":rust"
+	}
+
+	edition := cfg.Edition
 	if edition == "" {
 		edition = "2021"
 	}
-	outRel := m.Build.Rust.Output
+	outRel := cfg.Output
 	if outRel == "" {
-		outRel = filepath.Join("bin", m.Project.Name)
+		outRel = filepath.Join("bin", defaultBinName)
 	}
-	outPath := filepath.Join(dir, outRel)
+	outPath := outRel
+	if !filepath.IsAbs(outPath) {
+		outPath = filepath.Join(workDir, outRel)
+	}
 	if err := os.MkdirAll(filepath.Dir(outPath), 0o755); err != nil {
 		return err
 	}
@@ -413,25 +490,25 @@ func buildRust(dir string, m *manifest.Manifest) error {
 		"--edition", edition,
 	}
 
-	// Compile local [workspace.rust] crates in topological order first (zero Cargo!)
-	if len(m.Workspace.Rust) > 0 {
-		wsArgs, err := buildRustWorkspace(dir, nixpmDir, rustcBin, argsFile, edition, m.Build.Rust.OptLevel, m.Workspace.Rust)
+	// Compile ONLY the local [workspace.rust] crates needed by this target in topological order!
+	if len(wsMembers) > 0 {
+		wsArgs, err := buildRustWorkspace(projectDir, nixpmDir, rustcBin, argsFile, edition, cfg.OptLevel, wsMembers)
 		if err != nil {
 			return err
 		}
 		rustcArgs = append(rustcArgs, wsArgs...)
 	}
 
-	if m.Build.Rust.OptLevel != "" {
-		rustcArgs = append(rustcArgs, "-C", "opt-level="+m.Build.Rust.OptLevel)
+	if cfg.OptLevel != "" {
+		rustcArgs = append(rustcArgs, "-C", "opt-level="+cfg.OptLevel)
 	}
-	if m.Build.Rust.CrateName != "" {
-		rustcArgs = append(rustcArgs, "--crate-name", m.Build.Rust.CrateName)
+	if cfg.CrateName != "" {
+		rustcArgs = append(rustcArgs, "--crate-name", cfg.CrateName)
 	}
-	rustcArgs = append(rustcArgs, filepath.Join(dir, m.Build.Rust.Entry), "-o", outPath)
+	rustcArgs = append(rustcArgs, filepath.Join(workDir, cfg.Entry), "-o", outPath)
 
 	cmd := exec.Command(rustcBin, rustcArgs...)
-	cmd.Dir = dir
+	cmd.Dir = workDir
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
@@ -439,11 +516,11 @@ func buildRust(dir string, m *manifest.Manifest) error {
 	}
 
 	wsNote := ""
-	if len(m.Workspace.Rust) > 0 {
-		wsNote = fmt.Sprintf(", %d workspace crates", len(m.Workspace.Rust))
+	if len(wsMembers) > 0 {
+		wsNote = fmt.Sprintf(", %d workspace crates", len(wsMembers))
 	}
-	fmt.Printf("nixpm build [rust]: compiled & linked -> %s in %s (0 external crates recompiled%s)\n",
-		outRel, time.Since(start).Round(time.Millisecond), wsNote)
+	fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external crates recompiled%s)\n",
+		tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
 	return nil
 }
 
@@ -579,6 +656,7 @@ func cmdRun(args []string) error {
 	runJS := fs.Bool("js", false, "Run the JS/TS target")
 	runGo := fs.Bool("go", false, "Build & run the Go target")
 	runRust := fs.Bool("rust", false, "Build & run the Rust target")
+	appFlag := fs.String("app", "", "Run a specific monorepo app declared under [apps.<name>]")
 	binName := fs.String("bin", "", "Run an installed package binary from .nixpm/bin/<name>")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -592,12 +670,36 @@ func cmdRun(args []string) error {
 	if err != nil {
 		return err
 	}
+	passArgs := fs.Args()
+
+	// Multi-app monorepo mode ([apps.<name>])
+	if m.HasApps() || *appFlag != "" {
+		app, err := resolveSingleApp(m, dir, *appFlag, true)
+		if err != nil {
+			return err
+		}
+		shimDir := shim.AppShimDir(dir, app.Name)
+		if _, err := os.Stat(shimDir); err != nil {
+			return fmt.Errorf("app %q shims not assembled yet — run 'nixpm install --app %s' first", app.Name, app.Name)
+		}
+		appDir := dir
+		if app.Dir != "" && app.Dir != "." {
+			appDir = filepath.Join(dir, app.Dir)
+		}
+		if *binName != "" {
+			target := filepath.Join(shimDir, "bin", *binName)
+			if _, err := os.Stat(target); err != nil {
+				return fmt.Errorf("binary %q not found in app %q (.nixpm/apps/%s/bin/)", *binName, app.Name, app.Name)
+			}
+			return execPassthrough(appDir, shimDir, target, passArgs)
+		}
+		return runTarget(dir, appDir, shimDir, app.Name, app.Build, app, m, *runJS, *runGo, *runRust, passArgs)
+	}
+
 	nixpmDir := filepath.Join(dir, shim.NixpmDir)
 	if _, err := os.Stat(nixpmDir); err != nil {
 		return fmt.Errorf("shims not assembled yet — run 'nixpm install' first")
 	}
-
-	passArgs := fs.Args()
 
 	// Run a package CLI binary from .nixpm/bin/
 	if *binName != "" {
@@ -608,16 +710,32 @@ func cmdRun(args []string) error {
 		return execPassthrough(dir, nixpmDir, target, passArgs)
 	}
 
+	return runTarget(dir, dir, nixpmDir, m.Project.Name, m.Build, nil, m, *runJS, *runGo, *runRust, passArgs)
+}
+
+func runTarget(
+	projectDir, workDir, nixpmDir, defaultName string,
+	buildCfg manifest.BuildConfig,
+	app *manifest.AppConfig,
+	m *manifest.Manifest,
+	runJS, runGo, runRust bool,
+	passArgs []string,
+) error {
+	appLabel := ""
+	if app != nil {
+		appLabel = app.Name
+	}
+
 	// Infer single target if no ecosystem flag was given
-	if !*runJS && !*runGo && !*runRust {
+	if !runJS && !runGo && !runRust {
 		var configured []string
-		if m.Build.JS.Entry != "" {
+		if buildCfg.JS.Entry != "" {
 			configured = append(configured, "js")
 		}
-		if m.Build.Go.Entry != "" {
+		if buildCfg.Go.Entry != "" {
 			configured = append(configured, "go")
 		}
-		if m.Build.Rust.Entry != "" {
+		if buildCfg.Rust.Entry != "" {
 			configured = append(configured, "rust")
 		}
 		if len(configured) == 0 {
@@ -628,51 +746,67 @@ func cmdRun(args []string) error {
 		}
 		switch configured[0] {
 		case "js":
-			*runJS = true
+			runJS = true
 		case "go":
-			*runGo = true
+			runGo = true
 		case "rust":
-			*runRust = true
+			runRust = true
 		}
 	}
 
-	if *runJS {
-		entry := filepath.Join(dir, m.Build.JS.Entry)
-		if m.Build.JS.TypeScript {
-			if err := buildJS(dir, m); err != nil {
+	if runJS {
+		entry := filepath.Join(workDir, buildCfg.JS.Entry)
+		if buildCfg.JS.TypeScript {
+			if err := buildJSWith(workDir, nixpmDir, buildCfg.JS, appLabel); err != nil {
 				return err
 			}
-			outDir := m.Build.JS.OutDir
+			outDir := buildCfg.JS.OutDir
 			if outDir == "" {
 				outDir = "dist"
 			}
-			base := strings.TrimSuffix(filepath.Base(m.Build.JS.Entry), ".ts") + ".js"
-			entry = filepath.Join(dir, outDir, base)
+			base := strings.TrimSuffix(filepath.Base(buildCfg.JS.Entry), ".ts") + ".js"
+			entry = filepath.Join(workDir, outDir, base)
 		}
 		nodeBin := filepath.Join(nixpmDir, "bin", "node")
-		return execPassthrough(dir, nixpmDir, nodeBin, append([]string{entry}, passArgs...))
+		return execPassthrough(workDir, nixpmDir, nodeBin, append([]string{entry}, passArgs...))
 	}
 
-	if *runGo {
-		if err := buildGo(dir, m); err != nil {
+	if runGo {
+		gws, err := m.GoWorkspaceForApp(app)
+		if err != nil {
 			return err
 		}
-		outRel := m.Build.Go.Output
-		if outRel == "" {
-			outRel = filepath.Join("bin", m.Project.Name)
+		if err := buildGoWith(projectDir, workDir, nixpmDir, defaultName, buildCfg.Go, gws, appLabel); err != nil {
+			return err
 		}
-		return execPassthrough(dir, nixpmDir, filepath.Join(dir, outRel), passArgs)
+		outRel := buildCfg.Go.Output
+		if outRel == "" {
+			outRel = filepath.Join("bin", defaultName)
+		}
+		outPath := outRel
+		if !filepath.IsAbs(outPath) {
+			outPath = filepath.Join(workDir, outRel)
+		}
+		return execPassthrough(workDir, nixpmDir, outPath, passArgs)
 	}
 
-	if *runRust {
-		if err := buildRust(dir, m); err != nil {
+	if runRust {
+		rws, err := m.RustWorkspaceForApp(app)
+		if err != nil {
 			return err
 		}
-		outRel := m.Build.Rust.Output
-		if outRel == "" {
-			outRel = filepath.Join("bin", m.Project.Name)
+		if err := buildRustWith(projectDir, workDir, nixpmDir, defaultName, buildCfg.Rust, rws, appLabel); err != nil {
+			return err
 		}
-		return execPassthrough(dir, nixpmDir, filepath.Join(dir, outRel), passArgs)
+		outRel := buildCfg.Rust.Output
+		if outRel == "" {
+			outRel = filepath.Join("bin", defaultName)
+		}
+		outPath := outRel
+		if !filepath.IsAbs(outPath) {
+			outPath = filepath.Join(workDir, outRel)
+		}
+		return execPassthrough(workDir, nixpmDir, outPath, passArgs)
 	}
 
 	return nil

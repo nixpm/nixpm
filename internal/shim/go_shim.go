@@ -18,7 +18,7 @@ import (
 //   2. .nixpm/go/vendor/ (zero-copy symlinks into `/nix/store/.../src` + modules.txt)
 //      Allows offline `go vet` / `gopls` / IDE navigation without a Go module proxy.
 func assembleGo(ctx *Context, report *AssemblyReport) error {
-	goRoot := filepath.Join(ctx.ProjectDir, NixpmDir, "go")
+	goRoot := filepath.Join(ctx.shimRoot(), "go")
 	if err := os.MkdirAll(goRoot, 0o755); err != nil {
 		return err
 	}
@@ -108,7 +108,7 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 		return err
 	}
 	report.SymlinksCreated++
-	report.FilesGenerated = append(report.FilesGenerated, ".nixpm/go/importcfg.compile", ".nixpm/go/importcfg.link")
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/go/importcfg.compile", ctx.relShimPrefix()+"/go/importcfg.link")
 
 	// Assemble zero-copy offline vendor symlink tree in .nixpm/go/vendor/ for IDEs (gopls) & `go vet`
 	sort.Slice(goMods, func(i, j int) bool { return goMods[i].importPath < goMods[j].importPath })
@@ -144,7 +144,7 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 	if err := os.WriteFile(filepath.Join(vendorRoot, "modules.txt"), []byte(modulesTxt.String()), 0o644); err != nil {
 		return err
 	}
-	report.FilesGenerated = append(report.FilesGenerated, ".nixpm/go/vendor/modules.txt")
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/go/vendor/modules.txt")
 
 	return nil
 }

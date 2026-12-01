@@ -21,7 +21,7 @@ import (
 //   2. .nixpm/rust/rust-project.json — official rust-analyzer non-Cargo project file
 //      so editors have full code completion & jump-to-definition into `/nix/store/.../src`.
 func assembleRust(ctx *Context, report *AssemblyReport) error {
-	rustRoot := filepath.Join(ctx.ProjectDir, NixpmDir, "rust")
+	rustRoot := filepath.Join(ctx.shimRoot(), "rust")
 	if err := os.MkdirAll(rustRoot, 0o755); err != nil {
 		return err
 	}
@@ -107,13 +107,13 @@ func assembleRust(ctx *Context, report *AssemblyReport) error {
 	if err := os.WriteFile(argsPath, []byte(argsContent), 0o644); err != nil {
 		return err
 	}
-	report.FilesGenerated = append(report.FilesGenerated, ".nixpm/rust/rustc.args")
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/rust/rustc.args")
 
 	// Generate rust-project.json for rust-analyzer (zero Cargo.toml required!)
 	if err := writeRustProjectJSON(ctx, rustRoot); err != nil {
 		return err
 	}
-	report.FilesGenerated = append(report.FilesGenerated, ".nixpm/rust/rust-project.json")
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/rust/rust-project.json")
 
 	return nil
 }
@@ -194,8 +194,23 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 		}
 	}
 
-	// Add local [workspace.rust] crates so rust-analyzer indexes the entire monorepo!
-	wsIdx := make(map[string]int, len(ctx.Manifest.Workspace.Rust))
+	// Add ONLY the local [workspace.rust] crates relevant to this app (or all for root project)!
+	wsMembers, err := ctx.Manifest.RustWorkspaceForApp(ctx.App)
+	if err != nil {
+		return err
+	}
+	rustBuild := ctx.Manifest.Build.Rust
+	entryBaseDir := ctx.ProjectDir
+	defaultCrateName := ctx.Manifest.Project.Name
+	if ctx.App != nil {
+		rustBuild = ctx.App.Build.Rust
+		if ctx.App.Dir != "" && ctx.App.Dir != "." {
+			entryBaseDir = filepath.Join(ctx.ProjectDir, ctx.App.Dir)
+		}
+		defaultCrateName = ctx.App.Name
+	}
+
+	wsIdx := make(map[string]int, len(wsMembers))
 	var directExtDeps []raDep
 	for _, d := range ctx.Graph.Direct {
 		if d.Ecosystem != "rust" {
@@ -212,12 +227,12 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 			})
 		}
 	}
-	for _, ws := range ctx.Manifest.Workspace.Rust {
+	for _, ws := range wsMembers {
 		ident := strings.ReplaceAll(ws.Name, "-", "_")
 		wsIdx[ident] = len(crates)
 		ed := ws.Edition
 		if ed == "" {
-			ed = ctx.Manifest.Build.Rust.Edition
+			ed = rustBuild.Edition
 		}
 		if ed == "" {
 			ed = "2021"
@@ -244,7 +259,7 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 		}
 		crates = append(crates, c)
 	}
-	for _, ws := range ctx.Manifest.Workspace.Rust {
+	for _, ws := range wsMembers {
 		ident := strings.ReplaceAll(ws.Name, "-", "_")
 		i := wsIdx[ident]
 		for _, dep := range ws.Deps {
@@ -256,23 +271,23 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 	}
 
 	// Add local user crate if configured
-	if ctx.Manifest.Build.Rust.Entry != "" {
-		edition := ctx.Manifest.Build.Rust.Edition
+	if rustBuild.Entry != "" {
+		edition := rustBuild.Edition
 		if edition == "" {
 			edition = "2021"
 		}
-		name := ctx.Manifest.Build.Rust.CrateName
+		name := rustBuild.CrateName
 		if name == "" {
-			name = strings.ReplaceAll(ctx.Manifest.Project.Name, "-", "_")
+			name = strings.ReplaceAll(defaultCrateName, "-", "_")
 		}
 		userDeps := append([]raDep{}, directExtDeps...)
-		for _, ws := range ctx.Manifest.Workspace.Rust {
+		for _, ws := range wsMembers {
 			ident := strings.ReplaceAll(ws.Name, "-", "_")
 			userDeps = append(userDeps, raDep{Crate: wsIdx[ident], Name: ident})
 		}
 		crates = append(crates, raCrate{
 			DisplayName: name,
-			RootModule:  filepath.Join(ctx.ProjectDir, ctx.Manifest.Build.Rust.Entry),
+			RootModule:  filepath.Join(entryBaseDir, rustBuild.Entry),
 			Edition:     edition,
 			Deps:        userDeps,
 			Cfg:         []string{},

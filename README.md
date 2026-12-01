@@ -124,14 +124,39 @@ nixpm override rust/hexutil --path ./patches/hexutil
 nixpm override --remove rust/hexutil
 ```
 
-Monorepo workspaces work natively in `nixpm.toml` with zero `go.work` or `Cargo.toml`:
+Monorepo workspaces & multi-app scoping work natively in `nixpm.toml` with zero `go.work` or `Cargo.toml` — each app downloads, shims, and builds **only** its own dependencies, toolchain, and workspace subset:
 ```toml
 [workspace.go]
-"github.com/myorg/repo/public" = "public"
+"github.com/myorg/repo/public" = { path = "public", external = ["strutil"] }
 
 [workspace.rust]
-my_core = "crates/core"
-my_cli  = { path = "crates/cli", deps = ["my_core"], features = ["color"] }
+my_core = { path = "crates/core", external = ["hexutil"] }
+
+[apps.web]
+dir = "apps/web"
+entry = "src/index.ts"
+typescript = true
+[apps.web.deps.js]
+logfmt = "*"
+
+[apps.api]
+dir = "services/api"
+module = "github.com/myorg/repo/api"
+entry = "cmd/api"
+workspace = ["github.com/myorg/repo/public"]
+[apps.api.deps.go]
+jsonfmt = "*"
+```
+```bash
+# Install & build ONLY `web` (skips Go/Rust toolchains & other apps completely!)
+nixpm install --app web && nixpm build --app web
+
+# Or cd into an app directory — nixpm auto-detects the app!
+cd services/api && nixpm install && nixpm run
+
+# CI job using the committed root nixpm.lock: pulls ONLY `web`'s locked store paths!
+nixpm install --frozen --offline --app web --cache file:///srv/nixpm-cache
+nixpm apps
 ```
 
 ---

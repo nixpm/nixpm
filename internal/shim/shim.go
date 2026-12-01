@@ -28,6 +28,37 @@ type Context struct {
 	Graph      *nix.ResolvedGraph
 	// Optional map of package $out storePath -> realized $src output storePath (populated by `nixpm install --with-src`)
 	SrcPaths map[string]string
+	// Optional multi-app monorepo scoping: when App != nil, shims are assembled in
+	// isolation under .nixpm/apps/<App.Name>/ without wiping other apps!
+	App *manifest.AppConfig
+	// Optional subset of active ecosystems to assemble (defaults to all active in Manifest/Graph)
+	ActiveEcosystems []string
+}
+
+// AppShimDir returns the isolated shim directory for an app inside .nixpm/apps/<name>.
+func AppShimDir(projectDir, appName string) string {
+	return filepath.Join(projectDir, NixpmDir, "apps", appName)
+}
+
+func (c *Context) shimRoot() string {
+	if c.App != nil {
+		return AppShimDir(c.ProjectDir, c.App.Name)
+	}
+	return filepath.Join(c.ProjectDir, NixpmDir)
+}
+
+func (c *Context) relShimPrefix() string {
+	if c.App != nil {
+		return filepath.ToSlash(filepath.Join(NixpmDir, "apps", c.App.Name))
+	}
+	return NixpmDir
+}
+
+func (c *Context) nodeModulesLinkDir() string {
+	if c.App != nil && c.App.Dir != "" && c.App.Dir != "." {
+		return filepath.Join(c.ProjectDir, c.App.Dir)
+	}
+	return c.ProjectDir
 }
 
 // resolvePkgSrcDir returns the canonical source directory for a package if realized
@@ -48,9 +79,10 @@ func (c *Context) resolvePkgSrcDir(storePath string) string {
 }
 
 // AssembleAll runs the universal shared setup (.nixpm/bin, .nixpm/env.sh, store links)
-// plus the minimal ecosystem shim for every active ecosystem in the project.
+// plus the minimal ecosystem shim for every active ecosystem in the project (or isolated
+// under .nixpm/apps/<name>/ when ctx.App != nil).
 func AssembleAll(ctx *Context) (*AssemblyReport, error) {
-	nixpmRoot := filepath.Join(ctx.ProjectDir, NixpmDir)
+	nixpmRoot := ctx.shimRoot()
 	if err := os.RemoveAll(nixpmRoot); err != nil {
 		return nil, fmt.Errorf("cleaning %s: %w", nixpmRoot, err)
 	}
@@ -61,11 +93,18 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 		return nil, err
 	}
 
+	// Also maintain shared top-level .nixpm/store & .nixpm/bin non-destructively when assembling an app
+	topNixpmRoot := filepath.Join(ctx.ProjectDir, NixpmDir)
+	if ctx.App != nil {
+		_ = os.MkdirAll(filepath.Join(topNixpmRoot, "bin"), 0o755)
+		_ = os.MkdirAll(filepath.Join(topNixpmRoot, "store"), 0o755)
+	}
+
 	report := &AssemblyReport{
 		StorePathsUsed: len(ctx.Graph.Ordered),
 	}
 
-	// 1. Symlink every resolved package store path into .nixpm/store/ (zero-copy inspection + GC visibility)
+	// 1. Symlink every resolved package store path into <shimRoot>/store/ (zero-copy inspection + GC visibility)
 	for _, pkg := range ctx.Graph.Ordered {
 		safeName := strings.NewReplacer("/", "__", "@", "_").Replace(pkg.Name)
 		linkName := fmt.Sprintf("%s-%s-%s", pkg.Ecosystem, safeName, pkg.Version)
@@ -74,16 +113,30 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 			return nil, fmt.Errorf("symlinking store path %s: %w", pkg.StorePath, err)
 		}
 		report.SymlinksCreated++
+		if ctx.App != nil {
+			sharedTarget := filepath.Join(topNixpmRoot, "store", linkName)
+			_ = os.Remove(sharedTarget)
+			_ = os.Symlink(pkg.StorePath, sharedTarget)
+		}
 	}
 
-	// 2. Link pinned toolchain binaries into .nixpm/bin/ so every compiler matches the binary cache ABI!
-	tcBins := map[string]string{
-		"node":             ctx.Lockfile.Toolchains.NodeJS,
-		"tsc":              ctx.Lockfile.Toolchains.TypeScript,
-		"go":               ctx.Lockfile.Toolchains.Go,
-		"nixpm-go-compile": ctx.Lockfile.Toolchains.GoCompile,
-		"rustc":            ctx.Lockfile.Toolchains.Rustc,
-		"cc":               ctx.Lockfile.Toolchains.LinkerCC,
+	hasJS := hasEcosystem(ctx, "js")
+	hasGo := hasEcosystem(ctx, "go")
+	hasRust := hasEcosystem(ctx, "rust")
+
+	// 2. Link ONLY this scope's required pinned toolchain binaries into <shimRoot>/bin/
+	tcBins := map[string]string{}
+	if hasJS {
+		tcBins["node"] = ctx.Lockfile.Toolchains.NodeJS
+		tcBins["tsc"] = ctx.Lockfile.Toolchains.TypeScript
+	}
+	if hasGo {
+		tcBins["go"] = ctx.Lockfile.Toolchains.Go
+		tcBins["nixpm-go-compile"] = ctx.Lockfile.Toolchains.GoCompile
+	}
+	if hasRust {
+		tcBins["rustc"] = ctx.Lockfile.Toolchains.Rustc
+		tcBins["cc"] = ctx.Lockfile.Toolchains.LinkerCC
 	}
 	for name, binPath := range tcBins {
 		if binPath == "" {
@@ -97,9 +150,14 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 			return nil, fmt.Errorf("linking toolchain bin %s: %w", name, err)
 		}
 		report.SymlinksCreated++
+		if ctx.App != nil {
+			sharedDst := filepath.Join(topNixpmRoot, "bin", name)
+			_ = os.Remove(sharedDst)
+			_ = os.Symlink(binPath, sharedDst)
+		}
 	}
 
-	// 3. Link binaries exposed by direct dependencies into .nixpm/bin/
+	// 3. Link binaries exposed by direct dependencies into <shimRoot>/bin/
 	for _, d := range ctx.Graph.Direct {
 		for binName, relPath := range d.Manifest.Artifacts.Binaries {
 			src := filepath.Join(d.Manifest.StorePath, relPath)
@@ -115,10 +173,6 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 	sort.Strings(report.BinariesLinked)
 
 	// 4. Assemble minimal ecosystem-specific shims
-	hasJS := hasEcosystem(ctx, "js")
-	hasGo := hasEcosystem(ctx, "go")
-	hasRust := hasEcosystem(ctx, "rust")
-
 	if hasJS {
 		if err := assembleJS(ctx, report); err != nil {
 			return nil, fmt.Errorf("js shim: %w", err)
@@ -138,16 +192,32 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 		report.Ecosystems = append(report.Ecosystems, "rust")
 	}
 
-	// 5. Write sourceable shell env script (.nixpm/env.sh)
+	// 5. Write sourceable shell env script (<shimRoot>/env.sh)
 	if err := writeEnvScript(ctx, nixpmRoot, hasJS, hasGo, hasRust); err != nil {
 		return nil, err
 	}
-	report.FilesGenerated = append(report.FilesGenerated, ".nixpm/env.sh")
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/env.sh")
 
 	return report, nil
 }
 
 func hasEcosystem(ctx *Context, eco string) bool {
+	if len(ctx.ActiveEcosystems) > 0 {
+		for _, a := range ctx.ActiveEcosystems {
+			if a == eco {
+				return true
+			}
+		}
+		return false
+	}
+	if ctx.App != nil {
+		for _, a := range ctx.Manifest.ActiveEcosystemsForApp(ctx.App) {
+			if a == eco {
+				return true
+			}
+		}
+		return false
+	}
 	for _, d := range ctx.Graph.Direct {
 		if d.Ecosystem == eco {
 			return true
@@ -165,6 +235,9 @@ func writeEnvScript(ctx *Context, nixpmRoot string, hasJS, hasGo, hasRust bool) 
 	var b strings.Builder
 	b.WriteString("# Generated by nixpm — source this file to use pinned toolchains and assembled shims\n")
 	fmt.Fprintf(&b, "export NIXPM_ROOT=%q\n", nixpmRoot)
+	if ctx.App != nil {
+		fmt.Fprintf(&b, "export NIXPM_APP=%q\n", ctx.App.Name)
+	}
 	fmt.Fprintf(&b, "export PATH=%q:\"$PATH\"\n", filepath.Join(nixpmRoot, "bin"))
 	if hasJS {
 		fmt.Fprintf(&b, "export NIXPM_NODE_MODULES=%q\n", filepath.Join(nixpmRoot, "js", "node_modules"))

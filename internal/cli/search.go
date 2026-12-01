@@ -146,6 +146,11 @@ func cmdInfo(args []string) error {
 }
 
 func cmdGraph(args []string) error {
+	fs := flag.NewFlagSet("graph", flag.ContinueOnError)
+	appFlag := fs.String("app", "", "Display dependency graph for specific monorepo app(s), comma-separated")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
 	dir, err := findProjectDir()
 	if err != nil {
 		return err
@@ -162,6 +167,39 @@ func cmdGraph(args []string) error {
 	byID := make(map[string]manifest.LockedPackage)
 	for _, p := range lf.Packages {
 		byID[p.ID] = p
+	}
+
+	// Per-app graph view when [apps.*] is present
+	if m.HasApps() && len(lf.Apps) > 0 {
+		targetApps, _, err := resolveTargetApps(m, dir, *appFlag, false)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("%s@%s (monorepo DAG — %s)\n", m.Project.Name, m.Project.Version, lf.System)
+		for _, app := range targetApps {
+			la, ok := lf.Apps[app.Name]
+			if !ok {
+				fmt.Printf("├── [app: %s] (not installed/locked yet)\n", app.Name)
+				continue
+			}
+			fmt.Printf("├── [app: %s] (%s, dir=%s, %d pkgs)\n", app.Name, strings.Join(la.Ecosystems, ","), app.Dir, len(la.PackageIDs))
+			for i, d := range la.Directs {
+				branch := "├── "
+				childPrefix := "│   │   "
+				if i == len(la.Directs)-1 {
+					branch = "└── "
+					childPrefix = "│       "
+				}
+				p := byID[d.ID]
+				aliasNote := ""
+				if d.Alias != "" {
+					aliasNote = fmt.Sprintf(" (as %s)", d.Alias)
+				}
+				fmt.Printf("│   %s%s%s%s -> %s\n", branch, p.ID, aliasNote, provenanceTag(p), shortStorePath(p.StorePath))
+				printSubDeps(byID, p.Deps, childPrefix)
+			}
+		}
+		return nil
 	}
 
 	fmt.Printf("%s@%s (universal nixpm DAG — %s)\n", m.Project.Name, m.Project.Version, lf.System)
