@@ -1,0 +1,3 @@
+{
+  "twox-hash": ["2.1.5","crate:twox-hash@2.1.5","sha256-d93REdKAQlxSkdMvhMLU3kJJFvnunI3nvnwhbSfZE+c=",1791125988,["rand"],{"build":false,"desc":"A Rust implementation of the XXHash and XXH3 algorithms","features":["alloc","default","random","std","xxhash32","xxhash3_128","xxhash3_64","xxhash64"],"license":"MIT"}]
+}

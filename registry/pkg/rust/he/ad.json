@@ -1,0 +1,3 @@
+{
+  "headers-core": ["0.3.0","crate:headers-core@0.3.0","sha256-0Hql7ikBHYl3PyTQXuxSsTDbF1Wyfgh+xHROgoKvvh4=",1700853185,["http"],{"desc":"typed HTTP headers core trait","edition":"2015","license":"MIT"}]
+}

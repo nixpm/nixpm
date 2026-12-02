@@ -1,3 +1,4 @@
 {
+  "utf-8": ["0.7.6","crate:utf-8@0.7.6","sha256-bEFi6KMV+n3RWRe4Y9Eu3Q2wZtPYrL+ga2LH2zPZQrY=",1618584934,[],{"crate":"utf8","desc":"Incremental, zero-copy UTF-8 decoding with error handling","edition":"2015","license":"MIT OR Apache-2.0"}],
   "utf_types": ["1.0.0","crate:utf_types@1.0.0","sha256-6zEiIr2b2oc8DmCPtUj7X/bauEI5Cq/NuV6FtrEP3Ok=",1793299303,[],{"build":false,"desc":"Types for UTF-8 and UTF-16 code units and code unit sequences","license":"Apache-2.0 OR MIT"}]
 }

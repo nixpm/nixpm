@@ -1,0 +1,3 @@
+{
+  "relative-path": ["2.0.3","crate:relative-path@2.0.3","sha256-SAJkUk2uB/rysPpPe2/WcBPiG6OSMlCojMYAfRwEu48=",1792597889,[],{"build":false,"desc":"Portable, relative paths for Rust.","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+}

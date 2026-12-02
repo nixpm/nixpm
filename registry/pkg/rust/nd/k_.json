@@ -1,0 +1,3 @@
+{
+  "ndk-context": ["0.1.1","crate:ndk-context@0.1.1","sha256-LEtLj6K+GtsCnvRLXst03J4wVyVZAdNVMmp4j0rUZTg=",1650379207,[],{"desc":"Handles for accessing Android APIs","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "varint-rs": ["2.2.1","crate:varint-rs@2.2.1","sha256-4CpFbvG9MnbjlzqvyP5FnLvLon7y49LQTmRfegZQ/zI=",1780603385,[],{"build":false,"desc":"A small, zero dependency varint implementation in Rust.","edition":"2018","features":["default","signed","std"],"license":"0BSD"}]
+}

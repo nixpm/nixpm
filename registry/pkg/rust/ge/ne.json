@@ -1,0 +1,3 @@
+{
+  "generic-array@0.14": ["0.14.9","crate:generic-array@0.14.9","sha256-Jh3uVY7aw9Kvj5mWqG4fXYX0uO4nxsxiiRH4DA7kBoE=",1760364094,["typenum"],{"buildDeps":["version_check"],"desc":"Generic types implementing functionality of arrays","edition":"2015","license":"MIT"}]
+}

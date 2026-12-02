@@ -1,3 +1,4 @@
 {
-  "foldhash": ["0.2.0","crate:foldhash@0.2.0","sha256-YonVWSqqb8kkS+dyldw3r7tVltu1FqqlL9RAL+jyGoE=",1755976441,[],{"build":false,"desc":"A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.","features":["default","std"],"license":"Zlib"}]
+  "foldhash": ["0.2.0","crate:foldhash@0.2.0","sha256-YonVWSqqb8kkS+dyldw3r7tVltu1FqqlL9RAL+jyGoE=",1755976441,[],{"build":false,"desc":"A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.","features":["default","std"],"license":"Zlib"}],
+  "foldhash@0.1": ["0.1.5","crate:foldhash@0.1.5","sha256-YeUwrWYpIzQrO1ImmpWyKj9VZU925YwAmgm0JFdRPls=",1742069419,[],{"build":false,"desc":"A fast, non-cryptographic, minimally DoS-resistant hashing algorithm.","features":["default","std"],"license":"Zlib"}]
 }

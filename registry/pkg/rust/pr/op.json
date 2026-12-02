@@ -1,0 +1,3 @@
+{
+  "proptest": ["1.12.0","crate:proptest@1.12.0","sha256-S8ZLqDxgbmegBKexuldFXfsfoSUgGDd223jcuCQfPkE=",1791656285,["bit-set","bit-vec","bitflags","chacha20","core_detect","num-traits","rand","rand_xorshift","regex-syntax","rusty-fork","tempfile","unarray"],{"build":false,"desc":"Hypothesis-like property-based testing and shrinking.","features":["bit-set","default","fork","regex-syntax","rusty-fork","std","tempfile","timeout"],"license":"MIT OR Apache-2.0"}]
+}

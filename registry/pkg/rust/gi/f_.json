@@ -1,0 +1,4 @@
+{
+  "gif": ["0.12.0","crate:gif@0.12.0","sha256-jLYxEfR2jI6GMKPnBAPjKGOvulCGh9kOUA6vMgSBlOQ=",1668703990,["color_quant","weezl"],{"desc":"GIF de- and encoder","edition":"2018","features":["color_quant","default","raii_no_panic","std"],"license":"MIT/Apache-2.0"}],
+  "gif@0.14": ["0.14.2","crate:gif@0.14.2","sha256-nbTDzyxFZrK0rLnrRcXteyIWp261v+0MHFuEFn1tIgQ=",1775761207,["color_quant","weezl"],{"build":false,"desc":"GIF de- and encoder","features":["color_quant","default","raii_no_panic","std"],"license":"MIT OR Apache-2.0"}]
+}

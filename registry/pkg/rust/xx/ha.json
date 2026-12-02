@@ -1,0 +1,3 @@
+{
+  "xxhash-rust": ["0.8.21","crate:xxhash-rust@0.8.21","sha256-90MOMft5T+tCfIgHVFuuNHjk19ATI7BU94P476vWK1A=",1794749931,[],{"build":false,"desc":"Implementation of xxhash","edition":"2018","license":"BSL-1.0"}]
+}

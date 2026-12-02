@@ -1,0 +1,3 @@
+{
+  "no_std_io2": ["0.9.4","crate:no_std_io2@0.9.4","sha256-kBrQaBd23i8zhgHHzQCB88FR6j4IqXXoT+fiRjoy04M=",1777949454,["memchr"],{"build":false,"desc":"The bare essentials of std::io for use in no_std. Alloc support is optional.","features":["default"],"license":"Apache-2.0 OR MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "konst": ["0.2.20","crate:konst@0.2.20","sha256-goJ5siPnAxeqKdd7/5DA7VkazK57c/h2bloKsZd49PI=",1776304559,["konst_macro_rules","konst_proc_macros"],{"build":false,"desc":"Const equivalents of std functions, compile-time comparison, and parsing","edition":"2018","features":["cmp","default","konst_proc_macros","parsing","parsing_no_proc"],"license":"Zlib"}],
+  "konst_macro_rules": ["0.2.19","crate:konst_macro_rules@0.2.19","sha256-pFN/bKJdKgBSsPShLffWHswEWUOzoG5jD5R3cyHwjFg=",1665297237,[],{"desc":"Implementation detail of the konst crate","edition":"2018","license":"Zlib"}],
+  "konst_proc_macros": ["0.2.11","crate:konst_proc_macros@0.2.11","sha256-1ON8IWiOoQcw3ao7KyPu2yY3e31jlWLhrWwJpHJEQaY=",1631399793,[],{"desc":"Implementation detail of the `konst` crate","edition":"2018","license":"Zlib","type":"proc-macro"}]
+}

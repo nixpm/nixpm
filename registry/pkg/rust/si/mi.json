@@ -1,0 +1,4 @@
+{
+  "similar": ["3.2.1","crate:similar@3.2.1","sha256-BMHBreAwv8R/kM4OohWt6rxtIjwRzBNqzr9MAgrrvk8=",1792835874,[],{"build":false,"desc":"A diff library for Rust","edition":"2024","features":["default","std","text"],"license":"Apache-2.0"}],
+  "similar@2": ["2.7.0","crate:similar@2.7.0","sha256-rGG0n07GplXEu4WuwbdVJu8yaD2ccSXrNS6S/CFogRI=",1737297551,[],{"build":false,"desc":"A diff library for Rust","edition":"2018","features":["default","text"],"license":"Apache-2.0"}]
+}

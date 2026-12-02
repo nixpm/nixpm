@@ -1,3 +1,4 @@
 {
-  "zlib-ffi": ["1.0.0","local:rust/zlib-ffi","",0,[],{"desc":"Rust FFI wrapper over native C zlib (declared purely in JSON shard)","libs":["z"],"license":"MIT","native":["zlib"]}]
+  "zlib-ffi": ["1.0.0","local:rust/zlib-ffi","",0,[],{"desc":"Rust FFI wrapper over native C zlib (declared purely in JSON shard)","libs":["z"],"license":"MIT","native":["zlib"]}],
+  "zlib-rs": ["0.6.9","crate:zlib-rs@0.6.9","sha256-qzErc3UkmHsolEfRTEaBGkFAG0aqbLteWGnyGRVZgdE=",1795515662,[],{"build":false,"desc":"A memory-safe zlib implementation written in rust","features":["c-allocator","default","rust-allocator","std"],"license":"Zlib"}]
 }

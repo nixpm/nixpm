@@ -1,0 +1,4 @@
+{
+  "profiling": ["1.0.18","crate:profiling@1.0.18","sha256-2nd6lf9pVQQIWOhJ5j9Bd3/oBUqEtmKzFvXpTPj04N4=",1777865595,["profiling-procmacros"],{"build":false,"desc":"This crate provides a very thin abstraction over other profiler crates.","edition":"2018","features":["default","procmacros","profiling-procmacros"],"license":"MIT OR Apache-2.0"}],
+  "profiling-procmacros": ["1.0.18","crate:profiling-procmacros@1.0.18","sha256-POWNBrHANkdZ9ZGLy94ezutHosqBqmG5XwN5d/ke+eM=",1777865586,["quote",["syn@2","syn"]],{"build":false,"desc":"This crate provides a very thin abstraction over other profiler crates.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

@@ -1,0 +1,5 @@
+{
+  "test-log": ["0.2.21","crate:test-log@0.2.21","sha256-ZSSuhyjnJAvcvDOWA3uAmmKL6U1xrNk7OEDz9+SU6j8=",1780180866,["env_logger","test-log-macros"],{"build":false,"desc":"A replacement of the #[test] attribute that initializes logging and/or tracing infrastructure before running tests.","features":["color","default","log"],"license":"Apache-2.0 OR MIT"}],
+  "test-log-core": ["0.2.21","crate:test-log-core@0.2.21","sha256-8JRdlPMIZ7a9Q95ffoMmTIauveDQ/YWUCcYrmf6TWHE=",1780180863,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Core logic for the test-log procedural macro.","features":["default","log"],"license":"Apache-2.0 OR MIT"}],
+  "test-log-macros": ["0.2.21","crate:test-log-macros@0.2.21","sha256-13x/PJnu8HCydIzpjT+/16cxTIRtN23Lb0axztGcq1c=",1780180865,[["syn@2","syn"],"test-log-core"],{"build":false,"desc":"Supporting procedural macro crate for test-log.","features":["default","log"],"license":"Apache-2.0 OR MIT","type":"proc-macro"}]
+}

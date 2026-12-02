@@ -1,0 +1,3 @@
+{
+  "cbindgen": ["0.29.4","crate:cbindgen@0.29.4","sha256-kQcykBXFg1DFSf1NMZtg+RNYWmMIuWBleAYxAvG5lP4=",1781031780,["clap","heck","indexmap","log","proc-macro2","quote","serde","serde_json",["syn@2","syn"],"tempfile","toml"],{"desc":"A tool for generating C bindings to Rust code.","features":["clap","default"],"license":"MPL-2.0"}]
+}

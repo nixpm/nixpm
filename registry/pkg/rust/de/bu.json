@@ -1,0 +1,3 @@
+{
+  "debugid": ["0.8.0","crate:debugid@0.8.0","sha256-P5SZm6DWjnjBHPTGGKnC52+BkP9NxkR6/Zo/uCv3wJU=",1650970987,["uuid"],{"desc":"Common reusable types for implementing the sentry.io protocol.","edition":"2018","license":"Apache-2.0"}]
+}

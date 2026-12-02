@@ -1,0 +1,3 @@
+{
+  "ciborium-io": ["0.2.2","crate:ciborium-io@0.2.2","sha256-n9Ge1C2SkXAHKMw8bKmfxHzteGNwy47pTbjGlXfbUTA=",1706065356,[],{"desc":"Simplified Read/Write traits for no_std usage","license":"Apache-2.0"}]
+}

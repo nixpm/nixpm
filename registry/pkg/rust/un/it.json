@@ -1,0 +1,3 @@
+{
+  "unit-prefix": ["0.5.2","crate:unit-prefix@0.5.2","sha256-rjeZhaxQUZuqJu+Khg2LFFe0FDm/r31bCIPHkeju9BE=",1763336767,[],{"build":false,"desc":"Format numbers with metric and binary unit prefixes","edition":"2018","features":["default","std"],"license":"MIT"}]
+}

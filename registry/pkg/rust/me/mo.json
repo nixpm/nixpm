@@ -1,0 +1,3 @@
+{
+  "memoffset": ["0.9.1","crate:memoffset@0.9.1","sha256-/5eTGh6ascAzNMo+VFCgGja8NNE6zFd/aZuFruMxjA4=",1711483111,[],{"buildDeps":["autocfg"],"desc":"offset_of functionality for Rust structs.","edition":"2015","features":["default"],"license":"MIT"}]
+}

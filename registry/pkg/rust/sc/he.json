@@ -1,0 +1,4 @@
+{
+  "schemars": ["1.2.3","crate:schemars@1.2.3","sha256-qNy0kJuczby+80Q92sbcgthfMpnLoKc79g9DOsgcXdU=",1791837007,["dyn-clone","ref-cast","schemars_derive","serde","serde_json"],{"build":false,"desc":"Generate JSON Schemas from Rust code","features":["default","derive","schemars_derive","std"],"license":"MIT"}],
+  "schemars_derive": ["1.2.3","crate:schemars_derive@1.2.3","sha256-0+UgzKgLK2WZNGimiH8BSltZuPqGh0/B+P6Y/NH6iMc=",1791837004,["proc-macro2","quote","serde_derive_internals","syn"],{"build":false,"desc":"Macros for #[derive(JsonSchema)], for use with schemars","license":"MIT","type":"proc-macro"}]
+}

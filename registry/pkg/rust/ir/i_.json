@@ -1,0 +1,3 @@
+{
+  "iri-string": ["0.7.15","crate:iri-string@0.7.15","sha256-Hc1VugBBP8PgaI+nCe3TRsvrFGY1qHUlpssWmE5d18k=",1795311305,[],{"build":false,"desc":"IRI as string types","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+}

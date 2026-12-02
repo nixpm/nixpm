@@ -1,0 +1,4 @@
+{
+  "protobuf": ["3.7.2","crate:protobuf@3.7.2","sha256-k0vEl3mxbZCQInpYtDtvdE5CuCmWMhf20Go1X33sHqE=",1741615623,["once_cell","protobuf-support",["thiserror@1","thiserror"]],{"desc":"Rust implementation of Google protocol buffers","features":["default"],"license":"MIT"}],
+  "protobuf-support": ["3.7.2","crate:protobuf-support@3.7.2","sha256-OVy3h/zzxD0UmgEZPokbtDUQglBkhOV0vPyoPii1RQg=",1741615611,[["thiserror@1","thiserror"]],{"desc":"Code supporting protobuf implementation. None of code in this crate is public API.","license":"MIT"}]
+}

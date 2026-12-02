@@ -1,0 +1,3 @@
+{
+  "safe_arch": ["1.2.0","crate:safe_arch@1.2.0","sha256-WqorIq+ftiNL+YFuxeXAyrEWyFmTcF/b1QjLaX5RU6o=",1786731879,[],{"build":false,"desc":"Crate that exposes `core::arch` safely via `#[cfg()]`.","edition":"2024","features":["default"],"license":"Zlib OR Apache-2.0 OR MIT"}]
+}

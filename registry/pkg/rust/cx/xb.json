@@ -1,0 +1,4 @@
+{
+  "cxxbridge-flags": ["1.0.205","crate:cxxbridge-flags@1.0.205","sha256-Wi9aKk9TDZVmxF6u03zCjB15Eb0PsKuQSusbwYHV40U=",1791680188,[],{"build":false,"desc":"Compiler configuration of the `cxx` crate (implementation detail)","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "cxxbridge-macro": ["1.0.205","crate:cxxbridge-macro@1.0.205","sha256-zJ2oPlkHziIzZCT9/47MQYI47U6tW8HNW/liwRrbaOw=",1791680194,["indexmap","proc-macro2","quote","syn"],{"build":false,"desc":"Implementation detail of the `cxx` crate.","edition":"2024","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

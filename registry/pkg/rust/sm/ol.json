@@ -1,0 +1,3 @@
+{
+  "smol_str": ["0.3.7","crate:smol_str@0.3.7","sha256-rfadYcaQwTgNwEsbDGgqvXqUoXdLYV9kCjBuh6FFuDk=",1792506711,[],{"build":false,"desc":"small-string optimized string type with O(1) clone","edition":"2024","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

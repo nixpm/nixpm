@@ -1,3 +1,6 @@
 {
-  "itertools": ["0.15.0","crate:itertools@0.15.0","sha256-fc5grlWjQidY/GpZKRtHNeBTUvRU0U4cGhmUJlvVbDQ=",1781622568,["either"],{"build":false,"desc":"Extra iterator adaptors, iterator methods, free functions, and macros.","edition":"2018","features":["default","use_alloc","use_std"],"license":"MIT OR Apache-2.0"}]
+  "itertools": ["0.15.0","crate:itertools@0.15.0","sha256-fc5grlWjQidY/GpZKRtHNeBTUvRU0U4cGhmUJlvVbDQ=",1781622568,["either"],{"build":false,"desc":"Extra iterator adaptors, iterator methods, free functions, and macros.","edition":"2018","features":["default","use_alloc","use_std"],"license":"MIT OR Apache-2.0"}],
+  "itertools@0.10": ["0.10.5","crate:itertools@0.10.5","sha256-LiyeBY7IT+COkZsn7bcwB6N61JhA2HJ9bIFe3jN6Opk=",1663684359,["either"],{"desc":"Extra iterator adaptors, iterator methods, free functions, and macros.","edition":"2018","features":["default","use_alloc","use_std"],"license":"MIT/Apache-2.0"}],
+  "itertools@0.13": ["0.13.0","crate:itertools@0.13.0","sha256-AKwrVDuoXi+2J/hy7PYOLob6+V2Z4tSL96xHUv45+1E=",1715873852,["either"],{"desc":"Extra iterator adaptors, iterator methods, free functions, and macros.","edition":"2018","features":["default","use_alloc","use_std"],"license":"MIT OR Apache-2.0"}],
+  "itertools@0.14": ["0.14.0","crate:itertools@0.14.0","sha256-L26Ekkhr/dxmYumdiGlnRKkAJfh0M59CovpmD1vXnQ4=",1735648326,["either"],{"build":false,"desc":"Extra iterator adaptors, iterator methods, free functions, and macros.","edition":"2018","features":["default","use_alloc","use_std"],"license":"MIT OR Apache-2.0"}]
 }

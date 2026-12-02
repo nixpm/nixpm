@@ -1,0 +1,3 @@
+{
+  "snap": ["1.1.2","crate:snap@1.1.2","sha256-JRNwYI91zQS3gThb7Udh/QRtw4+XjbEVbqR3SNliROE=",1784115642,[],{"desc":"A pure Rust implementation of the Snappy compression algorithm. Includes streaming compression and decompression.","edition":"2018","license":"BSD-3-Clause"}]
+}

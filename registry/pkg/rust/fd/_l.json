@@ -1,0 +1,3 @@
+{
+  "fd-lock": ["4.0.4","crate:fd-lock@4.0.4","sha256-6GC/WdlVIm0dAMtiJ0QxIxuXiahXts3udscA6PYF0Bc=",1741622023,["cfg-if","rustix"],{"build":false,"desc":"Advisory cross-platform lock on a file using a file descriptor to it.","license":"MIT OR Apache-2.0"}]
+}

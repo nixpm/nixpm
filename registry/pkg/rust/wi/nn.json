@@ -1,3 +1,4 @@
 {
-  "winnow": ["0.7.15","crate:winnow@0.7.15","sha256-fjmaraDrhJ7/41zMmmeov67jGWJUf2b7NHv5JyUgN18=",1772737242,[],{"build":false,"desc":"A byte-oriented, zero-copy, parser combinators library","features":["alloc","default","std"],"license":"MIT"}]
+  "winnow": ["0.7.15","crate:winnow@0.7.15","sha256-fjmaraDrhJ7/41zMmmeov67jGWJUf2b7NHv5JyUgN18=",1772737242,[],{"build":false,"desc":"A byte-oriented, zero-copy, parser combinators library","features":["alloc","default","std"],"license":"MIT"}],
+  "winnow@1": ["1.0.5","crate:winnow@1.0.5","sha256-Feu+zUYPcQm/UPTGlzyUzZvpJUboeKYYSU/0ETrOn88=",1793841521,[],{"build":false,"desc":"A byte-oriented, zero-copy, parser combinators library","features":["alloc","ascii","binary","default","parser","std"],"license":"MIT"}]
 }

@@ -1,0 +1,4 @@
+{
+  "ark-ff-asm": ["0.6.0","crate:ark-ff-asm@0.6.0","sha256-8lRSdJn2wlUbJGYw4LKvlQQ7ly8Pk9q48Ik+5PrQDSU=",1777231661,["quote",["syn@2","syn"]],{"build":false,"desc":"A library for generating x86-64 assembly for finite field multiplication","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "ark-ff-macros": ["0.6.0","crate:ark-ff-macros@0.6.0","sha256-wBWK/yNi8qlH/C5jN6Bnqa4s6HpVPXp8xwJEVogIk/g=",1777231678,[["num-bigint@0.4","num_bigint"],"num-traits","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"A library for generating x86-64 assembly for finite field multiplication","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

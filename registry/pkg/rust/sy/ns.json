@@ -1,0 +1,4 @@
+{
+  "synstructure": ["0.14.0","crate:synstructure@0.14.0","sha256-1NErVX9RFoRibn9ORZ4naabZc2KR5AYeiiW68+Gr6Ew=",1785440584,["proc-macro2","quote","syn"],{"build":false,"desc":"Helper methods and macros for custom derives","edition":"2018","features":["default","proc-macro"],"license":"MIT"}],
+  "synstructure@0.13": ["0.13.2","crate:synstructure@0.13.2","sha256-dSVw2Zg/5T9X6eA+YN0ErRCeDayDBz9OkZXl5C6QGjs=",1746031066,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Helper methods and macros for custom derives","edition":"2018","features":["default","proc-macro"],"license":"MIT"}]
+}

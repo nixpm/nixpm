@@ -1,3 +1,4 @@
 {
-  "subtle": ["2.6.1","crate:subtle@2.6.1","sha256-XYfBfa+RQxNkl+Clpr1j9/F9LwH0j594iphbdbZy6jk=",1719249924,[],{"build":false,"desc":"Pure-Rust traits and utilities for constant-time cryptographic implementations.","edition":"2018","features":["default","i128","std"],"license":"BSD-3-Clause"}]
+  "subtle": ["2.6.1","crate:subtle@2.6.1","sha256-XYfBfa+RQxNkl+Clpr1j9/F9LwH0j594iphbdbZy6jk=",1719249924,[],{"build":false,"desc":"Pure-Rust traits and utilities for constant-time cryptographic implementations.","edition":"2018","features":["default","i128","std"],"license":"BSD-3-Clause"}],
+  "subtle@2": ["2.4.1","crate:subtle@2.4.1","sha256-/SOIlvC2UDxJbsDMqFN/8rIGJOXChVULpfqmgqXFf0s=",1626152841,[],{"desc":"Pure-Rust traits and utilities for constant-time cryptographic implementations.","edition":"2015","features":["default","i128","std"],"license":"BSD-3-Clause"}]
 }

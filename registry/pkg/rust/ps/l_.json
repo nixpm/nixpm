@@ -1,0 +1,3 @@
+{
+  "psl-types": ["2.0.11","crate:psl-types@2.0.11","sha256-/5CC/nplu3X1zcyzjFY4F3YVQ7mSSpCCZQRcMj+Ib0Y=",1660128977,[],{"desc":"Common types for the public suffix implementation crates","edition":"2018","license":"MIT/Apache-2.0"}]
+}

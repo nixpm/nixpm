@@ -1,3 +1,7 @@
 {
-  "signal-hook-registry": ["1.4.8","crate:signal-hook-registry@1.4.8","sha256-JnqLmijNecwB3D7vBIxi9++z754b8nEWzE6a+XSU2aA=",1766684143,["errno","libc"],{"build":false,"desc":"Backend crate for signal-hook","edition":"2015","license":"MIT OR Apache-2.0"}]
+  "signal-hook": ["0.4.6","crate:signal-hook@0.4.6","sha256-BuNNBCfK9Zl76U0qR1MfWO2KL8oVFVgw5408D2o4YJU=",1793453992,["libc","signal-hook-registry"],{"desc":"Unix signal handling","edition":"2018","features":["channel","default","iterator"],"license":"MIT OR Apache-2.0"}],
+  "signal-hook-mio": ["0.2.5","crate:signal-hook-mio@0.2.5","sha256-s2fVjy1cgUBK1YAxI5WAO2ksgK+zWOPNyY1K2supv2g=",1761491550,["libc",["signal-hook@0.3","signal_hook"]],{"build":false,"desc":"MIO support for signal-hook","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "signal-hook-registry": ["1.4.8","crate:signal-hook-registry@1.4.8","sha256-JnqLmijNecwB3D7vBIxi9++z754b8nEWzE6a+XSU2aA=",1766684143,["errno","libc"],{"build":false,"desc":"Backend crate for signal-hook","edition":"2015","license":"MIT OR Apache-2.0"}],
+  "signal-hook@0.3": ["0.3.18","crate:signal-hook@0.3.18","sha256-nMbDM+NNHbTmuqJSFW4lXY8tXyAKHcnXG07Q8slP6Lc=",1746787491,["libc","signal-hook-registry"],{"desc":"Unix signal handling","edition":"2018","features":["channel","default","iterator"],"license":"Apache-2.0/MIT"}],
+  "signature": ["3.0.0","crate:signature@3.0.0","sha256-Jax+9ssmDSqq7x8azUDyz8Y6d3BpU3dtpgl4T0tUdPA=",1777739400,[],{"build":false,"desc":"Traits for cryptographic signature algorithms (e.g. ECDSA, Ed25519)","edition":"2024","license":"Apache-2.0 OR MIT"}]
 }

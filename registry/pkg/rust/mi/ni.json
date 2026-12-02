@@ -1,3 +1,5 @@
 {
-  "miniz_oxide": ["0.9.1","crate:miniz_oxide@0.9.1","sha256-dHiITVsWxxoCRwwdmVjipEXSvmVNwKechxvY/xu0B8w=",1773361166,["adler2"],{"build":false,"desc":"DEFLATE compression and decompression library rewritten in Rust based on miniz","features":["default","with-alloc"],"license":"MIT OR Zlib OR Apache-2.0"}]
+  "minimal-lexical": ["0.2.1","crate:minimal-lexical@0.2.1","sha256-b+pF8DIy4HCqRRpfCJ3O2S1ix0g+cSA1RglR+gn5Fm4=",1633344493,[],{"desc":"Fast float parsing conversion routines.","edition":"2018","features":["default","std"],"license":"MIT/Apache-2.0"}],
+  "miniz_oxide": ["0.9.1","crate:miniz_oxide@0.9.1","sha256-dHiITVsWxxoCRwwdmVjipEXSvmVNwKechxvY/xu0B8w=",1773361166,["adler2"],{"build":false,"desc":"DEFLATE compression and decompression library rewritten in Rust based on miniz","features":["default","with-alloc"],"license":"MIT OR Zlib OR Apache-2.0"}],
+  "miniz_oxide@0.8": ["0.8.9","crate:miniz_oxide@0.8.9","sha256-5qDEpg82Ff7UyOP7Cjw98hIVqavGlO/+0Zf1PPvuKWg=",1749507972,["adler2"],{"build":false,"desc":"DEFLATE compression and decompression library rewritten in Rust based on miniz","features":["default","with-alloc"],"license":"MIT OR Zlib OR Apache-2.0"}]
 }

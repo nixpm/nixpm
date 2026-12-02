@@ -1,0 +1,4 @@
+{
+  "pem": ["4.0.0","crate:pem@4.0.0","sha256-O84wexNIBpH+n6Q3u9uYQoGyWWwJ+h2uEmtwBqEQFtI=",1785245926,["base64"],{"build":false,"desc":"Parse and encode PEM-encoded data.","features":["default","std"],"license":"MIT"}],
+  "pem-rfc7468": ["1.0.0","crate:pem-rfc7468@1.0.0","sha256-eFKywKF9PI6EnGyQgQfuhR7RaMNUHjpXdiGTLx3hiEg=",1762623748,["base64ct"],{"build":false,"desc":"PEM Encoding (RFC 7468) for PKIX, PKCS, and CMS Structures, implementing a strict subset of the original Privacy-Enhanced Mail encoding intended specifically fo","edition":"2024","license":"Apache-2.0 OR MIT"}]
+}

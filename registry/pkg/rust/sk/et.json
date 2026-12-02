@@ -1,0 +1,4 @@
+{
+  "sketches-ddsketch": ["0.4.2","crate:sketches-ddsketch@0.4.2","sha256-qse/6aNkdZ0hcKcG6cwrgI+x4rh2ht9QVtorKVT6Ejg=",1792939191,[],{"build":false,"desc":"A direct port of the Golang DDSketch implementation.","edition":"2018","license":"Apache-2.0"}],
+  "sketches-ddsketch@0.3": ["0.3.2","crate:sketches-ddsketch@0.3.2","sha256-U5JxmlLgHgHgNLuEv7+lLwB4EnAOURcCl+jD5QGyNG4=",1792939497,[],{"build":false,"desc":"A direct port of the Golang DDSketch implementation.","edition":"2018","license":"Apache-2.0"}]
+}

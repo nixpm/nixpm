@@ -1,0 +1,3 @@
+{
+  "oorandom": ["11.1.5","crate:oorandom@11.1.5","sha256-DdbTQsGuXh3LqVCtQhNrrih0uY+0HL/rNdenPRegrYw=",1741353016,[],{"desc":"A tiny, robust PRNG implementation.","edition":"2018","license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
+  "encode_unicode": ["1.0.0","crate:encode_unicode@1.0.0","sha256-ede6T85rqH8oqOS09phUWBLLCR0HN7lBpNdsPVd1aQ0=",1659881989,[],{"desc":"UTF-8 and UTF-16 character types, iterators and related methods for char, u8 and u16.","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
   "encoding_rs": ["0.8.44","crate:encoding_rs@0.8.44","sha256-H01y8OIg91/d7s8nAuf7jZ+5OIRsQ/cI3SWkk7f1qeU=",1793372180,["cfg-if","core_detect","multiversion_no_op","scopeguard","simdutf8"],{"buildDeps":["rustversion"],"desc":"A Gecko-oriented implementation of the Encoding Standard","edition":"2024","features":["alloc"],"license":"(Apache-2.0 OR MIT) AND BSD-3-Clause"}],
   "encoding_rs_io": ["0.1.8","crate:encoding_rs_io@0.1.8","sha256-cNTkxQFZfKkb7AjuDCWJXVX90cXxsueUgtx+UL5/XHs=",1785847648,["encoding_rs"],{"desc":"Streaming transcoding for encoding_rs","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

@@ -1,0 +1,4 @@
+{
+  "ipnet": ["2.12.2","crate:ipnet@2.12.2","sha256-9dgJagq+Qh3yg8LaLN/J6tDm6pkpkYRkRQiydNEIsho=",1788673508,[],{"build":false,"desc":"Provides types and useful methods for working with IPv4 and IPv6 network addresses, commonly called IP prefixes. The new `IpNet`, `Ipv4Net`, and `Ipv6Net` types","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "ipnetwork": ["0.21.1","crate:ipnetwork@0.21.1","sha256-HujFUFmoe9qbh31EZ+6W7THQyVuSwD8FUzJ3m0nnKGg=",1736276205,[],{"build":false,"desc":"A library to work with IP CIDRs in Rust","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

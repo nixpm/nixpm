@@ -1,0 +1,3 @@
+{
+  "codespan-reporting": ["0.13.1","crate:codespan-reporting@0.13.1","sha256-Mu3BZ5UHLbqrITLWdcs9rcShPFm9KhtNS7lmdbkLoRw=",1761133634,["termcolor","unicode-width"],{"build":false,"desc":"Beautiful diagnostic reporting for text-based programming languages","features":["default","std","termcolor"],"license":"Apache-2.0"}]
+}

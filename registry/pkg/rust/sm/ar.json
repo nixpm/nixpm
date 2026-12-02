@@ -1,0 +1,3 @@
+{
+  "smartstring": ["2.0.0","crate:smartstring@2.0.0","sha256-wRW09dgfrf2Zc0y1R4WOdW0tv7LD56ncmyudCX4JRic=",1793568833,["static_assertions"],{"buildDeps":["autocfg","version_check"],"desc":"Compact inlined strings","edition":"2024","features":["default","std"],"license":"MPL-2.0+"}]
+}

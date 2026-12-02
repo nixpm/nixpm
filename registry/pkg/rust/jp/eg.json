@@ -1,0 +1,3 @@
+{
+  "jpeg-decoder": ["0.3.2","crate:jpeg-decoder@0.3.2","sha256-S1GAF+XEDDGUNc220Z37aiYhDZK9AW4jejJVD2TRnP0=",1750545783,["rayon"],{"build":false,"desc":"JPEG decoder","features":["default","rayon"],"license":"MIT OR Apache-2.0"}]
+}

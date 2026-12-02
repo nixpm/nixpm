@@ -1,0 +1,3 @@
+{
+  "aligned": ["0.4.3","crate:aligned@0.4.3","sha256-0aN/U9kRo1UrZQac4Z1T0C/4tnT2ej7WbWvQLLGgMcQ=",1765790884,["as-slice"],{"build":false,"desc":"A newtype with alignment of at least `A` bytes","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

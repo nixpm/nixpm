@@ -1,0 +1,3 @@
+{
+  "clipboard-win": ["5.4.3","crate:clipboard-win@5.4.3","sha256-4k2arz8F7tuUPMmgNyhPxYQMN2D+T1hI0hBrTSufIo8=",1792734193,[],{"build":false,"desc":"Provides simple way to interact with Windows clipboard.","edition":"2018","license":"BSL-1.0"}]
+}

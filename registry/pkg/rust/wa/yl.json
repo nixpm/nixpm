@@ -1,0 +1,3 @@
+{
+  "wayland-scanner": ["0.31.11","crate:wayland-scanner@0.31.11","sha256-Rn/j1T4FFO6RU51aRpDIN5eORhqz5NlRh1rOYEfR8Aw=",1784752537,["proc-macro2",["quick-xml@0.41","quick_xml"],"quote"],{"build":false,"desc":"Wayland Scanner for generating rust APIs from XML wayland protocol files.","license":"MIT","type":"proc-macro"}]
+}

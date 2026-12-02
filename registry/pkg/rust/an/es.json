@@ -1,0 +1,3 @@
+{
+  "anes": ["0.2.1","crate:anes@0.2.1","sha256-LtjqnSN+4WeOV0Mn8lP6pz7vpyMwL6cOwOzStdtpeJM=",1751381373,[],{"build":false,"desc":"ANSI Escape Sequences provider & parser","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

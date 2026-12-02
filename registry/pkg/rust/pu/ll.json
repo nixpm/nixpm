@@ -1,0 +1,5 @@
+{
+  "pulldown-cmark": ["0.13.6","crate:pulldown-cmark@0.13.6","sha256-PMvBSB/pciexKWbZAZt/Nu7mBOhuPdNeyDTp1OEc3+E=",1793350218,["bitflags","getopts","memchr","pulldown-cmark-escape","unicase"],{"desc":"A pull parser for CommonMark","features":["default","getopts","html","pulldown-cmark-escape"],"license":"MIT"}],
+  "pulldown-cmark-escape": ["0.11.0","crate:pulldown-cmark-escape@0.11.0","sha256-2TxcN7euHyq90IevQGNhhZ4vkGtrOGnd60uN+WIzsvQ=",1715794114,[],{"desc":"An escape library for HTML created in the pulldown-cmark project","license":"MIT"}],
+  "pulldown-cmark-to-cmark": ["23.0.3","crate:pulldown-cmark-to-cmark@23.0.3","sha256-8jVnpIUPwlc/nFL/nmx1tj7tFmTv4TVKSsM3pL+Wmnc=",1794889027,["pulldown-cmark","unicase"],{"build":false,"desc":"Convert pulldown-cmark Events back to the string they were parsed from","edition":"2018","license":"Apache-2.0"}]
+}

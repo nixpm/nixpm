@@ -1,0 +1,3 @@
+{
+  "static_assertions": ["1.1.0","crate:static_assertions@1.1.0","sha256-XvUdiCg5sVsjaZb+DxKqQa5fFkpbo/Lj1BPEahUIhlI=",1572800531,[],{"desc":"Compile-time assertions to ensure that invariants are met.","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

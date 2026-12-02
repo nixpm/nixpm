@@ -1,0 +1,3 @@
+{
+  "peeking_take_while": ["1.0.0","crate:peeking_take_while@1.0.0","sha256-0J93YlmRqVM3esGyobJ0+0fVfqAXS10+xch7uK1IP6E=",1630691930,[],{"desc":"Like `Iterator::take_while`, but calls the predicate on a peeked value. This allows you to use `Iterator::by_ref` and `Iterator::take_while` together, and still","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

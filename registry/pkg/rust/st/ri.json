@@ -1,0 +1,5 @@
+{
+  "strict-num": ["0.1.1","crate:strict-num@0.1.1","sha256-xeQzldPXfh7vZUzTDApF34GizFrMn2eSg5pa+nxX3hs=",1685185794,[["float-cmp@0.9","float_cmp"]],{"desc":"A collection of bounded numeric types","edition":"2018","features":["approx-eq","default","float-cmp"],"license":"MIT"}],
+  "string_cache": ["0.11.0","crate:string_cache@0.11.0","sha256-pkX6s1FI/iL8R8ogm75SPSXeQTfNg32Q2IhgrJ01hSY=",1787340500,["new_debug_unreachable",["parking_lot@0.12","parking_lot"],"phf_shared","precomputed-hash","serde"],{"build":false,"desc":"A string interning library for Rust, developed as part of the Servo project.","edition":"2024","features":["default","serde","serde_support"],"license":"MIT OR Apache-2.0"}],
+  "string_cache_codegen": ["0.11.2","crate:string_cache_codegen@0.11.2","sha256-Nb7oQUedt+DO/hZZ6dH7T8gl/3UMxRvI6RyQeA5R+dw=",1789403620,["phf_generator","phf_shared","proc-macro2","quote"],{"build":false,"desc":"A codegen library for string-cache, developed as part of the Servo project.","edition":"2024","entry":"lib.rs","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "fs2": ["0.4.3","crate:fs2@0.4.3","sha256-t9Fx66rezbbgrSx6sdSvoFF9+Dn5SJ/8wmNeCLMZMrM=",1515269910,["libc"],{"desc":"Cross-platform file locks and file duplication.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

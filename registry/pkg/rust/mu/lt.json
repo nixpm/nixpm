@@ -1,3 +1,5 @@
 {
+  "multer": ["3.1.0","crate:multer@3.1.0","sha256-TAZV00MJIl2AGEGiv1XvbFqt/X3XZmASHth5kmGew4c=",1714787171,["bytes","encoding_rs","futures-util","http","httparse","memchr","mime",["spin@0.9","spin"]],{"buildDeps":["version_check"],"desc":"An async parser for `multipart/form-data` content-type in Rust.","edition":"2018","features":["default"],"license":"MIT"}],
+  "multimap": ["0.10.1","crate:multimap@0.10.1","sha256-3fh0GPrcusRbKDK6Y8KMqyg4jTo1XVrSDJQczXCUCZs=",1746991640,["serde"],{"build":false,"desc":"A multimap implementation.","edition":"2015","features":["default","serde","serde_impl"],"license":"MIT OR Apache-2.0"}],
   "multiversion_no_op": ["1.0.0","crate:multiversion_no_op@1.0.0","sha256-FWH906lBDOVoKVeA7ecShKf7AVuBIDinLOX1FVuYXI0=",1785417649,[],{"desc":"Provides a pass-through function attribute called multiversion for optimizing build times","license":"Apache-2.0 OR MIT","type":"proc-macro"}]
 }

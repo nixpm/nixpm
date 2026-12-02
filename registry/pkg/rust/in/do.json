@@ -1,0 +1,3 @@
+{
+  "indoc": ["2.0.8","crate:indoc@2.0.8","sha256-PtDU8h05w9WTJF2u1OLUTcnQdfYYLZCE6BjJK3djGH4=",1791555255,[],{"build":false,"buildDeps":["rustversion"],"desc":"Indented document literals","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

@@ -1,0 +1,3 @@
+{
+  "waker-fn": ["1.2.0","crate:waker-fn@1.2.0","sha256-TH565apSdXfKmmOZUHT337tPhuGiGD5MkupyCb4aM9M=",1715559870,[],{"desc":"Convert closures into wakers","edition":"2018","license":"Apache-2.0 OR MIT"}]
+}

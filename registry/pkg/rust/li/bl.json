@@ -1,0 +1,4 @@
+{
+  "libloading": ["0.9.1","crate:libloading@0.9.1","sha256-a4GRfGTeCnHt46tYbULefH6kvWVpIIlGHrS7zWc8mmE=",1794580916,["cfg-if"],{"build":false,"desc":"Bindings around the platform's dynamic library loading primitives with greatly improved memory safety.","features":["default","std"],"license":"ISC"}],
+  "libloading@0.8": ["0.8.9","crate:libloading@0.8.9","sha256-k+IeADkesVCp5QghPoi+LxYVhfJF95DKrrz1PVGXqCc=",1758452370,["cfg-if"],{"build":false,"desc":"Bindings around the platform's dynamic library loading primitives with greatly improved memory safety.","edition":"2015","license":"ISC"}]
+}

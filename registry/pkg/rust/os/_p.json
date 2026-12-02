@@ -1,0 +1,3 @@
+{
+  "os_pipe": ["1.2.3","crate:os_pipe@1.2.3","sha256-gBY+GOm8BO++Z51sbav6eUeQjx3s6fCHyzGzsyM52rc=",1760210104,["libc"],{"build":false,"desc":"a cross-platform library for opening OS pipes","license":"MIT"}]
+}

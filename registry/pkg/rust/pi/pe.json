@@ -1,0 +1,3 @@
+{
+  "piper": ["0.2.5","crate:piper@0.2.5","sha256-hAJ1tF23q9a+aYoI/OYPAlg4alIKOkfIydjVPhOzcrk=",1772258420,["atomic-waker","fastrand","futures-io"],{"build":false,"desc":"An asynchronous single-consumer single-producer pipe for bytes.","edition":"2018","features":["default","futures-io","std"],"license":"MIT OR Apache-2.0"}]
+}

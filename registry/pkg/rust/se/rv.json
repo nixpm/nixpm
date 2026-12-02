@@ -1,0 +1,3 @@
+{
+  "servo_arc": ["0.6.0","crate:servo_arc@0.6.0","sha256-VgJTmS6skrqQZ7XBxgE2za6pyyB7IbjGMicRzUW4b9k=",1793650488,["stable_deref_trait"],{"build":false,"desc":"A fork of std::sync::Arc with some extra functionality and without weak references","edition":"2024","entry":"lib.rs","features":["default","track_alloc_size"],"license":"MIT OR Apache-2.0"}]
+}

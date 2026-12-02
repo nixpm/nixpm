@@ -1,0 +1,4 @@
+{
+  "pyo3-macros": ["0.30.1","crate:pyo3-macros@0.30.1","sha256-I98YLERG9vAgmfs4Hgg2+WKbRgrxWOpBz7lo67xHFyA=",1792012776,["proc-macro2","pyo3-macros-backend","quote","syn"],{"build":false,"desc":"Proc macros for PyO3 package","edition":"2024","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "pyo3-macros-backend": ["0.30.1","crate:pyo3-macros-backend@0.30.1","sha256-WW9MKljOT7GHBHqVBm7+rFeihwyxmtPLq+a2ZjnRnHw=",1792012774,["heck","proc-macro2","quote","syn"],{"desc":"Code generation for PyO3 package","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

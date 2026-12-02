@@ -1,0 +1,3 @@
+{
+  "cfb": ["0.14.0","crate:cfb@0.14.0","sha256-wZK+AZ08UTN9g/rdiT0cDSv2FlKMuOxii7AEk+xG3FQ=",1771019914,["fnv","uuid","web-time"],{"build":false,"desc":"Read/write Compound File Binary (structured storage) files","edition":"2018","license":"MIT"}]
+}

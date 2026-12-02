@@ -1,0 +1,3 @@
+{
+  "crunchy": ["0.2.4","crate:crunchy@0.2.4","sha256-K7b9RMIAG9lEFm7hMCCymez6Z7XgLU4EGRMw1fduNCA=",1750856083,[],{"desc":"Crunchy unroller: deterministically unroll constant loops","features":["default","limit_128"],"license":"MIT"}]
+}

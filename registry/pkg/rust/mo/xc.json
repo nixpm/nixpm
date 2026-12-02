@@ -1,0 +1,3 @@
+{
+  "moxcms": ["0.8.1","crate:moxcms@0.8.1","sha256-3xPZH04ZE24rQn8HTPLGrWDgNTRQlCJH4jLz9aG2EPk=",1772898434,["num-traits","pxfm"],{"build":false,"desc":"Simple Color Management in Rust","edition":"2024","features":["avx","avx_luts","avx_shaper_fixed_point_paths","avx_shaper_paths","default","lut","neon","neon_luts","neon_shaper_fixed_point_paths","neon_shaper_paths","sse","sse_luts","sse_shaper_fixed_point_paths","sse_shaper_paths"],"license":"BSD-3-Clause OR Apache-2.0"}]
+}

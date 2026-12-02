@@ -1,0 +1,3 @@
+{
+  "whoami": ["2.1.3","crate:whoami@2.1.3","sha256-1M4q424CLw9P0VcBHXbEUleNHsVQZxPxI8Frcd8SMhw=",1786491117,["libc"],{"build":false,"desc":"Rust library for getting information about the current user and environment","features":["default","std","wasi-wasite","wasm-web"],"license":"Apache-2.0 OR BSL-1.0 OR MIT"}]
+}

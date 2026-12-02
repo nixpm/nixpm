@@ -1,0 +1,3 @@
+{
+  "funty": ["2.0.0","crate:funty@2.0.0","sha256-8s3ty6qlMS8pglYU703lZOtwPRftkKT5NMkyZN7ADDM=",1638089814,[],{"desc":"Trait generalization over the primitive types","edition":"2018","features":["default","std"],"license":"MIT"}]
+}

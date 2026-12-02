@@ -1,0 +1,3 @@
+{
+  "secrecy": ["0.10.3","crate:secrecy@0.10.3","sha256-cFU5VlAVE5r6I8AhUMkqsYmES2AGpyrabuPkPf5qdu0=",1728501816,["zeroize"],{"build":false,"desc":"Wrapper types and traits for secret management which help ensure they aren't accidentally copied, logged, or otherwise exposed (as much as possible), and also e","license":"Apache-2.0 OR MIT"}]
+}

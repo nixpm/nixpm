@@ -1,0 +1,3 @@
+{
+  "ansi_term": ["0.12.1","crate:ansi_term@0.12.1","sha256-MVUyIOQdkac0FqlFMTYiRUyXiemZV41r2ephVPU7670=",1567419364,[],{"desc":"Library for ANSI terminal colours and styles (bold, underline)","edition":"2015","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "resolv-conf": ["0.7.6","crate:resolv-conf@0.7.6","sha256-3PCpRyE4jW9FtTP9t+Z0hLyKlBDo0bR0bwEpheTnXBc=",1763454827,[],{"build":false,"desc":"The resolv.conf file parser","license":"MIT OR Apache-2.0"}]
+}

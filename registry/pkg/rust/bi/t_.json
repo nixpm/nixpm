@@ -1,0 +1,7 @@
+{
+  "bit-set": ["0.11.1","crate:bit-set@0.11.1","sha256-eARe6ZLwP33nJnAuZItTGiLz3ncpOHs3PgxItZm6amI=",1783687708,["bit-vec"],{"build":false,"desc":"A set of bits","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "bit-set@0.8": ["0.8.0","crate:bit-set@0.8.0","sha256-vaAQDcDUaOb2QuhmBw7XzuaD6/atIchYX34TMbae5PM=",1721150325,[["bit-vec@0.8","bit_vec"]],{"build":false,"desc":"A set of bits","edition":"2015","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "bit-vec": ["0.10.2","crate:bit-vec@0.10.2","sha256-IXbgv1oZm3AUOEysKCYZIkpZC1zvYpQ5km1eRPZT4BI=",1794328096,[],{"build":false,"desc":"A vector of bits","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "bit-vec@0.8": ["0.8.0","crate:bit-vec@0.8.0","sha256-P9ubN0k7axUI9AN93ZGmczAluZT56gAUHJmhsco04Wk=",1721150092,[],{"build":false,"desc":"A vector of bits","edition":"2015","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "bit_field": ["0.10.4","crate:bit_field@0.10.4","sha256-aOn3JI3+SR3VekJqgyvMMHcEsZR9BFNpLxMv/T2gXwA=",1794319632,[],{"build":false,"desc":"Simple bit field trait providing get_bit, get_bits, set_bit, and set_bits methods for Rust's integral types.","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

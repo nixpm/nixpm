@@ -1,0 +1,3 @@
+{
+  "urlencoding": ["2.1.3","crate:urlencoding@2.1.3","sha256-KrotJPSB1O35vdaVZNsivUG5G6udF8wY/tbIsK9a3l0=",1689952337,[],{"desc":"A Rust library for doing URL percentage encoding.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "pathdiff": ["0.2.3","crate:pathdiff@0.2.3","sha256-rgICFHKUFV+DhIgTHmHSpl4e9nAFmK91vqF6MTIoKQg=",1732558515,[],{"build":false,"desc":"Library for diffing paths to obtain relative paths","edition":"2018","license":"MIT/Apache-2.0"}]
+}

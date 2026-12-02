@@ -1,0 +1,3 @@
+{
+  "fxhash": ["0.2.1","crate:fxhash@0.2.1","sha256-UrpEAfkTSmr/4UsWpN2NbDw9AyqNytumnhN2zjV2lVw=",1501354938,["byteorder"],{"desc":"A fast, non-secure, hashing algorithm derived from an internal hasher used in FireFox and Rustc.","edition":"2015","entry":"lib.rs","license":"Apache-2.0/MIT"}]
+}

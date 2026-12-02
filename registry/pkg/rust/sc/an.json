@@ -1,0 +1,3 @@
+{
+  "scan_fmt": ["0.2.6","crate:scan_fmt@0.2.6","sha256-qqzTRJMJW9Wm4brYrmbtas0IIObKzWfR78hJ8uPffrY=",1613868756,["regex"],{"desc":"A simple scanf()-like input for Rust","edition":"2015","features":["default","regex","std"],"license":"MIT"}]
+}

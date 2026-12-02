@@ -1,0 +1,3 @@
+{
+  "seq-macro": ["0.3.6","crate:seq-macro@0.3.6","sha256-DwiDPQMB3tO1YlhTDrDztVOZmvv3hVYtnUiWNkZASRE=",1741047339,[],{"build":false,"desc":"Macro to repeat sequentially indexed copies of a fragment of code.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

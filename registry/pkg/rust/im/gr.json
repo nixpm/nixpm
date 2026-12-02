@@ -1,0 +1,3 @@
+{
+  "imgref": ["1.12.3","crate:imgref@1.12.3","sha256-/3iPjZrAF9mk7JuDzkdUTpzp4h1nSeu4IWdCXMV0Kb8=",1787763569,[],{"build":false,"desc":"A basic 2-dimensional slice for safe and convenient handling of pixel buffers with width, height & stride","features":["default","deprecated"],"license":"CC0-1.0 OR Apache-2.0"}]
+}

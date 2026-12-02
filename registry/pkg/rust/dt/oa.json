@@ -1,0 +1,4 @@
+{
+  "dtoa": ["1.0.11","crate:dtoa@1.0.11","sha256-V9HGPRR1Zg4HK70ti3ALsyOB891o/9JIiMqBQ/rxgy4=",1766817926,[],{"build":false,"desc":"Fast floating point primitive to string conversion","license":"MIT OR Apache-2.0"}],
+  "dtoa-short": ["0.3.5","crate:dtoa-short@0.3.5","sha256-ae8uPwc+dS7CTzN0AHInoZp/3CmsnK970o9vXi3M1WM=",1717761145,["dtoa"],{"desc":"Serialize float number and truncate to certain precision","edition":"2015","license":"MPL-2.0"}]
+}

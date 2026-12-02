@@ -1,0 +1,3 @@
+{
+  "notify-types": ["2.3.1","crate:notify-types@2.3.1","sha256-W2EU34e//tz9JvnLvvgsTI4LnuRjGKFgMmhobMGDKD0=",1794732478,["bitflags"],{"build":false,"desc":"Types used by the notify crate","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

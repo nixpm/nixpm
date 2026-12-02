@@ -1,0 +1,3 @@
+{
+  "der": ["0.8.3","crate:der@0.8.3","sha256-fYoJbFBzeVKa2o4HHTxSwLo9adJn8erlGFR7n5faUQk=",1792965824,[],{"build":false,"desc":"Pure Rust embedded-friendly implementation of the Distinguished Encoding Rules (DER) for Abstract Syntax Notation One (ASN.1) as described in ITU X.690 with ful","edition":"2024","license":"Apache-2.0 OR MIT"}]
+}

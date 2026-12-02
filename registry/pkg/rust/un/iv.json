@@ -1,0 +1,3 @@
+{
+  "universal-hash": ["0.6.1","crate:universal-hash@0.6.1","sha256-kcuK4be7cngQxOwQILRn7mw5vgXOBttI6U+4OjqWxiU=",1772208355,[["crypto-common","common"],"ctutils"],{"build":false,"desc":"Traits which describe the functionality of universal hash functions (UHFs)","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

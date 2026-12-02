@@ -1,3 +1,4 @@
 {
+  "scoped-tls": ["1.0.1","crate:scoped-tls@1.0.1","sha256-bpSW69zKCPoYTfJTo9E3FfLYV9UZ5Dww1UGMjhJzkzo=",1667228516,[],{"desc":"Library implementation of the standard library's old `scoped_thread_local!` macro for providing scoped access to thread local storage (TLS) so any type can be s","edition":"2015","license":"MIT/Apache-2.0"}],
   "scopeguard": ["1.2.0","crate:scopeguard@1.2.0","sha256-1xO+CU6/LFPa/L4ysLG8FKJyCZt29/YaqraoltEsTbc=",1689601673,[],{"desc":"A RAII scope guard that will run a given closure when it goes out of scope, even if the code between","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

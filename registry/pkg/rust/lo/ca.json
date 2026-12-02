@@ -1,0 +1,3 @@
+{
+  "local-waker": ["0.1.5","crate:local-waker@0.1.5","sha256-9pEedbHDV23zWUnk/C9VYKejKRKgFmgLxRMTqNy3vV8=",1793479021,[],{"build":false,"desc":"A synchronization primitive for thread-local task wakeup","license":"MIT OR Apache-2.0"}]
+}

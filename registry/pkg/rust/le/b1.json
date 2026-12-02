@@ -1,0 +1,4 @@
+{
+  "leb128": ["0.2.7","crate:leb128@0.2.7","sha256-DQJHJmCEKNlSqtWoD8E3M50npwjQtIV4nezPFkDDyhw=",1781549887,[],{"build":false,"desc":"Read and write DWARF's \"Little Endian Base 128\" (LEB128) variable length integer encoding.","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "leb128fmt": ["0.1.0","crate:leb128fmt@0.1.0","sha256-IS9rw+j5TMjga/DFxBdV0ECnUs0aA2OR7I/dkOxU8TE=",1696282284,[],{"desc":"A library to encode and decode LEB128 compressed integers.","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

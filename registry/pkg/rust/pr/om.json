@@ -1,0 +1,3 @@
+{
+  "prometheus": ["0.14.0","crate:prometheus@0.14.0","sha256-DVeNR5gq0MF/0Hj1HTSkM/btMBIpatNhXcP7SF2i7sQ=",1743064713,["cfg-if","fnv","lazy_static","memchr",["parking_lot@0.12","parking_lot"],"protobuf","thiserror"],{"desc":"Prometheus instrumentation library for Rust applications.","edition":"2018","features":["default","protobuf"],"license":"Apache-2.0"}]
+}

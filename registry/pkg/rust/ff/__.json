@@ -1,0 +1,3 @@
+{
+  "ff": ["0.14.0","crate:ff@0.14.0","sha256-mQxXIH7qZ9CCDEKSC9jPduXRA5d4Vzv0M6+tV1qeDOQ=",1780115009,["bitvec","rand_core","subtle"],{"build":false,"desc":"Library for building and interfacing with finite fields","features":["alloc","bits","bitvec","default","std"],"license":"MIT/Apache-2.0"}]
+}

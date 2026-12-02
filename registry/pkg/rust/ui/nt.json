@@ -1,0 +1,3 @@
+{
+  "uint": ["0.10.2","crate:uint@0.10.2","sha256-NBSjnzuiUW4Z9KwdhwrtOwiovQ6zv3Aslc2YgdCVb6w=",1790926854,["byteorder","crunchy","hex","static_assertions"],{"build":false,"desc":"Large fixed-size integer arithmetic","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "normalize-line-endings": ["0.3.0","crate:normalize-line-endings@0.3.0","sha256-L+gS0RCoV9+B7aaAsSvqgyFR6V2I5tZ1axXlCxBSNgM=",1544973435,[],{"desc":"Takes an iterator over chars and returns a new iterator with all line endings (\\r, \\n, or \\r\\n) as \\n","edition":"2015","license":"Apache-2.0"}],
+  "normpath": ["1.5.2","crate:normpath@1.5.2","sha256-c/KSuTx4W6qkJONj9FvbXozGSso+q9F19FAgd098WLU=",1789837563,[],{"build":false,"desc":"More reliable path manipulation","license":"MIT OR Apache-2.0"}]
+}

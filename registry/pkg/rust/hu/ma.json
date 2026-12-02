@@ -1,0 +1,4 @@
+{
+  "humantime": ["2.4.0","crate:humantime@2.4.0","sha256-28dfPAo0WRwTz3VQxCJaeL5sjZF7roXJgvqH6yDpb40=",1782992337,[],{"build":false,"desc":"A parser and formatter for std::time::{Duration, SystemTime}","license":"MIT OR Apache-2.0"}],
+  "humantime-serde": ["1.1.1","crate:humantime-serde@1.1.1","sha256-UwiJ1svNc+9Box5ERNui8cAuVq1JD9k+7nV1pZRS0RY=",1647029458,["humantime","serde"],{"desc":"Serde support for the `humantime` crate","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

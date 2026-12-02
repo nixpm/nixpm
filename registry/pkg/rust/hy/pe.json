@@ -1,3 +1,4 @@
 {
-  "hyper": ["1.13.0","crate:hyper@1.13.0","sha256-vMHkj7iEuVVaymN69ubMYvz5cnUvxwQGgZSs6SJ8C0A=",1795468951,["bytes","http","http-body","tokio"],{"build":false,"desc":"A protective and efficient HTTP library for all.","features":["default"],"license":"MIT"}]
+  "hyper": ["1.13.0","crate:hyper@1.13.0","sha256-vMHkj7iEuVVaymN69ubMYvz5cnUvxwQGgZSs6SJ8C0A=",1795468951,["bytes","http","http-body","tokio"],{"build":false,"desc":"A protective and efficient HTTP library for all.","features":["default"],"license":"MIT"}],
+  "hyper-util": ["0.1.21","crate:hyper-util@0.1.21","sha256-zSe1X7gKTe+2mf10UIwfoj9sfNl5HJdNUg396ds5qEU=",1790272079,["bytes","http","http-body","hyper","pin-project-lite"],{"build":false,"desc":"hyper utilities","edition":"2024","features":["default"],"license":"MIT"}]
 }

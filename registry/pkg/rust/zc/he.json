@@ -1,0 +1,3 @@
+{
+  "zcheapstr": ["1.4.0","crate:zcheapstr@1.4.0","sha256-lIykuAsoLJcPxrzK6RCs03a6w9xjtrbyPA6T1WnQmWc=",1795197069,[],{"build":false,"desc":"An immutable, cheaply cloneable string type with borrowed, static and shared variants","edition":"2024","features":["default"],"license":"MIT"}]
+}

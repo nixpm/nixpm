@@ -1,0 +1,4 @@
+{
+  "raw-cpuid": ["11.6.0","crate:raw-cpuid@11.6.0","sha256-OrKVxKGmWgWI04XjiwA5vYDi6eEaa4ZAZCCi6xN0YBw=",1757041179,["bitflags"],{"build":false,"desc":"A library to parse the x86 CPUID instruction, written in rust with no external dependencies. The implementation closely resembles the Intel CPUID manual descrip","edition":"2018","license":"MIT"}],
+  "raw-window-handle": ["0.6.2","crate:raw-window-handle@0.6.2","sha256-/HTKB9RfmzY/3Z0bx8+k3Fc5xI8m6IfXJf7EOAOIUbY=",1715974898,[],{"build":false,"desc":"Interoperability library for Rust Windowing applications.","license":"MIT OR Apache-2.0 OR Zlib"}]
+}

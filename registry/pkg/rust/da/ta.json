@@ -1,0 +1,4 @@
+{
+  "data-encoding": ["2.11.1","crate:data-encoding@2.11.1","sha256-AclS3SLhstngj34apD6ey7hoBistPsiWav3i73oQFXQ=",1785753592,[],{"build":false,"desc":"Efficient and customizable data-encoding functions like base64, base32, and hex","edition":"2018","features":["alloc","default","std"],"license":"MIT"}],
+  "data-url": ["0.3.2","crate:data-url@0.3.2","sha256-JGJBpCMBDZO4ui4seFwqaGlHEWAmiykTBVjdbCDYfME=",1755765942,[],{"build":false,"desc":"Processing of data: URL according to WHATWG’s Fetch Standard","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+}

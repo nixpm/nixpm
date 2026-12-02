@@ -1,0 +1,4 @@
+{
+  "serial_test": ["4.0.1","crate:serial_test@4.0.1","sha256-UKjP7UQgVOeMZd7s4Lgdhth7aapdANqCCbnxvpmRQNY=",1785011276,["futures-executor","futures-util","log","once_cell",["parking_lot@0.12","parking_lot"],"serial_test_derive"],{"build":false,"desc":"Allows for the creation of serialised Rust tests","edition":"2018","features":["async","default","logging"],"license":"MIT"}],
+  "serial_test_derive": ["4.0.1","crate:serial_test_derive@4.0.1","sha256-M1kYLn2zIq4nrg8yO2HbPKDrcpnjNR3D7IgyjL1dbyI=",1785011251,["proc-macro2","quote","syn"],{"build":false,"desc":"Helper crate for serial_test","edition":"2018","features":["default"],"license":"MIT","type":"proc-macro"}]
+}

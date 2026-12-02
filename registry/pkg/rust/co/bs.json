@@ -1,0 +1,4 @@
+{
+  "cobs": ["0.5.1","crate:cobs@0.5.1","sha256-agM8rQ22Pcg/Pe9z0TdLiuCIb5VaQPI7cz8tgPsbAfg=",1772530067,["heapless","thiserror"],{"build":false,"desc":"This is an implementation of the Consistent Overhead Byte Stuffing (COBS) algorithm. COBS is an algorithm for transforming a message into an encoding where a sp","edition":"2024","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "cobs@0.3": ["0.3.0","crate:cobs@0.3.0","sha256-8NVfFop6l5Bdy/hsmMBirpL1ezAg9gf+qRz7sYnWNUU=",1738323362,["thiserror"],{"build":false,"desc":"This is an implementation of the Consistent Overhead Byte Stuffing (COBS) algorithm. COBS is an algorithm for transforming a message into an encoding where a sp","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+}

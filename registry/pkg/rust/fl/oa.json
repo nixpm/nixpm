@@ -1,0 +1,4 @@
+{
+  "float-cmp": ["0.10.0","crate:float-cmp@0.10.0","sha256-4ZPrsjymMiRjsiFsUsE1oel6VPSHwFzlxwKalw9Pll8=",1726793712,["num-traits"],{"build":false,"desc":"Floating point approximate comparison traits","edition":"2018","features":["default","num-traits","ratio"],"license":"MIT"}],
+  "float-cmp@0.9": ["0.9.0","crate:float-cmp@0.9.0","sha256-yxUlfXMn8hBoQ/IKpEaZAT+RGhtJf093WJvX4D9WO58=",1626909200,["num-traits"],{"desc":"Floating point approximate comparison traits","edition":"2018","features":["default","num-traits","ratio"],"license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "fdeflate": ["0.3.7","crate:fdeflate@0.3.7","sha256-dn0phnf/0OQJaQrvqMxI0fqrlPuS6wsxckoCy4rYT8w=",1733454972,["simd-adler32"],{"build":false,"desc":"Fast specialized deflate implementation","license":"MIT OR Apache-2.0"}]
+}

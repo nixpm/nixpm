@@ -1,0 +1,5 @@
+{
+  "predicates": ["3.1.4","crate:predicates@3.1.4","sha256-39kPas3L6MnmhheIK3IYiUSla3/f6sqiL+OYQbTBt9A=",1770820907,["anstyle","difflib","float-cmp","normalize-line-endings","predicates-core","regex"],{"build":false,"desc":"An implementation of boolean-valued predicate functions.","features":["color","default","diff","float-cmp","normalize-line-endings","regex"],"license":"MIT OR Apache-2.0"}],
+  "predicates-core": ["1.0.10","crate:predicates-core@1.0.10","sha256-H4W30AJbXYevvjo4Ch7H1+NnYkp+NjD2zwfQNXIpHrE=",1770820734,[],{"build":false,"desc":"An API for boolean-valued predicate functions.","license":"MIT OR Apache-2.0"}],
+  "predicates-tree": ["1.0.13","crate:predicates-tree@1.0.13","sha256-CDNBEYg+3A5BnFRLK4lu8rjDuwANLKqjis3UfRQuSv8=",1770820914,["predicates-core","termtree"],{"build":false,"desc":"Render boolean-valued predicate functions results as a tree.","license":"MIT OR Apache-2.0"}]
+}

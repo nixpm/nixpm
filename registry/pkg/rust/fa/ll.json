@@ -1,0 +1,5 @@
+{
+  "fallible-iterator": ["0.3.0","crate:fallible-iterator@0.3.0","sha256-+2YJNTtXmju8sjLj+eiOTuvcFUWb4XKf64vncPKlSvM=",1684797157,[],{"desc":"Fallible iterator traits","edition":"2018","features":["alloc","default"],"license":"MIT/Apache-2.0"}],
+  "fallible-iterator@0.2": ["0.2.0","crate:fallible-iterator@0.2.0","sha256-DQyajllQx98QhBtKpqQVIvSfQa8C4nnJpq/rJsEU/sQ=",1552260205,[],{"desc":"Fallible iterator traits","edition":"2018","features":["default","std"],"license":"MIT/Apache-2.0"}],
+  "fallible-streaming-iterator": ["0.1.9","crate:fallible-streaming-iterator@0.1.9","sha256-RKMOtQt394jgbZB1K6qxphXTCgF25iZER34L4TDEGHo=",1525291369,[],{"desc":"Fallible streaming iteration","edition":"2015","license":"MIT/Apache-2.0"}]
+}

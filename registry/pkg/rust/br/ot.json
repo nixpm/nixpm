@@ -1,0 +1,4 @@
+{
+  "brotli": ["9.1.3","crate:brotli@9.1.3","sha256-QYnbLT5/XrzaMfJaXiJa3R1qZMeX55AEEUScL/CS8w4=",1794765390,["alloc-no-stdlib","alloc-stdlib","brotli-decompressor"],{"build":false,"desc":"A brotli compressor and decompressor that with an interface avoiding the rust stdlib. This makes it suitable for embedded devices and kernels. It is designed wi","edition":"2015","features":["alloc-stdlib","default","std"],"license":"BSD-3-Clause AND MIT"}],
+  "brotli-decompressor": ["6.4.0","crate:brotli-decompressor@6.4.0","sha256-FaKZSRnh88vU+exzAv6mKWVXqPF6WBjVPVAASVbnF6Y=",1795506307,["alloc-no-stdlib","alloc-stdlib"],{"build":false,"desc":"A brotli decompressor that with an interface avoiding the rust stdlib. This makes it suitable for embedded devices and kernels. It is designed with a pluggable ","edition":"2015","features":["alloc-stdlib","default","std"],"license":"BSD-3-Clause/MIT"}]
+}

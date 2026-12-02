@@ -1,0 +1,4 @@
+{
+  "atomic": ["0.6.1","crate:atomic@0.6.1","sha256-+YG+sUzKleZej4brfs4klXV4H8f5UGDel10dqm2P6Wc=",1750402818,["bytemuck"],{"build":false,"desc":"Generic Atomic<T> wrapper type","edition":"2018","features":["default","fallback"],"license":"Apache-2.0/MIT"}],
+  "atomic-waker": ["1.1.2","crate:atomic-waker@1.1.2","sha256-lE9lB5cdz7j7rLhGiSxCIeOH1NNSKsvFyZAvOkTvFuI=",1695663909,[],{"desc":"A synchronization primitive for task wakeup","edition":"2018","license":"Apache-2.0 OR MIT"}]
+}

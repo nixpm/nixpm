@@ -1,0 +1,3 @@
+{
+  "flume": ["0.12.0","crate:flume@0.12.0","sha256-W/fsWMht6MBgCV5eN/hbgBExtK4cgYZYOlI7hqMZPEQ=",1765214551,["fastrand","futures-core","futures-sink",["spin@0.9","spin1"]],{"build":false,"desc":"A blazingly fast multi-producer channel","edition":"2018","features":["async","default","eventual-fairness","fastrand","futures-core","futures-sink","select"],"license":"Apache-2.0/MIT"}]
+}

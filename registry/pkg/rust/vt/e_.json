@@ -1,0 +1,3 @@
+{
+  "vte": ["0.15.0","crate:vte@0.15.0","sha256-iqgrvvtKeyQWjPo2IMEm5yfvK/+Li5+YFQBir80tQXc=",1738513390,["arrayvec","memchr"],{"build":false,"desc":"Parser for implementing terminal emulators","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
+}

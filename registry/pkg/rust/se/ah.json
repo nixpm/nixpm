@@ -1,0 +1,3 @@
+{
+  "seahash": ["4.1.0","crate:seahash@4.1.0","sha256-PWrpk5sCeGaJ9IvIxo+aXj3J0aQ1u3aaOb9dnTdnehI=",1610775691,[],{"desc":"A blazingly fast, portable hash function with proven statistical guarantees.","edition":"2015","features":["default"],"license":"MIT"}]
+}

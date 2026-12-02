@@ -1,0 +1,5 @@
+{
+  "event-listener": ["5.4.2","crate:event-listener@5.4.2","sha256-u8nQEJVe4lD0ZF4i4hVB2af8JPZaR6PA3mQ/l6lyXxM=",1785151880,["parking","pin-project-lite"],{"build":false,"desc":"Notify async tasks or threads","features":["default","parking","std"],"license":"Apache-2.0 OR MIT"}],
+  "event-listener-strategy": ["0.5.4","crate:event-listener-strategy@0.5.4","sha256-ZbtVs5Ce7ASl4nRQhQxhIgWUM8WFGnSnUkZOoabO/CY=",1743096693,["event-listener","pin-project-lite"],{"build":false,"desc":"Block or poll on event_listener easily","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "event-listener@2": ["2.5.3","crate:event-listener@2.5.3","sha256-z7skzJdQWTHUA/xQ+jV6ET8uO8eQ6RrSQkmws36Ko7A=",1658888913,[],{"desc":"Notify async tasks or threads","edition":"2018","license":"Apache-2.0 OR MIT"}]
+}

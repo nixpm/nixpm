@@ -1,0 +1,3 @@
+{
+  "fax": ["0.2.7","crate:fax@0.2.7","sha256-NoTCaUpXDb28ILMe8FEf9UjmIksLfBDC7APMH6i9QcA=",1777307000,[],{"build":false,"desc":"Decoder and Encoder for CCITT Group 3 and 4 bi-level image encodings used by fax machines TIFF and PDF.","edition":"2018","license":"MIT"}]
+}

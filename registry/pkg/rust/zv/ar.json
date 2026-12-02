@@ -1,0 +1,3 @@
+{
+  "zvariant_utils": ["4.2.0","crate:zvariant_utils@4.2.0","sha256-ZKmsxhsQjDTHWgRSygR/LVNS3JLP/zTfF+HC/XANiLg=",1787053557,["proc-macro2","quote","serde","syn",["winnow@1","winnow"]],{"build":false,"desc":"Various utilities used internally by the zvariant crate.","edition":"2024","features":["default"],"license":"MIT"}]
+}

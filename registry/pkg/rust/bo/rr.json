@@ -1,0 +1,3 @@
+{
+  "borrow-or-share": ["0.2.4","crate:borrow-or-share@0.2.4","sha256-JBiKbYx/ShnLrvewsIO3bBtmP8bPr5fs+kXuXfdh0Yg=",1762106031,[],{"build":false,"desc":"Traits for either borrowing or sharing data.","features":["alloc","default"],"license":"MIT-0"}]
+}

@@ -2,5 +2,6 @@
   "anstream": ["1.0.0","crate:anstream@1.0.0","sha256-iEoNwgRf2KNMcOD/SIA+xSnufo38I09hOoeSk/uVDf8=",1770816191,["anstyle","anstyle-parse","anstyle-query","colorchoice","is_terminal_polyfill","utf8parse"],{"build":false,"desc":"IO stream adapters for writing colored text that will gracefully degrade according to your terminal's capabilities.","features":["auto","default","wincon"],"license":"MIT OR Apache-2.0"}],
   "anstyle": ["1.0.14","crate:anstyle@1.0.14","sha256-/sFHDWsbOA9cvySSE5Z8unh9O5AxMkJTP1dlV7Y4D1k=",1773428368,[],{"build":false,"desc":"ANSI text styling","features":["default","std"],"license":"MIT OR Apache-2.0"}],
   "anstyle-parse": ["1.0.0","crate:anstyle-parse@1.0.0","sha256-3VAkSxRGjpwt9OT63k03aqAqkCdpOCUWG+ckABITOT8=",1770816188,["utf8parse"],{"build":false,"desc":"Parse ANSI Style Escapes","features":["default","utf8"],"license":"MIT OR Apache-2.0"}],
-  "anstyle-query": ["1.1.5","crate:anstyle-query@1.1.5","sha256-U8blwejqmAhSpEu10jYg3lxWvG3fJ8XF43TGTnw8u/U=",1763055022,[],{"build":false,"desc":"Look up colored console capabilities","license":"MIT OR Apache-2.0"}]
+  "anstyle-query": ["1.1.5","crate:anstyle-query@1.1.5","sha256-U8blwejqmAhSpEu10jYg3lxWvG3fJ8XF43TGTnw8u/U=",1763055022,[],{"build":false,"desc":"Look up colored console capabilities","license":"MIT OR Apache-2.0"}],
+  "anstyle-wincon": ["3.0.11","crate:anstyle-wincon@3.0.11","sha256-EQGoHaOvr4BTTxnzvlrywUSfeMJLWfM6Ly7CSKs2iFU=",1763055026,["anstyle"],{"build":false,"desc":"Styling legacy Windows terminals","license":"MIT OR Apache-2.0"}]
 }

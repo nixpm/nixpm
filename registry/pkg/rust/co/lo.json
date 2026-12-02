@@ -1,3 +1,6 @@
 {
-  "colorchoice": ["1.0.5","crate:colorchoice@1.0.5","sha256-VEEHBZvH86a6+IpGonLGsctj+S1M5/Hul4DHZoO31rg=",1773428369,[],{"build":false,"desc":"Global override of color control","license":"MIT OR Apache-2.0"}]
+  "color-spantrace": ["0.3.0","crate:color-spantrace@0.3.0","sha256-eQxhNzNPPGPLKQariGeuWMDB1Lj98BN6kdNDN5biOb4=",1748623149,["once_cell","owo-colors","tracing-core","tracing-error"],{"desc":"A pretty printer for tracing_error::SpanTrace based on color-backtrace","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "color_quant": ["1.1.0","crate:color_quant@1.1.0","sha256-P008SwKyM/flASCHe1jTRfZow+gUiNwo1JS/fqI3HfU=",1602271037,[],{"desc":"Color quantization library to reduce n colors to 256 colors.","edition":"2015","license":"MIT"}],
+  "colorchoice": ["1.0.5","crate:colorchoice@1.0.5","sha256-VEEHBZvH86a6+IpGonLGsctj+S1M5/Hul4DHZoO31rg=",1773428369,[],{"build":false,"desc":"Global override of color control","license":"MIT OR Apache-2.0"}],
+  "colored": ["3.1.1","crate:colored@3.1.1","sha256-xBaYCX8DislP2cejZWnkt4Kn2bq3fcBxsP0XcCP1lZQ=",1768580031,[],{"build":false,"desc":"The most simple way to add colors in your terminal","license":"MPL-2.0"}]
 }

@@ -1,0 +1,3 @@
+{
+  "tagptr": ["0.2.0","crate:tagptr@0.2.0","sha256-jqbrD3NzEE4ujiw8L7MrtAaR2zWDxMoJD9G/VAvigVc=",1628845842,[],{"desc":"Strongly typed atomic and non-atomic tagged pointers","edition":"2018","license":"MIT/Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "arg_enum_proc_macro": ["0.3.4","crate:arg_enum_proc_macro@0.3.4","sha256-hxScIxb13F0xrD2Xr+c/4SntJ503jSmN/exEA3hd8zg=",1694522367,["proc-macro2","quote",["syn@2","syn"]],{"desc":"A procedural macro compatible with clap arg_enum","edition":"2018","license":"MIT","type":"proc-macro"}]
+}

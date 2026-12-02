@@ -1,0 +1,4 @@
+{
+  "convert_case": ["0.12.0","crate:convert_case@0.12.0","sha256-tAQV89+aDMB0kCyXS/4mzNR2o/DVsdOKOymQk+qUnIw=",1787825475,["unicode-segmentation"],{"build":false,"desc":"Convert strings into any case","license":"MIT"}],
+  "convert_case@0.6": ["0.6.0","crate:convert_case@0.6.0","sha256-rLSNjxfV3pt0IFCPIXDXQeynDwAypAEIKekkMot3OCc=",1662680903,["unicode-segmentation"],{"desc":"Convert strings into any case","edition":"2018","license":"MIT"}]
+}

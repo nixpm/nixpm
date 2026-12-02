@@ -1,0 +1,3 @@
+{
+  "self_cell": ["1.3.0","crate:self_cell@1.3.0","sha256-cVPURyYoHqupru1vWgtnG3PdFLBg3bKn9GArWCXT26g=",1784188035,[],{"desc":"Safe-to-use proc-macro-free self-referential structs in stable Rust.","edition":"2018","license":"Apache-2.0 OR GPL-2.0-only"}]
+}

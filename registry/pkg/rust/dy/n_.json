@@ -1,0 +1,3 @@
+{
+  "dyn-clone": ["1.0.20","crate:dyn-clone@1.0.20","sha256-0Z93F4n+/ZC/D++XC/O02GIkyw3qgrSqT/ptPYUMkSE=",1753644586,[],{"build":false,"desc":"Clone trait that is dyn-compatible","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

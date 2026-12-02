@@ -1,0 +1,3 @@
+{
+  "ttf-parser": ["0.25.1","crate:ttf-parser@0.25.1","sha256-7iJLMsdKyOwv1XXj6Ai1xD6AQKqXWoT/B7YrYziMvNM=",1732910377,[],{"build":false,"desc":"A high-level, safe, zero-allocation font parser for TrueType, OpenType, and AAT.","edition":"2018","features":["apple-layout","default","glyph-names","opentype-layout","std","variable-fonts"],"license":"MIT OR Apache-2.0"}]
+}

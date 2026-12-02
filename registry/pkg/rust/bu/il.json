@@ -1,0 +1,3 @@
+{
+  "built": ["0.8.1","crate:built@0.8.1","sha256-uG7ExlxW7eAtdOt8/5SCR1lydmS8GQUvcglxNOw6AJI=",1779394207,[],{"build":false,"desc":"Provides a crate with information from the time it was built.","edition":"2024","license":"MIT"}]
+}

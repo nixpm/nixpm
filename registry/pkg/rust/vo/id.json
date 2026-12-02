@@ -1,0 +1,3 @@
+{
+  "void": ["1.0.2","crate:void@1.0.2","sha256-Y1PWmNg8t6Bzc51PfX+E+MXuZazIzIGUKQ421BuoLUA=",1460964081,[],{"desc":"The uninhabited void type for use in statically impossible cases.","edition":"2015","features":["default","std"],"license":"MIT"}]
+}

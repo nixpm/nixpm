@@ -1,0 +1,3 @@
+{
+  "inventory": ["0.3.25","crate:inventory@0.3.25","sha256-DBJKR5hDjXUkIY+TAkaGcqMWObkAsVdWxX99WEE8bnc=",1791410886,[],{"build":false,"desc":"Typed distributed plugin registration","license":"MIT OR Apache-2.0"}]
+}

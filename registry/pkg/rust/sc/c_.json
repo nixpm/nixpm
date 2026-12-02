@@ -1,0 +1,3 @@
+{
+  "scc": ["3.9.3","crate:scc@3.9.3","sha256-TLLJuptgjoUchPCkT+lZrd7Rd7E8csQcYDX5fk8WaTI=",1795427030,["saa","sdd"],{"build":false,"desc":"A collection of high-performance asynchronous/concurrent containers with both asynchronous and synchronous interfaces","edition":"2024","license":"Apache-2.0"}]
+}

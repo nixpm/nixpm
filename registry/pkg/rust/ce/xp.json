@@ -1,0 +1,3 @@
+{
+  "cexpr": ["0.6.0","crate:cexpr@0.6.0","sha256-oKQkuU4D0XGmRxwDI5z/XGKqnKw7nMOwTYdxo3yMWUo=",1633944712,[["nom@7","nom"]],{"desc":"A C expression parser and evaluator","edition":"2018","license":"Apache-2.0/MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "prost": ["0.14.6","crate:prost@0.14.6","sha256-lG99ahLbW5dmyyt8y3GmxTBla+hGGam3Bfk+Whgrru8=",1794505337,["bytes","prost-derive"],{"build":false,"desc":"A Protocol Buffers implementation for the Rust Language.","features":["default","derive","std"],"license":"Apache-2.0"}],
+  "prost-derive": ["0.14.6","crate:prost-derive@0.14.6","sha256-Y3MeF6N+3IZHbbxcWs9qum/xnVG8DTSGHigu+Id7U3g=",1794505327,["anyhow","itertools","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Generate encoding and decoding implementations for Prost annotated types.","license":"Apache-2.0","type":"proc-macro"}],
+  "prost-reflect": ["0.16.5","crate:prost-reflect@0.16.5","sha256-DaevBjbG14oj12TSoAD5oqQhXe0MK6Nvi/r8vPSitbY=",1783635064,["prost","prost-types"],{"build":false,"desc":"A protobuf library extending prost with reflection support and dynamic messages.","license":"MIT OR Apache-2.0"}],
+  "prost-types": ["0.14.6","crate:prost-types@0.14.6","sha256-76DEcdYpW0HNQrDWW1UrEAKdOwd3F9kD7n7omDo5xNM=",1794505345,["prost"],{"build":false,"desc":"Prost definitions of Protocol Buffers well known types.","features":["default","std"],"license":"Apache-2.0"}]
+}

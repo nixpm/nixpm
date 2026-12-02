@@ -1,0 +1,3 @@
+{
+  "try-lock": ["0.2.5","crate:try-lock@0.2.5","sha256-gv4yBB+mOVLqkVWItJ/x0XNE+C/8AY9NXDtS9tRheZI=",1701965596,[],{"desc":"A lightweight atomic lock.","edition":"2015","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "web-time": ["1.1.0","crate:web-time@1.1.0","sha256-8BResz4psOfxu+/AKpEKb0PUxHh9+/9aMtqbpXPyROY=",1709290306,[],{"desc":"Drop-in replacement for std::time for Wasm in browsers","license":"MIT OR Apache-2.0"}],
+  "web_atoms": ["0.3.0","crate:web_atoms@0.3.0","sha256-ZtotCAH95iXSSNzXQ8CyfHIW4iFFiSoYqLxmXuGIrh0=",1789137160,["phf","string_cache"],{"buildDeps":["phf_codegen","string_cache_codegen"],"desc":"Atoms for xml5ever and html5ever","entry":"lib.rs","license":"MIT OR Apache-2.0"}]
+}

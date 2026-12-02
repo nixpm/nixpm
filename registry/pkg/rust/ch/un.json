@@ -1,0 +1,3 @@
+{
+  "chunked_transfer": ["1.5.0","crate:chunked_transfer@1.5.0","sha256-D5hJw4WhpiuWbNBOvc5TrYM4oVYjzOJRwQ/YcBaXLQc=",1700714190,[],{"desc":"Encoder and decoder for HTTP chunked transfer coding (RFC 7230 § 4.1)","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

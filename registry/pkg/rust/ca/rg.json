@@ -1,0 +1,3 @@
+{
+  "cargo-platform": ["0.3.3","crate:cargo-platform@0.3.3","sha256-Weg+1p8S6pHDk1yx7fGIItRnbqJVvsV5TiApZ8e1p+c=",1776523067,["serde_core"],{"build":false,"desc":"Cargo's representation of a target platform.","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

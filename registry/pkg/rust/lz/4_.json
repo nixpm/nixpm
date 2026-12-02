@@ -1,0 +1,3 @@
+{
+  "lz4_flex": ["0.14.2","crate:lz4_flex@0.14.2","sha256-uhI1oqsHCYRmFrSnJ6bH72RwSAWDnLwAXLzVzJtBjg8=",1794733652,["twox-hash"],{"build":false,"desc":"Fastest LZ4 implementation in Rust, no unsafe by default.","features":["alloc","checked-decode","default","frame","safe-decode","safe-encode","std"],"license":"MIT"}]
+}

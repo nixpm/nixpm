@@ -1,0 +1,3 @@
+{
+  "rgb": ["0.8.53","crate:rgb@0.8.53","sha256-iOHrlD2sRGkHoTunTabjqgMQB3+V9sbLLnmlulcqQ5U=",1772044131,["bytemuck"],{"build":false,"desc":"`struct RGB/RGBA/etc.` for sharing pixels between crates + convenience methods for color manipulation. Allows no-copy high-level interoperability. Also adds com","features":["argb","as-bytes","bytemuck","default","grb"],"license":"MIT"}]
+}

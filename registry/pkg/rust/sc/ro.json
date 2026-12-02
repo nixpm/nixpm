@@ -1,0 +1,4 @@
+{
+  "scroll": ["0.13.0","crate:scroll@0.13.0","sha256-NRbiW/mEXQtYROStUWjtDjq2uIux+fcvshE8CKe3EnQ=",1748228645,[],{"build":false,"desc":"A suite of powerful, extensible, generic, endian-aware Read/Write traits for byte buffers","edition":"2024","features":["default","std"],"license":"MIT"}],
+  "scroll_derive": ["0.13.2","crate:scroll_derive@0.13.2","sha256-UmG/KDZbRxWTLTn+WrLIIRudOk40G+XYaVAcvT3Taq8=",1788113112,["proc-macro2","quote","syn"],{"build":false,"desc":"A macros 1.1 derive implementation for Pread and Pwrite traits from the scroll crate","edition":"2024","license":"MIT","type":"proc-macro"}]
+}

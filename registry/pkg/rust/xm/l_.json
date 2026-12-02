@@ -1,0 +1,4 @@
+{
+  "xml": ["1.4.0","crate:xml@1.4.0","sha256-6X++eK2HuZkqcEvcoX5zlhnxroMQAHTJ2l2xSo1kN5Y=",1786027813,[],{"build":false,"desc":"An XML library in pure Rust","license":"MIT"}],
+  "xml-rs": ["1.0.0","crate:xml-rs@1.0.0","sha256-FJvGc9h44oDr+X3++pkYM20fA/5XlJPO6RKtH7BGXXE=",1756132430,[["xml","xml1"]],{"build":false,"crate":"xml","desc":"A simple XML library in pure Rust (this crate has been renamed to `xml`)","edition":"2024","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "vsimd": ["0.8.0","crate:vsimd@0.8.0","sha256-v5Zc8P7RU/V97my5Aysr3dtApgE9qedXBlziZHcXbVo=",1672196781,[],{"desc":"SIMD utilities","license":"MIT"}]
+}

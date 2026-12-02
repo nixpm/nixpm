@@ -1,0 +1,3 @@
+{
+  "smawk": ["0.3.3","crate:smawk@0.3.3","sha256-HDHO0yksFQrvRvwlXY2JBTOybvKKqFdatAerK2wNbdk=",1781596677,[],{"build":false,"desc":"Functions for finding row-minima in a totally monotone matrix.","edition":"2024","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "eyre": ["0.6.14","crate:eyre@0.6.14","sha256-yN1MEgTjkOOniUnuMa0uP98Xon3RUOylAhAuq9T5h/M=",1786477668,["indenter","once_cell"],{"buildDeps":["autocfg"],"desc":"Flexible concrete Error Reporting type built on std::error::Error with customizable Reports","edition":"2018","features":["auto-install","default","track-caller"],"license":"MIT OR Apache-2.0"}]
+}

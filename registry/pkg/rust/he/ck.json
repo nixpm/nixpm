@@ -1,3 +1,5 @@
 {
-  "heck": ["0.5.0","crate:heck@0.5.0","sha256-vVMnzH1Jabhj7DZIjmlhH1Jdvp9NLxoSyb5eEhFQafU=",1710283343,[],{"desc":"heck is a case conversion library.","license":"MIT OR Apache-2.0"}]
+  "heck": ["0.5.0","crate:heck@0.5.0","sha256-vVMnzH1Jabhj7DZIjmlhH1Jdvp9NLxoSyb5eEhFQafU=",1710283343,[],{"desc":"heck is a case conversion library.","license":"MIT OR Apache-2.0"}],
+  "heck@0.3": ["0.3.3","crate:heck@0.3.3","sha256-dJYSHx6w7g68edxvs9NZw7GvxMuLS8u3AlTTTYYegXQ=",1622666439,["unicode-segmentation"],{"desc":"heck is a case conversion library.","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "heck@0.4": ["0.4.1","crate:heck@0.4.1","sha256-gnvAXYhyYGekq/ayBP1nxW1wUqI5bOKDb3BrOU1uI4I=",1675266710,[],{"desc":"heck is a case conversion library.","edition":"2018","features":["default"],"license":"MIT OR Apache-2.0"}]
 }

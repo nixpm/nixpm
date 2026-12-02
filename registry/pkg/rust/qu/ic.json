@@ -1,0 +1,7 @@
+{
+  "quick-error": ["2.0.1","crate:quick-error@2.0.1","sha256-w64aFSa2m0M47V/QIEAoLAeKd7H1ZCiCNiz0PEVi7bU=",1620389410,[],{"desc":"A macro which makes error types pleasant to write.","edition":"2018","license":"MIT/Apache-2.0"}],
+  "quick-error@1": ["1.2.3","crate:quick-error@1.2.3","sha256-/cAJv39J6QpVMh0RFI6veMqiiEkOFDItu0Wa6+K5+J0=",1577998598,[],{"desc":"A macro which makes error types pleasant to write.","edition":"2015","license":"MIT/Apache-2.0"}],
+  "quick-xml": ["0.42.0","crate:quick-xml@0.42.0","sha256-KwcfytYHhFfsLacc3qanDN/d+WwkqXK4GlksdDfhhcM=",1787426521,["memchr"],{"build":false,"desc":"High performance xml reader and writer","edition":"2024","features":["default"],"license":"MIT"}],
+  "quick-xml@0.41": ["0.41.0","crate:quick-xml@0.41.0","sha256-18nrXbth8S+v8DLQex6UlsgghJWkbE+NUDJJBjfzsOM=",1782756283,["memchr"],{"build":false,"desc":"High performance xml reader and writer","features":["default"],"license":"MIT"}],
+  "quickcheck": ["1.1.0","crate:quickcheck@1.1.0","sha256-XA+wsa7YtDfnzeOIcELzVxGE1MrJhVaoEXUOBL9HpZE=",1770749839,["env_logger","log","rand"],{"build":false,"desc":"Automatic property based testing with shrinking.","features":["default","env_logger","log","regex","use_logging"],"license":"Unlicense OR MIT"}]
+}

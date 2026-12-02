@@ -1,0 +1,3 @@
+{
+  "number_prefix": ["0.4.0","crate:number_prefix@0.4.0","sha256-HXvKIJc91PUwP0lKZcN+pyjd+AR7t6BzNA+bk9jrM2s=",1586224084,[],{"desc":"Library for numeric prefixes (kilo, giga, kibi).","edition":"2015","features":["default","std"],"license":"MIT"}]
+}

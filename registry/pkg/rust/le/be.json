@@ -1,0 +1,3 @@
+{
+  "lebe": ["0.5.3","crate:lebe@0.5.3","sha256-QRe4y6gtGI6YgCr+362qlDT6Ab/nLp9GrYijyIkmBMs=",1757180086,[],{"build":false,"desc":"Tiny, dead simple, high performance endianness conversions with a generic API","edition":"2018","license":"BSD-3-Clause"}]
+}

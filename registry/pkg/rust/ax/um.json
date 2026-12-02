@@ -1,0 +1,4 @@
+{
+  "axum-core": ["0.5.6","crate:axum-core@0.5.6","sha256-6uJfaKR6uZxAuBS3nsfoSAtGidlweDqfJHXm5Ah82+0=",1766827174,["bytes","futures-core","http","http-body","http-body-util","mime","pin-project-lite","sync_wrapper","tower-layer","tower-service"],{"build":false,"desc":"Core types and traits for axum","license":"MIT"}],
+  "axum-macros": ["0.5.1","crate:axum-macros@0.5.1","sha256-blDKhrfzrZQBXnhMfD7TbqHzQdFtVq3jbqbosj2Tcoc=",1776153301,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Macros for axum","features":["default"],"license":"MIT","type":"proc-macro"}]
+}

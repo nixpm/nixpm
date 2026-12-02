@@ -1,0 +1,3 @@
+{
+  "symlink": ["0.1.0","crate:symlink@0.1.0","sha256-KRuoQhxcK8dS1TKuuzVl2HOH/yb6fUP6ydO/e/Z0L5I=",1485498764,[],{"desc":"Create symlinks in a cross-platform manner","edition":"2015","license":"MIT/Apache-2.0"}]
+}

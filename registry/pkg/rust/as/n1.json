@@ -1,0 +1,3 @@
+{
+  "asn1-rs-derive": ["0.6.0","crate:asn1-rs-derive@0.6.0","sha256-E1sY2vV8DBFLt8LxehsgBjr/PbKVFldvUBh0M6pUjqY=",1737046341,["proc-macro2","quote",["syn@2","syn"],["synstructure@0.13","synstructure"]],{"build":false,"desc":"Derive macros for the `asn1-rs` crate","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

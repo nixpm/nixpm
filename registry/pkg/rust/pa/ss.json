@@ -1,0 +1,3 @@
+{
+  "password-hash": ["0.6.1","crate:password-hash@0.6.1","sha256-PAtp6H6en/io/YchVnnXY1pvR+hFxnQ775mdnB2cg0o=",1775610026,[],{"build":false,"desc":"Traits which describe the functionality of password hashing algorithms, with optional support for a `no_std`/`no_alloc`-friendly implementation of the PHC strin","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

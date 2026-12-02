@@ -1,0 +1,4 @@
+{
+  "ascii": ["1.1.0","crate:ascii@1.1.0","sha256-OkK7sX6SMgB9paJ3EdkYjgEkXbYbWq6GXMjRQkDpepU=",1663506252,[],{"desc":"ASCII-only equivalents to `char`, `str` and `String`.","edition":"2015","features":["alloc","default","std"],"license":"Apache-2.0 OR MIT"}],
+  "ascii-canvas": ["4.0.0","crate:ascii-canvas@4.0.0","sha256-kvVgHSFfjK7MiIENeoYS5oEGaYqPnS7gjph1THKmZAQ=",1727714050,["term"],{"build":false,"desc":"simple canvas for drawing lines and styled text and emitting to the terminal","license":"Apache-2.0/MIT"}]
+}

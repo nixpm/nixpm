@@ -1,0 +1,5 @@
+{
+  "object": ["0.41.0","crate:object@0.41.0","sha256-wc94URuxCTSN6tsxnve2ec84YWGY/2gKaA0yxuilfdI=",1794287545,["flate2","memchr","ruzstd"],{"build":false,"desc":"A unified interface for reading and writing object file formats.","edition":"2024","features":["archive","coff","compression","default","elf","goff","macho","pe","read","read_core","std","xcoff"],"license":"Apache-2.0 OR MIT"}],
+  "object@0.39": ["0.39.1","crate:object@0.39.1","sha256-UAte391jNd5MFBSMsdxwKpfusomG4cSOjMmIlSsDUEw=",1776760870,["flate2","memchr",["ruzstd@0.8","ruzstd"]],{"desc":"A unified interface for reading and writing object file formats.","edition":"2018","features":["archive","coff","compression","default","elf","macho","pe","read","read_core","std","xcoff"],"license":"Apache-2.0 OR MIT"}],
+  "object@0.40": ["0.40.0","crate:object@0.40.0","sha256-dVQe3lwA1zCDTDGBh3Q8z0Ne5+YXdPjqQchWbjoM508=",1785571615,["flate2","memchr","ruzstd"],{"build":false,"desc":"A unified interface for reading and writing object file formats.","edition":"2024","features":["archive","coff","compression","default","elf","macho","pe","read","read_core","std","xcoff"],"license":"Apache-2.0 OR MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "beef": ["0.5.2","crate:beef@0.5.2","sha256-vlgwddgL80zRVHvGM7BaU8bL6Haq9/u4ueYro7dAp+Y=",1653645349,[],{"desc":"More compact Cow","edition":"2018","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

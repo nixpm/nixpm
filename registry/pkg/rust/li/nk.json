@@ -1,0 +1,4 @@
+{
+  "linked-hash-map": ["0.5.6","crate:linked-hash-map@0.5.6","sha256-OJEqgNa5HccivaikpdUiQLICTqnJsC8eyx6Cm3NANO8=",1656186760,[],{"desc":"A HashMap wrapper that holds key-value pairs in insertion order","edition":"2015","license":"MIT/Apache-2.0"}],
+  "linktime-proc-macro": ["0.2.3","crate:linktime-proc-macro@0.2.3","sha256-yt7AT1sIDK017GY1ZomIlVtFPcTRh9HDxRHFZciQtf4=",1786312870,[],{"build":false,"desc":"proc-macro helpers for linktime crates (ctors, dtors, linker sections)","features":["default"],"license":"Apache-2.0 OR MIT","type":"proc-macro"}]
+}

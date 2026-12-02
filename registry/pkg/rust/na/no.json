@@ -1,0 +1,3 @@
+{
+  "nanorand": ["0.8.0","crate:nanorand@0.8.0","sha256-91dANJxjOQaEXYOeAA6WQw7OoT6kRTocaeQs5uhFUpE=",1749359573,[],{"build":false,"desc":"A tiny, fast, zero-dep library for random number generation.","features":["alloc","chacha","default","entropy","pcg64","std","tls","wyrand"],"license":"Zlib"}]
+}

@@ -1,0 +1,5 @@
+{
+  "logos": ["0.16.1","crate:logos@0.16.1","sha256-uq/y6yRT0m31of9ciW1kzBSH9tPzt5wLQIvoNz0wxVA=",1769781320,["logos-derive"],{"build":false,"desc":"Create ridiculously fast Lexers","features":["default","export_derive","logos-derive","std"],"license":"MIT OR Apache-2.0"}],
+  "logos-codegen": ["0.16.1","crate:logos-codegen@0.16.1","sha256-BAxA1dUn1ZU/THXhhSQPypfwQxyXTrMq1L6/NWnYS/s=",1769781274,["fnv","proc-macro2","quote","regex-automata","regex-syntax",["syn@2","syn"]],{"build":false,"desc":"Create ridiculously fast Lexers","license":"MIT OR Apache-2.0"}],
+  "logos-derive": ["0.16.1","crate:logos-derive@0.16.1","sha256-jFQhL/w413AEZK+xxQzg0WKQguqcH1RfgAmnLx37BRI=",1769781289,["logos-codegen"],{"build":false,"desc":"Create ridiculously fast Lexers","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

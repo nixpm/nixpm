@@ -1,0 +1,3 @@
+{
+  "sponge-cursor": ["0.1.0","crate:sponge-cursor@0.1.0","sha256-4kKnxDOM+e4Cd/jAePQYgTQ1Jl3X0gCWdruCv7MU+pk=",1778265952,[],{"build":false,"desc":"Cursor for sponge-based absorption and squeezing","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

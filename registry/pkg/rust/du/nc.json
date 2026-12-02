@@ -1,0 +1,3 @@
+{
+  "dunce": ["1.0.5","crate:dunce@1.0.5","sha256-/z0Db+3T5xEqjSqWXWYhAqljgJhqq/I/DuV/eWrcJ1U=",1722735406,[],{"build":false,"desc":"Normalize Windows paths to the most compatible format, avoiding UNC where possible","license":"CC0-1.0 OR MIT-0 OR Apache-2.0"}]
+}

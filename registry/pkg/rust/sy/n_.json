@@ -1,4 +1,5 @@
 {
   "syn": ["3.0.10","crate:syn@3.0.10","sha256-97cV14iYaG1AnSg+srFJg4JEVERXYGDoewq+YsM/F3g=",1794203592,["proc-macro2","quote","unicode-ident"],{"desc":"Parser for Rust source code","features":["clone-impls","default","derive","extra-traits","fold","full","parsing","printing","proc-macro","visit","visit-mut"],"license":"MIT OR Apache-2.0"}],
+  "syn@1": ["1.0.109","crate:syn@1.0.109","sha256-FcgsKZ5+03gugK0KHNM/izC6sHfe+BUOjJUWxohGlf8=",1677232723,["proc-macro2","quote","unicode-ident"],{"desc":"Parser for Rust source code","edition":"2018","features":["clone-impls","default","derive","parsing","printing","proc-macro","quote"],"license":"MIT OR Apache-2.0"}],
   "syn@2": ["2.0.119","crate:syn@2.0.119","sha256-jgtRuCtasz+YryAyeOpxdZuIyzVoYAKcCeEvG3fj55k=",1784075028,["proc-macro2","quote","unicode-ident"],{"build":false,"desc":"Parser for Rust source code","features":["clone-impls","default","derive","extra-traits","fold","full","parsing","printing","proc-macro","visit","visit-mut"],"license":"MIT OR Apache-2.0"}]
 }

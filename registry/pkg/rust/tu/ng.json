@@ -1,0 +1,3 @@
+{
+  "tungstenite": ["0.30.0","crate:tungstenite@0.30.0","sha256-pv/Nizqksy7gq0tymwlhZzoS/tTJ8AN05/MWXlxLysc=",1783774230,["bytes","data-encoding","http","httparse","log","rand","sha1","thiserror"],{"build":false,"desc":"Lightweight stream-based WebSocket implementation","features":["data-encoding","default","handshake","http","httparse","sha1"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "loop9": ["0.1.5","crate:loop9@0.1.5","sha256-sZ/Rd0Ce4MqevHVgd/NFtjq13slrzwZlM23S6PfxJWg=",1705317095,["imgref"],{"desc":"Tiny helper function to visit every pixel in the image together with its neighboring pixels. Duplicates pixels on the edges.","license":"MIT"}]
+}

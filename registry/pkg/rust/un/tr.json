@@ -1,0 +1,3 @@
+{
+  "untrusted": ["0.9.0","crate:untrusted@0.9.0","sha256-XCBMRovtaXtJ3W4+ML+DuEbirytQ0KDn8fAF/AIlmIU=",1626214406,[],{"desc":"Safe, fast, zero-panic, zero-crashing, zero-allocation parsing of untrusted inputs in Rust.","edition":"2018","license":"ISC"}]
+}

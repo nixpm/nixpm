@@ -1,3 +1,6 @@
 {
-  "termcolor": ["1.4.1","crate:termcolor@1.4.1","sha256-n3GElWuhHQvTifwj5dPxTeSZjnhIPbQ6A8yiyYu36co=",1704890432,[],{"desc":"A simple cross platform library for writing colored text to a terminal.","edition":"2018","license":"Unlicense OR MIT"}]
+  "term": ["1.2.1","crate:term@1.2.1","sha256-DP2yiKhtJib4AW8c4osRMKrs97QvlzJrJ3qNcAvb9/4=",1765039214,[],{"build":false,"desc":"A terminal formatting library","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "termcolor": ["1.4.1","crate:termcolor@1.4.1","sha256-n3GElWuhHQvTifwj5dPxTeSZjnhIPbQ6A8yiyYu36co=",1704890432,[],{"desc":"A simple cross platform library for writing colored text to a terminal.","edition":"2018","license":"Unlicense OR MIT"}],
+  "terminal_size": ["0.4.4","crate:terminal_size@0.4.4","sha256-vpIca8RYtcRrxlZiR6eVvqOtNMzBxR04etH1fp5XqOQ=",1774283954,["rustix"],{"build":false,"desc":"Gets the size of your Linux or Windows terminal","license":"MIT OR Apache-2.0"}],
+  "termtree": ["0.5.1","crate:termtree@0.5.1","sha256-RU9kAnLV9L/DYmYeVviaZ5FrKghbw4KQVLlE8n2qAPg=",1721918560,[],{"build":false,"desc":"Visualize tree-like data on the command-line","license":"MIT"}]
 }

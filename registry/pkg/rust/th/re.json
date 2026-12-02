@@ -1,3 +1,4 @@
 {
-  "thread_local": ["1.1.10","crate:thread_local@1.1.10","sha256-5XAxuGhRgck8C/UbWSKoYdNyrFB9HZYJlkZ9EUL4AZc=",1783718429,["cfg-if"],{"build":false,"desc":"Per-object thread-local storage","license":"MIT OR Apache-2.0"}]
+  "thread_local": ["1.1.10","crate:thread_local@1.1.10","sha256-5XAxuGhRgck8C/UbWSKoYdNyrFB9HZYJlkZ9EUL4AZc=",1783718429,["cfg-if"],{"build":false,"desc":"Per-object thread-local storage","license":"MIT OR Apache-2.0"}],
+  "threadpool": ["1.8.1","crate:threadpool@1.8.1","sha256-NaP8XnyEX9l2tNsIXkibNGKrKy9f2kIm9FY/gQZPWbw=",1589211847,["num_cpus"],{"desc":"A thread pool for running a number of jobs on a fixed set of worker threads.","edition":"2015","license":"MIT/Apache-2.0"}]
 }

@@ -1,0 +1,3 @@
+{
+  "euclid": ["0.22.14","crate:euclid@0.22.14","sha256-U8COIAWvxF/hgDq3zGPQ/6OIHTxGBIS9W4YoPVLO3UQ=",1773864026,["num-traits"],{"desc":"Geometry primitives","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

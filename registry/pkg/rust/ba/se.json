@@ -1,3 +1,6 @@
 {
-  "base64": ["0.23.1","crate:base64@0.23.1","sha256-r5yaX19pJKDZAEVubPduMPc8NdlDQtttzRgtNmHc5as=",1785846871,[],{"build":false,"desc":"encodes and decodes base64 as bytes or utf8","features":["alloc","default","simd-unsafe","std"],"license":"MIT OR Apache-2.0"}]
+  "base16ct": ["1.0.0","crate:base16ct@1.0.0","sha256-uLOZmEnJuBXKMuvLw/LlXP+wWCscLnwhk87zHmnjs6M=",1767460219,[],{"build":false,"desc":"Pure Rust implementation of Base16 a.k.a hexadecimal (RFC 4648) which avoids any usages of data-dependent branches/LUTs and thereby provides portable \"best effo","edition":"2024","license":"Apache-2.0 OR MIT"}],
+  "base64": ["0.23.1","crate:base64@0.23.1","sha256-r5yaX19pJKDZAEVubPduMPc8NdlDQtttzRgtNmHc5as=",1785846871,[],{"build":false,"desc":"encodes and decodes base64 as bytes or utf8","features":["alloc","default","simd-unsafe","std"],"license":"MIT OR Apache-2.0"}],
+  "base64@0.22": ["0.22.1","crate:base64@0.22.1","sha256-Rbg3/6Ixc0vx6y62Qcd/OxGYQ8G2w0UKBurtTZ02Z5c=",1714519000,[],{"desc":"encodes and decodes base64 as bytes or utf8","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "base64ct": ["1.8.3","crate:base64ct@1.8.3","sha256-c1fzKRJvJqdGy59KY94ZDoH2oyQxfhCBOAwHHEgyb5k=",1768192890,[],{"build":false,"desc":"Pure Rust implementation of Base64 (RFC 4648) which avoids any usages of data-dependent branches/LUTs and thereby provides portable \"best effort\" constant-time ","edition":"2024","license":"Apache-2.0 OR MIT"}]
 }

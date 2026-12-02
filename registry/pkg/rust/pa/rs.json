@@ -1,0 +1,3 @@
+{
+  "parse-zoneinfo": ["0.4.1","crate:parse-zoneinfo@0.4.1","sha256-AI6lLdkIpEeclW3pZpz2i4uQTpyLzuvzh2w0Koz01qE=",1752260609,[],{"build":false,"desc":"Parse zoneinfo files from the IANA database","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "dpi": ["0.1.2","crate:dpi@0.1.2","sha256-DFRTuQBlSRB3pO1FGVKmTxUlbbcbgQqR4GgV/51SLCQ=",1746170358,[],{"build":false,"desc":"Types for handling UI scaling","features":["default","std"],"license":"Apache-2.0 AND MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "id-arena": ["2.3.0","crate:id-arena@2.3.0","sha256-j/Y1RQSwa38k/QOJc09djWYfPNrIRRnuhG+boT7XKCs=",1768426846,[],{"build":false,"desc":"A simple, id-based arena.","features":["default","std"],"license":"MIT/Apache-2.0"}]
+}

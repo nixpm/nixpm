@@ -1,0 +1,4 @@
+{
+  "crc": ["3.4.0","crate:crc@3.4.0","sha256-3O+teJXzKjD6HqqEvtEWUDzwB2Ki1IWK/cZkrWRMUNs=",1764179162,["crc-catalog"],{"build":false,"desc":"Rust implementation of CRC with support of various standards","license":"MIT OR Apache-2.0"}],
+  "crc-catalog": ["2.5.0","crate:crc-catalog@2.5.0","sha256-xywXJc/BvFUSq7iidEAtkQoaAxWKKD//wb8jChQoYJc=",1777056295,[],{"build":false,"desc":"Catalog of CRC algorithms (generated from http://reveng.sourceforge.net/crc-catalogue) expressed as simple Rust structs.","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

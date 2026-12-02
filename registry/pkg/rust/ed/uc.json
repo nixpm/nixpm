@@ -1,0 +1,4 @@
+{
+  "educe": ["0.8.2","crate:educe@0.8.2","sha256-L1ONniJEHiKmd1dtlE2IolixnWLmey5i+SgZTOVO6R0=",1794107489,["enum-ordinalize","proc-macro2","quote","syn"],{"build":false,"desc":"This crate offers procedural macros designed to facilitate the swift implementation of Rust's built-in traits.","edition":"2024","features":["Clone","Copy","Debug","Default","Deref","DerefMut","Eq","Hash","Into","Ord","PartialEq","PartialOrd","default"],"license":"MIT","type":"proc-macro"}],
+  "educe@0.6": ["0.6.0","crate:educe@0.6.0","sha256-uqp8y6YXUVy849n2yL7eA7aoresktPnbYVlkij8q2v0=",1717227418,["enum-ordinalize","proc-macro2","quote",["syn@2","syn"]],{"desc":"This crate offers procedural macros designed to facilitate the swift implementation of Rust's built-in traits.","features":["Clone","Copy","Debug","Default","Deref","DerefMut","Eq","Hash","Into","Ord","PartialEq","PartialOrd","default"],"license":"MIT","type":"proc-macro"}]
+}

@@ -1,0 +1,3 @@
+{
+  "plain": ["0.2.3","crate:plain@0.2.3","sha256-EWYMym7BOtwFpfvfyF6Va+EyqKnJM36iuNCqqv1ligQ=",1511537313,[],{"desc":"A small Rust library that allows users to reinterpret data of certain types safely.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

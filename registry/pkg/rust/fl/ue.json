@@ -1,0 +1,3 @@
+{
+  "fluent-uri": ["0.4.1","crate:fluent-uri@0.4.1","sha256-97TvplMQ5DCEkb8kdtKWLhz0hh9WdaIP/3aBXe3Gtwc=",1762275320,["borrow-or-share","ref-cast"],{"build":false,"desc":"A generic URI/IRI handling library compliant with RFC 3986/3987.","features":["alloc","default","impl-error","std"],"license":"MIT"}]
+}

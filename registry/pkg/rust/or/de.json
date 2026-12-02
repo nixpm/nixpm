@@ -1,0 +1,6 @@
+{
+  "ordered-float": ["5.5.1","crate:ordered-float@5.5.1","sha256-NlsM2/jbvGON0p8/r5rGyRK0cbtSiojUhArD1NcE66U=",1792961700,["num-traits"],{"build":false,"desc":"Wrappers for total ordering on floats","features":["default","std"],"license":"MIT"}],
+  "ordered-float@2": ["2.10.1","crate:ordered-float@2.10.1","sha256-CgXoPjwAxxcKAUfbEkfKf+6alGdQo2fySZQWwpxbo54=",1696978115,["num-traits"],{"desc":"Wrappers for total ordering on floats","edition":"2018","features":["default","std"],"license":"MIT"}],
+  "ordered-float@3": ["3.9.2","crate:ordered-float@3.9.2","sha256-PA3tLxlqIojJTdK6uRz0tWWrou+Y9IpYFyjgApGfFzE=",1696978195,["num-traits"],{"desc":"Wrappers for total ordering on floats","features":["default","std"],"license":"MIT"}],
+  "ordered-stream": ["0.2.0","crate:ordered-stream@0.2.0","sha256-Ls0Ay60Bh30v8mHbKK7E/86DZ4o4fy141/QMY6HafrM=",1676130129,["futures-core","pin-project-lite"],{"desc":"Streams that are ordered relative to external events","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

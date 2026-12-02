@@ -1,3 +1,8 @@
 {
+  "typed-arena": ["2.0.2","crate:typed-arena@2.0.2","sha256-S4BMjblboSTH0Q2Gq2knYreqw9z8p6vaTQHImH7ADXo=",1673247188,[],{"desc":"The arena, a fast but limited type of allocator","edition":"2015","features":["default","std"],"license":"MIT"}],
+  "typed-builder": ["0.23.2","crate:typed-builder@0.23.2","sha256-Qg1IuG04pcwQi4p+9+qXDUjsPkdkjVwjiF9sm0Rjjj8=",1763550776,["typed-builder-macro"],{"build":false,"desc":"Compile-time type-checked builder derive","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "typed-builder-macro": ["0.23.2","crate:typed-builder-macro@0.23.2","sha256-QZDHs3K9ovUuPvpF4rOeD/2CDSRI99oJW4Yyw+K/94A=",1763550772,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Compile-time type-checked builder derive","edition":"2024","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "typed-path": ["0.13.0","crate:typed-path@0.13.0","sha256-4lujmR/na8xcs0PIZXcBTXmtBgGt/4kvH04G22Yo9rc=",1792466180,[],{"build":false,"desc":"Provides typed variants of Path and PathBuf for Unix and Windows","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "typeid": ["1.0.3","crate:typeid@1.0.3","sha256-0UuzDX6FxVUmXIbDK1qYN71SsCq+oTIUEE32GWw5+rQ=",1741047760,[],{"desc":"Const TypeId and non-'static TypeId","edition":"2018","license":"MIT OR Apache-2.0"}],
   "typenum": ["1.20.1","crate:typenum@1.20.1","sha256-ifF1C9eh3LWJNd3GZhZ/YcIXvKG2Nfx6wglzfm3EWCw=",1780070441,[],{"build":false,"desc":"Typenum is a Rust library for type-level numbers evaluated at compile time. It currently supports bits, unsigned integers, and signed integers. It also provides","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

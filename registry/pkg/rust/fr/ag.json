@@ -1,0 +1,3 @@
+{
+  "fragile": ["2.1.0","crate:fragile@2.1.0","sha256-PEUHuvOYu2sxdLf67EpnmJrjEu06pUydEhxopNy4YP8=",1775078235,["futures-core"],{"build":false,"desc":"Provides wrapper types for sending non-send values to other threads.","edition":"2018","features":["default","future","futures-core","stream"],"license":"Apache-2.0"}]
+}

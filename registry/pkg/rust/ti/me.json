@@ -1,4 +1,5 @@
 {
   "time": ["0.3.55","crate:time@0.3.55","sha256-didTuO0ZmQZR7UoioK7w5KC6bv55riMnFVSNvPKDgaQ=",1785571714,["deranged","num-conv","powerfmt","time-core"],{"build":false,"desc":"Date and time library. Fully interoperable with the standard library. Mostly compatible with #![no_std].","edition":"2024","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
-  "time-core": ["0.1.9","crate:time-core@0.1.9","sha256-bfjxRdkmfbJRrjU6se+APNvn8RmX6Wpyss2ErgJfHV0=",1781252042,[],{"build":false,"desc":"This crate is an implementation detail and should not be relied upon directly.","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "time-core": ["0.1.9","crate:time-core@0.1.9","sha256-bfjxRdkmfbJRrjU6se+APNvn8RmX6Wpyss2ErgJfHV0=",1781252042,[],{"build":false,"desc":"This crate is an implementation detail and should not be relied upon directly.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "time-macros": ["0.2.32","crate:time-macros@0.2.32","sha256-gIBeLygWpf7sd6Mu9uoRlXzZl2HJ0UNVD9FECBSKG5Q=",1784536057,["num-conv","time-core"],{"build":false,"desc":"Procedural macros for the time crate. This crate is an implementation detail and should not be relied upon directly.","edition":"2024","license":"MIT OR Apache-2.0","type":"proc-macro"}]
 }

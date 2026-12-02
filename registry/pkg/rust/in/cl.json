@@ -1,0 +1,4 @@
+{
+  "include_dir": ["0.7.4","crate:include_dir@0.7.4","sha256-4dVPkIBlUPeh6KWPE93njM2Oc3HZnsZH9FyMHpheEf4=",1718635579,["include_dir_macros"],{"build":false,"desc":"Embed the contents of a directory in your binary","features":["default"],"license":"MIT"}],
+  "include_dir_macros": ["0.7.4","crate:include_dir_macros@0.7.4","sha256-LcfTZVd15436OpcNeNIoit/2UKg8i31M53X7P+HOBbs=",1718635572,["proc-macro2","quote"],{"build":false,"desc":"The procedural macro used by include_dir","license":"MIT","type":"proc-macro"}]
+}

@@ -156,30 +156,35 @@ jobs:
           ALL_PATHS=()
           while IFS= read -r p; do
             [ -n "$p" ] && ALL_PATHS+=("$p")
-          done < <(nix path-info -r "${ROOTS[@]}" | sort -u)
-          echo "Total closure paths: ${#ALL_PATHS[@]}"
+          done < <(nix-store -qR "${ROOTS[@]}")
+          echo "Total topologically ordered closure paths: ${#ALL_PATHS[@]}"
 
-          # Deduplicate against https://cache.nixos.org so R2 stores only nixpm-* artifacts
-          TO_UPLOAD=()
+          # Sign nixpm-unique paths (paths not already on cache.nixos.org), preserving topological order
+          CACHED_SET="$(mktemp)"
+          trap 'rm -f "$KEY_FILE" "$CACHED_SET"' EXIT
+          printf '%s\n' "${ALL_PATHS[@]}" | xargs -P 32 -I{} bash -c '
+            p="$1"
+            base="${p#/nix/store/}"
+            hash="${base%%-*}"
+            if curl -fsI --max-time 5 "https://cache.nixos.org/${hash}.narinfo" >/dev/null 2>&1; then
+              printf "%s\n" "$p"
+            fi
+          ' _ {} > "$CACHED_SET"
+
+          TO_SIGN=()
           while IFS= read -r p; do
-            [ -n "$p" ] && TO_UPLOAD+=("$p")
-          done < <(
-            printf '%s\n' "${ALL_PATHS[@]}" | xargs -P 32 -I{} bash -c '
-              p="$1"
-              base="${p#/nix/store/}"
-              hash="${base%%-*}"
-              if ! curl -fsI --max-time 5 "https://cache.nixos.org/${hash}.narinfo" >/dev/null 2>&1; then
-                printf "%s\n" "$p"
-              fi
-            ' _ {}
-          )
+            [ -n "$p" ] && TO_SIGN+=("$p")
+          done < <(grep -Fxvf "$CACHED_SET" <(printf '%s\n' "${ALL_PATHS[@]}") || true)
 
-          echo "Uploading ${#TO_UPLOAD[@]} unique store path(s) (skipped $((${#ALL_PATHS[@]} - ${#TO_UPLOAD[@]})) already on cache.nixos.org)..."
-          if [ "${#TO_UPLOAD[@]}" -eq 0 ]; then
-            exit 0
-          fi
+          echo "Signing ${#TO_SIGN[@]} nixpm-unique path(s)..."
+          for ((i=0; i<${#TO_SIGN[@]}; i+=500)); do
+            chunk=("${TO_SIGN[@]:i:500}")
+            nix store sign --key-file "$KEY_FILE" "${chunk[@]}"
+          done
 
-          nix store sign --key-file "$KEY_FILE" "${TO_UPLOAD[@]}"
           S3_URI="s3://${R2_BUCKET}?endpoint=https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com&region=auto&compression=zstd&compression-level=9&parallel-compression=true&write-nar-listing=1&ls-compression=br"
-          AWS_DEFAULT_REGION=auto nix copy --no-recursive --to "$S3_URI" "${TO_UPLOAD[@]}"
-          echo "Published ${#TO_UPLOAD[@]} store path(s) to https://cache.nixpm.org!"
+          for ((i=0; i<${#ALL_PATHS[@]}; i+=500)); do
+            chunk=("${ALL_PATHS[@]:i:500}")
+            AWS_DEFAULT_REGION=auto nix copy --no-recursive --to "$S3_URI" "${chunk[@]}"
+          done
+          echo "Published ${#ALL_PATHS[@]} store path(s) (${#TO_SIGN[@]} newly signed) to https://cache.nixpm.org!"

@@ -1,0 +1,3 @@
+{
+  "page_size": ["0.6.0","crate:page_size@0.6.0","sha256-iPgYbpgnZ9gOVWODIUvoWkLRr2IMavCjKr6SgOkWJM0=",1691096443,["libc"],{"desc":"Provides an easy, fast, cross-platform way to retrieve the memory page size","edition":"2015","license":"MIT/Apache-2.0"}]
+}

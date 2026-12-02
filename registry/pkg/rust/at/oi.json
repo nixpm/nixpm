@@ -1,0 +1,4 @@
+{
+  "atoi": ["3.1.1","crate:atoi@3.1.1","sha256-2BDnoqeSfqVJMzNshNEWAWMrsGJ/ik8Z55MwLEm2zWo=",1792177515,["num-traits"],{"build":false,"desc":"Parse integers directly from `[u8]` slices in safe code","edition":"2024","features":["default","std"],"license":"MIT"}],
+  "atoi@2": ["2.0.0","crate:atoi@2.0.0","sha256-2k7xTc/8Fe4tNbb8K1r2KRVQyIz/r7EYCeb2LKWxOaY=",1665508902,["num-traits"],{"desc":"Parse integers directly from `[u8]` slices in safe code","features":["default","std"],"license":"MIT"}]
+}

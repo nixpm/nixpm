@@ -1,0 +1,3 @@
+{
+  "opaque-debug": ["0.4.0","crate:opaque-debug@0.4.0","sha256-8jn7Ol2357fVZULUXG5zMbqDM+Jdgt9pkiQ88b09FDk=",1770416246,[],{"build":false,"desc":"This crate is deprecated. Use explicit impl of `fmt::Debug` instead.","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

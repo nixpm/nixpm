@@ -1,3 +1,4 @@
 {
-  "hex": ["0.4.3","crate:hex@0.4.3","sha256-llCsvm54GCeIPOcSqNeASYy3BqViXYjfeddcD46a7xM=",1614768538,[],{"desc":"Encoding and decoding data into/from hexadecimal representation.","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+  "hex": ["0.4.3","crate:hex@0.4.3","sha256-llCsvm54GCeIPOcSqNeASYy3BqViXYjfeddcD46a7xM=",1614768538,[],{"desc":"Encoding and decoding data into/from hexadecimal representation.","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "hex-literal": ["1.1.0","crate:hex-literal@1.1.0","sha256-rdyHYSNhkZjYlZMb/DFBgsH/yi/ykNQWwxFnObQc0jg=",1761742241,[],{"build":false,"desc":"A macro for converting hexadecimal string literals to a byte array at compile time","edition":"2024","license":"MIT OR Apache-2.0"}]
 }

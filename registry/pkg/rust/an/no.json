@@ -1,0 +1,3 @@
+{
+  "annotate-snippets": ["0.12.18","crate:annotate-snippets@0.12.18","sha256-ssmuLXy2ZSb1a92HFUjst01JamKOcNCj4xXBuVZTmms=",1794409034,["anstyle","unicode-width"],{"build":false,"desc":"Format diagnostic reports, including highlighting snippets of text","edition":"2024","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

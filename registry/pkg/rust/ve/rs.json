@@ -1,0 +1,4 @@
+{
+  "version-compare": ["0.2.1","crate:version-compare@0.2.1","sha256-9g38CdgGt2yo0p5poEz0xpmfPf5Vck5wRJqB4Tgktl4=",1761926260,[],{"build":false,"desc":"Rust library to easily compare version numbers with no specific format, and test against various comparison operators.","license":"MIT"}],
+  "version_check": ["0.9.5","crate:version_check@0.9.5","sha256-tQZZutDs8hU+nNvD5jUzLJMyp3OcblIinn2y52wIA6c=",1721950694,[],{"build":false,"desc":"Tiny crate to check the version of the installed/running rustc.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

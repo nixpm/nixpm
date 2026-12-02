@@ -1,0 +1,3 @@
+{
+  "dialoguer": ["0.12.0","crate:dialoguer@0.12.0","sha256-1NaFFD5wVyUqTPTyhobaXXbBMWv707JW4YmK+JM4Hic=",1755963471,["console","shell-words","tempfile","zeroize"],{"build":false,"desc":"A command line prompting library.","features":["default","editor","password","tempfile","zeroize"],"license":"MIT"}]
+}

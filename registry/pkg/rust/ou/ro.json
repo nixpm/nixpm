@@ -1,0 +1,4 @@
+{
+  "ouroboros": ["0.18.5","crate:ouroboros@0.18.5","sha256-KQCOR/oEwyqt1ndsui1xhsbgp4Tcbzfrj4hDID/HaNw=",1736569002,["aliasable","ouroboros_macro","static_assertions"],{"build":false,"desc":"Easy, safe self-referential struct generation.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "ouroboros_macro": ["0.18.5","crate:ouroboros_macro@0.18.5","sha256-YcIupgny401ijkiLr9FX1XKA6e7HMFTrP3xCp+phUZc=",1736568972,[["heck@0.4","heck"],"proc-macro2",["proc-macro2-diagnostics@0.10","proc_macro2_diagnostics"],"quote",["syn@2","syn"]],{"build":false,"desc":"Proc macro for ouroboros crate.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

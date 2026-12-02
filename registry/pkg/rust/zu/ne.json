@@ -1,0 +1,5 @@
+{
+  "zune-core": ["0.5.3","crate:zune-core@0.5.3","sha256-AXI9hX5Gh7lw+5ETyxmf3wIni1p0E6+l+/zbAAji1/o=",1786136144,[],{"build":false,"desc":"Core utilities for image processing in the zune family of crates","license":"MIT OR Apache-2.0 OR Zlib"}],
+  "zune-inflate": ["0.2.54","crate:zune-inflate@0.2.54","sha256-baGe+Lv2eiqPzDZoweSfqIKjc+m/InXwF8QqZ4mLGg4=",1682858799,["simd-adler32"],{"desc":"A heavily optimized deflate decompressor in Pure Rust","features":["default","gzip","simd-adler32","std","zlib"],"license":"MIT OR Apache-2.0 OR Zlib"}],
+  "zune-jpeg": ["0.5.15","crate:zune-jpeg@0.5.15","sha256-poxNUPQE3fL1n9KWWK3T33lEQnhbnkaniXcOcwZ7sH0=",1774562273,["zune-core"],{"build":false,"desc":"A fast, correct and safe jpeg decoder","features":["default","neon","std","x86"],"license":"MIT OR Apache-2.0 OR Zlib"}]
+}

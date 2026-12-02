@@ -1,0 +1,3 @@
+{
+  "image-webp": ["0.2.4","crate:image-webp@0.2.4","sha256-Ev34VgYTN6eu1pUk12wVMMstKoDBOmI3iDgSLdxGjAU=",1756258875,["byteorder-lite","quick-error"],{"build":false,"desc":"WebP encoding and decoding in pure Rust","license":"MIT OR Apache-2.0"}]
+}

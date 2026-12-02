@@ -1,0 +1,3 @@
+{
+  "precomputed-hash": ["0.1.1","crate:precomputed-hash@0.1.1","sha256-0j/sJLGZ8yVIVyA6gImf6rLCYlora/rEOWkwmlXsZ/Q=",1506716754,[],{"desc":"A library intending to be a base dependency to expose a precomputed hash","edition":"2015","license":"MIT"}]
+}

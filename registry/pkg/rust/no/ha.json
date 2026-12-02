@@ -1,0 +1,3 @@
+{
+  "nohash-hasher": ["0.2.0","crate:nohash-hasher@0.2.0","sha256-0rjD4VqbSUiO2DBw4vDwHb1OV2Rw7GlajgnIWHD7eaM=",1581939493,[],{"desc":"An implementation of `std::hash::Hasher` which does not hash at all.","edition":"2018","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
+}

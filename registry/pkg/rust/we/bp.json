@@ -1,0 +1,4 @@
+{
+  "webpki-root-certs": ["1.0.12","crate:webpki-root-certs@1.0.12","sha256-CFdZ32uUHg/S80x5ucsuA8Iim3abfyRD51xDIig4NAk=",1794344945,[["rustls-pki-types","pki_types"]],{"build":false,"desc":"Mozilla trusted certificate authorities in self-signed X.509 format for use with crates other than webpki","license":"CDLA-Permissive-2.0"}],
+  "webpki-roots": ["1.0.12","crate:webpki-roots@1.0.12","sha256-2vhZo7/saG25Zmajf6He7gsosAPzX4K79XHnHip4Vtw=",1794344936,[["rustls-pki-types","pki_types"]],{"build":false,"desc":"Mozilla's CA root certificates for use with webpki","license":"CDLA-Permissive-2.0"}]
+}

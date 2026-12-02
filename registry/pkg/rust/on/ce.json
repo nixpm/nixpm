@@ -1,3 +1,4 @@
 {
-  "once_cell": ["1.21.4","crate:once_cell@1.21.4","sha256-zxpnYD8Plqi8KHQstLpaxBY8efqMEN3CPRuAAgyNtnY=",1773313192,[],{"build":false,"desc":"Single assignment cells and lazy values.","features":["alloc","default","race","std"],"license":"MIT OR Apache-2.0"}]
+  "once_cell": ["1.21.4","crate:once_cell@1.21.4","sha256-zxpnYD8Plqi8KHQstLpaxBY8efqMEN3CPRuAAgyNtnY=",1773313192,[],{"build":false,"desc":"Single assignment cells and lazy values.","features":["alloc","default","race","std"],"license":"MIT OR Apache-2.0"}],
+  "once_cell_polyfill": ["1.70.2","crate:once_cell_polyfill@1.70.2","sha256-4NVX2+GUAjhv6T9D0UjP0k3h/toEty1GfJY/d8VU7i4=",1761064872,[],{"build":false,"desc":"Polyfill for `OnceCell` stdlib feature for use with older MSRVs","features":["default"],"license":"MIT OR Apache-2.0"}]
 }

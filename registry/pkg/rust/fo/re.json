@@ -1,0 +1,5 @@
+{
+  "foreign-types": ["0.5.0","crate:foreign-types@0.5.0","sha256-io/eUiNiKJtNVmOw5854bNBg2j63k90Z/SkYykhtk4c=",1570994655,["foreign-types-macros","foreign-types-shared"],{"desc":"A framework for Rust wrappers over C APIs","edition":"2018","features":["default","std"],"license":"MIT/Apache-2.0"}],
+  "foreign-types-macros": ["0.2.4","crate:foreign-types-macros@0.2.4","sha256-3fvR+fMEiaYtBuKoY1uIEiUrMGBYzh8rMO4UyGR7IZ8=",1784752439,["proc-macro2","quote","syn"],{"build":false,"desc":"An internal crate used by foreign-types","edition":"2018","license":"MIT/Apache-2.0","type":"proc-macro"}],
+  "foreign-types-shared": ["0.3.1","crate:foreign-types-shared@0.3.1","sha256-DeYZFNIlFaRFCX/Le5q5J6M6OmHV0+mUQVBcyreNx4c=",1647900397,[],{"desc":"An internal crate used by foreign-types","edition":"2018","license":"MIT/Apache-2.0"}]
+}

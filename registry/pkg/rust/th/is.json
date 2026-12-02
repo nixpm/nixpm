@@ -1,4 +1,6 @@
 {
   "thiserror": ["2.0.21","crate:thiserror@2.0.21","sha256-y3Wx4o22VmmlQ+P653psq3hw2aPiYxcM2EMA393nmQI=",1790195047,["thiserror-impl"],{"desc":"derive(Error)","features":["default","std"],"license":"MIT OR Apache-2.0"}],
-  "thiserror-impl": ["2.0.21","crate:thiserror-impl@2.0.21","sha256-LSnwWLJf4dDvKOaR0kNM7QMHYqzWSAR3sW4LeoXg56Y=",1790195045,["proc-macro2","quote","syn"],{"build":false,"desc":"Implementation detail of the `thiserror` crate","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+  "thiserror-impl": ["2.0.21","crate:thiserror-impl@2.0.21","sha256-LSnwWLJf4dDvKOaR0kNM7QMHYqzWSAR3sW4LeoXg56Y=",1790195045,["proc-macro2","quote","syn"],{"build":false,"desc":"Implementation detail of the `thiserror` crate","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "thiserror-impl@1": ["1.0.69","crate:thiserror-impl@1.0.69","sha256-YAZkQB2KhIQ+3ZDYs1Bxmr0Csbr8zrzpm9jORO15yZw=",1731219844,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Implementation detail of the `thiserror` crate","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "thiserror@1": ["1.0.69","crate:thiserror@1.0.69","sha256-a8ne8R60VHTMEWZewsuMzH4UqluPMQprtriVnnkkNvo=",1731219850,[["thiserror-impl@1","thiserror_impl"]],{"desc":"derive(Error)","license":"MIT OR Apache-2.0"}]
 }

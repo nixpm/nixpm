@@ -1,0 +1,3 @@
+{
+  "flagset": ["0.4.7","crate:flagset@0.4.7","sha256-rfFO5/T4dF7ncUFE0VktTa3gyEh4/LDRFNAgV6MHI3Y=",1743727494,[],{"desc":"Data types and a macro for generating enumeration-based bit flags","license":"Apache-2.0"}]
+}

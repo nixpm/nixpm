@@ -1,0 +1,3 @@
+{
+  "impl-more": ["0.3.10","crate:impl-more@0.3.10","sha256-yBYYHnx3n1/KhMx2jmhgMSC/XGFY4FT8mhOJNQS+xOQ=",1791648669,[],{"build":false,"desc":"Concise, declarative trait implementation macros","license":"MIT OR Apache-2.0"}]
+}

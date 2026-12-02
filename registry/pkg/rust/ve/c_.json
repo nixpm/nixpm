@@ -1,0 +1,3 @@
+{
+  "vec_map": ["0.8.2","crate:vec_map@0.8.2","sha256-1Xj9sj/TvnRjMqW4ALaZXnVfZXN+8sDwnamEVsD5q7E=",1588772290,[],{"desc":"A simple map based on a vector for small integer keys","edition":"2015","license":"MIT/Apache-2.0"}]
+}

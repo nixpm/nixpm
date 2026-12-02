@@ -1,0 +1,3 @@
+{
+  "scrypt": ["0.12.0","crate:scrypt@0.12.0","sha256-yt3ZYhtynli2Exjxnq/d7ORuedE+oMTvTfMBfy5Smrk=",1776862646,["cfg-if","pbkdf2","salsa20","sha2"],{"build":false,"desc":"Scrypt password-based key derivation function","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

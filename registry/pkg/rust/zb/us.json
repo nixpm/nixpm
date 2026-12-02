@@ -1,0 +1,4 @@
+{
+  "zbus_macros": ["6.5.0","crate:zbus_macros@6.5.0","sha256-3qVkRDGA7jhmKAjMEUqjKik67NQsi5W3Le39V4bHrRo=",1795213924,["proc-macro2","quote","syn","zbus_utils"],{"build":false,"desc":"proc-macros for zbus","edition":"2024","features":["comms","default","proxy","service"],"license":"MIT","type":"proc-macro"}],
+  "zbus_utils": ["6.1.0","crate:zbus_utils@6.1.0","sha256-zbLtSpsfaVNLynVNkMQlGAt5T6N3Hhp/78yHttDBi/s=",1793307420,["proc-macro2","quote","serde","syn",["winnow@1","winnow"]],{"build":false,"desc":"Various utilities used by the zbus and zgvariant crates.","edition":"2024","features":["default"],"license":"MIT"}]
+}

@@ -1,3 +1,5 @@
 {
-  "getrandom": ["0.4.3","crate:getrandom@0.4.3","sha256-mrq7A2TXUKj7Bq72bae8Os3IFmrYvr3a8JssWKNiYNA=",1781719319,["cfg-if","libc","rand_core"],{"desc":"A small cross-platform library for retrieving random data from system source","edition":"2024","features":["std","sys_rng"],"license":"MIT OR Apache-2.0"}]
+  "getrandom": ["0.4.3","crate:getrandom@0.4.3","sha256-mrq7A2TXUKj7Bq72bae8Os3IFmrYvr3a8JssWKNiYNA=",1781719319,["cfg-if","libc","rand_core"],{"desc":"A small cross-platform library for retrieving random data from system source","edition":"2024","features":["std","sys_rng"],"license":"MIT OR Apache-2.0"}],
+  "getrandom@0.2": ["0.2.17","crate:getrandom@0.2.17","sha256-p3too/Ip6ukNdfA3vM0rOCfb2bST2BbvIZTSR4kBzU8=",1768165793,["cfg-if","libc"],{"build":false,"desc":"A small cross-platform library for retrieving random data from system source","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "getrandom@0.3": ["0.3.4","crate:getrandom@0.3.4","sha256-cFgw4woE4NyheMo3kiTnmP5N2N598UbcEgknPPFIOHY=",1760464056,["cfg-if","libc"],{"desc":"A small cross-platform library for retrieving random data from system source","license":"MIT OR Apache-2.0"}]
 }

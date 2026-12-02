@@ -1,0 +1,3 @@
+{
+  "ctor-proc-macro": ["0.0.13","crate:ctor-proc-macro@0.0.13","sha256-a9SrFMvl1LCj2LJ7zNhQaEDadMsyWWKToodbPY13B0I=",1776892637,[],{"build":false,"desc":"proc-macro support for the ctor crate","features":["default"],"license":"Apache-2.0 OR MIT","type":"proc-macro"}]
+}

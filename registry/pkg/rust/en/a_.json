@@ -1,0 +1,3 @@
+{
+  "ena": ["0.14.4","crate:ena@0.14.4","sha256-KE9jqqZC2gcshCdI/h4LKrSug20/luPKWYGvpag96AI=",1770765427,["log"],{"build":false,"desc":"Union-find, congruence closure, and other unification code. Based on code from rustc.","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

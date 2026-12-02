@@ -1,0 +1,3 @@
+{
+  "libm": ["0.2.16","crate:libm@0.2.16","sha256-hpSC/EeZ7LiM001yB0p8pYkimX8h0xHdSQIQ145lg20=",1769224461,[],{"desc":"libm in pure Rust","features":["arch","default"],"license":"MIT"}]
+}

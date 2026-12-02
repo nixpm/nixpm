@@ -1,0 +1,3 @@
+{
+  "nalgebra-macros": ["0.3.0","crate:nalgebra-macros@0.3.0","sha256-k0W9CSDcDo0s07oOk1s0PZRFzUUOH3eXRa/W6nhPiuI=",1753964853,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Procedural macros for nalgebra","edition":"2024","license":"Apache-2.0","type":"proc-macro"}]
+}

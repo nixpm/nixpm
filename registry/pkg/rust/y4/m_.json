@@ -1,0 +1,3 @@
+{
+  "y4m": ["0.8.0","crate:y4m@0.8.0","sha256-jOarC5Gd/erazVFQqhZru80iZY1YtfHQ0JbXw0n+kVg=",1682076730,[],{"desc":"YUV4MPEG2 (.y4m) Encoder/Decoder.","edition":"2015","license":"MIT"}]
+}

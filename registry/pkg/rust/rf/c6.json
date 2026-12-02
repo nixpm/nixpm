@@ -1,0 +1,3 @@
+{
+  "rfc6979": ["0.6.0","crate:rfc6979@0.6.0","sha256-oljn7bOOhyeGA7NMfoCIKQG4mDEOx0NcTXbii/X+GlE=",1782786104,[["crypto-bigint","bigint"],"hmac"],{"build":false,"desc":"Pure Rust implementation of RFC6979: Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)","edition":"2024","license":"Apache-2.0 OR MIT"}]
+}

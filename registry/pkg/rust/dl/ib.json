@@ -1,0 +1,3 @@
+{
+  "dlib": ["0.5.3","crate:dlib@0.5.3","sha256-J96eYAvFHE2rOoaLYuGHY1CnxBBpmMW4aIgjxK/bkT8=",1772076724,[["libloading@0.8","libloading"]],{"build":false,"desc":"Helper macros for handling manually loading optional system libraries.","license":"MIT"}]
+}

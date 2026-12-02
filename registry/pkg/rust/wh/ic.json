@@ -1,0 +1,3 @@
+{
+  "which": ["8.0.6","crate:which@8.0.6","sha256-G6+ps9UOtpeUqaC5io3Co4yvPh/gBA4GEolzWrJcgDg=",1787767568,["libc"],{"build":false,"desc":"A Rust equivalent of Unix command \"which\". Locate installed executable in cross platforms.","features":["default","real-sys"],"license":"MIT"}]
+}

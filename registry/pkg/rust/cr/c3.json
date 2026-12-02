@@ -1,3 +1,4 @@
 {
+  "crc32c": ["0.6.9","crate:crc32c@0.6.9","sha256-87Towvj7xb8wYtd1yCdsnVpZd7THYTROzxYxT/tPJDQ=",1793655368,[],{"buildDeps":["rustc_version"],"desc":"Safe implementation for hardware accelerated CRC32C instructions with software fallback","edition":"2018","license":"MIT OR Apache-2.0"}],
   "crc32fast": ["1.5.6","crate:crc32fast@1.5.6","sha256-WaXZSF2p+N7Q10v4xk0hZknCxrqWOOKAOUjGKdkRVPw=",1795519109,["cfg-if"],{"desc":"Fast, SIMD-accelerated CRC32 (IEEE) checksum computation","features":["default","std"],"license":"MIT OR Apache-2.0"}]
 }

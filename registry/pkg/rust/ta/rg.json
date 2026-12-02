@@ -1,0 +1,4 @@
+{
+  "target-lexicon": ["0.13.6","crate:target-lexicon@0.13.6","sha256-00NIMRo4+O0f1QyG8YV8omlFNW77oad5hKwX50lftgY=",1794588699,[],{"desc":"LLVM target triple types","edition":"2018","features":["default"],"license":"Apache-2.0 WITH LLVM-exception"}],
+  "target-tuple": ["1.0.2","crate:target-tuple@1.0.2","sha256-ATEgbuLphFZ2cKLFexQf0t/PpKn5ZHUJMMFr/fwQTNU=",1788829078,[],{"desc":"TARGET and HOST tuples","license":"MIT OR Apache-2.0"}]
+}

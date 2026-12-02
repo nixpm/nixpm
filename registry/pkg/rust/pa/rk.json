@@ -1,4 +1,7 @@
 {
+  "parking": ["2.2.1","crate:parking@2.2.1","sha256-8owGBg+uNiduavbWVZHawMEYEzixnO7nPy8ZficPip4=",1725730743,[],{"build":false,"desc":"Thread parking and unparking","edition":"2018","license":"Apache-2.0 OR MIT"}],
   "parking_lot": ["0.13.0","crate:parking_lot@0.13.0","sha256-doPkCjCxpVEjjca8STp6D4+BOuFB+Cl0cCqnHsfkmig=",1792578645,["lock_api","parking_lot_core"],{"build":false,"desc":"More compact and efficient implementations of the standard synchronization primitives.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}],
-  "parking_lot_core": ["0.10.0","crate:parking_lot_core@0.10.0","sha256-lseGN9idMdk7GsB4NUYRsz1M9gp/vBqv1A4vmDUzKRc=",1792578641,["libc","smallvec"],{"build":false,"desc":"An advanced API for creating custom synchronization primitives.","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "parking_lot@0.12": ["0.12.5","crate:parking_lot@0.12.5","sha256-kqQxmjJ/AeMVteOSbZBBDJb1IojTGZ79gmkPVrNjcFI=",1759534454,[["lock_api@0.4","lock_api"],["parking_lot_core@0.9","parking_lot_core"]],{"build":false,"desc":"More compact and efficient implementations of the standard synchronization primitives.","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "parking_lot_core": ["0.10.0","crate:parking_lot_core@0.10.0","sha256-lseGN9idMdk7GsB4NUYRsz1M9gp/vBqv1A4vmDUzKRc=",1792578641,["libc","smallvec"],{"build":false,"desc":"An advanced API for creating custom synchronization primitives.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "parking_lot_core@0.9": ["0.9.12","crate:parking_lot_core@0.9.12","sha256-EoLH+cNcdZnNTXHLU6St1b4fUYXyMfaWIEdHGivqv2g=",1759534423,["cfg-if","libc","smallvec"],{"desc":"An advanced API for creating custom synchronization primitives.","license":"MIT OR Apache-2.0"}]
 }

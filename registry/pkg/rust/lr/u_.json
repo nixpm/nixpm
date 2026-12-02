@@ -1,0 +1,6 @@
+{
+  "lru": ["0.19.2","crate:lru@0.19.2","sha256-0soXlGEh2ajirr6si3ncYMT6MZ+w1H/qC72h13uSvoU=",1795441103,["hashbrown"],{"build":false,"desc":"A LRU cache implementation","edition":"2024","features":["default","hashbrown"],"license":"MIT"}],
+  "lru-cache": ["0.1.2","crate:lru-cache@0.1.2","sha256-+IF5GcG+31MYzTlyRoYCMJNiGCDJ1x8Af3rFCIuRuEA=",1553130242,["linked-hash-map"],{"desc":"A cache that holds a limited number of key-value pairs","edition":"2015","license":"MIT/Apache-2.0"}],
+  "lru-slab": ["0.1.3","crate:lru-slab@0.1.3","sha256-lXK0jWQcEv2OJhq93tXJlCdngBtgokrY8V8fk8AAjR0=",1789327187,[],{"build":false,"desc":"Pre-allocated storage with constant-time LRU tracking","license":"MIT OR Apache-2.0 OR Zlib"}],
+  "lru@0.18": ["0.18.5","crate:lru@0.18.5","sha256-n3eFVG6OgkuXPrn2H0Ht8OvV1cEHN6djCgxeRixb4vg=",1790130790,["hashbrown"],{"build":false,"desc":"A LRU cache implementation","edition":"2015","features":["default","hashbrown"],"license":"MIT"}]
+}

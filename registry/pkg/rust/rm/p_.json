@@ -1,0 +1,4 @@
+{
+  "rmp": ["0.8.15","crate:rmp@0.8.15","sha256-h/ClnK5OwriN20Y/8pciw4z9p+2TBpCwVdjxtj295Ng=",1766534066,["num-traits"],{"build":false,"desc":"Pure Rust MessagePack serialization implementation","edition":"2024","features":["default","std"],"license":"MIT"}],
+  "rmp-serde": ["1.3.1","crate:rmp-serde@1.3.1","sha256-SOznhMom+g9EhycFR7QavFeD+k+DICXZXeB85Xgo9h0=",1766534082,["rmp","serde"],{"build":false,"desc":"Serde support for MessagePack","edition":"2024","license":"MIT"}]
+}

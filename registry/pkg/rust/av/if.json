@@ -1,0 +1,3 @@
+{
+  "avif-serialize": ["0.8.9","crate:avif-serialize@0.8.9","sha256-Qml/BGkQt85ByID+oXQpQsRmgO+FcaRNY8R8UZJEDy0=",1778148844,["arrayvec"],{"build":false,"desc":"Minimal writer for AVIF header structure (MPEG/HEIF/MIAF/ISO-BMFF)","edition":"2024","license":"BSD-3-Clause"}]
+}

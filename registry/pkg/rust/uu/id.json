@@ -1,3 +1,4 @@
 {
-  "uuid": ["1.29.3","crate:uuid@1.29.3","sha256-2xkGKXfvubvNzJ1EiR+OxlcGAmL9sz6MfiWAEeRqLz0=",1794878384,[],{"build":false,"desc":"A library to generate and parse UUIDs.","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
+  "uuid": ["1.29.3","crate:uuid@1.29.3","sha256-2xkGKXfvubvNzJ1EiR+OxlcGAmL9sz6MfiWAEeRqLz0=",1794878384,[],{"build":false,"desc":"A library to generate and parse UUIDs.","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "uuid-simd": ["0.8.0","crate:uuid-simd@0.8.0","sha256-m/CBHqzY+iD0+KdPXp5q1C0fSoN9BLPja8H24cedwfQ=",1672196827,["outref","uuid","vsimd"],{"desc":"SIMD-accelerated UUID operations","features":["alloc","default","detect","std","uuid"],"license":"MIT"}]
 }

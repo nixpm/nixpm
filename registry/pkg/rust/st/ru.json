@@ -1,3 +1,4 @@
 {
-  "strum": ["0.28.0","crate:strum@0.28.0","sha256-Lza72NPsi49qZ4/3wBvoXiWmyW2IMNo5vlDHxE4AFf4=",1771775176,[],{"build":false,"desc":"Helpful macros for working with enums and strings","features":["default","std"],"license":"MIT"}]
+  "strum": ["0.28.0","crate:strum@0.28.0","sha256-Lza72NPsi49qZ4/3wBvoXiWmyW2IMNo5vlDHxE4AFf4=",1771775176,[],{"build":false,"desc":"Helpful macros for working with enums and strings","features":["default","std"],"license":"MIT"}],
+  "strum_macros": ["0.28.0","crate:strum_macros@0.28.0","sha256-sUaznJCXuFJTHM8/mLRtIKnf+w0ZnaEL+3XUQn31Jek=",1771775161,["heck","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Helpful macros for working with enums and strings","license":"MIT","type":"proc-macro"}]
 }

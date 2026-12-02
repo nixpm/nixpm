@@ -1,0 +1,3 @@
+{
+  "pxfm": ["0.1.30","crate:pxfm@0.1.30","sha256-A9t4kLAjskDOQD2df1lM53Z/VK0KFO1XrjDjGdCSQu4=",1783320235,[],{"build":false,"desc":"Fast and accurate math","edition":"2024","license":"BSD-3-Clause OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "litrs": ["1.1.0","crate:litrs@1.1.0","sha256-cuaWoc4fDvH5EFNRmLT1K8Wp/5cH02l66MkjwPmm8n8=",1795539552,[],{"build":false,"desc":"Parse and inspect Rust literals (i.e. tokens in the Rust programming language representing fixed values). Particularly useful for proc macros, but can also be u","license":"MIT OR Apache-2.0"}]
+}

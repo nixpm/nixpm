@@ -1,0 +1,4 @@
+{
+  "instability": ["0.3.14","crate:instability@0.3.14","sha256-NxEIRxDfmZeORG/N0Znwdxyq8g2Pvfug8gDFpMsJawA=",1790112990,["darling","indoc","proc-macro2","quote","syn"],{"build":false,"desc":"Rust API stability attributes for the rest of us. A fork of the `stability` crate.","license":"MIT","type":"proc-macro"}],
+  "instant": ["0.1.13","crate:instant@0.1.13","sha256-Vm3OjDruJ5i2pHkuqMHGfyU2L6+d8xf+/W/qYpADQf0=",1715975773,["cfg-if"],{"desc":"Unmaintained, consider using web-time instead - A partial replacement for std::time::Instant that works on WASM to.","edition":"2018","license":"BSD-3-Clause"}]
+}

@@ -1,3 +1,4 @@
 {
-  "strsim": ["0.11.1","crate:strsim@0.11.1","sha256-RqMWnA9H7bWXrkWFtsp+ImypxBEuJpIeWAcdy5u+W8A=",1712096289,[],{"desc":"Implementations of string similarity metrics. Includes Hamming, Levenshtein, OSA, Damerau-Levenshtein, Jaro, Jaro-Winkler, and Sørensen-Dice.","license":"MIT"}]
+  "strsim": ["0.11.1","crate:strsim@0.11.1","sha256-RqMWnA9H7bWXrkWFtsp+ImypxBEuJpIeWAcdy5u+W8A=",1712096289,[],{"desc":"Implementations of string similarity metrics. Includes Hamming, Levenshtein, OSA, Damerau-Levenshtein, Jaro, Jaro-Winkler, and Sørensen-Dice.","license":"MIT"}],
+  "strsim@0.8": ["0.8.0","crate:strsim@0.8.0","sha256-fjNchuFUUUym+6mB8mvsczfJ62vb4qla9/JxIX7TcjQ=",1534717741,[],{"desc":"Implementations of string similarity metrics. Includes Hamming, Levenshtein, OSA, Damerau-Levenshtein, Jaro, and Jaro-Winkler.","edition":"2015","license":"MIT"}]
 }

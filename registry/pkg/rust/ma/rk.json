@@ -1,0 +1,3 @@
+{
+  "markup5ever": ["0.40.0","crate:markup5ever@0.40.0","sha256-3lAqoBH6JegxoYRHCIxEuNRQFZX7NKwtdRq8yNw13Wg=",1789137172,["log","tendril","web_atoms"],{"build":false,"desc":"Common code for xml5ever and html5ever","entry":"lib.rs","license":"MIT OR Apache-2.0"}]
+}

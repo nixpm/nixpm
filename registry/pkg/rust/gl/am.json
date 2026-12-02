@@ -1,0 +1,3 @@
+{
+  "glam": ["0.34.3","crate:glam@0.34.3","sha256-EObolD4fo6bqoZmKVtqPg8UtGrc8i0ImLX79EXSW1Vc=",1794105122,[],{"build":false,"desc":"A simple and fast 3D math library for games and graphics","edition":"2024","features":["all-types","default","f64","float-types","i16","i32","i64","i8","integer-types","isize","size-types","std","u16","u32","u64","u8","usize"],"license":"MIT OR Apache-2.0"}]
+}

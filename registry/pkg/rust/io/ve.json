@@ -1,0 +1,3 @@
+{
+  "iovec": ["0.1.4","crate:iovec@0.1.4","sha256-yuVLnr6cFXLH+ZCnv3jZwLeOVdBcouRlJt70jKrOx/M=",1570644596,["libc"],{"desc":"Portable buffer type for scatter/gather I/O operations","edition":"2015","license":"MIT/Apache-2.0"}]
+}

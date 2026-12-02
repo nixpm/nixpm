@@ -1,0 +1,4 @@
+{
+  "cpp_demangle": ["0.5.1","crate:cpp_demangle@0.5.1","sha256-RQURMvh96qiKE+XMUaSNLW5ja7HQawnCU2UQeMp4aNM=",1762359793,["cfg-if"],{"desc":"A crate for demangling C++ symbols","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "cpp_demangle@0.4": ["0.4.5","crate:cpp_demangle@0.4.5","sha256-YeEBMGWblcFMnWDh4kbJWCG1R5F29D8YGn4TEun0a6w=",1758678424,["cfg-if"],{"desc":"A crate for demangling C++ symbols","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+}

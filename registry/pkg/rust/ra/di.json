@@ -1,0 +1,4 @@
+{
+  "radium": ["0.7.0","crate:radium@0.7.0","sha256-xflBIUNBM4uWJD57yPwRrRXYgyWRRXZKfztMah+RlhI=",1636576150,[],{"desc":"Portable interfaces for maybe-atomic types","edition":"2018","license":"MIT"}],
+  "radix_trie": ["0.2.1","crate:radix_trie@0.2.1","sha256-YbMciUsu8iLCYPBL82fCE/EbOlopwEu6+luD25fUpV4=",1603363314,["endian-type","nibble_vec"],{"desc":"Generic radix trie data-structure.","edition":"2018","license":"MIT"}]
+}

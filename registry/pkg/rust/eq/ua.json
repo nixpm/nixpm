@@ -1,0 +1,4 @@
+{
+  "equator": ["0.4.2","crate:equator@0.4.2","sha256-8LipQ1+BjuXzzubj4ow7Q+Fq51lZ6h374Mqn1Ooruxs=",1734794759,["equator-macro"],{"build":false,"desc":"Composable assertion library","license":"MIT"}],
+  "equator-macro": ["0.4.2","crate:equator-macro@0.4.2","sha256-198zEiQ4eJ/ec/VMIFYSXlS9FnByu4w5zF88Q5Dte7g=",1734794747,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Composable assertion library","license":"MIT","type":"proc-macro"}]
+}

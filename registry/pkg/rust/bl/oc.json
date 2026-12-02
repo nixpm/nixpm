@@ -1,3 +1,6 @@
 {
-  "block-buffer": ["0.12.1","crate:block-buffer@0.12.1","sha256-e+r1va/puRC713K1PjJLsIuPFx0qd3N1cHtA26lkiQs=",1781192405,["hybrid-array"],{"build":false,"desc":"Buffer types for block processing of data","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "block-buffer": ["0.12.1","crate:block-buffer@0.12.1","sha256-e+r1va/puRC713K1PjJLsIuPFx0qd3N1cHtA26lkiQs=",1781192405,["hybrid-array"],{"build":false,"desc":"Buffer types for block processing of data","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "block-buffer@0.10": ["0.10.4","crate:block-buffer@0.10.4","sha256-bwr2UJKHUL3gzEEU1xE1uhfZ0qK8nTXk/TTyKHLwSj4=",1678327705,[["generic-array@0.14","generic_array"]],{"desc":"Buffer type for block processing of data","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "block-padding": ["0.4.2","crate:block-padding@0.4.2","sha256-fHDV+mIyCd4y9LOcTNy5JQpD7gGftuY05GmkKCHlRzI=",1764169281,["hybrid-array"],{"build":false,"desc":"Padding and unpadding of messages divided into blocks.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "blocking": ["1.7.0","crate:blocking@1.7.0","sha256-4sjbK5O4PNEbk7Sh6LG+utqVdCdN2Q5Q9xXw2907iY0=",1787475611,["async-channel","async-task","futures-io","futures-lite","piper"],{"build":false,"desc":"A thread pool for isolating blocking I/O in async programs","license":"Apache-2.0 OR MIT"}]
 }

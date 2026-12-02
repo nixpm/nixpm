@@ -1,0 +1,4 @@
+{
+  "criterion-plot": ["0.8.2","crate:criterion-plot@0.8.2","sha256-lQjGYtw6J354UptPgBbgNgUOWolMrESLP781mvuUh1g=",1770201683,["cast",["itertools@0.13","itertools"]],{"build":false,"desc":"Criterion's plotting library","license":"Apache-2.0 OR MIT"}],
+  "critical-section": ["1.2.0","crate:critical-section@1.2.0","sha256-T1m9Qgn7seBNA4v6xRiEMa1im9ozHzWfL/0nY9qYNV0=",1729085334,[],{"build":false,"desc":"Cross-platform critical section","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

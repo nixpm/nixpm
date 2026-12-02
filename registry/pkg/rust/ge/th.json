@@ -1,0 +1,3 @@
+{
+  "gethostname": ["1.1.0","crate:gethostname@1.1.0","sha256-g4Fi0ge+0kNZIk92TGuYprO8Xe+3NxFmDYUA5UTb6Ws=",1760478644,["rustix"],{"build":false,"desc":"gethostname for all platforms","license":"Apache-2.0"}]
+}

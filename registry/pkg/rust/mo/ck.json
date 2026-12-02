@@ -1,0 +1,4 @@
+{
+  "mockall": ["0.15.0","crate:mockall@0.15.0","sha256-DmU33kSselWuH7BcXY3JkJpaL7/A0swPB0TZYxYuYeI=",1782680417,["cfg-if","downcast","fragile","mockall_derive","predicates","predicates-tree"],{"desc":"A powerful mock object library for Rust.","license":"MIT OR Apache-2.0"}],
+  "mockall_derive": ["0.15.0","crate:mockall_derive@0.15.0","sha256-hdC3x6jci8BpaFmYYrtIYnueo0jLr2TtTV+x47u3uyQ=",1782680411,["cfg-if","proc-macro2","quote",["syn@2","syn"]],{"desc":"Procedural macros for Mockall","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

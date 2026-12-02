@@ -1,0 +1,4 @@
+{
+  "ruzstd": ["0.9.1","crate:ruzstd@0.9.1","sha256-JL5G7tYq2ZlWzcfWJDU5k1M/A0/OJOtphTjJ/3Ovx+E=",1791724062,["twox-hash"],{"build":false,"desc":"A decoder for the zstd compression format","edition":"2018","features":["default","hash","std"],"license":"MIT"}],
+  "ruzstd@0.8": ["0.8.3","crate:ruzstd@0.8.3","sha256-hGooHNUreRXanRRGuj7BLpnjqVwr9JWFiReNWtjQOME=",1778243705,["twox-hash"],{"build":false,"desc":"A decoder for the zstd compression format","edition":"2018","features":["default","hash","std"],"license":"MIT"}]
+}

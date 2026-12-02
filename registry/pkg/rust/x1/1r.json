@@ -1,0 +1,3 @@
+{
+  "x11rb-protocol": ["0.14.0","crate:x11rb-protocol@0.14.0","sha256-fb+qDN22uSHGwKZoO85m9qEi7TmxUXh6oEN3R4bHjhE=",1784218282,[],{"build":false,"desc":"Rust bindings to X11","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

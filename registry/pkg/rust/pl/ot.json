@@ -1,0 +1,4 @@
+{
+  "plotters-backend": ["0.3.7","crate:plotters-backend@0.3.7","sha256-YIYEyX4jvuCJlx0da8atrRiJwEq9iQPJWq9ofN5tbic=",1725806807,[],{"build":false,"desc":"Plotters Backend API","edition":"2018","license":"MIT"}],
+  "plotters-svg": ["0.3.7","crate:plotters-svg@0.3.7","sha256-SHG9+j/tC7js1tEh6TzhIPdHVbT78L3VFA/BOytRQj0=",1725806843,["plotters-backend"],{"build":false,"desc":"Plotters SVG backend","edition":"2018","license":"MIT"}]
+}

@@ -1,3 +1,6 @@
 {
+  "simd-adler32": ["0.3.10","crate:simd-adler32@0.3.10","sha256-SfPeY/cqox9BAWIN+FqbSMgyxb/DJkVgB6tHX3GAGvw=",1784050965,[],{"build":false,"desc":"A SIMD-accelerated Adler-32 hash algorithm implementation.","edition":"2018","features":["const-generics","default","std"],"license":"MIT"}],
+  "simd_cesu8": ["1.2.0","crate:simd_cesu8@1.2.0","sha256-MRvQ54cvFOPqgdWw8+Ljb1WHZw9skptCjbsI70F5y24=",1783979509,["simdutf8"],{"build":false,"buildDeps":["rustc_version"],"desc":"An extremely fast, SIMD accelerated, encoding and decoding library for CESU-8 and Modified UTF-8.","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "simd_helpers": ["0.1.1","crate:simd_helpers@0.1.1","sha256-3NMTqjYfYgPUDnhADLLyYaiSAupanP0j9tMdjuTrNgw=",1795509237,[],{"build":false,"desc":"Helpers to write more compact simd code","license":"MIT","type":"proc-macro"}],
   "simdutf8": ["0.1.5","crate:simdutf8@0.1.5","sha256-2TKXkmuz29gwmpGyB0U94YXQnVrYd7Ewq/pVhJWnyTU=",1726996702,[],{"desc":"SIMD-accelerated UTF-8 validation.","edition":"2018","features":["public_imp","std"],"license":"MIT OR Apache-2.0"}]
 }

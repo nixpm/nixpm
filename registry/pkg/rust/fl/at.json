@@ -1,3 +1,4 @@
 {
+  "flatbuffers": ["25.12.19","crate:flatbuffers@25.12.19","sha256-k2slWz8nyAB6mNnAG9xUV2gjCBqsK+TvyT3p8wLQNJY=",1766186176,["bitflags"],{"buildDeps":["rustc_version"],"desc":"Official FlatBuffers Rust runtime library.","edition":"2018","features":["default","std"],"license":"Apache-2.0"}],
   "flate2": ["1.1.11","crate:flate2@1.1.11","sha256-QYTJcDUk9JP5Kn33HR2KcoM/Hr2Lt2ZhMulTiZAVd74=",1793956841,["crc32fast","miniz_oxide"],{"build":false,"desc":"DEFLATE compression and decompression exposed as Read/BufRead/Write streams. Supports miniz_oxide and multiple zlib implementations. Supports zlib, gzip, and ra","edition":"2018","features":["any_impl","default","miniz_oxide","runtime_detection","rust_backend"],"license":"MIT OR Apache-2.0"}]
 }

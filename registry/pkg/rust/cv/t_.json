@@ -1,0 +1,3 @@
+{
+  "cvt": ["0.1.2","crate:cvt@0.1.2","sha256-dZHeBkJ4D3FS4z9Syimr+TfdV8P2fu9/haxAuXcuHfE=",1678790388,["cfg-if"],{"desc":"Expose the cvt function from Rust libstd.","edition":"2018","license":"Apache-2.0"}]
+}

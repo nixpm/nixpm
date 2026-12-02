@@ -1,0 +1,3 @@
+{
+  "email_address": ["0.2.10","crate:email_address@0.2.10","sha256-QKMmoQL4/87y9U3U5UdEOGvFfkIb2EFsyY/IEh1jU4Y=",1794859090,["serde"],{"build":false,"desc":"A Rust crate providing an implementation of an RFC-compliant `EmailAddress` newtype.","edition":"2024","features":["alloc","default","serde","serde_support","std"],"license":"MIT OR Apache-2.0"}]
+}

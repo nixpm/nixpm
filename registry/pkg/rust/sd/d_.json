@@ -1,0 +1,3 @@
+{
+  "sdd": ["4.10.3","crate:sdd@4.10.3","sha256-VxMtuBDEWuSpdPsX9epLg6W0I1EjsaLlEEboTJcQu/0=",1794829169,[],{"build":false,"desc":"Scalable lock-free delayed memory reclaimer","edition":"2024","license":"Apache-2.0"}]
+}

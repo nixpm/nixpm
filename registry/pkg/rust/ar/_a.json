@@ -1,0 +1,3 @@
+{
+  "ar_archive_writer": ["0.5.5","crate:ar_archive_writer@0.5.5","sha256-1TJmRUUyeC4alW5CDuOqtH/Vvtp/va92FrhAkZy3/BI=",1794395001,[["object@0.39","object"]],{"build":false,"desc":"A writer for object file ar archives","edition":"2024","license":"Apache-2.0 WITH LLVM-exception"}]
+}

@@ -1,0 +1,3 @@
+{
+  "find-msvc-tools": ["0.1.16","crate:find-msvc-tools@0.1.16","sha256-UzsRwVqAD9sB68mjcGRt37OkIsj/+JX0RYKZOGeRA6Y=",1795760164,[],{"build":false,"desc":"Find windows-specific tools, read MSVC versions from the registry and from COM interfaces","license":"MIT OR Apache-2.0"}]
+}

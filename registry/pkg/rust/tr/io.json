@@ -1,0 +1,3 @@
+{
+  "triomphe": ["0.1.17","crate:triomphe@0.1.17","sha256-X+zh5mIm8ZoquWRXyF3ky83MHDkkqQUH7dq7PGvYKHw=",1791655259,["serde","stable_deref_trait"],{"build":false,"desc":"A fork of std::sync::Arc with some extra functionality and without weak references (originally servo_arc)","features":["default","serde","stable_deref_trait","std"],"license":"MIT OR Apache-2.0"}]
+}

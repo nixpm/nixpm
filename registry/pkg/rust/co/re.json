@@ -1,3 +1,4 @@
 {
-  "core_detect": ["1.0.0","crate:core_detect@1.0.0","sha256-7GqZLVLyIlAsMtqITY0mqe6iUjo41XLVe1TGQ1g/h04=",1620578167,[],{"desc":"A `no_std` version of the `std::is_x86_feature_detected!` macro.","edition":"2018","license":"MIT/Apache-2.0"}]
+  "core_detect": ["1.0.0","crate:core_detect@1.0.0","sha256-7GqZLVLyIlAsMtqITY0mqe6iUjo41XLVe1TGQ1g/h04=",1620578167,[],{"desc":"A `no_std` version of the `std::is_x86_feature_detected!` macro.","edition":"2018","license":"MIT/Apache-2.0"}],
+  "core_maths": ["0.1.1","crate:core_maths@0.1.1","sha256-ZThglZXLGNPNkShYByPhORdWJEjctGtFA9agMOXYwQ8=",1738411868,["libm"],{"build":false,"desc":"Extension trait for full float functionality in `#[no_std]` backed by `libm`.","edition":"2015","license":"MIT"}]
 }

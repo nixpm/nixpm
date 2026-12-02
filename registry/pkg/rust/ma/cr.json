@@ -1,0 +1,3 @@
+{
+  "macro-string": ["0.3.0","crate:macro-string@0.3.0","sha256-mVLWHksJdZ/x/ImdycHWJYeeGW4kkoO/HLszPpCAAZk=",1784409934,["proc-macro2","quote","syn"],{"build":false,"desc":"Eager evaluation of macros like `concat!` and `env!`","license":"MIT OR Apache-2.0"}]
+}

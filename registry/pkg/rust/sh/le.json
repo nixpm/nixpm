@@ -1,0 +1,3 @@
+{
+  "shlex": ["2.0.1","crate:shlex@2.0.1","sha256-/OUUB3jcUb//illY9sP5lDFsItmIdIXO8HKj7kzLSjo=",1779044172,[],{"build":false,"desc":"Split a string into shell words, like Python's shlex.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

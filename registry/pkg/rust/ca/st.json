@@ -1,0 +1,4 @@
+{
+  "cast": ["0.3.0","crate:cast@0.3.0","sha256-b+0JHm2AbCkhyGVllp2Kd9MbrNLVqa/jIfDsaYNQp9c=",1630753653,[],{"desc":"Ergonomic, checked cast functions for primitive types","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "castaway": ["0.2.4","crate:castaway@0.2.4","sha256-8/dXowLLPN+RTgn+ML/AUFF+7QJZr0zcnXZUAQ/5RWE=",1752338945,["rustversion"],{"build":false,"desc":"Safe, zero-cost downcasting for limited compile-time specialization.","edition":"2018","features":["alloc","default","std"],"license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "textwrap": ["0.16.4","crate:textwrap@0.16.4","sha256-62SkDtf5rziQjB0Xom/gcTlVCTVFKRE0TqWhqVBjaJc=",1789328936,[],{"desc":"Library for word wrapping, indenting, and dedenting strings. Has optional support for Unicode and em","license":"MIT"}]
+  "textwrap": ["0.16.4","crate:textwrap@0.16.4","sha256-62SkDtf5rziQjB0Xom/gcTlVCTVFKRE0TqWhqVBjaJc=",1789328936,[],{"desc":"Library for word wrapping, indenting, and dedenting strings. Has optional support for Unicode and em","license":"MIT"}],
+  "textwrap@0.11": ["0.11.0","crate:textwrap@0.11.0","sha256-7cR+8WWa4u7eXoC3jJDfhkkwJdgDE9myV3IemwjERWg=",1544394177,[["unicode-width@0.1","unicode_width"]],{"desc":"Textwrap is a small library for word wrapping, indenting, and dedenting strings. You can use it to format strings (such as help and error messages) for display ","edition":"2015","license":"MIT"}]
 }

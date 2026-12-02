@@ -1,0 +1,3 @@
+{
+  "png": ["0.18.1","crate:png@0.18.1","sha256-6dzp4VZ9C9cX1uSiM4RhWJIOaL19LT+Mq8QuwEBpMvQ=",1771086250,["bitflags","crc32fast","fdeflate","flate2",["miniz_oxide@0.8","miniz_oxide"]],{"build":false,"desc":"PNG decoding and encoding library in pure Rust","license":"MIT OR Apache-2.0"}]
+}

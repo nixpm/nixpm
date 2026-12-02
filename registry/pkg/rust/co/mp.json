@@ -1,0 +1,6 @@
+{
+  "compact_str": ["0.10.0","crate:compact_str@0.10.0","sha256-tHE1vOWkFYCN+MLlmdFxsjySveWUsGi/KjqrCFO86oM=",1783948259,["castaway","cfg-if","itoa","static_assertions","zmij"],{"build":false,"desc":"A memory efficient string type that transparently stores strings on the stack, when possible","features":["default","std"],"license":"MIT"}],
+  "compact_str@0.9": ["0.9.1","crate:compact_str@0.9.1","sha256-SAVAUsdjAL5LcTDqgGGlGY6GgnV1Mf7ehOcF9kZshv4=",1779852518,["castaway","cfg-if","itoa","rustversion","ryu","static_assertions"],{"build":false,"desc":"A memory efficient string type that transparently stores strings on the stack, when possible","features":["default","std"],"license":"MIT"}],
+  "compression-codecs": ["0.4.49","crate:compression-codecs@0.4.49","sha256-nbdtHOzfP1a+kJO+0isC2ccLpvHMjpQk3RrQ7vBv3mA=",1795539468,["compression-core"],{"build":false,"desc":"Adaptors for various compression algorithms.","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "compression-core": ["0.4.34","crate:compression-core@0.4.34","sha256-qDdsaZfutPzsvKvirvi6YZyAklb1Y3IYDABUjOjdVOc=",1792212510,[],{"build":false,"desc":"Abstractions for compression algorithms.","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

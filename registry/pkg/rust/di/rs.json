@@ -1,0 +1,4 @@
+{
+  "dirs-next": ["2.0.0","crate:dirs-next@2.0.0","sha256-yxXTV85NFGmOUaSwBn8kWeOmfvmY4HKJ4bcFG2t6/+0=",1603337644,["cfg-if","dirs-sys-next"],{"desc":"A tiny low-level library that provides platform-specific standard locations of directories for config, cache and other data on Linux, Windows, macOS and Redox b","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "dirs-sys-next": ["0.1.2","crate:dirs-sys-next@0.1.2","sha256-Tq0V6lgtMsXTKI/xsVNGE4juJ0t5OSBdFTcZmCjri8Y=",1610171976,["libc"],{"desc":"system-level helper functions for the dirs and directories crates","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

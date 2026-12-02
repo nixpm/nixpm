@@ -1,0 +1,3 @@
+{
+  "ed25519": ["3.0.0","crate:ed25519@3.0.0","sha256-1b7h+j8+m/hoceOJ+D2acOLYLc9BOQrdqooG3Qt4s58=",1777825774,["signature"],{"build":false,"desc":"Edwards Digital Signature Algorithm (EdDSA) over Curve25519 (as specified in RFC 8032) support library providing signature type definitions and PKCS#8 private k","edition":"2024","features":["alloc","default"],"license":"Apache-2.0 OR MIT"}]
+}

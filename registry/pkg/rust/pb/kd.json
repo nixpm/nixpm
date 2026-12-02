@@ -1,0 +1,3 @@
+{
+  "pbkdf2": ["0.13.0","crate:pbkdf2@0.13.0","sha256-P2IpOKH523xPEv0Re6KffoJ0MtbGNcCHH2gUPL5JR9Y=",1776778005,["digest","hmac"],{"build":false,"desc":"Generic implementation of PBKDF2","edition":"2024","features":["default","hmac"],"license":"MIT OR Apache-2.0"}]
+}

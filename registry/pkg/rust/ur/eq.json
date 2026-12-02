@@ -1,0 +1,3 @@
+{
+  "ureq-proto": ["0.7.1","crate:ureq-proto@0.7.1","sha256-NDgrAGgtN4jW0jYuh4oSLoPWs3T2ACh2tAzwMF1fH6c=",1793641720,["base64","http","httparse","log"],{"build":false,"desc":"ureq support crate","edition":"2024","features":["client","default","server"],"license":"MIT OR Apache-2.0"}]
+}

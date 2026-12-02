@@ -1,0 +1,3 @@
+{
+  "integer-encoding": ["4.1.0","crate:integer-encoding@4.1.0","sha256-zYczvzZfJI4JyDmdZoQkYkWe+3R9GtNAvOShtRQadbE=",1761680391,[],{"build":false,"desc":"varint+zigzag and fixedint integer encoding/decoding (https://developers.google.com/protocol-buffers/docs/encoding)","edition":"2018","license":"MIT"}]
+}

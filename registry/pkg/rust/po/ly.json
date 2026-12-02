@@ -1,0 +1,3 @@
+{
+  "polycool": ["0.4.0","crate:polycool@0.4.0","sha256-SyGhpyGplqSOWT2gOS7gYMhhWpx8szOkuAmV3xMbiLw=",1761259691,["arrayvec"],{"build":false,"desc":"Polynomial root-finding","edition":"2024","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

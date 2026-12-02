@@ -1,0 +1,3 @@
+{
+  "ucd-trie": ["0.1.8","crate:ucd-trie@0.1.8","sha256-xsDDilAjqxMewcGJd9v9R9gZT1kOXtDGGNTN855mjBI=",1795035555,[],{"build":false,"desc":"A trie for storing Unicode codepoint sets and maps.","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

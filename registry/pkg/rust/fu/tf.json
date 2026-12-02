@@ -1,0 +1,3 @@
+{
+  "futf": ["0.1.5","crate:futf@0.1.5","sha256-QgyZy9EWWjauDdbR5OP43vp+P69w+SVEZQPxL2YBDNQ=",1643978471,["mac","new_debug_unreachable"],{"desc":"Handling fragments of UTF-8","edition":"2015","license":"MIT / Apache-2.0"}]
+}

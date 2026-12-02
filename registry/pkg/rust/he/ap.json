@@ -1,0 +1,4 @@
+{
+  "heapless": ["0.9.4","crate:heapless@0.9.4","sha256-qgFqE2G7Xli27HSOzhl3KhTPhu83GcxNjxqtZ+SLkZo=",1795006492,[["hash32@0.3","hash32"]],{"desc":"`static` friendly data structures that don't require dynamic memory allocation","license":"MIT OR Apache-2.0"}],
+  "heapless@0.7": ["0.7.17","crate:heapless@0.7.17","sha256-WOfJzjMhUh9SY176i/FCoEzqPzRf3kgotaezjAbs1Qs=",1701697880,[["hash32@0.2","hash32"],["spin@0.9","spin"],"stable_deref_trait"],{"buildDeps":["rustc_version"],"desc":"`static` friendly data structures that don't require dynamic memory allocation","edition":"2018","features":["atomic-polyfill","cas","default"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "scratch": ["1.0.9","crate:scratch@1.0.9","sha256-LercxLtLlHvFsGCtFx596e/xWBhPsD3232wQHGCb5UE=",1754587224,[],{"desc":"Compile-time temporary directory shared by multiple crates and erased by `cargo clean`","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

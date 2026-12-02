@@ -1,0 +1,3 @@
+{
+  "is_ci": ["1.2.0","crate:is_ci@1.2.0","sha256-yhGvC71ZIT21KRJGZkjKXyXe7zVOkYCdZEn3HQNPkdY=",1707015473,[],{"desc":"Super lightweight CI environment checker. Just tells you if you're in CI or not without much fuss.","edition":"2018","license":"ISC"}]
+}

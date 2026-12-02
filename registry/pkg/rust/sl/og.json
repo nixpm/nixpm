@@ -1,0 +1,3 @@
+{
+  "slog": ["2.8.2","crate:slog@2.8.2","sha256-U2U3u51fjIk7THGWJAiH6YhXTNhwBd/q0IBZc541QSo=",1760175800,[["erased-serde@0.3","erased_serde"],"serde_core"],{"buildDeps":["rustversion"],"desc":"Structured, extensible, composable logging for Rust","edition":"2018","features":["default","nested-values","std"],"license":"MPL-2.0 OR MIT OR Apache-2.0"}]
+}

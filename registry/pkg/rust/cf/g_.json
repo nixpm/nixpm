@@ -1,3 +1,6 @@
 {
-  "cfg-if": ["1.0.5","crate:cfg-if@1.0.5","sha256-7R6Ocx3jgZmY4pWPBo9YyScfsGDiavkqfTkHTmkXzR4=",1789580171,[],{"desc":"A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured","edition":"2018","license":"MIT OR Apache-2.0"}]
+  "cfg-expr": ["0.20.11","crate:cfg-expr@0.20.11","sha256-BnekfPqy0oFjqzPFhBBWLyYsIi/XP05khkiaqIKaBxs=",1794565682,["smallvec"],{"build":false,"desc":"A parser and evaluator for Rust `cfg()` expressions.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "cfg-if": ["1.0.5","crate:cfg-if@1.0.5","sha256-7R6Ocx3jgZmY4pWPBo9YyScfsGDiavkqfTkHTmkXzR4=",1789580171,[],{"desc":"A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "cfg-if@0.1": ["0.1.10","crate:cfg-if@0.1.10","sha256-B4AAJnacX3Tbi1K6+1LCl4k43ft4zqOxFE5Qv+7HonQ=",1569338841,[],{"desc":"A macro to ergonomically define an item depending on a large number of #[cfg] parameters. Structured like an if-else chain, the first matching branch is the ite","edition":"2018","license":"MIT/Apache-2.0"}],
+  "cfg_aliases": ["0.2.2","crate:cfg_aliases@0.2.2","sha256-Z2pbzQIAY4nu7SNTVdh5p8EfsslzwmMW4NuPX7o1ieY=",1784213836,[],{"build":false,"desc":"A tiny utility to help save you a lot of effort with long winded `#[cfg()]` checks.","edition":"2018","license":"MIT"}]
 }

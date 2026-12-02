@@ -1,0 +1,3 @@
+{
+  "fiat-crypto": ["0.3.0","crate:fiat-crypto@0.3.0","sha256-NJTtv0X9tGPxXwnk74Hk7S0nMVfeTmIRCzStBeJqGrs=",1749004926,[],{"build":false,"desc":"Fiat-crypto generated Rust","features":["default","std"],"license":"MIT OR Apache-2.0 OR BSD-1-Clause"}]
+}

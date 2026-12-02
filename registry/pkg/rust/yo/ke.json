@@ -1,3 +1,4 @@
 {
-  "yoke": ["0.8.4","crate:yoke@0.8.4","sha256-CfLA1o1xoiEsbbfDLMDpYj2/NDjnFryVVRT567Dtci8=",1792659094,["stable_deref_trait","zerofrom"],{"build":false,"desc":"Abstraction allowing borrowed data to be carried along with the backing data it borrows from","features":["alloc","default","zerofrom"],"license":"Unicode-3.0"}]
+  "yoke": ["0.8.4","crate:yoke@0.8.4","sha256-CfLA1o1xoiEsbbfDLMDpYj2/NDjnFryVVRT567Dtci8=",1792659094,["stable_deref_trait","zerofrom"],{"build":false,"desc":"Abstraction allowing borrowed data to be carried along with the backing data it borrows from","features":["alloc","default","zerofrom"],"license":"Unicode-3.0"}],
+  "yoke-derive": ["0.8.4","crate:yoke-derive@0.8.4","sha256-q8XaAal8Pvms7m5DIndj49xM+KTccZe1u6Qjep4qB1o=",1790774379,["proc-macro2","quote","syn","synstructure"],{"build":false,"desc":"Custom derive for the yoke crate","license":"Unicode-3.0","type":"proc-macro"}]
 }

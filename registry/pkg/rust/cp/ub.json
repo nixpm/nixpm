@@ -1,0 +1,3 @@
+{
+  "cpubits": ["0.1.1","crate:cpubits@0.1.1","sha256-0HueYx5DfGGM8/jM7tsTQ2LGSEz4/38LpnMWh59Cdog=",1777394367,[],{"build":false,"desc":"Compile-time detection heuristics for the optimal word size to use for the target CPU, which in some cases may differ from its address size a.k.a. `target_point","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

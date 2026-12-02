@@ -1,0 +1,3 @@
+{
+  "as-slice": ["0.2.1","crate:as-slice@0.2.1","sha256-r9Kfac/Zc27m+KctlDIZEr1oX56xHf4E6g/wPkWPq24=",1616687051,["stable_deref_trait"],{"desc":"`AsSlice` and `AsMutSlice` traits","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

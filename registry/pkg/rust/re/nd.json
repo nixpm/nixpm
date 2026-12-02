@@ -1,0 +1,3 @@
+{
+  "rend": ["0.5.4","crate:rend@0.5.4","sha256-H7uqXE8ndk6cVBALI5vIEKhqdIDTY3zkGD3zmZq33V4=",1783020545,[],{"build":false,"desc":"Cross-platform, endian-aware primitives for Rust","features":["default"],"license":"MIT"}]
+}

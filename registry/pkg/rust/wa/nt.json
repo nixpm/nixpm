@@ -1,0 +1,3 @@
+{
+  "want": ["0.3.2","crate:want@0.3.2","sha256-9uLuDJFMT+fJ3gc5D1ZjTQRHaiIsZKnFtFd3y2X2i6E=",1791243424,["try-lock"],{"build":false,"desc":"Detect when another Future wants a result.","edition":"2018","license":"MIT"}]
+}

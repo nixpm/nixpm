@@ -1,0 +1,5 @@
+{
+  "defmt": ["1.2.0","crate:defmt@1.2.0","sha256-Kt2zlUhETFtCuhUL04eTUcjtBchFAziuxEWeWrKSU6k=",1792075539,[["bitflags@1","bitflags"],"defmt-macros"],{"desc":"A highly efficient logging framework that targets resource-constrained devices, like microcontrollers","license":"MIT OR Apache-2.0"}],
+  "defmt-macros": ["1.2.0","crate:defmt-macros@1.2.0","sha256-K1KPaQlaT2R+Z9Bja2IRUvdml1ggLjV3jUDZ9Yz12sM=",1792075536,["defmt-parser","proc-macro2","quote","syn"],{"desc":"defmt macros","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "defmt-parser": ["1.1.0","crate:defmt-parser@1.1.0","sha256-tG9Nae3Qn5JRP3C7O0KgCbWrzYSEWCm1r6DfiyttBkY=",1792075532,["thiserror"],{"build":false,"desc":"Parsing library for defmt format strings","license":"MIT OR Apache-2.0"}]
+}

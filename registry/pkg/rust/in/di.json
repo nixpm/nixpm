@@ -1,0 +1,3 @@
+{
+  "indicatif": ["0.18.6","crate:indicatif@0.18.6","sha256-/Mm3fta7m1U8BQEGDcdETchKPoMGQH0rzt0UAVQubpE=",1782913524,["console","portable-atomic","unicode-width","unit-prefix"],{"build":false,"desc":"A progress bar and cli reporting library for Rust","features":["default","unicode-width","wasmbind"],"license":"MIT"}]
+}

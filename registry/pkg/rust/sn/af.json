@@ -1,0 +1,4 @@
+{
+  "snafu": ["0.9.2","crate:snafu@0.9.2","sha256-fZann1pcr4y6wFzTrT5Sj39hJ00UsGIDRxuvJHusEFs=",1784656371,["snafu-derive"],{"build":false,"desc":"An ergonomic error handling library","edition":"2018","features":["alloc","default","rust_1_81","std"],"license":"MIT OR Apache-2.0"}],
+  "snafu-derive": ["0.9.2","crate:snafu-derive@0.9.2","sha256-sYvAuHYBSMcvC6oyY7CORUV9ASLRKjNmaJ1omr+fHws=",1784656369,["heck","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"An ergonomic error handling library","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

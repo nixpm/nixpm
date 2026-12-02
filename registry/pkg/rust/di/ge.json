@@ -1,3 +1,4 @@
 {
-  "digest": ["0.11.3","crate:digest@0.11.3","sha256-Xn33mLEr8gl3028A0KJSKNQPKxHzfmUm362qHBOz8wk=",1777812888,["block-buffer",["crypto-common","common"],"ctutils"],{"build":false,"desc":"Traits for cryptographic hash functions and message authentication codes","edition":"2024","features":["alloc","block-api","default","mac","std"],"license":"MIT OR Apache-2.0"}]
+  "digest": ["0.11.3","crate:digest@0.11.3","sha256-Xn33mLEr8gl3028A0KJSKNQPKxHzfmUm362qHBOz8wk=",1777812888,["block-buffer",["crypto-common","common"],"ctutils"],{"build":false,"desc":"Traits for cryptographic hash functions and message authentication codes","edition":"2024","features":["alloc","block-api","default","mac","std"],"license":"MIT OR Apache-2.0"}],
+  "digest@0.10": ["0.10.7","crate:digest@0.10.7","sha256-axiynLIMJ6MCldbqrBdwguXyqGMPM7JvRKi5//8hPCY=",1684516290,[["block-buffer@0.10","block_buffer"],["crypto-common@0.1","crypto_common"]],{"desc":"Traits for cryptographic hash functions and message authentication codes","edition":"2018","features":["block-buffer","core-api","default"],"license":"MIT OR Apache-2.0"}]
 }

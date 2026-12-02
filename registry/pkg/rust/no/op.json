@@ -1,0 +1,3 @@
+{
+  "noop_proc_macro": ["0.3.0","crate:noop_proc_macro@0.3.0","sha256-8qhSyz3reuZCS+97xcIV5EX3xRrdWKyHjVDa09k6No4=",1592567834,[],{"desc":"No-op proc_macro, literally does nothing","edition":"2018","license":"MIT","type":"proc-macro"}]
+}

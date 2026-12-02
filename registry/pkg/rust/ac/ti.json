@@ -1,0 +1,7 @@
+{
+  "actix-macros": ["0.2.5","crate:actix-macros@0.2.5","sha256-uhOujRxXYUEvbwCQbJ2KBt6R/67mptEn+uNYgD4aG+c=",1789919763,["quote","syn"],{"build":false,"desc":"Macros for Actix system and runtime","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "actix-router": ["0.5.5","crate:actix-router@0.5.5","sha256-pJOrr2m3Wjj0yw84LJIhXxY70wLqd7AfAU2j0y9Oyw4=",1794180720,["bytestring","cfg-if",["http@0.2","http"],"regex","regex-lite","serde","tracing"],{"build":false,"desc":"Resource path matching and router","features":["default","http","unicode"],"license":"MIT OR Apache-2.0"}],
+  "actix-service": ["2.0.3","crate:actix-service@2.0.3","sha256-BHaaWSHsIlttLVldlA26jIWSuZ2ANdALWUJmE05+gc8=",1741543071,["futures-core","pin-project-lite"],{"build":false,"desc":"Service trait and combinators for representing asynchronous request/response operations.","license":"MIT OR Apache-2.0"}],
+  "actix-utils": ["3.0.2","crate:actix-utils@3.0.2","sha256-S0OuEyLeQ5j0u/j1GuAH4g6SsAjPjrtpgj8csHmJfww=",1789457729,["local-waker","pin-project-lite"],{"build":false,"desc":"Various utilities used in the Actix ecosystem","license":"MIT OR Apache-2.0"}],
+  "actix-web-codegen": ["4.6.0","crate:actix-web-codegen@4.6.0","sha256-66v30Y4m6UwNYsVBB+C62Y+hNy6ZDNPL8dufQl6AATQ=",1794886423,["actix-router","proc-macro2","quote","syn"],{"build":false,"desc":"Routing and runtime macros for Actix Web","features":["compat-routing-macros-force-pub","default"],"license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

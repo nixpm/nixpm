@@ -1,0 +1,3 @@
+{
+  "nibble_vec": ["0.1.0","crate:nibble_vec@0.1.0","sha256-8ZiatDZLxyPDM1EtMXY+KRy3p+F7if/JhsxYxLMA3uE=",1593299590,["smallvec"],{"desc":"Vector data-structure for half-byte values.","edition":"2018","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "ref-cast": ["1.0.27","crate:ref-cast@1.0.27","sha256-xJfTg0M8xD43a2pPIc6HxD6L5XnnatVQNygb+ShCGVg=",1787113648,["ref-cast-impl"],{"desc":"Safely cast &T to &U where the struct U contains a single field of type T.","license":"MIT OR Apache-2.0"}],
+  "ref-cast-impl": ["1.0.27","crate:ref-cast-impl@1.0.27","sha256-2VIQj7bE1fcX9dW4WrKf1RVmFUyBEZl4R390NDKdwCQ=",1787113644,["proc-macro2","quote","syn"],{"build":false,"desc":"Derive implementation for ref_cast::RefCast.","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

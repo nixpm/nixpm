@@ -1,3 +1,9 @@
 {
-  "tinystr": ["0.8.5","crate:tinystr@0.8.5","sha256-sCHqdE5JCx/C39wZJC+t26VuxeHZpc+fu1/zo6w2cQ8=",1792659109,["displaydoc"],{"build":false,"desc":"A small ASCII-only bounded length string representation.","features":["alloc","default"],"license":"Unicode-3.0"}]
+  "tiny-skia": ["0.12.0","crate:tiny-skia@0.12.0","sha256-h2KjtxJY7AL0b4aWj4RLkQFF2e71Y4tO+MGrBLElgw8=",1770065166,["arrayref","arrayvec","bytemuck","cfg-if","log","png","tiny-skia-path"],{"build":false,"desc":"A tiny Skia subset ported to Rust.","features":["default","png-format","simd","std"],"license":"BSD-3-Clause"}],
+  "tiny-skia-path": ["0.12.0","crate:tiny-skia-path@0.12.0","sha256-Bbj4iQraMr0MikboORtidAlSr1fn4HL+h6sw3PbgV2k=",1770065163,["arrayref","bytemuck","strict-num"],{"build":false,"desc":"A tiny-skia Bezier path implementation","features":["default","std"],"license":"BSD-3-Clause"}],
+  "tiny_http": ["0.12.0","crate:tiny_http@0.12.0","sha256-HnJaHFhY8VTCGXYLQSWDXBzrVaxYZffXg8DfBYqO0bk=",1665073494,["ascii","chunked_transfer","httpdate","log"],{"desc":"Low level HTTP server library","edition":"2018","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "tinystr": ["0.8.5","crate:tinystr@0.8.5","sha256-sCHqdE5JCx/C39wZJC+t26VuxeHZpc+fu1/zo6w2cQ8=",1792659109,["displaydoc"],{"build":false,"desc":"A small ASCII-only bounded length string representation.","features":["alloc","default"],"license":"Unicode-3.0"}],
+  "tinytemplate": ["1.2.1","crate:tinytemplate@1.2.1","sha256-UBQB8747n/UCdrzWXveU8srSGSPbNDe9HMYqghY6h+w=",1614816308,["serde","serde_json"],{"desc":"Simple, lightweight template engine","edition":"2015","license":"Apache-2.0 OR MIT"}],
+  "tinyvec": ["1.13.3","crate:tinyvec@1.13.3","sha256-kIJXE5+pPDUsgdxjlKfF5w86fs+rfqPmZurWC1rv0Eo=",1789342212,[],{"build":false,"desc":"`tinyvec` provides 100% safe vec-like data structures.","edition":"2018","features":["default"],"license":"Zlib OR Apache-2.0 OR MIT"}],
+  "tinyvec_macros": ["0.1.1","crate:tinyvec_macros@0.1.1","sha256-dAbMT0EH8IdE4lUJyO1F8zdoc0dXrYV5POhiDPIlUHk=",1675378984,[],{"desc":"Some macros for tiny containers","edition":"2018","license":"MIT OR Apache-2.0 OR Zlib"}]
 }

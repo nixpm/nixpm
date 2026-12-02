@@ -1,0 +1,3 @@
+{
+  "keccak": ["0.2.2","crate:keccak@0.2.2","sha256-BW4QrEek8LtM27fX9v3YtzFR2SMX7l3ktgcO9a1quP0=",1787316913,["cfg-if"],{"build":false,"desc":"Pure Rust implementation of the Keccak sponge functions","edition":"2024","license":"Apache-2.0 OR MIT"}]
+}

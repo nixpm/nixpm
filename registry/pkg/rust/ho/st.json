@@ -1,0 +1,3 @@
+{
+  "hostname": ["0.4.2","crate:hostname@0.4.2","sha256-M5NDQddiJtJ2Y4MBACkqV4JHErYARIIHbDz9QfbqKzI=",1764358347,["cfg-if","libc"],{"build":false,"desc":"Cross-platform system's host name functions","features":["default"],"license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "option-ext": ["0.2.0","crate:option-ext@0.2.0","sha256-GCw0nQe98Gkrrpp7wKHuHAalakT5pn2rnEfjknlHDW4=",1673465285,[],{"desc":"Extends `Option` with additional operations","edition":"2015","license":"MPL-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "bumpalo": ["3.20.4","crate:bumpalo@3.20.4","sha256-z8ISgdBWABKjiqGuNjBJqgZWG63y+KusYp1roTFkxsY=",1794599049,[],{"build":false,"desc":"A fast bump allocation arena for Rust.","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

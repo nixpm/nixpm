@@ -1,0 +1,3 @@
+{
+  "postcard": ["1.2.0","crate:postcard@1.2.0","sha256-4rXGx0UlaRKU84qKJKewFHkMnX/gV3HwFweC7C3r7J8=",1795267526,[["cobs@0.3","cobs"],["heapless@0.7","heapless"],"serde"],{"build":false,"desc":"A no_std + serde compatible message library for Rust","features":["default","heapless","heapless-cas"],"license":"MIT OR Apache-2.0"}]
+}

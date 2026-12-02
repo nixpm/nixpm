@@ -1,0 +1,3 @@
+{
+  "gimli": ["0.34.0","crate:gimli@0.34.0","sha256-WnP5AdH9zMjh7EK0bUBsxD7GChLrDQCQEfUY2klP908=",1782371320,["fnv","hashbrown","indexmap","stable_deref_trait"],{"build":false,"desc":"A library for reading and writing the DWARF debugging format.","edition":"2024","features":["default","endian-reader","read","read-all","read-core","std","write"],"license":"MIT OR Apache-2.0"}]
+}

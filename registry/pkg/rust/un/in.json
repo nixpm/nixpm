@@ -1,0 +1,3 @@
+{
+  "unindent": ["0.2.4","crate:unindent@0.2.4","sha256-+wsDk/WyUPrwnXWopUVN5KjmtNKrDj3K8TBqAe4tWzU=",1741044746,[],{"build":false,"desc":"Remove a column of leading whitespace from a string","license":"MIT OR Apache-2.0"}]
+}

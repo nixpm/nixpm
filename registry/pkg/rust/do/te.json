@@ -1,0 +1,3 @@
+{
+  "dotenvy": ["0.15.7","crate:dotenvy@0.15.7","sha256-virK/TpYBmwTf5UCQCqC/df8iKYAzPBfsQ1nQkFKF2Y=",1679501081,[],{"desc":"A well-maintained fork of the dotenv crate","edition":"2018","license":"MIT"}]
+}

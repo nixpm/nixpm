@@ -1,0 +1,6 @@
+{
+  "deadpool": ["0.13.1","crate:deadpool@0.13.1","sha256-gQoDgNQc6UQLIQiysSnAWY3gBaQfRbZbVEGjGpkpj5Y=",1787757061,["deadpool-runtime","tokio"],{"build":false,"desc":"Dead simple async pool","edition":"2024","features":["default","managed","unmanaged"],"license":"MIT OR Apache-2.0"}],
+  "deadpool-runtime": ["0.3.1","crate:deadpool-runtime@0.3.1","sha256-lvxeA8V7Y9oitxA/187J1lSp/xxbhgdZkjjTac9X/mY=",1770121950,[],{"build":false,"desc":"Dead simple async pool utilities for async runtimes","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "deadpool-runtime@0.1": ["0.1.4","crate:deadpool-runtime@0.1.4","sha256-oVtE1xEZROJmfIZc+7POntMcFB0WOBkW+t48RKCtP4Y=",1714814866,[],{"desc":"Dead simple async pool utitities for sync managers","license":"MIT OR Apache-2.0"}],
+  "deadpool@0.12": ["0.12.3","crate:deadpool@0.12.3","sha256-Kuf85J+rt8uZeiTTaz7yft5E1w3BQV/w2tp2sR2m2dk=",1756808339,[["deadpool-runtime@0.1","deadpool_runtime"],"lazy_static","num_cpus","tokio"],{"build":false,"desc":"Dead simple async pool","features":["default","managed","unmanaged"],"license":"MIT OR Apache-2.0"}]
+}

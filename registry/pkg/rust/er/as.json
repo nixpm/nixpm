@@ -1,0 +1,4 @@
+{
+  "erased-serde": ["0.4.11","crate:erased-serde@0.4.11","sha256-5EIC6VFRo5hcmwaf8wgDbWQfqEwu7xESssILDaTzUgM=",1792901733,["serde_core","typeid"],{"desc":"Type-erased Serialize and Serializer traits","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "erased-serde@0.3": ["0.3.31","crate:erased-serde@0.3.31","sha256-v1KPDZWHhWNOWKgTiiVh/dnnqXZc+m5v+amyrXPb4U0=",1693008611,["serde"],{"desc":"Type-erased Serialize and Serializer traits","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

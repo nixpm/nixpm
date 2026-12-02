@@ -1,0 +1,3 @@
+{
+  "ipconfig": ["0.3.4","crate:ipconfig@0.3.4","sha256-IZbdgyXVUxY9+0gxXSIjv7GzT0qKE/JYKaqhlbjZ34M=",1774368736,[],{"desc":"Get network adapters information and network configuration for windows.","edition":"2018","features":["computer","default"],"license":"MIT/Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "home": ["0.5.12","crate:home@0.5.12","sha256-ed/JQv6ib7oi2HXY5G/Zsvy+In6jzv1Cmt8Eq4GahTc=",1761263792,[],{"build":false,"desc":"Shared definitions of home directories.","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

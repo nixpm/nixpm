@@ -1,0 +1,4 @@
+{
+  "miette": ["7.6.0","crate:miette@7.6.0","sha256-eZWA04EA8gVciIxhJk6nsTKYp2v/oR92lOV4+KJNNYQ=",1745729620,["cfg-if","miette-derive",["unicode-width@0.1","unicode_width"]],{"build":false,"desc":"Fancy diagnostic reporting library and protocol for us mere mortals who aren't compiler hackers.","edition":"2018","features":["default","derive"],"license":"Apache-2.0"}],
+  "miette-derive": ["7.6.0","crate:miette-derive@7.6.0","sha256-G6Q4OOnxybzmpJn0O5Lp5MhZIWwTGHY/m7dMp9tk44c=",1745729602,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Derive macros for miette. Like `thiserror` for Diagnostics.","edition":"2018","license":"Apache-2.0","type":"proc-macro"}]
+}

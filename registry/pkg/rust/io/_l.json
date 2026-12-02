@@ -1,0 +1,3 @@
+{
+  "io-lifetimes": ["3.0.1","crate:io-lifetimes@3.0.1","sha256-fEa1AzekEly0iAQN6mJv1kcna/WFyRNpiM1jF9C03Yo=",1754508058,[],{"desc":"A low-level I/O ownership and borrowing library","features":["default"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}]
+}

@@ -1,0 +1,7 @@
+{
+  "console": ["0.16.6","crate:console@0.16.6","sha256-jN/CsLkjdXaXvML5KRjpT5wB/j3QZgJFP81gLZ/URck=",1789026147,["libc","unicode-width"],{"build":false,"desc":"A terminal and console abstraction for Rust","features":["alloc","ansi-parsing","default","std","unicode-width"],"license":"MIT"}],
+  "console@0.15": ["0.15.11","crate:console@0.15.11","sha256-nmb/W2Rr7DBXaYpH6/pO1mOFNF/vL+cg65Ty5slXq8Q=",1740867496,["libc","once_cell","unicode-width"],{"build":false,"desc":"A terminal and console abstraction for Rust","features":["ansi-parsing","default","unicode-width"],"license":"MIT"}],
+  "const-oid": ["0.10.3","crate:const-oid@0.10.3","sha256-F6SRo9NQybcCEQwrAhTt750m3LRzQ5wzHX56Dp5M//I=",1794331030,[],{"build":false,"desc":"Const-friendly implementation of the ISO/IEC Object Identifier (OID) standard as defined in ITU X.660, with support for BER/DER encoding/decoding as well as no_","edition":"2024","license":"Apache-2.0 OR MIT"}],
+  "const_format_proc_macros": ["0.2.37","crate:const_format_proc_macros@0.2.37","sha256-IpjImh++EP5M3SDx+SlMhj79SaLxkRQfCPqL6IUvphg=",1792779884,["proc-macro2","quote","unicode-xid"],{"build":false,"desc":"Implementation detail of the `const_format` crate","features":["default"],"license":"Zlib","type":"proc-macro"}],
+  "constant_time_eq": ["0.6.2","crate:constant_time_eq@0.6.2","sha256-9RRtsrAckxgHpBodwQrIFpu4B4/comXJC4evjhyVsfQ=",1795567735,[],{"buildDeps":["rustversion"],"desc":"Compares two equal-sized byte strings in constant time.","features":["default","std"],"license":"CC0-1.0 OR MIT-0 OR Apache-2.0"}]
+}

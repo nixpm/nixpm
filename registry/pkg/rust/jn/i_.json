@@ -1,0 +1,4 @@
+{
+  "jni-macros": ["0.22.4","crate:jni-macros@0.22.4","sha256-uNuCJogLTwbG8TTSYeq72bhhvkYZneJKl0m3wXVRbuI=",1773667779,["proc-macro2","quote","simd_cesu8",["syn@2","syn"]],{"buildDeps":["rustc_version"],"desc":"Procedural macros for the jni crate","edition":"2024","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "jni-sys-macros": ["0.4.1","crate:jni-sys-macros@0.4.1","sha256-IptGbIk4ZEVLycPetrczGa9C6rJa1X4x3UwEJOSss8U=",1767918224,["quote",["syn@2","syn"]],{"build":false,"desc":"Macros for jni-sys crate","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

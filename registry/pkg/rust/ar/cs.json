@@ -1,0 +1,3 @@
+{
+  "arcstr": ["1.2.0","crate:arcstr@1.2.0","sha256-hDvvbcwE572DLUPjkymEKyYq1HYynjkEb7meJ/u4sfk=",1715049430,[],{"build":false,"desc":"A better reference-counted string type, with zero-cost (allocation-free) support for string literals, and reference counted substrings.","features":["default","substr"],"license":"Apache-2.0 OR MIT OR Zlib"}]
+}

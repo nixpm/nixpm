@@ -1,0 +1,3 @@
+{
+  "borsh": ["1.8.1","crate:borsh@1.8.1","sha256-E8+fub4mKPnNcA+ZWAu3EH4Q+teXd0/L3bLOlteR2oE=",1787777891,[],{"buildDeps":["cfg_aliases"],"desc":"Binary Object Representation Serializer for Hashing","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

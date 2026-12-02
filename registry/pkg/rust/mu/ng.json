@@ -1,0 +1,4 @@
+{
+  "munge": ["0.4.7","crate:munge@0.4.7","sha256-k+1LtD/+fLKoQG9QrWus1zasYCAkg1WnbY716KlkrAU=",1759157971,["munge_macro"],{"build":false,"desc":"Macro for custom destructuring","license":"MIT"}],
+  "munge_macro": ["0.4.7","crate:munge_macro@0.4.7","sha256-cPLy04u3CfGhGWsVIqof00iWcWUTB/ogFP+GTtVoD3E=",1759157967,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Macro for custom destructuring","license":"MIT","type":"proc-macro"}]
+}

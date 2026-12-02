@@ -1,0 +1,3 @@
+{
+  "getset": ["0.1.7","crate:getset@0.1.7","sha256-tJ95pgr2o3uuu1w5zLLIBmx2gpGLrAfSZ7jPZQqG8Qg=",1781132733,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Getset, we're ready to go! A procedural macro for generating the most basic getters and setters on fields.","edition":"2018","license":"MIT","type":"proc-macro"}]
+}

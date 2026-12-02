@@ -1,0 +1,3 @@
+{
+  "hkdf": ["0.13.0","crate:hkdf@0.13.0","sha256-6QsdzZd3d/WSSjK2N5Cg1r+2bEH/HDOkIFrTDeDaeNU=",1774881410,["hmac"],{"build":false,"desc":"HMAC-based Extract-and-Expand Key Derivation Function (HKDF)","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

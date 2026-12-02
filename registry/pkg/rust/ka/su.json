@@ -1,0 +1,3 @@
+{
+  "kasuari": ["0.4.13","crate:kasuari@0.4.13","sha256-wDdbhERIrnlriDQDszPyvGj7RUhBbhc+ahCOx3ws//k=",1792104836,["hashbrown","thiserror"],{"build":false,"desc":"A rust layout solver for GUIs, based on the Cassowary algorithm. A fork of the unmaintained cassowary-rs crate with improvments and bug fixes. Kasuari is the in","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "maplit": ["1.0.2","crate:maplit@1.0.2","sha256-26WYhafwjldJ2RR60wxfp3YybzCpiU95cb3htegEb/4=",1566667406,[],{"desc":"Collection “literal” macros for HashMap, HashSet, BTreeMap, and BTreeSet.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

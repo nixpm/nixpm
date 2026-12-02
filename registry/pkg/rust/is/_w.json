@@ -1,0 +1,3 @@
+{
+  "is-wsl": ["0.4.0","crate:is-wsl@0.4.0","sha256-VOjukuY44kXV/qdjz49JZPN+3j4TSbvDLmuQ2E0MM64=",1674849009,["is-docker","once_cell"],{"desc":"Checks if the process is running inside Windows Subsystem for Linux.","edition":"2015","license":"MIT"}]
+}

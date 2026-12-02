@@ -1,0 +1,3 @@
+{
+  "saa": ["5.6.5","crate:saa@5.6.5","sha256-TeV+47WLDJI/u6YC0VDFUm1wmZRjgIXRgjFx/lRmtYY=",1795370056,[],{"build":false,"desc":"Word-sized low-level synchronization primitives providing both asynchronous and synchronous interfaces.","edition":"2024","license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "ptr_meta": ["0.3.2","crate:ptr_meta@0.3.2","sha256-S+5ypKFY7Bu9Qq69GMdIPMVARebFmqgKpXbAjgozGMA=",1785931060,["ptr_meta_derive"],{"build":false,"desc":"A radioactive stabilization of the ptr_meta rfc","features":["default","derive","ptr_meta_derive","std"],"license":"MIT"}],
+  "ptr_meta_derive": ["0.3.2","crate:ptr_meta_derive@0.3.2","sha256-iXjDB3Atruv0o9+6PG5H6txjISxEoxfBrcZvBKhIBjg=",1785931058,["proc-macro2","quote","syn"],{"build":false,"desc":"Proc macros for ptr_meta","license":"MIT","type":"proc-macro"}]
+}

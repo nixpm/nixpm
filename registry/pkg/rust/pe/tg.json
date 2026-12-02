@@ -1,0 +1,3 @@
+{
+  "petgraph": ["0.8.3","crate:petgraph@0.8.3","sha256-T7BraMB5x5IndUaqr5JtG32/X8XxBbYJFmWFXXJa0v4=",1759238164,["fixedbitset",["hashbrown@0.15","hashbrown"],"indexmap"],{"build":false,"desc":"Graph data structure library. Provides graph types and graph algorithms.","features":["default","graphmap","matrix_graph","stable_graph","std"],"license":"MIT OR Apache-2.0"}]
+}

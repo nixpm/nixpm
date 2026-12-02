@@ -1,0 +1,3 @@
+{
+  "rancor": ["0.1.3","crate:rancor@0.1.3","sha256-LyvGACHOYYrmZsVLf1sJBQ0NE0cGc5P5cM7F2I2Mozg=",1785930395,["ptr_meta"],{"build":false,"desc":"Scalable and efficient error handling without type composition","features":["alloc","default"],"license":"MIT"}]
+}

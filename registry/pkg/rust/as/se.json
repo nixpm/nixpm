@@ -1,0 +1,5 @@
+{
+  "assert-json-diff": ["2.0.2","crate:assert-json-diff@2.0.2","sha256-gzdj8YFTVdM+1Q8yuyS7PlNKYzIRaZHftzzuitc3eao=",1656538834,["serde","serde_json"],{"desc":"Easily compare two JSON values and get great output","edition":"2018","license":"MIT"}],
+  "assert_cmd": ["2.2.2","crate:assert_cmd@2.2.2","sha256-oT0RUIJTH7ZvyJ6WGgcM0VioLA10yh7IJidY3xMqTxE=",1778508766,["anstyle","bstr","predicates","predicates-core","predicates-tree","wait-timeout"],{"desc":"Test CLI Applications.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "assert_matches": ["1.5.0","crate:assert_matches@1.5.0","sha256-KRyC7gtN9x9tYxCdbzFJFNwjbM7lUDmcGW0cv0hhCnU=",1612498608,[],{"desc":"Asserts that a value matches a pattern","edition":"2015","license":"MIT/Apache-2.0"}]
+}

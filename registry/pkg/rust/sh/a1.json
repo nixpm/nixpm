@@ -1,3 +1,4 @@
 {
-  "sha1": ["0.11.0","crate:sha1@0.11.0","sha256-ID4nZZTH3LeOwJDAG5JXVQpOchzDpc8Ssjtim3XCOBU=",1774620470,["cfg-if","cpufeatures","digest"],{"build":false,"desc":"SHA-1 hash function","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+  "sha1": ["0.11.0","crate:sha1@0.11.0","sha256-ID4nZZTH3LeOwJDAG5JXVQpOchzDpc8Ssjtim3XCOBU=",1774620470,["cfg-if","cpufeatures","digest"],{"build":false,"desc":"SHA-1 hash function","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "sha1_smol": ["1.0.1","crate:sha1_smol@1.0.1","sha256-SvuaAXLDaoLPPQRRN3h3YAQkiVUZ8RDD0EzDKBL+FLM=",1721594078,[],{"desc":"Minimal dependency-free implementation of SHA1 for Rust.","edition":"2018","license":"BSD-3-Clause"}]
 }
