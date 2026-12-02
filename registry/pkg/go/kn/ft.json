@@ -1,0 +1,3 @@
+{
+  "sigs.k8s.io/knftables": ["v0.0.22","gomod:sigs.k8s.io/knftables@v0.0.22","sha256-s/JTyBLA4aA+xzXthA7p641F8yQAH6MJJjNfdC/pzHo=",1784579649,["github.com/google/nftables"]]
+}

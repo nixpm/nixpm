@@ -1,0 +1,3 @@
+{
+  "go.opentelemetry.io/collector/pipeline": ["v1.72.0","gomod:go.opentelemetry.io/collector/pipeline@v1.72.0","sha256-GnOBIPIYrgW6o2bD8ZFTovECQwtK8vBUrf7wL8JQUgM=",1795470540]
+}

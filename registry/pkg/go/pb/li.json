@@ -1,0 +1,4 @@
+{
+  "github.com/pb33f/libopenapi": ["v0.44.0","gomod:github.com/pb33f/libopenapi@v0.44.0","sha256-jCnEKgq8eh2zMcIgCO/O+2AmH878IpTqyhZySoR09qk=",1795287621,["github.com/lucasjones/reggen","github.com/pb33f/go-yaml","github.com/pb33f/jsonpath","github.com/pb33f/ordered-map/v2","golang.org/x/sync"]],
+  "github.com/pb33f/libopenapi-validator": ["v0.16.5","gomod:github.com/pb33f/libopenapi-validator@v0.16.5","sha256-ForeS4is14PL8KlSAcY99S4DRwCoUjkh3Kv7DQ6jD0Q=",1795118062,["github.com/basgys/goxml2json","github.com/dlclark/regexp2/v2","github.com/go-openapi/jsonpointer","github.com/pb33f/go-yaml","github.com/pb33f/jsonpath","github.com/pb33f/jsonschema/v6","github.com/pb33f/libopenapi","golang.org/x/text"]]
+}

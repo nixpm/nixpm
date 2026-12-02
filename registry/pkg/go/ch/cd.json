@@ -1,0 +1,3 @@
+{
+  "github.com/chromedp/cdproto": ["v0.160.12","gomod:github.com/chromedp/cdproto@v0.160.12","sha256-LgglkEB/+SmUXWivAmX7IrOde0/rtVdbz70hJ6PNLmQ=",1795783208,["github.com/go-json-experiment/json"]]
+}

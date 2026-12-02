@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream": ["v1.7.28","gomod:github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.7.28","sha256-7p7PdkPdjSJEkZfVD0JOIT8t2avqOnftaWkpVM+NVoI=",1795638306,["github.com/aws/smithy-go"]]
+}

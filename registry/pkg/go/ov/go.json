@@ -1,0 +1,3 @@
+{
+  "github.com/ovh/go-ovh": ["v1.10.0","gomod:github.com/ovh/go-ovh@v1.10.0","sha256-cpwui90Dl+AKBeN5bYeh/4pwDCUUFsld7D1lOl/GXfw=",1793725935,["golang.org/x/oauth2","gopkg.in/ini.v1"]]
+}

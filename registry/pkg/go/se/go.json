@@ -1,0 +1,4 @@
+{
+  "github.com/secure-systems-lab/go-securesystemslib": ["v0.11.1","gomod:github.com/secure-systems-lab/go-securesystemslib@v0.11.1","sha256-CewV84hxyeM1sFmBk7NCxtG6FpKwpUZhuM7PJ7WE08c=",1787149941,["golang.org/x/crypto"]],
+  "github.com/sergi/go-diff": ["v1.4.5","gomod:github.com/sergi/go-diff@v1.4.5","sha256-gzryMiDCfs2GZxvpCu7SKiinaDgcTXG24fbnP1Az0kc=",1794899408]
+}

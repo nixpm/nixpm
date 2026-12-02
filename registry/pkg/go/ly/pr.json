@@ -1,0 +1,4 @@
+{
+  "github.com/lyft/protoc-gen-star/v2": ["v2.0.4","gomod:github.com/lyft/protoc-gen-star/v2@v2.0.4","sha256-xCFZwvO65tm7VzPUoCyWVbjYj/rJOIIBz1SuXY4W9OY=",1742251611,["github.com/spf13/afero","golang.org/x/tools","google.golang.org/protobuf"]],
+  "github.com/lyft/protoc-gen-validate": ["v1.2.1","gomod:github.com/lyft/protoc-gen-validate@v1.2.1","sha256-kUUd42J2oGBNkvqDcuarwrJha4bD/3yMeTg+w9fVnIQ=",1737576932,["github.com/envoyproxy/protoc-gen-validate","github.com/iancoleman/strcase","github.com/lyft/protoc-gen-star/v2","google.golang.org/protobuf"]]
+}

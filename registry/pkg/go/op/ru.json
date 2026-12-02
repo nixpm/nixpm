@@ -1,0 +1,3 @@
+{
+  "github.com/opencontainers/runtime-spec": ["v1.3.0","gomod:github.com/opencontainers/runtime-spec@v1.3.0","sha256-RAqpWABR+6TdUG0SBvye+3o43OBF60XrOjXP/cK5mX4=",1762068943,["github.com/xeipuuv/gojsonschema"]]
+}

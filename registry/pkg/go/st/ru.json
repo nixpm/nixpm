@@ -1,3 +1,5 @@
 {
+  "modernc.org/strutil": ["v1.2.1","gomod:modernc.org/strutil@v1.2.1","sha256-Nv22gun1NRXptHqsxkTGHZH9+q5kK+QpqxriywJc+i8=",1735331011],
+  "sigs.k8s.io/structured-merge-diff": ["v1.0.2","gomod:sigs.k8s.io/structured-merge-diff@v1.0.2","sha256-OvfF6+0tviThYZ4HINcPyz9NJkJ3scRTDDPLk2aBHN0=",1577180729,["github.com/json-iterator/go","gopkg.in/yaml.v2"]],
   "strutil": ["1.0.0","local:go/strutil","",0,[],{"desc":"Pure Go string formatting and slugification utilities","license":"MIT"}]
 }

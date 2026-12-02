@@ -1,0 +1,3 @@
+{
+  "github.com/aead/chacha20": ["v0.0.0-20180709150244-8b13a72661da","gomod:github.com/aead/chacha20@v0.0.0-20180709150244-8b13a72661da","sha256-70s6ThZ6bA4+yiqmMNCVYy7ebWxnOgmtAwj6RfF/wMs=",1531148564,["golang.org/x/sys"]]
+}

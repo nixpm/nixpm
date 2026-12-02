@@ -1,0 +1,3 @@
+{
+  "github.com/hashicorp/go-secure-stdlib/parseutil": ["v0.2.0","gomod:github.com/hashicorp/go-secure-stdlib/parseutil@v0.2.0","sha256-VUKvhGOsK95/JRK0Wro7+vxJSY3K/gWCP85u0SdPWlY=",1741300464,["github.com/hashicorp/go-secure-stdlib/strutil","github.com/hashicorp/go-sockaddr","github.com/mitchellh/mapstructure"]]
+}

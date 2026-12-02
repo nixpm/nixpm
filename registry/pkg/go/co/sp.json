@@ -1,0 +1,4 @@
+{
+  "github.com/container-storage-interface/spec": ["v1.14.0","gomod:github.com/container-storage-interface/spec@v1.14.0","sha256-SqqLMbUfLC0PRdmgW5WIXWsGXzCChLaUAIovf8WzBXU=",1793917250,["google.golang.org/grpc","google.golang.org/protobuf"]],
+  "tags.cncf.io/container-device-interface/specs-go": ["v1.1.1","gomod:tags.cncf.io/container-device-interface/specs-go@v1.1.1","sha256-cIS8H4N/epdOyl5yIgDAW4ZoefxzxIyCyc5Kd5Elrp8=",1788513408]
+}

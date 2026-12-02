@@ -1,0 +1,5 @@
+{
+  "github.com/jbenet/go-context": ["v0.0.0-20150711004518-d14ea06fba99","gomod:github.com/jbenet/go-context@v0.0.0-20150711004518-d14ea06fba99","sha256-HOQES91rHRcJZiWjdDIdi22pqaODL9d/PQFC0OkkzRc=",1436575518,["golang.org/x/net"]],
+  "github.com/jbenet/go-temp-err-catcher": ["v0.1.0","gomod:github.com/jbenet/go-temp-err-catcher@v0.1.0","sha256-gXGqRQSb7ErGI0dMZAtSR/qftj12YSbZDfbK8qxzpxc=",1583548359],
+  "github.com/jbenet/goprocess": ["v0.1.4","gomod:github.com/jbenet/goprocess@v0.1.4","sha256-FScgiYvvAzhHia7gjjEAkNMW+qzRR/s6BnVJdvchuWE=",1585084946]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/sacloud/libsacloud": ["v1.36.2","gomod:github.com/sacloud/libsacloud@v1.36.2","sha256-BlWkksT1gSd129xtTN59oEJSt3EQ3Sl8sB1Hd8+F25I=",1596507099,["github.com/mattn/go-runewidth","github.com/mattn/go-tty","github.com/mitchellh/go-vnc","github.com/skratchdot/open-golang","go.uber.org/ratelimit","golang.org/x/crypto"]],
+  "github.com/sanity-io/litter": ["v1.5.8","gomod:github.com/sanity-io/litter@v1.5.8","sha256-TYcJDRWDv3JI+qKrERUQhjIjt8Yj1/NacdlvdpCAq6Y=",1739633932]
+}

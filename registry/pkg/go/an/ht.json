@@ -1,0 +1,3 @@
+{
+  "github.com/antchfx/htmlquery": ["v1.3.7","gomod:github.com/antchfx/htmlquery@v1.3.7","sha256-SVZQ3/etpaSERb4VpM4aJj2US8ihrOdW40a2FE4GlFQ=",1791179935,["github.com/antchfx/xpath","github.com/golang/groupcache","golang.org/x/net"]]
+}

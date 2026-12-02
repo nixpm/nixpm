@@ -1,0 +1,3 @@
+{
+  "go.etcd.io/etcd/client/pkg/v3": ["v3.7.4","gomod:go.etcd.io/etcd/client/pkg/v3@v3.7.4","sha256-Q8x0LkHh9qMKR1Gee71PQWYjJfmmTxhs3T0EGPHq1CU=",1795045155,["github.com/coreos/go-systemd/v22","github.com/stretchr/testify","go.uber.org/zap","golang.org/x/sys"]]
+}

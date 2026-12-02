@@ -1,0 +1,3 @@
+{
+  "github.com/prometheus/procfs": ["v0.23.0","gomod:github.com/prometheus/procfs@v0.23.0","sha256-r0maX6yiy/5MDH5C6Zl52A8B9iH9lohS58LJEMXDWvw=",1792673919,["golang.org/x/sync","golang.org/x/sys"]]
+}

@@ -1,0 +1,3 @@
+{
+  "google.golang.org/appengine": ["v1.6.8","gomod:google.golang.org/appengine@v1.6.8","sha256-xgVH7J+GdyR0OuASRdkShrtKMlVXj3c3bbgx4kZDIIA=",1693357972,["github.com/go-sql-driver/mysql","github.com/golang/protobuf","github.com/ziutek/mymysql","golang.org/x/text","google.golang.org/protobuf"]]
+}

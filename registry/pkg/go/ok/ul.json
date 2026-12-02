@@ -1,3 +1,4 @@
 {
+  "github.com/oklog/ulid": ["v1.3.1","gomod:github.com/oklog/ulid@v1.3.1","sha256-JNQLpIuj2mbYtlFpD1XbGU33kR5kUo8j8yYYCR9aXLY=",1538484186],
   "github.com/oklog/ulid/v2": ["v2.1.2","gomod:github.com/oklog/ulid/v2@v2.1.2","sha256-AD8rbmNE9kc/Q1k59FynF9zLV9urH4+q40WJvkvUUO8=",1784835756]
 }

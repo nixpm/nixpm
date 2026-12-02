@@ -1,0 +1,4 @@
+{
+  "github.com/moby/sys/user": ["v0.5.1","gomod:github.com/moby/sys/user@v0.5.1","sha256-a7Pbh8MXYB/TxVciTTgLD3llJpnt3V9yYMZNRCl8Z2g=",1795514990,["golang.org/x/sys"]],
+  "github.com/moby/sys/userns": ["v0.2.1","gomod:github.com/moby/sys/userns@v0.2.1","sha256-+2Uk5lcD6//jriBUZorhvp/LiosyAIrj4H2INYRjWJ8=",1788886749]
+}

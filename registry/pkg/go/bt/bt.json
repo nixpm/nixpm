@@ -1,0 +1,4 @@
+{
+  "github.com/btcsuite/btcd/btcec/v2": ["v2.5.1","gomod:github.com/btcsuite/btcd/btcec/v2@v2.5.1","sha256-4nTHd4oYw7KZw6KiOOI+Hn0bcsD+FsIFdVk+raKNh/4=",1792624141,["github.com/btcsuite/btcd/chainhash/v2","github.com/decred/dcrd/dcrec/secp256k1/v4"]],
+  "github.com/btcsuite/btclog": ["v1.0.0","gomod:github.com/btcsuite/btclog@v1.0.0","sha256-a7FDZkT8hYYFnL3NvGSfh1/4Jr5Mzh9/9pde5vmH7Ig=",1727962457]
+}

@@ -1,3 +1,4 @@
 {
+  "github.com/AdaLogics/go-fuzz-headers": ["v0.0.0-20240806141605-e8a1dd7889d6","gomod:github.com/AdaLogics/go-fuzz-headers@v0.0.0-20240806141605-e8a1dd7889d6","sha256-mddSIUlh3ZhTtI4qLLZ9oe+9aNEtPVVVMgzb4wInHSU=",1722953765],
   "github.com/advancedlogic/GoOse": ["v0.0.0-20231203033844-ae6b36caf275","gomod:github.com/advancedlogic/GoOse@v0.0.0-20231203033844-ae6b36caf275","sha256-QVsxn45W/LY8NVyeATRDPQLpTP2vBt/VeutSMtAJaTs=",1701574724,["github.com/PuerkitoBio/goquery","github.com/araddon/dateparse","github.com/fatih/set","github.com/gigawattio/window","github.com/go-resty/resty/v2","github.com/jaytaylor/html2text","github.com/pkg/errors","golang.org/x/net","golang.org/x/text"]]
 }

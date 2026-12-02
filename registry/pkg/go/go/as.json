@@ -1,3 +1,9 @@
 {
-  "github.com/go-asn1-ber/asn1-ber": ["v1.5.8","gomod:github.com/go-asn1-ber/asn1-ber@v1.5.8","sha256-qGBjDHpR08Aat46GGseWPtZOBT+EQuxDMiGo9hxKUUA=",1784161844]
+  "github.com/go-asn1-ber/asn1-ber": ["v1.5.8","gomod:github.com/go-asn1-ber/asn1-ber@v1.5.8","sha256-qGBjDHpR08Aat46GGseWPtZOBT+EQuxDMiGo9hxKUUA=",1784161844],
+  "github.com/go-toolsmith/astcast": ["v1.1.0","gomod:github.com/go-toolsmith/astcast@v1.1.0","sha256-MPg1ChpZAVP+xrH578onIZMUjLUefx6SJc53FOQX6OE=",1675585915],
+  "github.com/go-toolsmith/astcopy": ["v1.1.0","gomod:github.com/go-toolsmith/astcopy@v1.1.0","sha256-XyXlBUIvDV2H9FzXtmPI52Mulfa5IrIBhWuVMLgFI6s=",1675586680,["golang.org/x/exp/typeparams"]],
+  "github.com/go-toolsmith/astequal": ["v1.2.0","gomod:github.com/go-toolsmith/astequal@v1.2.0","sha256-SFnnAGsy7nEVCN+pPHvLIGssQ2n1B+Wt0pnqOAHLo5A=",1704211219,["github.com/google/go-cmp"]],
+  "github.com/go-toolsmith/astfmt": ["v1.1.0","gomod:github.com/go-toolsmith/astfmt@v1.1.0","sha256-q4Pq8vQX/FvDcwCIRwxztzmkjFKDtssGRU13k1cC9gA=",1675586047],
+  "github.com/go-toolsmith/astp": ["v1.1.0","gomod:github.com/go-toolsmith/astp@v1.1.0","sha256-KKGjN9xUQ2LPTS193O44c6zhS5N6/9DMg5Im3w/xEjY=",1675586122],
+  "gopkg.in/go-playground/assert.v1": ["v1.2.1","gomod:gopkg.in/go-playground/assert.v1@v1.2.1","sha256-srGZKPuo7KCSxd40UgqvWBca9/v9zvGD6Q1SM14X8BA=",1454684653]
 }

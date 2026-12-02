@@ -1,0 +1,3 @@
+{
+  "github.com/paulmach/protoscan": ["v0.2.1","gomod:github.com/paulmach/protoscan@v0.2.1","sha256-p91QO3An4qGHKQzVXQ/JMZpwGI5HJrTlY1h8O0x/nBU=",1644264071,["google.golang.org/protobuf"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/richardartoul/molecule": ["v1.0.0","gomod:github.com/richardartoul/molecule@v1.0.0","sha256-mGZ46SVqYvlO5x0jYLp7ryOJ8Sce5oPvnZQyLchqXdU=",1639755560,["github.com/golang/protobuf"]]
+}

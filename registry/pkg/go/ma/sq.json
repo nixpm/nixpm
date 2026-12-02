@@ -1,3 +1,4 @@
 {
+  "github.com/Masterminds/squirrel": ["v1.5.4","gomod:github.com/Masterminds/squirrel@v1.5.4","sha256-fP7tG3C4e+t5OIO6bDrG5fnwMHQQ5n3P7DE6dn/sOx4=",1679057757,["github.com/lann/builder"]],
   "github.com/mattermost/squirrel": ["v0.5.0","gomod:github.com/mattermost/squirrel@v0.5.0","sha256-ddQJnyLOxReB8Q4V4SNxwtaNNZ0HyRDuuTOcIRc4lLg=",1747398008,["github.com/lann/builder"]]
 }

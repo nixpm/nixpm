@@ -1,0 +1,10 @@
+{
+  "github.com/libp2p/go-buffer-pool": ["v0.1.0","gomod:github.com/libp2p/go-buffer-pool@v0.1.0","sha256-1FtS55chFO/F8SrVZ4qR2bKV5rsuP9jeW/1IGy/LOac=",1656702121],
+  "github.com/libp2p/go-flow-metrics": ["v0.3.0","gomod:github.com/libp2p/go-flow-metrics@v0.3.0","sha256-OFiy35BeKnKUW0XmAMuMyQrapXXJ9lpaXXZ+cjhphQE=",1747900640,["github.com/filecoin-project/go-clock"]],
+  "github.com/libp2p/go-libp2p-asn-util": ["v0.4.1","gomod:github.com/libp2p/go-libp2p-asn-util@v0.4.1","sha256-/yr+n+JJ7Rxfx9/yxHJk0U54hMbSvjJCsiP9gHPLt18=",1702993149,["golang.org/x/exp"]],
+  "github.com/libp2p/go-netroute": ["v0.4.0","gomod:github.com/libp2p/go-netroute@v0.4.0","sha256-RXg6oKS/fVnzjvxkMDu09cnrFhYfKKOfMYmltT3C1So=",1761757259,["golang.org/x/net","golang.org/x/sys"]],
+  "github.com/libp2p/go-reuseport": ["v0.4.0","gomod:github.com/libp2p/go-reuseport@v0.4.0","sha256-4xgBtYVV/l+zw+JFALMC/uzQvPXwTfP6q3/E6U/76oY=",1692252718,["golang.org/x/sys"]],
+  "github.com/libp2p/go-yamux/v5": ["v5.1.0","gomod:github.com/libp2p/go-yamux/v5@v5.1.0","sha256-9anrKnyhthkgs1+oQ2UrRC9bv3ww6IpNXa3YP7FcReo=",1753814990,["github.com/libp2p/go-buffer-pool"]],
+  "github.com/linkedin/goavro/v2": ["v2.15.0","gomod:github.com/linkedin/goavro/v2@v2.15.0","sha256-Wv7iBRP8eMksmt6TNbxg1I0qq4Uaj0PrtkVTdxwstJA=",1768366549,["github.com/golang/snappy"]],
+  "github.com/liquidweb/go-lwApi": ["v0.0.5","gomod:github.com/liquidweb/go-lwApi@v0.0.5","sha256-TqT4Wskl2be6gzGjPILu2Yo12YehW54D36jn8dpMYb4=",1611549994]
+}

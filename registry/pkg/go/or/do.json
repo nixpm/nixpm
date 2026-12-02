@@ -1,0 +1,4 @@
+{
+  "github.com/ory/dockertest": ["v2.2.3+incompatible","gomod:github.com/ory/dockertest@v2.2.3+incompatible","sha256-NrvgGINqr0vD9FsjO3jLmSVruAkZhX3piYzEhIwE4Yk=",1476810818,["github.com/go-errors/errors","github.com/go-sql-driver/mysql","github.com/lib/pq","github.com/ory-am/common","github.com/pborman/uuid"]],
+  "gopkg.in/ory-am/dockertest.v2": ["v2.2.3","gomod:gopkg.in/ory-am/dockertest.v2@v2.2.3","sha256-sPD6RbbTb4u0LJeEueIZVtN0q0at1SDRev+ouuaQKK4=",1476810818,["github.com/go-errors/errors","github.com/go-sql-driver/mysql","github.com/lib/pq","github.com/ory-am/common","github.com/pborman/uuid"]]
+}

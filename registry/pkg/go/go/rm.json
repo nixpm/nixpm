@@ -1,0 +1,3 @@
+{
+  "gorm.io/gorm": ["v1.31.2","gomod:gorm.io/gorm@v1.31.2","sha256-2ndf9LkabMhqQRYIsSQBUgHbHK/vVd1eyZbyVAjoQsc=",1782099424,["github.com/jinzhu/inflection","github.com/jinzhu/now","golang.org/x/text"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/rds": ["v1.134.1","gomod:github.com/aws/aws-sdk-go-v2/service/rds@v1.134.1","sha256-sOXBIePbWiUZdpoTk8AiTXuIssjmk0xvtru9BvUxPbY=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding","github.com/aws/aws-sdk-go-v2/service/internal/presigned-url","github.com/aws/smithy-go"]]
+}

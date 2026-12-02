@@ -1,0 +1,4 @@
+{
+  "github.com/golang/groupcache": ["v0.0.0-20241129210726-2c02b8208cf8","gomod:github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8","sha256-P/3XCpfbs8NrpoDyCAVynO5hsZeVuZfEhR8IhklUo7c=",1732914446,["github.com/golang/protobuf"]],
+  "github.com/google/go-replayers/grpcreplay": ["v1.5.1","gomod:github.com/google/go-replayers/grpcreplay@v1.5.1","sha256-lqoVC8ZCuj1UZUcrHEz2nzqgOcDXnOmLfHDWAmxp7oA=",1789077175,["google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

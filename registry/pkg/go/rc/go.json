@@ -1,0 +1,3 @@
+{
+  "github.com/rcrowley/go-metrics": ["v0.0.0-20250401214520-65e299d6c5c9","gomod:github.com/rcrowley/go-metrics@v0.0.0-20250401214520-65e299d6c5c9","sha256-qijkj+oqMywMEV7DRMInrnB6CF01J7b413+8fGGCuxg=",1743543920,["github.com/stathat/go"]]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/quic-go/qtls-go1-19": ["v0.3.3","gomod:github.com/quic-go/qtls-go1-19@v0.3.3","sha256-uAg8pLMA1dqs14OOnhpKq47GpQjlJbOeRrpivUvxzzo=",1691019065,["golang.org/x/crypto","golang.org/x/sys"]],
+  "github.com/quic-go/qtls-go1-20": ["v0.4.1","gomod:github.com/quic-go/qtls-go1-20@v0.4.1","sha256-DDxm24SKz2fEGr7rCbbzoj8sqrkaLozx0NEUh/uQe+Y=",1698210137,["golang.org/x/crypto","golang.org/x/sys"]]
+}

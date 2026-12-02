@@ -1,0 +1,4 @@
+{
+  "github.com/DataDog/datadog-agent/pkg/trace/log": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/pkg/trace/log@v0.86.0","sha256-Zz6raXnAzQXAnDn97RzbZxvItMEDKrwyjDqWHAWjI80=",1795213445,["go.uber.org/atomic"]],
+  "github.com/DataDog/datadog-agent/pkg/util/log": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/pkg/util/log@v0.86.0","sha256-D06V18S7FqzJ2YBeSLF/VmBfiQsNndDF82Xn0D08ncI=",1795213445,["github.com/DataDog/datadog-agent/pkg/template","github.com/DataDog/datadog-agent/pkg/util/scrubber","go.uber.org/atomic","go.uber.org/zap","golang.org/x/time"]]
+}

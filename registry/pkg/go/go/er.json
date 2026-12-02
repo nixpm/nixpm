@@ -1,0 +1,5 @@
+{
+  "github.com/go-errors/errors": ["v1.5.1","gomod:github.com/go-errors/errors@v1.5.1","sha256-mr9gb6P1xSBU7USENzFctjTHiZgZ87re/Vr8CLW4TtM=",1694799182],
+  "github.com/go-faster/errors": ["v0.8.0","gomod:github.com/go-faster/errors@v0.8.0","sha256-XD7meXl24TQT48EiJc1bZ4g+9tEfxDQrzDGhHMthDPw=",1784910462],
+  "github.com/go-openapi/errors": ["v0.22.9","gomod:github.com/go-openapi/errors@v0.22.9","sha256-ZSnxm8Ox/WriEwQwZY6YSd+5eiW+6NTIlPkTfLSAkNA=",1789195183]
+}

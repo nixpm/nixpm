@@ -1,0 +1,3 @@
+{
+  "honnef.co/go/tools": ["v0.8.2","gomod:honnef.co/go/tools@v0.8.2","sha256-0DtzUdp2Tf1MhVTrTSOURgph8uMzpzqVtsBlUcYXXBI=",1791812084,["github.com/BurntSushi/toml","golang.org/x/exp","golang.org/x/exp/typeparams","golang.org/x/mod","golang.org/x/tools","golang.org/x/tools/go/expect"]]
+}

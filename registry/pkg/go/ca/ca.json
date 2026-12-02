@@ -1,0 +1,4 @@
+{
+  "github.com/casbin/casbin": ["v1.9.1","gomod:github.com/casbin/casbin@v1.9.1","sha256-ckki/Kv+xfQn3+ofcVV80bBUPXkYS2LRtOMUDD/86W0=",1562284454,["github.com/Knetic/govaluate"]],
+  "github.com/casbin/casbin/v2": ["v2.135.0","gomod:github.com/casbin/casbin/v2@v2.135.0","sha256-Yj4gzoaUmFEHLjb95W0UbuXXC1bG4XLnElc5vLjIrfg=",1765295088,["github.com/bmatcuk/doublestar/v4","github.com/casbin/govaluate","github.com/golang/mock","github.com/google/uuid"]]
+}

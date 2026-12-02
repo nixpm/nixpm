@@ -1,0 +1,4 @@
+{
+  "github.com/vultr/govultr": ["v1.1.1","gomod:github.com/vultr/govultr@v1.1.1","sha256-icdw41wjLsQLuQs8LOogCuW699ZB9zeBUSMxIOwl/9g=",1604506606,["github.com/hashicorp/go-retryablehttp"]],
+  "github.com/vultr/govultr/v3": ["v3.34.0","gomod:github.com/vultr/govultr/v3@v3.34.0","sha256-x+tRgehridqlTICNSZoUOssjLBtnRDnQmTjpLNn8j04=",1793839084,["github.com/google/go-querystring","github.com/hashicorp/go-retryablehttp"]]
+}

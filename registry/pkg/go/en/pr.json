@@ -1,0 +1,3 @@
+{
+  "github.com/envoyproxy/protoc-gen-validate": ["v1.3.3","gomod:github.com/envoyproxy/protoc-gen-validate@v1.3.3","sha256-ylQ1ood66u6fEmcZFSnGuGwSYqcUeJY+5dvHI6GqcFA=",1771431196,["github.com/iancoleman/strcase","github.com/lyft/protoc-gen-star/v2","google.golang.org/protobuf"]]
+}

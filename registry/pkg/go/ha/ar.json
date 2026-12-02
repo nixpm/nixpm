@@ -1,0 +1,3 @@
+{
+  "github.com/hashicorp/golang-lru/arc/v2": ["v2.0.7","gomod:github.com/hashicorp/golang-lru/arc/v2@v2.0.7","sha256-dNaleFSIihw/M6FCL+xaWOsEuc0b+nTR5WGHS9zE8cY=",1696006094,["github.com/hashicorp/golang-lru/v2"]]
+}

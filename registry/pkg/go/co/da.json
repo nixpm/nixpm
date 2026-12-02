@@ -1,0 +1,3 @@
+{
+  "github.com/cockroachdb/datadriven": ["v1.0.3","gomod:github.com/cockroachdb/datadriven@v1.0.3","sha256-WkzS2t4rMNNKGZypJZ1JrTQ7G0FnLo9cl2gcJ1Ooe/w=",1763910170,["github.com/pmezard/go-difflib"]]
+}

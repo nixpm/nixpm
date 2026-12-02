@@ -1,0 +1,4 @@
+{
+  "github.com/quasilyte/go-ruleguard": ["v0.4.5","gomod:github.com/quasilyte/go-ruleguard@v0.4.5","sha256-Uuf4AwNJHhNSnW4dfv/f3PTey6xaQPxSzJl+j7cWSxs=",1758808741,["github.com/go-toolsmith/astcopy","github.com/quasilyte/gogrep","github.com/quasilyte/stdinfo","golang.org/x/exp/typeparams","golang.org/x/tools"]],
+  "github.com/quasilyte/gogrep": ["v0.5.0","gomod:github.com/quasilyte/gogrep@v0.5.0","sha256-WKe/OemKv8jOMlLqQvWl+InwMmd0jWLldaY16dSF0ag=",1664730532,["github.com/go-toolsmith/astequal","golang.org/x/exp/typeparams"]]
+}

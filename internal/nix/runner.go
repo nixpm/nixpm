@@ -16,8 +16,8 @@ import (
 const (
 	// DefaultPublicCacheURL is the official zero-egress Cloudflare R2 public Nix binary cache.
 	DefaultPublicCacheURL = "https://cache.nixpm.org"
-	// DefaultPublicCacheKey is populated once the cache.nixpm.org-1 Ed25519 keypair is provisioned.
-	DefaultPublicCacheKey = ""
+	// DefaultPublicCacheKey is the Ed25519 public key for https://cache.nixpm.org.
+	DefaultPublicCacheKey = "cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY="
 )
 
 type Runner struct {
@@ -334,6 +334,16 @@ func (r *Runner) CopyToCache(cacheURI string, storePaths []string) error {
 		return nil
 	}
 	args := append([]string{"copy", "--to", cacheURI, "--no-check-sigs"}, r.commonOpts()...)
+	args = append(args, storePaths...)
+	_, _, err := r.run(args...)
+	return err
+}
+
+func (r *Runner) CopyPathsNoRecursiveToCache(cacheURI string, storePaths []string) error {
+	if len(storePaths) == 0 {
+		return nil
+	}
+	args := append([]string{"copy", "--no-recursive", "--to", cacheURI, "--no-check-sigs"}, r.commonOpts()...)
 	args = append(args, storePaths...)
 	_, _, err := r.run(args...)
 	return err

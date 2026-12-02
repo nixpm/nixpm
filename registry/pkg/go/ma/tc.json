@@ -1,0 +1,3 @@
+{
+  "github.com/marten-seemann/tcp": ["v0.0.0-20210406111302-dfbc87cc63fd","gomod:github.com/marten-seemann/tcp@v0.0.0-20210406111302-dfbc87cc63fd","sha256-ljxxV/66nNEjY57l8+INExEqmpHWDKyMBA+diAhjPBk=",1617707582,["github.com/mikioh/tcpopt"]]
+}

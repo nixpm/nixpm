@@ -1,0 +1,4 @@
+{
+  "github.com/smarty/assertions": ["v1.16.0","gomod:github.com/smarty/assertions@v1.16.0","sha256-Vawmmg3F8kbuDQbAriltnLxfMFgfJBIkfygTJnOfKEQ=",1715190739],
+  "github.com/smartystreets/assertions": ["v1.16.0","gomod:github.com/smartystreets/assertions@v1.16.0","sha256-SuTL/CGGAi743DjP2LbbBpZPS/lEaOD1P6cHcoZff+I=",1715190739,["github.com/smarty/assertions"]]
+}

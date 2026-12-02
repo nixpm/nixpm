@@ -1,0 +1,4 @@
+{
+  "github.com/cockroachdb/logtags": ["v0.0.0-20241215232642-bb51bb14a506","gomod:github.com/cockroachdb/logtags@v0.0.0-20241215232642-bb51bb14a506","sha256-6QI6VHdUK5ZIiuB26O73/vwXbBLx167m13p+s/jIrSw=",1734305202],
+  "github.com/containerd/log": ["v0.2.0","gomod:github.com/containerd/log@v0.2.0","sha256-13TMMZarUfolwojKMXtSrg5KC8z2Qel0hjgJYuw/+uM=",1787926900,["github.com/sirupsen/logrus"]]
+}

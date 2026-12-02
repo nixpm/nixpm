@@ -1,0 +1,3 @@
+{
+  "github.com/hashicorp/go-secure-stdlib/base62": ["v0.1.2","gomod:github.com/hashicorp/go-secure-stdlib/base62@v0.1.2","sha256-9f37ReuvLRrH6QWyYaFkj3UpjUIiLNjKeiscsZtgwJc=",1634840300,["github.com/hashicorp/go-uuid"]]
+}

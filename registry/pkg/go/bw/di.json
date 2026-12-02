@@ -1,0 +1,3 @@
+{
+  "github.com/bwmarrin/discordgo": ["v0.29.0","gomod:github.com/bwmarrin/discordgo@v0.29.0","sha256-+XbCFO/jPee5/jB6o9nX/DrCnYb5DmmWnBbWSUjbGow=",1748085564,["github.com/gorilla/websocket","golang.org/x/crypto"]]
+}

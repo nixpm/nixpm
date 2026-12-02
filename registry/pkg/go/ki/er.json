@@ -1,0 +1,3 @@
+{
+  "github.com/kisielk/errcheck": ["v1.30.0","gomod:github.com/kisielk/errcheck@v1.30.0","sha256-EoGKSixnnDC2DYFwpPp1fzrqrMss9V8DN5TjQ+yvFf4=",1791648997,["golang.org/x/tools"]]
+}

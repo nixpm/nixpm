@@ -1,0 +1,5 @@
+{
+  "github.com/openzipkin-contrib/zipkin-go-opentracing": ["v0.5.0","gomod:github.com/openzipkin-contrib/zipkin-go-opentracing@v0.5.0","sha256-zte4PSURuH43RtYsiocsJXmKCsB2dNYROyUlD8OjyO8=",1665514874,["github.com/opentracing-contrib/go-observer","github.com/opentracing/opentracing-go","github.com/openzipkin/zipkin-go"]],
+  "github.com/openzipkin/zipkin-go": ["v0.4.3","gomod:github.com/openzipkin/zipkin-go@v0.4.3","sha256-zwxl6fDSXL8eQ4XtKtTyTRk9cYPUzERrb4U0A2Imb9o=",1714349489,["github.com/IBM/sarama","github.com/rabbitmq/amqp091-go","google.golang.org/grpc","google.golang.org/protobuf"]],
+  "github.com/openzipkin/zipkin-go-opentracing": ["v0.5.0","gomod:github.com/openzipkin/zipkin-go-opentracing@v0.5.0","sha256-Dh/BvMU3ANsrO0AwHzAvzKm3JQCwMoJRIZ0f7H6u9hg=",1665514874,["github.com/opentracing-contrib/go-observer","github.com/opentracing/opentracing-go","github.com/openzipkin/zipkin-go"]]
+}

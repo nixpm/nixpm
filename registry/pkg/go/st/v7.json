@@ -1,0 +1,3 @@
+{
+  "sigs.k8s.io/structured-merge-diff/v7": ["v7.0.1","gomod:sigs.k8s.io/structured-merge-diff/v7@v7.0.1","sha256-Ve43yW+QLKbmM2hHuNzDNKrNf3Q6dzWW7efpE9RepUg=",1790370628,["github.com/google/go-cmp","go.yaml.in/yaml/v2"]]
+}

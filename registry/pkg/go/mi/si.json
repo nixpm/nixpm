@@ -1,0 +1,3 @@
+{
+  "github.com/minio/simdjson-go": ["v0.4.5","gomod:github.com/minio/simdjson-go@v0.4.5","sha256-OdoSXYDkFoV7fpyXIFfY6HYjn27eC0469AcPRrm/Ac0=",1678562216,["github.com/klauspost/compress","github.com/klauspost/cpuid/v2"]]
+}

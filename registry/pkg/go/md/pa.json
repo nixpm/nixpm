@@ -1,0 +1,3 @@
+{
+  "github.com/mdlayher/packet": ["v1.2.0","gomod:github.com/mdlayher/packet@v1.2.0","sha256-g3PIVFVgk6nstJFe2IfkhJ2byDmzUj3y+gaZbcilrVQ=",1789231418,["github.com/mdlayher/socket","golang.org/x/net","golang.org/x/sys"]]
+}

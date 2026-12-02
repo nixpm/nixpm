@@ -1,0 +1,3 @@
+{
+  "github.com/protocolbuffers/txtpbfmt": ["v0.0.0-20261116065023-f6f26894e769","gomod:github.com/protocolbuffers/txtpbfmt@v0.0.0-20261116065023-f6f26894e769","sha256-TGnAl89KcYxHGYLoKlwKm+sY77zjJXeMzV1lRgz5VCQ=",1794811823,["github.com/mitchellh/go-wordwrap","google.golang.org/protobuf"]]
+}

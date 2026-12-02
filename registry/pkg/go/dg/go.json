@@ -1,0 +1,6 @@
+{
+  "github.com/dgryski/go-bitstream": ["v0.0.0-20180413035011-3522498ce2c8","gomod:github.com/dgryski/go-bitstream@v0.0.0-20180413035011-3522498ce2c8","sha256-FQZJBMeSp6KB7vLe/VTB3K5BdIwhW1cm4rzfEMZmkzk=",1523591411],
+  "github.com/dgryski/go-farm": ["v0.0.0-20240924180020-3414d57e47da","gomod:github.com/dgryski/go-farm@v0.0.0-20240924180020-3414d57e47da","sha256-Ub9AWUIb2amuaGN7E/zi9yldAlQt1h95SpmlX3a9vUA=",1727200820],
+  "github.com/dgryski/go-rendezvous": ["v0.0.0-20200823014737-9f7001d12a5f","gomod:github.com/dgryski/go-rendezvous@v0.0.0-20200823014737-9f7001d12a5f","sha256-IawCEy8IQHFLGpDvzkQX5UKcdpOlWu2KoQgXbeLvP7c=",1598147257],
+  "github.com/dgryski/go-sip13": ["v0.0.0-20200911182023-62edffca9245","gomod:github.com/dgryski/go-sip13@v0.0.0-20200911182023-62edffca9245","sha256-ucoZq8SJTbPt1bKZXzfYmsBZSrK8N3RU9GE1yugFl+I=",1599848423]
+}

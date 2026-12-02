@@ -1,0 +1,3 @@
+{
+  "go.etcd.io/etcd": ["v2.3.8+incompatible","gomod:go.etcd.io/etcd@v2.3.8+incompatible","sha256-Ws+4mizB6jKj9XI5PpRZI+xNBxSmqKduAgkDc0l6Ez8=",1487215501,["github.com/coreos/etcd","github.com/olekukonko/tablewriter","golang.org/x/net"]]
+}

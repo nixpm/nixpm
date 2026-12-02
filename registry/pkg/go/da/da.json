@@ -1,0 +1,4 @@
+{
+  "github.com/DataDog/datadog-go": ["v4.8.3+incompatible","gomod:github.com/DataDog/datadog-go@v4.8.3+incompatible","sha256-tN4sXS5kKVTgiyEL1/4NgP6Unyc0ucBeH32ySlNnK4s=",1635339793],
+  "github.com/DataDog/datadog-go/v5": ["v5.9.1","gomod:github.com/DataDog/datadog-go/v5@v5.9.1","sha256-j8iwRyAC1vuaqzOdEjzUG1IXU3Pw5fz1eW6+YblKP5k=",1786955425,["github.com/golang/mock"]]
+}

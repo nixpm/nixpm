@@ -1,4 +1,5 @@
 {
   "github.com/pandatix/go-abnf": ["v0.5.5","gomod:github.com/pandatix/go-abnf@v0.5.5","sha256-BPSznsbZ+9oNyw8BvDbKso/g3xiTPk4GF25dRgniUwE=",1793453699],
+  "github.com/pascaldekloe/goe": ["v0.1.1","gomod:github.com/pascaldekloe/goe@v0.1.1","sha256-giwEoHqGGSIuV/EjHtUZHtsIZRfiKwZDuyLbF6tNKhM=",1679851767],
   "github.com/patrickmn/go-cache": ["v2.1.0+incompatible","gomod:github.com/patrickmn/go-cache@v2.1.0+incompatible","sha256-EtgpwlVZ2FJxQ9+EffKP2UZ0txdnv1/Pb9mkEzEFkho=",1500696070]
 }

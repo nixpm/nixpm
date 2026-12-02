@@ -1,0 +1,5 @@
+{
+  "github.com/samuel/go-zookeeper": ["v0.0.0-20201211165307-7117e9ea2414","gomod:github.com/samuel/go-zookeeper@v0.0.0-20201211165307-7117e9ea2414","sha256-GLnnk0RiSppBaNt5qeJTLqwqEuvrEPIwQq3OdAgLUmM=",1607705587],
+  "github.com/satori/go.uuid": ["v1.2.0","gomod:github.com/satori/go.uuid@v1.2.0","sha256-FInAWSYJJnpv06lXSF8+iJk2LkitXvKp9tYUDlscKLE=",1514993034],
+  "github.com/savsgio/gotils": ["v0.0.0-20250924091648-bce9a52d7761","gomod:github.com/savsgio/gotils@v0.0.0-20250924091648-bce9a52d7761","sha256-sC5jCS3KDDSAIftgbW+/v2mWpmHgY1PnCDYG/9vTlRA=",1758705408,["github.com/google/uuid","github.com/oklog/ulid/v2","github.com/valyala/bytebufferpool"]]
+}

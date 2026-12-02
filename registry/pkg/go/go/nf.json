@@ -1,0 +1,3 @@
+{
+  "github.com/google/nftables": ["v0.3.0","gomod:github.com/google/nftables@v0.3.0","sha256-SKwO8ZfenggSgk+eHJCAJhsGYw4JZ2kJ+OXFqWcTtUc=",1738596211,["github.com/mdlayher/netlink","github.com/vishvananda/netns","golang.org/x/sys"]]
+}

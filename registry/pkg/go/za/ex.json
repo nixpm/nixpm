@@ -1,0 +1,3 @@
+{
+  "go.uber.org/zap/exp": ["v0.3.0","gomod:go.uber.org/zap/exp@v0.3.0","sha256-Ru0hfQbgwyjLtmXnrmDOya8tETuuMWVVrzJRxMfxasI=",1729611967,["go.uber.org/zap"]]
+}

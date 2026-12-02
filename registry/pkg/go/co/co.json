@@ -1,0 +1,5 @@
+{
+  "github.com/containerd/continuity": ["v0.5.0","gomod:github.com/containerd/continuity@v0.5.0","sha256-YTOJZtXPbRBfRlRmVw7JTbFU5mG2N37gC8/FdWZo4UY=",1777423693,["github.com/containerd/log","github.com/opencontainers/go-digest","golang.org/x/sync","golang.org/x/sys","google.golang.org/protobuf"]],
+  "go.opentelemetry.io/collector/consumer": ["v1.72.0","gomod:go.opentelemetry.io/collector/consumer@v1.72.0","sha256-B7FgGWprWLj64WqLkTLhprTtgkzlJKxKIeF/9NJIqmM=",1795470540,["go.opentelemetry.io/collector/pdata"]],
+  "go.opentelemetry.io/collector/consumer/consumertest": ["v0.166.0","gomod:go.opentelemetry.io/collector/consumer/consumertest@v0.166.0","sha256-WQ5VvRF7bSjTf+oEN+A5/0nr1idiQPng8hKIAl/8FuQ=",1795470540,["go.opentelemetry.io/collector/consumer","go.opentelemetry.io/collector/consumer/xconsumer","go.opentelemetry.io/collector/pdata","go.opentelemetry.io/collector/pdata/pprofile"]]
+}

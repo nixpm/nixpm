@@ -1,3 +1,4 @@
 {
-  "github.com/redis/go-redis/v9": ["v9.23.0","gomod:github.com/redis/go-redis/v9@v9.23.0","sha256-kFSkGc+BcvGAR8pkx6r6sErsNmh00Mg9jT0owx0tppU=",1791211898,["github.com/cespare/xxhash/v2","go.uber.org/atomic","golang.org/x/sys"]]
+  "github.com/redis/go-redis/v9": ["v9.23.0","gomod:github.com/redis/go-redis/v9@v9.23.0","sha256-kFSkGc+BcvGAR8pkx6r6sErsNmh00Mg9jT0owx0tppU=",1791211898,["github.com/cespare/xxhash/v2","go.uber.org/atomic","golang.org/x/sys"]],
+  "github.com/remyoudompheng/go-dbus": ["v0.0.0-20121104212943-b7232d34b1d5","gomod:github.com/remyoudompheng/go-dbus@v0.0.0-20121104212943-b7232d34b1d5","sha256-uY8k/boEUfLe7Mh5o9TBIknwRWtMycbBrsSzfdLg9Nk=",1352064583]
 }

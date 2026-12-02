@@ -1,0 +1,3 @@
+{
+  "github.com/Azure/go-autorest/autorest/adal": ["v0.9.24","gomod:github.com/Azure/go-autorest/autorest/adal@v0.9.24","sha256-7ACyFLtfAse9HQL50z6s9tjWqkbIMMvKMf6aiYaU30k=",1717077889,["github.com/Azure/go-autorest","github.com/Azure/go-autorest/autorest/date","github.com/Azure/go-autorest/logger","github.com/Azure/go-autorest/tracing","github.com/golang-jwt/jwt/v4","golang.org/x/crypto"]]
+}

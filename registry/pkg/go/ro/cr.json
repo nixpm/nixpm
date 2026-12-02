@@ -1,3 +1,5 @@
 {
-  "github.com/robfig/cron/v3": ["v3.0.1","gomod:github.com/robfig/cron/v3@v3.0.1","sha256-kIZbYwsaARmRZ5UQPZor216ZHrPYgdZLUsNamO/IVno=",1578099908]
+  "github.com/robfig/cron": ["v1.2.0","gomod:github.com/robfig/cron@v1.2.0","sha256-IAmjxZq6+qF2g5/F2owfbDani5EtcsfyWN0Qe9psp4c=",1525552481],
+  "github.com/robfig/cron/v3": ["v3.0.1","gomod:github.com/robfig/cron/v3@v3.0.1","sha256-kIZbYwsaARmRZ5UQPZor216ZHrPYgdZLUsNamO/IVno=",1578099908],
+  "gopkg.in/robfig/cron.v2": ["v2.0.0-20150107220207-be2e0b0deed5","gomod:gopkg.in/robfig/cron.v2@v2.0.0-20150107220207-be2e0b0deed5","sha256-zUM/Va8ihnkdsjN3MQUOxAJkq0gIdlTUSgNnmAC8y1A=",1420668127]
 }

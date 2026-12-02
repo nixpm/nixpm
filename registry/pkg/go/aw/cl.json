@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/cloudwatch": ["v1.76.1","gomod:github.com/aws/aws-sdk-go-v2/service/cloudwatch@v1.76.1","sha256-9Sn2iCB+tlrjiHUlZd6rvHR+e8OeNJphdzE/QfvOM1Q=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
+}

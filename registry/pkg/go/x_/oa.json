@@ -1,0 +1,3 @@
+{
+  "golang.org/x/oauth2": ["v0.38.0","gomod:golang.org/x/oauth2@v0.38.0","sha256-7+Ykp3sMA30UnCpDhn54toiAg2fv7xiuZOiJcLPOujM=",1793995005,["cloud.google.com/go/compute/metadata"]]
+}

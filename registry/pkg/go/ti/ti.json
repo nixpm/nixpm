@@ -1,0 +1,4 @@
+{
+  "github.com/tidwall/tinyqueue": ["v0.1.1","gomod:github.com/tidwall/tinyqueue@v0.1.1","sha256-yhlee5se1LH3QSVF//LOQerygiXebS74NZ32zMT3RS0=",1611611493],
+  "github.com/tink-crypto/tink-go/v2": ["v2.9.0","gomod:github.com/tink-crypto/tink-go/v2@v2.9.0","sha256-OyqkhDgcQkF2jssCycTE47oRMGTlFdLA4rnA2u7hnwg=",1792095528,["github.com/c2sp/wycheproof","golang.org/x/crypto","google.golang.org/protobuf"]]
+}

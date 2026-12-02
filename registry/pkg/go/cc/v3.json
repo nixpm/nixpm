@@ -1,0 +1,3 @@
+{
+  "modernc.org/cc/v3": ["v3.41.0","gomod:modernc.org/cc/v3@v3.41.0","sha256-8Os1YVHNzU0rNpvgb1LyvXE6ANtreBKwyXbHnFQ7Qyc=",1685961793,["lukechampine.com/uint128","modernc.org/mathutil","modernc.org/strutil","modernc.org/token"]]
+}

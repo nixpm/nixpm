@@ -1,0 +1,4 @@
+{
+  "github.com/eapache/go-resiliency": ["v1.7.0","gomod:github.com/eapache/go-resiliency@v1.7.0","sha256-CnZmrrrqXZgJvqaBHtiK3vP3tj8clYbVVOemaLLjA+g=",1721415198],
+  "github.com/eapache/go-xerial-snappy": ["v0.0.0-20230731223053-c322873962e3","gomod:github.com/eapache/go-xerial-snappy@v0.0.0-20230731223053-c322873962e3","sha256-LU/63jlDf6qFkhJEuZsrjA4zbIPrmr2Mc8cN/criZZQ=",1690842653,["github.com/golang/snappy"]]
+}

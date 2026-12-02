@@ -1,0 +1,3 @@
+{
+  "github.com/Masterminds/sprig/v3": ["v3.3.0","gomod:github.com/Masterminds/sprig/v3@v3.3.0","sha256-HOgERE98Hp0VNuww/vgEYUPnL+AjVTv41yfnqDRuL3Y=",1724962364,["dario.cat/mergo","github.com/Masterminds/goutils","github.com/Masterminds/semver/v3","github.com/google/uuid","github.com/huandu/xstrings","github.com/mitchellh/copystructure","github.com/shopspring/decimal","github.com/spf13/cast","golang.org/x/crypto"]]
+}

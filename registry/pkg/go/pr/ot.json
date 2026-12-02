@@ -1,3 +1,4 @@
 {
+  "github.com/prometheus/otlptranslator": ["v1.0.0","gomod:github.com/prometheus/otlptranslator@v1.0.0","sha256-zoWMb8P6AOWC2LqLxtJ3AmUyZ7U1wV2A0EFwoR+1Qi8=",1757446754],
   "google.golang.org/protobuf": ["v1.36.12","gomod:google.golang.org/protobuf@v1.36.12","sha256-ItTjfhFemklRT67dDG5MllpIVWzn96vZQ+jYyUqD1VU=",1786368585]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/m3db/prometheus_client_model": ["v0.2.1","gomod:github.com/m3db/prometheus_client_model@v0.2.1","sha256-QMyJUyVV9J7dftMbEhrYYq/PbEczQJ9E623HJOIcbDY=",1654195841,["github.com/golang/protobuf"]]
+}

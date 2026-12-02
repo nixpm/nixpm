@@ -1,0 +1,4 @@
+{
+  "k8s.io/cri-api": ["v0.37.3","gomod:k8s.io/cri-api@v0.37.3","sha256-cKlPzE5S3hq+1AZOpSJYyxjDrojRs5YfkNUt1dVOxqE=",1793309391,["github.com/stretchr/testify","google.golang.org/grpc","google.golang.org/protobuf"]],
+  "k8s.io/cri-streaming": ["v0.37.3","gomod:k8s.io/cri-streaming@v0.37.3","sha256-d0AX+OVlG+WpYb5RTYAOfzAO0bKSjYwc4PMr4Sxk0dQ=",1795635983,["github.com/emicklei/go-restful/v3","google.golang.org/grpc","k8s.io/cri-api","k8s.io/klog/v2","k8s.io/streaming","k8s.io/utils"]]
+}

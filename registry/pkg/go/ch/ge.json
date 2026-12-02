@@ -1,0 +1,4 @@
+{
+  "github.com/chai2010/gettext-go": ["v1.0.3","gomod:github.com/chai2010/gettext-go@v1.0.3","sha256-pF0VBip1Cc5NByGQ2RaIJqFLyl7rFdl6ked711ZLbRs=",1712727545],
+  "github.com/cheekybits/genny": ["v1.0.0","gomod:github.com/cheekybits/genny@v1.0.0","sha256-NsO8BKxppaungO+tpjlO74OTL49Qdj6JTGbzIsKnkM0=",1535641426,["golang.org/x/tools"]]
+}

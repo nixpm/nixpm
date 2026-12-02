@@ -1,0 +1,4 @@
+{
+  "github.com/logrusorgru/aurora": ["v2.0.3+incompatible","gomod:github.com/logrusorgru/aurora@v2.0.3+incompatible","sha256-LWcP8aYZo8XOJ9TO62AikEv92NQ37OGrQg8W3HLmv4M=",1593737950],
+  "github.com/logrusorgru/aurora/v4": ["v4.0.0","gomod:github.com/logrusorgru/aurora/v4@v4.0.0","sha256-snWOGdhAHq9yVBLEHsH+Mdiu9cSGmyHG2+75soozAOs=",1665229873]
+}

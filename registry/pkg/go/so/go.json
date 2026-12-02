@@ -1,3 +1,5 @@
 {
-  "github.com/sony/gobreaker/v2": ["v2.4.0","gomod:github.com/sony/gobreaker/v2@v2.4.0","sha256-L279GUMJw3hTJfLyOVkef8SgzHoMZg+tvL+0Tmo3RNg=",1767228438]
+  "github.com/sony/gobreaker": ["v1.0.0","gomod:github.com/sony/gobreaker@v1.0.0","sha256-S333KgNYxdMqzkXLmGisLxGy50FRiekwZvJyYgmCuyk=",1714460090],
+  "github.com/sony/gobreaker/v2": ["v2.4.0","gomod:github.com/sony/gobreaker/v2@v2.4.0","sha256-L279GUMJw3hTJfLyOVkef8SgzHoMZg+tvL+0Tmo3RNg=",1767228438],
+  "sourcegraph.com/sourcegraph/go-diff": ["v0.11.0","gomod:sourcegraph.com/sourcegraph/go-diff@v0.11.0","sha256-O0J7zeiXp7kDczwEb9P3XG4oKAgt6jIgSaMnohBs7SU=",1795721872]
 }

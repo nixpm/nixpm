@@ -1,3 +1,4 @@
 {
+  "github.com/cespare/xxhash": ["v1.1.0","gomod:github.com/cespare/xxhash@v1.1.0","sha256-hhE81K0Pc50BqkcIZ9tM/CzfNcJf3pO5QD/j2NYrdSY=",1536561931],
   "github.com/cespare/xxhash/v2": ["v2.3.0","gomod:github.com/cespare/xxhash/v2@v2.3.0","sha256-z+T5ve62LvqvIiPXHgj+fT0LvvzdsikR8qTNd4oYkpA=",1712260810]
 }

@@ -1,0 +1,3 @@
+{
+  "go.uber.org/dig": ["v1.19.0","gomod:go.uber.org/dig@v1.19.0","sha256-HFLRB4/KdYCZGOtzN0pZ7id4Lovfm356OF9XdPzcuHA=",1747165410,["github.com/stretchr/testify"]]
+}

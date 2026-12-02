@@ -63,6 +63,6 @@ fi
 echo "==> Signing ${#TO_UPLOAD[@]} store path(s) with ${NIXPM_SIGNING_KEY_FILE}..."
 nix store sign --key-file "${NIXPM_SIGNING_KEY_FILE}" "${TO_UPLOAD[@]}"
 
-echo "==> Uploading signed zstd NARs to s3://${R2_BUCKET} (skipping paths already in R2)..."
-AWS_DEFAULT_REGION=auto nix copy --to "${S3_URI}" "${TO_UPLOAD[@]}"
+echo "==> Uploading ${#TO_UPLOAD[@]} unique signed zstd NARs to s3://${R2_BUCKET} (--no-recursive, skipping paths already in R2)..."
+AWS_DEFAULT_REGION=auto nix copy --no-recursive --to "${S3_URI}" "${TO_UPLOAD[@]}"
 echo "==> Successfully published ${#TO_UPLOAD[@]} store path(s) to https://cache.nixpm.org!"

@@ -1,0 +1,3 @@
+{
+  "github.com/Shopify/goreferrer": ["v0.0.0-20250617153402-88c1d9a79b05","gomod:github.com/Shopify/goreferrer@v0.0.0-20250617153402-88c1d9a79b05","sha256-37ClW207I/zz8tZ2DA9ertBGEgLRvSPWPKFgt/fJItw=",1750174442,["golang.org/x/net"]]
+}

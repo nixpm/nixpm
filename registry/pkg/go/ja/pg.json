@@ -1,5 +1,9 @@
 {
+  "github.com/jackc/pgconn": ["v1.14.3","gomod:github.com/jackc/pgconn@v1.14.3","sha256-Sjcnx3/wrl/+jw+QUl4MkIc+Fgs3yOu+prkDjxx+O4Q=",1709563387,["github.com/jackc/chunkreader/v2","github.com/jackc/pgio","github.com/jackc/pgpassfile","github.com/jackc/pgproto3/v2","github.com/jackc/pgservicefile","golang.org/x/crypto","golang.org/x/text"]],
+  "github.com/jackc/pgerrcode": ["v0.0.0-20250907135507-afb5586c32a6","gomod:github.com/jackc/pgerrcode@v0.0.0-20250907135507-afb5586c32a6","sha256-0CecSHBHW/dcX3+2MOnqBUZFtA4Yuo9j0TTwCzEBShg=",1757253307],
+  "github.com/jackc/pgio": ["v1.0.0","gomod:github.com/jackc/pgio@v1.0.0","sha256-F63fYqBi49t1L4ir3FgmE/F764nJNlDOPmUEolkRl34=",1553965478],
   "github.com/jackc/pgpassfile": ["v1.0.0","gomod:github.com/jackc/pgpassfile@v1.0.0","sha256-u419vJ+1SgXW6YD+XGBQuLnzRqee48lTS6VyFNxvOBc=",1553962142],
+  "github.com/jackc/pgproto3/v2": ["v2.3.3","gomod:github.com/jackc/pgproto3/v2@v2.3.3","sha256-huaTSgsSe2gEqNEI2wTPbDPYex0/ZQUtnvJ6a7ZHEs0=",1709562436,["github.com/jackc/chunkreader/v2","github.com/jackc/pgio"]],
   "github.com/jackc/pgservicefile": ["v0.0.0-20240606120523-5a60cdf6a761","gomod:github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761","sha256-BzUO/2TTBXEDvyctL5SDLQjmeT3TiY2LpBBQeqYkHIc=",1717675523],
   "github.com/jackc/pgx/v5": ["v5.13.0","gomod:github.com/jackc/pgx/v5@v5.13.0","sha256-mIbCUc3ljlkgA8A6/heOUGskislO6/PpTfOQZW332tk=",1794421578,["github.com/jackc/pgpassfile","github.com/jackc/pgservicefile","github.com/jackc/puddle/v2","golang.org/x/text"]]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/briandowns/spinner": ["v1.23.2","gomod:github.com/briandowns/spinner@v1.23.2","sha256-vZ/psTvMa9RprmTcbnmsao1UR7GWQTLioR1hD5C2pSo=",1737347386,["github.com/fatih/color","golang.org/x/term"]]
+}

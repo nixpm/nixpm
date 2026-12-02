@@ -1,0 +1,3 @@
+{
+  "github.com/minio/sha256-simd": ["v1.0.1","gomod:github.com/minio/sha256-simd@v1.0.1","sha256-sC8uG1b1RnjBc7mchivYWDDBTZV+Z9TqnEEJFLlnAQg=",1677066500,["github.com/klauspost/cpuid/v2"]]
+}

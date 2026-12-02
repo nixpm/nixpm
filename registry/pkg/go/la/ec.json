@@ -1,3 +1,4 @@
 {
+  "github.com/labstack/echo": ["v3.3.10+incompatible","gomod:github.com/labstack/echo@v3.3.10+incompatible","sha256-+PgfNXpkUfmDuK/UorrG1c1Cmejtl7CEcR8Wfe0VQqM=",1548684773,["github.com/dgrijalva/jwt-go","github.com/labstack/gommon","github.com/valyala/fasttemplate","golang.org/x/crypto"]],
   "github.com/labstack/echo/v4": ["v4.16.6","gomod:github.com/labstack/echo/v4@v4.16.6","sha256-69cTVe0QYJ+9Nw3mEPzVhNENAw6cxsr8bvAlg7bbyJE=",1795198283,["github.com/labstack/gommon","github.com/valyala/fasttemplate","golang.org/x/crypto","golang.org/x/net","golang.org/x/time"]]
 }

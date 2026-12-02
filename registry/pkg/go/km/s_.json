@@ -1,0 +1,3 @@
+{
+  "k8s.io/kms": ["v0.37.3","gomod:k8s.io/kms@v0.37.3","sha256-cMhRjh44pcMbujQV0aMAT/esFeb7jYGxUm3rbIp6kkE=",1795629043,["google.golang.org/grpc","google.golang.org/protobuf"]]
+}

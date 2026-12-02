@@ -1,0 +1,4 @@
+{
+  "github.com/go-openapi/swag/typeutils": ["v0.29.2","gomod:github.com/go-openapi/swag/typeutils@v0.29.2","sha256-HY2xw0tAxefwQ/kVaN8cKsyyfwDa6xUFk0GPvI5iFGs=",1788549618],
+  "github.com/go-toolsmith/typep": ["v1.1.0","gomod:github.com/go-toolsmith/typep@v1.1.0","sha256-l4IKDxS72QuwnaYf0eMi1Ns764ElMcNUvNo7mofXW9E=",1675535927]
+}

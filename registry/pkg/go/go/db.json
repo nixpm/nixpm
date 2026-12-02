@@ -1,3 +1,4 @@
 {
+  "github.com/godbus/dbus": ["v4.1.0+incompatible","gomod:github.com/godbus/dbus@v4.1.0+incompatible","sha256-Kx0yl4im/vsRt7h1W+Y5ZEe7pRWAmu9om9MJGzTh2DE=",1505778366],
   "github.com/godbus/dbus/v5": ["v5.1.0","gomod:github.com/godbus/dbus/v5@v5.1.0","sha256-2vROCpupPk89tJIuB1pCFESRWbhO2DxDUNYwIye/W7U=",1645962827]
 }

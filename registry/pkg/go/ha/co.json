@@ -1,0 +1,4 @@
+{
+  "github.com/hashicorp/consul-awsauth": ["v0.0.0-20261023123943-4bbe01cf7c08","gomod:github.com/hashicorp/consul-awsauth@v0.0.0-20261023123943-4bbe01cf7c08","sha256-Vasi7vsQIpQOZqapKaAvzLY+oKPu1Fqckyp4amsIji8=",1792759183,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/service/iam","github.com/aws/aws-sdk-go-v2/service/sts","github.com/aws/smithy-go","github.com/hashicorp/go-cleanhttp","github.com/hashicorp/go-hclog","github.com/hashicorp/go-retryablehttp"]],
+  "github.com/hashicorp/consul-net-rpc": ["v0.0.0-20260422052036-0160352460d6","gomod:github.com/hashicorp/consul-net-rpc@v0.0.0-20260422052036-0160352460d6","sha256-DMgrXiEWPBa0Y0A2FC1/2oVgp4UCXBfwMriQATGzNBQ=",1776835236,["github.com/hashicorp/go-multierror"]]
+}

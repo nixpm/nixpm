@@ -1,0 +1,4 @@
+{
+  "github.com/antlr/antlr4/runtime/Go/antlr": ["v1.4.10","gomod:github.com/antlr/antlr4/runtime/Go/antlr@v1.4.10","sha256-q3i8lTtLgigRNM66UAHPPaPHiqxSWTjJzEamtesxgDQ=",1661549789],
+  "github.com/antlr4-go/antlr/v4": ["v4.13.1","gomod:github.com/antlr4-go/antlr/v4@v4.13.1","sha256-P06NPq6M36G+kzrzuugS44kG4J8xuUkzgSN01z96YsI=",1715788368,["golang.org/x/exp"]]
+}

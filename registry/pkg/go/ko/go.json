@@ -1,0 +1,4 @@
+{
+  "github.com/konsorten/go-windows-terminal-sequences": ["v1.0.3","gomod:github.com/konsorten/go-windows-terminal-sequences@v1.0.3","sha256-wil+sjgwYOIPqwPF9PTTEO9j70bDCX0CuKWexFu0L9U=",1588076199],
+  "github.com/koron/go-ssdp": ["v0.9.2","gomod:github.com/koron/go-ssdp@v0.9.2","sha256-GFGa/dwOfOgqt+tbr/i7e5SFoNcFLdjKh5i9UDB8vsA=",1793795910,["golang.org/x/net"]]
+}

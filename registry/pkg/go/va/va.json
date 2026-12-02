@@ -1,0 +1,4 @@
+{
+  "github.com/valkey-io/valkey-go": ["v1.0.80","gomod:github.com/valkey-io/valkey-go@v1.0.80","sha256-p1Vo0E9p/2h45Ae7AvLlBocxk4qo1hoWXmq0spRud40=",1794848927,["golang.org/x/sys"]],
+  "github.com/valkey-io/valkey-go/valkeycompat": ["v1.0.80","gomod:github.com/valkey-io/valkey-go/valkeycompat@v1.0.80","sha256-Ace2MPm6orvlmO/PeEXnYibIU15fPpWzXhcyRubwXmI=",1794848927,["github.com/valkey-io/valkey-go"]]
+}

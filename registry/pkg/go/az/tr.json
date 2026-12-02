@@ -1,0 +1,3 @@
+{
+  "github.com/Azure/go-autorest/tracing": ["v0.6.1","gomod:github.com/Azure/go-autorest/tracing@v0.6.1","sha256-Gv3HIIz1MuaKSqDospxk+KiD3mU7UyCURRfdASAvTbE=",1738081755,["github.com/Azure/go-autorest"]]
+}

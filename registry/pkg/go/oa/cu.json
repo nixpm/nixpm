@@ -1,0 +1,3 @@
+{
+  "github.com/oasisprotocol/curve25519-voi": ["v0.0.0-20261124131029-91a58be5f96f","gomod:github.com/oasisprotocol/curve25519-voi@v0.0.0-20261124131029-91a58be5f96f","sha256-VAtxBWfIGn8C2fmSPdqrFjV9T+u3FtDARFvffz3QnJs=",1795525829,["golang.org/x/crypto","golang.org/x/sys"]]
+}

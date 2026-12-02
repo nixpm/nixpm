@@ -1,3 +1,7 @@
 {
+  "github.com/go-json-experiment/json": ["v1.27.2","gomod:github.com/go-json-experiment/json@v1.27.2","sha256-E+DRk3DA+ce6FvLVS97pHehdTXLEG5j1kNv8hBAKf7E=",1794010091],
+  "github.com/go-openapi/jsonpointer": ["v1.0.3","gomod:github.com/go-openapi/jsonpointer@v1.0.3","sha256-xNZm/4Q7xGJ2ljVhFwF7Phx7A6Nm4Rkx7mzF4nutP3I=",1794945401],
+  "github.com/go-openapi/jsonreference": ["v1.0.3","gomod:github.com/go-openapi/jsonreference@v1.0.3","sha256-dnUGkRUt/KDBrJEXBkpWjm9nVqt3P81RbiHnFzrUkGs=",1790368782,["github.com/go-openapi/jsonpointer"]],
+  "github.com/go-openapi/swag/jsonutils": ["v0.29.2","gomod:github.com/go-openapi/swag/jsonutils@v0.29.2","sha256-576ieJDnRtvYb+4UqYCvwubMNF5ZTiyJlq/7WXSD5VQ=",1788549618,["github.com/go-openapi/swag/conv","github.com/go-openapi/swag/pools","github.com/go-openapi/swag/typeutils"]],
   "github.com/google/jsonschema-go": ["v0.4.3","gomod:github.com/google/jsonschema-go@v0.4.3","sha256-ZIcymNF8P+F1WjM/nsbrD9tp0k3Kxt6FXebyfz21P/8=",1776442089]
 }

@@ -1,0 +1,4 @@
+{
+  "github.com/hashicorp/hcl": ["v1.0.0","gomod:github.com/hashicorp/hcl@v1.0.0","sha256-296/wGEBdqGYByReMw6v5NDFOuRMo3VfWVGwiBd7R5Q=",1535244696],
+  "github.com/hashicorp/hcl/v2": ["v2.25.0","gomod:github.com/hashicorp/hcl/v2@v2.25.0","sha256-N2UZ3Pln+ivSV1RctkBR1culFUeOxPTYEdbP5OplQmA=",1789469904,["github.com/agext/levenshtein","github.com/apparentlymart/go-textseg/v15","github.com/apparentlymart/go-textseg/v17","github.com/google/go-cmp","github.com/mitchellh/go-wordwrap","github.com/zclconf/go-cty"]]
+}

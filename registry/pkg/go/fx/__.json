@@ -1,0 +1,3 @@
+{
+  "go.uber.org/fx": ["v1.24.0","gomod:go.uber.org/fx@v1.24.0","sha256-KCJ/ANxKDNodyONh7UbRkxGvyU8DDYyXSJf5074X6jY=",1747174309,["go.uber.org/dig","go.uber.org/multierr","go.uber.org/zap","golang.org/x/sys"]]
+}

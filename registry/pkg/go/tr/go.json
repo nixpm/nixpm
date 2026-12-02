@@ -1,0 +1,4 @@
+{
+  "github.com/trailofbits/go-mutexasserts": ["v0.0.0-20250514102930-c1f3d2e37561","gomod:github.com/trailofbits/go-mutexasserts@v0.0.0-20250514102930-c1f3d2e37561","sha256-aWCfAyIITFHuXVoGsB0pNhDz3VQay1OurG0qcCRYLIg=",1747218570],
+  "github.com/transip/gotransip/v6": ["v6.30.0","gomod:github.com/transip/gotransip/v6@v6.30.0","sha256-xo2Cq99W/yg6UvUw7t1nB/BFOfns/rqM+aMZZEgATk4=",1795776535,["github.com/stretchr/testify"]]
+}

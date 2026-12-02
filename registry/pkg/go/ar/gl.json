@@ -1,0 +1,3 @@
+{
+  "github.com/aristanetworks/glog": ["v0.0.0-20260527180128-d379de0f53a8","gomod:github.com/aristanetworks/glog@v0.0.0-20260527180128-d379de0f53a8","sha256-DPUhW0fn38mU8rlGtgchnt4lNu3XsYLRiFzwdnQP0B8=",1779904888,["golang.org/x/time"]]
+}

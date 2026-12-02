@@ -1,0 +1,3 @@
+{
+  "github.com/softlayer/xmlrpc": ["v0.0.0-20200409220501-5f089df7cb7e","gomod:github.com/softlayer/xmlrpc@v0.0.0-20200409220501-5f089df7cb7e","sha256-FBu1lHTUf8w20FMDlrSVUMy5Bj1oF0n/Qoj8XEbazA8=",1586469901,["golang.org/x/text"]]
+}

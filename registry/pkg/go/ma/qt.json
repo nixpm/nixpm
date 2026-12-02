@@ -1,0 +1,6 @@
+{
+  "github.com/marten-seemann/qtls": ["v0.10.0","gomod:github.com/marten-seemann/qtls@v0.10.0","sha256-99kvrx0T42g+hDzJev80PNiGW0Tg8i50dwSoMaSszD4=",1593240357,["golang.org/x/crypto","golang.org/x/sys"]],
+  "github.com/marten-seemann/qtls-go1-16": ["v0.1.5","gomod:github.com/marten-seemann/qtls-go1-16@v0.1.5","sha256-fLnyNzLZvD4NMyHz7ujh6ACXfP4gF9dE0ebCy5WXCNk=",1647874726,["golang.org/x/crypto","golang.org/x/sys"]],
+  "github.com/marten-seemann/qtls-go1-17": ["v0.1.2","gomod:github.com/marten-seemann/qtls-go1-17@v0.1.2","sha256-TRlnCc2mIhAxKNG/3IZxTjVEKJG2EpnP6aw5STg7qxE=",1654464045,["golang.org/x/crypto","golang.org/x/sys"]],
+  "github.com/marten-seemann/qtls-go1-18": ["v0.2.0","gomod:github.com/marten-seemann/qtls-go1-18@v0.2.0","sha256-jAJLqp2uPvCOskgk5VGSCFbqbHsLSv5/Zktr2fLrAhE=",1674177368,["golang.org/x/crypto","golang.org/x/sys"]]
+}

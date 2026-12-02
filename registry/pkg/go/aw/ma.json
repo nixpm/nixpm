@@ -1,3 +1,4 @@
 {
+  "github.com/aws/aws-sdk-go-v2/feature/s3/manager": ["v1.23.29","gomod:github.com/aws/aws-sdk-go-v2/feature/s3/manager@v1.23.29","sha256-yygX+lTxo2igZxe8BEKId+XUg1cVg6tF8c69akcM9kc=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/service/s3","github.com/aws/smithy-go"]],
   "github.com/aws/aws-sdk-go-v2/service/marketplacemetering": ["v1.46.6","gomod:github.com/aws/aws-sdk-go-v2/service/marketplacemetering@v1.46.6","sha256-Sl/6EhdIOXU6KSYUuFrUHGoOvE+qvBHpCMlE6UvhSq0=",1793386357,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
 }

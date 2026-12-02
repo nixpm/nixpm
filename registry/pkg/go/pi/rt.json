@@ -1,0 +1,4 @@
+{
+  "github.com/pion/rtcp": ["v1.2.20","gomod:github.com/pion/rtcp@v1.2.20","sha256-Ly8eCoI0cKpotBnKsSirM3lCkJs1tuqbREaOwPPRaRs=",1792558590],
+  "github.com/pion/rtp": ["v1.10.6","gomod:github.com/pion/rtp@v1.10.6","sha256-Jq98V9btF5Nl5bB3X18YRYoZISJUVxd38ZK1uBhnvnM=",1792540626,["github.com/pion/randutil"]]
+}

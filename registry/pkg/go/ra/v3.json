@@ -1,0 +1,3 @@
+{
+  "go.etcd.io/raft/v3": ["v3.7.0","gomod:go.etcd.io/raft/v3@v3.7.0","sha256-i5G7hsbSPm3bJZwkCKCH1gojgxElMeAy+w4XLwcNQio=",1780475746,["github.com/cockroachdb/datadriven","github.com/stretchr/testify","google.golang.org/protobuf"]]
+}

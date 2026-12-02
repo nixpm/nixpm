@@ -1,0 +1,3 @@
+{
+  "github.com/getkin/kin-openapi": ["v0.153.0","gomod:github.com/getkin/kin-openapi@v0.153.0","sha256-AMGpwxHmo1PrCJu5PAq2W32YzuueHj+N1gXcYf3bvrg=",1794056106,["github.com/go-openapi/jsonpointer","github.com/gorilla/mux","github.com/santhosh-tekuri/jsonschema/v6","go.yaml.in/yaml/v4"]]
+}

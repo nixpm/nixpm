@@ -1,0 +1,3 @@
+{
+  "github.com/containerd/cgroups/v3": ["v3.1.3","gomod:github.com/containerd/cgroups/v3@v3.1.3","sha256-Uo8AO7aV4u9jPtBbHE+fX9T1OhVCrCpE5SSmed22c8U=",1770934872,["github.com/cilium/ebpf","github.com/containerd/log","github.com/coreos/go-systemd/v22","github.com/docker/go-units","github.com/godbus/dbus/v5","github.com/moby/sys/userns","github.com/opencontainers/runtime-spec","golang.org/x/sys","google.golang.org/protobuf"]]
+}

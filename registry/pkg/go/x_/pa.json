@@ -1,0 +1,3 @@
+{
+  "golang.org/x/tools/go/packages/packagestest": ["v0.1.1-deprecated","gomod:golang.org/x/tools/go/packages/packagestest@v0.1.1-deprecated","sha256-Cqwu6RAdCW3b6FSbD5nXDrIuBEQigesoG4CgHcGTH20=",1749840258,["golang.org/x/tools","golang.org/x/tools/go/expect"]]
+}

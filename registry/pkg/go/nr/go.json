@@ -1,0 +1,4 @@
+{
+  "github.com/nrdcg/goacmedns": ["v0.2.0","gomod:github.com/nrdcg/goacmedns@v0.2.0","sha256-5O/Tl9Whg3oULzfkVphba8TVP9B23dG/lPlK/sn2frg=",1736450353],
+  "github.com/nrdcg/goinwx": ["v0.12.0","gomod:github.com/nrdcg/goinwx@v0.12.0","sha256-alfLkL6XjQS/S1d2a6L7twMTJtDeNWWRVmLmOjsso7E=",1764258625,["github.com/fatih/structs","github.com/go-viper/mapstructure/v2","github.com/kolo/xmlrpc"]]
+}

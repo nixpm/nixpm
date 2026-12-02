@@ -1,0 +1,3 @@
+{
+  "github.com/swaggo/gin-swagger": ["v1.6.1","gomod:github.com/swaggo/gin-swagger@v1.6.1","sha256-ZNDZk6JE6ii+0FGMxheXW6eYhWPr8lBMaYaChOp+qJY=",1756809916,["github.com/gin-gonic/gin","github.com/swaggo/swag","golang.org/x/net"]]
+}

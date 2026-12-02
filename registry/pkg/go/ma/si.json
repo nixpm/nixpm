@@ -1,0 +1,4 @@
+{
+  "github.com/marcopolo/simnet": ["v0.0.7","gomod:github.com/marcopolo/simnet@v0.0.7","sha256-uhf2i62pDXxlEaHVNtKZjnaZ92d2GFAZW3M5MenxAcs=",1777735675,["golang.org/x/time"]],
+  "github.com/masterzen/simplexml": ["v0.0.0-20190410153822-31eea3082786","gomod:github.com/masterzen/simplexml@v0.0.0-20190410153822-31eea3082786","sha256-yI4KMzLjxjd1DHL/QAR4dl+RvKc/Da7zqkpcjGSCvF4=",1554910702]
+}

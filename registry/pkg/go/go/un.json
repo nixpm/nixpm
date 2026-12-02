@@ -1,3 +1,4 @@
 {
-  "github.com/go-playground/universal-translator": ["v0.18.1","gomod:github.com/go-playground/universal-translator@v0.18.1","sha256-lIOnTsXTht6GVklsnXL9M3rIxMyRwgoSlOqrz1Oh8SA=",1675052846,["github.com/go-playground/locales"]]
+  "github.com/go-playground/universal-translator": ["v0.18.1","gomod:github.com/go-playground/universal-translator@v0.18.1","sha256-lIOnTsXTht6GVklsnXL9M3rIxMyRwgoSlOqrz1Oh8SA=",1675052846,["github.com/go-playground/locales"]],
+  "github.com/golangci/unconvert": ["v0.0.0-20250410112200-a129a6e6413e","gomod:github.com/golangci/unconvert@v0.0.0-20250410112200-a129a6e6413e","sha256-W8+jw97pHdI35UE7YWn/x5D3ZR4uT5620hD7ksLaLwI=",1744284120,["golang.org/x/text","golang.org/x/tools"]]
 }

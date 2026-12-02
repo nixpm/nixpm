@@ -1,0 +1,3 @@
+{
+  "github.com/digitalocean/godo": ["v1.247.0","gomod:github.com/digitalocean/godo@v1.247.0","sha256-IzZo1j2oPMdUIEOXXNl3mBAwsOveTlwklNd/TuVZUjM=",1795686191,["github.com/google/go-querystring","github.com/hashicorp/go-retryablehttp","golang.org/x/oauth2","golang.org/x/time"]]
+}

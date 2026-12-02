@@ -1,0 +1,4 @@
+{
+  "github.com/lucasb-eyer/go-colorful": ["v1.4.1","gomod:github.com/lucasb-eyer/go-colorful@v1.4.1","sha256-hoSubVbWhr0osDH4oDBQc/tAckhbwedSWFb1aHR4+L8=",1785660833],
+  "github.com/lusis/go-slackbot": ["v0.0.0-20210303200821-3c34a039d473","gomod:github.com/lusis/go-slackbot@v0.0.0-20210303200821-3c34a039d473","sha256-6YMKdU2xscJ7YrEHJdQ6nO/SXWZJFquQ7yYId6zX/MU=",1614802101,["github.com/slack-go/slack"]]
+}

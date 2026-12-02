@@ -1,3 +1,4 @@
 {
-  "github.com/xdg-go/scram": ["v1.2.0","gomod:github.com/xdg-go/scram@v1.2.0","sha256-b2cSwjFwdP4/zkg7Mm9ATs2J+QS1m4GgNgQcULFXeA4=",1763991620,["github.com/xdg-go/pbkdf2","github.com/xdg-go/stringprep"]]
+  "github.com/xdg-go/scram": ["v1.2.0","gomod:github.com/xdg-go/scram@v1.2.0","sha256-b2cSwjFwdP4/zkg7Mm9ATs2J+QS1m4GgNgQcULFXeA4=",1763991620,["github.com/xdg-go/pbkdf2","github.com/xdg-go/stringprep"]],
+  "github.com/xdg/scram": ["v1.0.5","gomod:github.com/xdg/scram@v1.0.5","sha256-4KjA0donVm+grwwildVFxcqD5POzjb7EAOM3L7+zE/A=",1642369387,["github.com/xdg/stringprep","golang.org/x/crypto"]]
 }

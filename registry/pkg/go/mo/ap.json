@@ -1,0 +1,3 @@
+{
+  "github.com/moby/moby/api": ["v1.57.0","gomod:github.com/moby/moby/api@v1.57.0","sha256-nZoAxitSUJHZuNxlH1M4kcndqhHlBTgwijfJ81F+6WE=",1794573989,["github.com/docker/go-units","github.com/moby/docker-image-spec","github.com/opencontainers/go-digest","github.com/opencontainers/image-spec"]]
+}

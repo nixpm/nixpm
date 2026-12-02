@@ -1,0 +1,3 @@
+{
+  "github.com/akamai/AkamaiOPEN-edgegrid-golang": ["v1.2.2","gomod:github.com/akamai/AkamaiOPEN-edgegrid-golang@v1.2.2","sha256-tjec7ERrQSdPcVzyfkJgHkv+XVB6Q04pbJD8oGzWUyM=",1670418482,["github.com/google/go-querystring","github.com/google/uuid","github.com/mitchellh/go-homedir","github.com/patrickmn/go-cache","github.com/sirupsen/logrus","github.com/xeipuuv/gojsonschema","gopkg.in/ini.v1"]]
+}

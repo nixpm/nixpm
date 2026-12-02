@@ -1,3 +1,4 @@
 {
+  "github.com/jarcoal/httpmock": ["v1.4.2","gomod:github.com/jarcoal/httpmock@v1.4.2","sha256-YPiOaE2gKsixGAkFwRkvwyEHKYoymq8CvjiQYu+KENA=",1785227361],
   "github.com/jaytaylor/html2text": ["v0.0.0-20260303211410-1a4bdc82ecec","gomod:github.com/jaytaylor/html2text@v0.0.0-20260303211410-1a4bdc82ecec","sha256-8QAPXV/sjSKalQTJspYY+335jmD2EXOGkpbOtMx8cn0=",1772572450,["github.com/olekukonko/tablewriter","github.com/ssor/bom","golang.org/x/net"]]
 }

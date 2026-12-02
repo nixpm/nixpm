@@ -1,0 +1,3 @@
+{
+  "github.com/charmbracelet/x/ansi": ["v0.12.0","gomod:github.com/charmbracelet/x/ansi@v0.12.0","sha256-fXUfRiX64fbDwclN8lF7Pcaj7EPf1XNs9rge5vWVY6E=",1795686964,["github.com/bits-and-blooms/bitset","github.com/clipperhouse/displaywidth","github.com/clipperhouse/uax29/v2","github.com/lucasb-eyer/go-colorful","github.com/mattn/go-runewidth"]]
+}

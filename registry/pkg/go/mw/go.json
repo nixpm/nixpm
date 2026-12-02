@@ -1,0 +1,3 @@
+{
+  "github.com/mwitkow/go-conntrack": ["v0.0.0-20190716064945-2f068394615f","gomod:github.com/mwitkow/go-conntrack@v0.0.0-20190716064945-2f068394615f","sha256-kyLyAZOPsgbonjGY/4BLcO++178zTChD6JKwy6zwUys=",1563259785,["github.com/jpillora/backoff","github.com/prometheus/client_golang","golang.org/x/net"]]
+}

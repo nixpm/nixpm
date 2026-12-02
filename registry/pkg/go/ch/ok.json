@@ -1,0 +1,3 @@
+{
+  "github.com/chrismalek/oktasdk-go": ["v0.0.0-20181212195951-3430665dfaa0","gomod:github.com/chrismalek/oktasdk-go@v0.0.0-20181212195951-3430665dfaa0","sha256-O3orbt/+1LF5GQlgUpnl0dwF40x0e1sQccpbOu9erOw=",1544644791,["github.com/google/go-querystring"]]
+}

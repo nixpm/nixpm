@@ -1,0 +1,4 @@
+{
+  "github.com/btcsuite/btcd/chaincfg/chainhash": ["v1.2.0","gomod:github.com/btcsuite/btcd/chaincfg/chainhash@v1.2.0","sha256-roiF3FkrtfjHwSCZytIWU3neagIXZldVRQ6EdipAec0=",1778802458],
+  "github.com/btcsuite/btcd/chainhash/v2": ["v2.0.0","gomod:github.com/btcsuite/btcd/chainhash/v2@v2.0.0","sha256-8LPKThyozhYqfJOI8M03igws582EZ7H6MR+FaX+dSCM=",1778811534]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/twitchtv/twirp": ["v8.1.3+incompatible","gomod:github.com/twitchtv/twirp@v8.1.3+incompatible","sha256-hX/cqpf9lQ6ovB13UV6tKKsfdi6rqbrjdeWQTbeB85M=",1666631305,["github.com/pkg/errors","google.golang.org/protobuf"]]
+}

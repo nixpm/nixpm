@@ -1,3 +1,4 @@
 {
+  "github.com/aws/aws-lambda-go": ["v1.55.1","gomod:github.com/aws/aws-lambda-go@v1.55.1","sha256-ddvOmbzDHLGo2sSp0qo0P4yvqmiazJ63OJTXE8PiCGY=",1789751076,["github.com/stretchr/testify"]],
   "github.com/aws/aws-sdk-go-v2": ["v1.47.5","gomod:github.com/aws/aws-sdk-go-v2@v1.47.5","sha256-P+/NE2yETHgdVQ5elI9rDaeUJ32fXsrUQSK/0hQzY1s=",1793124919,["github.com/aws/smithy-go"]]
 }

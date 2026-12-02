@@ -1,0 +1,4 @@
+{
+  "github.com/clbanning/mxj": ["v1.8.4","gomod:github.com/clbanning/mxj@v1.8.4","sha256-gU3txtDCzRSWkG7u2waboiOXj7c5FkJFTMVuls0aj98=",1548093308],
+  "github.com/clbanning/mxj/v2": ["v2.7.0","gomod:github.com/clbanning/mxj/v2@v2.7.0","sha256-/PjDgVNoZbQvMRkb0veCfgWX0PMRFd+PQgjBCOd1FJg=",1676049789,["github.com/clbanning/mxj"]]
+}

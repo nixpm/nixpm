@@ -1,0 +1,3 @@
+{
+  "github.com/tendermint/crypto": ["v0.0.0-20191022145703-50d29ede1e15","gomod:github.com/tendermint/crypto@v0.0.0-20191022145703-50d29ede1e15","sha256-gKpv/xgl8veETDheboirPno1Qw45CVasQ8u6wNtkOiE=",1571756223,["golang.org/x/crypto","golang.org/x/sys"]]
+}

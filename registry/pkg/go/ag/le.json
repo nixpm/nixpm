@@ -1,0 +1,4 @@
+{
+  "github.com/agext/levenshtein": ["v1.2.3","gomod:github.com/agext/levenshtein@v1.2.3","sha256-qKy2vUkEvmIn/q5/mNotoJ5GZxH3mCSMEwJlCnLwV9A=",1584047399],
+  "github.com/agnivade/levenshtein": ["v1.2.2","gomod:github.com/agnivade/levenshtein@v1.2.2","sha256-lzATy0Rl2o5i8H7KU+DJfntJ6VcAwpMEkoKaPyD1Xo0=",1792244812]
+}

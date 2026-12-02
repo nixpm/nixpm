@@ -1,3 +1,4 @@
 {
-  "github.com/mitchellh/colorstring": ["v0.0.0-20190213212951-d06e56a500db","gomod:github.com/mitchellh/colorstring@v0.0.0-20190213212951-d06e56a500db","sha256-XTI2gI/rhv1gZ4YCIK4nOZLS0M10XTrD4KMsvwKQFhg=",1550093391]
+  "github.com/mitchellh/colorstring": ["v0.0.0-20190213212951-d06e56a500db","gomod:github.com/mitchellh/colorstring@v0.0.0-20190213212951-d06e56a500db","sha256-XTI2gI/rhv1gZ4YCIK4nOZLS0M10XTrD4KMsvwKQFhg=",1550093391],
+  "github.com/mitchellh/copystructure": ["v1.2.0","gomod:github.com/mitchellh/copystructure@v1.2.0","sha256-D8Yb8dHDfiXYKKRxAG0n2TT7WNG9NJP3B/IHVa/uW5E=",1620234487,["github.com/mitchellh/reflectwalk"]]
 }

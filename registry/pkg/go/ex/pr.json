@@ -1,0 +1,3 @@
+{
+  "cel.dev/expr": ["v0.26.0","gomod:cel.dev/expr@v0.26.0","sha256-PImmfpQF5iWuY0AWfpYmNf+/rzeWkEwkqWGiSrArk8k=",1793131891,["google.golang.org/protobuf"]]
+}

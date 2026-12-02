@@ -1,0 +1,3 @@
+{
+  "github.com/ionos-cloud/sdk-go/v6": ["v6.3.11","gomod:github.com/ionos-cloud/sdk-go/v6@v6.3.11","sha256-RaWWW1R+AOYyabaRYB0pKo3kpZ2yw2eZyAanR9j2LSk=",1784113125,["golang.org/x/oauth2"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/go-krb5/krb5": ["v0.1.0","gomod:github.com/go-krb5/krb5@v0.1.0","sha256-+tlf40+HllU+vb3XHeErKSV1RSQVBXiINi8nZ4ciLN0=",1771124892,["github.com/go-crypt/x","github.com/go-krb5/x","github.com/google/uuid","golang.org/x/crypto"]]
+}

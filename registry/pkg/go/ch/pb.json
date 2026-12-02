@@ -1,0 +1,5 @@
+{
+  "github.com/cheggaaa/pb": ["v1.0.30","gomod:github.com/cheggaaa/pb@v1.0.30","sha256-QyTkKCG9oAzVKi0gBpKErfGbfcoqNsThwLZ1asDTbv4=",1787241107,["github.com/mattn/go-runewidth","golang.org/x/sys"]],
+  "github.com/cheggaaa/pb/v3": ["v3.3.0","gomod:github.com/cheggaaa/pb/v3@v3.3.0","sha256-n4jyCemhFX5wzVUx9FT1afHCDEHHhE46/6wxyBLJeCE=",1793898135,["github.com/VividCortex/ewma","github.com/fatih/color","github.com/mattn/go-colorable","github.com/mattn/go-isatty","github.com/mattn/go-runewidth"]],
+  "gopkg.in/cheggaaa/pb.v1": ["v1.0.28","gomod:gopkg.in/cheggaaa/pb.v1@v1.0.28","sha256-6fYK4vsvVgYxQqNJWxIRLIuYgTCmhnbT62NAYTkBvdo=",1551446120,["github.com/mattn/go-runewidth","golang.org/x/sys"]]
+}

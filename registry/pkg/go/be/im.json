@@ -1,3 +1,4 @@
 {
+  "github.com/benbjohnson/immutable": ["v0.4.3","gomod:github.com/benbjohnson/immutable@v0.4.3","sha256-CvtJX6eC5Dm4MtdgzZ7NS7GhVeLHJfBF/67gnU742fg=",1675052196,["golang.org/x/exp"]],
   "github.com/bep/imagemeta": ["v1.1.0","gomod:github.com/bep/imagemeta@v1.1.0","sha256-ZlxE8BpgzYUW+TqMirw9H56R39k7/HUzty6OVKzMtbA=",1791711124,["golang.org/x/text"]]
 }

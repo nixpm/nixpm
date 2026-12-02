@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/feature/rds/auth": ["v1.7.13","gomod:github.com/aws/aws-sdk-go-v2/feature/rds/auth@v1.7.13","sha256-eLWIWPqmJ+75rjpNZsO2i6SvBCuNiceQcBnffJYDSzw=",1795638306,["github.com/aws/aws-sdk-go-v2"]]
+}

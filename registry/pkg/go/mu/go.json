@@ -1,3 +1,13 @@
 {
+  "github.com/multiformats/go-base32": ["v0.1.0","gomod:github.com/multiformats/go-base32@v0.1.0","sha256-QY82GEzdpkHCT+2pEohv+8QOGfIeV87YlS3XoJq2o9U=",1661406659],
+  "github.com/multiformats/go-base36": ["v0.2.0","gomod:github.com/multiformats/go-base36@v0.2.0","sha256-XIAMuvpWTaUaQlp6q9t7FxBiFL1fy1GKRq6esoXr43Q=",1668397974],
+  "github.com/multiformats/go-multiaddr": ["v0.16.1","gomod:github.com/multiformats/go-multiaddr@v0.16.1","sha256-u3AdaRvVQwmb/nLTNCxlrifP9x9gCsa+8R5OokxBC94=",1754580741,["github.com/ipfs/go-cid","github.com/multiformats/go-multibase","github.com/multiformats/go-multihash","github.com/multiformats/go-varint","golang.org/x/exp"]],
+  "github.com/multiformats/go-multiaddr-dns": ["v0.6.0","gomod:github.com/multiformats/go-multiaddr-dns@v0.6.0","sha256-ueuoJNi39VSt5RxaINcWbH2PyJm2XzC/bZ6+9jcS7kA=",1784290686,["github.com/multiformats/go-multiaddr"]],
+  "github.com/multiformats/go-multiaddr-fmt": ["v0.1.0","gomod:github.com/multiformats/go-multiaddr-fmt@v0.1.0","sha256-phk1zbmmWrxgbK7aCgQji/6Yfz/DOuR0Ab4F5BQPN7E=",1568856945,["github.com/multiformats/go-multiaddr"]],
+  "github.com/multiformats/go-multibase": ["v0.3.0","gomod:github.com/multiformats/go-multibase@v0.3.0","sha256-3170AaFF7ckLJ9Jo2vLgEKe0Ts80yL7Sv4Q8qJ/u1IA=",1775605486,["github.com/mr-tron/base58","github.com/multiformats/go-base32","github.com/multiformats/go-base36"]],
+  "github.com/multiformats/go-multicodec": ["v0.10.0","gomod:github.com/multiformats/go-multicodec@v0.10.0","sha256-kUpKkP1GCixq5TpXB/+OqaWPZxLckNS8h/OGgdipFik=",1760318000],
+  "github.com/multiformats/go-multihash": ["v0.3.0","gomod:github.com/multiformats/go-multihash@v0.3.0","sha256-TewH4r4IJNwbVaTfAYowmAZj167wYWPQPBoWz3M+HmU=",1795409090,["github.com/minio/sha256-simd","github.com/mr-tron/base58","github.com/multiformats/go-varint","github.com/spaolacci/murmur3","golang.org/x/crypto","lukechampine.com/blake3"]],
+  "github.com/multiformats/go-multistream": ["v0.6.1","gomod:github.com/multiformats/go-multistream@v0.6.1","sha256-fDOsG8csPwFZlUi5ziuHOUXzYhG0kD50tibTNoUxN9M=",1748993799,["github.com/multiformats/go-varint"]],
+  "github.com/multiformats/go-varint": ["v0.1.0","gomod:github.com/multiformats/go-varint@v0.1.0","sha256-C30fTzLOYn0ql7oMpqNIATL/7uWhsg8xWes9Qaqbgrs=",1755567674],
   "github.com/munnerz/goautoneg": ["v0.0.0-20191010083416-a7dc8b61c822","gomod:github.com/munnerz/goautoneg@v0.0.0-20191010083416-a7dc8b61c822","sha256-059snlwKOODLr7v1mOvOHznbyfNRw56uXLD606Jk8bM=",1570696456]
 }

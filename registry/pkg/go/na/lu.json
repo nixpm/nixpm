@@ -1,0 +1,4 @@
+{
+  "github.com/natefinch/lumberjack": ["v0.0.0-20230206193814-4cb27fcfbb0f","gomod:github.com/natefinch/lumberjack@v0.0.0-20230206193814-4cb27fcfbb0f","sha256-rlg0r3MbDbOE6wpU7Cp6wyWNYfFA01lpbWgr384hbEU=",1675712294],
+  "gopkg.in/natefinch/lumberjack.v2": ["v2.2.1","gomod:gopkg.in/natefinch/lumberjack.v2@v2.2.1","sha256-MMFvWHSAxemZTFWNSYL3Y+BqlYR54C255f61PrReQwI=",1675712294]
+}

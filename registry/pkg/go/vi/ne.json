@@ -1,0 +1,4 @@
+{
+  "github.com/vishvananda/netlink": ["v1.3.1","gomod:github.com/vishvananda/netlink@v1.3.1","sha256-WcfAUKU3VC4ME75lst4zRrRZy+KYUP8C/PuRMEcHhHo=",1746817165,["github.com/vishvananda/netns","golang.org/x/sys"]],
+  "github.com/vishvananda/netns": ["v0.0.5","gomod:github.com/vishvananda/netns@v0.0.5","sha256-9J3IE32Kr9uJUNcHQjLG22HH4yKnidjp9BwOV+s5xj8=",1723577505,["golang.org/x/sys"]]
+}

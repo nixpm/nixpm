@@ -1,4 +1,5 @@
 {
   "gopkg.in/yaml.v2": ["v2.4.0","gomod:gopkg.in/yaml.v2@v2.4.0","sha256-mvp0hw2MftGwhCXoUEB7UvckiLszrZfsNv9sxtAnvOI=",1605627980],
-  "gopkg.in/yaml.v3": ["v3.0.1","gomod:gopkg.in/yaml.v3@v3.0.1","sha256-3uHtEFXjnf/FPvQHEkzGpmWno2VTEKtSuqTFiXZiCHc=",1653640530]
+  "gopkg.in/yaml.v3": ["v3.0.1","gomod:gopkg.in/yaml.v3@v3.0.1","sha256-3uHtEFXjnf/FPvQHEkzGpmWno2VTEKtSuqTFiXZiCHc=",1653640530],
+  "sigs.k8s.io/yaml": ["v1.6.0","gomod:sigs.k8s.io/yaml@v1.6.0","sha256-vvI9k4bstrLhdJa0v1xzHe8nxgmLWOJ/Sr74G3/WK30=",1753380748,["go.yaml.in/yaml/v2","go.yaml.in/yaml/v3"]]
 }

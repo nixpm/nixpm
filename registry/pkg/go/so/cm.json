@@ -1,0 +1,3 @@
+{
+  "github.com/soheilhy/cmux": ["v0.1.5","gomod:github.com/soheilhy/cmux@v0.1.5","sha256-lI5ccOSa3TSLOC2Of8LQsFlioD9teTlsmIuwES9xL6U=",1612552294,["golang.org/x/net"]]
+}

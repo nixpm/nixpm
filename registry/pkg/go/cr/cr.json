@@ -1,0 +1,3 @@
+{
+  "github.com/crossdock/crossdock-go": ["v0.0.0-20160816171116-049aabb0122b","gomod:github.com/crossdock/crossdock-go@v0.0.0-20160816171116-049aabb0122b","sha256-8vDrZU7oNjToLc39kAfH/AQJB/aHeQsAL5J/FHYs2No=",1471367476,["github.com/davecgh/go-spew","github.com/pmezard/go-difflib","golang.org/x/net"]]
+}

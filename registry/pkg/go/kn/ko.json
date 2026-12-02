@@ -1,0 +1,3 @@
+{
+  "github.com/knadh/koanf/v2": ["v2.4.1","gomod:github.com/knadh/koanf/v2@v2.4.1","sha256-OZbLh/aUvnQ2eLxrICfguOHGRFPG95gJmUt/SLMnIoI=",1792305180,["github.com/go-viper/mapstructure/v2","github.com/knadh/koanf/maps","github.com/mitchellh/copystructure"]]
+}

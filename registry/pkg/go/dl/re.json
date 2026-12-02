@@ -1,0 +1,4 @@
+{
+  "github.com/dlclark/regexp2": ["v1.12.0","gomod:github.com/dlclark/regexp2@v1.12.0","sha256-XFrTABlflMuZ/CzbH/JkLw7mKzv824qC+ScmRxH4U4A=",1776550321],
+  "github.com/dlclark/regexp2/v2": ["v2.13.3","gomod:github.com/dlclark/regexp2/v2@v2.13.3","sha256-kSYYfJo7lT9ypc5V4g+n0gjzkuauqfA7Dx0B5E694a0=",1795748006]
+}

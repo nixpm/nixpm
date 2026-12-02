@@ -1,0 +1,3 @@
+{
+  "go.opencensus.io": ["v0.24.0","gomod:go.opencensus.io@v0.24.0","sha256-NRPWUPd9lb6/AqThMt8WVgmnZOaOngZKZeZR+oBFei4=",1667506430,["github.com/golang/groupcache","github.com/golang/protobuf","golang.org/x/net","google.golang.org/grpc"]]
+}

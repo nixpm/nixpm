@@ -1,3 +1,8 @@
 {
-  "github.com/coreos/go-systemd/v22": ["v22.7.0","gomod:github.com/coreos/go-systemd/v22@v22.7.0","sha256-DWkimbCEixZPqOB6N6uy2olJLuLUlETwOLJB40VCxIc=",1769556845,["github.com/godbus/dbus/v5","golang.org/x/sys"]]
+  "github.com/Code-Hex/go-generics-cache": ["v1.5.1","gomod:github.com/Code-Hex/go-generics-cache@v1.5.1","sha256-9t/3H9zYm2N7M3FCES3Rfg9mv0CVlCxSJMQiT91USto=",1713178478,["golang.org/x/exp"]],
+  "github.com/coreos/go-iptables": ["v0.8.0","gomod:github.com/coreos/go-iptables@v0.8.0","sha256-rF63IzJI8FBRkuOzGrIyEhAX14tjHzcuWJE38rs91mw=",1724747078],
+  "github.com/coreos/go-oidc/v3": ["v3.21.0","gomod:github.com/coreos/go-oidc/v3@v3.21.0","sha256-w8cpF9gG9Vb0Rj1ETUOo42BRVFds5lBIB1d41uBZRfE=",1788303822,["github.com/go-jose/go-jose/v4","golang.org/x/oauth2"]],
+  "github.com/coreos/go-semver": ["v0.3.1","gomod:github.com/coreos/go-semver@v0.3.1","sha256-8srjkr0Q8AUVdz4NqGrPPrtCZFQwUReEEsCXU3ylMT0=",1673906679],
+  "github.com/coreos/go-systemd/v22": ["v22.7.0","gomod:github.com/coreos/go-systemd/v22@v22.7.0","sha256-DWkimbCEixZPqOB6N6uy2olJLuLUlETwOLJB40VCxIc=",1769556845,["github.com/godbus/dbus/v5","golang.org/x/sys"]],
+  "github.com/cosmos/go-bip39": ["v1.0.0","gomod:github.com/cosmos/go-bip39@v1.0.0","sha256-iERmPnozahn5jBn3NMyJEPwB2l0UU9QR2IJKgzmX86w=",1607535124,["golang.org/x/crypto"]]
 }

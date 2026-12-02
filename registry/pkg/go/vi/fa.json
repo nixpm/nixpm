@@ -1,0 +1,3 @@
+{
+  "github.com/VictoriaMetrics/fastcache": ["v1.13.3","gomod:github.com/VictoriaMetrics/fastcache@v1.13.3","sha256-uV4ItDKQWKf2YZ7TPRqV44e9Evbry9hDAhyjDvl+IO8=",1771420852,["github.com/cespare/xxhash/v2","github.com/golang/snappy","golang.org/x/sys"]]
+}

@@ -1,0 +1,3 @@
+{
+  "k8s.io/klog/v2": ["v2.140.0","gomod:k8s.io/klog/v2@v2.140.0","sha256-CZZnClD8jh6t6V5cg1fpt5UYlRfQnPybtJJgPb5Br24=",1772536643,["github.com/go-logr/logr"]]
+}

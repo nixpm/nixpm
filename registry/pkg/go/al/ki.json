@@ -1,0 +1,4 @@
+{
+  "github.com/alecthomas/kingpin/v2": ["v2.4.0","gomod:github.com/alecthomas/kingpin/v2@v2.4.0","sha256-sh8te3+aXrB0Klqy/jiTVcmTakiz2i5SQTSOzc0y1/Q=",1696114789,["github.com/alecthomas/units","github.com/xhit/go-str2duration/v2"]],
+  "gopkg.in/alecthomas/kingpin.v2": ["v2.4.0","gomod:gopkg.in/alecthomas/kingpin.v2@v2.4.0","sha256-D3vMxBbPbGC1VRkzON4O5dxaGzT3PWoa/1AUM7yaIeo=",1696114789,["github.com/alecthomas/units","github.com/xhit/go-str2duration/v2"]]
+}

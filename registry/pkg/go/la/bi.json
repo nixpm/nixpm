@@ -1,0 +1,3 @@
+{
+  "github.com/labbsr0x/bindman-dns-webhook": ["v1.0.2","gomod:github.com/labbsr0x/bindman-dns-webhook@v1.0.2","sha256-Vtqsjen0XBcJqR7ybzp/deqGa4hZrDY/gb7nYUbO9Ag=",1568803739,["github.com/go-errors/errors","github.com/gorilla/mux","github.com/labbsr0x/goh","github.com/prometheus/client_golang","github.com/sirupsen/logrus"]]
+}

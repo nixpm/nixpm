@@ -1,0 +1,4 @@
+{
+  "github.com/shurcooL/httpfs": ["v0.0.0-20230704072500-f1e31cf0ba5c","gomod:github.com/shurcooL/httpfs@v0.0.0-20230704072500-f1e31cf0ba5c","sha256-SG7k2JRaf5zLbdWYdSZHg/j/72VoISgUq0eQed2OFWc=",1688455500,["github.com/shurcooL/httpgzip"]],
+  "github.com/shurcooL/httpgzip": ["v0.0.0-20230704072819-d1585fc322fa","gomod:github.com/shurcooL/httpgzip@v0.0.0-20230704072819-d1585fc322fa","sha256-XvG9PMIHTecbVu4XMuX4voLHcuKqKpEA/cIa0m31TXI=",1688455699,["golang.org/x/net"]]
+}

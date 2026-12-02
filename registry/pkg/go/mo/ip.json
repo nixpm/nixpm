@@ -1,0 +1,3 @@
+{
+  "github.com/moby/ipvs": ["v1.1.0","gomod:github.com/moby/ipvs@v1.1.0","sha256-RVIVIRWnExva/XgRhrQp7SPyc08GLAI/Qq6rrmX43ps=",1673711643,["github.com/sirupsen/logrus","github.com/vishvananda/netlink","github.com/vishvananda/netns","golang.org/x/sys"]]
+}

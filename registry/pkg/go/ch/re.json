@@ -1,0 +1,3 @@
+{
+  "github.com/chzyer/readline": ["v1.5.1","gomod:github.com/chzyer/readline@v1.5.1","sha256-cjMeFpZc5YnKGsDYn6QMPd2eiRyriZnbIUTIzsnbbQ0=",1657889328,["golang.org/x/sys"]]
+}

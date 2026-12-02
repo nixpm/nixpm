@@ -1,0 +1,4 @@
+{
+  "github.com/go-crypt/x": ["v0.4.17","gomod:github.com/go-crypt/x@v0.4.17","sha256-/zVDZYJRr8PU6a3OrTpIRJYmzI8lK4Qtl8QMt5IByaI=",1789001861,["golang.org/x/sys"]],
+  "github.com/go-krb5/x": ["v0.4.1","gomod:github.com/go-krb5/x@v0.4.1","sha256-cXlgdtu3tcL7iRItJTTeHSZw7hXkstLwxpQEtTW21Bg=",1790390218,["github.com/google/uuid"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/coredns/caddy": ["v1.1.4","gomod:github.com/coredns/caddy@v1.1.4","sha256-peSexby4v7WzXWoG9eP09bjnUAolPaaNK2UxuDeeGPk=",1767047701,["github.com/flynn/go-shlex","github.com/google/uuid"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/Workiva/go-datastructures": ["v1.1.8","gomod:github.com/Workiva/go-datastructures@v1.1.8","sha256-81VJpg4C/fcdrBFm6zFTqRHRdOh46cHTcpI95IBtS0g=",1790869753,["github.com/stretchr/testify","github.com/tinylib/msgp"]]
+}

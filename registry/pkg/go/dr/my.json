@@ -1,0 +1,3 @@
+{
+  "gorm.io/driver/mysql": ["v1.6.0","gomod:gorm.io/driver/mysql@v1.6.0","sha256-x8bIFrxTQQ756l2mCdajZAlU2MEHjngYFICba8wC7r8=",1749022410,["github.com/go-sql-driver/mysql","gorm.io/gorm"]]
+}

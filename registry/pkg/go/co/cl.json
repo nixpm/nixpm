@@ -1,0 +1,4 @@
+{
+  "github.com/codegangsta/cli": ["v1.22.17","gomod:github.com/codegangsta/cli@v1.22.17","sha256-/AYx9oIbuN6jHuhHwksu9HJZHz2IuH9VThmSfYmLKpQ=",1749869002,["github.com/BurntSushi/toml","github.com/cpuguy83/go-md2man/v2","github.com/urfave/cli","gopkg.in/yaml.v2"]],
+  "go.opentelemetry.io/collector/client": ["v1.72.0","gomod:go.opentelemetry.io/collector/client@v1.72.0","sha256-dJlCm5KFjWiCADhdaoS6TY5Goot2PLYekA/7XjulrXs=",1795470540]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/DataDog/datadog-agent/comp/def": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/comp/def@v0.86.0","sha256-vRDfDQ1GcoQxcfZIvmhVXpj3LiapaMEQvDAdJZm52w4=",1795213445,["github.com/stretchr/testify"]],
+  "github.com/DataDog/datadog-agent/comp/trace/compression/def": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/comp/trace/compression/def@v0.86.0","sha256-vuaH7dUAlRSAVTU0TxCcBCzhW+LByTfrISaoYgr2+qg=",1795213445]
+}

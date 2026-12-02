@@ -1,0 +1,4 @@
+{
+  "github.com/Shopify/sarama": ["v1.62.0","gomod:github.com/Shopify/sarama@v1.62.0","sha256-Yb/Orka9ZHLTNiQrKrDPbHNdgn+c+x7N+3JNOinWyBY=",1795132966,["github.com/IBM/sarama","github.com/davecgh/go-spew","github.com/eapache/go-resiliency","github.com/jcmturner/gofork","github.com/jcmturner/gokrb5/v8","github.com/klauspost/compress","github.com/pierrec/lz4/v4","github.com/rcrowley/go-metrics","golang.org/x/net","golang.org/x/sys"]],
+  "github.com/shurcooL/sanitized_anchor_name": ["v1.0.0","gomod:github.com/shurcooL/sanitized_anchor_name@v1.0.0","sha256-C8CbYX3bVWK4AWqVtGK/J1OJwCltcZisZzxR/bS36tU=",1545860947]
+}

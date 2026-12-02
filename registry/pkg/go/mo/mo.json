@@ -1,0 +1,4 @@
+{
+  "github.com/moby/sys/mount": ["v0.3.5","gomod:github.com/moby/sys/mount@v0.3.5","sha256-mvuaa0nVZelLkMD2VF9/kEJZskZ7wiTSYZd9vk5yJq0=",1780667312,["github.com/moby/sys/mountinfo","golang.org/x/sys"]],
+  "github.com/moby/sys/mountinfo": ["v0.7.3","gomod:github.com/moby/sys/mountinfo@v0.7.3","sha256-mBfRLeNHw3BgSp9xeurWJRS36xlSYpXre9oqvCtNgjg=",1793048540,["golang.org/x/sys"]]
+}

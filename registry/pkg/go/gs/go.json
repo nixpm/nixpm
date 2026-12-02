@@ -1,0 +1,3 @@
+{
+  "github.com/gsterjov/go-libsecret": ["v0.0.0-20161001094733-a6f4afe4910c","gomod:github.com/gsterjov/go-libsecret@v0.0.0-20161001094733-a6f4afe4910c","sha256-3uPext1r/yLZRSsSzqRCaj/C8oRAxpLrswMcTXRb1EU=",1475315253,["github.com/godbus/dbus"]]
+}

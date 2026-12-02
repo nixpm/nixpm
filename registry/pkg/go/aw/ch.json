@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/internal/checksum": ["v1.11.14","gomod:github.com/aws/aws-sdk-go-v2/service/internal/checksum@v1.11.14","sha256-KnjKyvziwGxFtsOJ7tmoq50ka7jiv61p8gEaqM6gVyw=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/service/internal/presigned-url","github.com/aws/smithy-go"]]
+}

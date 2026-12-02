@@ -1,0 +1,4 @@
+{
+  "github.com/TritonDataCenter/triton-go": ["v1.8.6","gomod:github.com/TritonDataCenter/triton-go@v1.8.6","sha256-r69EOuzGnJb3b3d5QxgwmXoi1L1PX2YzVE1iEOH6e+M=",1750065639,["github.com/abdullin/seq","github.com/pkg/errors","github.com/sean-/seed","golang.org/x/crypto"]],
+  "github.com/TritonDataCenter/triton-go/v2": ["v2.0.0-pre4","gomod:github.com/TritonDataCenter/triton-go/v2@v2.0.0-pre4","sha256-04e8CGvt86AG8UpkQrH8oNxQABF2jlNCxd/SVrC6fro=",1751381004,["github.com/abdullin/seq","github.com/pkg/errors","github.com/sean-/seed","golang.org/x/crypto"]]
+}

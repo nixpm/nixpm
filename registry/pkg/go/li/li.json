@@ -1,0 +1,4 @@
+{
+  "github.com/libdns/libdns": ["v1.1.1","gomod:github.com/libdns/libdns@v1.1.1","sha256-Eerkok2TvkcTm8xW3Sqe/AYth0LjSbNNVd3VYEiCk0g=",1755098966],
+  "github.com/linode/linodego": ["v1.69.1","gomod:github.com/linode/linodego@v1.69.1","sha256-LcTzLfqh5rRyuZtH3uvKGTG80UbgQViRvrn3baA79UU=",1778612702,["github.com/go-resty/resty/v2","github.com/google/go-cmp","github.com/google/go-querystring","github.com/jarcoal/httpmock","golang.org/x/net","golang.org/x/oauth2","golang.org/x/text","gopkg.in/ini.v1"]]
+}

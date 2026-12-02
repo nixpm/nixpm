@@ -1,3 +1,5 @@
 {
+  "connectrpc.com/grpchealth": ["v1.5.0","gomod:connectrpc.com/grpchealth@v1.5.0","sha256-vTbl+hMu5jg1jqWJG0F0rhbyAMJ62xOzMrqmWlyaEow=",1776704809,["connectrpc.com/connect","google.golang.org/protobuf"]],
+  "connectrpc.com/grpcreflect": ["v1.3.1","gomod:connectrpc.com/grpcreflect@v1.3.1","sha256-rgi42Kd+k3nvVO4U3f57tBBSTfEnqAZAufgwk4O92Ko=",1789481804,["connectrpc.com/connect","google.golang.org/protobuf"]],
   "google.golang.org/grpc": ["v1.85.0","gomod:google.golang.org/grpc@v1.85.0","sha256-0UANZpfrndt+qjm+j3OSdsr99wbLW9YJXNH2OTejGDs=",1793093224,["golang.org/x/net","golang.org/x/sys","google.golang.org/genproto/googleapis/rpc","google.golang.org/protobuf"]]
 }

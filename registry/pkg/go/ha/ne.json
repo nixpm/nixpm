@@ -1,0 +1,3 @@
+{
+  "github.com/hashicorp/net-rpc-msgpackrpc": ["v0.0.0-20151116020338-a14192a58a69","gomod:github.com/hashicorp/net-rpc-msgpackrpc@v0.0.0-20151116020338-a14192a58a69","sha256-aOt0qnOpZktTyvZRrZ5i2HFBRBBikD5LK4NmwERHc8A=",1447639418,["github.com/hashicorp/go-msgpack","github.com/hashicorp/go-multierror"]]
+}

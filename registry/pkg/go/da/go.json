@@ -1,3 +1,8 @@
 {
-  "github.com/davecgh/go-spew": ["v1.1.1","gomod:github.com/davecgh/go-spew@v1.1.1","sha256-9tWMtHEnwjA9fElf2BYdtrTcprkJuFxNNi+Gf0ho1cY=",1519255588]
+  "github.com/DATA-DOG/go-sqlmock": ["v1.5.2","gomod:github.com/DATA-DOG/go-sqlmock@v1.5.2","sha256-69q5F4gSegHfl0b3T9ItNIydcWu2xIPVsHQXe6GEqXg=",1704576805],
+  "github.com/DataDog/go-runtime-metrics-internal": ["v0.0.3","gomod:github.com/DataDog/go-runtime-metrics-internal@v0.0.3","sha256-0R6FU8li7s1v2qObNXl2Mp0SoM2Ixb/wtBTxXb+FbqY=",1730908317],
+  "github.com/DataDog/go-sqllexer": ["v0.2.7","gomod:github.com/DataDog/go-sqllexer@v0.2.7","sha256-wEJMc44AxrJZo0WWAhL2aYSxxsI89EOSREJdvyUslQc=",1795209079],
+  "github.com/DataDog/gostackparse": ["v0.7.0","gomod:github.com/DataDog/gostackparse@v0.7.0","sha256-M7x6KpJfowiCqNHQvc6EmAHvaLtWEaCZhlzDEWUHL1I=",1677767618],
+  "github.com/davecgh/go-spew": ["v1.1.1","gomod:github.com/davecgh/go-spew@v1.1.1","sha256-9tWMtHEnwjA9fElf2BYdtrTcprkJuFxNNi+Gf0ho1cY=",1519255588],
+  "github.com/davidlazar/go-crypto": ["v0.0.0-20200604182044-b73af7476f6c","gomod:github.com/davidlazar/go-crypto@v0.0.0-20200604182044-b73af7476f6c","sha256-1hwrye4e2nwLIzv+YbJRA4c2Od5U/peBgg4rQvMaXUg=",1591294844,["golang.org/x/crypto"]]
 }

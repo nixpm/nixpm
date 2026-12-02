@@ -1,0 +1,3 @@
+{
+  "github.com/ory-am/common": ["v0.4.0","gomod:github.com/ory-am/common@v0.4.0","sha256-RSWnAJNiNyhCOYck/4Vt4psuONVOUl5x0NryjSOmG/k=",1492122195,["github.com/Sirupsen/logrus","github.com/go-errors/errors","github.com/go-sql-driver/mysql","github.com/jmoiron/sqlx","github.com/nats-io/go-nats","github.com/oleiade/reflections","github.com/pborman/uuid","github.com/pkg/errors","github.com/stretchr/testify"]]
+}

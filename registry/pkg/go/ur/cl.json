@@ -1,3 +1,6 @@
 {
-  "github.com/urfave/cli/v2": ["v2.27.7","gomod:github.com/urfave/cli/v2@v2.27.7","sha256-qJ5bJOSlT1wXhqXEPWKHENDjLk3rDfLVmFrPQq/cAI4=",1749869237,["github.com/BurntSushi/toml","github.com/cpuguy83/go-md2man/v2","github.com/xrash/smetrics","gopkg.in/yaml.v3"]]
+  "github.com/urfave/cli": ["v1.22.17","gomod:github.com/urfave/cli@v1.22.17","sha256-RCcgDusOasPgT4PqXPt9/mDflA0xObm2nOOa6aj4M64=",1749869002,["github.com/BurntSushi/toml","github.com/cpuguy83/go-md2man/v2","gopkg.in/yaml.v2"]],
+  "github.com/urfave/cli/v2": ["v2.27.7","gomod:github.com/urfave/cli/v2@v2.27.7","sha256-qJ5bJOSlT1wXhqXEPWKHENDjLk3rDfLVmFrPQq/cAI4=",1749869237,["github.com/BurntSushi/toml","github.com/cpuguy83/go-md2man/v2","github.com/xrash/smetrics","gopkg.in/yaml.v3"]],
+  "github.com/urfave/cli/v3": ["v3.14.0","gomod:github.com/urfave/cli/v3@v3.14.0","sha256-PVFVSuGtTA/u38mftCBoRHh1/1OmgchsGAMyPdWnfOk=",1790905348],
+  "gopkg.in/urfave/cli.v1": ["v1.20.0","gomod:gopkg.in/urfave/cli.v1@v1.20.0","sha256-O81wfmSW3iPx7rvc68TaWTQ97FWQzPGoDtoA8FzJbLM=",1502415723,["github.com/BurntSushi/toml","gopkg.in/yaml.v2"]]
 }

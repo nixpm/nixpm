@@ -1,0 +1,4 @@
+{
+  "github.com/ChainSafe/go-schnorrkel": ["v1.1.0","gomod:github.com/ChainSafe/go-schnorrkel@v1.1.0","sha256-NcezgHrlmr9fcaIl7LBqCTtCgMlV/iHiLozpzvt7Szk=",1695652949,["github.com/cosmos/go-bip39","github.com/gtank/merlin","github.com/gtank/ristretto255","golang.org/x/crypto"]],
+  "github.com/ChrisTrenkamp/goxpath": ["v0.0.0-20210404020558-97928f7e12b6","gomod:github.com/ChrisTrenkamp/goxpath@v0.0.0-20210404020558-97928f7e12b6","sha256-vnroT29uO+RLBVkoAc2LC6HIghVfCiezJlOyaV6ikpQ=",1617501958,["golang.org/x/net","golang.org/x/text"]]
+}

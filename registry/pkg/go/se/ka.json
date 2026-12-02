@@ -1,0 +1,3 @@
+{
+  "github.com/segmentio/kafka-go": ["v0.4.51","gomod:github.com/segmentio/kafka-go@v0.4.51","sha256-ZDfIllGbNb3cPmj6XP0Cd37969kSEiejLD5aXNjP5k8=",1776976127,["github.com/klauspost/compress","github.com/pierrec/lz4/v4","github.com/xdg-go/scram"]]
+}

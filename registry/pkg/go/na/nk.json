@@ -1,0 +1,3 @@
+{
+  "github.com/nats-io/nkeys": ["v0.4.17","gomod:github.com/nats-io/nkeys@v0.4.17","sha256-UfgKgxahzgsE6beqQUg0CoK8YKqbqIqK9XUxnjfBBks=",1793896321,["golang.org/x/crypto"]]
+}

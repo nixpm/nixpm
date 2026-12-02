@@ -1,0 +1,3 @@
+{
+  "github.com/rogpeppe/go-internal": ["v1.16.0","gomod:github.com/rogpeppe/go-internal@v1.16.0","sha256-uvEbRaBTFDc1h405zvsOCag5+VRKoAGOG4OeXaVJFws=",1782918684,["golang.org/x/mod","golang.org/x/tools"]]
+}

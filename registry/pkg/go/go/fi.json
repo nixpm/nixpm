@@ -1,3 +1,4 @@
 {
+  "github.com/go-openapi/swag/fileutils": ["v0.29.2","gomod:github.com/go-openapi/swag/fileutils@v0.29.2","sha256-QZ+2YyhYpE2vZYIPLsoQF2LhiJI7Wf/2op1T8UxQmsc=",1788549618],
   "github.com/gofiber/fiber/v2": ["v2.52.16","gomod:github.com/gofiber/fiber/v2@v2.52.16","sha256-WaVH3jk7/r3/Mcr95nBA8BYRqtEw7Awfra2vWXvPHdE=",1792742770,["github.com/google/uuid","github.com/mattn/go-colorable","github.com/mattn/go-isatty","github.com/mattn/go-runewidth","github.com/tinylib/msgp","github.com/valyala/bytebufferpool","github.com/valyala/fasthttp","golang.org/x/sys"]]
 }

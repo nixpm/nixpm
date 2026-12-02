@@ -1,3 +1,4 @@
 {
-  "golang.org/x/exp": ["v0.0.0-20261014143641-f0251eb4aa3e","gomod:golang.org/x/exp@v0.0.0-20261014143641-f0251eb4aa3e","sha256-Ajp827W2BEd++jgqSEvN10m6EMegS6HUBF7tqTIGsW8=",1791988601]
+  "golang.org/x/exp": ["v0.0.0-20261014143641-f0251eb4aa3e","gomod:golang.org/x/exp@v0.0.0-20261014143641-f0251eb4aa3e","sha256-Ajp827W2BEd++jgqSEvN10m6EMegS6HUBF7tqTIGsW8=",1791988601],
+  "golang.org/x/tools/go/expect": ["v0.1.1-deprecated","gomod:golang.org/x/tools/go/expect@v0.1.1-deprecated","sha256-FeZxlYTwnmtNAqy+UiWNZU5oj1iQ+8YwFtOquhCADCs=",1749840258,["golang.org/x/mod"]]
 }

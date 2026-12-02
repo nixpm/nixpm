@@ -1,0 +1,3 @@
+{
+  "github.com/pkg/sftp": ["v1.13.13","gomod:github.com/pkg/sftp@v1.13.13","sha256-gI3rfftDW0sR9kWK4iSA0TMzuG4oC8X12KAIgnpjrco=",1795511302,["github.com/kr/fs","golang.org/x/crypto"]]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/internal/s3shared": ["v1.20.13","gomod:github.com/aws/aws-sdk-go-v2/service/internal/s3shared@v1.20.13","sha256-Bt9pIj0A4DyMhvOXExEIpNNUSYaXPP39h1HUIT0zKis=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/smithy-go"]],
+  "github.com/aws/aws-sdk-go-v2/service/s3": ["v1.116.1","gomod:github.com/aws/aws-sdk-go-v2/service/s3@v1.116.1","sha256-rfCwpu8tcTbqa1XfYNROfJUPRkG6O+zjDwdiMWibW9U=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/aws-sdk-go-v2/internal/v4a","github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding","github.com/aws/aws-sdk-go-v2/service/internal/checksum","github.com/aws/aws-sdk-go-v2/service/internal/presigned-url","github.com/aws/aws-sdk-go-v2/service/internal/s3shared","github.com/aws/smithy-go"]]
+}

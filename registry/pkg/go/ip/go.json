@@ -1,0 +1,7 @@
+{
+  "github.com/ipfs/go-cid": ["v0.6.2","gomod:github.com/ipfs/go-cid@v0.6.2","sha256-dFiP2LdA+x00qsappwguDWey3ftBDJiDMdzZy+pBSig=",1783434149,["github.com/multiformats/go-multibase","github.com/multiformats/go-multihash","github.com/multiformats/go-varint"]],
+  "github.com/ipfs/go-detect-race": ["v0.0.1","gomod:github.com/ipfs/go-detect-race@v0.0.1","sha256-lxBW4W6LKIs/DS5ir2PHZXNVeloQiM8PyybU3hssbWg=",1551375258],
+  "github.com/ipfs/go-ipfs-delay": ["v0.0.1","gomod:github.com/ipfs/go-ipfs-delay@v0.0.1","sha256-wTD7TjADCjX+kJzt/DLcj3MRO6XzuumHqR3ONCIg9fg=",1551367860],
+  "github.com/ipfs/go-ipfs-util": ["v0.0.3","gomod:github.com/ipfs/go-ipfs-util@v0.0.3","sha256-ry0lLjyGc/PkjKarr0guq532LguQEdIkxnjL2QjQEbk=",1685022225,["github.com/mr-tron/base58","github.com/multiformats/go-multihash"]],
+  "github.com/ipfs/go-log/v2": ["v2.9.2","gomod:github.com/ipfs/go-log/v2@v2.9.2","sha256-VuIaiOfd+/RTvlNKrKR9MK8zca04SofBE4g7RcHojPg=",1778535485,["github.com/mattn/go-isatty","go.uber.org/zap"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/hashicorp/go-secure-stdlib/strutil": ["v0.1.2","gomod:github.com/hashicorp/go-secure-stdlib/strutil@v0.1.2","sha256-Ybj5ORoFveddS37FaxcTewZbzju3KrqlDEYvYSKkZh0=",1637610254,["github.com/ryanuber/go-glob"]]
+}

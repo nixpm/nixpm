@@ -1,0 +1,4 @@
+{
+  "github.com/santhosh-tekuri/jsonschema/v5": ["v5.3.1","gomod:github.com/santhosh-tekuri/jsonschema/v5@v5.3.1","sha256-orver1YdV4mjKTzfRfVKyY9kWGAjkiXGu5YlDVXbf0U=",1690051730],
+  "github.com/santhosh-tekuri/jsonschema/v6": ["v6.0.3","gomod:github.com/santhosh-tekuri/jsonschema/v6@v6.0.3","sha256-FjLDs+plmdsT8ytuRi1CzC/pvHIM8447sJjWa0g3tSo=",1782668280,["golang.org/x/text"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/google/s2a-go": ["v0.1.11","gomod:github.com/google/s2a-go@v0.1.11","sha256-oV9iUE+gV2Qm1h9hOH9+mjSeeUnIvgrgCkKyU33/MpA=",1790726785,["golang.org/x/crypto","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

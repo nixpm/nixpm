@@ -1,3 +1,7 @@
 {
-  "github.com/go-viper/mapstructure/v2": ["v2.4.0","gomod:github.com/go-viper/mapstructure/v2@v2.4.0","sha256-8riqF1ttJISbuN5BmilmgLL1gCb5brPTnNxz8t5u1Gc=",1752569948]
+  "github.com/go-openapi/swag/mangling": ["v0.29.2","gomod:github.com/go-openapi/swag/mangling@v0.29.2","sha256-RO16ZFKeeioGhv+Ot51UCx3lOnahIsyVCH7IiNauj5I=",1788549618],
+  "github.com/go-viper/mapstructure/v2": ["v2.4.0","gomod:github.com/go-viper/mapstructure/v2@v2.4.0","sha256-8riqF1ttJISbuN5BmilmgLL1gCb5brPTnNxz8t5u1Gc=",1752569948],
+  "github.com/golangci/maligned": ["v0.0.0-20180506175553-b1d89398deca","gomod:github.com/golangci/maligned@v0.0.0-20180506175553-b1d89398deca","sha256-si2SfISFNC3j96veQ1IgeNaaCRG+8JO0trqU0TkPTrk=",1525629353,["golang.org/x/tools"]],
+  "github.com/gomarkdown/markdown": ["v0.0.0-20261109103609-13f93121d67a","gomod:github.com/gomarkdown/markdown@v0.0.0-20261109103609-13f93121d67a","sha256-OZbr/HhaMNjRAkOOMIkGT4LEjk/OQ6dgBnkffr16l+4=",1794220569],
+  "github.com/google/martian/v3": ["v3.3.3","gomod:github.com/google/martian/v3@v3.3.3","sha256-sPViI4R6+CGJZpaa1Z90FdAhNb/ccYnQNiCH3hKzsCE=",1660662777,["github.com/golang/snappy","golang.org/x/net","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

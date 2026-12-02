@@ -1,0 +1,3 @@
+{
+  "github.com/veraison/go-cose": ["v1.3.0","gomod:github.com/veraison/go-cose@v1.3.0","sha256-G26pub+KAfU3pwYLPcVFyzW0W9GQ8O7S1n5ccI0tZpc=",1721402500,["github.com/fxamacker/cbor/v2"]]
+}

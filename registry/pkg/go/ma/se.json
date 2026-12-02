@@ -1,3 +1,4 @@
 {
+  "github.com/Masterminds/semver": ["v1.5.0","gomod:github.com/Masterminds/semver@v1.5.0","sha256-aN5+rf735Dw40MUmw++4RKAVpeCEbZeerRP4RyWzSfo=",1568226198],
   "github.com/Masterminds/semver/v3": ["v3.5.0","gomod:github.com/Masterminds/semver/v3@v3.5.0","sha256-PjKaVDR9Q0efKFSxxWaCCv2m8KQyjcN9Cr3XZFKAcy8=",1777563557]
 }

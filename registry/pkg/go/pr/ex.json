@@ -1,0 +1,3 @@
+{
+  "github.com/prometheus/client_golang/exp": ["v0.0.0-20261019101427-217707f26b14","gomod:github.com/prometheus/client_golang/exp@v0.0.0-20261019101427-217707f26b14","sha256-bV45Uou7UmWLZeor80NkOsPfHVF0/F4z5D1x3IU9X80=",1792404867,["github.com/klauspost/compress","google.golang.org/protobuf"]]
+}

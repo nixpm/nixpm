@@ -1,0 +1,3 @@
+{
+  "sigs.k8s.io/kustomize/api": ["v0.21.3","gomod:sigs.k8s.io/kustomize/api@v0.21.3","sha256-DJDPIjG0fWlKUJmmRA8m6sNwzkS0b9ZU0J6ku+3og8s=",1791458761,["github.com/blang/semver/v4","github.com/go-errors/errors","github.com/stretchr/testify","gopkg.in/evanphx/json-patch.v4","k8s.io/kube-openapi","sigs.k8s.io/kustomize/kyaml","sigs.k8s.io/yaml"]]
+}

@@ -1,0 +1,6 @@
+{
+  "github.com/docker/go-connections": ["v0.8.2","gomod:github.com/docker/go-connections@v0.8.2","sha256-LIhH5S0hdI5g/rFsC4gS1AOPNUkRE1dV3DgIBHdtVlQ=",1791467633],
+  "github.com/docker/go-events": ["v0.1.0","gomod:github.com/docker/go-events@v0.1.0","sha256-tow8oNevGzXtDsk/27xya420r46goHCt8+4AGPFpe70=",1787930931,["github.com/sirupsen/logrus"]],
+  "github.com/docker/go-metrics": ["v0.1.0","gomod:github.com/docker/go-metrics@v0.1.0","sha256-k8ba9BfIl1c8UZ/lXe8sr1QX32DS+DZGpISjrIPPAek=",1787740163,["github.com/prometheus/client_golang"]],
+  "github.com/docker/go-units": ["v0.5.0","gomod:github.com/docker/go-units@v0.5.0","sha256-5nZv/NkqQ+hHuNVrqFJuns0h22i+uRAzBU8aOQP0YEc=",1652784184]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/pb33f/jsonpath": ["v0.8.5","gomod:github.com/pb33f/jsonpath@v0.8.5","sha256-QK4+UAB3tlhxRXVMLq9aEgCCKMvtQxLi146WPgkDzTI=",1792856001,["github.com/pb33f/go-yaml"]],
+  "github.com/pb33f/jsonschema/v6": ["v6.0.3","gomod:github.com/pb33f/jsonschema/v6@v6.0.3","sha256-UZkdffZKX3M1ZMIxPWzWkQK9DdNXN1bwicjDJIeE5j0=",1791293829,["golang.org/x/text"]]
+}

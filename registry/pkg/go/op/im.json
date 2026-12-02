@@ -1,0 +1,3 @@
+{
+  "github.com/opencontainers/image-spec": ["v1.1.1","gomod:github.com/opencontainers/image-spec@v1.1.1","sha256-zWbBRkvMY0cA90+xXh3gTyLTisrbdMQji7OwSIY72AM=",1740418017,["github.com/opencontainers/go-digest","github.com/santhosh-tekuri/jsonschema/v5"]]
+}

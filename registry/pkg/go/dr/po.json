@@ -1,0 +1,3 @@
+{
+  "gorm.io/driver/postgres": ["v1.6.3","gomod:gorm.io/driver/postgres@v1.6.3","sha256-9aQSYPqxPhMxaIgOAVuklRtkdkUo+yht71WN29h5HMU=",1789401864,["github.com/jackc/pgx/v5","gorm.io/gorm"]]
+}

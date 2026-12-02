@@ -1,0 +1,4 @@
+{
+  "github.com/go-openapi/swag/pools": ["v0.29.2","gomod:github.com/go-openapi/swag/pools@v0.29.2","sha256-lwSkchvw0l+bB/NlTBOJRsRaxW/2q6gNGJpUVpiqnvg=",1788549618],
+  "github.com/gobwas/pool": ["v0.2.1","gomod:github.com/gobwas/pool@v0.2.1","sha256-iENzxQZrR5qbaTcnp+vsis03JbQfaVCEJEmbJvXbSnw=",1554921786,["golang.org/x/sys"]]
+}

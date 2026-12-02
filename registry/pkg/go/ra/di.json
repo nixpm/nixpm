@@ -1,0 +1,3 @@
+{
+  "layeh.com/radius": ["v0.0.0-20231213012653-1006025d24f8","gomod:layeh.com/radius@v0.0.0-20231213012653-1006025d24f8","sha256-Xaj0KGR3Hn6Td5bP90quKiNP15lEmNnuUQOHx3JolyY=",1702430813,["golang.org/x/crypto","golang.org/x/text"]]
+}

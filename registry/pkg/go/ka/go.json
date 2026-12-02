@@ -1,0 +1,4 @@
+{
+  "github.com/karrick/godirwalk": ["v1.17.0","gomod:github.com/karrick/godirwalk@v1.17.0","sha256-S2kSh4Y2vyTmLEcGzEEBRowd0iqu8cGySEbG14FvcX0=",1651624932],
+  "github.com/kataras/golog": ["v0.2.1","gomod:github.com/kataras/golog@v0.2.1","sha256-Iix+buqafNt8iX2AVkI60UpRG0dZWrZmi1Fv5TlVnOo=",1794585843,["github.com/sirupsen/logrus","golang.org/x/sys"]]
+}

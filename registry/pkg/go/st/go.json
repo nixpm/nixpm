@@ -1,0 +1,6 @@
+{
+  "github.com/stathat/go": ["v1.0.0","gomod:github.com/stathat/go@v1.0.0","sha256-ATLld+Z3XJQUvRKaGH2bnepLo9ho66LZRUih+Acpimk=",1468598140],
+  "github.com/std-uritemplate/std-uritemplate/go/v2": ["v2.0.13","gomod:github.com/std-uritemplate/std-uritemplate/go/v2@v2.0.13","sha256-UQqzDktG8kyhC1mlLFLWcxHReLYKfzG+o2T3+fUd7VM=",1793364574],
+  "github.com/stefanberger/go-pkcs11uri": ["v0.0.0-20230803200340-78284954bff6","gomod:github.com/stefanberger/go-pkcs11uri@v0.0.0-20230803200340-78284954bff6","sha256-pWMwWEua9BwO4x7FowpEjPSiPytT8OdsWIkYE7w+irQ=",1691093020],
+  "github.com/stoewer/go-strcase": ["v1.4.0","gomod:github.com/stoewer/go-strcase@v1.4.0","sha256-e2Ah5nDa7x6gZphJCWBAXuMnqBPXjxaLlabXz60hwq4=",1795178199]
+}

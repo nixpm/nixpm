@@ -1,3 +1,4 @@
 {
+  "github.com/labbsr0x/goh": ["v1.0.1","gomod:github.com/labbsr0x/goh@v1.0.1","sha256-yoV6KXAxShJe/87DH1cwip5oND49J50W+2UfZ4JsdVo=",1568803323,["github.com/go-cmd/cmd","github.com/go-errors/errors","github.com/sirupsen/logrus"]],
   "github.com/labstack/gommon": ["v0.5.0","gomod:github.com/labstack/gommon@v0.5.0","sha256-5i+X7ofHToACbuhmCh63h6aC5+nkNlrC0vJz2a9MH8w=",1776636758,["github.com/mattn/go-colorable","github.com/mattn/go-isatty","github.com/valyala/fasttemplate"]]
 }

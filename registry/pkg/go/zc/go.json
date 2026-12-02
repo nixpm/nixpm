@@ -1,0 +1,5 @@
+{
+  "github.com/zclconf/go-cty": ["v1.20.0","gomod:github.com/zclconf/go-cty@v1.20.0","sha256-UgLMGin32bK/dx8fiakmcl2/4MIH7NfhVJURrZvpEU0=",1793993897,["github.com/apparentlymart/go-textseg/v15","github.com/apparentlymart/go-textseg/v17","github.com/vmihailenco/msgpack/v5","golang.org/x/text"]],
+  "github.com/zclconf/go-cty-debug": ["v0.0.0-20240509010212-0d6042c53940","gomod:github.com/zclconf/go-cty-debug@v0.0.0-20240509010212-0d6042c53940","sha256-OxDbpi2hWoN4ucclGLYg3aar9fdsNqvQnB7EWRKlsH0=",1715216532,["github.com/google/go-cmp","github.com/zclconf/go-cty"]],
+  "github.com/zclconf/go-cty-yaml": ["v1.2.0","gomod:github.com/zclconf/go-cty-yaml@v1.2.0","sha256-smOoWa7I9kDe/RiHLgUwWAro7WuiatGZFnExdVzRYfM=",1766016993,["github.com/zclconf/go-cty"]]
+}

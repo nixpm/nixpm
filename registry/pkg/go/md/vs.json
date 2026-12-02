@@ -1,0 +1,3 @@
+{
+  "github.com/mdlayher/vsock": ["v1.4.0","gomod:github.com/mdlayher/vsock@v1.4.0","sha256-c18CWN+7lgSKd+JmjK3b+BQD7etVIKdGc3IAghDEm3M=",1793537014,["github.com/mdlayher/socket","golang.org/x/sys"]]
+}

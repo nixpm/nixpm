@@ -1,3 +1,4 @@
 {
+  "github.com/cpu/goacmedns": ["v0.2.0","gomod:github.com/cpu/goacmedns@v0.2.0","sha256-+RC/oNmwXM6DdK7W5MnhHH4KgYFSyDYlYY+uT1gHZcU=",1736450353,["github.com/nrdcg/goacmedns"]],
   "github.com/cpuguy83/go-md2man/v2": ["v2.0.7","gomod:github.com/cpuguy83/go-md2man/v2@v2.0.7","sha256-bNCGId8mJCk662dscvOUkpNZyOwEQ19EVgyyvRY9xyg=",1745538684,["github.com/russross/blackfriday/v2"]]
 }

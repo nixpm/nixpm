@@ -1,3 +1,5 @@
 {
-  "github.com/yuin/goldmark": ["v1.8.7","gomod:github.com/yuin/goldmark@v1.8.7","sha256-6Jf6XsIQYEcfGC8EpmrycdvnWAyGqTnnhYOjpJd85pM=",1793336009]
+  "github.com/yudai/golcs": ["v0.0.0-20170316035057-ecda9a501e82","gomod:github.com/yudai/golcs@v0.0.0-20170316035057-ecda9a501e82","sha256-bObphzA1sReXjAr1ThWsl0zsHptqYzRRZScZw1ETL6I=",1489636257],
+  "github.com/yuin/goldmark": ["v1.8.7","gomod:github.com/yuin/goldmark@v1.8.7","sha256-6Jf6XsIQYEcfGC8EpmrycdvnWAyGqTnnhYOjpJd85pM=",1793336009],
+  "github.com/yuin/gopher-lua": ["v1.1.2","gomod:github.com/yuin/gopher-lua@v1.1.2","sha256-wC/Hwxd4XWejLoIg5GTGiOxNxcn0Hhqg2OqrHeymLMI=",1775004482]
 }

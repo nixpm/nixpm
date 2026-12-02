@@ -1,0 +1,3 @@
+{
+  "github.com/coreos/bbolt": ["v1.5.0","gomod:github.com/coreos/bbolt@v1.5.0","sha256-bbqq4sMb5XOIWNNkSioipbFa8+lD2NKWYr79DMbV9JU=",1780504656,["github.com/stretchr/testify","go.etcd.io/bbolt","golang.org/x/sys"]]
+}

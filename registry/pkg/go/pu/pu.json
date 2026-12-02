@@ -1,0 +1,3 @@
+{
+  "github.com/PuerkitoBio/purell": ["v1.2.2","gomod:github.com/PuerkitoBio/purell@v1.2.2","sha256-ktHhWzm4Vy0rY7lmxLkpVI3yn4+Xwu8NNNWyltSWLRc=",1779016454,["golang.org/x/net","golang.org/x/text"]]
+}

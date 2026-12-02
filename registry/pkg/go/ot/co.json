@@ -1,0 +1,3 @@
+{
+  "github.com/otiai10/copy": ["v1.14.1","gomod:github.com/otiai10/copy@v1.14.1","sha256-H7a3KOpyII9yLafQ3nzC7F376nN+9DqG1ln2qxGpnUY=",1736069362,["github.com/otiai10/mint","golang.org/x/sync","golang.org/x/sys"]]
+}

@@ -1,0 +1,3 @@
+{
+  "gopkg.in/src-d/go-billy.v4": ["v4.3.2","gomod:gopkg.in/src-d/go-billy.v4@v4.3.2","sha256-yfANv6QgT/pkHc/9EQf+Llc4ozc65t6LNfbyUcR2Prk=",1564413459,["golang.org/x/sys","gopkg.in/check.v1"]]
+}

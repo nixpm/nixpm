@@ -1,0 +1,4 @@
+{
+  "github.com/mitchellh/hashstructure": ["v1.1.0","gomod:github.com/mitchellh/hashstructure@v1.1.0","sha256-0KfrIKk3KZMztCseUoBrCndpnseZUrftpXBXPwxk8+M=",1606009439],
+  "github.com/mitchellh/hashstructure/v2": ["v2.0.2","gomod:github.com/mitchellh/hashstructure/v2@v2.0.2","sha256-yadnF6+JVdy1f9JebKh5Fk/KShV3ZTb7PA2oPzwGHms=",1622157892]
+}

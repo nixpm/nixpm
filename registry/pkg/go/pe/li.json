@@ -1,0 +1,4 @@
+{
+  "github.com/peterh/liner": ["v1.2.3","gomod:github.com/peterh/liner@v1.2.3","sha256-fQEcZeGQgGDXRED/3YKrR9BRP+fdqG2dBMyigzmlhhw=",1791422256,["github.com/mattn/go-runewidth"]],
+  "github.com/peterhellberg/link": ["v1.3.0","gomod:github.com/peterhellberg/link@v1.3.0","sha256-9aGxiZOXEKqXavprBxJPqdT5SPJ0GZODW9SpEQNIQNw=",1795692071]
+}

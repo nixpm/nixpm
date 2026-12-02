@@ -4,7 +4,9 @@
     "substituters": [
       "https://cache.nixpm.org"
     ],
-    "trustedPublicKeys": []
+    "trustedPublicKeys": [
+      "cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY="
+    ]
   },
   "ecosystems": [
     "js",

@@ -1,0 +1,3 @@
+{
+  "github.com/charmbracelet/colorprofile": ["v0.4.3","gomod:github.com/charmbracelet/colorprofile@v0.4.3","sha256-a2kKMJTWeVant4oeI6vbK0fQPvChvtx4l1zkBGOXBuQ=",1773098682,["github.com/charmbracelet/x/ansi","github.com/charmbracelet/x/term","github.com/xo/terminfo"]]
+}

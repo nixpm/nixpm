@@ -1,3 +1,4 @@
 {
+  "github.com/jackc/puddle": ["v1.3.0","gomod:github.com/jackc/puddle@v1.3.0","sha256-RepRfJkOrCjsdAJ0suDe9JeClc+2CI33uO7dpkdw/t4=",1661641843],
   "github.com/jackc/puddle/v2": ["v2.2.3","gomod:github.com/jackc/puddle/v2@v2.2.3","sha256-gO/eC8jfFWk11VqO8wTo51ASyjaTpXgR/eM9WyakI6k=",1791206389,["golang.org/x/sync"]]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/frankban/quicktest": ["v1.14.6","gomod:github.com/frankban/quicktest@v1.14.6","sha256-tF7On18hAX3Cl29OCVUSkeRhvVeinjHHUMn2L4YPfn4=",1690871246,["github.com/google/go-cmp","github.com/kr/pretty"]]
+}

@@ -1,0 +1,3 @@
+{
+  "k8s.io/mount-utils": ["v0.37.3","gomod:k8s.io/mount-utils@v0.37.3","sha256-McGONv85ggIi6tRJab6QN78eIogbzk2jNxuKClFgDwA=",1786256033,["github.com/moby/sys/mountinfo","golang.org/x/sys","k8s.io/klog/v2","k8s.io/utils"]]
+}

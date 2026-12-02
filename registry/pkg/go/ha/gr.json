@@ -1,0 +1,3 @@
+{
+  "github.com/hashi-derek/grpc-proxy": ["v0.0.0-20231206170909-5510011c7d2b","gomod:github.com/hashi-derek/grpc-proxy@v0.0.0-20231206170909-5510011c7d2b","sha256-NSUzFa+KoG8TfMYXt2pzN8MVuBiHczovqKIk6EwWztM=",1701882549,["github.com/mwitkow/grpc-proxy","golang.org/x/sync","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

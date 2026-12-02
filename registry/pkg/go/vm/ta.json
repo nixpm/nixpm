@@ -1,3 +1,4 @@
 {
+  "github.com/vmihailenco/tagparser": ["v0.1.2","gomod:github.com/vmihailenco/tagparser@v0.1.2","sha256-P/lZopbB2dpi+38Ib4sr+fd/cJLGZuEFtRdK6dtGV6c=",1601554878],
   "github.com/vmihailenco/tagparser/v2": ["v2.0.0","gomod:github.com/vmihailenco/tagparser/v2@v2.0.0","sha256-S3EPK6H8KS7AEDk7NzFCZRlQ510En7QgzBj2SA4LWDk=",1612346686]
 }

@@ -1,0 +1,3 @@
+{
+  "sigs.k8s.io/apiserver-network-proxy/konnectivity-client": ["v0.37.2","gomod:sigs.k8s.io/apiserver-network-proxy/konnectivity-client@v0.37.2","sha256-5oclZq37XTIhSYt9d79Ipi63OQvA7XY5KXwpY0ZXW20=",1795539165,["github.com/prometheus/client_golang","google.golang.org/grpc","google.golang.org/protobuf","k8s.io/klog/v2"]]
+}

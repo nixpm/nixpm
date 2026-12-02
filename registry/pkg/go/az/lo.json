@@ -1,0 +1,3 @@
+{
+  "github.com/Azure/go-autorest/logger": ["v0.2.2","gomod:github.com/Azure/go-autorest/logger@v0.2.2","sha256-YkyaDvmAuk/+v3gBBnRLUA1ZmK+Y6vi9DWF7r1OxtWY=",1738081755,["github.com/Azure/go-autorest"]]
+}

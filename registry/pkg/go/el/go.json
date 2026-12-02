@@ -1,0 +1,5 @@
+{
+  "github.com/elastic/go-elasticsearch/v6": ["v6.8.10","gomod:github.com/elastic/go-elasticsearch/v6@v6.8.10","sha256-XpsFYENafor5jyyAz4CmjwhWHrIHJn5PuTVp1qQiWMM=",1591692824],
+  "github.com/elazarl/go-bindata-assetfs": ["v1.0.1","gomod:github.com/elazarl/go-bindata-assetfs@v1.0.1","sha256-9v4+k7L+v6zw8QrNl3YTS3jY6rsjFS/6M6Eg08KzAYs=",1589052798],
+  "github.com/elazarl/goproxy": ["v1.9.4","gomod:github.com/elazarl/goproxy@v1.9.4","sha256-JMR/k5oiyOf4zU6X3yaBtt+YOVMwcpaBVqBOQz1dfFg=",1794490226,["golang.org/x/net"]]
+}

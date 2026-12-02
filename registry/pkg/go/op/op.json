@@ -1,0 +1,3 @@
+{
+  "github.com/opentracing/opentracing-go": ["v1.2.0","gomod:github.com/opentracing/opentracing-go@v1.2.0","sha256-UZNZTZxTTocaAdm5CWcQOkP9oT58rmbXMSXJjuXpmOA=",1593638849,["github.com/stretchr/testify"]]
+}

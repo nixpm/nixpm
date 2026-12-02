@@ -1,0 +1,3 @@
+{
+  "github.com/nats-io/nats.go": ["v1.56.0","gomod:github.com/nats-io/nats.go@v1.56.0","sha256-iR1EJexd/K7kkB73O+amNdLeik+UUIyRa6gDltzlhiw=",1794912649,["github.com/klauspost/compress","github.com/nats-io/nkeys","github.com/nats-io/nuid","google.golang.org/protobuf"]]
+}

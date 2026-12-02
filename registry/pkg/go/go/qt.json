@@ -1,0 +1,3 @@
+{
+  "github.com/go-quicktest/qt": ["v1.102.0","gomod:github.com/go-quicktest/qt@v1.102.0","sha256-pPBVSWK6i/VWhC94ScLcjyStIQ9Ze7lcHjbWjYOO2UU=",1709295067,["github.com/google/go-cmp","github.com/kr/pretty"]]
+}

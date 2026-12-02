@@ -1,0 +1,3 @@
+{
+  "github.com/nrdcg/desec": ["v0.11.3","gomod:github.com/nrdcg/desec@v0.11.3","sha256-kM/vDmtdgjAmVzc7VMnQnrY/EvXhKP6GHPzmJRTX6Bg=",1791553171,["github.com/hashicorp/go-retryablehttp","github.com/peterhellberg/link"]]
+}

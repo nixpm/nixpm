@@ -1,0 +1,3 @@
+{
+  "modernc.org/cc/v4": ["v4.36.0","gomod:modernc.org/cc/v4@v4.36.0","sha256-4Wn7/uS64qfAiZ2MUTdXzJ1MZeKoPIIA1RPKtxjE4qo=",1795691859,["modernc.org/mathutil","modernc.org/opt","modernc.org/sortutil","modernc.org/strutil","modernc.org/token"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/containerd/typeurl/v2": ["v2.3.0","gomod:github.com/containerd/typeurl/v2@v2.3.0","sha256-CridHcwXw57oXzWnf02I41MrOunYwT0TOu1hHaAIWdg=",1730957601,["google.golang.org/protobuf"]]
+}

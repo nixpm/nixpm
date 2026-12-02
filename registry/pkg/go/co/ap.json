@@ -1,0 +1,4 @@
+{
+  "github.com/cockroachdb/apd/v2": ["v2.0.2","gomod:github.com/cockroachdb/apd/v2@v2.0.2","sha256-mQ6sHBaNwLZfaoiWOfFS/D7yYtuXod+L9F3/pellsi0=",1554695885,["github.com/pkg/errors"]],
+  "github.com/containerd/containerd/api": ["v1.12.0","gomod:github.com/containerd/containerd/api@v1.12.0","sha256-mLZt+cgT4Prorjggg9cvixcwZlxPkKOm2ZkOpZEQd8g=",1789573486,["github.com/containerd/ttrpc","github.com/containerd/typeurl/v2","github.com/opencontainers/image-spec","google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

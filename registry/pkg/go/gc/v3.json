@@ -1,0 +1,3 @@
+{
+  "modernc.org/gc/v3": ["v3.2.1","gomod:modernc.org/gc/v3@v3.2.1","sha256-tI7NCdRjpZLE4a6bg49PAJLChy9Hig6K7an/MrQM3lg=",1792860198,["github.com/dustin/go-humanize","github.com/hashicorp/golang-lru/v2","golang.org/x/exp","modernc.org/mathutil","modernc.org/strutil","modernc.org/token"]]
+}

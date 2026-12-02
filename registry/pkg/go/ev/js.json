@@ -1,0 +1,5 @@
+{
+  "github.com/evanphx/json-patch": ["v0.5.2","gomod:github.com/evanphx/json-patch@v0.5.2","sha256-1a/D1a5NtF/ymqtPTOOQ5sdz6VGzXk1htiq228pI5Po=",1609885366,["github.com/pkg/errors"]],
+  "github.com/evanphx/json-patch/v5": ["v5.9.11","gomod:github.com/evanphx/json-patch/v5@v5.9.11","sha256-0Iz9r5rWIADipN4PyoSGq9Gp0VMXVV1HqedQkH9lJSo=",1738086232],
+  "gopkg.in/evanphx/json-patch.v4": ["v4.13.0","gomod:gopkg.in/evanphx/json-patch.v4@v4.13.0","sha256-IXE73DMnbFNtoA4UJ4Xmt9hcxP2A4GDSp8pi3rLh5UY=",1738086232]
+}

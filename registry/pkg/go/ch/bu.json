@@ -1,0 +1,4 @@
+{
+  "github.com/charmbracelet/bubbles": ["v1.0.0","gomod:github.com/charmbracelet/bubbles@v1.0.0","sha256-4i9eZJTqlCF974FOo3l/6yHZ1sDcGYNWTfun/EYw9Xo=",1770635904,["github.com/atotto/clipboard","github.com/charmbracelet/bubbletea","github.com/charmbracelet/harmonica","github.com/charmbracelet/lipgloss","github.com/charmbracelet/x/ansi","github.com/dustin/go-humanize","github.com/lucasb-eyer/go-colorful","github.com/mattn/go-runewidth","github.com/muesli/termenv","github.com/rivo/uniseg","github.com/sahilm/fuzzy"]],
+  "github.com/charmbracelet/bubbletea": ["v1.3.10","gomod:github.com/charmbracelet/bubbletea@v1.3.10","sha256-xLT0cmL46tn0tFVcpBDA6a3eQdA9gnYJLFzJwzOTF0Y=",1758139875,["github.com/charmbracelet/lipgloss","github.com/charmbracelet/x/ansi","github.com/charmbracelet/x/term","github.com/muesli/ansi","github.com/muesli/cancelreader"]]
+}

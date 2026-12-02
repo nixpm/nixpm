@@ -1,0 +1,4 @@
+{
+  "gopkg.in/telebot.v3": ["v3.3.8","gomod:gopkg.in/telebot.v3@v3.3.8","sha256-WAXKKkeJ7lJ37xCQ6Fcggn4dRSA2sommmmJhAx8DD0E=",1722937577,["github.com/goccy/go-yaml","github.com/spf13/viper"]],
+  "gopkg.in/telegram-bot-api.v4": ["v4.6.4","gomod:gopkg.in/telegram-bot-api.v4@v4.6.4","sha256-zqn9RVTW8rPWoZ7Wttrzcf6O5Z1+39HZpRCPl8WgyII=",1539027945,["github.com/technoweenie/multipartstreamer"]]
+}

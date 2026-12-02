@@ -1,0 +1,3 @@
+{
+  "github.com/distribution/reference": ["v0.6.0","gomod:github.com/distribution/reference@v0.6.0","sha256-chdfbpzsyzM/yLGuGWqgwi1XEBu/lwllXFzU5keQDbA=",1710954599,["github.com/opencontainers/go-digest"]]
+}

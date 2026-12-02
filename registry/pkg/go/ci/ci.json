@@ -1,0 +1,4 @@
+{
+  "github.com/circonus-labs/circonus-gometrics": ["v2.3.1+incompatible","gomod:github.com/circonus-labs/circonus-gometrics@v2.3.1+incompatible","sha256-/Iu0cBxWJK5Tuz7ccQ7M2xhire4LyrSVL4sT7IeZG5c=",1555456034,["github.com/circonus-labs/circonusllhist","github.com/hashicorp/go-retryablehttp","github.com/pkg/errors","github.com/tv42/httpunix"]],
+  "github.com/circonus-labs/circonusllhist": ["v0.4.1","gomod:github.com/circonus-labs/circonusllhist@v0.4.1","sha256-ynAo9rMiuHWDbbS60UmJwx21JL6o+KHnetxt5FSHWWE=",1738097258]
+}

@@ -1,3 +1,4 @@
 {
+  "github.com/russross/blackfriday": ["v1.6.0","gomod:github.com/russross/blackfriday@v1.6.0","sha256-UsVqxTWHAO43jPQezLWky7Qt6PGfqZBqz0DsGbGJ12Q=",1603770400],
   "github.com/russross/blackfriday/v2": ["v2.1.0","gomod:github.com/russross/blackfriday/v2@v2.1.0","sha256-20BdRZH7uDVFnRmu3HIzFzRI62UcHP+bbMlj+GyTT74=",1603770474]
 }

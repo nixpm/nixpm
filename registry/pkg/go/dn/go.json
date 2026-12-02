@@ -1,0 +1,4 @@
+{
+  "github.com/dnaeon/go-vcr": ["v1.2.0","gomod:github.com/dnaeon/go-vcr@v1.2.0","sha256-U7VtMvZxjrNBNk8HllyrZQqvMuzgk0PAFFC0AalHZ4w=",1623098381,["gopkg.in/yaml.v2"]],
+  "gopkg.in/dnaeon/go-vcr.v4": ["v4.0.8","gomod:gopkg.in/dnaeon/go-vcr.v4@v4.0.8","sha256-mFEzDJOX1lrs275HdHqBLVfFdT9nXY9ff1NYUJtrlck=",1794463360,["go.yaml.in/yaml/v4"]]
+}

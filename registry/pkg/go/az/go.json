@@ -1,0 +1,6 @@
+{
+  "github.com/Azure/go-amqp": ["v1.7.0","gomod:github.com/Azure/go-amqp@v1.7.0","sha256-mM27q0ZK4xKwMgigS99iABA9Ao1lbGAQFR96tsvh/wI=",1780954870,["github.com/google/go-cmp"]],
+  "github.com/Azure/go-ansiterm": ["v0.0.0-20261013165250-51075c6ea6bc","gomod:github.com/Azure/go-ansiterm@v0.0.0-20261013165250-51075c6ea6bc","sha256-fXZSL33de/AKfDTGNVfuIwzpwxHXgF7EorSkzkGB5ic=",1791910370],
+  "github.com/Azure/go-autorest": ["v14.2.0+incompatible","gomod:github.com/Azure/go-autorest@v14.2.0+incompatible","sha256-HhWhlkq8ik9CGrzRoBzK8ZEXyzSWwzOpxKVecw/B4Kg=",1592928607],
+  "github.com/Azure/go-ntlmssp": ["v0.1.1","gomod:github.com/Azure/go-ntlmssp@v0.1.1","sha256-orJahtb3hWcqnPREIhLYsj6SKjWv1dEKk3ZNOvVwDYk=",1776930714]
+}

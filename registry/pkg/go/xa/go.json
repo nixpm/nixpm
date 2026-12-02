@@ -1,0 +1,3 @@
+{
+  "github.com/xanzy/go-gitlab": ["v0.115.0","gomod:github.com/xanzy/go-gitlab@v0.115.0","sha256-7g1vo9g7Ae8AxIeR/D5ZJKFSRHIaXGgpL3rpIEH6rfQ=",1733844575,["github.com/google/go-querystring","github.com/hashicorp/go-cleanhttp","github.com/hashicorp/go-retryablehttp","golang.org/x/oauth2","golang.org/x/time"]]
+}

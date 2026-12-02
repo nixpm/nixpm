@@ -1,0 +1,4 @@
+{
+  "github.com/go-faster/city": ["v1.0.1","gomod:github.com/go-faster/city@v1.0.1","sha256-lCZ8zVD9gLPu/0Ey4J87ONRl/Hbn1tYoGRQXUJZhGQg=",1643072098],
+  "github.com/golang-sql/civil": ["v0.0.0-20220223132316-b832511892a9","gomod:github.com/golang-sql/civil@v0.0.0-20220223132316-b832511892a9","sha256-ymnYLxuXSpK9wf9YYhbsI57Stl5HFrkfhDZ2ffA+I8E=",1645622596]
+}

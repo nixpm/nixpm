@@ -1,0 +1,4 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/ec2": ["v1.350.1","gomod:github.com/aws/aws-sdk-go-v2/service/ec2@v1.350.1","sha256-fQyt/S3zP0Y9YoZwAv8kstjqsjiYnlowXv8nD2oGc2E=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding","github.com/aws/aws-sdk-go-v2/service/internal/presigned-url","github.com/aws/smithy-go"]],
+  "github.com/aws/aws-sdk-go-v2/service/ecs": ["v1.106.1","gomod:github.com/aws/aws-sdk-go-v2/service/ecs@v1.106.1","sha256-p47o1meTtQ1slc3X70xEIWZkA9b2Ab1x8IC2TLIh7mE=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
+}

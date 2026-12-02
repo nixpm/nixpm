@@ -1,0 +1,3 @@
+{
+  "github.com/go-logr/zapr": ["v1.3.0","gomod:github.com/go-logr/zapr@v1.3.0","sha256-+C7X6edWXLv9N2MQ7/gJLjyQo7wGS/jguU4JPTqKBpk=",1699005522,["github.com/go-logr/logr","go.uber.org/zap"]]
+}

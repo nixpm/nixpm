@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/kms": ["v1.63.1","gomod:github.com/aws/aws-sdk-go-v2/service/kms@v1.63.1","sha256-go9JiutbgrGvJoPOdgp7M8Fken+gf7v21U0ds4yTcJ4=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
+}

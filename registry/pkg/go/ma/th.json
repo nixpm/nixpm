@@ -1,3 +1,4 @@
 {
+  "cosmossdk.io/math": ["v1.5.3","gomod:cosmossdk.io/math@v1.5.3","sha256-xT+V6s/yIjbZ3H2FKcM1jRcxvAJDixHS8Gvi2lf4eU0=",1743793225],
   "modernc.org/mathutil": ["v1.7.1","gomod:modernc.org/mathutil@v1.7.1","sha256-nfFBn/Xh7Ke03vJHSLF+2O1IsUMIuxlx2GVfh4RM/aw=",1735215205,["github.com/remyoudompheng/bigfft"]]
 }

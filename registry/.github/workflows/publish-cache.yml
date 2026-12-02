@@ -45,6 +45,7 @@ jobs:
         with:
           extra-conf: |
             extra-substituters = https://cache.nixpm.org
+            extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=
             max-jobs = auto
 
       - name: Determine packages to build
@@ -180,5 +181,5 @@ jobs:
 
           nix store sign --key-file "$KEY_FILE" "${TO_UPLOAD[@]}"
           S3_URI="s3://${R2_BUCKET}?endpoint=https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com&region=auto&compression=zstd&compression-level=9&parallel-compression=true&write-nar-listing=1&ls-compression=br"
-          AWS_DEFAULT_REGION=auto nix copy --to "$S3_URI" "${TO_UPLOAD[@]}"
+          AWS_DEFAULT_REGION=auto nix copy --no-recursive --to "$S3_URI" "${TO_UPLOAD[@]}"
           echo "Published ${#TO_UPLOAD[@]} store path(s) to https://cache.nixpm.org!"

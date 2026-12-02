@@ -108,9 +108,16 @@ func cmdCache(args []string) error {
 				return fmt.Errorf("signing store paths: %w", err)
 			}
 		}
-		fmt.Printf("Pushing %d pre-compiled Nix store paths (+ closures) to %s...\n", len(uploadPaths), cacheURI)
-		if err := runner.CopyToCache(cacheURI, uploadPaths); err != nil {
-			return err
+		if skipSubstituter != "" {
+			fmt.Printf("Pushing %d deduplicated Nix store paths (--no-recursive) to %s...\n", len(uploadPaths), cacheURI)
+			if err := runner.CopyPathsNoRecursiveToCache(cacheURI, uploadPaths); err != nil {
+				return err
+			}
+		} else {
+			fmt.Printf("Pushing %d pre-compiled Nix store paths (+ closures) to %s...\n", len(uploadPaths), cacheURI)
+			if err := runner.CopyToCache(cacheURI, uploadPaths); err != nil {
+				return err
+			}
 		}
 		fmt.Printf("Pushed %d store roots to shared binary cache %s in %s\n",
 			len(uploadPaths), cacheURI, time.Since(start).Round(time.Millisecond))

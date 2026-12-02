@@ -1,0 +1,4 @@
+{
+  "github.com/gobwas/glob": ["v1.1.0","gomod:github.com/gobwas/glob@v1.1.0","sha256-J6chZkJMDY6lxksCVHNyu93b7DH5AiRb6leA4C9zOmY=",1793023433],
+  "github.com/golang/glog": ["v1.2.5","gomod:github.com/golang/glog@v1.2.5","sha256-jbmWqj7KZtWjT4tPeW4zXPSkdy+YLoIMAZPyO7OH6nM=",1745916206]
+}

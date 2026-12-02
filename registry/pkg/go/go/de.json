@@ -1,0 +1,4 @@
+{
+  "github.com/go-test/deep": ["v1.1.2","gomod:github.com/go-test/deep@v1.1.2","sha256-AOw51edRMyKOCCdx7RWtZvwyg40FvpNV0itI4YqwDhw=",1791907408],
+  "github.com/golang-cz/devslog": ["v0.0.17","gomod:github.com/golang-cz/devslog@v0.0.17","sha256-JWRMgTYHiKaOYjzACBdLP0+Cq2B1gl/PX+EF1UIX9Gc=",1781874801]
+}

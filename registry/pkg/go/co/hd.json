@@ -1,0 +1,4 @@
+{
+  "github.com/codahale/hdrhistogram": ["v1.4.0","gomod:github.com/codahale/hdrhistogram@v1.4.0","sha256-FlXuACQqq3PIh+zKDonR98E7JYZckA+YL5efOz3ZuaA=",1791454021],
+  "github.com/colinmarc/hdfs/v2": ["v2.6.0","gomod:github.com/colinmarc/hdfs/v2@v2.6.0","sha256-bNdxH4W/PJUhVcQq9ICtrAJlePIiUYI8K2ChuR7tHxY=",1793671442,["github.com/jcmturner/gokrb5/v8","google.golang.org/protobuf"]]
+}

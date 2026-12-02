@@ -1,0 +1,3 @@
+{
+  "golang.org/x/lint": ["v0.0.0-20241112194109-818c5a804067","gomod:golang.org/x/lint@v0.0.0-20241112194109-818c5a804067","sha256-LFTHfu2172Hy01xUSZ0HjENnMA9e9YCjPYqfHjEX/8E=",1731440469,["golang.org/x/tools"]]
+}

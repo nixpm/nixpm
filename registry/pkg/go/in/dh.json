@@ -1,0 +1,3 @@
+{
+  "github.com/insomniacslk/dhcp": ["v0.0.0-20261014062924-c6bb46ad3f3a","gomod:github.com/insomniacslk/dhcp@v0.0.0-20261014062924-c6bb46ad3f3a","sha256-bMqpDomJL6m1CCQ66sP5XozRuIlJQgAP7xJaPFK5y/U=",1791959364,["github.com/jsimonetti/rtnetlink","github.com/mdlayher/netlink","github.com/mdlayher/packet","github.com/u-root/uio","golang.org/x/net","golang.org/x/sys"]]
+}

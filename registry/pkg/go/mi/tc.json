@@ -1,0 +1,4 @@
+{
+  "github.com/mikioh/tcpinfo": ["v0.0.0-20190314235526-30a79bb1804b","gomod:github.com/mikioh/tcpinfo@v0.0.0-20190314235526-30a79bb1804b","sha256-nrL/tQIRFQUs+01QsKnwD7xvicSbQbzJtHGQZd07Ths=",1552607726,["github.com/mikioh/tcpopt"]],
+  "github.com/mikioh/tcpopt": ["v0.0.0-20190314235656-172688c1accc","gomod:github.com/mikioh/tcpopt@v0.0.0-20190314235656-172688c1accc","sha256-RN4RgsFAQPwwH9Zh3DacCEwwoPe3TYJt69lEWjm2/4Q=",1552607816]
+}
