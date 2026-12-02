@@ -1,0 +1,3 @@
+{
+  "keyring-core": ["1.1.0","crate:keyring-core@1.1.0","sha256-skMlLSI2CLQaiOzHvlgBBOmnFNbOxeWS+Qrbtu/K5EE=",1795204924,["log"],{"build":false,"desc":"Cross-platform library for managing passwords/secrets","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

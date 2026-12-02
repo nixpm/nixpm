@@ -1,0 +1,3 @@
+{
+  "github.com/shurcooL/vfsgen": ["v0.0.0-20230704071429-0000e147ea92","gomod:github.com/shurcooL/vfsgen@v0.0.0-20230704071429-0000e147ea92","sha256-RKK2zEUIFe4iPMfCW9MeOx/vuYBDpmrxm4GBV5Br3x4=",1688454869,["github.com/shurcooL/httpfs","golang.org/x/tools"]]
+}

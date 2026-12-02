@@ -1,4 +1,6 @@
 {
+  "github.com/alexflint/go-arg": ["v1.6.1","gomod:github.com/alexflint/go-arg@v1.6.1","sha256-jQISbQXxXKLE/bYemm24sbDdtRVG30rVfTLAFyJjfFs=",1764030165,["github.com/alexflint/go-scalar"]],
   "github.com/alexflint/go-filemutex": ["v1.3.0","gomod:github.com/alexflint/go-filemutex@v1.3.0","sha256-/uuz9uDoSrVsfXKY+JmrqBkrYGLmbUGdP0MT9whQKr0=",1704982916,["golang.org/x/sys"]],
+  "github.com/alexflint/go-scalar": ["v1.2.0","gomod:github.com/alexflint/go-scalar@v1.2.0","sha256-GbIiAn72zAlVi5MQj+eNOnunaAKn3YDl9niHKOYOXpk=",1664740312],
   "github.com/alicebob/gopher-json": ["v0.0.0-20230218143504-906a9b012302","gomod:github.com/alicebob/gopher-json@v0.0.0-20230218143504-906a9b012302","sha256-7iFrW+t1IRs6H869U6aoLcIsO+WfFdDA+mPvCyaZjyU=",1676730904,["github.com/yuin/gopher-lua"]]
 }

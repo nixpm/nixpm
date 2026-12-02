@@ -1,0 +1,3 @@
+{
+  "gorm.io/plugin/dbresolver": ["v1.6.2","gomod:gorm.io/plugin/dbresolver@v1.6.2","sha256-SvSJrk+p4tVAktBlj6JU3s0xy/HXBueNaKLbMCDD6mo=",1753177929,["gorm.io/gorm"]]
+}

@@ -1,0 +1,3 @@
+{
+  "reborrow": ["0.5.5","crate:reborrow@0.5.5","sha256-DejzbGf7SXlbSLlEA2hQjGIe62PyDyhqc1Ac8OWhOT8=",1696406306,[],{"desc":"Emulate reborrowing for user types.","features":["default"],"license":"MIT"}]
+}

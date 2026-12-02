@@ -1,0 +1,5 @@
+{
+  "github.com/wader/gormstore/v2": ["v2.0.5","gomod:github.com/wader/gormstore/v2@v2.0.5","sha256-M1RxGOJ2KRkG43ZVfVDJIMFX/p/vw2sr1dD25Q54yeA=",1778406223,["github.com/gorilla/securecookie","github.com/gorilla/sessions","gorm.io/gorm"]],
+  "github.com/wagoodman/go-partybus": ["v0.0.0-20230516145632-8ccac152c651","gomod:github.com/wagoodman/go-partybus@v0.0.0-20230516145632-8ccac152c651","sha256-0N4bowWGLqlVJMb4EQrnix0aTUie3aFHQ+fHnN2xclo=",1684248992],
+  "github.com/wagoodman/go-progress": ["v0.0.0-20260303201901-10176f79b2c0","gomod:github.com/wagoodman/go-progress@v0.0.0-20260303201901-10176f79b2c0","sha256-kvVhXQmMQiKiKWzI1i0HWxVB51E+hoqAddz79B2XMdI=",1772569141,["github.com/gookit/color"]]
+}

@@ -1,0 +1,3 @@
+{
+  "neli-proc-macros": ["0.2.2","crate:neli-proc-macros@0.2.2","sha256-2fSJOyrmZ88eq1N8fuW7dXyPhCMB7cFKasF7JYC59oQ=",1765218377,["either","proc-macro2","quote","serde",["syn@2","syn"]],{"build":false,"desc":"Procedural macros for neli","edition":"2018","license":"BSD-3-Clause","type":"proc-macro"}]
+}

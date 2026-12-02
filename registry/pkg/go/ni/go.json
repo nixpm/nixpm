@@ -1,0 +1,4 @@
+{
+  "github.com/nicksnyder/go-i18n": ["v1.10.3","gomod:github.com/nicksnyder/go-i18n@v1.10.3","sha256-38JwRJQaduE1kzM4IFATUDci1gvcla9REX+k1W6FISk=",1706731728,["github.com/pelletier/go-toml","gopkg.in/yaml.v2"]],
+  "github.com/nicksnyder/go-i18n/v2": ["v2.7.0","gomod:github.com/nicksnyder/go-i18n/v2@v2.7.0","sha256-crfJUwwJtRkN8vMEdP6Pk6lVrEqnkF/5vst5+aY/bbU=",1793145193,["github.com/BurntSushi/toml","go.yaml.in/yaml/v3","golang.org/x/text"]]
+}

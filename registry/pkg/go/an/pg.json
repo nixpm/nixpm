@@ -1,0 +1,3 @@
+{
+  "github.com/antonlindstrom/pgstore": ["v0.0.0-20220421113606-e3a6e3fed12a","gomod:github.com/antonlindstrom/pgstore@v0.0.0-20220421113606-e3a6e3fed12a","sha256-gKe1GUIcEquTWVqXSg7TA41855jAW1C8WUYzjD366oc=",1650540966,["github.com/gorilla/securecookie","github.com/gorilla/sessions","github.com/lib/pq"]]
+}

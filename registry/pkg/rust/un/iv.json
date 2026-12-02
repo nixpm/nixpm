@@ -1,3 +1,4 @@
 {
-  "universal-hash": ["0.6.1","crate:universal-hash@0.6.1","sha256-kcuK4be7cngQxOwQILRn7mw5vgXOBttI6U+4OjqWxiU=",1772208355,[["crypto-common","common"],"ctutils"],{"build":false,"desc":"Traits which describe the functionality of universal hash functions (UHFs)","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "universal-hash": ["0.6.1","crate:universal-hash@0.6.1","sha256-kcuK4be7cngQxOwQILRn7mw5vgXOBttI6U+4OjqWxiU=",1772208355,[["crypto-common","common"],"ctutils"],{"build":false,"desc":"Traits which describe the functionality of universal hash functions (UHFs)","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "universal-hash@0.5": ["0.5.1","crate:universal-hash@0.5.1","sha256-ScTUlfVn7yh7PHPqyCFWh02OYSXyomXXO+jn+4rV7ls=",1684509905,[["crypto-common@0.1","crypto_common"],"subtle"],{"desc":"Traits which describe the functionality of universal hash functions (UHFs)","license":"MIT OR Apache-2.0"}]
 }

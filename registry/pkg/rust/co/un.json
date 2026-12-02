@@ -1,0 +1,3 @@
+{
+  "countme": ["3.0.1","crate:countme@3.0.1","sha256-imBYLiF3IjcpOYfmB66J+V4u1QDR6nAwl1ZudlJV3g4=",1646754620,[],{"desc":"Counts the number of live instances of types","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

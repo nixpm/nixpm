@@ -1,3 +1,4 @@
 {
+  "buf.build/go/spdx": ["v0.3.0","gomod:buf.build/go/spdx@v0.3.0","sha256-mrG7RdKIj4Zhrd8TQR7FsS6M5WZ0+9U/A5N7/eaHIJM=",1791328669],
   "github.com/go-openapi/spec": ["v1.0.2","gomod:github.com/go-openapi/spec@v1.0.2","sha256-X0e/Y7CwZ1FVKTgHxglt782ro5eZX/GxOwYI2Rpfa78=",1795417672,["github.com/go-openapi/jsonpointer","github.com/go-openapi/jsonreference","github.com/go-openapi/swag/jsonutils","github.com/go-openapi/swag/loading","github.com/go-openapi/swag/stringutils"]]
 }

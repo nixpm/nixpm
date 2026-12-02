@@ -1,0 +1,3 @@
+{
+  "plugin": ["0.2.6","crate:plugin@0.2.6","sha256-ypzRyvjSzCZ//bk93ow1NUpwNGSp6iHpH0gzTGPJfo0=",1429674565,["typemap"],{"desc":"Lazily evaluated, order-independent plugins for extensible types.","edition":"2015","license":"MIT"}]
+}

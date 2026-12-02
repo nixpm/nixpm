@@ -1,3 +1,4 @@
 {
-  "metrics": ["0.24.6","crate:metrics@0.24.6","sha256-1sz92N5e3KatrArECWAwIUKqz/Qja3jddbInDVtZ0Oc=",1778694659,["rapidhash"],{"build":false,"desc":"A lightweight metrics facade.","edition":"2018","license":"MIT"}]
+  "metrics": ["0.24.6","crate:metrics@0.24.6","sha256-1sz92N5e3KatrArECWAwIUKqz/Qja3jddbInDVtZ0Oc=",1778694659,["rapidhash"],{"build":false,"desc":"A lightweight metrics facade.","edition":"2018","license":"MIT"}],
+  "metrics-macros": ["0.7.1","crate:metrics-macros@0.7.1","sha256-afCNqxvRZCoadVuQQOSqSVDPd4dpvQc4ZxIBkPFSbE4=",1703345200,["proc-macro2","quote",["syn@2","syn"]],{"desc":"Macros for the metrics crate.","edition":"2018","license":"MIT","type":"proc-macro"}]
 }

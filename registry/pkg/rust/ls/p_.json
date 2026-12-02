@@ -1,0 +1,3 @@
+{
+  "lsp-types": ["0.97.0","crate:lsp-types@0.97.0","sha256-VZDtgEAhO7D5QX7K9Be+ina7pyjrwuJH1YWLa377+Go=",1717504736,[["bitflags@1","bitflags"],["fluent-uri@0.1","fluent_uri"],"serde","serde_json","serde_repr"],{"desc":"Types for interaction with a language server, using VSCode's Language Server Protocol","edition":"2018","features":["default"],"license":"MIT"}]
+}

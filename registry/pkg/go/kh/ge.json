@@ -1,0 +1,3 @@
+{
+  "github.com/Khan/genqlient": ["v0.8.1","gomod:github.com/Khan/genqlient@v0.8.1","sha256-vsFIS35XQMFhSwCNToULN+gToIbGgQewWMs/WKS8flo=",1747595254,["github.com/alexflint/go-arg","github.com/bmatcuk/doublestar/v4","github.com/bradleyjkemp/cupaloy/v2","github.com/google/uuid","github.com/vektah/gqlparser/v2","golang.org/x/tools","gopkg.in/yaml.v2"]]
+}

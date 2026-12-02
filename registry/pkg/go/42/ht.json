@@ -1,0 +1,3 @@
+{
+  "github.com/42wim/httpsig": ["v1.3.0","gomod:github.com/42wim/httpsig@v1.3.0","sha256-OQfS1AQ3SZRLQZ0PXh43hn+AxhytPezIKtN0FxihWyo=",1790866884,["golang.org/x/crypto"]]
+}

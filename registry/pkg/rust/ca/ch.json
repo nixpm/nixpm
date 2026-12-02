@@ -1,0 +1,3 @@
+{
+  "cached_proc_macro_types": ["3.0.0","crate:cached_proc_macro_types@3.0.0","sha256-im+P9E7Q5h22ah2rmpLG+mwoiDTp3XlqGfrxrBO4CL8=",1787487232,[],{"build":false,"desc":"Types used by the cached proc-macro crate","edition":"2024","license":"MIT"}]
+}

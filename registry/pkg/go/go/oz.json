@@ -1,0 +1,3 @@
+{
+  "github.com/go-ozzo/ozzo-validation/v4": ["v4.5.0","gomod:github.com/go-ozzo/ozzo-validation/v4@v4.5.0","sha256-t2WuTQtiAyWw3UpT6r0SqcrTospnafF6KOUKhdzzJz8=",1793104128,["github.com/asaskevich/govalidator"]]
+}

@@ -1,0 +1,3 @@
+{
+  "xml5ever": ["0.40.0","crate:xml5ever@0.40.0","sha256-ALAy8UHdVVLpwiKdz0Ka4+3Vz8gxgNVlGDZp58ZyO4U=",1789137180,["log","markup5ever"],{"build":false,"desc":"Push based streaming parser for XML.","license":"MIT OR Apache-2.0"}]
+}

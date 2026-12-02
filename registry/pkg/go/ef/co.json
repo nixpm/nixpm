@@ -1,0 +1,3 @@
+{
+  "github.com/efficientgo/core": ["v1.0.0-rc.3","gomod:github.com/efficientgo/core@v1.0.0-rc.3","sha256-MdAA4OAO2lPTF2VJO4WG06h0ZNx9KAZ7T9NYZWcYOvM=",1724922587,["github.com/davecgh/go-spew","github.com/google/go-cmp"]]
+}

@@ -1,7 +1,16 @@
 {
+  "github.com/ipfs/go-bitfield": ["v1.1.0","gomod:github.com/ipfs/go-bitfield@v1.1.0","sha256-I/CZ9DMeH1OHQUl2PwVqtxxlMbK5V+Wq0huAO22PuQQ=",1675968301],
   "github.com/ipfs/go-cid": ["v0.6.2","gomod:github.com/ipfs/go-cid@v0.6.2","sha256-dFiP2LdA+x00qsappwguDWey3ftBDJiDMdzZy+pBSig=",1783434149,["github.com/multiformats/go-multibase","github.com/multiformats/go-multihash","github.com/multiformats/go-varint"]],
+  "github.com/ipfs/go-cidutil": ["v0.1.2","gomod:github.com/ipfs/go-cidutil@v0.1.2","sha256-xFs8HD+LDbqytNNLvQBKX8VPIgFJZz0E4WeLuXJRf9U=",1783439279,["github.com/ipfs/go-cid","github.com/multiformats/go-multibase","github.com/multiformats/go-multicodec","github.com/multiformats/go-multihash"]],
   "github.com/ipfs/go-detect-race": ["v0.0.1","gomod:github.com/ipfs/go-detect-race@v0.0.1","sha256-lxBW4W6LKIs/DS5ir2PHZXNVeloQiM8PyybU3hssbWg=",1551375258],
   "github.com/ipfs/go-ipfs-delay": ["v0.0.1","gomod:github.com/ipfs/go-ipfs-delay@v0.0.1","sha256-wTD7TjADCjX+kJzt/DLcj3MRO6XzuumHqR3ONCIg9fg=",1551367860],
+  "github.com/ipfs/go-ipfs-pq": ["v0.0.4","gomod:github.com/ipfs/go-ipfs-pq@v0.0.4","sha256-8sBC39GraU8Skyk1GvbW30fRdXri2hKt3z71YsRpZlQ=",1768951016],
+  "github.com/ipfs/go-ipfs-redirects-file": ["v0.1.2","gomod:github.com/ipfs/go-ipfs-redirects-file@v0.1.2","sha256-19PkDWMQ/vVYD6g1mGC0pxvjrIp0FzNZiQOoVoCJ5b0=",1729630234,["github.com/ucarion/urlpath"]],
   "github.com/ipfs/go-ipfs-util": ["v0.0.3","gomod:github.com/ipfs/go-ipfs-util@v0.0.3","sha256-ry0lLjyGc/PkjKarr0guq532LguQEdIkxnjL2QjQEbk=",1685022225,["github.com/mr-tron/base58","github.com/multiformats/go-multihash"]],
-  "github.com/ipfs/go-log/v2": ["v2.9.2","gomod:github.com/ipfs/go-log/v2@v2.9.2","sha256-VuIaiOfd+/RTvlNKrKR9MK8zca04SofBE4g7RcHojPg=",1778535485,["github.com/mattn/go-isatty","go.uber.org/zap"]]
+  "github.com/ipfs/go-libdht": ["v0.5.0","gomod:github.com/ipfs/go-libdht@v0.5.0","sha256-bd5Ve84hpoCNiLTj698sPy4++oqN3OW48bqpNtSYu+A=",1770718089,["github.com/stretchr/testify"]],
+  "github.com/ipfs/go-log/v2": ["v2.9.2","gomod:github.com/ipfs/go-log/v2@v2.9.2","sha256-VuIaiOfd+/RTvlNKrKR9MK8zca04SofBE4g7RcHojPg=",1778535485,["github.com/mattn/go-isatty","go.uber.org/zap"]],
+  "github.com/ipfs/go-metrics-interface": ["v0.3.0","gomod:github.com/ipfs/go-metrics-interface@v0.3.0","sha256-gsWtbjnWZtUIbQI6qCyA85QVIrR46+y/G6rRo/MQd8U=",1739980153],
+  "github.com/ipfs/go-verifcid": ["v0.0.3","gomod:github.com/ipfs/go-verifcid@v0.0.3","sha256-DZ8tQxHn4mAaY20ndLf/4dKO0i3tfZxgcCmopwmQllE=",1685021929,["github.com/ipfs/go-cid","github.com/multiformats/go-multihash"]],
+  "github.com/ipld/go-codec-dagpb": ["v1.7.0","gomod:github.com/ipld/go-codec-dagpb@v1.7.0","sha256-Ffx3Ua8BiJ0od3zpo+ui4CvG+aOo9X3k7co9IoF2now=",1739237491,["github.com/ipfs/go-cid","github.com/ipld/go-ipld-prime","google.golang.org/protobuf"]],
+  "github.com/ipld/go-ipld-prime": ["v0.24.0","gomod:github.com/ipld/go-ipld-prime@v0.24.0","sha256-5Kc2WmGjV/vP/D/Y+l6UX7Gat8F2RvOls7toETN/Hlc=",1780361403,["github.com/frankban/quicktest","github.com/ipfs/go-cid","github.com/multiformats/go-multihash","github.com/polydawn/refmt"]]
 }

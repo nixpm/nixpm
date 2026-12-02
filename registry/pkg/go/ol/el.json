@@ -1,0 +1,3 @@
+{
+  "gopkg.in/olivere/elastic.v5": ["v5.0.86","gomod:gopkg.in/olivere/elastic.v5@v5.0.86","sha256-oAAz/WsqKe4IANDJ2Flm7B5yGTD4jbm+wBa068y01X8=",1594645595,["github.com/google/uuid","github.com/mailru/easyjson","github.com/olivere/env","github.com/pkg/errors","github.com/smartystreets/go-aws-auth","golang.org/x/sync"]]
+}

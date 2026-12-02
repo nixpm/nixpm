@@ -1,0 +1,3 @@
+{
+  "sigchld": ["0.2.5","crate:sigchld@0.2.5","sha256-CFaWpYVwgTePTM+sIND0F4Yrns278tewkJ6JpiLfLGo=",1788376931,["libc","os_pipe","signal-hook"],{"build":false,"desc":"waiting for SIGCHLD from many threads at once","features":["default","os_pipe"],"license":"MIT"}]
+}

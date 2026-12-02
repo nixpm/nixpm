@@ -1,4 +1,5 @@
 {
+  "github.com/puzpuzpuz/xsync/v2": ["v2.5.1","gomod:github.com/puzpuzpuz/xsync/v2@v2.5.1","sha256-Twt/VGFxdlgdgRbzVUcrc4zJsWOb3sVundrW84NXVuo=",1695753846],
   "github.com/puzpuzpuz/xsync/v3": ["v3.5.1","gomod:github.com/puzpuzpuz/xsync/v3@v3.5.1","sha256-EdSzgam5r6kCjr5dFEHqLkInZGRsUIwJhUaQsoSZ2Ss=",1737962968],
   "github.com/puzpuzpuz/xsync/v4": ["v4.5.0","gomod:github.com/puzpuzpuz/xsync/v4@v4.5.0","sha256-W/d6I8D7m28ZiTUcobahe0XDpmMYEO23IVKSZKErzpI=",1776013174]
 }

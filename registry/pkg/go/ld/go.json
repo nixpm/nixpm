@@ -1,0 +1,3 @@
+{
+  "github.com/ldez/gomoddirectives": ["v0.10.0","gomod:github.com/ldez/gomoddirectives@v0.10.0","sha256-nx1Mb0hFrZb/K6LqBqKZ5U2WA2o8xC2EtqN2C0sAH4Y=",1789594382,["github.com/ldez/grignotin","golang.org/x/mod","golang.org/x/tools"]]
+}

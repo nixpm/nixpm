@@ -1,3 +1,4 @@
 {
-  "github.com/jcmturner/aescts/v2": ["v2.0.0","gomod:github.com/jcmturner/aescts/v2@v2.0.0","sha256-fVqNdhoK1HVR2Yei5HgX3GV1p8z0xmnxx7cLCY3LTkA=",1580851091]
+  "github.com/jcmturner/aescts/v2": ["v2.0.0","gomod:github.com/jcmturner/aescts/v2@v2.0.0","sha256-fVqNdhoK1HVR2Yei5HgX3GV1p8z0xmnxx7cLCY3LTkA=",1580851091],
+  "gopkg.in/jcmturner/aescts.v1": ["v1.0.1","gomod:gopkg.in/jcmturner/aescts.v1@v1.0.1","sha256-XTq3ez09U6SR4c9lcRLm367FIj79ADXAWSzc3XLr7Qc=",1506708565]
 }

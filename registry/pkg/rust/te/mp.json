@@ -1,3 +1,4 @@
 {
+  "tempdir": ["0.3.7","crate:tempdir@0.3.7","sha256-fh/zTrKG5eGZAminzauk7NyjdNYedADpyVlSv3zXo3g=",1521618363,[["rand@0.4","rand"],"remove_dir_all"],{"desc":"A library for managing a temporary directory and deleting all contents when it's dropped.","edition":"2015","license":"MIT/Apache-2.0"}],
   "tempfile": ["3.27.0","crate:tempfile@3.27.0","sha256-GiBxYVHKAzv+cKEHBusB6p7Na1lBYacQodV3Hm6xU9M=",1773188404,["fastrand","getrandom","once_cell","rustix"],{"build":false,"desc":"A library for managing temporary files and directories.","features":["default","getrandom"],"license":"MIT OR Apache-2.0"}]
 }

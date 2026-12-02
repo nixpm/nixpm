@@ -1,0 +1,3 @@
+{
+  "maxminddb": ["0.33.0","crate:maxminddb@0.33.0","sha256-sW2ZEhvJUkk3QcsTxApTjaKgQEh3EgzHWw8l+ozl2kU=",1794494724,["ipnetwork","memchr","serde","thiserror"],{"build":false,"desc":"Library for reading MaxMind DB format used by GeoIP2 and GeoLite2","features":["default"],"license":"ISC"}]
+}

@@ -2,6 +2,7 @@
   "github.com/Microsoft/go-winio": ["v0.6.4","gomod:github.com/Microsoft/go-winio@v0.6.4","sha256-vz824ulRWTLLn4fyhs1jOj1wjaISrjYLCTFZMudb5iY=",1791928507,["golang.org/x/sys"]],
   "github.com/micro/go-log": ["v0.1.0","gomod:github.com/micro/go-log@v0.1.0","sha256-atOg1ideSID4zYa21wDbfrzTVtAGmIp9k1+J9AXmWUE=",1548847297,["github.com/go-log/log"]],
   "github.com/microsoft/go-mssqldb": ["v1.12.0","gomod:github.com/microsoft/go-mssqldb@v1.12.0","sha256-QmAoCsPYb34xKBMg3+RYb37f8BkwHQAArRlv6Clvtew=",1794943254,["github.com/Azure/azure-sdk-for-go/sdk/azcore","github.com/Azure/azure-sdk-for-go/sdk/azidentity","github.com/Azure/azure-sdk-for-go/sdk/security/keyvault/azkeys","github.com/go-krb5/krb5","github.com/golang-sql/civil","github.com/golang-sql/sqlexp","github.com/google/uuid","github.com/shopspring/decimal","golang.org/x/crypto","golang.org/x/text"]],
+  "github.com/mistifyio/go-zfs": ["v2.1.1+incompatible","gomod:github.com/mistifyio/go-zfs@v2.1.1+incompatible","sha256-9rbjLkSMPRuvyC6CHpU4WfPQYGGTAFhKqrSv2E3e9R4=",1432909671],
   "github.com/mitchellh/go-homedir": ["v1.1.0","gomod:github.com/mitchellh/go-homedir@v1.1.0","sha256-baK/TrBCcwgbC66hZCtY8A0+85TuixTuicfx1aMFdgs=",1548562895],
   "github.com/mitchellh/go-linereader": ["v0.0.0-20190213213312-1b945b3263eb","gomod:github.com/mitchellh/go-linereader@v0.0.0-20190213213312-1b945b3263eb","sha256-0fPm2tsQU2yGaSp7aSJuQqagTyq16ZlfSoQozAPGTTg=",1550093592],
   "github.com/mitchellh/go-ps": ["v1.0.0","gomod:github.com/mitchellh/go-ps@v1.0.0","sha256-gpLsIQdZDObEC4ZI6+AwaqvwNcOASQ85NuDBkmAd3Dw=",1580760135],

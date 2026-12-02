@@ -1,3 +1,4 @@
 {
-  "group": ["0.14.0","crate:group@0.14.0","sha256-07oADGK2aYahYuxn7w0FtvpxAK/Hp+/LV4xOvJJ+dOU=",1780349719,["ff","rand_core","subtle"],{"build":false,"desc":"Elliptic curve group traits and utilities","features":["alloc","default"],"license":"MIT/Apache-2.0"}]
+  "group": ["0.14.0","crate:group@0.14.0","sha256-07oADGK2aYahYuxn7w0FtvpxAK/Hp+/LV4xOvJJ+dOU=",1780349719,["ff","rand_core","subtle"],{"build":false,"desc":"Elliptic curve group traits and utilities","features":["alloc","default"],"license":"MIT/Apache-2.0"}],
+  "groupable": ["0.2.0","crate:groupable@0.2.0","sha256-qi1e/uCki9xT0hNPbWENoRF6eP+41uJpwpEnY8Mco80=",1428084402,[],{"desc":"Easily aggregate groups of values from key-value Iterators","edition":"2015","license":"MIT"}]
 }

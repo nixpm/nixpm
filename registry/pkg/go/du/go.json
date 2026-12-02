@@ -1,3 +1,5 @@
 {
-  "github.com/dustin/go-humanize": ["v1.1.0","gomod:github.com/dustin/go-humanize@v1.1.0","sha256-2wwWSr43MbUd/glxx1hsu1dOTgO73lHreaR/WriQ+nI=",1789681983]
+  "github.com/dunglas/go-urlpattern": ["v1.0.1","gomod:github.com/dunglas/go-urlpattern@v1.0.1","sha256-TpZfdRWMq0BzXJH/3/S5vbhFoSHkXTOZCmk0HW6RQPo=",1795033029,["github.com/nationallibraryofnorway/whatwg-url","golang.org/x/exp"]],
+  "github.com/dustin/go-humanize": ["v1.1.0","gomod:github.com/dustin/go-humanize@v1.1.0","sha256-2wwWSr43MbUd/glxx1hsu1dOTgO73lHreaR/WriQ+nI=",1789681983],
+  "github.com/dustinkirkland/golang-petname": ["v0.0.0-20261016130456-fdd95a3d0543","gomod:github.com/dustinkirkland/golang-petname@v0.0.0-20261016130456-fdd95a3d0543","sha256-a2ULnaA0INmwgi2IPCmgkP/cv5BN3lPR41wXxcx9lIE=",1792155896]
 }

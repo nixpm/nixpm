@@ -1,0 +1,4 @@
+{
+  "github.com/bufbuild/protocompile": ["v0.14.1","gomod:github.com/bufbuild/protocompile@v0.14.1","sha256-m3M22e3thMl85yEO+rpGRmChKqXolydH+cmryUl6XAE=",1724258473,["github.com/google/go-cmp","github.com/stretchr/testify","golang.org/x/sync","google.golang.org/protobuf"]],
+  "github.com/bufbuild/protoplugin": ["v0.0.0-20261123142728-952b4b12a941","gomod:github.com/bufbuild/protoplugin@v0.0.0-20261123142728-952b4b12a941","sha256-NoXfoi8wF86mVmggFriH1QuIWyrSM2cMwYrummVY8l0=",1795444048,["google.golang.org/protobuf"]]
+}

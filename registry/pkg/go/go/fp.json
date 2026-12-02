@@ -1,0 +1,3 @@
+{
+  "codeberg.org/go-pdf/fpdf": ["v0.12.0","gomod:codeberg.org/go-pdf/fpdf@v0.12.0","sha256-uErNI/O/LXf+yRmFzr9S6/YBWw8d2eCyUb03cEVaXaU=",1779104046,["github.com/boombuler/barcode","github.com/phpdave11/gofpdi","github.com/ruudk/golang-pdf417","golang.org/x/image"]]
+}

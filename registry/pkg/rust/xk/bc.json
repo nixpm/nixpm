@@ -1,0 +1,3 @@
+{
+  "xkbcommon-dl": ["0.4.2","crate:xkbcommon-dl@0.4.2","sha256-PulPV0h3Nxv0Osw30ceMIMxwY1wVsZ3ymfCJmxPMZJw=",1707670758,["bitflags","dlib","log","once_cell","xkeysym"],{"desc":"Dynamically loaded xkbcommon and xkbcommon-x11 Rust bindings.","license":"MIT"}]
+}

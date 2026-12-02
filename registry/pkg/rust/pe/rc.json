@@ -1,3 +1,4 @@
 {
-  "percent-encoding": ["2.3.2","crate:percent-encoding@2.3.2","sha256-ZnFfa0N7wX+lUIIVdhW01XiDZRJuwapkhV0s0TRLyMo=",1755766010,[],{"build":false,"desc":"Percent encoding and decoding","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+  "percent-encoding": ["2.3.2","crate:percent-encoding@2.3.2","sha256-ZnFfa0N7wX+lUIIVdhW01XiDZRJuwapkhV0s0TRLyMo=",1755766010,[],{"build":false,"desc":"Percent encoding and decoding","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "percent-encoding@1": ["1.0.1","crate:percent-encoding@1.0.1","sha256-sawIMjS84OaHvoQ/MCfYys26vJ0LrKaqOzcSrs7NUBE=",1510393476,[],{"desc":"Percent encoding and decoding","edition":"2015","entry":"lib.rs","license":"MIT/Apache-2.0"}]
 }

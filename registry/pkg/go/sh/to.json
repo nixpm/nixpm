@@ -1,0 +1,3 @@
+{
+  "github.com/Shopify/toxiproxy": ["v1.2.1","gomod:github.com/Shopify/toxiproxy@v1.2.1","sha256-No+OjsN7cuVl1t9w8YUffLLFrpbLzuar54KgCEYRnLQ=",1437764189,["github.com/Sirupsen/logrus","github.com/gorilla/mux","gopkg.in/tomb.v1"]]
+}

@@ -1,0 +1,3 @@
+{
+  "if_chain": ["1.0.3","crate:if_chain@1.0.3","sha256-YMOZxImo2THv+NMJ0g+35FXhNO8tqs8/y2nAEugZeYk=",1756480743,[],{"build":false,"desc":"Macro for writing nested `if let` expressions.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/fogleman/gg": ["v1.3.0","gomod:github.com/fogleman/gg@v1.3.0","sha256-hwmO5rAjAGexSNIooHxoLixcQxcd3udIFkOjTfQanz8=",1550700769,["github.com/golang/freetype","golang.org/x/image"]]
+}

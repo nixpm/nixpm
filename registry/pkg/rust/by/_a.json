@@ -1,0 +1,3 @@
+{
+  "by_address": ["1.2.1","crate:by_address@1.2.1","sha256-eF/qXnV4+2hR2uVK+SzLSehFEAiLU2xj98t3LN2HOyk=",1711566633,[],{"desc":"Wrapper for comparing and hashing pointers by address","license":"MIT OR Apache-2.0"}]
+}

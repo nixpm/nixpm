@@ -1,0 +1,3 @@
+{
+  "github.com/cosmos/rosetta-sdk-go": ["v0.10.0","gomod:github.com/cosmos/rosetta-sdk-go@v0.10.0","sha256-W3VW2Ii5bHhY//NhTU/+oMRqDrUdhbTkJqDYYB0+kjc=",1670873595,["github.com/coinbase/rosetta-sdk-go/types","github.com/gorilla/mux"]]
+}

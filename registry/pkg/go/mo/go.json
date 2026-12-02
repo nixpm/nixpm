@@ -1,5 +1,7 @@
 {
   "github.com/moby/go-archive": ["v0.3.3","gomod:github.com/moby/go-archive@v0.3.3","sha256-1uE71YPGi3dTArIhihVe5fjjDxViHcu2fIomH7Mx4IQ=",1785944152,["github.com/containerd/log","github.com/klauspost/compress","github.com/moby/patternmatcher","github.com/moby/sys/mount","github.com/moby/sys/mountinfo","github.com/moby/sys/sequential","github.com/moby/sys/user","github.com/moby/sys/userns","golang.org/x/sys"]],
+  "github.com/modelcontextprotocol/go-sdk": ["v1.9.0","gomod:github.com/modelcontextprotocol/go-sdk@v1.9.0","sha256-NY6VniLzFifwtYQ2zkoEuRcvQ6wMzvyY/m/HTcup0fo=",1794908298,["github.com/google/jsonschema-go","github.com/segmentio/encoding","github.com/yosida95/uritemplate/v3","golang.org/x/oauth2","golang.org/x/sync","golang.org/x/time"]],
   "github.com/molecule-man/go-brrr": ["v1.3.1","gomod:github.com/molecule-man/go-brrr@v1.3.1","sha256-yEQ13Ri+sbqTi2ntZNy9FTkuQy3dfqCzwbFlDtN+OFQ=",1792845477],
-  "github.com/monochromegane/go-gitignore": ["v0.0.0-20200626010858-205db1a8cc00","gomod:github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00","sha256-pLY6wL3FsEr/4Li8o2hMR4XadbKXZXs5x54rKlMXWr4=",1593133738]
+  "github.com/monochromegane/go-gitignore": ["v0.0.0-20200626010858-205db1a8cc00","gomod:github.com/monochromegane/go-gitignore@v0.0.0-20200626010858-205db1a8cc00","sha256-pLY6wL3FsEr/4Li8o2hMR4XadbKXZXs5x54rKlMXWr4=",1593133738],
+  "github.com/mozillazg/go-httpheader": ["v0.4.0","gomod:github.com/mozillazg/go-httpheader@v0.4.0","sha256-iqOG9NLjhFo6IB7HJNYVtv8scFo7ClBc3rmxz0VuVbk=",1688046918]
 }

@@ -1,3 +1,4 @@
 {
+  "github.com/oschwald/maxminddb-golang": ["v1.13.1","gomod:github.com/oschwald/maxminddb-golang@v1.13.1","sha256-UT9KnAxnb93Rmvh/Ppnl2zghkO/K33yyTv3RzZPh/eI=",1719596201,["golang.org/x/sys"]],
   "github.com/oschwald/maxminddb-golang/v2": ["v2.9.1","gomod:github.com/oschwald/maxminddb-golang/v2@v2.9.1","sha256-4z0M1eaDOl2uUZ8/voSfT8wbmoSTRAxK89XO1KfR1j4=",1794780778,["golang.org/x/sys","golang.org/x/tools"]]
 }

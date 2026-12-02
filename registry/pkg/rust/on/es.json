@@ -1,0 +1,3 @@
+{
+  "oneshot": ["0.2.1","crate:oneshot@0.2.1","sha256-6XLqMPjwB4Y7dQqwlS5CIJ3UUhAHf8yxa8DhTGZOKCE=",1771887112,[],{"build":false,"desc":"Oneshot spsc channel with (potentially) lock-free non-blocking send, and a receiver supporting both thread blocking receive operations as well as Future based a","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

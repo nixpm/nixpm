@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/sfn": ["v1.53.1","gomod:github.com/aws/aws-sdk-go-v2/service/sfn@v1.53.1","sha256-BklJ36x54xFf1uHj50Q/FGu3ez73jM79GmqV4E3YdrI=",1795638306,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
+}

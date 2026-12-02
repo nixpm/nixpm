@@ -1,3 +1,4 @@
 {
-  "github.com/jcmturner/rpc/v2": ["v2.0.3","gomod:github.com/jcmturner/rpc/v2@v2.0.3","sha256-lj0p2eICEy407rLB8YwOYh5K/xAdmhZiXh+Wdt/mIJQ=",1605191539,["golang.org/x/net"]]
+  "github.com/jcmturner/rpc/v2": ["v2.0.3","gomod:github.com/jcmturner/rpc/v2@v2.0.3","sha256-lj0p2eICEy407rLB8YwOYh5K/xAdmhZiXh+Wdt/mIJQ=",1605191539,["golang.org/x/net"]],
+  "gopkg.in/jcmturner/rpc.v1": ["v1.1.0","gomod:gopkg.in/jcmturner/rpc.v1@v1.1.0","sha256-l4ru/2v4cOW6g8EhfZaUbK/WCeJUTAJq0FPVdchaMTM=",1535317800]
 }

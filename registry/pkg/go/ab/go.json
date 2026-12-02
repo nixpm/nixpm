@@ -1,0 +1,4 @@
+{
+  "github.com/abbot/go-http-auth": ["v0.4.0","gomod:github.com/abbot/go-http-auth@v0.4.0","sha256-wv5B+J0ZiKyeu7q4X7eiT/9f6Ri0yHbgORPvCaJ+rAg=",1498776821,["golang.org/x/crypto","golang.org/x/net"]],
+  "github.com/abemedia/go-cfb": ["v0.2.0","gomod:github.com/abemedia/go-cfb@v0.2.0","sha256-lyF26S/+aa32vaf9CrE7MdFo/Nx5NrmtYwCxMETTz9k=",1779742083,["golang.org/x/text"]]
+}

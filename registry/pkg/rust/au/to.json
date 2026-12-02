@@ -1,3 +1,4 @@
 {
-  "autocfg": ["1.5.1","crate:autocfg@1.5.1","sha256-fZFqUBS9fr45UF2KFhdEWYYDkDlCeU7P23qDKFvK2LU=",1779447784,[],{"build":false,"desc":"Automatic cfg for Rust compiler features","edition":"2015","license":"Apache-2.0 OR MIT"}]
+  "autocfg": ["1.5.1","crate:autocfg@1.5.1","sha256-fZFqUBS9fr45UF2KFhdEWYYDkDlCeU7P23qDKFvK2LU=",1779447784,[],{"build":false,"desc":"Automatic cfg for Rust compiler features","edition":"2015","license":"Apache-2.0 OR MIT"}],
+  "autocfg@0.1": ["0.1.8","crate:autocfg@0.1.8","sha256-2gsayboFSZSpIbg/x3py4XXxR1KpAdtNx1ABLdkBhaI=",1644276804,["autocfg"],{"desc":"Automatic cfg for Rust compiler features","edition":"2015","license":"Apache-2.0 OR MIT"}]
 }

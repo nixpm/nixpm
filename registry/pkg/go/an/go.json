@@ -1,3 +1,7 @@
 {
+  "github.com/anchore/go-logger": ["v0.2.0","gomod:github.com/anchore/go-logger@v0.2.0","sha256-cJnLVf46Emb6d9cPQqWEX6mgFW3Z2z1zlxgABSLtB9g=",1790201435,["github.com/google/uuid","github.com/mgutz/ansi","github.com/scylladb/go-set","github.com/sirupsen/logrus","golang.org/x/term"]],
+  "github.com/anchore/go-lzo": ["v0.1.1","gomod:github.com/anchore/go-lzo@v0.1.1","sha256-m1QmBs/0lmB/c0N+G/dDLxn86F+tk/LXCVnNy8AeioE=",1782271545],
+  "github.com/anchore/go-macholibre": ["v0.1.1","gomod:github.com/anchore/go-macholibre@v0.1.1","sha256-HocIA84XM43/E2H2NiVcHGaiUDJ/+anYbINjPP2s0C0=",1782271554,["github.com/go-restruct/restruct"]],
+  "github.com/anchore/go-struct-converter": ["v0.2.1","gomod:github.com/anchore/go-struct-converter@v0.2.1","sha256-nUxdxpRHvIHipySu5EH8PZTAzzPTDsNLqwzX8Fmnyx8=",1782272145],
   "github.com/anmitsu/go-shlex": ["v0.0.0-20200514113438-38f4b401e2be","gomod:github.com/anmitsu/go-shlex@v0.0.0-20200514113438-38f4b401e2be","sha256-6BhsJVTSC7N5NF/1vCHop2Jawr0mBkvcUBHKTngNuPw=",1589456078]
 }

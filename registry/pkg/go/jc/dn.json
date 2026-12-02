@@ -1,3 +1,4 @@
 {
-  "github.com/jcmturner/dnsutils/v2": ["v2.0.0","gomod:github.com/jcmturner/dnsutils/v2@v2.0.0","sha256-SO9bMKQnXHW/CGSFpm6Ll2tOSUNFQfkVQ1z7caw+MI0=",1580849549]
+  "github.com/jcmturner/dnsutils/v2": ["v2.0.0","gomod:github.com/jcmturner/dnsutils/v2@v2.0.0","sha256-SO9bMKQnXHW/CGSFpm6Ll2tOSUNFQfkVQ1z7caw+MI0=",1580849549],
+  "gopkg.in/jcmturner/dnsutils.v1": ["v1.0.1","gomod:gopkg.in/jcmturner/dnsutils.v1@v1.0.1","sha256-iXF92trc/UEH9zBZUG5HCBF8ui+KVWBnETK/hjEbuvk=",1512681983]
 }

@@ -1,0 +1,5 @@
+{
+  "github.com/mmcdole/gofeed": ["v1.5.0","gomod:github.com/mmcdole/gofeed@v1.5.0","sha256-2lcTZWJdkK3xBdnx451sJcBJ54ZJj+aOB3a6W+QC2BA=",1790305145,["github.com/mmcdole/goxpp/v2","github.com/stretchr/testify","golang.org/x/net"]],
+  "github.com/mmcdole/goxpp": ["v1.3.0","gomod:github.com/mmcdole/goxpp@v1.3.0","sha256-TTOb+r6/zHoZ47DtRpKAH8wndYFH+fYRXUI8+lBpDg4=",1783348127],
+  "github.com/mmcdole/goxpp/v2": ["v2.0.0","gomod:github.com/mmcdole/goxpp/v2@v2.0.0","sha256-dE9Vmi1P5SesH8j3VwxXOqKB4qPz14MRk2we+qWg/HI=",1783349962]
+}

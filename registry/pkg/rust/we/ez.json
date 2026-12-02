@@ -1,3 +1,4 @@
 {
-  "weezl": ["0.1.12","crate:weezl@0.1.12","sha256-r9f3iZDiPWlxZGStuRMvKcamhAwYul4Sc+oJ6UXdArA=",1762892009,[],{"build":false,"desc":"Fast LZW compression and decompression.","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+  "weezl": ["0.1.12","crate:weezl@0.1.12","sha256-r9f3iZDiPWlxZGStuRMvKcamhAwYul4Sc+oJ6UXdArA=",1762892009,[],{"build":false,"desc":"Fast LZW compression and decompression.","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}],
+  "weezl@0.2": ["0.2.1","crate:weezl@0.2.1","sha256-wRLz32kRLNM6tBXDaCwKuTjCoMF1O5+nxncaAVn5krk=",1778884510,[],{"build":false,"desc":"Fast LZW compression and decompression.","edition":"2018","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
 }

@@ -1,0 +1,4 @@
+{
+  "github.com/gorilla/rpc": ["v1.2.1","gomod:github.com/gorilla/rpc@v1.2.1","sha256-nHVEVg32sXm3kHTTQhCJD5GbvQuyRehHahE4M4zX6zc=",1697632324],
+  "gopkg.in/gorp.v1": ["v1.7.2","gomod:gopkg.in/gorp.v1@v1.7.2","sha256-E+svyldn1/KvlM8A1RbDrq2gioFT7UxsfFKte4fSACw=",1534264990]
+}

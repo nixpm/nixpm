@@ -1,0 +1,4 @@
+{
+  "github.com/cznic/lex": ["v0.0.0-20181122101858-ce0fb5e9bb1b","gomod:github.com/cznic/lex@v0.0.0-20181122101858-ce0fb5e9bb1b","sha256-+tk/winmXixgxQKU5lrzIrw0+2BrqH3Ghe48AzCHceU=",1542881938,["github.com/cznic/fileutil","github.com/cznic/lexer"]],
+  "github.com/cznic/lexer": ["v0.0.0-20181122101858-e884d4bd112e","gomod:github.com/cznic/lexer@v0.0.0-20181122101858-e884d4bd112e","sha256-VOIFFcRzflIN1nY3BIxUenQOUL8azS2n2PnYXbQu4w8=",1542881938,["github.com/cznic/fileutil","golang.org/x/exp"]]
+}

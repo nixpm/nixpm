@@ -1,0 +1,4 @@
+{
+  "askama_escape": ["0.16.1","crate:askama_escape@0.16.1","sha256-/jx4C5yPyB41j270yFJXkVgrrsrsmP8zpzpfSuxJBtA=",1788523841,[],{"build":false,"desc":"HTML escaping, extracted from Askama","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "askama_parser": ["0.16.1","crate:askama_parser@0.16.1","sha256-+wWIfC6thED1VuMjz1ul6VIP2hffR9kaeHdcIZ4T9KU=",1788523842,["rustc-hash","unicode-ident",["winnow@1","winnow"]],{"build":false,"desc":"Parser for Askama templates","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

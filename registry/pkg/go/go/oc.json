@@ -1,0 +1,3 @@
+{
+  "cuelabs.dev/go/oci/ociregistry": ["v0.0.0-20261026160121-545c0455168d","gomod:cuelabs.dev/go/oci/ociregistry@v0.0.0-20261026160121-545c0455168d","sha256-pdVWIn8wj3njw6Q7Dd7aFP9Q/SaT+/cqK6jDKkt1hy4=",1793030481,["github.com/go-quicktest/qt","github.com/opencontainers/go-digest","github.com/opencontainers/image-spec"]]
+}

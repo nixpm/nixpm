@@ -1,0 +1,3 @@
+{
+  "github.com/caarlos0/log": ["v0.6.3","gomod:github.com/caarlos0/log@v0.6.3","sha256-i9lKuK6HqQ/FIZkiS+2eaChwcSjYtq+Vn/kXNHyj3iU=",1793676111,["charm.land/lipgloss/v2","github.com/charmbracelet/colorprofile"]]
+}

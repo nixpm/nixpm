@@ -1,0 +1,3 @@
+{
+  "boxcar": ["0.2.14","crate:boxcar@0.2.14","sha256-idcOyE2z5oITEMMg7aoBd1MgLMIOks10vEbtrY6mUcA=",1755062835,[],{"build":false,"desc":"A concurrent, append-only vector","license":"MIT"}]
+}

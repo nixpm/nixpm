@@ -1,3 +1,4 @@
 {
+  "github.com/dimfeld/httppath": ["v0.0.0-20170720192232-ee938bf73598","gomod:github.com/dimfeld/httppath@v0.0.0-20170720192232-ee938bf73598","sha256-HRNvfxwpv0LjmQoAbAI96DpIpcckuK0v5knVP80DFvE=",1500578552],
   "github.com/dimfeld/httptreemux/v5": ["v5.5.0","gomod:github.com/dimfeld/httptreemux/v5@v5.5.0","sha256-ivl0vjR/aMWT+ez+VBgpMkTTBCBwwW9KYIol59NhW2w=",1666828062]
 }

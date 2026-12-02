@@ -1,0 +1,3 @@
+{
+  "github.com/grafana/k6-cloud-openapi-client-go": ["v0.0.2","gomod:github.com/grafana/k6-cloud-openapi-client-go@v0.0.2","sha256-v7vzSjl8iSj/08YN4RiysAGsmEuMEB3cpfV7oovUx/4=",1776072479,["gopkg.in/validator.v2"]]
+}

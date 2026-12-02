@@ -1,0 +1,4 @@
+{
+  "github.com/charmbracelet/log": ["v1.0.0","gomod:github.com/charmbracelet/log@v1.0.0","sha256-NtJMhyeWfXdefS4XwSkK9G8XDB7lqAmQEZDndjiSIew=",1773056902,["github.com/charmbracelet/lipgloss","github.com/go-logfmt/logfmt","github.com/muesli/termenv","golang.org/x/exp"]],
+  "github.com/chzyer/logex": ["v1.2.1","gomod:github.com/chzyer/logex@v1.2.1","sha256-vd+mLH6pDXfLL4lBNHy5ghyNM9qr8w6iAK/OT/HHPWY=",1650806031]
+}

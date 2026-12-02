@@ -1,3 +1,4 @@
 {
-  "github.com/alecthomas/chroma": ["v0.10.0","gomod:github.com/alecthomas/chroma@v0.10.0","sha256-4NIeIReYfyGN+9XRwYeOp/UyR3xB4cbLsxs8GBHfVoY=",1641984578,["github.com/dlclark/regexp2"]]
+  "github.com/alecthomas/chroma": ["v0.10.0","gomod:github.com/alecthomas/chroma@v0.10.0","sha256-4NIeIReYfyGN+9XRwYeOp/UyR3xB4cbLsxs8GBHfVoY=",1641984578,["github.com/dlclark/regexp2"]],
+  "github.com/alecthomas/chroma/v2": ["v2.27.0","gomod:github.com/alecthomas/chroma/v2@v2.27.0","sha256-jN+g3Z1yXTMyjruTBP1Cc79+ASkfkAxlPfxWqDyXp4o=",1781662021,["github.com/dlclark/regexp2/v2"]]
 }

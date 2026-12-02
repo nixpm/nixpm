@@ -1,0 +1,3 @@
+{
+  "ego-tree": ["0.11.1","crate:ego-tree@0.11.1","sha256-WLwIzifWdjcFfs0dyuofffcnwlxtgtzFCsh8ydBDwyc=",1792569753,[],{"build":false,"desc":"Vec-backed ID-tree","edition":"2024","license":"ISC"}]
+}

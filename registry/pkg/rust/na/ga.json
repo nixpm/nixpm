@@ -1,0 +1,3 @@
+{
+  "naga-types": ["30.0.2","crate:naga-types@30.0.2","sha256-VDqBeCrVqOLYQrwz/G+mycbCuXiOSmfCwW/3BDVlWjY=",1794508736,["hashbrown","indexmap",["rustc-hash@1","rustc_hash"],"thiserror"],{"build":false,"desc":"Common types for naga and wgpu","license":"MIT OR Apache-2.0"}]
+}

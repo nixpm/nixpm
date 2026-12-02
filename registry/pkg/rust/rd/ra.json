@@ -1,0 +1,3 @@
+{
+  "rdrand": ["0.9.0","crate:rdrand@0.9.0","sha256-eBpMjmzeslUVAoQxC7inGnfcfaDk7vtj6PlsbVsbNHQ=",1778842131,["rand_core"],{"build":false,"desc":"An implementation of random number generator based on rdrand and rdseed instructions","edition":"2024","license":"ISC"}]
+}

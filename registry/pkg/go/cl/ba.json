@@ -1,3 +1,4 @@
 {
+  "github.com/cloudflare/backoff": ["v0.0.0-20240920015135-e46b80a3a7d0","gomod:github.com/cloudflare/backoff@v0.0.0-20240920015135-e46b80a3a7d0","sha256-nW8QepNoDfpc6WE9iF8w+i5mbP/k+nL8jj+DqAiPvUE=",1726797095],
   "github.com/cloudwego/base64x": ["v0.1.6","gomod:github.com/cloudwego/base64x@v0.1.6","sha256-Y/JuHwXiPCszs/LPowrKIuIdecQPmF0GMgkBET/Agq0=",1754278319]
 }

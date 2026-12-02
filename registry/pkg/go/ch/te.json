@@ -1,3 +1,5 @@
 {
-  "github.com/charmbracelet/x/term": ["v0.2.2","gomod:github.com/charmbracelet/x/term@v0.2.2","sha256-mpoR1XMaGq67y9dwnTr2aYLDhJ/IH/sO1iAFM+NCje8=",1761931446,["golang.org/x/sys"]]
+  "github.com/charmbracelet/x/term": ["v0.2.2","gomod:github.com/charmbracelet/x/term@v0.2.2","sha256-mpoR1XMaGq67y9dwnTr2aYLDhJ/IH/sO1iAFM+NCje8=",1761931446,["golang.org/x/sys"]],
+  "github.com/charmbracelet/x/termios": ["v0.1.1","gomod:github.com/charmbracelet/x/termios@v0.1.1","sha256-90VrblrbI2iKqE1TTe87A3aiiHoJIeGduztFLg+I/Pg=",1738344107,["golang.org/x/sys"]],
+  "github.com/chzyer/test": ["v1.0.0","gomod:github.com/chzyer/test@v1.0.0","sha256-h32LEqslqFyYftzV0s3/+mJvXO040GU4VAt+spTDH4o=",1650806377,["github.com/chzyer/logex"]]
 }

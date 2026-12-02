@@ -1,0 +1,3 @@
+{
+  "geo-types": ["0.7.21","crate:geo-types@0.7.21","sha256-zrWqIjCy5dBUKtJYan1QPo/cACEAP9k3vaYBajbpAX8=",1795732748,["num-traits","thiserror"],{"build":false,"desc":"Geospatial primitive data types","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

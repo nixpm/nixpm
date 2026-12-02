@@ -1,0 +1,3 @@
+{
+  "winsafe": ["0.0.29","crate:winsafe@0.0.29","sha256-5thgwSIpWoBODupNKk91YZQ+D7QjUw7FbCaN8kuTsM4=",1788269658,[],{"build":false,"desc":"Windows API and GUI in safe, idiomatic Rust.","edition":"2024","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "ab_glyph": ["0.2.32","crate:ab_glyph@0.2.32","sha256-yiOLzsTuaQ05oymHuqlN941rgVYKE4Karyyqzod5biY=",1759048339,["ab_glyph_rasterizer","owned_ttf_parser"],{"build":false,"desc":"API for loading, scaling, positioning and rasterizing OpenType font glyphs.","features":["default","gvar-alloc","std","variable-fonts"],"license":"Apache-2.0"}],
+  "ab_glyph_rasterizer": ["0.1.10","crate:ab_glyph_rasterizer@0.1.10","sha256-t8oZaru53vuV2se73XBJxeJbr/M/jWX5Ai6SwVgJDuQ=",1754997333,[],{"build":false,"desc":"Coverage rasterization for lines, quadratic & cubic beziers","features":["default","std"],"license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/redis/go-redis/extra/rediscmd/v9": ["v9.24.1","gomod:github.com/redis/go-redis/extra/rediscmd/v9@v9.24.1","sha256-HBAMcSVG14ervhi5oqPnyKIc5rn73i2d5Apzv2Bns4Y=",1795787408,["github.com/redis/go-redis/v9"]],
+  "github.com/regfish/regfish-dnsapi-go": ["v0.2.0","gomod:github.com/regfish/regfish-dnsapi-go@v0.2.0","sha256-QHeUL1atHUiULCf/ws3gTkDRKoIzfB0l5LffKqD8Svw=",1785664369]
+}

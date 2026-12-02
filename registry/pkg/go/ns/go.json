@@ -1,0 +1,3 @@
+{
+  "github.com/nsqio/go-nsq": ["v1.1.0","gomod:github.com/nsqio/go-nsq@v1.1.0","sha256-aGfABELQsCB5V7wu+mTw4kzldOzhVHi4rFJsYO7VCFM=",1635108570,["github.com/golang/snappy"]]
+}

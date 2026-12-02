@@ -1,0 +1,3 @@
+{
+  "fxprof-processed-profile": ["0.8.1","crate:fxprof-processed-profile@0.8.1","sha256-ArIJCUqVA7YRxl4YmVArlbIKCukoo9rg4MOD+7VMqJ8=",1741384795,["bitflags","debugid","rustc-hash","serde","serde_derive","serde_json"],{"build":false,"desc":"Create profiles in the Firefox Profiler's processed profile JSON format.","license":"MIT OR Apache-2.0"}]
+}

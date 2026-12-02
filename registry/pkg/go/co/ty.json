@@ -1,3 +1,4 @@
 {
+  "github.com/coinbase/rosetta-sdk-go/types": ["v1.7.2","gomod:github.com/coinbase/rosetta-sdk-go/types@v1.7.2","sha256-d/Xi9O3ITzqGOWKlav23S3SoDQ6IJTz4jIDihnfLOMY=",1782252119,["github.com/mitchellh/mapstructure"]],
   "github.com/containerd/typeurl/v2": ["v2.3.0","gomod:github.com/containerd/typeurl/v2@v2.3.0","sha256-CridHcwXw57oXzWnf02I41MrOunYwT0TOu1hHaAIWdg=",1730957601,["google.golang.org/protobuf"]]
 }

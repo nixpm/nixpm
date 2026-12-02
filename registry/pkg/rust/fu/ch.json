@@ -1,0 +1,3 @@
+{
+  "fuchsia-cprng": ["0.1.1","crate:fuchsia-cprng@0.1.1","sha256-CZbE4IX689Fl3jhTeKCrv1g8N0k3Ccmo9CYc2dLmVx0=",1549395112,[],{"desc":"Rust crate for the Fuchsia cryptographically secure pseudorandom number generator","edition":"2018"}]
+}

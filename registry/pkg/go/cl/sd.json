@@ -1,0 +1,3 @@
+{
+  "github.com/cloudevents/sdk-go/v2": ["v2.16.2","gomod:github.com/cloudevents/sdk-go/v2@v2.16.2","sha256-QVk/hLeEq2FUJVikbsLfHYL2h/EtZNkiJ3UW9jcIcD0=",1756996263,["github.com/google/go-cmp","github.com/google/uuid","github.com/json-iterator/go","github.com/stretchr/testify","github.com/valyala/bytebufferpool","go.uber.org/zap","golang.org/x/sync"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/open-telemetry/opentelemetry-collector-contrib/extension/internal/secretprovider": ["v0.166.0","gomod:github.com/open-telemetry/opentelemetry-collector-contrib/extension/internal/secretprovider@v0.166.0","sha256-Fo8YqMm14WDpTI2JJsbAQd4hiewwUaMRdzqHnvH8FLU=",1795530374]
+}

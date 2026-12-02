@@ -1,3 +1,5 @@
 {
+  "parse-display": ["0.11.0","crate:parse-display@0.11.0","sha256-XWcJMwEV+/705Hcxj4hyvuw7DczbZ8ryyFlyp1uEr70=",1777864991,["parse-display-derive","regex","regex-syntax"],{"build":false,"desc":"Procedural macro to implement Display and FromStr using common settings.","edition":"2024","features":["default","regex","regex-syntax","std"],"license":"MIT OR Apache-2.0"}],
+  "parse-display-derive": ["0.11.0","crate:parse-display-derive@0.11.0","sha256-wnMD333vpvEYDrsHyK38rCs0WU6rQhxPpAjTmSqwVeU=",1777864989,["proc-macro2","quote","regex","regex-syntax",["structmeta@0.3","structmeta"],["syn@2","syn"]],{"build":false,"desc":"Procedural macro to implement Display and FromStr using common settings.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0","type":"proc-macro"}],
   "parse-zoneinfo": ["0.4.1","crate:parse-zoneinfo@0.4.1","sha256-AI6lLdkIpEeclW3pZpz2i4uQTpyLzuvzh2w0Koz01qE=",1752260609,[],{"build":false,"desc":"Parse zoneinfo files from the IANA database","license":"MIT"}]
 }

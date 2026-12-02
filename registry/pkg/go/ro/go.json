@@ -1,3 +1,4 @@
 {
+  "github.com/RobinUS2/golang-moving-average": ["v1.0.0","gomod:github.com/RobinUS2/golang-moving-average@v1.0.0","sha256-3ihmA64fNk2YNmQyDwTCghTQUtmln9EIBmb3va+MVTg=",1558416665],
   "github.com/rogpeppe/go-internal": ["v1.16.0","gomod:github.com/rogpeppe/go-internal@v1.16.0","sha256-uvEbRaBTFDc1h405zvsOCag5+VRKoAGOG4OeXaVJFws=",1782918684,["golang.org/x/mod","golang.org/x/tools"]]
 }

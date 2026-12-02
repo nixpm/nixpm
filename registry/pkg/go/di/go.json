@@ -1,3 +1,6 @@
 {
-  "github.com/digitalocean/godo": ["v1.247.0","gomod:github.com/digitalocean/godo@v1.247.0","sha256-IzZo1j2oPMdUIEOXXNl3mBAwsOveTlwklNd/TuVZUjM=",1795686191,["github.com/google/go-querystring","github.com/hashicorp/go-retryablehttp","golang.org/x/oauth2","golang.org/x/time"]]
+  "github.com/digitalocean/godo": ["v1.247.0","gomod:github.com/digitalocean/godo@v1.247.0","sha256-IzZo1j2oPMdUIEOXXNl3mBAwsOveTlwklNd/TuVZUjM=",1795686191,["github.com/google/go-querystring","github.com/hashicorp/go-retryablehttp","golang.org/x/oauth2","golang.org/x/time"]],
+  "github.com/disiqueira/gotree/v3": ["v3.0.2","gomod:github.com/disiqueira/gotree/v3@v3.0.2","sha256-44qW1IOeg99pJ5pPY2Qc6iZLOzrPFmg3VjeTQwoA5/o=",1581939333],
+  "github.com/diskfs/go-diskfs": ["v1.9.4","gomod:github.com/diskfs/go-diskfs@v1.9.4","sha256-vvKLuclbwxjvgoRa2PVexEDHlwaF10VUHNphs4EgnEY=",1784444795,["github.com/anchore/go-lzo","github.com/djherbis/times","github.com/elliotwutingfeng/asciiset","github.com/google/uuid","github.com/klauspost/compress","github.com/pierrec/lz4/v4","github.com/pkg/xattr","github.com/sirupsen/logrus","github.com/ulikunitz/xz","golang.org/x/sys"]],
+  "gitlab.com/digitalxero/go-conventional-commit": ["v1.0.7","gomod:gitlab.com/digitalxero/go-conventional-commit@v1.0.7","sha256-MQgq8ymBVkp2lFLHa0lV6bcOD6mE6CTynGPPAFiEoq0=",1605126210]
 }

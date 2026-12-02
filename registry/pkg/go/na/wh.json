@@ -1,0 +1,3 @@
+{
+  "github.com/nationallibraryofnorway/whatwg-url": ["v0.9.1","gomod:github.com/nationallibraryofnorway/whatwg-url@v0.9.1","sha256-B6GUcpR8Y4V9TeClAxrnuJ78Tj7nSh288MurdAX6nrw=",1795080824,["golang.org/x/net","golang.org/x/text"]]
+}

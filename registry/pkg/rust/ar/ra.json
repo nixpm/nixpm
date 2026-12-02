@@ -1,4 +1,6 @@
 {
+  "array-const-fn-init": ["0.1.1","crate:array-const-fn-init@0.1.1","sha256-OZdxvkXuxV6xMUK7QNLk36TYmZ/+R282oYqaxiu9iRo=",1589983411,[],{"desc":"Initializes an array with constant values calculated by a `const fn`","edition":"2018","license":"MIT/Apache-2.0","type":"proc-macro"}],
+  "array-init": ["2.1.0","crate:array-init@2.1.0","sha256-Dh6ioKiE7cw1OK/xLyL0xrZ0l+hlzeyWS/d2Pv403ko=",1669930651,[],{"desc":"Safe wrapper for initializing fixed-size arrays","edition":"2018","license":"MIT OR Apache-2.0"}],
   "arraydeque": ["0.5.1","crate:arraydeque@0.5.1","sha256-dLn5xL4hzk60R3JMwqBsEC0hgv8OAnGZSu5ODYaQxvs=",1675590324,[],{"desc":"A ring buffer with a fixed capacity, which can be stored on the stack.","features":["default","std"],"license":"MIT/Apache-2.0"}],
   "arrayref": ["0.3.9","crate:arrayref@0.3.9","sha256-pTOpTOWwRETsLjfi7/d0kYxzaLq5n9wvjclYMX7gYt8=",1726316680,[],{"desc":"Macros to take array references of slices","edition":"2015","license":"BSD-2-Clause"}],
   "arrayvec": ["0.7.8","crate:arrayvec@0.7.8","sha256-E2bKrv9Kn6XLjTV6JZX3IXXqoQsNEMYT4CJCss4Ram4=",1782996275,[],{"build":false,"desc":"A vector with fixed capacity, backed by an array (it can be stored on the stack too). Implements fixed capacity ArrayVec and ArrayString.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]

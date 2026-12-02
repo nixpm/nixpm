@@ -1,0 +1,4 @@
+{
+  "github.com/whyrusleeping/go-did": ["v0.0.0-20240828165449-bcaa7ae21371","gomod:github.com/whyrusleeping/go-did@v0.0.0-20240828165449-bcaa7ae21371","sha256-DYwa4wVjtBHVKxPUXV9XQ67CsQHAb9K2yJUVlQYPPis=",1724864089,["github.com/lestrrat-go/jwx/v2","github.com/multiformats/go-multibase","github.com/multiformats/go-varint","gitlab.com/yawning/secp256k1-voi"]],
+  "github.com/whyrusleeping/go-keyspace": ["v0.0.0-20160322163242-5b898ac5add1","gomod:github.com/whyrusleeping/go-keyspace@v0.0.0-20160322163242-5b898ac5add1","sha256-Y+Mi0WccLHKesTOKZBnynixiWKyHPmyeJO7o4L67WeY=",1458664362]
+}

@@ -1,0 +1,7 @@
+{
+  "github.com/tommy-muehle/go-mnd/v2": ["v2.5.1","gomod:github.com/tommy-muehle/go-mnd/v2@v2.5.1","sha256-QcgygHmfi83Sx5yxg2RFdemEhSKS9Ge4kuCta+4XzVc=",1665133823,["golang.org/x/tools"]],
+  "github.com/tonistiigi/go-actions-cache": ["v0.0.0-20260930145529-afe8013b5ac4","gomod:github.com/tonistiigi/go-actions-cache@v0.0.0-20260930145529-afe8013b5ac4","sha256-BuOeCFjJ/+pURHJNxsQImKTeNRp9QrOmIgQH2Cc6NUI=",1790780129,["github.com/Azure/azure-sdk-for-go/sdk/azcore","github.com/Azure/azure-sdk-for-go/sdk/storage/azblob","github.com/dimchansky/utfbom","github.com/golang-jwt/jwt/v5","github.com/pkg/errors","golang.org/x/sync"]],
+  "github.com/tonistiigi/go-archvariant": ["v1.0.0","gomod:github.com/tonistiigi/go-archvariant@v1.0.0","sha256-JK/ASJQA7HZU/TbGu9dOis33LDO/l/kYSy7l/GDT468=",1643657036],
+  "github.com/tonistiigi/go-csvvalue": ["v0.0.0-20240814133006-030d3b2625d0","gomod:github.com/tonistiigi/go-csvvalue@v0.0.0-20240814133006-030d3b2625d0","sha256-A0nRlb8/hxeZUhzdYha0916cDq6bz94H/RxA9XbosT0=",1723642206],
+  "github.com/tonistiigi/go-rosetta": ["v0.0.0-20220804170347-3f4430f2d346","gomod:github.com/tonistiigi/go-rosetta@v0.0.0-20220804170347-3f4430f2d346","sha256-hcXD9uZ2jd5cqyWIxo6rz9WXEUFyzgdAAtHViEQ+iEk=",1659632627]
+}

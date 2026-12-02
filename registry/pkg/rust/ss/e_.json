@@ -1,0 +1,3 @@
+{
+  "sse-stream": ["0.3.0","crate:sse-stream@0.3.0","sha256-zQBERgvpbg0QLaACNcnifkqVLBaBlmlwN20UnIWCLx4=",1789702848,["bytes","futures-util","http-body","http-body-util","memchr","pin-project-lite","simdutf8","thiserror"],{"build":false,"desc":"Conversion between http body and sse stream","features":["default","memchr","simdutf8"],"license":"MIT OR Apache-2.0"}]
+}

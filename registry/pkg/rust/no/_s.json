@@ -1,3 +1,5 @@
 {
+  "no-std-compat": ["0.4.1","crate:no-std-compat@0.4.1","sha256-O/A4lF+IshQVieNFkeqr7ZTn7zJxj2hsDtXvjgCmkak=",1596962382,[],{"desc":"A `#![no_std]` compatibility layer that will make porting your crate to no_std *easy*.","edition":"2018","license":"MIT"}],
+  "no-std-net": ["0.6.0","crate:no-std-net@0.6.0","sha256-Gow0cVFOPPjAOTezHRBGMeeyAfE5UGv+g0xuqWJse44=",1636328829,[],{"desc":"Rust's std::net... without the 'std'.","edition":"2018","license":"MIT"}],
   "no_std_io2": ["0.9.4","crate:no_std_io2@0.9.4","sha256-kBrQaBd23i8zhgHHzQCB88FR6j4IqXXoT+fiRjoy04M=",1777949454,["memchr"],{"build":false,"desc":"The bare essentials of std::io for use in no_std. Alloc support is optional.","features":["default"],"license":"Apache-2.0 OR MIT"}]
 }

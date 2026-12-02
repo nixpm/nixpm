@@ -1,0 +1,3 @@
+{
+  "az": ["1.3.0","crate:az@1.3.0","sha256-6OXasAY6yc8MeYfE5heH3PrPqPDyLbRXQ6t0aCn1NM8=",1768847665,[],{"build":false,"desc":"Casts and checked casts.","edition":"2024","license":"MIT/Apache-2.0"}]
+}

@@ -1,3 +1,4 @@
 {
-  "socket2": ["0.6.5","crate:socket2@0.6.5","sha256-ZhvzZjaCa2COKq3Ao9zUC/VbMfde/0uOGI9txk/FZAs=",1783971958,["libc"],{"build":false,"desc":"Utilities for handling networking sockets with a maximal amount of configuration possible intended.","license":"MIT OR Apache-2.0"}]
+  "socket2": ["0.6.5","crate:socket2@0.6.5","sha256-ZhvzZjaCa2COKq3Ao9zUC/VbMfde/0uOGI9txk/FZAs=",1783971958,["libc"],{"build":false,"desc":"Utilities for handling networking sockets with a maximal amount of configuration possible intended.","license":"MIT OR Apache-2.0"}],
+  "socks": ["0.3.4","crate:socks@0.3.4","sha256-kTOQBNJwq1rtYBmGeWwmDGJmvNQ/dODiwsqCEfHqLxI=",1645281681,["byteorder","libc"],{"desc":"SOCKS proxy clients","edition":"2015","license":"MIT/Apache-2.0"}]
 }

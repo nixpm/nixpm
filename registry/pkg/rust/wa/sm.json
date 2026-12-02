@@ -1,0 +1,3 @@
+{
+  "wasmtime-internal-core": ["51.0.0","crate:wasmtime-internal-core@51.0.0","sha256-xQYKinJTl7xuERHWk+2zBFha1I2A+TK7BbzpcjJazvg=",1795191715,["hashbrown","libm"],{"desc":"INTERNAL: Wasmtime's core utilities and helpers with minimal dependencies","edition":"2024","license":"Apache-2.0 WITH LLVM-exception"}]
+}

@@ -1,0 +1,3 @@
+{
+  "daachorse": ["3.0.3","crate:daachorse@3.0.3","sha256-NM9dEDmQZxm+1ylgbW3qdlmIdNHCN5CDIhkMuc+ZOrE=",1783849411,[],{"build":false,"desc":"Daachorse: Double-Array Aho-Corasick","features":["alloc","default"],"license":"MIT OR Apache-2.0"}]
+}

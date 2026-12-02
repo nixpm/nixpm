@@ -1,0 +1,3 @@
+{
+  "github.com/cncf/xds/go": ["v0.0.0-20260202195803-dba9d589def2","gomod:github.com/cncf/xds/go@v0.0.0-20260202195803-dba9d589def2","sha256-w7CCCYqulQLOI+EGScsrlb4ThWrIeJel6PVavObhlo8=",1770062283,["cel.dev/expr","github.com/envoyproxy/protoc-gen-validate","google.golang.org/genproto/googleapis/api","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

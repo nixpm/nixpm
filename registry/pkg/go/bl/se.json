@@ -1,4 +1,5 @@
 {
   "github.com/blang/semver": ["v2.2.0+incompatible","gomod:github.com/blang/semver@v2.2.0+incompatible","sha256-+Lo4pwYnYd5u9OjYCiQ+Twq4Wg+k3Oq7H79Sqj9g7es=",1424965988],
-  "github.com/blang/semver/v4": ["v4.0.0","gomod:github.com/blang/semver/v4@v4.0.0","sha256-AO1YgyvaZATlyjQESkAfQ1erLqoQMyCO8dz4gdG8qiY=",1590333311]
+  "github.com/blang/semver/v4": ["v4.0.0","gomod:github.com/blang/semver/v4@v4.0.0","sha256-AO1YgyvaZATlyjQESkAfQ1erLqoQMyCO8dz4gdG8qiY=",1590333311],
+  "github.com/blevesearch/segment": ["v0.9.1","gomod:github.com/blevesearch/segment@v0.9.1","sha256-dIE0jALUihNI8YXp4Vhpj3g/ELM7ndXB7KhCl/To32g=",1671478897]
 }

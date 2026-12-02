@@ -1,3 +1,5 @@
 {
+  "buf.build/go/protovalidate": ["v1.4.1","gomod:buf.build/go/protovalidate@v1.4.1","sha256-jwo9GSKSjiXsEsBWhweZKiF4eq1iHJHufCI4HOmfZ78=",1794565435,["buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go","cel.dev/cel-go","google.golang.org/protobuf"]],
+  "buf.build/go/protoyaml": ["v0.8.0","gomod:buf.build/go/protoyaml@v0.8.0","sha256-82aKnHj5LAIcBQQWvla09ygSgco5gcnnB0zcIChjg9Y=",1793921275,["buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go","buf.build/go/protovalidate","go.yaml.in/yaml/v3","google.golang.org/protobuf"]],
   "github.com/golang/protobuf": ["v1.5.4","gomod:github.com/golang/protobuf@v1.5.4","sha256-xb6fDyKnlzzWjoz4lbvdOIIa8N7/ftykCx29q9R3xNo=",1709707540,["google.golang.org/protobuf"]]
 }

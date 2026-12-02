@@ -1,0 +1,3 @@
+{
+  "crc16": ["0.4.0","crate:crc16@0.4.0","sha256-BYNHWBz8NuRSKMLAzTWusKHsZpBgONg7NJsc+uZSuHQ=",1527498947,[],{"desc":"A CRC16 implementation","edition":"2015","license":"MIT"}]
+}

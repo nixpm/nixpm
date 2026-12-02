@@ -1,0 +1,3 @@
+{
+  "github.com/vmihailenco/go-tinylfu": ["v0.2.2","gomod:github.com/vmihailenco/go-tinylfu@v0.2.2","sha256-livQcUDxJu7Of+CPb/QBBHu6csFOVzvURtH4X8hIODk=",1631859055,["github.com/cespare/xxhash/v2"]]
+}

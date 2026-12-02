@@ -1,0 +1,3 @@
+{
+  "github.com/refraction-networking/utls": ["v1.8.2","gomod:github.com/refraction-networking/utls@v1.8.2","sha256-7g9D2cYGSZUU6y6aQPawZrsj2MccNhwm2m8xKZaAly8=",1768262193,["github.com/andybalholm/brotli","github.com/klauspost/compress","golang.org/x/crypto","golang.org/x/sys"]]
+}

@@ -1,4 +1,5 @@
 {
   "atomic": ["0.6.1","crate:atomic@0.6.1","sha256-+YG+sUzKleZej4brfs4klXV4H8f5UGDel10dqm2P6Wc=",1750402818,["bytemuck"],{"build":false,"desc":"Generic Atomic<T> wrapper type","edition":"2018","features":["default","fallback"],"license":"Apache-2.0/MIT"}],
+  "atomic-polyfill": ["1.0.3","crate:atomic-polyfill@1.0.3","sha256-aGoC8nvd+5jZYZxCpquLO/1w7KkRYs+6BK7+K/Hu0k4=",1689104112,["critical-section"],{"desc":"Atomic polyfills, for targets where they're not available.","license":"MIT OR Apache-2.0"}],
   "atomic-waker": ["1.1.2","crate:atomic-waker@1.1.2","sha256-lE9lB5cdz7j7rLhGiSxCIeOH1NNSKsvFyZAvOkTvFuI=",1695663909,[],{"desc":"A synchronization primitive for task wakeup","edition":"2018","license":"Apache-2.0 OR MIT"}]
 }

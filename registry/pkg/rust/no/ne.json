@@ -1,0 +1,3 @@
+{
+  "nonempty": ["0.12.0","crate:nonempty@0.12.0","sha256-E8FPxYDE01BDD7Iz0xEJEbfCuXpRLCLRjaTKmpaxSUU=",1752934427,[],{"build":false,"desc":"Correct by construction non-empty vector","features":["default","std"],"license":"MIT"}]
+}

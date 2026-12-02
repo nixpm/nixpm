@@ -1,4 +1,5 @@
 {
   "github.com/json-iterator/go": ["v1.1.12","gomod:github.com/json-iterator/go@v1.1.12","sha256-mw6WSBxMjK+LSThatiGUXIm4fbS+XinngG/UGgo0H/c=",1631326646,["github.com/modern-go/concurrent","github.com/modern-go/reflect2"]],
-  "github.com/jstemmer/go-junit-report": ["v1.0.0","gomod:github.com/jstemmer/go-junit-report@v1.0.0","sha256-2f3OQRk989eUQjU9dDEc2Wpn+Ccj1OOn2rUnjBQij8U=",1645740084]
+  "github.com/jstemmer/go-junit-report": ["v1.0.0","gomod:github.com/jstemmer/go-junit-report@v1.0.0","sha256-2f3OQRk989eUQjU9dDEc2Wpn+Ccj1OOn2rUnjBQij8U=",1645740084],
+  "github.com/jsummers/gobmp": ["v0.0.0-20230614200233-a9de23ed2e25","gomod:github.com/jsummers/gobmp@v0.0.0-20230614200233-a9de23ed2e25","sha256-S6tJraaZ55xjjoeA9lrcTmhgfrc5PmznPQG/T2k/sUU=",1686772953]
 }

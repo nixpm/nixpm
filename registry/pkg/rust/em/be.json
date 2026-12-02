@@ -1,3 +1,4 @@
 {
+  "embedded-hal": ["1.0.0","crate:embedded-hal@1.0.0","sha256-DngjcsH9+MesuXrIqkjtQS4G4PPlF6iuseeObARwuWI=",1704836383,[],{"desc":"A Hardware Abstraction Layer (HAL) for embedded systems","license":"MIT OR Apache-2.0"}],
   "embedded-io": ["0.7.1","crate:embedded-io@0.7.1","sha256-v41PdFJ7ShAKpPx4PaeM6m6K9WBoAcWrp7inBbc0NWE=",1759314971,[],{"build":false,"desc":"Embedded IO traits","license":"MIT OR Apache-2.0"}]
 }

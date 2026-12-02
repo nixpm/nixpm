@@ -1,0 +1,5 @@
+{
+  "github.com/blacktop/go-dwarf": ["v1.1.0","gomod:github.com/blacktop/go-dwarf@v1.1.0","sha256-7uEJKwpCJq1tmTK1H/YVxa0GWeDRYo5sPXrV7KZmz+M=",1793440413],
+  "github.com/blacktop/go-macho": ["v1.1.298","gomod:github.com/blacktop/go-macho@v1.1.298","sha256-rSrx66nJsxGSVh0loT88w6SVHfxxoOckJTk3R0vXMbs=",1795073240,["github.com/blacktop/go-dwarf"]],
+  "github.com/blevesearch/go-porterstemmer": ["v1.0.3","gomod:github.com/blevesearch/go-porterstemmer@v1.0.3","sha256-Q6wwQO8OOW2qKHoctwg1LCX1lCFpauCYBqLc8t3VBM4=",1585321770]
+}

@@ -1,3 +1,5 @@
 {
-  "macro-string": ["0.3.0","crate:macro-string@0.3.0","sha256-mVLWHksJdZ/x/ImdycHWJYeeGW4kkoO/HLszPpCAAZk=",1784409934,["proc-macro2","quote","syn"],{"build":false,"desc":"Eager evaluation of macros like `concat!` and `env!`","license":"MIT OR Apache-2.0"}]
+  "macro-string": ["0.3.0","crate:macro-string@0.3.0","sha256-mVLWHksJdZ/x/ImdycHWJYeeGW4kkoO/HLszPpCAAZk=",1784409934,["proc-macro2","quote","syn"],{"build":false,"desc":"Eager evaluation of macros like `concat!` and `env!`","license":"MIT OR Apache-2.0"}],
+  "macro_rules_attribute": ["0.2.3","crate:macro_rules_attribute@0.2.3","sha256-H5oT02hEuAvTxH2JFAa9bnZs37p6QmSU67DMl/nc0gs=",1785339501,["macro_rules_attribute-proc_macro",["pastey@0.2","pastey"]],{"desc":"Use declarative macros in attribute or derive position","edition":"2018","features":["default"],"license":"Apache-2.0 OR MIT OR Zlib"}],
+  "macro_rules_attribute-proc_macro": ["0.2.3","crate:macro_rules_attribute-proc_macro@0.2.3","sha256-9nwq9kI8rBWy8rhHkWe+RtDV8L5q6mlWpZEnEXpW5wc=",1785339498,[],{"desc":"Use declarative macros as proc_macro attributes or derives","edition":"2018","entry":"mod.rs","license":"Apache-2.0 OR MIT OR Zlib","type":"proc-macro"}]
 }

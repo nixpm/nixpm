@@ -1,4 +1,7 @@
 {
   "linked-hash-map": ["0.5.6","crate:linked-hash-map@0.5.6","sha256-OJEqgNa5HccivaikpdUiQLICTqnJsC8eyx6Cm3NANO8=",1656186760,[],{"desc":"A HashMap wrapper that holds key-value pairs in insertion order","edition":"2015","license":"MIT/Apache-2.0"}],
+  "linked_hash_set": ["0.1.6","crate:linked_hash_set@0.1.6","sha256-3+hCua7Xbs+NQub0aavZ97zo8RZU0ztaRnZy8/F+kUI=",1762650949,["linked-hash-map"],{"build":false,"desc":"HashSet with insertion ordering","edition":"2024","license":"Apache-2.0"}],
+  "linkme": ["0.3.38","crate:linkme@0.3.38","sha256-5N4aVauiEiirfwAzFLg6yrWkMhgCX/JypIkjsKnZBSg=",1794191434,["linkme-impl"],{"desc":"Safe cross-platform linker shenanigans","license":"MIT OR Apache-2.0"}],
+  "linkme-impl": ["0.3.38","crate:linkme-impl@0.3.38","sha256-rgKgkmoYHbjwGe/WpURX+Xfo1TGuEI++pQS3FTc3QQU=",1794191293,["proc-macro2","quote","syn"],{"desc":"Implementation detail of the linkme crate","license":"MIT OR Apache-2.0","type":"proc-macro"}],
   "linktime-proc-macro": ["0.2.3","crate:linktime-proc-macro@0.2.3","sha256-yt7AT1sIDK017GY1ZomIlVtFPcTRh9HDxRHFZciQtf4=",1786312870,[],{"build":false,"desc":"proc-macro helpers for linktime crates (ctors, dtors, linker sections)","features":["default"],"license":"Apache-2.0 OR MIT","type":"proc-macro"}]
 }

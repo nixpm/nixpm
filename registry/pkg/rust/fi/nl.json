@@ -1,0 +1,3 @@
+{
+  "finl_unicode": ["1.5.1","crate:finl_unicode@1.5.1","sha256-Su2jXxJUJO7CB0zdNWoALsuOPfipPK7fRaEWsJ88aAs=",1793807255,[],{"build":false,"desc":"Library for handling Unicode functionality for finl (categories and grapheme segmentation)","features":["categories","default","grapheme_clusters"],"license":"(MIT OR Apache-2.0) AND Unicode-DFS-2016"}]
+}

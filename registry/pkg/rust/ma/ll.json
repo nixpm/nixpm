@@ -1,0 +1,3 @@
+{
+  "malloc_buf": ["1.0.0","crate:malloc_buf@1.0.0","sha256-yMcRoooXf5QxEeeV8WQaN7GoZA1BgYa0k53pV/n6unI=",1487569409,["libc"],{"desc":"Structs for handling malloc'd memory passed to Rust.","edition":"2015","license":"MIT"}]
+}

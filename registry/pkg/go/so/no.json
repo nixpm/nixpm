@@ -1,0 +1,3 @@
+{
+  "github.com/sonatard/noctx": ["v0.5.1","gomod:github.com/sonatard/noctx@v0.5.1","sha256-RhE7HoJ/78Kc+S5wKIh/hhg3L5ZGz0ScQrHWBfMU2aQ=",1773211747,["github.com/gostaticanalysis/analysisutil","golang.org/x/tools"]]
+}

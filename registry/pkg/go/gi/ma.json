@@ -1,0 +1,3 @@
+{
+  "github.com/git-pkgs/manifests": ["v0.14.0","gomod:github.com/git-pkgs/manifests@v0.14.0","sha256-zjAvZOT8RP0vxlNO3dYusI+t8IPlvfopfq6HxFnQcKk=",1794167870,["github.com/BurntSushi/toml","github.com/bazelbuild/buildtools","github.com/bmatcuk/doublestar/v4","github.com/git-pkgs/pom","github.com/git-pkgs/purl","go.yaml.in/yaml/v3"]]
+}

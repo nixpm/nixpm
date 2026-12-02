@@ -1,0 +1,3 @@
+{
+  "sqlstate": ["0.2.0","crate:sqlstate@0.2.0","sha256-6YXX2ZtfY2n1uuu2Q/LW1YuVY6uq/nqXmOF465C1h9A=",1794559291,[],{"build":false,"desc":"SQLSTATE error codes as a structured type, with the codes PostgreSQL, MySQL and MariaDB report","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

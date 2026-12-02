@@ -1,3 +1,4 @@
 {
+  "github.com/flosch/pongo2": ["v0.0.0-20200913210552-0d938eb266f3","gomod:github.com/flosch/pongo2@v0.0.0-20200913210552-0d938eb266f3","sha256-S2cWmSeRcbWP5hZrMP7SeAyVk0ePd1N3t0s5BJb/DW8=",1600031152],
   "github.com/flosch/pongo2/v4": ["v4.0.2","gomod:github.com/flosch/pongo2/v4@v4.0.2","sha256-BRBsm8daq2E0MTg3K7UitoYCQjv8oBY7IfGdST9/YvY=",1608137967]
 }

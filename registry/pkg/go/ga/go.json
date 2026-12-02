@@ -1,0 +1,5 @@
+{
+  "github.com/GaijinEntertainment/go-exhaustruct/v2": ["v2.3.0","gomod:github.com/GaijinEntertainment/go-exhaustruct/v2@v2.3.0","sha256-aIN7SRrCo4BdgeqPQ497CI3MJEu1Q9vvotD7px1LBxs=",1660553896,["golang.org/x/exp","golang.org/x/tools"]],
+  "github.com/garslo/gogen": ["v0.0.0-20230926014519-f497ca02dd4c","gomod:github.com/garslo/gogen@v0.0.0-20230926014519-f497ca02dd4c","sha256-0F95xLF8/P7pCpHS7drXBHPSjqaxDSpU1r2hJYUlOjE=",1695692719],
+  "github.com/gaukas/godicttls": ["v0.0.4","gomod:github.com/gaukas/godicttls@v0.0.4","sha256-VwKOiMQy5emID5CkgADuXiSgNLzVOdMvDYKbyvPXJFs=",1688277656]
+}

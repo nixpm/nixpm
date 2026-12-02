@@ -1,0 +1,3 @@
+{
+  "github.com/laziness-coders/mongostore": ["v0.0.15","gomod:github.com/laziness-coders/mongostore@v0.0.15","sha256-3p8pKmomDrS/1etXInfRxGOdnRa91l544OqpFgiCLbY=",1746616535,["github.com/gorilla/securecookie","github.com/gorilla/sessions","go.mongodb.org/mongo-driver/v2"]]
+}

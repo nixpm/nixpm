@@ -1,0 +1,3 @@
+{
+  "git.apache.org/thrift.git": ["v0.25.0","gomod:git.apache.org/thrift.git@v0.25.0","sha256-HXHy1iTJ8eeLE3dmK2SQb9+vLn9Hd2tPsywc51Xt2N8=",1790268631,["github.com/apache/thrift"]]
+}

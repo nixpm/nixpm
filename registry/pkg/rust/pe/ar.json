@@ -1,0 +1,4 @@
+{
+  "pear": ["0.3.0","crate:pear@0.3.0","sha256-od2Pg2NUethAeMFo/99TOuA06XZwk8Z35Lyzq81nC3M=",1790440279,["inlinable_string","pear_codegen","yansi"],{"build":false,"desc":"A pear is a fruit.","edition":"2018","features":["color","default","yansi"],"license":"MIT OR Apache-2.0"}],
+  "pear_codegen": ["0.3.0","crate:pear_codegen@0.3.0","sha256-xRU8T7XXnVIz9+P1LYKysVnbRW/3MOX/n45sRnw86cQ=",1790440275,["proc-macro2","proc-macro2-diagnostics","quote","syn"],{"build":false,"desc":"A (codegen) pear is a fruit.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

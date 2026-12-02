@@ -1,0 +1,4 @@
+{
+  "github.com/google/safehtml": ["v0.1.0","gomod:github.com/google/safehtml@v0.1.0","sha256-ZliJ3NjHiLmKwCsRTOmcEgafzVC6rfwH4ac2MEEnyM8=",1651283616,["golang.org/x/text"]],
+  "github.com/google/safeopen": ["v0.0.0-20260327150837-43626d6f4685","gomod:github.com/google/safeopen@v0.0.0-20260327150837-43626d6f4685","sha256-N4A3vqxdyMNcBRzYeQl8GfGVwfI7PhIJYDu3OX+eJXM=",1774624117,["golang.org/x/sys"]]
+}

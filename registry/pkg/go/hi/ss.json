@@ -1,0 +1,3 @@
+{
+  "github.com/hiddeco/sshsig": ["v0.2.0","gomod:github.com/hiddeco/sshsig@v0.2.0","sha256-eXEX42hPJ8ALrO9x5cxGJ//QCG+jLPcefqxi/lTWPO8=",1744455759,["golang.org/x/crypto"]]
+}

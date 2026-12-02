@@ -1,0 +1,3 @@
+{
+  "github.com/ucloud/ucloud-sdk-go": ["v0.22.152","gomod:github.com/ucloud/ucloud-sdk-go@v0.22.152","sha256-FWH8Y86wDDw+99UrBCTocc0LlcC2z1DwlIgyH9yonf8=",1795428363,["github.com/pkg/errors","github.com/sirupsen/logrus","github.com/stretchr/testify"]]
+}

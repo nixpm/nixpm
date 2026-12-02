@@ -1,0 +1,4 @@
+{
+  "github.com/zmap/zcertificate": ["v0.0.1","gomod:github.com/zmap/zcertificate@v0.0.1","sha256-PAQKovcCufCLzWenA0uSwhPkDEzoqS2ZDI4N13B6tXk=",1607821479],
+  "github.com/zmap/zcrypto": ["v0.0.0-20261121201429-2f4b44a7a06d","gomod:github.com/zmap/zcrypto@v0.0.0-20261121201429-2f4b44a7a06d","sha256-Dl4Jb/xryLdqs/ePJwDvpketHf/JlOuhP/Y8PltQzQk=",1795292069,["github.com/cloudflare/circl","github.com/sirupsen/logrus","github.com/weppos/publicsuffix-go","github.com/zmap/zcertificate","golang.org/x/crypto"]]
+}

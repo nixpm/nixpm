@@ -1,0 +1,3 @@
+{
+  "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/kms": ["v1.3.222","gomod:github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/kms@v1.3.222","sha256-Bg3AUxVAGXjOzOCvP3iI5aoDmwvIX54U1AXUak+0jk8=",1795760543,["github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common"]]
+}

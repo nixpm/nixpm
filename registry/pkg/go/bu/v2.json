@@ -1,0 +1,4 @@
+{
+  "charm.land/bubbles/v2": ["v2.2.2","gomod:charm.land/bubbles/v2@v2.2.2","sha256-jTt0/gp3HPA1XLQYITF5LmqrMiU1SX4yN0za0r18rsI=",1795175053,["charm.land/bubbletea/v2","charm.land/lipgloss/v2","github.com/atotto/clipboard","github.com/charmbracelet/harmonica","github.com/charmbracelet/x/ansi","github.com/dustin/go-humanize","github.com/mattn/go-runewidth","github.com/rivo/uniseg","github.com/sahilm/fuzzy"]],
+  "charm.land/bubbletea/v2": ["v2.2.0","gomod:charm.land/bubbletea/v2@v2.2.0","sha256-6jvl042/ZgmIEy5zXRtt/Owoao00gju0nMfe/gIEc4c=",1795690667,["github.com/charmbracelet/colorprofile","github.com/charmbracelet/ultraviolet","github.com/charmbracelet/x/ansi","github.com/charmbracelet/x/term","github.com/lucasb-eyer/go-colorful","github.com/muesli/cancelreader","golang.org/x/sys"]]
+}

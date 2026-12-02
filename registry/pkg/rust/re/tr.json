@@ -1,0 +1,3 @@
+{
+  "retry-policies": ["0.5.2","crate:retry-policies@0.5.2","sha256-YRn8ENJZWXMhQXIzx67jqsEGmuGgJw+gxbKWGY9NQRI=",1778323991,["rand"],{"build":false,"desc":"A collection of plug-and-play retry policies for Rust projects.","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

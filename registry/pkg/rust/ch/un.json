@@ -1,3 +1,4 @@
 {
-  "chunked_transfer": ["1.5.0","crate:chunked_transfer@1.5.0","sha256-D5hJw4WhpiuWbNBOvc5TrYM4oVYjzOJRwQ/YcBaXLQc=",1700714190,[],{"desc":"Encoder and decoder for HTTP chunked transfer coding (RFC 7230 § 4.1)","edition":"2018","license":"MIT OR Apache-2.0"}]
+  "chunked_transfer": ["1.5.0","crate:chunked_transfer@1.5.0","sha256-D5hJw4WhpiuWbNBOvc5TrYM4oVYjzOJRwQ/YcBaXLQc=",1700714190,[],{"desc":"Encoder and decoder for HTTP chunked transfer coding (RFC 7230 § 4.1)","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "chunked_transfer@0.3": ["0.3.1","crate:chunked_transfer@0.3.1","sha256-ckRtTqWmn344OlZyQRs+SeKIqQhZlHoV5lwp2rtC8y0=",1430786023,[],{"desc":"Encoder and decoder for HTTP chunked transfer coding (RFC 7230 § 4.1)","edition":"2015","license":"Apache-2.0"}]
 }

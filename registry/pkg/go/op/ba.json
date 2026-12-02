@@ -1,0 +1,3 @@
+{
+  "github.com/open-telemetry/opentelemetry-collector-contrib/extension/internal/basicauth": ["v0.166.0","gomod:github.com/open-telemetry/opentelemetry-collector-contrib/extension/internal/basicauth@v0.166.0","sha256-MIrAWhy6IxeQlHxgNVuvMlNyiv3RpMslNC9pdRktFt4=",1795530374,["go.opentelemetry.io/collector/client","google.golang.org/grpc"]]
+}

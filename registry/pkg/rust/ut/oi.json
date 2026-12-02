@@ -1,0 +1,3 @@
+{
+  "utoipa-gen": ["6.0.1","crate:utoipa-gen@6.0.1","sha256-EpAQnQawCOTNua1G6xb7au40Bya5nh6UTa9lYQqzLI8=",1790178677,["proc-macro2","quote","syn"],{"build":false,"desc":"Code generation implementation for utoipa","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

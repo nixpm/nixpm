@@ -1,3 +1,5 @@
 {
-  "github.com/networkplumbing/go-nft": ["v0.4.0","gomod:github.com/networkplumbing/go-nft@v0.4.0","sha256-oZqYyDUAWx/a5BGjDgRrMqBkomCGSxnw0G3TZJyWYM0=",1687955286]
+  "github.com/Netflix/go-expect": ["v0.0.0-20220104043353-73e0943537d2","gomod:github.com/Netflix/go-expect@v0.0.0-20220104043353-73e0943537d2","sha256-6jUr9yvc+kHpm5cnchJQRbV3AzsQzdcWNk6nSUR3pSw=",1641270833,["github.com/creack/pty"]],
+  "github.com/networkplumbing/go-nft": ["v0.4.0","gomod:github.com/networkplumbing/go-nft@v0.4.0","sha256-oZqYyDUAWx/a5BGjDgRrMqBkomCGSxnw0G3TZJyWYM0=",1687955286],
+  "github.com/newrelic/go-agent/v3": ["v3.45.0","gomod:github.com/newrelic/go-agent/v3@v3.45.0","sha256-aV1WmgIHDF1O660hMOF5F2Klo790yc5LL2OhxM4HrI8=",1790274640,["github.com/google/pprof","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

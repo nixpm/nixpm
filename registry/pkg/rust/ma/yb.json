@@ -1,3 +1,6 @@
 {
-  "maybe-rayon": ["0.1.1","crate:maybe-rayon@0.1.1","sha256-JMRCqt7lIfJnVv8nULi5/QlCuCJPDycETpq59RxcUak=",1675461782,["cfg-if","rayon"],{"desc":"Either acts as rayon or creates a single-threaded facade","features":["default","rayon","threads"],"license":"MIT"}]
+  "maybe-async": ["0.2.11","crate:maybe-async@0.2.11","sha256-Z6oDfP2M8XtmJ6pwfPUYiccalyJlsZ4yK1nZj0GeX2Y=",1778825621,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"A procedure macro to unify SYNC and ASYNC implementation","features":["default"],"license":"MIT","type":"proc-macro"}],
+  "maybe-owned": ["0.3.4","crate:maybe-owned@0.3.4","sha256-tzDyVYHZrtRp0cK5wA+brBmNOGkUS0aXFsMUkVzJxSI=",1590197458,[],{"desc":"provides a `MaybeOwned` (and `MaybeOwnedMut`) type similar to std's `Cow` but it implements `From<T>` and `From<&'a T>` and does not require `ToOwned`","edition":"2015","license":"MIT OR Apache-2.0"}],
+  "maybe-rayon": ["0.1.1","crate:maybe-rayon@0.1.1","sha256-JMRCqt7lIfJnVv8nULi5/QlCuCJPDycETpq59RxcUak=",1675461782,["cfg-if","rayon"],{"desc":"Either acts as rayon or creates a single-threaded facade","features":["default","rayon","threads"],"license":"MIT"}],
+  "maybe-uninit": ["2.0.0","crate:maybe-uninit@2.0.0","sha256-852z7ba/TjU+7AZvR+5iolqMOmN6N8Qtg1zL/izlOTM=",1562766091,[],{"desc":"MaybeUninit for friends of backwards compatibility","edition":"2015","license":"Apache-2.0 OR MIT"}]
 }

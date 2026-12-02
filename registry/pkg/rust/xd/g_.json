@@ -1,0 +1,3 @@
+{
+  "xdg-home": ["1.3.0","crate:xdg-home@1.3.0","sha256-yZ+NtSoXZyQE5X2gz6XMbny+mwDOdN1iOtmHa6acOCQ=",1723219623,["libc"],{"build":false,"desc":"The user's home directory as per XDG Specification","license":"MIT"}]
+}

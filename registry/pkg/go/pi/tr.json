@@ -1,0 +1,3 @@
+{
+  "github.com/pion/transport": ["v0.14.1","gomod:github.com/pion/transport@v0.14.1","sha256-vZEFGA0GyobdGBf0WT5vSGwZ7pFzhs0ELhcokPb2J+Y=",1669848901,["github.com/pion/logging"]]
+}

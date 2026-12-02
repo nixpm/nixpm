@@ -1,0 +1,3 @@
+{
+  "hexf-parse": ["0.2.1","crate:hexf-parse@0.2.1","sha256-J2X4uj/A/6Md14WOS1e7GiFRdPBJrG8QkuiLG++fJD0=",1617056022,[],{"desc":"Parses hexadecimal floats (see also hexf)","edition":"2018","license":"CC0-1.0"}]
+}

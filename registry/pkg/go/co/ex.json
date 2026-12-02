@@ -1,0 +1,4 @@
+{
+  "go.opentelemetry.io/collector/extension/extensionauth": ["v1.72.0","gomod:go.opentelemetry.io/collector/extension/extensionauth@v1.72.0","sha256-koUFC3Hlnb1ILuZSA3BLLu/1LFkTDTJeEhNo8IKFCZc=",1795470540,["google.golang.org/grpc"]],
+  "go.opentelemetry.io/collector/extension/extensionmiddleware": ["v0.166.0","gomod:go.opentelemetry.io/collector/extension/extensionmiddleware@v0.166.0","sha256-W3ARqtNUbfF66utX2HG5XPv4yze7QWd+WlU7g0UZQPw=",1795470540,["google.golang.org/grpc"]]
+}

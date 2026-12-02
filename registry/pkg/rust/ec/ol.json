@@ -1,0 +1,3 @@
+{
+  "ecolor": ["0.37.0","crate:ecolor@0.37.0","sha256-xgxU5aRKrKudIMXcRYeD+2uRBn20D65V1gcNk/dp9Lk=",1792075732,["emath"],{"build":false,"desc":"Color structs and color conversion utilities","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

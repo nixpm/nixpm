@@ -1,0 +1,6 @@
+{
+  "wezterm-bidi": ["0.2.3","crate:wezterm-bidi@0.2.3","sha256-pXLAxKxYUP/0Ypu/mgcDuNVVlR547n/3quWpFXWjgFE=",1706383119,["log","wezterm-dynamic"],{"desc":"The Unicode Bidi Algorithm (UBA)","license":"MIT AND Unicode-DFS-2016"}],
+  "wezterm-dynamic": ["0.2.1","crate:wezterm-dynamic@0.2.1","sha256-W1fmQgEMMo+eH4o0gYnC+TMMiPACI9a376xhk9Paf08=",1739202389,["log",["ordered-float@4","ordered_float"],"strsim",["thiserror@1","thiserror"],"wezterm-dynamic-derive"],{"build":false,"desc":"config serialization for wezterm via dynamic json-like data values","license":"MIT"}],
+  "wezterm-dynamic-derive": ["0.1.1","crate:wezterm-dynamic-derive@0.1.1","sha256-VAWTNOOiLokgt8B1rSn/VvISqk1YV/XR2tB7TXj0MDA=",1739202348,["proc-macro2","quote",["syn@1","syn"]],{"build":false,"desc":"config serialization for wezterm via dynamic json-like data values","license":"MIT","type":"proc-macro"}],
+  "wezterm-input-types": ["0.1.0","crate:wezterm-input-types@0.1.0","sha256-7FV1HD3Fr9e+kd5MAC0f/vOhMDvQC/jMcKf9dwDbMcc=",1706382843,[["bitflags@1","bitflags"],"euclid","lazy_static","serde","wezterm-dynamic"],{"desc":"config serialization for wezterm via dynamic json-like data values","features":["default","serde"],"license":"MIT"}]
+}

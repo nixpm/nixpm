@@ -1,0 +1,4 @@
+{
+  "monostate": ["0.1.18","crate:monostate@0.1.18","sha256-G7nwkD8d0kuNRZxeOaL17mG9nibSIWW8xWWg05Lfbak=",1759108855,["monostate-impl","serde_core"],{"build":false,"desc":"Type that deserializes only from one specific value","license":"MIT OR Apache-2.0"}],
+  "monostate-impl": ["0.1.18","crate:monostate-impl@0.1.18","sha256-85XTdfZ6tOjarlAetltymNA0ayJUv/G5P8GEUtmcTEE=",1759108847,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Implementation detail of the monostate crate","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

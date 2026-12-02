@@ -1,0 +1,3 @@
+{
+  "fake-simd": ["0.1.2","crate:fake-simd@0.1.2","sha256-KhiDwEblglAThE5GRinyG8Gd7BJ1G6BP8I5Pa4wMDqg=",1482633699,[],{"desc":"Crate for mimicking simd crate on stable Rust","edition":"2015","license":"MIT/Apache-2.0"}]
+}

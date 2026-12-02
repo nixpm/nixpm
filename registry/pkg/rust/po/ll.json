@@ -1,0 +1,3 @@
+{
+  "pollster": ["1.0.3","crate:pollster@1.0.3","sha256-NG55gecuanRVkPfUBgsMgfipuIhKS22uIQ5KqEyeptg=",1795045563,[],{"build":false,"desc":"Synchronously block the thread until a future completes","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

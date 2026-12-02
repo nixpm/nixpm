@@ -1,0 +1,4 @@
+{
+  "ruint": ["1.21.1","crate:ruint@1.21.1","sha256-a/Kp/JRXtn8T+poCCLOhRXfbBq+qcec95Ksksajw860=",1792781304,["ruint-macro"],{"desc":"Unsigned integer type with const-generic bit length","edition":"2024","features":["alloc","default","std"],"license":"MIT"}],
+  "ruint-macro": ["1.2.1","crate:ruint-macro@1.2.1","sha256-q2HheM6kjjLkk8RHeo8FFoDjPGQoPzAeq7NtPFZwkjU=",1717432776,[],{"desc":"The `uint!` macro for `Uint` and `Bits` literals","license":"MIT","type":"proc-macro"}]
+}

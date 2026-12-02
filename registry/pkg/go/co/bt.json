@@ -1,3 +1,4 @@
 {
-  "github.com/cosmos/btcutil": ["v1.0.5","gomod:github.com/cosmos/btcutil@v1.0.5","sha256-Jh8kN2zWiTKL4a+AYTESUZb0zphvPFBsuXzqjUmHhec=",1670367246]
+  "github.com/cosmos/btcutil": ["v1.0.5","gomod:github.com/cosmos/btcutil@v1.0.5","sha256-Jh8kN2zWiTKL4a+AYTESUZb0zphvPFBsuXzqjUmHhec=",1670367246],
+  "github.com/cosmos/btree": ["v1.0.0","gomod:github.com/cosmos/btree@v1.0.0","sha256-OsOekwd4giEaGWVJLfFqw1lkrJyNhfx8sKClMsGuf8o=",1771360326]
 }

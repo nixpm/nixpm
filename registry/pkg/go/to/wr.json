@@ -1,0 +1,3 @@
+{
+  "github.com/tomarrell/wrapcheck/v2": ["v2.13.0","gomod:github.com/tomarrell/wrapcheck/v2@v2.13.0","sha256-I2NS5vNvhAwnJnp3Kf41Rtli53EXhf1N07QCMD8YuLU=",1791986709,["github.com/gobwas/glob","golang.org/x/tools"]]
+}

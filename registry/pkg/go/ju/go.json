@@ -1,0 +1,3 @@
+{
+  "github.com/jung-kurt/gofpdf": ["v1.16.2","gomod:github.com/jung-kurt/gofpdf@v1.16.2","sha256-NJTuVDlTA6I0cIB0F3SVnh7aMxL/BOhwLtrTHgdXnxc=",1574193353,["github.com/boombuler/barcode","github.com/phpdave11/gofpdi","github.com/ruudk/golang-pdf417","golang.org/x/image"]]
+}

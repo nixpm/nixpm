@@ -1,3 +1,4 @@
 {
+  "slug": ["0.1.6","crate:slug@0.1.6","sha256-XzTY59XUAt/hpgMRUtN/ALR76ZDeg/od7/0NQOhdxKU=",1723752280,["deunicode"],{"build":false,"desc":"Convert a unicode string to a slug","license":"MIT/Apache-2.0"}],
   "slugify": ["1.2.0","local:rust/slugify","",0,["hexutil","strcase"],{"desc":"Deterministic URL slug + content-hash generator (uses strcase v1)","license":"MIT"}]
 }

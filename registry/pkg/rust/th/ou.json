@@ -1,0 +1,3 @@
+{
+  "thousands": ["0.2.0","crate:thousands@0.2.0","sha256-SZLB8PRsWrQlb/3y4yZizBDHcI3lj4DKc1elyiJ9Rg4=",1571541300,[],{"desc":"Adds digit separators to numbers, configurably.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

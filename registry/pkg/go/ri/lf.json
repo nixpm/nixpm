@@ -1,0 +1,3 @@
+{
+  "github.com/rifflock/lfshook": ["v0.0.0-20180920164130-b9218ef580f5","gomod:github.com/rifflock/lfshook@v0.0.0-20180920164130-b9218ef580f5","sha256-jufivJWGYp4G7CrkeonC4HTIvKaKb9UIjLIFab4exm4=",1537461690,["github.com/sirupsen/logrus"]]
+}

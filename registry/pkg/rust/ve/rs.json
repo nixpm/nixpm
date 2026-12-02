@@ -1,4 +1,6 @@
 {
   "version-compare": ["0.2.1","crate:version-compare@0.2.1","sha256-9g38CdgGt2yo0p5poEz0xpmfPf5Vck5wRJqB4Tgktl4=",1761926260,[],{"build":false,"desc":"Rust library to easily compare version numbers with no specific format, and test against various comparison operators.","license":"MIT"}],
-  "version_check": ["0.9.5","crate:version_check@0.9.5","sha256-tQZZutDs8hU+nNvD5jUzLJMyp3OcblIinn2y52wIA6c=",1721950694,[],{"build":false,"desc":"Tiny crate to check the version of the installed/running rustc.","edition":"2015","license":"MIT/Apache-2.0"}]
+  "version-ranges": ["0.1.3","crate:version-ranges@0.1.3","sha256-vlJ0F2gCXduOpKJGCpcQ2DAC2FjI6OFc2FnP+kVvDwk=",1775826521,["smallvec"],{"build":false,"desc":"Performance-optimized type for generic version ranges and operations on them.","license":"MPL-2.0"}],
+  "version_check": ["0.9.5","crate:version_check@0.9.5","sha256-tQZZutDs8hU+nNvD5jUzLJMyp3OcblIinn2y52wIA6c=",1721950694,[],{"build":false,"desc":"Tiny crate to check the version of the installed/running rustc.","edition":"2015","license":"MIT/Apache-2.0"}],
+  "version_check@0.1": ["0.1.5","crate:version_check@0.1.5","sha256-DSMPIvQ48tcPHpaI5v6c4RyH5MK+5+gEd2rxSldPPfs=",1537731772,[],{"desc":"Tiny crate to check the version of the installed/running rustc.","edition":"2015","license":"MIT/Apache-2.0"}]
 }

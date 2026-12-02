@@ -1,4 +1,5 @@
 {
   "endi": ["1.1.1","crate:endi@1.1.1","sha256-58B86yHyDINLdyNPHnv427avyN48Xf6pXPPVzv5LLeg=",1764177538,[],{"build":false,"desc":"A simple endian-handling library","features":["default","std"],"license":"MIT"}],
-  "endian-type": ["0.1.2","crate:endian-type@0.1.2","sha256-kcEUCPt6pgLcz8Uaaj4+P9uH3T2h7eDWwcfUUjzOvdg=",1438048946,[],{"desc":"Type safe wrappers for types with a defined byte order","edition":"2015","license":"MIT"}]
+  "endian-type": ["0.1.2","crate:endian-type@0.1.2","sha256-kcEUCPt6pgLcz8Uaaj4+P9uH3T2h7eDWwcfUUjzOvdg=",1438048946,[],{"desc":"Type safe wrappers for types with a defined byte order","edition":"2015","license":"MIT"}],
+  "endian-type@0.2": ["0.2.0","crate:endian-type@0.2.0","sha256-TY76TavJaF453/g9ty/wjTb0V7PSA9SQVFsv8HkBrsI=",1678105193,[],{"desc":"Type safe wrappers for types with a defined byte order","license":"MIT"}]
 }

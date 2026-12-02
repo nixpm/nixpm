@@ -1,0 +1,4 @@
+{
+  "github.com/grafana/sobek": ["v0.0.0-20261125131616-0e687e3d4abf","gomod:github.com/grafana/sobek@v0.0.0-20261125131616-0e687e3d4abf","sha256-Yojuz4AqJN86nd802T3/30poIglk7m7Iy8JjQSVT8r8=",1795612576,["github.com/dlclark/regexp2/v2","github.com/go-sourcemap/sourcemap","github.com/google/pprof","golang.org/x/text"]],
+  "github.com/grafana/sobek-webapi-encoding": ["v0.1.0","gomod:github.com/grafana/sobek-webapi-encoding@v0.1.0","sha256-I1CVaMqasiBgwhYRZ811A1dVzh613UkpLFFBHOnDbL0=",1784640394,["github.com/grafana/sobek","golang.org/x/text"]]
+}

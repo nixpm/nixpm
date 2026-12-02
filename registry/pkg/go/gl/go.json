@@ -1,3 +1,5 @@
 {
-  "github.com/glycerine/go-unsnap-stream": ["v0.1.0","gomod:github.com/glycerine/go-unsnap-stream@v0.1.0","sha256-4588pxIYVOhdSw6XWTltumSYSNwjtpIlrON7bSDaLbs=",1611988743,["github.com/golang/snappy"]]
+  "github.com/glebarez/go-sqlite": ["v1.23.0","gomod:github.com/glebarez/go-sqlite@v1.23.0","sha256-VbNK68IkVnvjIBjD58X9cziVsqEt7rt3tTbWmRNlytA=",1785999604,["golang.org/x/sys","modernc.org/libc","modernc.org/sqlite"]],
+  "github.com/glycerine/go-unsnap-stream": ["v0.1.0","gomod:github.com/glycerine/go-unsnap-stream@v0.1.0","sha256-4588pxIYVOhdSw6XWTltumSYSNwjtpIlrON7bSDaLbs=",1611988743,["github.com/golang/snappy"]],
+  "github.com/glycerine/goconvey": ["v0.0.0-20190410193231-58a59202ab31","gomod:github.com/glycerine/goconvey@v0.0.0-20190410193231-58a59202ab31","sha256-0uYq6SezFOUmVJ7ee5tPo4lCb045ytss5WGFUVG5nXQ=",1554924751,["github.com/jtolds/gls"]]
 }

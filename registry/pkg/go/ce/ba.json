@@ -2,5 +2,7 @@
   "github.com/cenkalti/backoff": ["v2.2.1+incompatible","gomod:github.com/cenkalti/backoff@v2.2.1+incompatible","sha256-Sdo0Bjydq6SnJ4BmgpztbdnX4JTqTx8XmcmoNQBl2Yc=",1563360501],
   "github.com/cenkalti/backoff/v3": ["v3.2.2","gomod:github.com/cenkalti/backoff/v3@v3.2.2","sha256-RO+KqDMLoMFCCY1/MszHJKgXG+rRU/fEKCM2D7fHWfM=",1578983018],
   "github.com/cenkalti/backoff/v4": ["v4.3.0","gomod:github.com/cenkalti/backoff/v4@v4.3.0","sha256-PNarf7jQfaBxhSYazlzj6r9dYlKNey0xNQcJWetlrZY=",1704236179],
-  "github.com/cenkalti/backoff/v5": ["v5.0.3","gomod:github.com/cenkalti/backoff/v5@v5.0.3","sha256-G9ZsoYRCFLlkrcoX20FL2qAw5H/YfBKQA1T6WAbkY7k=",1753287815]
+  "github.com/cenkalti/backoff/v5": ["v5.0.3","gomod:github.com/cenkalti/backoff/v5@v5.0.3","sha256-G9ZsoYRCFLlkrcoX20FL2qAw5H/YfBKQA1T6WAbkY7k=",1753287815],
+  "github.com/cenkalti/backoff/v7": ["v7.0.3","gomod:github.com/cenkalti/backoff/v7@v7.0.3","sha256-BOqb4qmwHibRGwHNFBw+Me/5pw3cB9KPbZLdVkfFGZ0=",1793554651],
+  "gopkg.in/cenkalti/backoff.v1": ["v1.1.0","gomod:gopkg.in/cenkalti/backoff.v1@v1.1.0","sha256-FRCwFN5OJZxAsaXRWu5sWGYqJAPt1ZVBw6K6xv9lnZQ=",1499810543,["golang.org/x/net"]]
 }

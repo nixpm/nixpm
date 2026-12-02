@@ -1,0 +1,4 @@
+{
+  "github.com/itchyny/go-yaml": ["v0.0.0-20261030110000-18a91f8189a6","gomod:github.com/itchyny/go-yaml@v0.0.0-20261030110000-18a91f8189a6","sha256-YGiuhPnrQtt1qKne3OddJ+XREQzTbuA6Md+puIcDVr8=",1793358000],
+  "github.com/itchyny/gojq": ["v0.12.20","gomod:github.com/itchyny/gojq@v0.12.20","sha256-M+4XHDf6ijgha9huCLg/rGwpbCj5o2F3ipKcHSD4jhs=",1793534400,["github.com/itchyny/go-yaml","github.com/itchyny/timefmt-go","github.com/mattn/go-isatty","github.com/mattn/go-runewidth"]]
+}

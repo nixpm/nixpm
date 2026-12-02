@@ -1,0 +1,3 @@
+{
+  "xkeysym": ["0.2.1","crate:xkeysym@0.2.1","sha256-XpFP13NlJxcenw7powCtd7MO2wOn3J2qtv4+TzppoWI=",1717724271,[],{"desc":"A library for working with X11 keysyms","edition":"2018","license":"MIT OR Apache-2.0 OR Zlib"}]
+}

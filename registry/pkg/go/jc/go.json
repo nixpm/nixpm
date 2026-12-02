@@ -1,5 +1,6 @@
 {
   "github.com/jcmturner/gofork": ["v1.7.6","gomod:github.com/jcmturner/gofork@v1.7.6","sha256-CQlsHrfiDscGXPjO4NvW1nVQtBs+P4NfbsybbhYAE0U=",1658816262],
   "github.com/jcmturner/goidentity/v6": ["v6.0.1","gomod:github.com/jcmturner/goidentity/v6@v6.0.1","sha256-qCjmtL7iRT4P3EHGlqa7JCih6Y53P7hp2eaIRVraR3I=",1579469626,["github.com/hashicorp/go-uuid"]],
-  "github.com/jcmturner/gokrb5/v8": ["v8.4.4","gomod:github.com/jcmturner/gokrb5/v8@v8.4.4","sha256-Dpo7atypB8aegsgGZrxHdzCuKbqvEQucVspidWTNurI=",1677309499,["github.com/hashicorp/go-uuid","github.com/jcmturner/aescts/v2","github.com/jcmturner/dnsutils/v2","github.com/jcmturner/gofork","github.com/jcmturner/goidentity/v6","github.com/jcmturner/rpc/v2","golang.org/x/crypto"]]
+  "github.com/jcmturner/gokrb5/v8": ["v8.4.4","gomod:github.com/jcmturner/gokrb5/v8@v8.4.4","sha256-Dpo7atypB8aegsgGZrxHdzCuKbqvEQucVspidWTNurI=",1677309499,["github.com/hashicorp/go-uuid","github.com/jcmturner/aescts/v2","github.com/jcmturner/dnsutils/v2","github.com/jcmturner/gofork","github.com/jcmturner/goidentity/v6","github.com/jcmturner/rpc/v2","golang.org/x/crypto"]],
+  "gopkg.in/jcmturner/goidentity.v3": ["v3.0.0","gomod:gopkg.in/jcmturner/goidentity.v3@v3.0.0","sha256-SLz6UisaflA8TXtECqKFshLJU3vjsDXrfrSpPD9xbMo=",1535389620,["github.com/hashicorp/go-uuid"]]
 }

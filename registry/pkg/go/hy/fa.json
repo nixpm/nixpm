@@ -1,0 +1,3 @@
+{
+  "github.com/hyperledger/fabric-protos-go": ["v0.3.7","gomod:github.com/hyperledger/fabric-protos-go@v0.3.7","sha256-OYtZRAHmlcM8HHpF0b1bpX6s36+yjcyNo0Wq0N33Yko=",1739979818,["github.com/golang/protobuf","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

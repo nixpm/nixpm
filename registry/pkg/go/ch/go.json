@@ -1,4 +1,6 @@
 {
   "github.com/ChainSafe/go-schnorrkel": ["v1.1.0","gomod:github.com/ChainSafe/go-schnorrkel@v1.1.0","sha256-NcezgHrlmr9fcaIl7LBqCTtCgMlV/iHiLozpzvt7Szk=",1695652949,["github.com/cosmos/go-bip39","github.com/gtank/merlin","github.com/gtank/ristretto255","golang.org/x/crypto"]],
-  "github.com/ChrisTrenkamp/goxpath": ["v0.0.0-20210404020558-97928f7e12b6","gomod:github.com/ChrisTrenkamp/goxpath@v0.0.0-20210404020558-97928f7e12b6","sha256-vnroT29uO+RLBVkoAc2LC6HIghVfCiezJlOyaV6ikpQ=",1617501958,["golang.org/x/net","golang.org/x/text"]]
+  "github.com/ChrisTrenkamp/goxpath": ["v0.0.0-20210404020558-97928f7e12b6","gomod:github.com/ChrisTrenkamp/goxpath@v0.0.0-20210404020558-97928f7e12b6","sha256-vnroT29uO+RLBVkoAc2LC6HIghVfCiezJlOyaV6ikpQ=",1617501958,["golang.org/x/net","golang.org/x/text"]],
+  "github.com/checkpoint-restore/go-criu/v7": ["v7.2.0","gomod:github.com/checkpoint-restore/go-criu/v7@v7.2.0","sha256-CJCtzZ+KCHbgbqR/wM2c77euD2HZOQLEFJvG2IjfVUM=",1725874243,["github.com/spf13/cobra","golang.org/x/sys","google.golang.org/protobuf"]],
+  "github.com/checkpoint-restore/go-criu/v8": ["v8.5.0","gomod:github.com/checkpoint-restore/go-criu/v8@v8.5.0","sha256-uK2lTdxWV3fvXGG2OZIKuFNLNNwRpV2AeOM3nQ6HxVc=",1792170852,["github.com/aperturerobotics/protobuf-go-lite","github.com/pierrec/lz4/v4","github.com/spf13/cobra","golang.org/x/sys","google.golang.org/protobuf"]]
 }

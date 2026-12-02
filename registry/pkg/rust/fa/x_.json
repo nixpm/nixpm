@@ -1,3 +1,4 @@
 {
-  "fax": ["0.2.7","crate:fax@0.2.7","sha256-NoTCaUpXDb28ILMe8FEf9UjmIksLfBDC7APMH6i9QcA=",1777307000,[],{"build":false,"desc":"Decoder and Encoder for CCITT Group 3 and 4 bi-level image encodings used by fax machines TIFF and PDF.","edition":"2018","license":"MIT"}]
+  "fax": ["0.2.7","crate:fax@0.2.7","sha256-NoTCaUpXDb28ILMe8FEf9UjmIksLfBDC7APMH6i9QcA=",1777307000,[],{"build":false,"desc":"Decoder and Encoder for CCITT Group 3 and 4 bi-level image encodings used by fax machines TIFF and PDF.","edition":"2018","license":"MIT"}],
+  "fax_derive": ["0.2.0","crate:fax_derive@0.2.0","sha256-ptUNg3rhn6YplRaSlHdrepNEoMqM4V6oDCmQp8n7+NU=",1756663163,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Bitstream matcher for the fax crate","edition":"2018","license":"MIT","type":"proc-macro"}]
 }

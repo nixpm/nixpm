@@ -1,3 +1,4 @@
 {
-  "gopkg.in/src-d/go-billy.v4": ["v4.3.2","gomod:gopkg.in/src-d/go-billy.v4@v4.3.2","sha256-yfANv6QgT/pkHc/9EQf+Llc4ozc65t6LNfbyUcR2Prk=",1564413459,["golang.org/x/sys","gopkg.in/check.v1"]]
+  "gopkg.in/src-d/go-billy.v4": ["v4.3.2","gomod:gopkg.in/src-d/go-billy.v4@v4.3.2","sha256-yfANv6QgT/pkHc/9EQf+Llc4ozc65t6LNfbyUcR2Prk=",1564413459,["golang.org/x/sys","gopkg.in/check.v1"]],
+  "software.sslmate.com/src/go-pkcs12": ["v0.7.4","gomod:software.sslmate.com/src/go-pkcs12@v0.7.4","sha256-bM6umALEkBBLbOMsBIWuKQRhs5SvGV/fA5I0lWtYOyE=",1791672461,["golang.org/x/crypto"]]
 }

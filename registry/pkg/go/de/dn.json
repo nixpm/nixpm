@@ -1,0 +1,4 @@
+{
+  "github.com/DefinedNet/dnsconfig": ["v0.0.0-20261119194303-d9705e440e9c","gomod:github.com/DefinedNet/dnsconfig@v0.0.0-20261119194303-d9705e440e9c","sha256-2TvQtXnfXVgTS6t2j3av6AHrAuJvE+QkypdbQzUVDAc=",1795117383,["github.com/stretchr/testify","golang.org/x/sys"]],
+  "github.com/decker502/dnspod-go": ["v0.2.0","gomod:github.com/decker502/dnspod-go@v0.2.0","sha256-SR7W1O2uQZpKWzrlzl8DpjKKP7HXbdLhOC1K3Xby+Y4=",1546438589]
+}

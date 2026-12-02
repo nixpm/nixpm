@@ -1,0 +1,3 @@
+{
+  "mach@0.2": ["0.2.3","crate:mach@0.2.3","sha256-d42WqweX0IsYi3lan7AaGLl4g9nP+6AfWaKCdtHZRYM=",1540816958,["libc"],{"desc":"A Rust interface to the user-space API of the Mach 3.0 kernel that underlies OSX.","edition":"2015","features":["default","deprecated","use_std"],"license":"BSD-2-Clause"}]
+}

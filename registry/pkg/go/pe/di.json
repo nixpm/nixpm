@@ -1,3 +1,4 @@
 {
-  "github.com/peterbourgon/diskv": ["v2.0.1+incompatible","gomod:github.com/peterbourgon/diskv@v2.0.1+incompatible","sha256-4LdOX0qd8RWIIIvpLswoKZ6InIDL32Kc6xbtf8jUYmk=",1502732158,["github.com/google/btree"]]
+  "github.com/peterbourgon/diskv": ["v2.0.1+incompatible","gomod:github.com/peterbourgon/diskv@v2.0.1+incompatible","sha256-4LdOX0qd8RWIIIvpLswoKZ6InIDL32Kc6xbtf8jUYmk=",1502732158,["github.com/google/btree"]],
+  "github.com/peterbourgon/diskv/v3": ["v3.0.1","gomod:github.com/peterbourgon/diskv/v3@v3.0.1","sha256-uf6hDo6Xkps+19RwoAtq1QIJ+cw3ET7y4Mm/oTIQUk4=",1636506607,["github.com/google/btree"]]
 }

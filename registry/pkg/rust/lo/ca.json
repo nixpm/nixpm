@@ -1,3 +1,4 @@
 {
+  "local-channel": ["0.1.7","crate:local-channel@0.1.7","sha256-UcLfRrNuIjNIXHXeDNa/bo7VtazOF1joOLnapnBTAn0=",1794107966,["futures-core","futures-sink","local-waker"],{"build":false,"desc":"A non-threadsafe multi-producer, single-consumer, futures-aware, FIFO queue","license":"MIT OR Apache-2.0"}],
   "local-waker": ["0.1.5","crate:local-waker@0.1.5","sha256-9pEedbHDV23zWUnk/C9VYKejKRKgFmgLxRMTqNy3vV8=",1793479021,[],{"build":false,"desc":"A synchronization primitive for thread-local task wakeup","license":"MIT OR Apache-2.0"}]
 }

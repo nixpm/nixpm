@@ -1,4 +1,5 @@
 {
   "rayon": ["1.12.0","crate:rayon@1.12.0","sha256-OTFuCkf/maEtc087uUPG7qdtgd/ZezTWxsxgJwrEhC0=",1776128216,["either","rayon-core"],{"build":false,"desc":"Simple work-stealing parallelism for Rust","license":"MIT OR Apache-2.0"}],
+  "rayon-cond": ["0.4.0","crate:rayon-cond@0.4.0","sha256-FNxRXx3zT4kq5NWJqHAsQc8IhyJL+iztKBPv9Ba7W/o=",1741805614,["either",["itertools@0.14","itertools"],"rayon"],{"build":false,"desc":"Experimental iterator wrapper that is conditionally parallel or serial.","license":"Apache-2.0/MIT"}],
   "rayon-core": ["1.13.0","crate:rayon-core@1.13.0","sha256-tQt6uge9erNKol8/unrKBoLU8INfxaUYyaTz/tKzPQg=",1755040911,["crossbeam-deque","crossbeam-utils"],{"desc":"Core APIs for Rayon","license":"MIT OR Apache-2.0"}]
 }

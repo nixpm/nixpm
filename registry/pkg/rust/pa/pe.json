@@ -1,0 +1,3 @@
+{
+  "papergrid": ["0.18.0","crate:papergrid@0.18.0","sha256-R5cvCMi8k+9XhDVw+Jpr8PO7ZC+lbYtb94mL/Jq3InA=",1780266543,["bytecount","fnv","unicode-width"],{"build":false,"desc":"Papergrid is a core library to print a table","edition":"2018","features":["default","fnv","std"],"license":"MIT"}]
+}

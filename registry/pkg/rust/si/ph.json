@@ -1,3 +1,4 @@
 {
-  "siphasher": ["1.0.4","crate:siphasher@1.0.4","sha256-NyU4aD6Lw0H9BvWu5x/QNwx6yQezSYONrv3L7cK3n+M=",1790326265,[],{"build":false,"desc":"SipHash-2-4 and SipHash-1-3 keyed hash functions in pure Rust, with 64-bit and 128-bit output and no_std support","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+  "siphasher": ["1.0.4","crate:siphasher@1.0.4","sha256-NyU4aD6Lw0H9BvWu5x/QNwx6yQezSYONrv3L7cK3n+M=",1790326265,[],{"build":false,"desc":"SipHash-2-4 and SipHash-1-3 keyed hash functions in pure Rust, with 64-bit and 128-bit output and no_std support","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "siphasher@0.2": ["0.2.3","crate:siphasher@0.2.3","sha256-fGK7BJ8fyjm6wM6ikrNMKdWVBvBrD93I3tPinl+QVr0=",1532981589,[],{"desc":"SipHash functions from rust-core < 1.13","edition":"2015","license":"MIT/Apache-2.0"}]
 }

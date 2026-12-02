@@ -1,0 +1,3 @@
+{
+  "nodrop": ["0.1.14","crate:nodrop@0.1.14","sha256-Ob1GfPImnEwkajEH4D3dyMUuE8sPfXNyjsKiM3Jsiiw=",1570606417,[],{"desc":"A wrapper type to inhibit drop (destructor). ***Deprecated: Use ManuallyDrop or MaybeUninit instead!***","edition":"2015","features":["default","std"],"license":"MIT/Apache-2.0"}]
+}

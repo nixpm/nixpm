@@ -1,0 +1,3 @@
+{
+  "des": ["0.9.0","crate:des@0.9.0","sha256-yNPegxhG4nlOXTFys4rPYpVQr+hTvb3qXECXHyyXR4M=",1775831650,["cipher"],{"build":false,"desc":"DES and Triple DES (3DES, TDES) block ciphers implementation","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

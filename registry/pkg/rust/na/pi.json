@@ -1,0 +1,4 @@
+{
+  "napi-build": ["2.7.0","crate:napi-build@2.7.0","sha256-vOz2q5Qj2tEhLa79jbW5VyPNhd0pnOrKTvzanQrW+LQ=",1795441640,[],{"build":false,"desc":"N-API build support","license":"MIT"}],
+  "napi-derive-backend": ["8.0.0","crate:napi-derive-backend@8.0.0","sha256-lu3lFNE5beHBuHor96wbo0TEJORxj47IwfU40biZLFQ=",1795441661,["convert_case","proc-macro2","quote","syn"],{"build":false,"desc":"Codegen backend for napi procedural macro","license":"MIT"}]
+}

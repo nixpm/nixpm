@@ -1,3 +1,4 @@
 {
-  "github.com/go-cmd/cmd": ["v1.4.4","gomod:github.com/go-cmd/cmd@v1.4.4","sha256-PeAWJxoun3zTyb8Bp4aqnEC4GrrIp2VDu6Rrn3Tztz0=",1792781282]
+  "github.com/go-cmd/cmd": ["v1.4.4","gomod:github.com/go-cmd/cmd@v1.4.4","sha256-PeAWJxoun3zTyb8Bp4aqnEC4GrrIp2VDu6Rrn3Tztz0=",1792781282],
+  "github.com/go-openapi/swag/cmdutils": ["v0.29.2","gomod:github.com/go-openapi/swag/cmdutils@v0.29.2","sha256-63H1mBngamE6zi/xSOI0KlQau+Ms9gW2TS+1LHTqF7M=",1788549618]
 }

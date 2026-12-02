@@ -1,3 +1,5 @@
 {
-  "github.com/golang/freetype": ["v0.0.0-20170609003504-e2365dfdc4a0","gomod:github.com/golang/freetype@v0.0.0-20170609003504-e2365dfdc4a0","sha256-vcKuwxPJnHZJkeq/ms+LWg5kTxqaK8u5PT61/uZSLf8=",1496968504,["golang.org/x/image"]]
+  "github.com/goki/freetype": ["v1.0.5","gomod:github.com/goki/freetype@v1.0.5","sha256-ovt5svJqOREUh4iZ+P++h3hUJ+zUVjsBjpjySzXprXg=",1708472487,["golang.org/x/image"]],
+  "github.com/golang/freetype": ["v0.0.0-20170609003504-e2365dfdc4a0","gomod:github.com/golang/freetype@v0.0.0-20170609003504-e2365dfdc4a0","sha256-vcKuwxPJnHZJkeq/ms+LWg5kTxqaK8u5PT61/uZSLf8=",1496968504,["golang.org/x/image"]],
+  "go.abhg.dev/goldmark/frontmatter": ["v0.3.0","gomod:go.abhg.dev/goldmark/frontmatter@v0.3.0","sha256-bteCU/D03LT4bWryt2sA4R6tNpkpNMlN97M0RbOXNC0=",1763353546,["github.com/BurntSushi/toml","github.com/yuin/goldmark","gopkg.in/yaml.v3"]]
 }

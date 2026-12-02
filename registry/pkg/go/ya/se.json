@@ -1,0 +1,3 @@
+{
+  "gitlab.com/yawning/secp256k1-voi": ["v0.0.0-20230925100816-f2616030848b","gomod:gitlab.com/yawning/secp256k1-voi@v0.0.0-20230925100816-f2616030848b","sha256-hcVYgQOFjka9YmiDEdVdCTG123YTquYZl+7a96UkeA0=",1695636496,["gitlab.com/yawning/tuplehash","golang.org/x/crypto"]]
+}

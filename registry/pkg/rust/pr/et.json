@@ -1,4 +1,6 @@
 {
+  "pretty-hex": ["0.4.3","crate:pretty-hex@0.4.3","sha256-ctGqAOqODtk4ki+syOXNtE4uFmQF3mWQOMJ1PZcKFWc=",1795514003,[],{"build":false,"desc":"Pretty hex dump of bytes slice in the common style.","edition":"2015","features":["alloc","default"],"license":"MIT"}],
   "pretty_assertions": ["1.4.1","crate:pretty_assertions@1.4.1","sha256-FxHNoHA119cyf7t96S4PHbGMU4HwitPFmzkEumFgA2I=",1726405863,["diff","yansi"],{"build":false,"desc":"Overwrite `assert_eq!` and `assert_ne!` with drop-in replacements, adding colorful diffs.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "pretty_env_logger": ["0.6.0","crate:pretty_env_logger@0.6.0","sha256-zMNnvT3aiulL8Gu9XsfCP2MA98Lijv+P999qL0R8wZE=",1795458364,["env_logger","log"],{"build":false,"desc":"a visually pretty env_logger","edition":"2015","license":"MIT/Apache-2.0"}],
   "prettyplease@0.2": ["0.2.37","crate:prettyplease@0.2.37","sha256-n8CjW/W4yvufu09Dv54vHtDWmA0mnR8l+GMvBRbzTg8=",1755563366,["proc-macro2",["syn@2","syn"]],{"desc":"A minimal `syn` syntax tree pretty-printer","license":"MIT OR Apache-2.0"}]
 }

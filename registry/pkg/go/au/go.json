@@ -1,0 +1,3 @@
+{
+  "github.com/auth0/go-jwt-middleware": ["v1.0.1","gomod:github.com/auth0/go-jwt-middleware@v1.0.1","sha256-PxVAfIapvZqHilKObHiRluyEeNL1ai8WqY00NwWyXQY=",1624331442,["github.com/form3tech-oss/jwt-go"]]
+}

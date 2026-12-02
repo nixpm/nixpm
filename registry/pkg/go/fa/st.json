@@ -1,5 +1,6 @@
 {
   "github.com/facebookgo/stack": ["v0.0.0-20160209184415-751773369052","gomod:github.com/facebookgo/stack@v0.0.0-20160209184415-751773369052","sha256-pGLgAdQ+L3GELhKOzI1dWelHeURiie/Zu2ktGAXxAlU=",1455043455],
   "github.com/fatih/structs": ["v1.1.0","gomod:github.com/fatih/structs@v1.1.0","sha256-cuJBuyb1ypTDRn+WR6U3SWrku50wJarRuHVQvTEt1ys=",1536918922],
-  "github.com/fatih/structtag": ["v1.2.0","gomod:github.com/fatih/structtag@v1.2.0","sha256-1NN4ZDk2RvEIFg/4D3kF+4KAaB1F1Qg47NUdp6SP96Y=",1575599290]
+  "github.com/fatih/structtag": ["v1.2.0","gomod:github.com/fatih/structtag@v1.2.0","sha256-1NN4ZDk2RvEIFg/4D3kF+4KAaB1F1Qg47NUdp6SP96Y=",1575599290],
+  "go.elastic.co/fastjson": ["v1.5.1","gomod:go.elastic.co/fastjson@v1.5.1","sha256-Jf19pau9Pch3cExyvfOWR127y5Fb8TgniM1KfW8pJ2A=",1746543369]
 }

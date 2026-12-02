@@ -1,0 +1,3 @@
+{
+  "github.com/cznic/parser": ["v0.0.0-20181122101858-d773202d5b1f","gomod:github.com/cznic/parser@v0.0.0-20181122101858-d773202d5b1f","sha256-6QAiGjKQsnI+UzQVubRoG/Q+9hPi5Cqo3UoiVUAEukI=",1542881938,["github.com/cznic/golex","github.com/cznic/scanner","github.com/cznic/strutil"]]
+}

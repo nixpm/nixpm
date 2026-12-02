@@ -4,5 +4,7 @@
   "github.com/go-logfmt/logfmt": ["v0.6.1","gomod:github.com/go-logfmt/logfmt@v0.6.1","sha256-SnB7Lxa7n22CgDSuLYFTOjEz8nK0x4dqmbJZ/OpPb8I=",1759682025],
   "github.com/go-logr/logr": ["v1.4.4","gomod:github.com/go-logr/logr@v1.4.4","sha256-RxWrDeftn7qbHjXm0URS7WVi+hKh1JRdZL4xORSDmLs=",1784573462],
   "github.com/go-openapi/swag/loading": ["v0.29.2","gomod:github.com/go-openapi/swag/loading@v0.29.2","sha256-V/Oi7Z4xk1yAoOkZlde02XWCSsjQDfZIVjNvj0g3zLo=",1788549618,["github.com/go-openapi/swag/yamlutils"]],
-  "github.com/go-playground/locales": ["v0.14.1","gomod:github.com/go-playground/locales@v0.14.1","sha256-GAMZ8cSN4y1varMhKnq1HOpI0EdAzfIW8G10Pb/VzQc=",1672934676]
+  "github.com/go-playground/locales": ["v0.14.1","gomod:github.com/go-playground/locales@v0.14.1","sha256-GAMZ8cSN4y1varMhKnq1HOpI0EdAzfIW8G10Pb/VzQc=",1672934676],
+  "github.com/gobuffalo/logger": ["v1.0.7","gomod:github.com/gobuffalo/logger@v1.0.7","sha256-ZnVbPCtpahD92M+KP1wQFP5XNip9d1MIgNMpjdhwdhY=",1662224521,["github.com/sirupsen/logrus","golang.org/x/term"]],
+  "github.com/google/logger": ["v1.1.2","gomod:github.com/google/logger@v1.1.2","sha256-jBdxonN19dKgOqubOweo6wXOWabn6bICfLD7JCdpXG8=",1688598530]
 }

@@ -1,0 +1,3 @@
+{
+  "fst": ["0.4.7","crate:fst@0.4.7","sha256-JpF8ti2UmCTIgGnq+prkXEkClRfTtS2NX1loowDl2EQ=",1622977231,[],{"desc":"Use finite state transducers to compactly represents sets or maps of many strings (> 1 billion is possible).","edition":"2018","features":["default"],"license":"Unlicense/MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "thin-vec": ["0.2.21","crate:thin-vec@0.2.21","sha256-gIdxcKYqU0wx0h9FFE/0ltEEDge7GCZuhPKhJh6A2yo=",1791413175,[],{"build":false,"desc":"A Vec that takes up less space on the stack.","edition":"2024","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

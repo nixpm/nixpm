@@ -1,4 +1,5 @@
 {
+  "codeberg.org/go-fonts/liberation": ["v0.6.0","gomod:codeberg.org/go-fonts/liberation@v0.6.0","sha256-3881xZjVB/hOuPo84GeUqXlt5ALpZjCAd5bFkoOGNG0=",1779105054],
   "github.com/golang/lint": ["v0.0.0-20210508222113-6edffad5e616","gomod:github.com/golang/lint@v0.0.0-20210508222113-6edffad5e616","sha256-vsEYwBn2nC7BO04t8LWHeaySTDzORN2GFD0oTRiGWHk=",1620512473,["golang.org/x/lint","golang.org/x/tools"]],
   "github.com/golangci/lint-1": ["v0.0.0-20181222135242-d2cdd8c08219","gomod:github.com/golangci/lint-1@v0.0.0-20181222135242-d2cdd8c08219","sha256-DLj8/a6nmH4yiwrN0etdOTdCs25z6I91A78xdJs8HBM=",1545486762,["golang.org/x/lint","golang.org/x/tools"]]
 }

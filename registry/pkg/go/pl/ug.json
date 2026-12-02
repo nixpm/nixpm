@@ -1,0 +1,3 @@
+{
+  "pluginrpc.com/pluginrpc": ["v0.6.0","gomod:pluginrpc.com/pluginrpc@v0.6.0","sha256-EAAzbNzYJu1v9M1yR70P/FZ+nFqBU8kusaD2MtCMhWg=",1791310839,["buf.build/gen/go/pluginrpc/pluginrpc/protocolbuffers/go","github.com/mattn/go-isatty","github.com/spf13/pflag","google.golang.org/protobuf"]]
+}

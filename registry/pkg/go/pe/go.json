@@ -1,4 +1,6 @@
 {
   "github.com/pelletier/go-toml": ["v1.9.5","gomod:github.com/pelletier/go-toml@v1.9.5","sha256-3WnYJ23DTNDAx1B2BLcrtiHkOvGP5HfjTS8fob2QHEA=",1641392252],
-  "github.com/pelletier/go-toml/v2": ["v2.2.4","gomod:github.com/pelletier/go-toml/v2@v2.2.4","sha256-Qe5lu0EXjcQaIfUDQ1HLxQJ6OGPKTcWPUkZ1prfvxZI=",1744024298]
+  "github.com/pelletier/go-toml/v2": ["v2.2.4","gomod:github.com/pelletier/go-toml/v2@v2.2.4","sha256-Qe5lu0EXjcQaIfUDQ1HLxQJ6OGPKTcWPUkZ1prfvxZI=",1744024298],
+  "github.com/petar/GoLLRB": ["v0.0.0-20210522233825-ae3b015fd3e9","gomod:github.com/petar/GoLLRB@v0.0.0-20210522233825-ae3b015fd3e9","sha256-MT8UB66DOshh73ADcmthhzIGCoCuPe5GaI8Cur497UE=",1621726705],
+  "github.com/petermattis/goid": ["v0.0.0-20260820044319-269ab09b5261","gomod:github.com/petermattis/goid@v0.0.0-20260820044319-269ab09b5261","sha256-HrX+g4kVD3eeACfTW0nVXKC4wB6xCZoqnyz7WuJiSbg=",1787200999]
 }

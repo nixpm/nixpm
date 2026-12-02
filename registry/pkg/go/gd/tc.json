@@ -1,3 +1,4 @@
 {
+  "github.com/gdamore/tcell": ["v1.4.1","gomod:github.com/gdamore/tcell@v1.4.1","sha256-FIWtHJnTW+U4pPNH4lIiBLTMscgwLBdPNWjLDxacu5Q=",1764524465,["github.com/gdamore/encoding","github.com/lucasb-eyer/go-colorful","github.com/mattn/go-runewidth","golang.org/x/sys","golang.org/x/text"]],
   "github.com/gdamore/tcell/v2": ["v2.13.10","gomod:github.com/gdamore/tcell/v2@v2.13.10","sha256-twNr4zI5+z4EESc+FJ+Cbyi3Zx3Rb9zUEKuGxhtBuXY=",1778085318,["github.com/gdamore/encoding","github.com/lucasb-eyer/go-colorful","github.com/rivo/uniseg","golang.org/x/sys","golang.org/x/term","golang.org/x/text"]]
 }

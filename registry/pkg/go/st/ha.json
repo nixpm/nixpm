@@ -1,3 +1,4 @@
 {
+  "github.com/steakknife/hamming": ["v0.0.0-20180906055917-c99c65617cd3","gomod:github.com/steakknife/hamming@v0.0.0-20180906055917-c99c65617cd3","sha256-jk3qdeYjUcjerVbkBqiC8Amy6QVU2AnTZlYu7Pc4yBM=",1536213557],
   "github.com/streadway/handy": ["v0.0.0-20200128134331-0f66f006fb2e","gomod:github.com/streadway/handy@v0.0.0-20200128134331-0f66f006fb2e","sha256-pODdjYYj5ARfCRP1OCigCfFvn92vNh1RhimDTRrtXsc=",1580219011]
 }

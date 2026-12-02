@@ -1,0 +1,3 @@
+{
+  "istio.io/api": ["v1.32.1","gomod:istio.io/api@v1.32.1","sha256-4jKrzL6UguW/ELNDwJi4Y/kmKtk/hUXqajxTCwLoVcs=",1792603838,["github.com/golang/protobuf","google.golang.org/genproto/googleapis/api","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

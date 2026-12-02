@@ -1,4 +1,5 @@
 {
   "github.com/gofrs/uuid": ["v4.4.0+incompatible","gomod:github.com/gofrs/uuid@v4.4.0+incompatible","sha256-An+uJXXOZldBRe1ZhJRG7OvXTDGkwTVT/wgBnVDKq40=",1674720287],
+  "github.com/gofrs/uuid/v5": ["v5.5.1","gomod:github.com/gofrs/uuid/v5@v5.5.1","sha256-Hr4nfNBY4BCgsbZfZPYjW/5otvfDibzII0H93g1vZvo=",1785772989],
   "github.com/google/uuid": ["v1.6.0","gomod:github.com/google/uuid@v1.6.0","sha256-4VpCb5d/tPuKaUTv8M1BeMfRJ4dLW+xLXVYWRYDS1SU=",1706036044]
 }

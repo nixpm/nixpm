@@ -1,0 +1,3 @@
+{
+  "rmcp-macros": ["3.12.0","crate:rmcp-macros@3.12.0","sha256-FOYc5ROsZscbbWQZImIOpdMA1nVv1W7VMR59u70UTC8=",1795705063,["darling","proc-macro2","quote","serde_json","syn"],{"build":false,"desc":"Rust SDK for Model Context Protocol macros library","edition":"2024","license":"Apache-2.0","type":"proc-macro"}]
+}

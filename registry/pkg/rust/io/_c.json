@@ -1,0 +1,3 @@
+{
+  "io-close": ["0.3.7","crate:io-close@0.3.7","sha256-wC4NH19Bo9jeZTbnjK4sWPvpoVx1RSfpQn90CaQRquc=",1617446550,["libc"],{"desc":"An extension trait for safely dropping I/O writers such as File and BufWriter.","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

@@ -1,3 +1,4 @@
 {
-  "github.com/PuerkitoBio/goquery": ["v1.13.0","gomod:github.com/PuerkitoBio/goquery@v1.13.0","sha256-TuHXk6rsE1NZPVNgq7sXbVjOOn/+y/9X+4dv8oVt+Xo=",1787836673,["github.com/andybalholm/cascadia","golang.org/x/net"]]
+  "github.com/PuerkitoBio/goquery": ["v1.13.0","gomod:github.com/PuerkitoBio/goquery@v1.13.0","sha256-TuHXk6rsE1NZPVNgq7sXbVjOOn/+y/9X+4dv8oVt+Xo=",1787836673,["github.com/andybalholm/cascadia","golang.org/x/net"]],
+  "github.com/pulumi/pulumi-cloud-sdk/go": ["v1.20261125.0","gomod:github.com/pulumi/pulumi-cloud-sdk/go@v1.20261125.0","sha256-Sd4HTTj9lXnD3qDUZtNioWcyf7z/Jg4AtC8wgz3rXJ4=",1795791405,["github.com/blang/semver","github.com/go-jose/go-jose/v4","gopkg.in/yaml.v3"]]
 }

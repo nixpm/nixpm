@@ -1,4 +1,6 @@
 {
+  "lazy-regex": ["3.6.2","crate:lazy-regex@3.6.2","sha256-kIM3gxf9Bcczdjf1Oc++GhXmusibxfIy1fm6tFaS7Nk=",1791013979,["lazy-regex-proc_macros","once_cell","regex"],{"build":false,"desc":"lazy static regular expressions checked at compile time","features":["default","regex"],"license":"MIT"}],
+  "lazy-regex-proc_macros": ["3.6.2","crate:lazy-regex-proc_macros@3.6.2","sha256-gP1e1q0aaQE34hw/8UbSEcNWR2o8CAl9pOlhnhZWYko=",1791013967,["proc-macro2","quote","regex","syn"],{"build":false,"desc":"proc macros for the lazy_regex crate","entry":"mod.rs","license":"MIT","type":"proc-macro"}],
   "lazy_static": ["1.5.1","crate:lazy_static@1.5.1","sha256-GvqzShUjxDk4+Zsf8Nfz12+fEVXg1tctg9bs2ix/m6w=",1790839133,[],{"build":false,"desc":"A macro for declaring lazily evaluated statics in Rust.","license":"MIT OR Apache-2.0"}],
   "lazycell": ["1.3.0","crate:lazycell@1.3.0","sha256-MCz+nqRonP/MP0mETM8CKyHOIQAyDv7vakzoeu5IvJE=",1597194684,[],{"desc":"A library providing a lazily filled Cell struct","edition":"2015","license":"MIT/Apache-2.0"}]
 }

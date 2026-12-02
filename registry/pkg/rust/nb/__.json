@@ -1,0 +1,3 @@
+{
+  "nb": ["1.1.0","crate:nb@1.1.0","sha256-+ijjX2+u9VvrZoffnqDQt2jC4vUxoAXivvR6J4pxcrA=",1678301621,[],{"desc":"Minimal non-blocking I/O layer","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/kkHAIKE/contextcheck": ["v1.1.6","gomod:github.com/kkHAIKE/contextcheck@v1.1.6","sha256-gbXre5xtsNZS904kXLiVlSC8ByZV2qcELOPU+olePFo=",1740705182,["github.com/gostaticanalysis/analysisutil","golang.org/x/tools"]]
+}

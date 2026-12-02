@@ -1,0 +1,3 @@
+{
+  "contrib.go.opencensus.io/exporter/zipkin": ["v0.1.2","gomod:contrib.go.opencensus.io/exporter/zipkin@v0.1.2","sha256-LWMESTGf48acgmT/NDagk6YTS+jnEfArydwDvfK0lZc=",1595905226,["github.com/openzipkin/zipkin-go","go.opencensus.io"]]
+}

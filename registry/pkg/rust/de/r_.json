@@ -1,3 +1,5 @@
 {
-  "der": ["0.8.3","crate:der@0.8.3","sha256-fYoJbFBzeVKa2o4HHTxSwLo9adJn8erlGFR7n5faUQk=",1792965824,[],{"build":false,"desc":"Pure Rust embedded-friendly implementation of the Distinguished Encoding Rules (DER) for Abstract Syntax Notation One (ASN.1) as described in ITU X.690 with ful","edition":"2024","license":"Apache-2.0 OR MIT"}]
+  "der": ["0.8.3","crate:der@0.8.3","sha256-fYoJbFBzeVKa2o4HHTxSwLo9adJn8erlGFR7n5faUQk=",1792965824,[],{"build":false,"desc":"Pure Rust embedded-friendly implementation of the Distinguished Encoding Rules (DER) for Abstract Syntax Notation One (ASN.1) as described in ITU X.690 with ful","edition":"2024","license":"Apache-2.0 OR MIT"}],
+  "der@0.7": ["0.7.10","crate:der@0.7.10","sha256-8KPRyxY/LBwOnDX81BEL8esTR6ORsZ6xuORrk30qPc0=",1744987989,[],{"build":false,"desc":"Pure Rust embedded-friendly implementation of the Distinguished Encoding Rules (DER) for Abstract Syntax Notation One (ASN.1) as described in ITU X.690 with ful","license":"Apache-2.0 OR MIT"}],
+  "der_derive": ["0.8.0","crate:der_derive@0.8.0","sha256-Ucjv0rbXwwkbhMMoHkOzztoxIZlJLfwZGNhcuh2tYGg=",1770846586,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Custom derive support for the `der` crate's `Choice` and `Sequence` traits","edition":"2024","license":"Apache-2.0 OR MIT","type":"proc-macro"}]
 }

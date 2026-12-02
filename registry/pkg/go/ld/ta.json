@@ -1,0 +1,3 @@
+{
+  "github.com/ldez/tagliatelle": ["v0.8.0","gomod:github.com/ldez/tagliatelle@v0.8.0","sha256-7xp0Pm+6eIe1Ton6NlDTpqjKdWYJdDO7DkBaGHal0ek=",1789566228,["github.com/ettle/strcase","github.com/hashicorp/go-immutable-radix/v2","golang.org/x/tools"]]
+}

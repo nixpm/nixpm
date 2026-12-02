@@ -1,3 +1,4 @@
 {
-  "blake2": ["0.11.0","crate:blake2@0.11.0","sha256-YLQVQDso51dwqSOmfxmOoFHHj95AZU6RM3RmqB2a8kg=",1787750618,["digest"],{"build":false,"desc":"BLAKE2 hash functions","edition":"2024","features":["alloc","default"],"license":"MIT OR Apache-2.0"}]
+  "blake2": ["0.11.0","crate:blake2@0.11.0","sha256-YLQVQDso51dwqSOmfxmOoFHHj95AZU6RM3RmqB2a8kg=",1787750618,["digest"],{"build":false,"desc":"BLAKE2 hash functions","edition":"2024","features":["alloc","default"],"license":"MIT OR Apache-2.0"}],
+  "blake2b_simd": ["1.0.5","crate:blake2b_simd@1.0.5","sha256-oKA8zhezVWNeq8Fz6HZw8fiUva55NgvNl6mR/qhqLCU=",1787217954,["arrayvec",["constant_time_eq@0.4","constant_time_eq"]],{"build":false,"desc":"a pure Rust BLAKE2b implementation with dynamic SIMD","edition":"2024","features":["default","std"],"license":"MIT"}]
 }

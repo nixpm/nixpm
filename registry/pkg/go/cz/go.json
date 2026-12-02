@@ -1,0 +1,3 @@
+{
+  "github.com/cznic/golex": ["v0.0.0-20181122101858-9c343928389c","gomod:github.com/cznic/golex@v0.0.0-20181122101858-9c343928389c","sha256-gBcJq2D63BCB8zVIi7f1KpXo6ZlYwKziM4q6IjVBxig=",1542881938,["github.com/cznic/lex","github.com/cznic/lexer"]]
+}

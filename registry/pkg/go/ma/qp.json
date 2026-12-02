@@ -1,0 +1,3 @@
+{
+  "github.com/marten-seemann/qpack": ["v0.6.0","gomod:github.com/marten-seemann/qpack@v0.6.0","sha256-VghrsN+IvoRHODYxpRIJhYncbV2oP6UOqbww84z26rY=",1763345048,["github.com/quic-go/qpack","golang.org/x/net"]]
+}

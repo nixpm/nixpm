@@ -1,0 +1,3 @@
+{
+  "ico": ["0.6.0","crate:ico@0.6.0","sha256-zN4I1mOgioVqZGuT0PrQDmgs8wRMRvyrzVfxjlJxQs0=",1791659320,["byteorder","png"],{"build":false,"desc":"A library for encoding/decoding ICO image files","license":"MIT"}]
+}

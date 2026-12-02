@@ -1,0 +1,4 @@
+{
+  "deflate": ["1.0.0","crate:deflate@1.0.0","sha256-hcfJmsQVPpWz+Y9XN0LzaQO6FbafL3Da1rQK7bcO5lo=",1636563747,["adler32"],{"desc":"A DEFLATE, zlib and gzip encoder written in Rust.","edition":"2018","license":"MIT/Apache-2.0"}],
+  "deflate64": ["0.1.12","crate:deflate64@0.1.12","sha256-gFCYKo7hpyvxXOqtht5nVOAg5Q+iEUeLKCNtKQWtLSI=",1774237343,[],{"build":false,"desc":"Deflate64 implementation based on .NET's implementation","features":["default"],"license":"MIT"}]
+}

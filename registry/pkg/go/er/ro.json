@@ -1,3 +1,4 @@
 {
-  "cosmossdk.io/errors": ["v1.1.0","gomod:cosmossdk.io/errors@v1.1.0","sha256-6Oin0wfO5SnVSIzF3GBRBzAKvmnbSr2SYhGLxIa64PA=",1770996676,["github.com/pkg/errors","google.golang.org/grpc"]]
+  "cosmossdk.io/errors": ["v1.1.0","gomod:cosmossdk.io/errors@v1.1.0","sha256-6Oin0wfO5SnVSIzF3GBRBzAKvmnbSr2SYhGLxIa64PA=",1770996676,["github.com/pkg/errors","google.golang.org/grpc"]],
+  "emperror.dev/errors": ["v0.8.1","gomod:emperror.dev/errors@v0.8.1","sha256-p0OikwdoeGy791q9C5pfJJrdsN7VA6pad4G/MmaA/kk=",1645622172,["github.com/pkg/errors","go.uber.org/multierr"]]
 }

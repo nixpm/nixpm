@@ -1,3 +1,5 @@
 {
-  "supports-color": ["3.0.2","crate:supports-color@3.0.2","sha256-CgJekAz75oyRZ+1p/h3od3LaKWvfRHI7s/Rbebp0vi4=",1732611902,["is_ci"],{"build":false,"desc":"Detects whether a terminal supports color, and gives details about that support.","edition":"2018","license":"Apache-2.0"}]
+  "supports-color": ["3.0.2","crate:supports-color@3.0.2","sha256-CgJekAz75oyRZ+1p/h3od3LaKWvfRHI7s/Rbebp0vi4=",1732611902,["is_ci"],{"build":false,"desc":"Detects whether a terminal supports color, and gives details about that support.","edition":"2018","license":"Apache-2.0"}],
+  "supports-hyperlinks": ["3.2.0","crate:supports-hyperlinks@3.2.0","sha256-Y8eOk74sMn72XdwyAs23WZCsnzUJ1hASPZO6ZQBfARE=",1765942743,[],{"build":false,"desc":"Detects whether a terminal supports rendering hyperlinks.","license":"Apache-2.0"}],
+  "supports-unicode": ["3.0.0","crate:supports-unicode@3.0.0","sha256-V/DtMawWVxntINBEi+nvpsc5GH7VP7/EDTGfqXwDpjo=",1707015637,[],{"desc":"Detects whether a terminal supports unicode.","edition":"2018","license":"Apache-2.0"}]
 }

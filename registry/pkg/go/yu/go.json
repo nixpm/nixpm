@@ -1,5 +1,8 @@
 {
   "github.com/yudai/golcs": ["v0.0.0-20170316035057-ecda9a501e82","gomod:github.com/yudai/golcs@v0.0.0-20170316035057-ecda9a501e82","sha256-bObphzA1sReXjAr1ThWsl0zsHptqYzRRZScZw1ETL6I=",1489636257],
   "github.com/yuin/goldmark": ["v1.8.7","gomod:github.com/yuin/goldmark@v1.8.7","sha256-6Jf6XsIQYEcfGC8EpmrycdvnWAyGqTnnhYOjpJd85pM=",1793336009],
+  "github.com/yuin/goldmark-emoji": ["v1.0.6","gomod:github.com/yuin/goldmark-emoji@v1.0.6","sha256-3ux8FeFeZEheDE5eSvNSWVkI9ppGB2Q/NfP/HH0sKKM=",1745046875,["github.com/yuin/goldmark"]],
+  "github.com/yuin/goldmark-highlighting/v2": ["v2.0.0-20230729083705-37449abec8cc","gomod:github.com/yuin/goldmark-highlighting/v2@v2.0.0-20230729083705-37449abec8cc","sha256-IAfaaagoOhJmWOdmRUwDZ/c4SB2cqINg7pc1QXg4wiI=",1690619825,["github.com/alecthomas/chroma/v2","github.com/yuin/goldmark"]],
+  "github.com/yuin/goldmark-meta": ["v1.1.0","gomod:github.com/yuin/goldmark-meta@v1.1.0","sha256-kpsU6qZYYENWNWpqTtL6AEm7+nHxmrDK4Cyuc/DD54A=",1644662553,["github.com/yuin/goldmark","gopkg.in/yaml.v2"]],
   "github.com/yuin/gopher-lua": ["v1.1.2","gomod:github.com/yuin/gopher-lua@v1.1.2","sha256-wC/Hwxd4XWejLoIg5GTGiOxNxcn0Hhqg2OqrHeymLMI=",1775004482]
 }

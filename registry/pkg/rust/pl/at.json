@@ -1,0 +1,3 @@
+{
+  "platforms": ["4.4.0","crate:platforms@4.4.0","sha256-BP5QabyoO2eq3pXbO9ie2TOZRYmVhMNrazutCSrISuI=",1795183072,[],{"build":false,"desc":"Rust platform registry with information about valid Rust platforms (target triple, target_arch, target_os) sourced from the Rust compiler.","edition":"2018","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
+}

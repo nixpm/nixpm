@@ -1,0 +1,3 @@
+{
+  "github.com/bsm/redislock": ["v0.10.0","gomod:github.com/bsm/redislock@v0.10.0","sha256-l4gBseMZMAYe1gvDFGXFK2OJNpD1bBZ99u1yj3ZGhfY=",1779122364,["github.com/redis/go-redis/v9"]]
+}

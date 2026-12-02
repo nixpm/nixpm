@@ -1,3 +1,4 @@
 {
+  "github.com/go-fed/httpsig": ["v1.1.0","gomod:github.com/go-fed/httpsig@v1.1.0","sha256-Q2sBCFrQpdESBH+qGCZea8RqnvSylUBzSlgMvKTZWEo=",1594467072,["golang.org/x/crypto"]],
   "github.com/gobwas/httphead": ["v0.1.0","gomod:github.com/gobwas/httphead@v0.1.0","sha256-NyBHiksVJ7wJOhzJsM4+sLHvNpzS+gwlue9oOQaqqd0=",1607423104]
 }

@@ -1,4 +1,5 @@
 {
+  "github.com/minio/minio-go/v6": ["v6.0.57","gomod:github.com/minio/minio-go/v6@v6.0.57","sha256-2ktk3YApaHq8Kx3VTvWhz4VZs1a0yTHMhvuAAVYvgRQ=",1591744675,["github.com/json-iterator/go","github.com/minio/md5-simd","github.com/minio/sha256-simd","github.com/mitchellh/go-homedir","golang.org/x/crypto","golang.org/x/net","gopkg.in/ini.v1"]],
   "github.com/minio/minio-go/v7": ["v7.4.1","gomod:github.com/minio/minio-go/v7@v7.4.1","sha256-MHT6/9W2/5B3LINaJQXD1dKMsCDmdVsKMoRdvQW4PbQ=",1791848874,["github.com/cespare/xxhash/v2","github.com/dustin/go-humanize","github.com/google/uuid","github.com/klauspost/compress","github.com/klauspost/crc32","github.com/minio/crc64nvme","github.com/minio/md5-simd","github.com/rs/xid","github.com/tinylib/msgp","github.com/zeebo/xxh3","go.yaml.in/yaml/v3","golang.org/x/crypto","golang.org/x/net","gopkg.in/ini.v1"]],
   "github.com/minio/minlz": ["v1.2.3","gomod:github.com/minio/minlz@v1.2.3","sha256-baCeeux6I/vp1usMNEtB2fDkWeWtGlzFuhooAwaxYgI=",1792409692,["github.com/klauspost/compress"]]
 }

@@ -1,9 +1,11 @@
 {
+  "github.com/go-chi/render": ["v1.0.3","gomod:github.com/go-chi/render@v1.0.3","sha256-9Bw9CcBH7M7ZqkHsF6B9TyfoB+pv+wqRmpFUJQ63f8g=",1678721849,["github.com/ajg/form"]],
   "github.com/go-redis/redis": ["v6.15.9+incompatible","gomod:github.com/go-redis/redis@v6.15.9+incompatible","sha256-vYnOXOXxZOpRMpzLmtB9QzheDlOyZrZ0lOBCE2ydnE0=",1596783151],
   "github.com/go-redis/redis/v7": ["v7.4.1","gomod:github.com/go-redis/redis/v7@v7.4.1","sha256-akCoidI14vhUmAvuASUjxLi0Emf+KUz01r5nV1ha5es=",1626421277],
   "github.com/go-redis/redis/v8": ["v8.11.5","gomod:github.com/go-redis/redis/v8@v8.11.5","sha256-ks5WaalLcU9+4pAxU8yPa1E3JtioQ7c9TXo+rKjJOyw=",1647523669,["github.com/cespare/xxhash/v2","github.com/dgryski/go-rendezvous"]],
   "github.com/go-redsync/redsync": ["v1.4.2","gomod:github.com/go-redsync/redsync@v1.4.2","sha256-gRcBLl0EKysVqh7zQ1vTQAG/HjZaQxp15Z6Yy13XVFI=",1571154315,["github.com/gomodule/redigo","github.com/hashicorp/go-multierror"]],
   "github.com/go-redsync/redsync/v4": ["v4.18.1","gomod:github.com/go-redsync/redsync/v4@v4.18.1","sha256-9ViDGuqfWe6ptsfskMaGU0X9viPTSEpBn7Ie30VoBZM=",1792913280,["github.com/go-redis/redis","github.com/go-redis/redis/v7","github.com/go-redis/redis/v8","github.com/gomodule/redigo","github.com/redis/go-redis/v9","github.com/redis/rueidis","github.com/redis/rueidis/rueidiscompat","github.com/valkey-io/valkey-go/valkeycompat"]],
+  "github.com/go-restruct/restruct": ["v1.2.0-alpha","gomod:github.com/go-restruct/restruct@v1.2.0-alpha","sha256-+iouLEcpSUeMfqdM74B0UqIbjyujlxLuRDNglibqLDU=",1577461903,["github.com/pkg/errors"]],
   "github.com/go-resty/resty/v2": ["v2.17.2","gomod:github.com/go-resty/resty/v2@v2.17.2","sha256-gYb+3iHwhfsFUwaYpYkftutc63GaPcOS/nk9m2KBHXA=",1771108421,["golang.org/x/net"]],
   "github.com/golangci/revgrep": ["v0.8.0","gomod:github.com/golangci/revgrep@v0.8.0","sha256-JuguvK70IQhJ99+slmhUj9loIas7CYVyQuzMRyMIQik=",1738299401],
   "github.com/gomodule/redigo": ["v1.9.3","gomod:github.com/gomodule/redigo@v1.9.3","sha256-//Zfn0YmChUAjgknKl9FCVWE8cbbSY5/o41c1SnDPDQ=",1759944483],

@@ -1,0 +1,3 @@
+{
+  "google.golang.org/genproto/googleapis/api": ["v0.0.0-20260511170946-3700d4141b60","gomod:google.golang.org/genproto/googleapis/api@v0.0.0-20260511170946-3700d4141b60","sha256-WK26iViEJ/gmXMM1SzZggecGFEWh2LmRv6+cWKaQgpA=",1778519386,["google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/mdlayher/genetlink": ["v1.4.0","gomod:github.com/mdlayher/genetlink@v1.4.0","sha256-VOnKNn3Q0LvVtH32zwzD9bS2RXG9zYNqrrE2sjuwuhQ=",1774983957,["github.com/mdlayher/netlink","golang.org/x/net","golang.org/x/sys"]]
+}

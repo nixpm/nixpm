@@ -1,0 +1,4 @@
+{
+  "buf.build/go/bufplugin": ["v0.11.1","gomod:buf.build/go/bufplugin@v0.11.1","sha256-RMOILvgJYoAiwrul3j1hiFIqU5bm10uQej5CpY+4hzI=",1791293059,["buf.build/gen/go/bufbuild/bufplugin/protocolbuffers/go","buf.build/go/protovalidate","buf.build/go/spdx","github.com/bufbuild/protocompile","github.com/stretchr/testify","google.golang.org/protobuf","pluginrpc.com/pluginrpc"]],
+  "buf.build/go/bufprivateusage": ["v0.1.0","gomod:buf.build/go/bufprivateusage@v0.1.0","sha256-lOZsY43bRmZriI/icsZTM6rH/ZinRfqCUYx5g8HFmhg=",1760404790]
+}

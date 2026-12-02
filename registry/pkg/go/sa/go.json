@@ -1,5 +1,10 @@
 {
+  "github.com/sabhiram/go-gitignore": ["v0.0.0-20210923224102-525f6e181f06","gomod:github.com/sabhiram/go-gitignore@v0.0.0-20210923224102-525f6e181f06","sha256-Gj4IPt+FaGnv0RTHMJo0vVo86ZAO4sHqfJ3FSIeKZxU=",1632436862],
+  "github.com/sacloud/go-http": ["v0.1.10","gomod:github.com/sacloud/go-http@v0.1.10","sha256-HuXkf4MFvwF+zuwHwP8oSMAbd/SRZ1cQxlQOlEpypA8=",1785737820,["github.com/hashicorp/go-retryablehttp","go.uber.org/ratelimit"]],
   "github.com/samuel/go-zookeeper": ["v0.0.0-20201211165307-7117e9ea2414","gomod:github.com/samuel/go-zookeeper@v0.0.0-20201211165307-7117e9ea2414","sha256-GLnnk0RiSppBaNt5qeJTLqwqEuvrEPIwQq3OdAgLUmM=",1607705587],
+  "github.com/sasha-s/go-deadlock": ["v0.3.9","gomod:github.com/sasha-s/go-deadlock@v0.3.9","sha256-wGBm2YQpl1LffT7jkmEV1Ahv8pXGTgD3iKWz2i1pcr0=",1773860020,["github.com/petermattis/goid"]],
+  "github.com/sashabaranov/go-openai": ["v1.44.0","gomod:github.com/sashabaranov/go-openai@v1.44.0","sha256-wJHg9tw7eewxJesgRRqW59RhwLiaJvbz7Qv5fQKbsRE=",1795471392],
+  "github.com/sassoftware/go-rpmutils": ["v0.4.0","gomod:github.com/sassoftware/go-rpmutils@v0.4.0","sha256-1ar+fUeWKdVy39h8Zp60ngqf2mA7NI5dHO8QYfUJ/Vc=",1715096295,["github.com/ProtonMail/go-crypto","github.com/klauspost/compress","github.com/ulikunitz/xz","github.com/xi2/xz","golang.org/x/sys"]],
   "github.com/satori/go.uuid": ["v1.2.0","gomod:github.com/satori/go.uuid@v1.2.0","sha256-FInAWSYJJnpv06lXSF8+iJk2LkitXvKp9tYUDlscKLE=",1514993034],
   "github.com/savsgio/gotils": ["v0.0.0-20250924091648-bce9a52d7761","gomod:github.com/savsgio/gotils@v0.0.0-20250924091648-bce9a52d7761","sha256-sC5jCS3KDDSAIftgbW+/v2mWpmHgY1PnCDYG/9vTlRA=",1758705408,["github.com/google/uuid","github.com/oklog/ulid/v2","github.com/valyala/bytebufferpool"]]
 }

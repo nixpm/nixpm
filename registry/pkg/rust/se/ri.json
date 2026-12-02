@@ -1,4 +1,6 @@
 {
+  "serial2": ["0.2.39","crate:serial2@0.2.39","sha256-VZGANJB6Vtf1ZhRny5ep9hOISSaJNB2Hu+bizjk9lYw=",1793046246,["cfg-if","libc"],{"build":false,"desc":"Cross platform serial ports","license":"BSD-2-Clause OR Apache-2.0"}],
   "serial_test": ["4.0.1","crate:serial_test@4.0.1","sha256-UKjP7UQgVOeMZd7s4Lgdhth7aapdANqCCbnxvpmRQNY=",1785011276,["futures-executor","futures-util","log","once_cell",["parking_lot@0.12","parking_lot"],"serial_test_derive"],{"build":false,"desc":"Allows for the creation of serialised Rust tests","edition":"2018","features":["async","default","logging"],"license":"MIT"}],
-  "serial_test_derive": ["4.0.1","crate:serial_test_derive@4.0.1","sha256-M1kYLn2zIq4nrg8yO2HbPKDrcpnjNR3D7IgyjL1dbyI=",1785011251,["proc-macro2","quote","syn"],{"build":false,"desc":"Helper crate for serial_test","edition":"2018","features":["default"],"license":"MIT","type":"proc-macro"}]
+  "serial_test_derive": ["4.0.1","crate:serial_test_derive@4.0.1","sha256-M1kYLn2zIq4nrg8yO2HbPKDrcpnjNR3D7IgyjL1dbyI=",1785011251,["proc-macro2","quote","syn"],{"build":false,"desc":"Helper crate for serial_test","edition":"2018","features":["default"],"license":"MIT","type":"proc-macro"}],
+  "serialize-to-javascript-impl": ["0.1.2","crate:serialize-to-javascript-impl@0.1.2","sha256-eT+oJC5XIH9Kqc01ub1ajfkTEQoUqYGJ6Re2X5UFX/U=",1722760574,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Implementation detail of `serialize-to-javascript`","license":"MIT OR Apache-2.0","type":"proc-macro"}]
 }

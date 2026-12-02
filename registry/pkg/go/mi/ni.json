@@ -1,0 +1,3 @@
+{
+  "aead.dev/minisign": ["v0.3.0","gomod:aead.dev/minisign@v0.3.0","sha256-Fmaf1iTn+mNg6A/5BenydS3w65WPMWx7i/6EilkM1pY=",1716114484,["golang.org/x/crypto"]]
+}

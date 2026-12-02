@@ -1,3 +1,4 @@
 {
-  "fluent-uri": ["0.4.1","crate:fluent-uri@0.4.1","sha256-97TvplMQ5DCEkb8kdtKWLhz0hh9WdaIP/3aBXe3Gtwc=",1762275320,["borrow-or-share","ref-cast"],{"build":false,"desc":"A generic URI/IRI handling library compliant with RFC 3986/3987.","features":["alloc","default","impl-error","std"],"license":"MIT"}]
+  "fluent-uri": ["0.4.1","crate:fluent-uri@0.4.1","sha256-97TvplMQ5DCEkb8kdtKWLhz0hh9WdaIP/3aBXe3Gtwc=",1762275320,["borrow-or-share","ref-cast"],{"build":false,"desc":"A generic URI/IRI handling library compliant with RFC 3986/3987.","features":["alloc","default","impl-error","std"],"license":"MIT"}],
+  "fluent-uri@0.1": ["0.1.4","crate:fluent-uri@0.1.4","sha256-W759LMCUV7RK3JkZOvbp3W1i8dnBdPcdg0s29dl0/kA=",1678536250,[["bitflags@1","bitflags"]],{"desc":"A generic URI parser that strictly adheres to IETF RFC 3986.","features":["default","std"],"license":"MIT"}]
 }

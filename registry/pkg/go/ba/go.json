@@ -1,3 +1,4 @@
 {
+  "github.com/bartekn/go-bip39": ["v0.0.0-20171116152956-a05967ea095d","gomod:github.com/bartekn/go-bip39@v0.0.0-20171116152956-a05967ea095d","sha256-pTQornpr9/lbE7uM5PXZrCqzB/GcjcSlFR/OfViGkRE=",1510846196,["golang.org/x/crypto"]],
   "github.com/basgys/goxml2json": ["v1.1.0","gomod:github.com/basgys/goxml2json@v1.1.0","sha256-5F3c12KtG0uWaU4bVgWkHnRYbAg3/MI+IYVe/t9aZy4=",1499874224,["golang.org/x/net"]]
 }

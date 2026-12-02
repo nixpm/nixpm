@@ -1,0 +1,3 @@
+{
+  "github.com/tailscale/tscert": ["v0.0.0-20251216020129-aea342f6d747","gomod:github.com/tailscale/tscert@v0.0.0-20251216020129-aea342f6d747","sha256-V68DmnZIiN8mard8EtznIdAdCGXDqjoJ/76f23Mghlc=",1765850489,["github.com/mitchellh/go-ps","golang.org/x/sys"]]
+}

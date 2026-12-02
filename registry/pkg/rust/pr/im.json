@@ -1,0 +1,3 @@
+{
+  "primal-check": ["0.3.4","crate:primal-check@0.3.4","sha256-4vMsbMH7aSNYYM/MB34HLUfPXQTW01WLdC45odoU81w=",1717801211,["num-integer"],{"desc":"Fast standalone primality testing.","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

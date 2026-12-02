@@ -1,3 +1,7 @@
 {
-  "fastrand": ["2.5.0","crate:fastrand@2.5.0","sha256-TOaQQYT0SoQ0wrE3nY7TrErEYMI0+niuD59ivfUNozc=",1784464853,[],{"build":false,"desc":"A simple and fast random number generator","edition":"2018","features":["alloc","default","std"],"license":"Apache-2.0 OR MIT"}]
+  "fast-float2": ["0.2.4","crate:fast-float2@0.2.4","sha256-4GNkFWcREpQ0onpyr6CxQ/K6V2CKL2Bx0wV3C+/xhp0=",1786674624,[],{"build":false,"desc":"Fast floating-point number parser.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "fast_chemail": ["0.9.6","crate:fast_chemail@0.9.6","sha256-M05C1sOwM60RGBmY2V7DBLL5je3sjQCTYXM+g47TE30=",1550232160,["ascii_utils"],{"desc":"Check email address","edition":"2015","license":"MPL-2.0"}],
+  "faster-hex": ["2.1.0","crate:faster-hex@2.1.0","sha256-PeiSKmZoVD8nRps9kkDoPo/D55FuC+gGaWMvUVenTvg=",1795768523,["serde"],{"build":false,"desc":"Fast, checked hex encoding and decoding with SIMD and no_std support.","edition":"2018","features":["alloc","default","serde","std"],"license":"MIT"}],
+  "fastrand": ["2.5.0","crate:fastrand@2.5.0","sha256-TOaQQYT0SoQ0wrE3nY7TrErEYMI0+niuD59ivfUNozc=",1784464853,[],{"build":false,"desc":"A simple and fast random number generator","edition":"2018","features":["alloc","default","std"],"license":"Apache-2.0 OR MIT"}],
+  "fastrand@1": ["1.9.0","crate:fastrand@1.9.0","sha256-NKPfy+7B+HsuA0nflubS5wlr5aWItn1LNA4GeC8IKsI=",1676343913,[],{"desc":"A simple and fast random number generator","edition":"2018","license":"Apache-2.0 OR MIT"}]
 }

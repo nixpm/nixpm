@@ -1,3 +1,4 @@
 {
-  "github.com/niemeyer/pretty": ["v0.0.0-20200227124842-a10e7caefd8e","gomod:github.com/niemeyer/pretty@v0.0.0-20200227124842-a10e7caefd8e","sha256-iX4BlPGsqeDY6bqLOI0MRVXULSIVAHorxDk7mUAlfmA=",1582807722,["github.com/kr/text"]]
+  "github.com/niemeyer/pretty": ["v0.0.0-20200227124842-a10e7caefd8e","gomod:github.com/niemeyer/pretty@v0.0.0-20200227124842-a10e7caefd8e","sha256-iX4BlPGsqeDY6bqLOI0MRVXULSIVAHorxDk7mUAlfmA=",1582807722,["github.com/kr/text"]],
+  "github.com/nishanths/predeclared": ["v0.3.1","gomod:github.com/nishanths/predeclared@v0.3.1","sha256-hU5uIZjUmlW60oxIdTFgMtrKucVAXmtDCj5/iDGI3vY=",1791740215,["golang.org/x/tools"]]
 }

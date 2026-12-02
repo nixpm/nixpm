@@ -1,0 +1,3 @@
+{
+  "topological-sort": ["0.3.1","crate:topological-sort@0.3.1","sha256-TrR5jcONM3hL3A6J/5+bg0jlE7RaB8F0GmZAFYnwYO4=",1786091946,[],{"build":false,"desc":"Performs topological sorting.","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

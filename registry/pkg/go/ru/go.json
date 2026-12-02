@@ -1,3 +1,4 @@
 {
-  "github.com/russellhaering/goxmldsig": ["v1.6.1","gomod:github.com/russellhaering/goxmldsig@v1.6.1","sha256-62BUNa6EzGJ0EGV6jIyAwP6YR8vZ01d6Tf0TEF5SOF8=",1785869655,["github.com/beevik/etree","github.com/jonboulle/clockwork"]]
+  "github.com/russellhaering/goxmldsig": ["v1.6.1","gomod:github.com/russellhaering/goxmldsig@v1.6.1","sha256-62BUNa6EzGJ0EGV6jIyAwP6YR8vZ01d6Tf0TEF5SOF8=",1785869655,["github.com/beevik/etree","github.com/jonboulle/clockwork"]],
+  "github.com/ruudk/golang-pdf417": ["v0.0.0-20201230142125-a7e3863a1245","gomod:github.com/ruudk/golang-pdf417@v0.0.0-20201230142125-a7e3863a1245","sha256-bkyiwvPBWL2zQ/emm6SSOKkLeKhVcnjgpILSYGLgQaM=",1609338085,["github.com/boombuler/barcode"]]
 }

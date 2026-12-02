@@ -1,0 +1,3 @@
+{
+  "github.com/getsentry/raven-go": ["v0.2.0","gomod:github.com/getsentry/raven-go@v0.2.0","sha256-gsRpFW4d8W0cMPxa7/ufkWoynFH7gLtjz/EOY/GQTws=",1543443066,["github.com/certifi/gocertifi","github.com/pkg/errors"]]
+}

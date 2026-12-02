@@ -1,0 +1,3 @@
+{
+  "android-properties": ["0.2.2","crate:android-properties@0.2.2","sha256-/ZYUJKHyF04Sp+es0A+2ahthuTR1pYXGhza2AT4SMC0=",1610397442,[],{"desc":"Rust-based Android properties wrapper","edition":"2018","license":"MIT"}]
+}

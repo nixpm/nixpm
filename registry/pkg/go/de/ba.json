@@ -1,0 +1,3 @@
+{
+  "github.com/decred/base58": ["v1.0.6","gomod:github.com/decred/base58@v1.0.6","sha256-JCdvaPRnETMfJmXuYG7Gx5o8ZTOcHpvGtgiLyf8nqwc=",1757529108,["github.com/decred/dcrd/crypto/blake256"]]
+}

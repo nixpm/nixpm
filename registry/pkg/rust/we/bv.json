@@ -1,0 +1,3 @@
+{
+  "webview2-com-macros": ["0.8.1","crate:webview2-com-macros@0.8.1","sha256-tNylKZzKzmNPM9nM7CMRlsB9ui79a4YioSbZophgyco=",1767815425,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Macros which generate callback implementations for WebView2 COM APIs","license":"MIT","type":"proc-macro"}]
+}

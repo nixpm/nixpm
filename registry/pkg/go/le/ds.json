@@ -1,0 +1,4 @@
+{
+  "github.com/lestrrat-go/dsig": ["v1.4.0","gomod:github.com/lestrrat-go/dsig@v1.4.0","sha256-D2fvHulMQWOvOY4EgjwEwJodDAnR80JQDvohWSndhVo=",1787191909],
+  "github.com/lestrrat-go/dsig-secp256k1": ["v1.0.0","gomod:github.com/lestrrat-go/dsig-secp256k1@v1.0.0","sha256-aRzZLy4OXER1rUjidJ7VGSpepgjK6hXpsG+A217tB7A=",1755516477,["github.com/decred/dcrd/dcrec/secp256k1/v4","github.com/lestrrat-go/dsig"]]
+}

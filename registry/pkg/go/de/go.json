@@ -1,3 +1,5 @@
 {
-  "github.com/deckarep/golang-set": ["v1.8.0","gomod:github.com/deckarep/golang-set@v1.8.0","sha256-I9Y3upllUP+0PN8VN2BVVnY7l7fY3A0y9B0UarlN8Xk=",1639687785]
+  "github.com/deckarep/golang-set": ["v1.8.0","gomod:github.com/deckarep/golang-set@v1.8.0","sha256-I9Y3upllUP+0PN8VN2BVVnY7l7fY3A0y9B0UarlN8Xk=",1639687785],
+  "github.com/denis-tingaikin/go-header": ["v0.5.0","gomod:github.com/denis-tingaikin/go-header@v0.5.0","sha256-PeLoBPwHaAhZGId/P6VJvUbDhhD2Ru4/fJxWPVn4es8=",1708877671,["gopkg.in/yaml.v3"]],
+  "github.com/denis-tingajkin/go-header": ["v0.5.0","gomod:github.com/denis-tingajkin/go-header@v0.5.0","sha256-jkr46OOwVhy/hweTrdYrYxZmsJrMTOz5Ox2w4U5Qw+8=",1708877671,["gopkg.in/yaml.v3"]]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/fjl/gencodec": ["v0.1.2","gomod:github.com/fjl/gencodec@v0.1.2","sha256-Pta6jeflSnCZG37cwga+2Mx5O2DvO+kkcwQ12nO39ug=",1779201235,["github.com/garslo/gogen","golang.org/x/tools"]]
+}

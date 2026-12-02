@@ -1,4 +1,5 @@
 {
   "valuable": ["0.1.1","crate:valuable@0.1.1","sha256-fPuJ70knah8SaWw6smnK953QawKg6fj+iH+8l17mh0g=",1737074794,[],{"desc":"Object-safe value inspection, used to pass un-typed structured data across trait-object boundaries.","features":["alloc","default","std"],"license":"MIT"}],
-  "value-bag": ["1.14.1","crate:value-bag@1.14.1","sha256-rh4C1fEWphxAW6c6zO0dK5cioXgPWXNIh8JZja+ipoU=",1788300499,[],{"build":false,"desc":"Anonymous structured values","license":"Apache-2.0 OR MIT"}]
+  "value-bag": ["1.14.1","crate:value-bag@1.14.1","sha256-rh4C1fEWphxAW6c6zO0dK5cioXgPWXNIh8JZja+ipoU=",1788300499,[],{"build":false,"desc":"Anonymous structured values","license":"Apache-2.0 OR MIT"}],
+  "value-bag-serde1": ["1.14.1","crate:value-bag-serde1@1.14.1","sha256-27uynKTvqZqkPSZhdGtby185vvKhUvy3PyY+vdqVCmk=",1788300479,["erased-serde","serde_core","serde_fmt"],{"build":false,"desc":"Implementation detail for value-bag","license":"Apache-2.0 OR MIT"}]
 }

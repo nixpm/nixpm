@@ -1,3 +1,4 @@
 {
-  "inout": ["0.2.6","crate:inout@0.2.6","sha256-HPaelEqB2HrigQWs+QBJZvNat/PZ5nICd7n14+uZ3zI=",1794049040,["hybrid-array"],{"build":false,"desc":"Custom reference types for code generic over in-place and buffer-to-buffer modes of operation.","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "inout": ["0.2.6","crate:inout@0.2.6","sha256-HPaelEqB2HrigQWs+QBJZvNat/PZ5nICd7n14+uZ3zI=",1794049040,["hybrid-array"],{"build":false,"desc":"Custom reference types for code generic over in-place and buffer-to-buffer modes of operation.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "inout@0.1": ["0.1.4","crate:inout@0.1.4","sha256-BI9D5LZgsRByVUW3OchJ05oZIn/JliLSP9h6jn4kKtg=",1740130209,[["generic-array@0.14","generic_array"]],{"build":false,"desc":"Custom reference types for code generic over in-place and buffer-to-buffer modes of operation.","license":"MIT OR Apache-2.0"}]
 }

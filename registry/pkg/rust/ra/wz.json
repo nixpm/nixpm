@@ -1,0 +1,3 @@
+{
+  "rawzip": ["0.5.3","crate:rawzip@0.5.3","sha256-FFZ1HRhPjG4lv0FJWejnI3PWrD+L1EUKowopuavxnQM=",1795288417,[],{"build":false,"desc":"A Zip archive reader and writer","edition":"2024","features":["alloc","default","std"],"license":"MIT"}]
+}

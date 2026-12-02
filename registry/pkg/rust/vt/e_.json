@@ -1,3 +1,5 @@
 {
-  "vte": ["0.15.0","crate:vte@0.15.0","sha256-iqgrvvtKeyQWjPo2IMEm5yfvK/+Li5+YFQBir80tQXc=",1738513390,["arrayvec","memchr"],{"build":false,"desc":"Parser for implementing terminal emulators","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
+  "vte": ["0.15.0","crate:vte@0.15.0","sha256-iqgrvvtKeyQWjPo2IMEm5yfvK/+Li5+YFQBir80tQXc=",1738513390,["arrayvec","memchr"],{"build":false,"desc":"Parser for implementing terminal emulators","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "vte@0.14": ["0.14.1","crate:vte@0.14.1","sha256-EEub5xWCBWUtlWbobS47Khwqe9DuphGLLC0mk2Ct+r8=",1736718616,["arrayvec","memchr"],{"build":false,"desc":"Parser for implementing terminal emulators","features":["arrayvec","default","no_std"],"license":"Apache-2.0 OR MIT"}],
+  "vte_generate_state_changes": ["0.2.0","crate:vte_generate_state_changes@0.2.0","sha256-iufCsuVGysi9DfRbrxJTgjL5Azis1iCno4FvA0anPq0=",1736407355,["proc-macro2","quote"],{"build":false,"desc":"Proc macro for generating VTE state changes","edition":"2018","license":"Apache-2.0 OR MIT","type":"proc-macro"}]
 }

@@ -1,3 +1,4 @@
 {
-  "gopkg.in/tomb.v1": ["v1.0.0-20141024135613-dd632973f1e7","gomod:gopkg.in/tomb.v1@v1.0.0-20141024135613-dd632973f1e7","sha256-b0gAacNGsjAU9Kim49ob7UDHYvw3VEPD8LHnfC2bxXI=",1414158973]
+  "gopkg.in/tomb.v1": ["v1.0.0-20141024135613-dd632973f1e7","gomod:gopkg.in/tomb.v1@v1.0.0-20141024135613-dd632973f1e7","sha256-b0gAacNGsjAU9Kim49ob7UDHYvw3VEPD8LHnfC2bxXI=",1414158973],
+  "gopkg.in/tomb.v2": ["v2.0.0-20161208151619-d5d1b5820637","gomod:gopkg.in/tomb.v2@v2.0.0-20161208151619-d5d1b5820637","sha256-+ILKcWaJ57LrlwKcQQYTtjDfkh7ciik02hnEDRDa8zE=",1481210179,["golang.org/x/net"]]
 }

@@ -1,0 +1,3 @@
+{
+  "as-raw-xcb-connection": ["1.0.1","crate:as-raw-xcb-connection@1.0.1","sha256-HD9CAWtqBgDAsxbLIR6qlLf3sifVpEjicG0uslXhkG4=",1702828038,[],{"desc":"Trait to facilitate interoperatibility with libxcb C API","features":["alloc","default"],"license":"MIT OR Apache-2.0"}]
+}

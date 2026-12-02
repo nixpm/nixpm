@@ -1,3 +1,5 @@
 {
-  "github.com/lestrrat-go/httpcc": ["v1.0.1","gomod:github.com/lestrrat-go/httpcc@v1.0.1","sha256-Z+OFXQ3tRCWVNB5G3vqFwZMz0nokniUOnuF67Ki/BJc=",1648527661]
+  "github.com/lestrrat-go/httpcc": ["v1.0.1","gomod:github.com/lestrrat-go/httpcc@v1.0.1","sha256-Z+OFXQ3tRCWVNB5G3vqFwZMz0nokniUOnuF67Ki/BJc=",1648527661],
+  "github.com/lestrrat-go/httprc": ["v1.0.6","gomod:github.com/lestrrat-go/httprc@v1.0.6","sha256-ADuGUd4vVfmHbNRqcuWScgWKen9CX1/S6jSV5afzFrk=",1720818513,["github.com/lestrrat-go/httpcc","github.com/lestrrat-go/option"]],
+  "github.com/lestrrat-go/httprc/v3": ["v3.0.6","gomod:github.com/lestrrat-go/httprc/v3@v3.0.6","sha256-PI7NZnppu2T2HbUtPO5sl/7fOJpgrfzDhbf0E9yYtKk=",1780838529,["github.com/lestrrat-go/blackmagic","github.com/lestrrat-go/httpcc","github.com/lestrrat-go/option/v2"]]
 }

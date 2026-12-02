@@ -1,0 +1,3 @@
+{
+  "imara-diff": ["0.2.0","crate:imara-diff@0.2.0","sha256-amiNm8qpV6U8dWSLzipfTkBnGStHPsQ7WmGseqrdRj8=",1749925766,[["hashbrown@0.15","hashbrown"],"memchr"],{"build":false,"desc":"A high performance library for computing diffs.","features":["default","unified_diff"],"license":"Apache-2.0"}]
+}

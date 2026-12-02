@@ -1,0 +1,3 @@
+{
+  "clru": ["0.6.3","crate:clru@0.6.3","sha256-GK77ZCadBBK1CMMJ/VlFZKJAURO58RXg600UhRCK6iA=",1772449039,[["hashbrown@0.16","hashbrown"]],{"build":false,"desc":"An LRU cache implementation with constant time operations and weighted semantic","edition":"2024","license":"MIT"}]
+}

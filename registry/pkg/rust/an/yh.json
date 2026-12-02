@@ -1,3 +1,4 @@
 {
-  "anyhow": ["1.0.104","crate:anyhow@1.0.104","sha256-TeuEvx1w6kkozVeBlmhmG7E+QokvfUzmMzPI7+Y40sU=",1784408377,[],{"desc":"Flexible concrete Error type built on std::error::Error","features":["std"],"license":"MIT OR Apache-2.0"}]
+  "anyhow": ["1.0.104","crate:anyhow@1.0.104","sha256-TeuEvx1w6kkozVeBlmhmG7E+QokvfUzmMzPI7+Y40sU=",1784408377,[],{"desc":"Flexible concrete Error type built on std::error::Error","features":["std"],"license":"MIT OR Apache-2.0"}],
+  "anyhow@1": ["1.0.105","crate:anyhow@1.0.105","sha256-CMvjO+Df6qtElBMF8FSYSJLnxgGx1IEkvkJQ/D27J3E=",1795414881,[],{"desc":"Flexible concrete Error type built on std::error::Error","features":["default","std"],"license":"MIT OR Apache-2.0"}]
 }

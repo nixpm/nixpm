@@ -1,0 +1,3 @@
+{
+  "go.digitalxero.dev/rpm": ["v0.3.4","gomod:go.digitalxero.dev/rpm@v0.3.4","sha256-kJAG4ASa+fClSf53xultaLI9cDpobSHLcIudzGow7m0=",1791507932,["github.com/ProtonMail/go-crypto","github.com/klauspost/compress","github.com/ulikunitz/xz"]]
+}

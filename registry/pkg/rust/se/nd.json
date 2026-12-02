@@ -1,0 +1,3 @@
+{
+  "send_wrapper": ["0.6.0","crate:send_wrapper@0.6.0","sha256-1NZECsJqGjXSKs12KkOfGTlQab99VGYkwOtPfRSsR+I=",1654449003,[],{"desc":"This Rust library implements a wrapper type called SendWrapper which allows you to move around non-Send types between threads, as long as you access the contain","edition":"2018","license":"MIT/Apache-2.0"}]
+}

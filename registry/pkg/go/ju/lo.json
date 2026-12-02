@@ -1,0 +1,4 @@
+{
+  "github.com/juju/loggo": ["v1.0.0","gomod:github.com/juju/loggo@v1.0.0","sha256-RzNyznJZYfpD3nCxjkLch1h8WZhQHRk7eigxUVKVhCU=",1627498463,["github.com/juju/ansiterm"]],
+  "github.com/juju/loggo/v2": ["v2.2.0","gomod:github.com/juju/loggo/v2@v2.2.0","sha256-mZwUAnbPdY9u6eBNVI/JJHWcHJN/UydDaZUuCrAndo0=",1747900543,["github.com/juju/ansiterm"]]
+}

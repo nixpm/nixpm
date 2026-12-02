@@ -1,0 +1,3 @@
+{
+  "prefix-trie": ["0.10.2","crate:prefix-trie@0.10.2","sha256-iS+3uyGsYATuYxvgekZc5pGruVj0xB9zuVjMpNMxyiw=",1793774757,["array-const-fn-init","either","ipnet","num-traits","smallvec"],{"build":false,"desc":"Prefix trie (tree) datastructure (both a set and a map) that provides exact and longest-prefix matches.","features":["default","ipnet"],"license":"MIT OR Apache-2.0"}]
+}

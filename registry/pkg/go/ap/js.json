@@ -1,0 +1,4 @@
+{
+  "github.com/aperturerobotics/json-iterator-lite": ["v1.1.0","gomod:github.com/aperturerobotics/json-iterator-lite@v1.1.0","sha256-t25iDmN76aVboYrbKecye52X9uzINAVRgTb+k3lF7I4=",1777540515],
+  "github.com/appscode/jsonpatch": ["v1.0.1","gomod:github.com/appscode/jsonpatch@v1.0.1","sha256-7J56vJINd1I3XDl/JrIbkbYw/sXNQYuJVdh8hAWobo8=",1573986777]
+}

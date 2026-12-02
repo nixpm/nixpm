@@ -1,0 +1,4 @@
+{
+  "cap-primitives": ["4.0.3","crate:cap-primitives@4.0.3","sha256-ua+BIivt005MK5AYiUF5P5Z9+5wBbnfINzfX+aUxrrc=",1787238582,["ambient-authority","fs-set-times","io-extras","io-lifetimes","ipnet","maybe-owned","rustix","rustix-linux-procfs"],{"desc":"Capability-based primitives","license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}],
+  "cap-std": ["4.0.3","crate:cap-std@4.0.3","sha256-ReE36gKST5IFwxi8U4bktn7DcQVdP+0by4QxlEV4wBc=",1787238584,["cap-primitives","io-extras","io-lifetimes","rustix"],{"desc":"Capability-based version of the Rust standard library","features":["default"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}]
+}

@@ -1,9 +1,12 @@
 {
   "icu_locale_core": ["2.4.0","crate:icu_locale_core@2.4.0","sha256-YemCPjTNAK5URpf9NCnHXsguqYYmvr/LwTzF6SLJ5wo=",1792659114,["displaydoc","litemap","tinystr","writeable"],{"build":false,"desc":"API for managing Unicode Language and Locale Identifiers","edition":"2024","license":"Unicode-3.0"}],
+  "icu_locale_data": ["2.4.0","crate:icu_locale_data@2.4.0","sha256-MMoQgXDGfxp1H261cXU1UMwpUG8MA3dV7DKoZ3mPwSU=",1792659498,[],{"desc":"Data for the icu_locale crate","edition":"2024","license":"Unicode-3.0"}],
+  "icu_locale_fallback_data": ["2.4.0","crate:icu_locale_fallback_data@2.4.0","sha256-Ju0nD80u0y3va0Hd4XhKGNTJrY5yI3B5mRiXaLJNxWk=",1792659342,[],{"desc":"Data for the icu_locale_fallback crate","edition":"2024","license":"Unicode-3.0"}],
   "icu_locid": ["2.0.0","crate:icu_locid@2.0.0","sha256-RTWA9h7td1qOJ42duDevmcmir/tonEGWAMVjfHpZuxo=",1760485694,[],{"build":false,"desc":"Deprecated crate!","license":"Unicode-3.0"}],
   "icu_locid_transform": ["2.0.0","crate:icu_locid_transform@2.0.0","sha256-M1IEByDaAZXLK2o4P5BJOlhWx6zc/vkOb75Y1FF1LgY=",1760485719,[],{"build":false,"desc":"Deprecated crate!","license":"Unicode-3.0"}],
   "icu_locid_transform_data": ["1.5.1","crate:icu_locid_transform_data@1.5.1","sha256-V+7Q4k0DvvlhloG02ioG/FBcqTDduCrdzbDn1B9lHhg=",1743018480,[],{"desc":"Data for the icu_locid_transform crate","license":"Unicode-3.0"}],
   "icu_normalizer_data": ["2.4.0","crate:icu_normalizer_data@2.4.0","sha256-YfamJwGWOAOq1IjcpmtdkU4MLhqecVxb0KFMiRYVaT8=",1792659397,[],{"desc":"Data for the icu_normalizer crate","edition":"2024","license":"Unicode-3.0"}],
   "icu_properties_data": ["2.4.0","crate:icu_properties_data@2.4.0","sha256-rWXTwTtSwoeBBuTYTOY69AqAP2QzWf0rdQCPeZjAoNo=",1792659375,[],{"desc":"Data for the icu_properties crate","edition":"2024","license":"Unicode-3.0"}],
-  "icu_provider_macros": ["1.5.0","crate:icu_provider_macros@1.5.0","sha256-F4IdKU5JWbp5Bxaj/evclkFaYLOJv7kBKBjz1YlXBEc=",1716926359,["proc-macro2","quote",["syn@2","syn"]],{"desc":"Proc macros for ICU data providers","license":"Unicode-3.0","type":"proc-macro"}]
+  "icu_provider_macros": ["1.5.0","crate:icu_provider_macros@1.5.0","sha256-F4IdKU5JWbp5Bxaj/evclkFaYLOJv7kBKBjz1YlXBEc=",1716926359,["proc-macro2","quote",["syn@2","syn"]],{"desc":"Proc macros for ICU data providers","license":"Unicode-3.0","type":"proc-macro"}],
+  "icu_segmenter_data": ["2.4.0","crate:icu_segmenter_data@2.4.0","sha256-Exb5OJJGCIhjtzPU9c8MP9KuIt1THlMDsaGJLke1lWc=",1792659531,[],{"desc":"Data for the icu_segmenter crate","edition":"2024","license":"Unicode-3.0"}]
 }

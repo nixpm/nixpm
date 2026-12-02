@@ -1,0 +1,3 @@
+{
+  "netlink-packet-core": ["0.9.0","crate:netlink-packet-core@0.9.0","sha256-Fp27h9otdhwVMUeMAVXP1IlCV/GHBi3iSoyjlosDshA=",1787031572,[],{"build":false,"desc":"netlink packet types","license":"MIT"}]
+}

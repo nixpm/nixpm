@@ -1,0 +1,3 @@
+{
+  "inlinable_string": ["0.1.15","crate:inlinable_string@0.1.15","sha256-B7Xikb9UNxbPNsDHkoU1JHuuf7x/OBjOBY9WcpIj3os=",1641285975,[],{"desc":"The `inlinable_string` crate provides the `InlinableString` type -- an owned, grow-able UTF-8 string that stores small strings inline and avoids heap-allocation","edition":"2018","license":"Apache-2.0/MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "github.com/dgrijalva/jwt-go": ["v3.2.0+incompatible","gomod:github.com/dgrijalva/jwt-go@v3.2.0+incompatible","sha256-hpkXap3wNb/hatdhCodkMKwcNdOlH4JBStKUC8KdSBM=",1520550788]
+  "github.com/dgrijalva/jwt-go": ["v3.2.0+incompatible","gomod:github.com/dgrijalva/jwt-go@v3.2.0+incompatible","sha256-hpkXap3wNb/hatdhCodkMKwcNdOlH4JBStKUC8KdSBM=",1520550788],
+  "github.com/dgrijalva/jwt-go/v4": ["v4.0.0-preview1","gomod:github.com/dgrijalva/jwt-go/v4@v4.0.0-preview1","sha256-Mv9BXveIvWLje8tx+pPhglDrv891QLQXhWFZBiL3tps=",1578360125]
 }

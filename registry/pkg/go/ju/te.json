@@ -1,0 +1,3 @@
+{
+  "github.com/juju/testing": ["v1.2.1","gomod:github.com/juju/testing@v1.2.1","sha256-AM3yMuDol3rJ3URKg0N9YMvIYMvi5Kz8po+/s+FLCas=",1707377758,["github.com/juju/errors","github.com/juju/loggo/v2","github.com/juju/utils/v4","gopkg.in/check.v1","gopkg.in/yaml.v2"]]
+}

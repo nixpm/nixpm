@@ -1,0 +1,3 @@
+{
+  "unchecked-index": ["0.2.2","crate:unchecked-index@0.2.2","sha256-FZbkuKWjkF5bfoAPc0xOi2DCnIgCdb7SpAYHXGj6QX4=",1511017643,[],{"desc":"Unchecked indexing wrapper using regular index syntax.","edition":"2015","license":"MIT/Apache-2.0"}]
+}

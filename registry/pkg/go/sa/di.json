@@ -1,0 +1,3 @@
+{
+  "github.com/savsgio/dictpool": ["v0.0.0-20221023140959-7bf2e61cea94","gomod:github.com/savsgio/dictpool@v0.0.0-20221023140959-7bf2e61cea94","sha256-4cSethx0KQkJEHgkFcILmjH5IeVOjz4lt2H0x4WHNOw=",1666534199,["github.com/savsgio/gotils","github.com/tinylib/msgp"]]
+}

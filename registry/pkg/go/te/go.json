@@ -1,3 +1,5 @@
 {
-  "github.com/tendermint/go-amino": ["v0.16.0","gomod:github.com/tendermint/go-amino@v0.16.0","sha256-2oyAxQHXHtDIv6jZIq0PcTerNG/cLCEIQaS39UHPsgw=",1599838362,["github.com/davecgh/go-spew","github.com/golang/protobuf"]]
+  "github.com/tendermint/go-amino": ["v0.16.0","gomod:github.com/tendermint/go-amino@v0.16.0","sha256-2oyAxQHXHtDIv6jZIq0PcTerNG/cLCEIQaS39UHPsgw=",1599838362,["github.com/davecgh/go-spew","github.com/golang/protobuf"]],
+  "github.com/tetafro/godot": ["v1.5.6","gomod:github.com/tetafro/godot@v1.5.6","sha256-Tw6/cL5Ae1hb310o33sen43AKDrmz3mMtqNLHgaWGeI=",1774598201],
+  "github.com/texttheater/golang-levenshtein": ["v1.0.1","gomod:github.com/texttheater/golang-levenshtein@v1.0.1","sha256-+Vu9QmFGooQCllKH3IzsREPfgJgqUE7hFTSmjzRM3R0=",1596608982]
 }

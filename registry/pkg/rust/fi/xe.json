@@ -1,3 +1,4 @@
 {
-  "fixedbitset": ["0.5.9","crate:fixedbitset@0.5.9","sha256-zcXcEPx8TLp6s2sSiioc2+HN58rHTxurtCx0bcmj+9k=",1794166702,[],{"build":false,"desc":"FixedBitSet is a simple bitset collection","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+  "fixedbitset": ["0.5.9","crate:fixedbitset@0.5.9","sha256-zcXcEPx8TLp6s2sSiioc2+HN58rHTxurtCx0bcmj+9k=",1794166702,[],{"build":false,"desc":"FixedBitSet is a simple bitset collection","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "fixedbitset@0.4": ["0.4.2","crate:fixedbitset@0.4.2","sha256-ntMHZKObxnXf8gLXeLRm1esuyBrqANZllwE3ua1JdPs=",1656891458,[],{"desc":"FixedBitSet is a simple bitset collection","edition":"2015","features":["default","std"],"license":"MIT/Apache-2.0"}]
 }

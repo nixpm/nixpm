@@ -1,0 +1,4 @@
+{
+  "github.com/erikstmartin/go-testdb": ["v0.0.0-20160219214506-8d10e4a1bae5","gomod:github.com/erikstmartin/go-testdb@v0.0.0-20160219214506-8d10e4a1bae5","sha256-2ZOPyuruFdPNyq+lzkzYoY/19mBTTK2xcek3FqpiCLk=",1455918306],
+  "github.com/erofs/go-erofs": ["v0.3.2","gomod:github.com/erofs/go-erofs@v0.3.2","sha256-exiCZVnGeys3Jq84KA1U6/0W1FcRE0LIKqRCjGdZpz4=",1791811974]
+}

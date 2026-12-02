@@ -1,3 +1,4 @@
 {
-  "github.com/dnsimple/dnsimple-go": ["v1.7.0","gomod:github.com/dnsimple/dnsimple-go@v1.7.0","sha256-BvM9nZra03a+O4voyqchLe+lkVvM/aN/oGOgNhkaeCM=",1709528135,["github.com/google/go-querystring","github.com/shopspring/decimal","golang.org/x/oauth2"]]
+  "github.com/dnsimple/dnsimple-go": ["v1.7.0","gomod:github.com/dnsimple/dnsimple-go@v1.7.0","sha256-BvM9nZra03a+O4voyqchLe+lkVvM/aN/oGOgNhkaeCM=",1709528135,["github.com/google/go-querystring","github.com/shopspring/decimal","golang.org/x/oauth2"]],
+  "github.com/dnsimple/dnsimple-go/v4": ["v4.0.0","gomod:github.com/dnsimple/dnsimple-go/v4@v4.0.0","sha256-k0lXPvHDDZI2/76ZHbt3dyY5MFdrImfPReCyR2zowiE=",1742530966,["github.com/google/go-querystring","github.com/shopspring/decimal","golang.org/x/oauth2"]]
 }

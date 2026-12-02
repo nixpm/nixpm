@@ -1,0 +1,4 @@
+{
+  "tls_codec": ["0.5.0","crate:tls_codec@0.5.0","sha256-It17PB1m+tL2EOlPtXiyesghYRRUOIz5C+miLHEY8LY=",1783950454,["zeroize"],{"build":false,"desc":"A pure Rust implementation of the TLS (de)serialization","edition":"2024","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "tls_codec_derive": ["0.5.0","crate:tls_codec_derive@0.5.0","sha256-YQfSnZVMQtE962AKhHEpp4Kd05mlLPpzAD2CGAF3eC8=",1783950452,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Derive macros for the tls_codec trait","edition":"2024","features":["default","std"],"license":"Apache-2.0 OR MIT","type":"proc-macro"}]
+}

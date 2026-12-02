@@ -1,3 +1,4 @@
 {
+  "github.com/pingcap/log": ["v1.1.0","gomod:github.com/pingcap/log@v1.1.0","sha256-zhLP3o7bhso5nZ5fTD2txJjVU+56fs9viiwtWkL9fAA=",1651548763,["go.uber.org/zap","gopkg.in/natefinch/lumberjack.v2"]],
   "github.com/pion/logging": ["v0.2.4","gomod:github.com/pion/logging@v0.2.4","sha256-war5KFVAjFKGTTbV19imEmBBSLLkUP9flUSytCWWDwA=",1750622848]
 }

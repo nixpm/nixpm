@@ -1,0 +1,5 @@
+{
+  "diesel_attribute_parser": ["0.1.0","crate:diesel_attribute_parser@0.1.0","sha256-jrUDZ0zI0cdr7Nv/UzNZYf3UgKQvC3yiv2Zabiw3ev4=",1794558941,["proc-macro2","quote","syn"],{"build":false,"desc":"You should not use this crate directly, it is internal to Diesel.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}],
+  "diesel_derives": ["2.4.0","crate:diesel_derives@2.4.0","sha256-Yve2v1b2Q7KWYKsO45eO1WJUodQjMoYbfusK0oJRR4Y=",1794559294,["diesel_attribute_parser","diesel_table_macro_syntax","dsl_auto_type","proc-macro2","quote","syn"],{"desc":"You should not use this crate directly, it is internal to Diesel.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "diesel_table_macro_syntax": ["0.4.0","crate:diesel_table_macro_syntax@0.4.0","sha256-65R3E5xxvXOKNxwg1/f8ZL74IUycdLGgwfzYc47P2WQ=",1794559289,["syn"],{"build":false,"desc":"Internal diesel crate","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

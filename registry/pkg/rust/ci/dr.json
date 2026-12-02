@@ -1,0 +1,3 @@
+{
+  "cidr": ["0.3.2","crate:cidr@0.3.2","sha256-apLHjRSov9ZWj0LjXL875Qa3SCJO/opftvJw/dkh0Wc=",1766061425,[],{"build":false,"desc":"IP network and IP host within network types","features":["default","std"],"license":"MIT"}]
+}

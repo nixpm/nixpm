@@ -1,0 +1,5 @@
+{
+  "peg": ["0.8.6","crate:peg@0.8.6","sha256-bPKKVxstxyyND2mAWXCCcELwDE9GVNhmF8IerlpLMHs=",1777928628,["peg-macros","peg-runtime"],{"build":false,"desc":"A simple Parsing Expression Grammar (PEG) parser generator.","features":["default","std"],"license":"MIT"}],
+  "peg-macros": ["0.8.6","crate:peg-macros@0.8.6","sha256-pqb8rtYZFUJ3cs032EsRmQuJp0ojYA8lpbM8yJeAB78=",1777928626,["peg-runtime","proc-macro2","quote"],{"build":false,"desc":"Procedural macros for rust-peg. To use rust-peg, see the `peg` crate.","entry":"lib.rs","license":"MIT","type":"proc-macro"}],
+  "peg-runtime": ["0.8.6","crate:peg-runtime@0.8.6","sha256-eYkVuhVpnVz1wR1KklPxJ8GVv6f/FL4QFwd25e/Yf4s=",1777928625,[],{"build":false,"desc":"Runtime support for rust-peg grammars. To use rust-peg, see the `peg` crate.","entry":"lib.rs","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/sacloud/iaas-api-go": ["v1.29.3","gomod:github.com/sacloud/iaas-api-go@v1.29.3","sha256-cK/5PBo1RvvyucNzQ0b7U1DA2oHtvG8jjFHXFmQ1unk=",1785736976,["github.com/fatih/structs","github.com/fsnotify/fsnotify","github.com/hashicorp/go-multierror","github.com/huandu/xstrings","github.com/mitchellh/go-homedir","github.com/mitchellh/mapstructure","github.com/sacloud/api-client-go","github.com/sacloud/go-http","github.com/sacloud/packages-go","github.com/sacloud/saclient-go","github.com/stretchr/testify","golang.org/x/crypto"]]
+}

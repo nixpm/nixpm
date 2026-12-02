@@ -1,3 +1,4 @@
 {
-  "github.com/fsnotify/fsnotify": ["v1.9.0","gomod:github.com/fsnotify/fsnotify@v1.9.0","sha256-tfMO1kQPu5jMQoHMZKP4imnuyUHpX/YS7ixYQe7wQhk=",1743779629,["golang.org/x/sys"]]
+  "github.com/fsnotify/fsnotify": ["v1.9.0","gomod:github.com/fsnotify/fsnotify@v1.9.0","sha256-tfMO1kQPu5jMQoHMZKP4imnuyUHpX/YS7ixYQe7wQhk=",1743779629,["golang.org/x/sys"]],
+  "gopkg.in/fsnotify/fsnotify.v1": ["v1.4.7","gomod:gopkg.in/fsnotify/fsnotify.v1@v1.4.7","sha256-jPVvcnQUvh/AknS06lKHUZaZbsLVlsV2ybbWi1dXaOU=",1515562427,["golang.org/x/sys"]]
 }

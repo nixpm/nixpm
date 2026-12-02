@@ -1,3 +1,4 @@
 {
-  "roxmltree": ["0.21.2","crate:roxmltree@0.21.2","sha256-/GzMQ4c2vZmYGeywbFiy6EKRsElRq0ZyS0ezR56wBMU=",1792824568,["memchr"],{"build":false,"desc":"Represent an XML as a read-only tree.","features":["default","positions","std"],"license":"MIT OR Apache-2.0"}]
+  "roxmltree": ["0.21.2","crate:roxmltree@0.21.2","sha256-/GzMQ4c2vZmYGeywbFiy6EKRsElRq0ZyS0ezR56wBMU=",1792824568,["memchr"],{"build":false,"desc":"Represent an XML as a read-only tree.","features":["default","positions","std"],"license":"MIT OR Apache-2.0"}],
+  "roxmltree@0.20": ["0.20.0","crate:roxmltree@0.20.0","sha256-fjr59bCQwujphHS+wye/mAbT68JkyiHKZS1giAO4Rsg=",1716472860,[],{"desc":"Represent an XML as a read-only tree.","features":["default","positions","std"],"license":"MIT OR Apache-2.0"}]
 }

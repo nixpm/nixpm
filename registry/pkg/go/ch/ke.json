@@ -1,0 +1,3 @@
+{
+  "github.com/charmbracelet/keygen": ["v0.5.4","gomod:github.com/charmbracelet/keygen@v0.5.4","sha256-3yzVqQHiBqI67Fpi2tBxeAPMMhbr3AmpzOzg3u0PoT0=",1759417206,["golang.org/x/crypto"]]
+}

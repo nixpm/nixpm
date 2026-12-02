@@ -1,0 +1,5 @@
+{
+  "github.com/tj/go-buffer": ["v1.2.0","gomod:github.com/tj/go-buffer@v1.2.0","sha256-5pcCG1BIbWow5asUcm08sSqDgAlJrIgdDzXw5LtMOhY=",1596715406],
+  "github.com/tj/go-elastic": ["v0.0.0-20171221160941-36157cbbebc2","gomod:github.com/tj/go-elastic@v0.0.0-20171221160941-36157cbbebc2","sha256-dguIo/OPPvdiNoxApv2JH0GK1LLJpCiGCIHAmS9GuTg=",1513872581,["github.com/smartystreets/go-aws-auth"]],
+  "github.com/tj/go-spin": ["v1.1.0","gomod:github.com/tj/go-spin@v1.1.0","sha256-1rkEcSacy3eO/2pWgTSDuQUNERouzL0ZgBPDe0N6qy8=",1501726262]
+}

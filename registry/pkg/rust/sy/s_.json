@@ -1,0 +1,3 @@
+{
+  "sys-locale": ["0.3.2","crate:sys-locale@0.3.2","sha256-1lGGu2LjzW+5BG4AW2kpfemX28mSGEooArnI2aLZHc0=",1730484748,[],{"build":false,"desc":"Small and lightweight library to obtain the active system locale","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

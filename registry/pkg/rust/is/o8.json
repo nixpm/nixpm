@@ -1,0 +1,3 @@
+{
+  "iso8601": ["0.6.6","crate:iso8601@0.6.6","sha256-qz3hZ7i4E3tbSLtCR3fwrhs2oRluXiA/DLuaGsy7tl8=",1789024853,["nom"],{"build":false,"desc":"Parsing ISO8601 dates using nom","features":["default","std"],"license":"MIT"}]
+}

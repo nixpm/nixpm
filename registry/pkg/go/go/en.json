@@ -1,0 +1,3 @@
+{
+  "github.com/gobuffalo/envy": ["v1.10.2","gomod:github.com/gobuffalo/envy@v1.10.2","sha256-bJphh13LRe7F6coHGfoCPN+BficXrBGEs8pwejQ3SmQ=",1662221195,["github.com/joho/godotenv","github.com/rogpeppe/go-internal"]]
+}

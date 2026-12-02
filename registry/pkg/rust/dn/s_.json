@@ -1,0 +1,3 @@
+{
+  "dns-lookup": ["4.0.2","crate:dns-lookup@4.0.2","sha256-YVGGqxP/r3zEAez9KQP/vrLy7N4NFJYBrTsQAlTm5lE=",1790847295,["cfg-if","libc","socket2"],{"build":false,"desc":"A simple DNS resolving API, including getaddrinfo and getnameinfo wrappers for libc variants.","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

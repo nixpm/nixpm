@@ -1,4 +1,6 @@
 {
+  "github.com/spdx/gordf": ["v0.0.0-20250128162952-000978ccd6fb","gomod:github.com/spdx/gordf@v0.0.0-20250128162952-000978ccd6fb","sha256-Iv6E34N8AzUOY45oOmx4WBzqSX+tgu8+hVz0ZfCKYgw=",1738081792],
+  "github.com/spiffe/go-spiffe/v2": ["v2.9.0","gomod:github.com/spiffe/go-spiffe/v2@v2.9.0","sha256-wuAkLfrJ+6ZGuVwGO+JPha2qZKJAo2WLG/QsW3yB3Io=",1791224319,["github.com/go-jose/go-jose/v4","github.com/stretchr/testify","google.golang.org/grpc","google.golang.org/protobuf"]],
   "github.com/splitio/go-client/v6": ["v6.10.0","gomod:github.com/splitio/go-client/v6@v6.10.0","sha256-kLE7ZlxAW8EsPy5rXncOxcF8ne0zm9scuAwznxveOTM=",1765992500,["github.com/splitio/go-split-commons/v9","github.com/splitio/go-toolkit/v5"]],
   "github.com/splitio/go-split-commons/v9": ["v9.1.0","gomod:github.com/splitio/go-split-commons/v9@v9.1.0","sha256-V4dgpe7zqq6NaHsneE3gLtq/fLIbtIl0tmllaSuaORE=",1765983203,["github.com/bits-and-blooms/bloom/v3","github.com/splitio/go-toolkit/v5","github.com/stretchr/testify","golang.org/x/exp","golang.org/x/sync","gopkg.in/yaml.v3"]],
   "github.com/splitio/go-toolkit/v5": ["v5.6.0","gomod:github.com/splitio/go-toolkit/v5@v5.6.0","sha256-MzJ0K3rkzwXRVJLfcLtoR0zHj+ZLLxn7djcnDdLYZs8=",1793380905,["github.com/redis/go-redis/v9"]]

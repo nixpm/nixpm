@@ -1,3 +1,5 @@
 {
-  "impl-more": ["0.3.10","crate:impl-more@0.3.10","sha256-yBYYHnx3n1/KhMx2jmhgMSC/XGFY4FT8mhOJNQS+xOQ=",1791648669,[],{"build":false,"desc":"Concise, declarative trait implementation macros","license":"MIT OR Apache-2.0"}]
+  "impl-more": ["0.3.10","crate:impl-more@0.3.10","sha256-yBYYHnx3n1/KhMx2jmhgMSC/XGFY4FT8mhOJNQS+xOQ=",1791648669,[],{"build":false,"desc":"Concise, declarative trait implementation macros","license":"MIT OR Apache-2.0"}],
+  "impl-serde": ["0.5.0","crate:impl-serde@0.5.0","sha256-bHOHBZAYgsHOnzrEb47mP4XYinhyzeS83LtsMtf67Wc=",1726047927,["serde"],{"build":false,"desc":"Serde serialization support for uint and fixed hash.","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "impl-trait-for-tuples": ["0.2.3","crate:impl-trait-for-tuples@0.2.3","sha256-8MIThnTH4G2bH3wDNeUAV/r8CV6JpMXm66rkSAUvP/I=",1732184662,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Attribute macro to implement a trait for tuples","license":"Apache-2.0/MIT","type":"proc-macro"}]
 }

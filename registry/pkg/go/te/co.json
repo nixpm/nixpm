@@ -1,3 +1,4 @@
 {
-  "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common": ["v1.3.222","gomod:github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common@v1.3.222","sha256-gqslnOPv+JmBBDvL9y4PBF/wpPIYIqtgAVP6DfNZASE=",1795760543]
+  "github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common": ["v1.3.222","gomod:github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common@v1.3.222","sha256-gqslnOPv+JmBBDvL9y4PBF/wpPIYIqtgAVP6DfNZASE=",1795760543],
+  "github.com/tencentyun/cos-go-sdk-v5": ["v0.7.77","gomod:github.com/tencentyun/cos-go-sdk-v5@v0.7.77","sha256-OL/py5RHABcei44M5SsEmS5aV6HbhJhOaHF5vWwVlRA=",1794552028,["github.com/clbanning/mxj","github.com/google/go-querystring","github.com/mitchellh/mapstructure","github.com/mozillazg/go-httpheader","github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/common","github.com/tencentcloud/tencentcloud-sdk-go/tencentcloud/kms"]]
 }

@@ -1,4 +1,6 @@
 {
+  "bitfield": ["0.21.0","crate:bitfield@0.21.0","sha256-RCd96411EEPlf6jskvl/enMzF3G4DX+9+kIOTvSB3fM=",1795531214,["bitfield-macros"],{"build":false,"desc":"This crate provides macros to generate bitfield-like struct.","license":"MIT OR Apache-2.0"}],
+  "bitfield-macros": ["0.21.0","crate:bitfield-macros@0.21.0","sha256-JSdqbhJSRWONXmV3BaxwmBO7noI5eiBzdjZla1GDMI8=",1795531200,["proc-macro2","quote","syn"],{"build":false,"desc":"Internal crate for the bitfield crate.","license":"MIT OR Apache-2.0","type":"proc-macro"}],
   "bitflags": ["2.13.2","crate:bitflags@2.13.2","sha256-Q2WhqSIZbJXoMNZXRS+u0vUwaSew9jiNzY6vpRM7Dw8=",1789002698,[],{"build":false,"desc":"A macro to generate structures which behave like bitflags.","license":"MIT OR Apache-2.0"}],
   "bitflags@1": ["1.3.2","crate:bitflags@1.3.2","sha256-qmZajdNZ7yvKWZJGJJXBGl0hqbgUht3Jof3qe4e2DQQ=",1629087362,[],{"desc":"A macro to generate structures which behave like bitflags.","edition":"2018","features":["default"],"license":"MIT/Apache-2.0"}]
 }

@@ -1,0 +1,7 @@
+{
+  "sval": ["2.22.0","crate:sval@2.22.0","sha256-d3KOxmWiqLy+HdGOlYLsK7xzRB+2REuB8+HIvFFaud8=",1788147809,[],{"build":false,"desc":"Streaming, structured value serialization","license":"Apache-2.0 OR MIT"}],
+  "sval_dynamic": ["2.22.0","crate:sval_dynamic@2.22.0","sha256-N1AvQmRUhXHDdAULqhS/vTQS0ad/ePZu17A3cMa/nHY=",1788147846,["sval"],{"build":false,"desc":"Object-safe versions of sval::Stream and sval::Value","license":"Apache-2.0 OR MIT"}],
+  "sval_fmt": ["2.22.0","crate:sval_fmt@2.22.0","sha256-wekP5+qTbXWfqIu39P2Y45ADLZXFK5Urt9PXDpmCwNA=",1788147828,["itoa","ryu","sval"],{"build":false,"desc":"Integration between std::fmt::Debug and sval::Value","license":"Apache-2.0 OR MIT"}],
+  "sval_json": ["2.22.0","crate:sval_json@2.22.0","sha256-wbFDsnNBjhYCvJgvkeZiYnq9b3Yx7F4YXlHCcF141Ks=",1788147959,["itoa","ryu","sval"],{"build":false,"desc":"JSON support for sval","license":"Apache-2.0 OR MIT"}],
+  "sval_ref": ["2.22.0","crate:sval_ref@2.22.0","sha256-dqDFdCZyxYsUi6y/i9Hbo8oeI4XXSJheb9Fc7HLoOoI=",1788147884,["sval"],{"build":false,"desc":"A variant of sval::Value for types with internal references","license":"Apache-2.0 OR MIT"}]
+}

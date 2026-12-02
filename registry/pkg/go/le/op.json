@@ -1,3 +1,4 @@
 {
-  "github.com/lestrrat-go/option": ["v1.0.1","gomod:github.com/lestrrat-go/option@v1.0.1","sha256-qHHWLX8KDPmBFW9azxTBHJ922Sy3XgihFsbljq0sfC4=",1671147990]
+  "github.com/lestrrat-go/option": ["v1.0.1","gomod:github.com/lestrrat-go/option@v1.0.1","sha256-qHHWLX8KDPmBFW9azxTBHJ922Sy3XgihFsbljq0sfC4=",1671147990],
+  "github.com/lestrrat-go/option/v2": ["v2.0.0","gomod:github.com/lestrrat-go/option/v2@v2.0.0","sha256-BBiDXQzHyvnhqjSBBNwWHDHZy9Pv2MyFPFIeBFN8cvw=",1749448507,["github.com/lestrrat-go/blackmagic"]]
 }

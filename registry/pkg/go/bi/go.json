@@ -1,4 +1,5 @@
 {
+  "github.com/bitfield/gotestdox": ["v0.2.3","gomod:github.com/bitfield/gotestdox@v0.2.3","sha256-j47dC+w6aaF7P+dVWsFg3nX2th+efh2FTZEpwEld//w=",1784714854,["github.com/fatih/color","github.com/mattn/go-isatty","golang.org/x/text"]],
   "github.com/bitly/go-hostpool": ["v0.1.1","gomod:github.com/bitly/go-hostpool@v0.1.1","sha256-NsE4AixRKoJZ0LIVy0rdaJrdsNNOmVFrqG02S+8Qrtw=",1755055880],
   "github.com/bitly/go-simplejson": ["v0.5.1","gomod:github.com/bitly/go-simplejson@v0.5.1","sha256-kTaABJrC/oJVSl7DnJD2TUeVUJHk7tbEaBmo3ujraTY=",1686062995]
 }

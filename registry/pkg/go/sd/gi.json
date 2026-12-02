@@ -1,0 +1,3 @@
+{
+  "code.gitea.io/sdk/gitea": ["v0.25.1","gomod:code.gitea.io/sdk/gitea@v0.25.1","sha256-7RincPFr0iF0udDCpRztp15VdCsLrq7NPlb7UZw9lao=",1778623649,["github.com/42wim/httpsig","github.com/go-fed/httpsig","github.com/hashicorp/go-version","golang.org/x/crypto"]]
+}

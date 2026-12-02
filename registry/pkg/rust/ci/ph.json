@@ -1,3 +1,4 @@
 {
-  "cipher": ["0.5.2","crate:cipher@0.5.2","sha256-0RqVO/A6DXJQiKAvoU51vQlMrHvqFP7rSDZU+hEnGIc=",1779206793,["block-buffer",["crypto-common","common"],"inout"],{"build":false,"desc":"Traits for describing block ciphers and stream ciphers","edition":"2024","features":["alloc","stream-wrapper"],"license":"MIT OR Apache-2.0"}]
+  "cipher": ["0.5.2","crate:cipher@0.5.2","sha256-0RqVO/A6DXJQiKAvoU51vQlMrHvqFP7rSDZU+hEnGIc=",1779206793,["block-buffer",["crypto-common","common"],"inout"],{"build":false,"desc":"Traits for describing block ciphers and stream ciphers","edition":"2024","features":["alloc","stream-wrapper"],"license":"MIT OR Apache-2.0"}],
+  "cipher@0.4": ["0.4.4","crate:cipher@0.4.4","sha256-vHYMbreZk8lH8WSqZWrIbjegY22tjcVphkklCLlxWWI=",1678320700,[["crypto-common@0.1","crypto_common"],["inout@0.1","inout"]],{"desc":"Traits for describing block ciphers and stream ciphers","license":"MIT OR Apache-2.0"}]
 }

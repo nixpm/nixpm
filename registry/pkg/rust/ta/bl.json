@@ -1,0 +1,4 @@
+{
+  "tabled": ["0.22.0","crate:tabled@0.22.0","sha256-xT06sXjakhwogyfyhRsGy6KyQeVZXCXfQGI7vWAXy2s=",1788614855,["papergrid","tabled_derive","testing_table"],{"build":false,"desc":"An easy to use library for pretty print tables of Rust `struct`s and `enum`s.","edition":"2018","features":["assert","default","derive","macros","std","tabled_derive","testing_table"],"license":"MIT"}],
+  "tabled_derive": ["0.12.0","crate:tabled_derive@0.12.0","sha256-L8tdQu6YosXZ50hNXKutmaaHn11TPTBHvym7HDnWB+k=",1788614786,["heck","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Derive macros which is used by tabled crate","edition":"2018","license":"MIT","type":"proc-macro"}]
+}

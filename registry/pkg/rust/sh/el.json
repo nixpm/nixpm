@@ -1,3 +1,4 @@
 {
+  "shell-escape": ["0.1.5","crate:shell-escape@0.1.5","sha256-6GFZdY9ul25aFMObPjE1D9SPgoKJi+4BW2+nH7+dNxM=",1592610234,[],{"desc":"Escape characters that may have a special meaning in a shell","edition":"2015","license":"MIT/Apache-2.0"}],
   "shell-words": ["1.1.1","crate:shell-words@1.1.1","sha256-jP+rmb0bfc9UJmIvVi45gDf9MdVEhAdThix64Set2AE=",1765399708,[],{"build":false,"desc":"Process command line according to parsing rules of UNIX shell","edition":"2015","features":["default","std"],"license":"MIT/Apache-2.0"}]
 }

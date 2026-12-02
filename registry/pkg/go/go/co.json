@@ -2,5 +2,6 @@
   "github.com/go-chi/cors": ["v1.2.2","gomod:github.com/go-chi/cors@v1.2.2","sha256-WZ3AhMqkyWzguTdlBjjw2ZZ3lnlhpiKlNDcwkB8q6BY=",1751378802],
   "github.com/go-openapi/swag/conv": ["v0.29.2","gomod:github.com/go-openapi/swag/conv@v0.29.2","sha256-4tR8a2433fKtedB2WOr7vZqv5phytXb2vjrmQMa1PwU=",1788549618],
   "github.com/gookit/color": ["v1.6.3","gomod:github.com/gookit/color@v1.6.3","sha256-WE4Z7sNVF3CiJnPAmHpccuEyxDZQYz3IHBr5JzHzrIw=",1792056573,["github.com/xo/terminfo"]],
-  "github.com/gorilla/context": ["v1.1.2","gomod:github.com/gorilla/context@v1.1.2","sha256-LEERt3Cd8EVTXw4H7NyOYqX+fvXGBCDoCf6bob+EYXc=",1697589993]
+  "github.com/gorilla/context": ["v1.1.2","gomod:github.com/gorilla/context@v1.1.2","sha256-LEERt3Cd8EVTXw4H7NyOYqX+fvXGBCDoCf6bob+EYXc=",1697589993],
+  "github.com/gostaticanalysis/comment": ["v1.5.0","gomod:github.com/gostaticanalysis/comment@v1.5.0","sha256-VrmYTNgKbqokKzPl4/iLPrBPOu1cO1ztUE1cEZXAoFc=",1731662723,["golang.org/x/tools"]]
 }

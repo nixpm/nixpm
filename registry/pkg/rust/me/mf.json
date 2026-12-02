@@ -1,0 +1,3 @@
+{
+  "memfd": ["0.6.6","crate:memfd@0.6.6","sha256-QYS2eRoPjsiCik1QJs7ew6JwIIm1YrJZLz6/BkZ55X0=",1788271450,["rustix"],{"build":false,"desc":"A pure-Rust library to work with Linux memfd and sealing","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

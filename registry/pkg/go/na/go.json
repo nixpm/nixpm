@@ -1,5 +1,6 @@
 {
   "github.com/namedotcom/go": ["v0.0.0-20180403034216-08470befbe04","gomod:github.com/namedotcom/go@v0.0.0-20180403034216-08470befbe04","sha256-2oIHt00FdibiysI9gNO6ubjwbmVK9Zh8XF7KzogjABo=",1522726936,["github.com/pkg/errors"]],
+  "github.com/namedotcom/go/v4": ["v4.0.2","gomod:github.com/namedotcom/go/v4@v4.0.2","sha256-CCqJ9JbW9B8rrJIkCIbXmsjT16OoDIZfJaR/9P7yBcU=",1651599930],
   "github.com/naoina/go-stringutil": ["v0.1.0","gomod:github.com/naoina/go-stringutil@v0.1.0","sha256-k3HDU3Wcwhc8f61Zl6P03fTA9nS3SWLreLnOrGC6PTU=",1447890283],
   "github.com/nats-io/go-nats": ["v1.7.2","gomod:github.com/nats-io/go-nats@v1.7.2","sha256-4Y5SfrGZFA0scGOAOoD885oa0z0FUCjpnHIaRfzhs04=",1550788943,["github.com/golang/protobuf","github.com/nats-io/nkeys","github.com/nats-io/nuid"]]
 }

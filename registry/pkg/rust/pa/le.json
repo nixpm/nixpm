@@ -1,0 +1,5 @@
+{
+  "palette": ["0.7.7","crate:palette@0.7.7","sha256-7YiBEM2pZIfXQ4fZBViMNAz999Ee7/Wz12pZnEJqKfk=",1785687504,["approx","palette_derive","palette_math",["phf@0.13","phf"]],{"build":false,"desc":"Convert and manage colors with a focus on correctness, flexibility and ease of use.","features":["alloc","approx","default","named","named_from_str","phf","std"],"license":"MIT OR Apache-2.0"}],
+  "palette_derive": ["0.7.7","crate:palette_derive@0.7.7","sha256-uW3iB0d/WBqVXFLTJbtAqVLtl9BEPo8qq5C/rqsnxAU=",1785687474,["by_address","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Automatically implement traits from the palette crate.","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "palette_math": ["0.7.7","crate:palette_math@0.7.7","sha256-kXMHouhKMCUjSzsPOOKZC80ybfw6kye7sEw9Bc2t5zk=",1785687415,[],{"build":false,"desc":"The low level color math behind the more high level `palette` crate.","features":["alloc","default","std"],"license":"MIT OR Apache-2.0"}]
+}

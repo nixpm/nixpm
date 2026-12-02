@@ -1,0 +1,3 @@
+{
+  "github.com/Shopify/logrus-bugsnag": ["v0.0.0-20250605201603-d55aa3c8353b","gomod:github.com/Shopify/logrus-bugsnag@v0.0.0-20250605201603-d55aa3c8353b","sha256-iveH88UEsIEuIsqPEIm8li1HAj1/ECJLBajQg84hPdY=",1749154563,["github.com/bugsnag/bugsnag-go/v2","github.com/sirupsen/logrus"]]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/buger/goterm": ["v1.0.4","gomod:github.com/buger/goterm@v1.0.4","sha256-0rCd+1KIlQCLF7rpZXYH3e2NjqOh/6bPfmCfcFlEeUI=",1643139246,["golang.org/x/sys"]],
+  "github.com/buildkite/go-pipeline": ["v0.19.1","gomod:github.com/buildkite/go-pipeline@v0.19.1","sha256-lHaRgxUnYZnwhmF0d0DCXQ2xXoriHGYJnbK1PojZOE0=",1795593903,["github.com/buildkite/interpolate","github.com/google/go-cmp","github.com/gowebpki/jcs","github.com/lestrrat-go/jwx/v3","github.com/oleiade/reflections","gopkg.in/yaml.v3"]]
+}

@@ -1,0 +1,3 @@
+{
+  "rmpv": ["1.3.1","crate:rmpv@1.3.1","sha256-uXUjhEmRHhApGSDSb3nSTHs9zIX5d4qmA3qbERN8WZg=",1766534050,["rmp"],{"build":false,"desc":"Decoding/Encoding MessagePack values without schema","edition":"2024","license":"MIT"}]
+}

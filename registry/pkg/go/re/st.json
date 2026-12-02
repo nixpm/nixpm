@@ -1,0 +1,3 @@
+{
+  "gopkg.in/resty.v1": ["v1.12.0","gomod:gopkg.in/resty.v1@v1.12.0","sha256-DHnUVSU+gf9oTw5NrDJgc+s3L0VvjPg8clTPv4SWtic=",1551338808,["golang.org/x/net"]]
+}

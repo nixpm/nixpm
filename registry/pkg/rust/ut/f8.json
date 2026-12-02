@@ -1,4 +1,5 @@
 {
+  "utf8-ranges": ["1.0.5","crate:utf8-ranges@1.0.5","sha256-r/J/sL7tvFu1fJJvZy5cXWWVQqjkrIaJMyeAsAAY1Tw=",1649098609,[],{"desc":"DEPRECATED. Use regex-syntax::utf8 submodule instead.","edition":"2015","license":"Unlicense/MIT"}],
   "utf8-width": ["0.1.9","crate:utf8-width@0.1.9","sha256-JWjve9Www09XfyMYkUV0DfWjajbnZqKgj+0jKgy7T0E=",1783173226,[],{"build":false,"desc":"To determine the width of a UTF-8 character by providing its first byte.","license":"MIT"}],
   "utf8-zero": ["0.8.1","crate:utf8-zero@0.8.1","sha256-2tJPpLcZW1/y+cF5Iog5U/4l7HBmQ1k5QR/Fg/zAEzs=",1772286076,[],{"build":false,"desc":"Zero-copy, incremental UTF-8 decoding with error handling","features":["default","std"],"license":"MIT OR Apache-2.0"}],
   "utf8_iter": ["1.1.0","crate:utf8_iter@1.1.0","sha256-LsjRx975LuOlCRzEqFMxU+711uMSJPCNNDydUoZ6yj0=",1793299673,["utf_types"],{"build":false,"desc":"Iterator by char over potentially-invalid UTF-8 in &[u8]","license":"Apache-2.0 OR MIT"}],

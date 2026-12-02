@@ -1,0 +1,3 @@
+{
+  "dtor-proc-macro": ["0.0.13","crate:dtor-proc-macro@0.0.13","sha256-ugoxbSxm7hbMylNQ4GtBLCWMrM+k6ifLP1Y3OzXg9yU=",1776892638,[],{"build":false,"desc":"proc-macro support for the dtor crate","features":["default"],"license":"Apache-2.0 OR MIT","type":"proc-macro"}]
+}

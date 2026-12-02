@@ -1,0 +1,3 @@
+{
+  "emath": ["0.37.0","crate:emath@0.37.0","sha256-F1Z+9LIXEaEuRAsVLO9bpQNe6WNdMuCg8RAtKJ5T/Is=",1792075728,[],{"build":false,"desc":"Minimal 2D math library for GUI work","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

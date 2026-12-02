@@ -1,0 +1,3 @@
+{
+  "github.com/fullstorydev/grpcurl": ["v1.9.4","gomod:github.com/fullstorydev/grpcurl@v1.9.4","sha256-owqkEDKBw7iCxUBgzkaxslqgubSESQmalM/YbGuyOTo=",1788203415,["github.com/golang/protobuf","github.com/jhump/protoreflect","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

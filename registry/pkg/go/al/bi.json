@@ -1,0 +1,4 @@
+{
+  "github.com/allegro/bigcache": ["v1.2.1","gomod:github.com/allegro/bigcache@v1.2.1","sha256-zyLjJSn3ty2uubHWWpKPM3Clhe2ZueNgkdeA2iqU3qI=",1560842664,["github.com/coocood/freecache"]],
+  "github.com/allegro/bigcache/v3": ["v3.2.0","gomod:github.com/allegro/bigcache/v3@v3.2.0","sha256-/nPTSJgBTYCQX6NGJPB2vLhPZskooOUo5vUr3pd+/Ro=",1786704527]
+}

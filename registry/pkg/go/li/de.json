@@ -1,3 +1,4 @@
 {
+  "github.com/linkdata/deadlock": ["v0.5.5","gomod:github.com/linkdata/deadlock@v0.5.5","sha256-mUPMTzjmPda6+rliWLX64w7V/KNnSy1Pl8cekRQc9Kw=",1755170675,["github.com/petermattis/goid"]],
   "github.com/lithammer/dedent": ["v1.1.0","gomod:github.com/lithammer/dedent@v1.1.0","sha256-Czd60v5yce6Y6h0x0wm8fMs2wTuLDREQAVfPTOu8HdI=",1546812057]
 }

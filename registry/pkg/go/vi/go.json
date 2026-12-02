@@ -1,3 +1,4 @@
 {
-  "github.com/VividCortex/gohistogram": ["v1.0.0","gomod:github.com/VividCortex/gohistogram@v1.0.0","sha256-ge8Z3mZ9Kl3lUgE6xtTF8Y9JSIPCaR2t2X2g3K+6W+g=",1471891581]
+  "github.com/VividCortex/gohistogram": ["v1.0.0","gomod:github.com/VividCortex/gohistogram@v1.0.0","sha256-ge8Z3mZ9Kl3lUgE6xtTF8Y9JSIPCaR2t2X2g3K+6W+g=",1471891581],
+  "github.com/vinyldns/go-vinyldns": ["v0.9.19","gomod:github.com/vinyldns/go-vinyldns@v0.9.19","sha256-v6VW1t+TBjetmtVujFp3lQM1h+YfFt2Ce8lKKOHXD8E=",1793213252,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/credentials"]]
 }

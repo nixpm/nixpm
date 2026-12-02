@@ -1,0 +1,3 @@
+{
+  "rlp": ["0.6.1","crate:rlp@0.6.1","sha256-WNFiUC3du3S18vfjcUVqCr/Xj0qo0vulDIJskA87FGw=",1726049727,["bytes","rustc-hex"],{"build":false,"desc":"Recursive-length prefix encoding, decoding, and compression","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

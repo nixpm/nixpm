@@ -1,0 +1,4 @@
+{
+  "go.digitalxero.dev/go-msi": ["v0.5.5","gomod:go.digitalxero.dev/go-msi@v0.5.5","sha256-UYNt0AvciIyzu/xAhYD6JbvlE3OBgznBm1qVa32z+BI=",1793505707,["github.com/abemedia/go-cfb","golang.org/x/text","software.sslmate.com/src/go-pkcs12"]],
+  "go.digitalxero.dev/go-msix": ["v1.0.1","gomod:go.digitalxero.dev/go-msix@v1.0.1","sha256-Cb7eqaEhZnmDRNjwHhxJhXOcgHZUSfdSnJwTRWZI8y8=",1788679719,["go.mozilla.org/pkcs7","software.sslmate.com/src/go-pkcs12"]]
+}

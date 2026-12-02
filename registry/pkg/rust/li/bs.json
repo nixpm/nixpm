@@ -1,0 +1,5 @@
+{
+  "libsecp256k1-core": ["0.3.0","crate:libsecp256k1-core@0.3.0","sha256-2ju9hKAt9fnIsEtgciXEjaH5197F0TzOPCv1vcv3s7M=",1631877502,["crunchy",["digest@0.9","digest"],"subtle"],{"desc":"Core functions for pure Rust secp256k1 implementation.","edition":"2018","features":["default","std"],"license":"Apache-2.0"}],
+  "libsecp256k1-gen-ecmult": ["0.3.0","crate:libsecp256k1-gen-ecmult@0.3.0","sha256-Wwiyw/36FVY6HCasRaJ7zh9Dk26faao22zHdjizU/2g=",1631877532,["libsecp256k1-core"],{"desc":"Generator function of const_gen for libsecp256k1.","edition":"2018","license":"Apache-2.0"}],
+  "libsecp256k1-gen-genmult": ["0.3.0","crate:libsecp256k1-gen-genmult@0.3.0","sha256-khDblIaFtp7tPz5dTX1n1dnQFoglMU72Y2i5FhCKppM=",1631877539,["libsecp256k1-core"],{"desc":"Generator function of const for libsecp256k1.","edition":"2018","license":"Apache-2.0"}]
+}

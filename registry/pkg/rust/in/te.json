@@ -1,3 +1,5 @@
 {
-  "integer-encoding": ["4.1.0","crate:integer-encoding@4.1.0","sha256-zYczvzZfJI4JyDmdZoQkYkWe+3R9GtNAvOShtRQadbE=",1761680391,[],{"build":false,"desc":"varint+zigzag and fixedint integer encoding/decoding (https://developers.google.com/protocol-buffers/docs/encoding)","edition":"2018","license":"MIT"}]
+  "integer-encoding": ["4.1.0","crate:integer-encoding@4.1.0","sha256-zYczvzZfJI4JyDmdZoQkYkWe+3R9GtNAvOShtRQadbE=",1761680391,[],{"build":false,"desc":"varint+zigzag and fixedint integer encoding/decoding (https://developers.google.com/protocol-buffers/docs/encoding)","edition":"2018","license":"MIT"}],
+  "interpolate_name": ["0.2.4","crate:interpolate_name@0.2.4","sha256-Tro47uOyzhJhCgHAtTPohIcyat6RloUBdmKL2XEchQI=",1694524098,["proc-macro2","quote",["syn@2","syn"]],{"desc":"Simple procedural macro attribute for repetitive tests","edition":"2018","license":"MIT","type":"proc-macro"}],
+  "interpolator": ["0.5.0","crate:interpolator@0.5.0","sha256-Ck9BcRJtp35VY5XZUpKTOlUuvVCX9td8v4six5JNyFk=",1681765808,[],{"desc":"runtime format strings, fully compatible with std's macros","license":"MIT OR Apache-2.0"}]
 }

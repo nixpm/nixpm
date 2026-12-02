@@ -1,0 +1,3 @@
+{
+  "unreachable": ["1.0.0","crate:unreachable@1.0.0","sha256-jkE+tr2E8vMjTV/iBqGW3RFyDgD5i7teEZnzMtdnqKo=",1494363284,["void"],{"desc":"An unreachable code optimization hint in stable rust.","edition":"2015","license":"MIT / Apache-2.0"}]
+}

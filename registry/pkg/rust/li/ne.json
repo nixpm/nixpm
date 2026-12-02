@@ -1,3 +1,4 @@
 {
-  "line-clipping": ["0.3.8","crate:line-clipping@0.3.8","sha256-Fhqmwfyd955Hu17Mnr4zLXoKWyTHmetTS1W3fuT0UTg=",1785750780,["bitflags"],{"build":false,"desc":"A simple crate implementing line and polygon clipping algorithms.","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "line-clipping": ["0.3.8","crate:line-clipping@0.3.8","sha256-Fhqmwfyd955Hu17Mnr4zLXoKWyTHmetTS1W3fuT0UTg=",1785750780,["bitflags"],{"build":false,"desc":"A simple crate implementing line and polygon clipping algorithms.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "linebender_resource_handle": ["0.1.1","crate:linebender_resource_handle@0.1.1","sha256-kqUEyeLOznpr55BGWic3P1FoTRXQGnL+RSDQd08Qsyo=",1758016436,[],{"build":false,"desc":"Raw resource handle for immutable blobs with dynamic lifetimes.","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
 }

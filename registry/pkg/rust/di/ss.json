@@ -1,0 +1,3 @@
+{
+  "dissimilar": ["1.0.11","crate:dissimilar@1.0.11","sha256-hpKrayZfWjOlDIekvluHCCcdNEgIWftyIZJhF8M6VxA=",1773597603,[],{"build":false,"desc":"Diff library with semantic cleanup, based on Google's diff-match-patch","license":"Apache-2.0"}]
+}

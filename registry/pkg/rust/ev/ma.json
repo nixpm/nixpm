@@ -1,0 +1,3 @@
+{
+  "evmap": ["11.0.0","crate:evmap@11.0.0","sha256-mwfTqEjNz4wNOO50cuzpS73YOxGina8xjJ4Elz6K2c8=",1760778224,["hashbag","left-right","smallvec"],{"build":false,"desc":"A lock-free, eventually consistent, concurrent multi-value map.","edition":"2018","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

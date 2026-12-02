@@ -1,0 +1,3 @@
+{
+  "sqlparser_derive": ["0.7.0","crate:sqlparser_derive@0.7.0","sha256-42aeb1JInb9+heiG7GOEQQRcRORrEddwDp/3xSSo7Sg=",1794247440,["proc-macro2","quote","syn"],{"build":false,"desc":"Procedural (proc) macros for sqlparser","license":"Apache-2.0","type":"proc-macro"}]
+}

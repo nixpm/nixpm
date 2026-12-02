@@ -1,0 +1,3 @@
+{
+  "cadence": ["1.8.0","crate:cadence@1.8.0","sha256-LXeAfq7HxbMefOb1qvg1D57tCVhdCWiYRkfXofZYvmY=",1775917182,["crossbeam-channel"],{"build":false,"desc":"An extensible Statsd client for Rust","license":"Apache-2.0/MIT"}]
+}

@@ -1,3 +1,5 @@
 {
-  "sharded-slab": ["0.1.7","crate:sharded-slab@0.1.7","sha256-g14x3XUvJ8eeVezBq0T62dlZpKA8g78T2NyhyDJ4Uhg=",1696448275,["lazy_static"],{"desc":"A lock-free concurrent slab.","edition":"2018","license":"MIT"}]
+  "sharded-slab": ["0.1.7","crate:sharded-slab@0.1.7","sha256-g14x3XUvJ8eeVezBq0T62dlZpKA8g78T2NyhyDJ4Uhg=",1696448275,["lazy_static"],{"desc":"A lock-free concurrent slab.","edition":"2018","license":"MIT"}],
+  "shared_child": ["1.1.2","crate:shared_child@1.1.2","sha256-gi1+7UFhjcyrL+xN0uixrcOrW1fgzWbbymQankYCN0A=",1788461684,["libc","sigchld"],{"build":false,"desc":"a library for using child processes from multiple threads","features":["default","timeout"],"license":"MIT"}],
+  "shared_thread": ["0.2.1","crate:shared_thread@0.2.1","sha256-K8kKmWgsdyh2Aj1xqHrXW+hxdyrg2y3OdyyqBrQaFdU=",1788396065,[],{"build":false,"desc":"similar to shared_child, but for threads instead of processes","license":"MIT"}]
 }

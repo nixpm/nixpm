@@ -1,0 +1,3 @@
+{
+  "fuzzy-matcher": ["0.3.7","crate:fuzzy-matcher@0.3.7","sha256-hlZrkIxOenBz8QaJBG/ZvlO9KrbMxTtcJ7CeZxAw3ng=",1601795853,["thread_local"],{"desc":"Fuzzy Matching Library","edition":"2018","features":["default"],"license":"MIT"}]
+}

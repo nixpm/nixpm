@@ -1,3 +1,5 @@
 {
-  "github.com/leodido/go-urn": ["v1.4.0","gomod:github.com/leodido/go-urn@v1.4.0","sha256-ie/rTt9f/JqnaKBzrN5ou/0yy6RnBnjwRtYBvSiek0Y=",1706695446]
+  "github.com/leodido/go-urn": ["v1.4.0","gomod:github.com/leodido/go-urn@v1.4.0","sha256-ie/rTt9f/JqnaKBzrN5ou/0yy6RnBnjwRtYBvSiek0Y=",1706695446],
+  "github.com/lestrrat/go-file-rotatelogs": ["v0.0.0-20180223000712-d3151e2a480f","gomod:github.com/lestrrat/go-file-rotatelogs@v0.0.0-20180223000712-d3151e2a480f","sha256-/WAr+puFWXfzuCqHzUsdgoYAV2XRDZXe2SY029njOVM=",1519344432,["github.com/lestrrat/go-strftime","github.com/pkg/errors"]],
+  "github.com/lestrrat/go-strftime": ["v0.0.0-20180220042222-ba3bf9c1d042","gomod:github.com/lestrrat/go-strftime@v0.0.0-20180220042222-ba3bf9c1d042","sha256-E9BtpuJj6AgSGELEyRg85+veQKwajXTwSejFNo/9Nc4=",1519100542,["github.com/pkg/errors"]]
 }

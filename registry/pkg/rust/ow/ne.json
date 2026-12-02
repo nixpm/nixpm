@@ -1,0 +1,3 @@
+{
+  "owned_ttf_parser": ["0.25.1","crate:owned_ttf_parser@0.25.1","sha256-cXOaJulEC9DJwQGgOjzrNd95SQjLigcXRYVbKxkoLB8=",1753344803,["ttf-parser"],{"build":false,"desc":"ttf-parser plus support for owned data","features":["apple-layout","default","glyph-names","opentype-layout","std","variable-fonts"],"license":"Apache-2.0"}]
+}

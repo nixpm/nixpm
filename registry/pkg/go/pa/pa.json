@@ -1,3 +1,4 @@
 {
+  "github.com/package-url/packageurl-go": ["v0.1.7","gomod:github.com/package-url/packageurl-go@v0.1.7","sha256-2EsVk5+ngXJlSfh4uGbZm5B0II6nchpwffwMjQmCVAY=",1787295389],
   "github.com/packethost/packngo": ["v0.31.0","gomod:github.com/packethost/packngo@v0.31.0","sha256-PtGSg28AF+uwpxDQX6Ky6MMSzM6cyB8cq7VjHqDmEyo=",1703016145]
 }

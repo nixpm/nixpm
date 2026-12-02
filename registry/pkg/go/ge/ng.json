@@ -1,0 +1,3 @@
+{
+  "k8s.io/gengo": ["v0.0.0-20211129171323-c02415ce4185","gomod:k8s.io/gengo@v0.0.0-20211129171323-c02415ce4185","sha256-RYVidpllxxhMzOG9j463O36ucClEulMVhkX3OGG7NNQ=",1638206003,["github.com/spf13/pflag","golang.org/x/tools","k8s.io/klog/v2"]]
+}

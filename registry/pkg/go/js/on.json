@@ -1,4 +1,5 @@
 {
+  "go.lsp.dev/jsonrpc2": ["v1.0.1","gomod:go.lsp.dev/jsonrpc2@v1.0.1","sha256-OgGmQaUP5XDN8kOaToBX6cKSHuE9sslcuCezWZEVy14=",1782561781,["github.com/go-json-experiment/json"]],
   "jsonfmt": ["1.0.0","local:go/jsonfmt","",0,["strutil"],{"desc":"Canonical snake_case JSON encoder depending on nixpm.dev/strutil","license":"MIT"}],
   "sigs.k8s.io/json": ["v0.0.0-20260909141634-11ed52e25bc5","gomod:sigs.k8s.io/json@v0.0.0-20260909141634-11ed52e25bc5","sha256-UHVXz0RJVU15qg5sDET37YEFF3vYi1FPIuTtF8mxF9Y=",1788963394]
 }

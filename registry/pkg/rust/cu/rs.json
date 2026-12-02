@@ -1,0 +1,3 @@
+{
+  "cursor-icon": ["1.2.0","crate:cursor-icon@1.2.0","sha256-0ktfZjn73gAvYsGm+Mmtr2dAZSxtgjgLAKoAeQjg7rA=",1748182249,[],{"build":false,"desc":"Cross platform cursor icon type","features":["alloc","default","std"],"license":"MIT OR Apache-2.0 OR Zlib"}]
+}

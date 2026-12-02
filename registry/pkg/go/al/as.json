@@ -1,0 +1,4 @@
+{
+  "github.com/alecthomas/assert": ["v1.0.0","gomod:github.com/alecthomas/assert@v1.0.0","sha256-hXKDRCsdOFM6rEJHELCSdNGxXu2tvWFgmPvvs0y4wNo=",1638337921,["github.com/alecthomas/colour","github.com/alecthomas/repr","github.com/sergi/go-diff"]],
+  "github.com/alingse/asasalint": ["v0.0.11","gomod:github.com/alingse/asasalint@v0.0.11","sha256-6OzKeUyBbafgktHcLzBieJ75FWfOeuk1xzwvxcF2HGk=",1658452478,["golang.org/x/tools"]]
+}

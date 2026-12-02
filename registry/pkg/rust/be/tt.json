@@ -1,0 +1,3 @@
+{
+  "better_scoped_tls": ["2.0.0","crate:better_scoped_tls@2.0.0","sha256-NGS8jaDgjE1WcCeyzRjSYqW7svmQ5WXOZKl00JFv57U=",1795156900,["scoped-tls"],{"build":false,"desc":"scoped-tls, but with good error message","license":"Apache-2.0"}]
+}

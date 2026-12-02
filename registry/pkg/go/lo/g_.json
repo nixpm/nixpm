@@ -1,0 +1,3 @@
+{
+  "cosmossdk.io/log": ["v1.6.1","gomod:cosmossdk.io/log@v1.6.1","sha256-IMzdSuaSP48hFzq83adeLOO1/227kNww9w3M9BpdEME=",1755184153,["github.com/bytedance/sonic","github.com/pkg/errors","github.com/rs/zerolog"]]
+}

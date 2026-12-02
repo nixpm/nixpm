@@ -1,3 +1,4 @@
 {
-  "github.com/AlecAivazis/survey/v2": ["v2.3.7","gomod:github.com/AlecAivazis/survey/v2@v2.3.7","sha256-zASjWLu/PqtINurWgWgwa+5siR9YgpaUqL7kSM/CoQo=",1670514066,["github.com/kballard/go-shellquote","github.com/mgutz/ansi","golang.org/x/term","golang.org/x/text"]]
+  "github.com/AlecAivazis/survey/v2": ["v2.3.7","gomod:github.com/AlecAivazis/survey/v2@v2.3.7","sha256-zASjWLu/PqtINurWgWgwa+5siR9YgpaUqL7kSM/CoQo=",1670514066,["github.com/kballard/go-shellquote","github.com/mgutz/ansi","golang.org/x/term","golang.org/x/text"]],
+  "gopkg.in/AlecAivazis/survey.v1": ["v1.8.8","gomod:gopkg.in/AlecAivazis/survey.v1@v1.8.8","sha256-ihd8XJgJE0PKq4eQI8w81ZLVMpVVLM3go9Qk9Mvaq+I=",1581320864,["github.com/kballard/go-shellquote","github.com/mgutz/ansi"]]
 }

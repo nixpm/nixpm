@@ -1,0 +1,4 @@
+{
+  "github.com/alicebob/miniredis": ["v2.5.0+incompatible","gomod:github.com/alicebob/miniredis@v2.5.0+incompatible","sha256-ACK7+NMUwJD6FBgqoCbjj6rTsd7JcSNZTjSomv8YiQc=",1550661707,["github.com/alicebob/gopher-json","github.com/gomodule/redigo","github.com/yuin/gopher-lua"]],
+  "github.com/alicebob/miniredis/v2": ["v2.41.0","gomod:github.com/alicebob/miniredis/v2@v2.41.0","sha256-VN0TDA5E9ZtQSk+ooul63qh4RsvYa4FAD+ddLOVLs90=",1795606430,["github.com/yuin/gopher-lua"]]
+}

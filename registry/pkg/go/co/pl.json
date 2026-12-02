@@ -1,3 +1,4 @@
 {
-  "github.com/containerd/platforms": ["v0.2.1","gomod:github.com/containerd/platforms@v0.2.1","sha256-LEebUBy7WS8kOycQWm9nkqRKA69eTrwqG6UZYyLZ528=",1718055932,["github.com/containerd/log","github.com/opencontainers/image-spec","golang.org/x/sys"]]
+  "github.com/containerd/platforms": ["v0.2.1","gomod:github.com/containerd/platforms@v0.2.1","sha256-LEebUBy7WS8kOycQWm9nkqRKA69eTrwqG6UZYyLZ528=",1718055932,["github.com/containerd/log","github.com/opencontainers/image-spec","golang.org/x/sys"]],
+  "github.com/containerd/plugin": ["v1.1.0","gomod:github.com/containerd/plugin@v1.1.0","sha256-EbQ6W2PpqeQulyATohzyc74iIA6nNjutSiYw5rB0ZlA=",1767816255,["github.com/opencontainers/image-spec"]]
 }

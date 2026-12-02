@@ -1,0 +1,4 @@
+{
+  "github.com/go-task/slim-sprig": ["v2.20.0+incompatible","gomod:github.com/go-task/slim-sprig@v2.20.0+incompatible","sha256-+sSxgUPaV3Umz+leRnLnHlci01o3NlNiTtlES7EZFBU=",1560873280,["github.com/Masterminds/goutils","github.com/Masterminds/semver","github.com/google/uuid","github.com/huandu/xstrings","github.com/imdario/mergo","golang.org/x/crypto"]],
+  "github.com/gosimple/slug": ["v1.15.0","gomod:github.com/gosimple/slug@v1.15.0","sha256-EdplvG1kHz5LRHYLDO9ALj+BaB6b5blQzfa8KvRjKVA=",1734980620,["github.com/gosimple/unidecode"]]
+}

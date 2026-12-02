@@ -1,0 +1,3 @@
+{
+  "slice-deque": ["0.2.4","crate:slice-deque@0.2.4","sha256-VAW4+THjDWK+3tRw7LIL+NaZXIHvKR3Duxtw4lRNt2Q=",1558442714,["libc",["mach@0.2","mach"]],{"desc":"A double-ended queue that Deref's into a slice.","edition":"2018","features":["default","use_std"],"license":"MIT/Apache-2.0"}]
+}

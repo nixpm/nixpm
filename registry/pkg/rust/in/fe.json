@@ -1,3 +1,4 @@
 {
-  "infer": ["0.22.0","crate:infer@0.22.0","sha256-ibBscsqzTUwiiBDUOXS5+3XSY7m9EmePpVBiCVGfRJU=",1784127903,["cfb"],{"build":false,"desc":"Small crate to infer file type based on magic number signatures","features":["alloc","cfb","default","std"],"license":"MIT"}]
+  "infer": ["0.22.0","crate:infer@0.22.0","sha256-ibBscsqzTUwiiBDUOXS5+3XSY7m9EmePpVBiCVGfRJU=",1784127903,["cfb"],{"build":false,"desc":"Small crate to infer file type based on magic number signatures","features":["alloc","cfb","default","std"],"license":"MIT"}],
+  "infer@0.2": ["0.2.3","crate:infer@0.2.3","sha256-9fd3pSTuS9raLAeLJNEd3Xe4OXnYHteliW5YEPZQZsY=",1594914380,[],{"desc":"Small crate to infer file types based on its magic number signature","edition":"2018","license":"MIT"}]
 }

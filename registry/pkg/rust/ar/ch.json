@@ -1,0 +1,3 @@
+{
+  "archery": ["1.2.3","crate:archery@1.2.3","sha256-0DDLCW+psa/+CuKF3XFhrc8WbZIQSEVDAsddAvlGZT0=",1786317286,[],{"build":false,"desc":"Abstract over the atomicity of reference-counting pointers","edition":"2024","license":"MIT"}]
+}

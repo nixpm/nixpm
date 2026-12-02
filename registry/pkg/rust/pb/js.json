@@ -1,0 +1,4 @@
+{
+  "pbjson": ["0.9.0","crate:pbjson@0.9.0","sha256-FATe3aC1HbBtdUmsYfjiCHvqFMnHiQHZpdap+R4G5To=",1765281930,[["base64@0.22","base64"],"serde"],{"build":false,"desc":"Utilities for pbjson conversion","edition":"2024","license":"MIT"}],
+  "pbjson-build": ["0.9.0","crate:pbjson-build@0.9.0","sha256-+gaUKJLue6j7slyk+VfoNK2ErvBTF8LWURdozflLh1k=",1765285979,["heck",["itertools@0.14","itertools"],"prost","prost-types"],{"build":false,"desc":"Generates Serialize and Deserialize implementations for prost message types","edition":"2024","license":"MIT"}]
+}

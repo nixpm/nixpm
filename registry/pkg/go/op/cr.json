@@ -1,0 +1,3 @@
+{
+  "github.com/open-telemetry/opentelemetry-collector-contrib/extension/internal/credentialsfile": ["v0.166.0","gomod:github.com/open-telemetry/opentelemetry-collector-contrib/extension/internal/credentialsfile@v0.166.0","sha256-C9/TZ0LBgC/gKZePl5XOfNfKHicwRliRkTh5u7BOZ3o=",1795530374,["github.com/fsnotify/fsnotify","go.uber.org/zap"]]
+}

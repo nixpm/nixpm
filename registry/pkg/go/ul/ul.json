@@ -1,0 +1,3 @@
+{
+  "github.com/ultradns/ultradns-go-sdk": ["v1.8.6-20261009044533-535b847","gomod:github.com/ultradns/ultradns-go-sdk@v1.8.6-20261009044533-535b847","sha256-2EdDML6KWsOWCQ31E1fMn0RhJUh7Ct/kUUFNMtkigrQ=",1791521134,["golang.org/x/oauth2"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/moricho/tparallel": ["v0.3.2","gomod:github.com/moricho/tparallel@v0.3.2","sha256-cP7/T4ksjTNKPObu73ALkmoPRz5b3+XuoV6waqg+u9s=",1719381469,["github.com/gostaticanalysis/analysisutil","golang.org/x/tools"]]
+}

@@ -1,0 +1,3 @@
+{
+  "rstar": ["0.14.0","crate:rstar@0.14.0","sha256-qe2JxPvOLzsVdJTl8ImPLExzAUzl7bqKGuduaMAxYNE=",1793552065,["heapless","num-traits","ordered-float","smallvec"],{"build":false,"desc":"An R*-tree spatial index","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

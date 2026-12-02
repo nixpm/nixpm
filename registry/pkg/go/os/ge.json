@@ -1,3 +1,4 @@
 {
+  "github.com/oschwald/geoip2-golang": ["v1.13.0","gomod:github.com/oschwald/geoip2-golang@v1.13.0","sha256-B78c9b0EOXSKGkH30ga0kHqdzgZFMCxScEgLz7+9y5E=",1751917138,["github.com/oschwald/maxminddb-golang"]],
   "github.com/oschwald/geoip2-golang/v2": ["v2.5.0","gomod:github.com/oschwald/geoip2-golang/v2@v2.5.0","sha256-Ymv9deYbADes2IfgtvpK39/FvvHd0VEIqPI497W9OnA=",1791763846,["github.com/oschwald/maxminddb-golang/v2"]]
 }

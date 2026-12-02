@@ -1,4 +1,5 @@
 {
+  "github.com/shurcooL/htmlg": ["v0.0.0-20230705022835-a97fae3bef2c","gomod:github.com/shurcooL/htmlg@v0.0.0-20230705022835-a97fae3bef2c","sha256-E0nR9EaeeQ/LvmBG6b+0zYAdgEKvMxGxFK/sDBlI0JY=",1688524115,["golang.org/x/net"]],
   "github.com/shurcooL/httpfs": ["v0.0.0-20230704072500-f1e31cf0ba5c","gomod:github.com/shurcooL/httpfs@v0.0.0-20230704072500-f1e31cf0ba5c","sha256-SG7k2JRaf5zLbdWYdSZHg/j/72VoISgUq0eQed2OFWc=",1688455500,["github.com/shurcooL/httpgzip"]],
   "github.com/shurcooL/httpgzip": ["v0.0.0-20230704072819-d1585fc322fa","gomod:github.com/shurcooL/httpgzip@v0.0.0-20230704072819-d1585fc322fa","sha256-XvG9PMIHTecbVu4XMuX4voLHcuKqKpEA/cIa0m31TXI=",1688455699,["golang.org/x/net"]]
 }

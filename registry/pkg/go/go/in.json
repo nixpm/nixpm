@@ -1,4 +1,6 @@
 {
+  "buf.build/go/interrupt": ["v1.1.0","gomod:buf.build/go/interrupt@v1.1.0","sha256-oWjeNsM6SCbsclwANM6OrxLI7+R13kMKHJICp/Hwvog=",1746784288],
   "github.com/go-ini/ini": ["v1.68.0","gomod:github.com/go-ini/ini@v1.68.0","sha256-bIIeT3wkSaHrU3N3ckRha29i5zVW6ddMRiqRoIWcDfk=",1794429013],
+  "github.com/go-openapi/inflect": ["v1.0.1","gomod:github.com/go-openapi/inflect@v1.0.1","sha256-lnO3HopMumNvLd7+cSmX4pWMLKK5Z46YxTrasKsUOrE=",1789095977],
   "github.com/gordonklaus/ineffassign": ["v0.2.0","gomod:github.com/gordonklaus/ineffassign@v0.2.0","sha256-k2/OoEBZsbyiEKL2UfFS3FqHTdyWIrlC0gyr0ikYs9M=",1756020971,["golang.org/x/tools"]]
 }

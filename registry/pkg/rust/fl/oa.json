@@ -1,4 +1,6 @@
 {
   "float-cmp": ["0.10.0","crate:float-cmp@0.10.0","sha256-4ZPrsjymMiRjsiFsUsE1oel6VPSHwFzlxwKalw9Pll8=",1726793712,["num-traits"],{"build":false,"desc":"Floating point approximate comparison traits","edition":"2018","features":["default","num-traits","ratio"],"license":"MIT"}],
-  "float-cmp@0.9": ["0.9.0","crate:float-cmp@0.9.0","sha256-yxUlfXMn8hBoQ/IKpEaZAT+RGhtJf093WJvX4D9WO58=",1626909200,["num-traits"],{"desc":"Floating point approximate comparison traits","edition":"2018","features":["default","num-traits","ratio"],"license":"MIT"}]
+  "float-cmp@0.9": ["0.9.0","crate:float-cmp@0.9.0","sha256-yxUlfXMn8hBoQ/IKpEaZAT+RGhtJf093WJvX4D9WO58=",1626909200,["num-traits"],{"desc":"Floating point approximate comparison traits","edition":"2018","features":["default","num-traits","ratio"],"license":"MIT"}],
+  "float-ord": ["0.3.2","crate:float-ord@0.3.2","sha256-rxkVCIN97YUQi17PYJ5AU6AvlzqcH693hH0pXpJSI7k=",1627400428,[],{"desc":"A total ordering for floating-point numbers","edition":"2015","license":"MIT / Apache-2.0"}],
+  "float_next_after": ["2.0.0","crate:float_next_after@2.0.0","sha256-oNgGy7fLH4t8KiBaxXT81P8vr4np8NMbzG4nKUfOs0Q=",1771062072,[],{"build":false,"desc":"A trait for native rust f64/f32 nextafter","edition":"2018","license":"MIT"}]
 }

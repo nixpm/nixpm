@@ -1,3 +1,4 @@
 {
+  "github.com/moby/profiles/seccomp": ["v0.3.0","gomod:github.com/moby/profiles/seccomp@v0.3.0","sha256-HlxOUfEjQVacsiIpcHTi4KoAceVbLee3DNHRCZhGahE=",1791811197,["github.com/opencontainers/runtime-spec","golang.org/x/sys"]],
   "github.com/moby/sys/sequential": ["v0.7.0","gomod:github.com/moby/sys/sequential@v0.7.0","sha256-rPhDwWoxdeDrFMy6cRrzC709naqrmC0wsmUNut94+34=",1780667312,["golang.org/x/sys"]]
 }

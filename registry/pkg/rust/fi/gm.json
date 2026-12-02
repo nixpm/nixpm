@@ -1,0 +1,3 @@
+{
+  "figment": ["0.10.19","crate:figment@0.10.19","sha256-eJw+r5l43u5wta/l60dxAG1MNI2LB/2hDLhYyxSJNqY=",1715914497,["serde","uncased"],{"buildDeps":["version_check"],"desc":"A configuration library so con-free, it's unreal.","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "accesskit": ["0.25.2","crate:accesskit@0.25.2","sha256-+s1uofRHPiRzDHpU0SWBMJO7STkpRW/e749FejgURZg=",1792962398,["uuid"],{"build":false,"desc":"UI accessibility infrastructure across platforms","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "accesskit_consumer": ["0.39.2","crate:accesskit_consumer@0.39.2","sha256-BKZKYgDszR6oZOvHCK/6ycGxCLp3ywsuKsYXPvBMqZw=",1792962400,["accesskit","hashbrown"],{"build":false,"desc":"AccessKit consumer library (internal)","edition":"2024","license":"MIT OR Apache-2.0"}]
+}

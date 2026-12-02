@@ -1,0 +1,5 @@
+{
+  "fearless_simd": ["1.3.0","crate:fearless_simd@1.3.0","sha256-rFYAFlNfeDeNyURnWqcqgjEn/hLEMI+lM7dZNAX8bgI=",1795557745,[],{"build":false,"desc":"Safer and easier SIMD","edition":"2024","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "fearless_simd@0.4": ["0.4.1","crate:fearless_simd@0.4.1","sha256-Inv09c6x6rbpcYMt49gqh/GBbEFiy6glsPiKtQGGZSo=",1778924997,[],{"build":false,"desc":"Safer and easier SIMD","edition":"2024","features":["default","std"],"license":"Apache-2.0 OR MIT"}],
+  "fearless_simd_macros": ["0.1.0","crate:fearless_simd_macros@0.1.0","sha256-l2qqaxQSzDPe0Q4TYPsJKW7pj8fqq7KUBt/UwPjnd7Q=",1790018857,["proc-macro2","quote","syn"],{"build":false,"desc":"Procedural macros for fearless_simd","edition":"2024","license":"Apache-2.0 OR MIT","type":"proc-macro"}]
+}

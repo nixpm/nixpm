@@ -1,3 +1,4 @@
 {
-  "image-webp": ["0.2.4","crate:image-webp@0.2.4","sha256-Ev34VgYTN6eu1pUk12wVMMstKoDBOmI3iDgSLdxGjAU=",1756258875,["byteorder-lite","quick-error"],{"build":false,"desc":"WebP encoding and decoding in pure Rust","license":"MIT OR Apache-2.0"}]
+  "image-webp": ["0.2.4","crate:image-webp@0.2.4","sha256-Ev34VgYTN6eu1pUk12wVMMstKoDBOmI3iDgSLdxGjAU=",1756258875,["byteorder-lite","quick-error"],{"build":false,"desc":"WebP encoding and decoding in pure Rust","license":"MIT OR Apache-2.0"}],
+  "imagesize": ["0.15.0","crate:imagesize@0.15.0","sha256-cppAZR/d5Xj9wKVr41Bh6VNJDj2YQ/4S/tgWo2nQxrc=",1783616865,[],{"build":false,"desc":"Quick probing of image dimensions without loading the entire file.","features":["aesprite","astc","atc","bmp","dds","default","eac","etc2","exr","farbfeld","gif","hdr","heif","ico","ilbm","jpeg","jxl","ktx2","mod","png","pnm","psd","pvrtc","qoi","tga","tiff","vtf","webp"],"license":"MIT"}]
 }

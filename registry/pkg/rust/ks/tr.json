@@ -1,0 +1,3 @@
+{
+  "kstring": ["2.0.5","crate:kstring@2.0.5","sha256-NJeQSi9D/2bmDr52okLElOvgOnrBE4r9ycjYFfzH9wk=",1789748626,["static_assertions"],{"build":false,"desc":"Key String: optimized for map keys","features":["default","std","unsafe"],"license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "lzma-rs": ["0.3.0","crate:lzma-rs@0.3.0","sha256-QAyyfQpdGCJ5wum5Tf+Hfh7lJFwT+Pok5/0CP7bFO00=",1672792487,["byteorder","crc"],{"desc":"A codec for LZMA, LZMA2 and XZ written in pure Rust","edition":"2018","license":"MIT"}],
+  "lzma-rust2": ["0.26.0","crate:lzma-rust2@0.26.0","sha256-Z7YXt47lYR7ogFPBVLwaVUVqtI79eDTzrVFFFszEacs=",1795633752,["sha2"],{"build":false,"desc":"LZMA / LZMA2 / LZIP / XZ compression ported from 'tukaani xz for java'","edition":"2024","features":["default","encoder","lzip","optimization","sha2","std","xz"],"license":"Apache-2.0"}]
+}

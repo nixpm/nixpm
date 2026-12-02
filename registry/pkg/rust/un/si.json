@@ -1,0 +1,3 @@
+{
+  "unsigned-varint": ["0.8.0","crate:unsigned-varint@0.8.0","sha256-z19tbgpzRYIRPn2F9cBJuE634BSuzj6AewSj/VFgdI4=",1698861144,[],{"desc":"unsigned varint encoding","edition":"2018","license":"MIT"}]
+}

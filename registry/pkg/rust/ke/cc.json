@@ -1,3 +1,4 @@
 {
-  "keccak": ["0.2.2","crate:keccak@0.2.2","sha256-BW4QrEek8LtM27fX9v3YtzFR2SMX7l3ktgcO9a1quP0=",1787316913,["cfg-if"],{"build":false,"desc":"Pure Rust implementation of the Keccak sponge functions","edition":"2024","license":"Apache-2.0 OR MIT"}]
+  "keccak": ["0.2.2","crate:keccak@0.2.2","sha256-BW4QrEek8LtM27fX9v3YtzFR2SMX7l3ktgcO9a1quP0=",1787316913,["cfg-if"],{"build":false,"desc":"Pure Rust implementation of the Keccak sponge functions","edition":"2024","license":"Apache-2.0 OR MIT"}],
+  "keccak@0.1": ["0.1.6","crate:keccak@0.1.6","sha256-nldVKwiq8su3XGpBahHeh3GsITaUwVfrb8PYinsw2ZY=",1771005397,[],{"build":false,"desc":"Pure Rust implementation of the Keccak sponge function including the keccak-f and keccak-p variants","edition":"2018","license":"Apache-2.0 OR MIT"}]
 }

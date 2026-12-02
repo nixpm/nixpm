@@ -1,0 +1,4 @@
+{
+  "streaming-iterator": ["0.1.9","crate:streaming-iterator@0.1.9","sha256-qJkQqSbBzuZA02UJwCQGY8dJ9SITGwHGizDcZtld798=",1672968608,[],{"desc":"Streaming iterators","license":"MIT OR Apache-2.0"}],
+  "strength_reduce": ["0.2.4","crate:strength_reduce@0.2.4","sha256-gF3y7S70fLGAZxCfss1/ScePyEFwDBoAdy+VZ4cqNEw=",1667879209,[],{"desc":"Faster integer division and modulus operations","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

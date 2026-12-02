@@ -1,0 +1,3 @@
+{
+  "rle-decode-fast": ["1.0.3","crate:rle-decode-fast@1.0.3","sha256-OTJ6JwcZVvos2azFlg4cmmHZkX5tRG+qgjJKHToEbCg=",1643583416,[],{"desc":"Deprecated: this is available in stable Rust since 1.53 as Vec::extend_from_within(). Previsouly, the fastest way to implement any kind of decoding for Run Leng","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

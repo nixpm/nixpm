@@ -1,3 +1,4 @@
 {
-  "Inflector": ["0.11.4","crate:Inflector@0.11.4","sha256-0F4HrI+gNEDzvYJoyJgylAAJ5p6mp30jOFYGfj2exHQ=",1548017729,["lazy_static","regex"],{"crate":"inflector","desc":"Adds String based inflections for Rust. Snake, kebab, camel, sentence, class, title and table cases as well as ordinalize, deordinalize, demodulize, foreign key","edition":"2015","features":["default","heavyweight","lazy_static","regex"],"license":"BSD-2-Clause"}]
+  "Inflector": ["0.11.4","crate:Inflector@0.11.4","sha256-0F4HrI+gNEDzvYJoyJgylAAJ5p6mp30jOFYGfj2exHQ=",1548017729,["lazy_static","regex"],{"crate":"inflector","desc":"Adds String based inflections for Rust. Snake, kebab, camel, sentence, class, title and table cases as well as ordinalize, deordinalize, demodulize, foreign key","edition":"2015","features":["default","heavyweight","lazy_static","regex"],"license":"BSD-2-Clause"}],
+  "inflections": ["1.1.1","crate:inflections@1.1.1","sha256-E6O+qJhNKdNrWuUlzR5dGmlzavoUDsmXXx0E4Oxym+I=",1505411485,[],{"desc":"High performance inflection transformation library for changing properties of words like the case.","edition":"2015","license":"MIT"}]
 }

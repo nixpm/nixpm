@@ -1,0 +1,3 @@
+{
+  "virtue": ["0.0.19","crate:virtue@0.0.19","sha256-fqxPcz3WC9fc1MO56CNL67FdZD9EaHmg6+wbwF3/DuA=",1765956096,[],{"build":false,"desc":"A sinless derive macro helper","license":"MIT"}]
+}

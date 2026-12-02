@@ -1,0 +1,3 @@
+{
+  "if-addrs": ["0.15.0","crate:if-addrs@0.15.0","sha256-uuWziOe3p25NBEfjIWa0I2872ibgJTNjwpPM+AwZHAY=",1770530103,["libc"],{"build":false,"desc":"Return interface IP addresses on Posix and windows systems","license":"MIT OR BSD-3-Clause"}]
+}

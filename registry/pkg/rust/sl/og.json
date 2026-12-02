@@ -1,3 +1,5 @@
 {
-  "slog": ["2.8.2","crate:slog@2.8.2","sha256-U2U3u51fjIk7THGWJAiH6YhXTNhwBd/q0IBZc541QSo=",1760175800,[["erased-serde@0.3","erased_serde"],"serde_core"],{"buildDeps":["rustversion"],"desc":"Structured, extensible, composable logging for Rust","edition":"2018","features":["default","nested-values","std"],"license":"MPL-2.0 OR MIT OR Apache-2.0"}]
+  "slog": ["2.8.2","crate:slog@2.8.2","sha256-U2U3u51fjIk7THGWJAiH6YhXTNhwBd/q0IBZc541QSo=",1760175800,[["erased-serde@0.3","erased_serde"],"serde_core"],{"buildDeps":["rustversion"],"desc":"Structured, extensible, composable logging for Rust","edition":"2018","features":["default","nested-values","std"],"license":"MPL-2.0 OR MIT OR Apache-2.0"}],
+  "slog-async": ["2.8.0","crate:slog-async@2.8.0","sha256-t4WDoQVbd4xHFeH54lrsuNr5UM9WHSOdSt+1Vn+bbdw=",1693089093,["crossbeam-channel","slog","take_mut","thread_local"],{"desc":"Asynchronous drain for slog-rs","edition":"2015","entry":"lib.rs","features":["default"],"license":"MPL-2.0 OR MIT OR Apache-2.0"}],
+  "slog-scope": ["4.4.1","crate:slog-scope@4.4.1","sha256-30M4FHyOEiv9QysB5gGYIkJ2AeuhYLZEqiT34oLsbZQ=",1768412113,["arc-swap","lazy_static","slog"],{"build":false,"desc":"Logging scopes for slog-rs","edition":"2015","entry":"lib.rs","license":"MPL-2.0 OR MIT OR Apache-2.0"}]
 }

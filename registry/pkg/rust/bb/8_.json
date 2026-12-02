@@ -1,0 +1,3 @@
+{
+  "bb8": ["0.9.1","crate:bb8@0.9.1","sha256-x15dy0aHxoon0/D4ZxkapGJCyQ6RlAuA/zFeVfFA2Mo=",1763993293,["futures-util",["parking_lot@0.12","parking_lot"],"portable-atomic","tokio"],{"build":false,"desc":"Full-featured async (tokio-based) connection pool (like r2d2)","features":["default","parking_lot"],"license":"MIT"}]
+}

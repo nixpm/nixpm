@@ -1,0 +1,3 @@
+{
+  "xmlwriter": ["0.1.0","crate:xmlwriter@0.1.0","sha256-vmq6qfsz4bwE1E37ajO85MdxCgKNtFM6YoqgEef3xYY=",1565587736,[],{"desc":"A simple, streaming XML writer.","edition":"2018","license":"MIT"}]
+}

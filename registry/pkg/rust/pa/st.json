@@ -1,4 +1,5 @@
 {
   "paste": ["1.0.15","crate:paste@1.0.15","sha256-9OR8I0GUu1RxzPaDoiYcai++sf103K9SoioHXIewdR0=",1715046622,[],{"desc":"Macros for all your token pasting needs","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}],
-  "pastey": ["0.1.1","crate:pastey@0.1.1","sha256-KoYnxJVIz1Lhx9oN7VqgYdFjxUMo41uxswLkf/3L9c0=",1754972673,[],{"build":false,"desc":"Macros for all your token pasting needs. Successor of paste.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+  "pastey": ["0.1.1","crate:pastey@0.1.1","sha256-KoYnxJVIz1Lhx9oN7VqgYdFjxUMo41uxswLkf/3L9c0=",1754972673,[],{"build":false,"desc":"Macros for all your token pasting needs. Successor of paste.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "pastey@0.2": ["0.2.3","crate:pastey@0.2.3","sha256-aPzrjt2lNJeYAr0lpgDvKkap1F8sX8e7zl4FKOJUaDY=",1779255816,[],{"build":false,"desc":"Macros for all your token pasting needs. Successor of paste.","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
 }

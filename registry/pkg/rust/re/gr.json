@@ -1,0 +1,3 @@
+{
+  "regress": ["0.12.0","crate:regress@0.12.0","sha256-pUbALBp1cA7+SsDVblNrobrHFLGYPkt5McSb5KWYwAM=",1787524375,["memchr"],{"build":false,"desc":"A regular expression engine targeting EcmaScript syntax","edition":"2024","features":["backend-pikevm","default","std"],"license":"MIT OR Apache-2.0"}]
+}

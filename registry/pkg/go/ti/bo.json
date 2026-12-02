@@ -1,0 +1,3 @@
+{
+  "github.com/timakin/bodyclose": ["v0.0.0-20261107224203-8bb60b19bea4","gomod:github.com/timakin/bodyclose@v0.0.0-20261107224203-8bb60b19bea4","sha256-vziw3MYMkPdYXCDgq65/bSS2+2hUMO0vAPB5hEy7pZs=",1794091323,["github.com/gostaticanalysis/analysisutil","golang.org/x/tools"]]
+}

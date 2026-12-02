@@ -1,0 +1,3 @@
+{
+  "rtoolbox": ["0.0.6","crate:rtoolbox@0.0.6","sha256-w9955bSga0IdT1QA7CKuXmCMBReEwtgz/0qvBm3LdDY=",1787766286,["libc"],{"build":false,"desc":"Utility functions for other crates, no backwards compatibility guarantees.","edition":"2018","license":"Apache-2.0"}]
+}

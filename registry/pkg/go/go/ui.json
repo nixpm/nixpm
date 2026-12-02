@@ -1,0 +1,4 @@
+{
+  "github.com/gosuri/uilive": ["v0.0.4","gomod:github.com/gosuri/uilive@v0.0.4","sha256-xRo0ouLDmC6/mfc978Q+v3ra4jFKWIR2S56wQzuKhDc=",1578025443],
+  "github.com/gosuri/uitable": ["v0.0.4","gomod:github.com/gosuri/uitable@v0.0.4","sha256-BJTy9ab0bBNn4SVzJN9KPJQn/V1/5CFOjVsbbapPR40=",1573623557,["github.com/fatih/color","github.com/mattn/go-runewidth"]]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/sylvia7788/contextcheck": ["v1.1.6","gomod:github.com/sylvia7788/contextcheck@v1.1.6","sha256-SjO6DydNgsbb7XaDczenoeViLfnsEJu/38qHKY2qmWo=",1740705182,["github.com/gostaticanalysis/analysisutil","golang.org/x/tools"]]
+}

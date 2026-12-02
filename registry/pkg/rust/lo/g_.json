@@ -1,3 +1,4 @@
 {
-  "log": ["0.4.35","crate:log@0.4.35","sha256-pbbvU9h15TfOM5hIeqI3L4yMkaE54KRlz+ViExREY3I=",1793396179,[],{"desc":"A lightweight logging facade for Rust","features":["alloc","std"],"license":"MIT OR Apache-2.0"}]
+  "log": ["0.4.35","crate:log@0.4.35","sha256-pbbvU9h15TfOM5hIeqI3L4yMkaE54KRlz+ViExREY3I=",1793396179,[],{"desc":"A lightweight logging facade for Rust","features":["alloc","std"],"license":"MIT OR Apache-2.0"}],
+  "log@0.3": ["0.3.9","crate:log@0.3.9","sha256-Qrk9Rzt7/NcP2JkR1BlmT//BJgD8smfVf1hBei6/KaY=",1514152236,["log"],{"desc":"A lightweight logging facade for Rust","edition":"2015","features":["default","use_std"],"license":"MIT/Apache-2.0"}]
 }

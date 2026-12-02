@@ -1,0 +1,4 @@
+{
+  "atomicgo.dev/schedule": ["v0.1.0","gomod:atomicgo.dev/schedule@v0.1.0","sha256-tK/n1BjeoiblJ+9jDumrAKDS8cUfJXLnEQrLRrK9ixg=",1692553028],
+  "cosmossdk.io/schema": ["v1.1.0","gomod:cosmossdk.io/schema@v1.1.0","sha256-8d8z6Z8DyQjJRaPRGlLxLOF7dJoRXNjgVi7mcdB2YqI=",1744228421]
+}

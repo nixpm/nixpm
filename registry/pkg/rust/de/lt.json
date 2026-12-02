@@ -1,0 +1,3 @@
+{
+  "deltae": ["0.3.2","crate:deltae@0.3.2","sha256-xCewYgwuW3dRH2szKPU4DuWe353Se9bMsBsbndbMqgs=",1690294869,[],{"desc":"Calculate Delta E between two colors in CIE Lab space.","edition":"2018","license":"MIT"}]
+}

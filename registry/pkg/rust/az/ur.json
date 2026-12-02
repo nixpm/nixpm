@@ -1,0 +1,3 @@
+{
+  "azure_core_macros": ["1.0.0","crate:azure_core_macros@1.0.0","sha256-HMidqiDNS39UFTDneafaLxdQGC6j2FVxMGHdk4qfGAE=",1778610059,["proc-macro2","quote",["syn@2","syn"],"tracing"],{"build":false,"desc":"Procedural macros for client libraries built on azure_core.","license":"MIT","type":"proc-macro"}]
+}

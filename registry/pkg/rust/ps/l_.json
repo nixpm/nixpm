@@ -1,3 +1,4 @@
 {
+  "psl": ["2.1.265","crate:psl@2.1.265","sha256-ZKpgoZO20m70zzSms/fmV42/Rww9SvietN8qvZkisCM=",1795765136,["psl-types"],{"build":false,"desc":"Extract root domain and suffix from a domain name","edition":"2018","features":["default","helpers"],"license":"MIT/Apache-2.0"}],
   "psl-types": ["2.0.11","crate:psl-types@2.0.11","sha256-/5CC/nplu3X1zcyzjFY4F3YVQ7mSSpCCZQRcMj+Ib0Y=",1660128977,[],{"desc":"Common types for the public suffix implementation crates","edition":"2018","license":"MIT/Apache-2.0"}]
 }

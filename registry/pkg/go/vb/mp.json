@@ -1,0 +1,3 @@
+{
+  "github.com/vbauerster/mpb/v8": ["v8.16.3","gomod:github.com/vbauerster/mpb/v8@v8.16.3","sha256-3N6jA+maG98yMR4ErbalxYdfWYNFIvJM5GM3SFfSscE=",1792540784,["github.com/VividCortex/ewma","github.com/acarl005/stripansi","github.com/mattn/go-runewidth","github.com/vbauerster/cupwriter"]]
+}

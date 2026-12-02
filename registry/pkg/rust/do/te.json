@@ -1,3 +1,4 @@
 {
+  "dotenv": ["0.15.0","crate:dotenv@0.15.0","sha256-IaOh1ZHfxephIjRLZGKaWw7t7FpomWm36dLMFanH4Vs=",1571676672,[],{"desc":"A `dotenv` implementation for Rust","edition":"2018","license":"MIT"}],
   "dotenvy": ["0.15.7","crate:dotenvy@0.15.7","sha256-virK/TpYBmwTf5UCQCqC/df8iKYAzPBfsQ1nQkFKF2Y=",1679501081,[],{"desc":"A well-maintained fork of the dotenv crate","edition":"2018","license":"MIT"}]
 }

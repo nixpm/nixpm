@@ -1,3 +1,6 @@
 {
+  "github.com/jedib0t/go-pretty/v6": ["v6.9.3","gomod:github.com/jedib0t/go-pretty/v6@v6.9.3","sha256-R+MHYleV7A5yBfy6LarR+RULa8qf0TYEtP02UnfhfAI=",1795455620,["github.com/mattn/go-runewidth","github.com/rivo/uniseg","golang.org/x/term","golang.org/x/text"]],
+  "github.com/jedisct1/go-minisign": ["v0.0.0-20260527172527-a09352b57a22","gomod:github.com/jedisct1/go-minisign@v0.0.0-20260527172527-a09352b57a22","sha256-RY93i7q6+Azcpgm/GA9/Wjfz2EgGii6EZWQrD/gZl4g=",1779902727,["golang.org/x/crypto"]],
+  "github.com/jehiah/go-strftime": ["v0.0.0-20171201141054-1d33003b3869","gomod:github.com/jehiah/go-strftime@v0.0.0-20171201141054-1d33003b3869","sha256-qC8nxg1WZl8PvFI1OIa97yNIkcyOZv6NjsN5mIo//UI=",1512137454],
   "github.com/jessevdk/go-flags": ["v1.6.1","gomod:github.com/jessevdk/go-flags@v1.6.1","sha256-kef6ihlrf7VBVJCfEXqnLJE3jTOoCvRvilw48yFbTkg=",1718454289,["golang.org/x/sys"]]
 }

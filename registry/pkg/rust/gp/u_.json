@@ -1,0 +1,4 @@
+{
+  "gpu-descriptor": ["0.3.2","crate:gpu-descriptor@0.3.2","sha256-6A32o6j2zwGfFu4GN7KLbFiJylYDSmlxYB/4+/2ttwA=",1748019851,["bitflags","gpu-descriptor-types",["hashbrown@0.15","hashbrown"]],{"build":false,"desc":"Implementation agnostic descriptor allocator for Vulkan like APIs","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}],
+  "gpu-descriptor-types": ["0.2.0","crate:gpu-descriptor-types@0.2.0","sha256-swrFGSmhYtGydpo67BlRNRf1FG03beYYve/QY8l8WsU=",1712692686,["bitflags"],{"desc":"Core types of gpu-descriptor crate","edition":"2018","license":"MIT OR Apache-2.0"}]
+}

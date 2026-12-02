@@ -1,3 +1,4 @@
 {
+  "github.com/avast/retry-go": ["v2.7.0+incompatible","gomod:github.com/avast/retry-go@v2.7.0+incompatible","sha256-8nXRIZ6pb6aea7rHexRPHV6rt/QP7ax9odEAJnjuJSQ=",1602240469],
   "github.com/avast/retry-go/v4": ["v4.7.0","gomod:github.com/avast/retry-go/v4@v4.7.0","sha256-1q26EshI8UoTLORiphtOZmeJCSQeUnqKJGGzT/ZmEZg=",1760467111]
 }

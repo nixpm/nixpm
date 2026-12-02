@@ -1,0 +1,3 @@
+{
+  "github.com/nlnwa/whatwg-url": ["v0.9.1","gomod:github.com/nlnwa/whatwg-url@v0.9.1","sha256-Wdi1H9WlYliKjV9vTlT0x+9cE1cA4IqtjuB/p6ubxEQ=",1795080824,["github.com/nationallibraryofnorway/whatwg-url","golang.org/x/net","golang.org/x/text"]]
+}

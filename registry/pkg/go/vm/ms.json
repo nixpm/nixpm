@@ -1,5 +1,6 @@
 {
   "github.com/vmihailenco/msgpack": ["v3.3.3+incompatible","gomod:github.com/vmihailenco/msgpack@v3.3.3+incompatible","sha256-Vt+5VsySA806PswbRDm9/OwqmLLF0O/59XtgPOI9hNk=",1528881315],
   "github.com/vmihailenco/msgpack/v4": ["v4.3.13","gomod:github.com/vmihailenco/msgpack/v4@v4.3.13","sha256-UF69AMimBDtFpqqJ/GYRY4v6ujWwFCmezPFoVXRAFn8=",1696162886,["github.com/vmihailenco/tagparser"]],
-  "github.com/vmihailenco/msgpack/v5": ["v5.0.0-20260813205620-e158e8d3647e","gomod:github.com/mattermost/msgpack/v5@v5.0.0-20260813205620-e158e8d3647e","sha256-rUxRC+C7svDD1d2QfojSnqKvJ8wJK/iBlJk+K4/Hhrs=",1786654580,["github.com/vmihailenco/tagparser/v2"]]
+  "github.com/vmihailenco/msgpack/v5": ["v5.0.0-20260813205620-e158e8d3647e","gomod:github.com/mattermost/msgpack/v5@v5.0.0-20260813205620-e158e8d3647e","sha256-rUxRC+C7svDD1d2QfojSnqKvJ8wJK/iBlJk+K4/Hhrs=",1786654580,["github.com/vmihailenco/tagparser/v2"]],
+  "gopkg.in/vmihailenco/msgpack.v2": ["v2.9.2","gomod:gopkg.in/vmihailenco/msgpack.v2@v2.9.2","sha256-ga5tlfJFMr2DtIWR1L5hnTFLjUt1V0dnGfJ0bF7y3Hg=",1623239022]
 }

@@ -1,3 +1,4 @@
 {
-  "cpufeatures": ["0.3.1","crate:cpufeatures@0.3.1","sha256-ELBnIVFlLZ4nN+5YuhSNgjsWxeUh18fLuqEYFW5PHqQ=",1787769599,[],{"build":false,"desc":"Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets,\nwith no_std support and support for mobile targets including Android and iOS","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "cpufeatures": ["0.3.1","crate:cpufeatures@0.3.1","sha256-ELBnIVFlLZ4nN+5YuhSNgjsWxeUh18fLuqEYFW5PHqQ=",1787769599,[],{"build":false,"desc":"Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets,\nwith no_std support and support for mobile targets including Android and iOS","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "cpufeatures@0.2": ["0.2.17","crate:cpufeatures@0.2.17","sha256-2Eo+k6U0qJKIjibDcOjbd85grIOF4tgGZzZ4PB6XuDs=",1737768946,["libc"],{"build":false,"desc":"Lightweight runtime CPU feature detection for aarch64, loongarch64, and x86/x86_64 targets, with no_std support and support for mobile targets including Android","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

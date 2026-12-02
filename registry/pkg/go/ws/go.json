@@ -1,0 +1,3 @@
+{
+  "github.com/wsddn/go-ecdh": ["v0.0.0-20161211032359-48726bab9208","gomod:github.com/wsddn/go-ecdh@v0.0.0-20161211032359-48726bab9208","sha256-6/znpKwCnjp6RF/IgruQTwNeix0XmNODbeMD/zdH9Q8=",1481426639,["golang.org/x/crypto"]]
+}

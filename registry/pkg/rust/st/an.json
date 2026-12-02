@@ -1,0 +1,3 @@
+{
+  "standback": ["0.2.17","crate:standback@0.2.17","sha256-q6J4jccFRQwBQzqgXIIRU8gtjfVM0/HRdUxvDqd4Gzk=",1616380247,[],{"buildDeps":["version_check"],"desc":"New standard library, old compiler.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

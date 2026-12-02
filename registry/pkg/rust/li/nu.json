@@ -1,3 +1,4 @@
 {
-  "linux-raw-sys": ["0.12.1","crate:linux-raw-sys@0.12.1","sha256-syk6TlGevol6xQAS8HtCnIjDGBcLKcZ762areCAhvGM=",1766448007,[],{"build":false,"desc":"Generated bindings for Linux's userspace API","features":["auxvec","default","elf","errno","general","ioctl","net","no_std","std","system"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}]
+  "linux-raw-sys": ["0.12.1","crate:linux-raw-sys@0.12.1","sha256-syk6TlGevol6xQAS8HtCnIjDGBcLKcZ762areCAhvGM=",1766448007,[],{"build":false,"desc":"Generated bindings for Linux's userspace API","features":["auxvec","default","elf","errno","general","ioctl","net","no_std","std","system"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}],
+  "linux-raw-sys@0.4": ["0.4.15","crate:linux-raw-sys@0.4.15","sha256-AKZZc6rw2zUNOona9U51SRrAq6KCbTQfc0M6kkp74nk=",1736296676,[],{"build":false,"desc":"Generated bindings for Linux's userspace API","features":["default","errno","general","std"],"license":"Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT"}]
 }

@@ -2,5 +2,6 @@
   "github.com/op/go-logging": ["v0.0.0-20160315200505-970db520ece7","gomod:github.com/op/go-logging@v0.0.0-20160315200505-970db520ece7","sha256-0zZyfqRIi5GtSEj49A8ktzvOSZVbZIyu3viWZmyBgKw=",1458072305],
   "github.com/open-feature/go-sdk": ["v1.20.0","gomod:github.com/open-feature/go-sdk@v1.20.0","sha256-+TymEQgCSmspZKUVoZif1wNtJQE1/YoVN3l4sXKLyJE=",1792876749,["go.uber.org/mock","golang.org/x/sync"]],
   "github.com/opencontainers/go-digest": ["v1.0.0","gomod:github.com/opencontainers/go-digest@v1.0.0","sha256-JXXu4AUpeILtIG+g4EqrxypdKaNY7lvyMZtJb0MCbWw=",1589420760],
-  "github.com/opentracing-contrib/go-observer": ["v0.0.0-20250314031746-df52693353bc","gomod:github.com/opentracing-contrib/go-observer@v0.0.0-20250314031746-df52693353bc","sha256-/kya13nlDNvxD/+dG2GZy4B88ELn8vo+dVEAnc636fA=",1741922266,["github.com/opentracing/opentracing-go"]]
+  "github.com/opentracing-contrib/go-observer": ["v0.0.0-20250314031746-df52693353bc","gomod:github.com/opentracing-contrib/go-observer@v0.0.0-20250314031746-df52693353bc","sha256-/kya13nlDNvxD/+dG2GZy4B88ELn8vo+dVEAnc636fA=",1741922266,["github.com/opentracing/opentracing-go"]],
+  "github.com/opentracing-contrib/go-stdlib": ["v1.1.1","gomod:github.com/opentracing-contrib/go-stdlib@v1.1.1","sha256-5OmkroI30ZYCLtymIAbHOY2Oy0Z56Am3ygmGaPQbzmo=",1767835638,["github.com/opentracing/opentracing-go"]]
 }

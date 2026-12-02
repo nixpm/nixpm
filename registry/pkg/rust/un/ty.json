@@ -1,0 +1,3 @@
+{
+  "unty": ["0.0.5","crate:unty@0.0.5","sha256-Zq0V90HSYw92rj1Xtm7tadFtz7AkveR7+KD1WrgpXLc=",1765956069,[],{"build":false,"desc":"Explicitly types your generics","license":"MIT OR Apache-2.0"}]
+}

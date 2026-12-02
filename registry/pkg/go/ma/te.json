@@ -1,0 +1,4 @@
+{
+  "github.com/maratori/testableexamples": ["v1.0.1","gomod:github.com/maratori/testableexamples@v1.0.1","sha256-FF+J9uDbpn1eH0REuUZcrjUaxkCEOYIrY0do/vWNGtk=",1762482389,["golang.org/x/tools"]],
+  "github.com/maratori/testpackage": ["v1.1.2","gomod:github.com/maratori/testpackage@v1.1.2","sha256-nfYclGgEWx9QQ62C95Xoz1LqyR4tFvRlpLg4oGdaz4g=",1762483666,["golang.org/x/tools"]]
+}

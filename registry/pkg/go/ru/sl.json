@@ -1,0 +1,3 @@
+{
+  "github.com/RussellLuo/slidingwindow": ["v0.0.0-20200528002341-535bb99d338b","gomod:github.com/RussellLuo/slidingwindow@v0.0.0-20200528002341-535bb99d338b","sha256-vP9lRIe2gx89agKZ3uLAPhML4yWl2P1ENL+LybQu+uI=",1590625421,["github.com/go-redis/redis","github.com/prometheus/client_golang"]]
+}

@@ -1,3 +1,5 @@
 {
+  "path-clean": ["1.0.1","crate:path-clean@1.0.1","sha256-P8CWkr2B7bsnLR44uWGr0xggNrngOWg9H+3oTxSYRJw=",1677209064,[],{"desc":"A Rust implementation of cleanname or path.Clean","edition":"2015","license":"MIT OR Apache-2.0"}],
+  "path-slash": ["0.2.1","crate:path-slash@0.2.1","sha256-ee8pJIJpczpvJW+eLzGMrhhvk8ceUyb5nD0L15qJlnc=",1659788024,[],{"desc":"Conversion to/from a file path from/to slash path","edition":"2018","license":"MIT"}],
   "pathdiff": ["0.2.3","crate:pathdiff@0.2.3","sha256-rgICFHKUFV+DhIgTHmHSpl4e9nAFmK91vqF6MTIoKQg=",1732558515,[],{"build":false,"desc":"Library for diffing paths to obtain relative paths","edition":"2018","license":"MIT/Apache-2.0"}]
 }

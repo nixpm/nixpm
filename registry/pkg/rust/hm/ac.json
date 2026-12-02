@@ -1,3 +1,6 @@
 {
-  "hmac": ["0.13.0","crate:hmac@0.13.0","sha256-KELx5E4kEWA9B9qG3YFgGU/eka5ZOIxKp09QlMjhZnQ=",1774826361,["digest"],{"build":false,"desc":"Generic implementation of Hash-based Message Authentication Code (HMAC)","edition":"2024","license":"MIT OR Apache-2.0"}]
+  "hmac": ["0.13.0","crate:hmac@0.13.0","sha256-KELx5E4kEWA9B9qG3YFgGU/eka5ZOIxKp09QlMjhZnQ=",1774826361,["digest"],{"build":false,"desc":"Generic implementation of Hash-based Message Authentication Code (HMAC)","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "hmac-drbg": ["0.3.0","crate:hmac-drbg@0.3.0","sha256-g124uY2JpqWgf4ARzZx5e3mhGdqOCEmMERfj7CEG610=",1592188063,[["digest@0.9","digest"],["generic-array@0.14","generic_array"],["hmac@0.8","hmac"]],{"desc":"Pure Rust implementation of Hmac DRBG.","edition":"2018","license":"Apache-2.0"}],
+  "hmac-sha256": ["1.1.15","crate:hmac-sha256@1.1.15","sha256-G6PYgO2a/1WNQTZ3UbgQGh0mJG9GnxDpTLuFeaxgLjA=",1790326701,[],{"build":false,"desc":"SHA256 hashing, HMAC-SHA256 authentication, and HKDF-SHA256 key derivation in pure Rust, with no_std support","features":["default"],"license":"ISC"}],
+  "hmac@0.8": ["0.8.1","crate:hmac@0.8.1","sha256-ugIBl1Juk9I75q/M2DzQdIgYocyaWXFXYx9mEabM2ZE=",1593008484,[["crypto-mac@0.8","crypto_mac"],["digest@0.9","digest"]],{"desc":"Generic implementation of Hash-based Message Authentication Code (HMAC)","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

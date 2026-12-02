@@ -1,0 +1,3 @@
+{
+  "duct": ["1.1.2","crate:duct@1.1.2","sha256-2cokF/Dbw9wYgMpQG4BosLUIZkZ4jK91A7GUu8nN2o8=",1788463092,["libc","os_pipe","shared_child","shared_thread"],{"build":false,"desc":"a library for running child processes","features":["default","timeout"],"license":"MIT"}]
+}

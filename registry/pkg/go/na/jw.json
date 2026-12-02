@@ -1,0 +1,4 @@
+{
+  "github.com/nats-io/jwt": ["v1.2.2","gomod:github.com/nats-io/jwt@v1.2.2","sha256-zdJA08no4TgZ6njDRiW02vdoO+VxntwurmMZtDAElzo=",1606754594,["github.com/nats-io/nkeys"]],
+  "github.com/nats-io/jwt/v2": ["v2.8.3","gomod:github.com/nats-io/jwt/v2@v2.8.3","sha256-ntuLAzHndEHVJn84pszQJzR3qwI986ZGpkB+23YLUZQ=",1793960377,["github.com/nats-io/nkeys"]]
+}

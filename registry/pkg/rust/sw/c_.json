@@ -1,0 +1,5 @@
+{
+  "swc_eq_ignore_macros": ["2.0.0","crate:swc_eq_ignore_macros@2.0.0","sha256-kM6C793whEIBJYkao+xQHEkd5+qjJW+M3sLDQy4r2aM=",1795156903,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Macros for EqIgnoreSpan and TypeEq.","license":"Apache-2.0","type":"proc-macro"}],
+  "swc_macros_common": ["1.0.2","crate:swc_macros_common@1.0.2","sha256-yHl07bSGB3SQOUYRXojQSZXHHSGCQaoFPlBcxL66mDg=",1795156907,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Common utilities for swc macros.","license":"Apache-2.0"}],
+  "swc_visit": ["3.0.0","crate:swc_visit@3.0.0","sha256-Lzmwu5phXNLugC1NFmrwCKobFfF/3q4mELOkCqRyagY=",1795156943,["either"],{"build":false,"desc":"Visitor generator for stable rustc","license":"Apache-2.0"}]
+}

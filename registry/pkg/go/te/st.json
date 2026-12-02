@@ -1,0 +1,4 @@
+{
+  "github.com/tebeka/strftime": ["v0.1.5","gomod:github.com/tebeka/strftime@v0.1.5","sha256-KzlaK1hqmYGbmTV4ff5XVEdxASJcEl3sbV2gAqdoWlU=",1595854446],
+  "sigs.k8s.io/testing_frameworks": ["v0.1.2","gomod:sigs.k8s.io/testing_frameworks@v0.1.2","sha256-4YTIH/hAOxmN3x64soggcHVSRRryjtTtI1ckLbD5agk=",1569487989]
+}

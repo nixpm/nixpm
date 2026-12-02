@@ -1,0 +1,4 @@
+{
+  "github.com/go-playground/form/v4": ["v4.5.1","gomod:github.com/go-playground/form/v4@v4.5.1","sha256-gYDHUpU+Pb9MulM2evN1EFkCCnb0f10VKV6J2rOwuJc=",1793481927],
+  "github.com/gostaticanalysis/forcetypeassert": ["v0.2.0","gomod:github.com/gostaticanalysis/forcetypeassert@v0.2.0","sha256-gyFEyvO5b/aMY41Z7z+QAyB5GRN9OMfzc3+qcIG5ZKc=",1739426276,["golang.org/x/tools"]]
+}

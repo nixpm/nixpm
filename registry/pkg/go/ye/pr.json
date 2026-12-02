@@ -1,0 +1,3 @@
+{
+  "github.com/yeya24/promlinter": ["v0.3.0","gomod:github.com/yeya24/promlinter@v0.3.0","sha256-vrO8dK0ASSO33hbWogJH/Q8yId0aEvrCWnedlSZgTDM=",1713809168,["github.com/prometheus/client_golang","github.com/prometheus/client_model"]]
+}

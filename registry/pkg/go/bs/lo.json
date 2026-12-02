@@ -1,0 +1,3 @@
+{
+  "github.com/bshuster-repo/logrus-logstash-hook": ["v1.1.0","gomod:github.com/bshuster-repo/logrus-logstash-hook@v1.1.0","sha256-Qkt0aURfYFWZVxmX5kD24x+Iqz7CNtNj1Hpzxp+goMY=",1667161268,["github.com/sirupsen/logrus"]]
+}

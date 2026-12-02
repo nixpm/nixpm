@@ -1,3 +1,4 @@
 {
-  "ed25519": ["3.0.0","crate:ed25519@3.0.0","sha256-1b7h+j8+m/hoceOJ+D2acOLYLc9BOQrdqooG3Qt4s58=",1777825774,["signature"],{"build":false,"desc":"Edwards Digital Signature Algorithm (EdDSA) over Curve25519 (as specified in RFC 8032) support library providing signature type definitions and PKCS#8 private k","edition":"2024","features":["alloc","default"],"license":"Apache-2.0 OR MIT"}]
+  "ed25519": ["3.0.0","crate:ed25519@3.0.0","sha256-1b7h+j8+m/hoceOJ+D2acOLYLc9BOQrdqooG3Qt4s58=",1777825774,["signature"],{"build":false,"desc":"Edwards Digital Signature Algorithm (EdDSA) over Curve25519 (as specified in RFC 8032) support library providing signature type definitions and PKCS#8 private k","edition":"2024","features":["alloc","default"],"license":"Apache-2.0 OR MIT"}],
+  "ed25519@2": ["2.2.3","crate:ed25519@2.2.3","sha256-/6cBJuNJtq8NtIPDXafulIj47XThQ0YSYWpJ3U/dg6g=",1697397177,[["signature@2","signature"]],{"desc":"Edwards Digital Signature Algorithm (EdDSA) over Curve25519 (as specified in RFC 8032) support library providing signature type definitions and PKCS#8 private k","features":["default","std"],"license":"Apache-2.0 OR MIT"}]
 }

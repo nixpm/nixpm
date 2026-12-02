@@ -1,0 +1,3 @@
+{
+  "keyboard-types": ["0.8.3","crate:keyboard-types@0.8.3","sha256-jJe8WqMxqTMdKoR40prLMdo0y21Kuy2ciidGahU3KrE=",1759424730,["bitflags"],{"build":false,"desc":"Contains types to define keyboard related events.","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

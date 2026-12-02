@@ -1,0 +1,3 @@
+{
+  "delegate": ["0.13.5","crate:delegate@0.13.5","sha256-4ss6YqZdrYMCOJcvTZWiWUCObGJlQIm0aVT0zZ/cg3g=",1763379878,["proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Method delegation with less boilerplate","edition":"2018","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

@@ -1,4 +1,8 @@
 {
+  "structmeta": ["0.4.0","crate:structmeta@0.4.0","sha256-9BDActhf+uwQXLo3V0mNZHaQxzIh6u7XFA4CBgw2hLQ=",1784733019,["proc-macro2","quote","structmeta-derive","syn"],{"build":false,"desc":"Parse Rust's attribute arguments by defining a struct.","edition":"2024","license":"MIT OR Apache-2.0"}],
+  "structmeta-derive": ["0.4.0","crate:structmeta-derive@0.4.0","sha256-lQQhgtqw/UZM0GltIbNmKdoKMe4F7b5pJpBuA6961PY=",1784733017,["proc-macro2","quote","syn"],{"build":false,"desc":"derive macro for structmeta crate.","edition":"2024","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "structmeta-derive@0.3": ["0.3.0","crate:structmeta-derive@0.3.0","sha256-LMJaBRbHHAa5+FDqGaypwebnSY7G5rfxf0q9a2PYskc=",1706958997,["proc-macro2","quote",["syn@2","syn"]],{"desc":"derive macro for structmeta crate.","license":"MIT OR Apache-2.0","type":"proc-macro"}],
+  "structmeta@0.3": ["0.3.0","crate:structmeta@0.3.0","sha256-iI0UPIBu2QYk7gzJP7bqEES5/oOb5Vnf25qBNFFJdWQ=",1706959032,["proc-macro2","quote",["structmeta-derive@0.3","structmeta_derive"],["syn@2","syn"]],{"desc":"Parse Rust's attribute arguments by defining a struct.","license":"MIT OR Apache-2.0"}],
   "strum": ["0.28.0","crate:strum@0.28.0","sha256-Lza72NPsi49qZ4/3wBvoXiWmyW2IMNo5vlDHxE4AFf4=",1771775176,[],{"build":false,"desc":"Helpful macros for working with enums and strings","features":["default","std"],"license":"MIT"}],
   "strum_macros": ["0.28.0","crate:strum_macros@0.28.0","sha256-sUaznJCXuFJTHM8/mLRtIKnf+w0ZnaEL+3XUQn31Jek=",1771775161,["heck","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Helpful macros for working with enums and strings","license":"MIT","type":"proc-macro"}]
 }

@@ -1,3 +1,5 @@
 {
-  "memmap2": ["0.9.12","crate:memmap2@0.9.12","sha256-1jENdHGvIvbJM+CNTkcOQMLiHDOU2ySC+wPmW2c9k1E=",1792605390,["libc"],{"desc":"Cross-platform Rust API for memory-mapped file IO","license":"MIT OR Apache-2.0"}]
+  "memmap": ["0.7.0","crate:memmap@0.7.0","sha256-KNCq3D+m+lHGkM3wrPBh3Qx5PQfC+J7NLXHATW75Ocg=",1537420306,["libc"],{"desc":"Cross-platform Rust API for memory-mapped file IO","edition":"2015","license":"MIT/Apache-2.0"}],
+  "memmap2": ["0.9.12","crate:memmap2@0.9.12","sha256-1jENdHGvIvbJM+CNTkcOQMLiHDOU2ySC+wPmW2c9k1E=",1792605390,["libc"],{"desc":"Cross-platform Rust API for memory-mapped file IO","license":"MIT OR Apache-2.0"}],
+  "memmem": ["0.1.1","crate:memmem@0.1.1","sha256-ow4o/kPYShTxfYOvRfNMdj4m70jPrJJ4TaDuGK7v8U4=",1462097748,[],{"desc":"Substring searching","edition":"2015","license":"MIT/Apache-2.0"}]
 }

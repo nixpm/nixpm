@@ -1,0 +1,3 @@
+{
+  "tera": ["2.4.0","crate:tera@2.4.0","sha256-x+4Lu0Sxthmo+OKr315mE9N4ChhSQOnf2MuVDh2rSnk=",1789131373,["serde"],{"build":false,"desc":"A template engine for Rust based on Jinja2/Django","edition":"2024","features":["default"],"license":"MIT"}]
+}

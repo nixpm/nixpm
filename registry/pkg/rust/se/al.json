@@ -1,0 +1,3 @@
+{
+  "sealed": ["0.7.0","crate:sealed@0.7.0","sha256-eXr7w+VlDXwd+/tN4tzMp+cu13Ef4gri3YTDA4ute7I=",1784722416,["proc-macro2","quote","syn"],{"desc":"Macro for sealing traits and structures","license":"MIT OR Apache-2.0","type":"proc-macro"}]
+}

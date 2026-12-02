@@ -1,5 +1,6 @@
 {
   "github.com/hailocab/go-hostpool": ["v0.0.0-20160125115350-e80d13ce29ed","gomod:github.com/hailocab/go-hostpool@v0.0.0-20160125115350-e80d13ce29ed","sha256-kuwYOLDC6v1Y2In13F2mNzn72LteX0bZTDOQBdk/k4g=",1453722830],
+  "github.com/hanwen/go-fuse/v2": ["v2.12.1","gomod:github.com/hanwen/go-fuse/v2@v2.12.1","sha256-ZNmPpDHOmaNvDipyF6zdyCbW1OU/dvzqEmccmSMXSqU=",1792604682,["golang.org/x/sys"]],
   "github.com/hashicorp/go-bexpr": ["v0.1.17","gomod:github.com/hashicorp/go-bexpr@v0.1.17","sha256-jR0Y/veWmhHbT3/9eyZTlVdm1BmmEFHwBFfNT+ocMhA=",1791935189,["github.com/mitchellh/mapstructure","github.com/mitchellh/pointerstructure"]],
   "github.com/hashicorp/go-checkpoint": ["v0.5.0","gomod:github.com/hashicorp/go-checkpoint@v0.5.0","sha256-RlPfyVvsXPBWKKiNm694MbOGEgtPcGOhmV72wnDPvSs=",1548357219,["github.com/hashicorp/go-cleanhttp","github.com/hashicorp/go-uuid"]],
   "github.com/hashicorp/go-cleanhttp": ["v0.5.2","gomod:github.com/hashicorp/go-cleanhttp@v0.5.2","sha256-MI86Tfuc/iAeuOd5IPbQ5IERTRo+Mk9VSRVpEKbQA0g=",1612378273],

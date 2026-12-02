@@ -1,0 +1,3 @@
+{
+  "mvdan.cc/lint": ["v0.0.0-20170908181259-adc824a0674b","gomod:mvdan.cc/lint@v0.0.0-20170908181259-adc824a0674b","sha256-zopzC9c1tV3yb0TjGl5GxpakjrUjUV/eWfi3dtMyCMc=",1504894379,["golang.org/x/tools"]]
+}

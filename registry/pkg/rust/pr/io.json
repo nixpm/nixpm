@@ -1,0 +1,3 @@
+{
+  "priority-queue": ["2.7.0","crate:priority-queue@2.7.0","sha256-yV1FX7TcabWGfMGWnzNtIXhe9WdKgpbKYT2Nc8FRZ40=",1758993580,["equivalent","indexmap"],{"build":false,"desc":"A Priority Queue implemented as a heap with a function to efficiently change the priority of an item.","features":["default","std"],"license":"LGPL-3.0-or-later OR MPL-2.0"}]
+}

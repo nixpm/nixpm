@@ -1,0 +1,3 @@
+{
+  "is-macro": ["0.3.8","crate:is-macro@0.3.8","sha256-zHQO1NUSB5MAOCartVQPk4/0DAdNJxwLiaFNPOeTTLk=",1787360959,["heck","proc-macro2","quote",["syn@2","syn"]],{"build":false,"desc":"Derive methods for using custom enums like Option / Result","edition":"2018","license":"Apache-2.0","type":"proc-macro"}]
+}

@@ -1,0 +1,3 @@
+{
+  "tree-sitter-language": ["0.1.9","crate:tree-sitter-language@0.1.9","sha256-FEPtKM6W0dz28xO3ZX/+IZBT1QfGFWKSWwayezJgnDM=",1791481456,[],{"desc":"The tree-sitter Language type, used by the library and by language implementations","edition":"2024","entry":"src/language.rs","license":"MIT"}]
+}

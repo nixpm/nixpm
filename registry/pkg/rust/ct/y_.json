@@ -1,0 +1,3 @@
+{
+  "cty": ["0.2.2","crate:cty@0.2.2","sha256-2QQD0wA7Gavdgu66JIlME7WkPP89ogKrvoj3upHOOtI=",1633780604,[],{"desc":"Type aliases to C types like c_int for use with bindgen","edition":"2015","license":"MIT OR Apache-2.0"}]
+}

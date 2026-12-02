@@ -1,0 +1,4 @@
+{
+  "sized-chunks": ["0.7.0","crate:sized-chunks@0.7.0","sha256-9/VJwn/05N8kdn0Cxriy4qQHxTOWl42zCBtGPVi0VvE=",1651248427,["bitmaps"],{"desc":"Efficient sized chunk datatypes","edition":"2018","features":["default","std"],"license":"MPL-2.0+"}],
+  "sized-chunks@0.6": ["0.6.5","crate:sized-chunks@0.6.5","sha256-s5K6ZSH86iWj5jAEFZddirKuF/J/8t7+eZWz+WjkDTs=",1618587301,[["bitmaps@2","bitmaps"],"typenum"],{"desc":"Efficient sized chunk datatypes","edition":"2018","features":["default","std"],"license":"MPL-2.0+"}]
+}

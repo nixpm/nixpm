@@ -1,0 +1,3 @@
+{
+  "modifier": ["0.1.0","crate:modifier@0.1.0","sha256-zT2BoO+THfkuN4lY3Fg/WthYCr5VAuJsyZGTYt3XLP4=",1428033843,[],{"desc":"Fluid chaining APIs for both mutable ownership types.","edition":"2015","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "github.com/cockroachdb/redact": ["v1.1.8","gomod:github.com/cockroachdb/redact@v1.1.8","sha256-d+ieUDGk8JEsM3IioMoopzzxaaozxYUtPQRTOidiXrI=",1773423066]
+  "github.com/cockroachdb/redact": ["v1.1.8","gomod:github.com/cockroachdb/redact@v1.1.8","sha256-d+ieUDGk8JEsM3IioMoopzzxaaozxYUtPQRTOidiXrI=",1773423066],
+  "xorm.io/core": ["v0.7.3","gomod:xorm.io/core@v0.7.3","sha256-MqqZ3Bad4mlNMxb5Gt6uNm1KXrhYi34U0RjpwvUUUAo=",1579424651]
 }

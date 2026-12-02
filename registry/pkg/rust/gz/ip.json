@@ -1,0 +1,3 @@
+{
+  "gzip-header": ["1.1.0","crate:gzip-header@1.1.0","sha256-NcXnpK1KiWl0+HiCvEeBDM/P4GSIzOQhZ3hpjzbTp4U=",1776294664,["crc32fast"],{"build":false,"desc":"A crate for decoding and encoding the header part of gzip files based on the gzip header implementation in the flate2 crate.","edition":"2018","features":["default","std"],"license":"MIT/Apache-2.0"}]
+}

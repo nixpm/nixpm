@@ -1,0 +1,3 @@
+{
+  "dasp_sample": ["0.11.0","crate:dasp_sample@0.11.0","sha256-plJJpiUErSWEHZ5xInCYz7J/cTplm5vUrmE9bbAcYqQ=",1590778491,[],{"desc":"An abstraction for audio PCM DSP samples, along with useful conversions and operations.","edition":"2018","features":["default","std"],"license":"MIT OR Apache-2.0"}]
+}

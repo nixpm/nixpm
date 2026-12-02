@@ -1,0 +1,3 @@
+{
+  "kube-derive": ["5.2.0","crate:kube-derive@5.2.0","sha256-9CYFbF71q5oc9ia7OgKdrv2j0qnV3ZIEAVWHRunF1G4=",1795555835,["darling","proc-macro2","quote","serde","serde_json","syn"],{"build":false,"desc":"Custom derives for the kube kubernetes crates","edition":"2024","license":"Apache-2.0","type":"proc-macro"}]
+}

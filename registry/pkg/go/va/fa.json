@@ -1,4 +1,6 @@
 {
   "github.com/valyala/fasthttp": ["v1.51.0","gomod:github.com/valyala/fasthttp@v1.51.0","sha256-QvEITqyS9TSG4frhlzrkO2suCq8Lnp9UrJJBZBJfCco=",1699803759,["github.com/andybalholm/brotli","github.com/klauspost/compress","github.com/valyala/bytebufferpool","github.com/valyala/tcplisten","golang.org/x/net"]],
+  "github.com/valyala/fastjson": ["v1.6.10","gomod:github.com/valyala/fastjson@v1.6.10","sha256-W0Bl0JvHImlCBybWnJ4hBUEKC/SIxzP8rryBarg8hM0=",1771676152],
+  "github.com/valyala/fastrand": ["v1.1.0","gomod:github.com/valyala/fastrand@v1.1.0","sha256-HFq/+r7dk0bZ8D8/i6aWZnQl0RgyHhra52lmXn35dSs=",1631685480],
   "github.com/valyala/fasttemplate": ["v1.2.2","gomod:github.com/valyala/fasttemplate@v1.2.2","sha256-5n22iC20qkvEJ/C5y8d476bq9d0jG9R/JOz8WfUSzuc=",1666077889,["github.com/valyala/bytebufferpool"]]
 }

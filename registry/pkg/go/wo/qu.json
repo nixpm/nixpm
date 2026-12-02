@@ -1,0 +1,3 @@
+{
+  "github.com/wolfeidau/quickzip": ["v1.0.3","gomod:github.com/wolfeidau/quickzip@v1.0.3","sha256-rpbrsc7BuzCfHwMGpbaoKDv0kD/uyNd4nY5nrOBemqA=",1785892950,["github.com/klauspost/compress","github.com/saracen/zipextra","golang.org/x/sync","golang.org/x/sys"]]
+}

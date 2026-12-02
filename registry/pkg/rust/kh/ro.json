@@ -1,0 +1,4 @@
+{
+  "khronos-egl": ["6.0.0","crate:khronos-egl@6.0.0","sha256-BGM8mAgTaBUUXFAj7UB/XVq3elK4OzY0ieTbGyefVLY=",1696508788,["libc"],{"desc":"Rust bindings for EGL","features":["1_0","1_1","1_2","1_3","1_4","1_5","default"],"license":"MIT/Apache-2.0"}],
+  "khronos_api": ["3.1.0","crate:khronos_api@3.1.0","sha256-qNNoMfebHC+NAmIST0QGjVuRXsa01KjWOHK+VOoJnM8=",1554094325,[],{"desc":"The Khronos XML API Registry, exposed as byte string constants.","edition":"2015","license":"Apache-2.0"}]
+}

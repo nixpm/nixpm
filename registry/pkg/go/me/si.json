@@ -1,0 +1,3 @@
+{
+  "github.com/metalmatze/signal": ["v0.0.0-20210307161603-1c9aa721a97a","gomod:github.com/metalmatze/signal@v0.0.0-20210307161603-1c9aa721a97a","sha256-DHRy97re1brDnDY6dUp/jlSysxn1SkhKdUsWDlmlkEk=",1615133763,["github.com/prometheus/client_golang"]]
+}

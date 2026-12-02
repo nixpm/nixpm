@@ -1,3 +1,4 @@
 {
+  "github.com/ryancurrah/gomodguard": ["v1.4.1","gomod:github.com/ryancurrah/gomodguard@v1.4.1","sha256-x8cR72D1u9BbrvEJQkqilHBqGt4THVuv5BddEBidJhk=",1741107381,["github.com/Masterminds/semver/v3","github.com/mitchellh/go-homedir","github.com/phayes/checkstyle","golang.org/x/mod","gopkg.in/yaml.v3"]],
   "github.com/ryanuber/go-glob": ["v1.0.0","gomod:github.com/ryanuber/go-glob@v1.0.0","sha256-/kMNUTpnSck5NRylr3YH1muBqsPfmj0FmNeuon+om6M=",1548357752]
 }

@@ -1,3 +1,4 @@
 {
+  "github.com/smartystreets/go-aws-auth": ["v0.0.0-20180515143844-0c1422d1fdb9","gomod:github.com/smartystreets/go-aws-auth@v0.0.0-20180515143844-0c1422d1fdb9","sha256-Uyyp4ej8H3I3gW2WoGkBfzWIP3KCrgx1AsyFPeZDo0s=",1526395124],
   "github.com/smartystreets/goconvey": ["v1.8.1","gomod:github.com/smartystreets/goconvey@v1.8.1","sha256-djMNSH0i56mP80O7oBjLtwqGpgDDuj/7RWM7WvjoDPE=",1687966977,["github.com/jtolds/gls","github.com/smarty/assertions","golang.org/x/tools"]]
 }

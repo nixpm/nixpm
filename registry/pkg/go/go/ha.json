@@ -1,3 +1,4 @@
 {
+  "github.com/gohugoio/hashstructure": ["v1.1.0","gomod:github.com/gohugoio/hashstructure@v1.1.0","sha256-lUPejpMFot8muTl7EoiLkYI62Byiu3gpxnPf5Rpe8hc=",1787995583],
   "github.com/gorilla/handlers": ["v1.5.2","gomod:github.com/gorilla/handlers@v1.5.2","sha256-re9+KJ0Dq33AAAiZDCYFRSACe7E20FzQvb3ZuqjAjbs=",1697628331,["github.com/felixge/httpsnoop"]]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/juju/clock": ["v1.1.1","gomod:github.com/juju/clock@v1.1.1","sha256-/IvQm/Jvv7ctzGfiEc7x3pYR4NfxCkHRmoS4bulDWjY=",1719980537,["github.com/juju/errors","github.com/juju/loggo"]]
+}

@@ -1,0 +1,3 @@
+{
+  "io-uring": ["0.7.16","crate:io-uring@0.7.16","sha256-qGSSRAauNpoJ16TH5qSwHK8mjtiH/CS23Xv+nXJXLac=",1794234986,["bitflags","cfg-if","libc"],{"desc":"The low-level `io_uring` userspace interface for Rust","license":"MIT OR Apache-2.0"}]
+}

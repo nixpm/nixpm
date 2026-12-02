@@ -1,3 +1,4 @@
 {
+  "html-escape": ["0.3.1","crate:html-escape@0.3.1","sha256-2UQODNef3/2sGu5JejJLYFr/hGFZAASFECkGxPaTOb4=",1794106700,[],{"build":false,"desc":"This library is for encoding/escaping special characters in HTML and decoding/unescaping HTML entities as well.","features":["default","std"],"license":"MIT"}],
   "html5ever": ["0.40.1","crate:html5ever@0.40.1","sha256-6+Zm/1PxlzT/DSsne9YJ1HGtu8Sv8nQVtOCrlv4Rjd4=",1789425792,["log","markup5ever","memchr"],{"build":false,"desc":"High-performance browser-grade HTML5 parser","license":"MIT OR Apache-2.0"}]
 }
