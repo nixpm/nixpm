@@ -1,0 +1,184 @@
+name: Publish Public Binary Cache (cache.nixpm.org)
+
+on:
+  push:
+    branches:
+      - main
+      - release-26.11
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Build scope: affected (changed since last commit) or all (full registry sweep)"
+        type: choice
+        default: affected
+        options:
+          - affected
+          - all
+
+concurrency:
+  group: publish-cache-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Build & Publish (${{ matrix.system }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - system: x86_64-linux
+            runner: ubuntu-latest
+          - system: aarch64-darwin
+            runner: macos-15
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - name: Checkout nixpm/registry
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Nix (Determinate Nix Installer)
+        uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.nixpm.org
+            max-jobs = auto
+
+      - name: Determine packages to build
+        id: targets
+        shell: bash
+        run: |
+          set -euo pipefail
+          MODE="${{ github.event.inputs.mode || 'affected' }}"
+          SYSTEM="${{ matrix.system }}"
+          if [ "$MODE" = "all" ] || [ "${{ github.event_name }}" != "push" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+            echo "all=true" >> "$GITHUB_OUTPUT"
+            echo "Building full registry#packages.${SYSTEM}.all"
+          else
+            # Detect changed shard files since github.event.before
+            CHANGED="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'pkg/' 'lib/' 'flake.nix' 'flake.lock')"
+            if [ -z "$CHANGED" ]; then
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              echo "No package or builder changes detected; skipping publish."
+              exit 0
+            fi
+            if echo "$CHANGED" | grep -qE '^(lib/|flake\.nix|flake\.lock)'; then
+              echo "all=true" >> "$GITHUB_OUTPUT"
+              echo "Core builder or flake inputs changed; rebuilding full registry#packages.${SYSTEM}.all"
+            else
+              echo "all=false" >> "$GITHUB_OUTPUT"
+              # Extract changed package IDs directly from modified shards
+              python3 - "${{ github.event.before }}" "${{ github.sha }}" > /tmp/changed_ids.txt <<'PY'
+          import json, subprocess, sys
+          base, head = sys.argv[1], sys.argv[2]
+          files = subprocess.check_output(["git", "diff", "--name-only", base, head, "--", "pkg/"], text=True).splitlines()
+          ids = set()
+          for f in files:
+              parts = f.split("/")
+              if len(parts) < 4 or not f.endswith(".json"):
+                  continue
+              eco = parts[1]
+              try:
+                  old = json.loads(subprocess.check_output(["git", "show", f"{base}:{f}"], text=True))
+              except Exception:
+                  old = {}
+              try:
+                  new = json.loads(open(f).read())
+              except Exception:
+                  new = {}
+              for k, v in new.items():
+                  if old.get(k) != v:
+                      ids.add(f"{eco}/{k}")
+          for fid in sorted(ids):
+              print(fid)
+          PY
+              COUNT="$(wc -l < /tmp/changed_ids.txt)"
+              echo "Found ${COUNT} changed package(s) in this push."
+              if [ "$COUNT" -eq 0 ]; then
+                echo "skip=true" >> "$GITHUB_OUTPUT"
+              fi
+            fi
+          fi
+
+      - name: Build target derivations hermetically
+        if: steps.targets.outputs.skip != 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          SYSTEM="${{ matrix.system }}"
+          if [ "${{ steps.targets.outputs.all }}" = "true" ]; then
+            nix build --no-link --print-out-paths --keep-going ".#packages.${SYSTEM}.all" > /tmp/built_paths.txt
+          else
+            ARGS=()
+            while IFS= read -r id; do
+              [ -n "$id" ] && ARGS+=(".#packages.${SYSTEM}.\"${id}\"")
+            done < /tmp/changed_ids.txt
+            # Build in chunks of 250 to stay well within argv limits
+            : > /tmp/built_paths.txt
+            for ((i=0; i<${#ARGS[@]}; i+=250)); do
+              chunk=("${ARGS[@]:i:250}")
+              nix build --no-link --print-out-paths --keep-going "${chunk[@]}" >> /tmp/built_paths.txt
+            done
+          fi
+          sort -u -o /tmp/built_paths.txt /tmp/built_paths.txt
+          echo "Built $(wc -l < /tmp/built_paths.txt) root store path(s)."
+
+      - name: Deduplicate, Sign & Publish to Cloudflare R2 (cache.nixpm.org)
+        if: steps.targets.outputs.skip != 'true'
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          NIXPM_CACHE_SIGNING_KEY: ${{ secrets.NIXPM_CACHE_SIGNING_KEY }}
+          R2_BUCKET: nixpm-cache-prod
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${CF_ACCOUNT_ID:-}" ] || [ -z "${AWS_ACCESS_KEY_ID:-}" ] || [ -z "${AWS_SECRET_ACCESS_KEY:-}" ] || [ -z "${NIXPM_CACHE_SIGNING_KEY:-}" ]; then
+            echo "R2 cache secrets not configured yet; skipping upload."
+            exit 0
+          fi
+
+          KEY_FILE="$(mktemp)"
+          trap 'rm -f "$KEY_FILE"' EXIT
+          chmod 600 "$KEY_FILE"
+          printf '%s\n' "$NIXPM_CACHE_SIGNING_KEY" > "$KEY_FILE"
+
+          ROOTS=()
+          while IFS= read -r p; do
+            [ -n "$p" ] && ROOTS+=("$p")
+          done < /tmp/built_paths.txt
+
+          ALL_PATHS=()
+          while IFS= read -r p; do
+            [ -n "$p" ] && ALL_PATHS+=("$p")
+          done < <(nix path-info -r "${ROOTS[@]}" | sort -u)
+          echo "Total closure paths: ${#ALL_PATHS[@]}"
+
+          # Deduplicate against https://cache.nixos.org so R2 stores only nixpm-* artifacts
+          TO_UPLOAD=()
+          while IFS= read -r p; do
+            [ -n "$p" ] && TO_UPLOAD+=("$p")
+          done < <(
+            printf '%s\n' "${ALL_PATHS[@]}" | xargs -P 32 -I{} bash -c '
+              p="$1"
+              base="${p#/nix/store/}"
+              hash="${base%%-*}"
+              if ! curl -fsI --max-time 5 "https://cache.nixos.org/${hash}.narinfo" >/dev/null 2>&1; then
+                printf "%s\n" "$p"
+              fi
+            ' _ {}
+          )
+
+          echo "Uploading ${#TO_UPLOAD[@]} unique store path(s) (skipped $((${#ALL_PATHS[@]} - ${#TO_UPLOAD[@]})) already on cache.nixos.org)..."
+          if [ "${#TO_UPLOAD[@]}" -eq 0 ]; then
+            exit 0
+          fi
+
+          nix store sign --key-file "$KEY_FILE" "${TO_UPLOAD[@]}"
+          S3_URI="s3://${R2_BUCKET}?endpoint=https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com&region=auto&compression=zstd&compression-level=9&parallel-compression=true&write-nar-listing=1&ls-compression=br"
+          AWS_DEFAULT_REGION=auto nix copy --to "$S3_URI" "${TO_UPLOAD[@]}"
+          echo "Published ${#TO_UPLOAD[@]} store path(s) to https://cache.nixpm.org!"

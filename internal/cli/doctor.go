@@ -168,6 +168,22 @@ func cmdDoctor(args []string) error {
 		fmt.Printf("  [OK]   Zero legacy package manager lockfiles (no npm/Cargo/go.sum)\n")
 	}
 
+	// 5. Audit binary cache configuration & nix-daemon trust
+	cacheRunner := nix.NewRunner(m.Cache.Substituters, m.Cache.TrustedPublicKeys)
+	cacheRunner.UsePublicCache = m.Cache.UsePublicCacheEnabled()
+	effSubs := cacheRunner.EffectiveSubstituters()
+	if len(effSubs) == 0 {
+		fmt.Printf("  [INFO] Public binary cache disabled (use_public_cache=false or NIXPM_NO_PUBLIC_CACHE=1)\n")
+	} else {
+		fmt.Printf("  [OK]   Binary cache substituters configured: %s\n", strings.Join(effSubs, ", "))
+		if cfg, cfgErr := cacheRunner.NixShowConfig(); cfgErr == nil {
+			allDaemonSubs := cfg["substituters"] + " " + cfg["extra-substituters"]
+			if m.Cache.UsePublicCacheEnabled() && nix.DefaultPublicCacheURL != "" && !strings.Contains(allDaemonSubs, nix.DefaultPublicCacheURL) {
+				fmt.Printf("  [INFO] %s is not yet in system nix.conf (run 'nixpm cache setup' for multi-user nix-daemon trust)\n", nix.DefaultPublicCacheURL)
+			}
+		}
+	}
+
 	if issues > 0 {
 		return fmt.Errorf("doctor found %d issue(s)", issues)
 	}

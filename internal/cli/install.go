@@ -82,6 +82,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		substituters = append([]string{opts.Cache}, substituters...)
 	}
 	runner := nix.NewRunner(substituters, m.Cache.TrustedPublicKeys)
+	runner.UsePublicCache = m.Cache.UsePublicCacheEnabled()
 	runner.Offline = opts.Offline
 
 	// Check if this is a multi-app monorepo (`[apps.<name>]`)

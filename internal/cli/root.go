@@ -125,7 +125,7 @@ DISCOVERY & INSPECTION:
   doctor     Audit store integrity, ABI v1 conformance, and zero-copy disk savings
 
 BINARY CACHE & PUBLISHING:
-  cache      Manage shared Nix binary caches (push | pull | status)
+  cache      Manage shared Nix binary caches (setup | push | pull | status)
   ingest     Auto-ingest an upstream package (npm:, gomod:, crate:) with verified Nix SRI hash
   publish    Scaffold, verify hermetically, and prepare a compact shard PR for the shared registry
 

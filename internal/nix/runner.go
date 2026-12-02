@@ -4,14 +4,26 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"strings"
+	"sync"
+	"time"
+)
+
+const (
+	// DefaultPublicCacheURL is the official zero-egress Cloudflare R2 public Nix binary cache.
+	DefaultPublicCacheURL = "https://cache.nixpm.org"
+	// DefaultPublicCacheKey is populated once the cache.nixpm.org-1 Ed25519 keypair is provisioned.
+	DefaultPublicCacheKey = ""
 )
 
 type Runner struct {
 	Substituters      []string
 	TrustedPublicKeys []string
+	UsePublicCache    bool
 	Offline           bool
 	Verbose           bool
 }
@@ -20,7 +32,57 @@ func NewRunner(substituters, trustedKeys []string) *Runner {
 	return &Runner{
 		Substituters:      substituters,
 		TrustedPublicKeys: trustedKeys,
+		UsePublicCache:    true,
 	}
+}
+
+func publicCacheDisabledByEnv() bool {
+	v := strings.ToLower(strings.TrimSpace(os.Getenv("NIXPM_NO_PUBLIC_CACHE")))
+	return v == "1" || v == "true" || v == "yes"
+}
+
+// EffectiveSubstituters returns the deduplicated list of extra substituters
+// (merging user-configured substituters with DefaultPublicCacheURL when enabled).
+func (r *Runner) EffectiveSubstituters() []string {
+	var out []string
+	seen := make(map[string]bool)
+	add := func(u string) {
+		u = strings.TrimSpace(u)
+		if u == "" || seen[u] {
+			return
+		}
+		seen[u] = true
+		out = append(out, u)
+	}
+	for _, s := range r.Substituters {
+		add(s)
+	}
+	if r.UsePublicCache && !r.Offline && !publicCacheDisabledByEnv() && DefaultPublicCacheURL != "" {
+		add(DefaultPublicCacheURL)
+	}
+	return out
+}
+
+// EffectiveTrustedPublicKeys returns the deduplicated list of extra trusted public keys
+// (merging user-configured keys with DefaultPublicCacheKey when enabled and configured).
+func (r *Runner) EffectiveTrustedPublicKeys() []string {
+	var out []string
+	seen := make(map[string]bool)
+	add := func(k string) {
+		k = strings.TrimSpace(k)
+		if k == "" || seen[k] {
+			return
+		}
+		seen[k] = true
+		out = append(out, k)
+	}
+	for _, k := range r.TrustedPublicKeys {
+		add(k)
+	}
+	if r.UsePublicCache && !r.Offline && !publicCacheDisabledByEnv() && DefaultPublicCacheKey != "" {
+		add(DefaultPublicCacheKey)
+	}
+	return out
 }
 
 func (r *Runner) commonOpts() []string {
@@ -30,14 +92,15 @@ func (r *Runner) commonOpts() []string {
 	}
 	if r.Offline {
 		opts = append(opts, "--offline")
+		return opts
 	}
 	if envSubs := strings.TrimSpace(os.Getenv("NIXPM_SUBSTITUTERS")); envSubs != "" {
 		opts = append(opts, "--option", "substituters", envSubs)
-	} else if len(r.Substituters) > 0 {
-		opts = append(opts, "--option", "extra-substituters", strings.Join(r.Substituters, " "))
+	} else if subs := r.EffectiveSubstituters(); len(subs) > 0 {
+		opts = append(opts, "--option", "extra-substituters", strings.Join(subs, " "))
 	}
-	if len(r.TrustedPublicKeys) > 0 {
-		opts = append(opts, "--option", "extra-trusted-public-keys", strings.Join(r.TrustedPublicKeys, " "))
+	if keys := r.EffectiveTrustedPublicKeys(); len(keys) > 0 {
+		opts = append(opts, "--option", "extra-trusted-public-keys", strings.Join(keys, " "))
 	}
 	return opts
 }
@@ -304,6 +367,78 @@ func (r *Runner) ClosurePaths(storePaths []string) ([]string, error) {
 		}
 	}
 	return res, nil
+}
+
+// SignPaths cryptographically signs the given Nix store paths in place using an Ed25519 secret key file.
+func (r *Runner) SignPaths(keyFile string, storePaths []string) error {
+	if len(storePaths) == 0 {
+		return nil
+	}
+	args := append([]string{"store", "sign", "--key-file", keyFile}, storePaths...)
+	_, _, err := r.run(args...)
+	return err
+}
+
+// FilterUncachedPaths returns only those store paths whose .narinfo does NOT exist on skipSubstituter
+// (e.g. https://cache.nixos.org), preventing redundant uploads of upstream Nixpkgs closures to R2.
+func (r *Runner) FilterUncachedPaths(skipSubstituter string, storePaths []string) ([]string, error) {
+	baseURL := strings.TrimRight(strings.TrimSpace(skipSubstituter), "/")
+	if baseURL == "" || len(storePaths) == 0 {
+		return storePaths, nil
+	}
+	client := &http.Client{Timeout: 5 * time.Second}
+	keep := make([]bool, len(storePaths))
+	const workers = 24
+	sem := make(chan struct{}, workers)
+	var wg sync.WaitGroup
+	for i, sp := range storePaths {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(idx int, storePath string) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			base := filepath.Base(storePath)
+			hash, _, ok := strings.Cut(base, "-")
+			if !ok || len(hash) != 32 {
+				keep[idx] = true
+				return
+			}
+			resp, err := client.Head(baseURL + "/" + hash + ".narinfo")
+			if err != nil {
+				keep[idx] = true
+				return
+			}
+			_ = resp.Body.Close()
+			if resp.StatusCode != http.StatusOK {
+				keep[idx] = true
+			}
+		}(i, sp)
+	}
+	wg.Wait()
+	out := make([]string, 0, len(storePaths))
+	for i, sp := range storePaths {
+		if keep[i] {
+			out = append(out, sp)
+		}
+	}
+	return out, nil
+}
+
+// NixShowConfig parses `nix show-config` into key -> value pairs.
+func (r *Runner) NixShowConfig() (map[string]string, error) {
+	out, _, err := r.run("show-config")
+	if err != nil {
+		return nil, err
+	}
+	cfg := make(map[string]string)
+	for _, line := range strings.Split(out, "\n") {
+		k, v, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
+		cfg[strings.TrimSpace(k)] = strings.TrimSpace(v)
+	}
+	return cfg, nil
 }
 
 // CheckSubstituter checks whether a given store path is already present in a binary cache URI.

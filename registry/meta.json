@@ -1,4 +1,11 @@
 {
+  "cache": {
+    "priority": 41,
+    "substituters": [
+      "https://cache.nixpm.org"
+    ],
+    "trustedPublicKeys": []
+  },
   "ecosystems": [
     "js",
     "go",

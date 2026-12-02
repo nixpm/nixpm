@@ -1131,7 +1131,8 @@ mkdir -p "$AGE_APP"
 
   # Override via --ignore-min-age for an urgent hotfix
   "$NIXPM" install --ignore-min-age
-  "$NIXPM" doctor | grep -q "min_release_age 5d"
+  DOC_OUT="$("$NIXPM" doctor)"
+  echo "$DOC_OUT" | grep -q "min_release_age 5d"
 
   # Or override declaratively via [security].min_release_age_exclude in nixpm.toml
   cat >> nixpm.toml <<'EOF'
@@ -1142,7 +1143,10 @@ min_release_age_exclude = ["go/strutil"]
 EOF
   "$NIXPM" install
   "$NIXPM" check | grep -q "nixpm check: OK"
-  "$NIXPM" doctor | grep -q "Minimum release age policy (5d) satisfied"
+  DOC_OUT2="$("$NIXPM" doctor)"
+  echo "$DOC_OUT2" | grep -q "Minimum release age policy (5d) satisfied"
+  echo "$DOC_OUT2" | grep -q "https://cache.nixpm.org"
+  "$NIXPM" cache setup | grep -q "https://cache.nixpm.org"
 )
 pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos, forward compat & 5d min-age policy) passed"
 

@@ -618,3 +618,45 @@ min_release_age_exclude = ["rust/hexutil", "js/ms@2.1.3"]
 		t.Fatalf("security config did not round-trip: %+v", reloaded.Security)
 	}
 }
+
+func TestCacheUsePublicCacheParsingAndRoundTrip(t *testing.T) {
+	// Default when omitted is true
+	mDefault, err := ParseManifest("[project]\nname = \"a\"\n[registry]\nurl = \"path:./reg\"\n")
+	if err != nil {
+		t.Fatalf("ParseManifest default failed: %v", err)
+	}
+	if !mDefault.Cache.UsePublicCacheEnabled() {
+		t.Fatalf("expected UsePublicCacheEnabled() == true by default")
+	}
+
+	raw := `
+[project]
+name = "airgap-app"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[cache]
+substituters = ["https://internal-cache.corp"]
+use_public_cache = false
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if m.Cache.UsePublicCacheEnabled() {
+		t.Fatalf("expected UsePublicCacheEnabled() == false when use_public_cache = false")
+	}
+	tmp := t.TempDir()
+	if err := m.Save(tmp); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if reloaded.Cache.UsePublicCacheEnabled() {
+		t.Fatalf("use_public_cache = false did not round-trip")
+	}
+}

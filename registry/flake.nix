@@ -1,6 +1,12 @@
 {
   description = "nixpm/registry — Ultra-compact universal shared Git package registry for JS, Go, and Rust, built and binary-cached via Nix";
 
+  nixConfig = {
+    extra-substituters = [ "https://cache.nixpm.org" ];
+    # Populated once cache.nixpm.org-1 Ed25519 keypair is provisioned (see infra/r2-cache/README.md)
+    extra-trusted-public-keys = [ ];
+  };
+
   inputs = {
     nixpkgs.url = "https://flakehub.com/f/DeterminateSystems/nixpkgs-weekly/0.1";
     nix2container = {

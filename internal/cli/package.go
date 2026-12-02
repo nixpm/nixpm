@@ -96,6 +96,7 @@ func cmdPackage(args []string) error {
 	}
 
 	runner := nix.NewRunner(m.Cache.Substituters, m.Cache.TrustedPublicKeys)
+	runner.UsePublicCache = m.Cache.UsePublicCacheEnabled()
 	planPath, err := runner.BuildExprOutPath(nixExpr)
 	if err != nil {
 		return fmt.Errorf("hermetic Nix package build failed: %w", err)

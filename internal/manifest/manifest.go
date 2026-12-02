@@ -37,6 +37,17 @@ type RegistryConfig struct {
 type CacheConfig struct {
 	Substituters      []string
 	TrustedPublicKeys []string
+	// UsePublicCache controls whether the default public nixpm binary cache (https://cache.nixpm.org)
+	// is automatically included. Defaults to true when omitted; set use_public_cache = false to opt out.
+	UsePublicCache *bool
+}
+
+// UsePublicCacheEnabled reports whether the default public nixpm binary cache should be used.
+func (c CacheConfig) UsePublicCacheEnabled() bool {
+	if c.UsePublicCache == nil {
+		return true
+	}
+	return *c.UsePublicCache
 }
 
 type DepSpec struct {
@@ -402,6 +413,10 @@ func ParseManifest(content string) (*Manifest, error) {
 	if cache, ok := doc.Sections["cache"]; ok {
 		m.Cache.Substituters = asStringSlice(cache["substituters"])
 		m.Cache.TrustedPublicKeys = asStringSlice(cache["trusted_public_keys"])
+		if rawUsePub, exists := cache["use_public_cache"]; exists {
+			b := asBool(rawUsePub)
+			m.Cache.UsePublicCache = &b
+		}
 	}
 	if sec, ok := doc.Sections["security"]; ok {
 		m.Security.MinReleaseAge = asString(sec["min_release_age"])
@@ -1519,13 +1534,16 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
-	if len(m.Cache.Substituters) > 0 || len(m.Cache.TrustedPublicKeys) > 0 {
+	if len(m.Cache.Substituters) > 0 || len(m.Cache.TrustedPublicKeys) > 0 || m.Cache.UsePublicCache != nil {
 		b.WriteString("\n[cache]\n")
 		if len(m.Cache.Substituters) > 0 {
 			fmt.Fprintf(&b, "substituters = %s\n", formatValue(m.Cache.Substituters))
 		}
 		if len(m.Cache.TrustedPublicKeys) > 0 {
 			fmt.Fprintf(&b, "trusted_public_keys = %s\n", formatValue(m.Cache.TrustedPublicKeys))
+		}
+		if m.Cache.UsePublicCache != nil {
+			fmt.Fprintf(&b, "use_public_cache = %t\n", *m.Cache.UsePublicCache)
 		}
 	}
 
