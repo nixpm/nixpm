@@ -1,4 +1,4 @@
 {
-  "cookie": ["0.14.4","crate:cookie@0.14.4","sha256-aqS2+Tf84YVYlC/YWyCpp/ZQPHSD6GTTGbO260a3o/U=",1614650876,[["time@0.2","time"]],{"buildDeps":["version_check"],"desc":"HTTP cookie parsing and cookie jar management. Supports signed and private (encrypted, authenticated) jars.","edition":"2018","license":"MIT OR Apache-2.0"}],
+  "cookie": ["0.14.4","crate:cookie@0.14.4","sha256-aqS2+Tf84YVYlC/YWyCpp/ZQPHSD6GTTGbO260a3o/U=",1614650876,[["time@0.2","time"]],{"buildDeps":["version_check"],"desc":"HTTP cookie parsing and cookie jar management. Supports signed and private (encrypted, authenticated) jars.","edition":"2018","insecure":["RUSTSEC-2026-0594 (CVE-2026-140014): Private cookie nonces can repeat in processes that fork"],"license":"MIT OR Apache-2.0"}],
   "cookie-factory": ["0.3.3","crate:cookie-factory@0.3.3","sha256-MtJ0E9V0E5gpfqi/LxJQ0n9lN2AVAe4PmI4VRGkzYdg=",1711053246,["futures"],{"desc":"nom inspired serialization library","edition":"2018","features":["async","default","futures","std"],"license":"MIT"}]
 }

@@ -1,4 +1,4 @@
 {
   "unsafe-any": ["0.4.2","crate:unsafe-any@0.4.2","sha256-mhCoD2Axs88qcJ7cWtE6JHWfHjjnrZAMJX25cHTpm/0=",1495750037,["traitobject"],{"desc":"Traits and implementations for unchecked downcasting.","edition":"2015","license":"MIT"}],
-  "unsafe-libyaml": ["0.2.11","crate:unsafe-libyaml@0.2.11","sha256-1BS4IxKlMeXZbJRTi6KfUvdo/f4TDgd1niCRsp9qyR8=",1710654258,[],{"desc":"libyaml transpiled to rust by c2rust","license":"MIT"}]
+  "unsafe-libyaml": ["0.2.11","crate:unsafe-libyaml@0.2.11","sha256-1BS4IxKlMeXZbJRTi6KfUvdo/f4TDgd1niCRsp9qyR8=",1710654258,[],{"desc":"libyaml transpiled to rust by c2rust","insecure":["RUSTSEC-2024-0449: unsafe-libyaml is unmaintained"],"license":"MIT"}]
 }

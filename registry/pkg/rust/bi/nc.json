@@ -1,3 +1,3 @@
 {
-  "bincode": ["1.3.3","crate:bincode@1.3.3","sha256-pFUNQOx6Wk2M3DDhO4KG8GhF61Ezb0XWeSrya8y07ZA=",1618052233,["serde"],{"desc":"A binary serialization / deserialization strategy that uses Serde for transforming structs into bytes and vice versa!","edition":"2015","license":"MIT"}]
+  "bincode": ["1.3.3","crate:bincode@1.3.3","sha256-pFUNQOx6Wk2M3DDhO4KG8GhF61Ezb0XWeSrya8y07ZA=",1618052233,["serde"],{"desc":"A binary serialization / deserialization strategy that uses Serde for transforming structs into bytes and vice versa!","edition":"2015","insecure":["RUSTSEC-2025-0141: Bincode is unmaintained"],"license":"MIT"}]
 }

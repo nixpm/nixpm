@@ -1,5 +1,5 @@
 {
   "xml2js": ["0.6.2","npm:xml2js@0.6.2","sha256-fKNTXtqcefaKTOI2EJ8C3XRAKWQZPN1U32+eXT4WowU=",1690366989,["sax",["xmlbuilder@11","xmlbuilder"]],{"desc":"Simple XML to JavaScript object converter.","license":"MIT"}],
-  "xml2js@0.4": ["0.4.19","npm:xml2js@0.4.19","sha256-i2JxtiEMfR1o1Ik5mBDJQyvjdXR6iGj57XXh1g8NJws=",1503387864,["sax",["xmlbuilder@9","xmlbuilder"]],{"desc":"Simple XML to JavaScript object converter.","license":"MIT","pkg":"xml2js"}],
+  "xml2js@0.4": ["0.4.23","npm:xml2js@0.4.23","sha256-V7YxUJLb1PWoXJG8d5GYA10p8F7Lc/1kklJ+CuVnCZA=",1576775722,["sax",["xmlbuilder@9","xmlbuilder"]],{"desc":"Simple XML to JavaScript object converter.","insecure":["GHSA-776f-qx25-q3cc (CVE-2023-0842): xml2js is vulnerable to prototype pollution"],"license":"MIT","pkg":"xml2js"}],
   "xml2js@0.5": ["0.5.0","npm:xml2js@0.5.0","sha256-6NpkRiDGcdn8gC4yno6aKHB0+zv6E9KvvH3lvqCPKmM=",1681033392,["sax",["xmlbuilder@11","xmlbuilder"]],{"desc":"Simple XML to JavaScript object converter.","license":"MIT","pkg":"xml2js"}]
 }

@@ -1,3 +1,3 @@
 {
-  "basic-toml": ["0.1.10","crate:basic-toml@0.1.10","sha256-2ttGza/oRbUbuEB28GNiIE5KUUWeUG6717PPORbPKkE=",1740976902,["serde"],{"build":false,"desc":"Minimal TOML library with few dependencies","license":"MIT OR Apache-2.0"}]
+  "basic-toml": ["0.1.10","crate:basic-toml@0.1.10","sha256-2ttGza/oRbUbuEB28GNiIE5KUUWeUG6717PPORbPKkE=",1740976902,["serde"],{"build":false,"desc":"Minimal TOML library with few dependencies","insecure":["RUSTSEC-2026-0374: `basic-toml` is unmaintained"],"license":"MIT OR Apache-2.0"}]
 }

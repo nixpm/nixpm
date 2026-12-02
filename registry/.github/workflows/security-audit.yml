@@ -1,0 +1,82 @@
+name: Security Advisory Audit (OSV.dev)
+
+on:
+  schedule:
+    # Run every 6 hours to detect newly disclosed npm / Go / RustSec CVEs rapidly
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      eco:
+        description: "Optional ecosystem filter (js, go, rust, or empty for all)"
+        type: string
+        default: ""
+
+concurrency:
+  group: security-audit-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  audit:
+    name: Audit Registry via OSV.dev
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout nixpm/registry
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Nix (Determinate Nix Installer)
+        uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.nixpm.org
+            extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=
+
+      - name: Build nixpm CLI
+        run: nix build github:nixpm/nixpm#nixpm -o /tmp/nixpm-cli
+
+      - name: Run OSV.dev security audit across all shards
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ -n "${{ github.event.inputs.eco }}" ]; then
+            EXTRA_ARGS+=(--eco "${{ github.event.inputs.eco }}")
+          fi
+          /tmp/nixpm-cli/bin/nixpm registry audit-security \
+            --registry . \
+            --write \
+            --markdown-out /tmp/audit-summary.md \
+            "${EXTRA_ARGS[@]}"
+          /tmp/nixpm-cli/bin/nixpm registry check --registry .
+
+      - name: Open or update Security Advisories PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No security advisory changes detected."
+            exit 0
+          fi
+          BRANCH="bot/security-audit"
+          git config user.name "nixpm-bot"
+          git config user.email "bot@nixpm.org"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "security: sync OSV.dev vulnerability advisories"
+          git push --force origin "$BRANCH"
+          if gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
+            PR_NUM="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+            gh pr edit "$PR_NUM" --body-file /tmp/audit-summary.md
+            echo "Updated existing PR #${PR_NUM}"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "security: sync OSV.dev vulnerability advisories" \
+              --body-file /tmp/audit-summary.md
+          fi

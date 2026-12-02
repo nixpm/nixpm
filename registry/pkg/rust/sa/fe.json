@@ -1,5 +1,5 @@
 {
   "safe_arch": ["1.2.0","crate:safe_arch@1.2.0","sha256-WqorIq+ftiNL+YFuxeXAyrEWyFmTcF/b1QjLaX5RU6o=",1786731879,[],{"build":false,"desc":"Crate that exposes `core::arch` safely via `#[cfg()]`.","edition":"2024","features":["default"],"license":"Zlib OR Apache-2.0 OR MIT"}],
-  "safemem": ["0.3.3","crate:safemem@0.3.3","sha256-c9B504qPxbylRqv+6Y0Se3ytgWQ6DwsIItXwy6I2I04=",1571716451,[],{"desc":"Safe wrappers for memory-accessing functions, like `std::ptr::copy()`.","edition":"2015","features":["default","std"],"license":"MIT/Apache-2.0"}],
+  "safemem": ["0.3.3","crate:safemem@0.3.3","sha256-c9B504qPxbylRqv+6Y0Se3ytgWQ6DwsIItXwy6I2I04=",1571716451,[],{"desc":"Safe wrappers for memory-accessing functions, like `std::ptr::copy()`.","edition":"2015","features":["default","std"],"insecure":["RUSTSEC-2023-0081: safemem is unmaintained"],"license":"MIT/Apache-2.0"}],
   "safetensors": ["0.8.0","crate:safetensors@0.8.0","sha256-u6gg/GOqMPsB5gH3GViamdo437SALn8uonTKIextw4o=",1780994083,[["hashbrown@0.16","hashbrown"],"serde","serde_json","tempfile"],{"build":false,"desc":"Provides functions to read and write safetensors which aim to be safer than their PyTorch counterpart. The format is 8 bytes which is an unsized int, being the ","features":["default","std"],"license":"Apache-2.0"}]
 }

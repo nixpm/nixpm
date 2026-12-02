@@ -1,5 +1,5 @@
 {
   "ws": ["8.23.0","npm:ws@8.23.0","sha256-XyDYyfToEHU/WVAyZTfFOOEmsPIcYKe+YWuYFYDqlS0=",1794519553,[],{"desc":"Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js","license":"MIT"}],
   "ws@7": ["7.5.14","npm:ws@7.5.14","sha256-B7baxX/KkLXBRsWKTBFrVs8KXhGbks2VHwabj16eyYE=",1794519557,[],{"desc":"Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js","license":"MIT","pkg":"ws"}],
-  "ws@8": ["8.21.3","npm:ws@8.21.3","sha256-WQY/2mDqS4OJVy/JxM/KwdodVHEYEjX23erM3QtfSf4=",1786111825,[],{"desc":"Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js","license":"MIT","pkg":"ws"}]
+  "ws@8": ["8.23.0","npm:ws@8.23.0","sha256-XyDYyfToEHU/WVAyZTfFOOEmsPIcYKe+YWuYFYDqlS0=",1794519553,[],{"desc":"Simple to use, blazing fast and thoroughly tested websocket client and server for Node.js","license":"MIT","pkg":"ws"}]
 }

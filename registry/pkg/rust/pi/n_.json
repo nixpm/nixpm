@@ -2,5 +2,5 @@
   "pin-project": ["1.2.0","crate:pin-project@1.2.0","sha256-2JgMpjeO5zIJTd8PwguBfGpY/2C9PClffHvzF7zQtxA=",1795106930,["pin-project-internal"],{"build":false,"desc":"A crate for safe and ergonomic pin-projection.","license":"Apache-2.0 OR MIT"}],
   "pin-project-internal": ["1.2.0","crate:pin-project-internal@1.2.0","sha256-VW4mXCmkjzFdP02dkAhe6bGtKCWwY3LshFZOJDJYaJE=",1795106928,["proc-macro2","quote","syn"],{"build":false,"desc":"Implementation detail of the `pin-project` crate.","license":"Apache-2.0 OR MIT","type":"proc-macro"}],
   "pin-project-lite": ["0.2.18","crate:pin-project-lite@0.2.18","sha256-l1/Hw6ylMhtzDWW2zYjEVXTRc1QDZ+Truw/TIIVZwz8=",1795106912,[],{"build":false,"desc":"A lightweight version of pin-project written with declarative macros.","edition":"2018","license":"Apache-2.0 OR MIT"}],
-  "pin-utils": ["0.1.1","crate:pin-utils@0.1.1","sha256-wDzN6MCjpD+n6UcS2PNNMoadsjfPr38RANA/0cQh3rE=",1790838839,[],{"build":false,"desc":"Utilities for pinning","edition":"2018","license":"MIT OR Apache-2.0"}]
+  "pin-utils": ["0.1.1","crate:pin-utils@0.1.1","sha256-wDzN6MCjpD+n6UcS2PNNMoadsjfPr38RANA/0cQh3rE=",1790838839,[],{"build":false,"desc":"Utilities for pinning","edition":"2018","insecure":["RUSTSEC-2026-0441: `pin-utils` is unmaintained"],"license":"MIT OR Apache-2.0"}]
 }

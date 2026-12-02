@@ -1,6 +1,6 @@
 {
   "debug": ["4.4.3","npm:debug@4.4.3","sha256-YYOx1Qo9w6ZBFPbBSvXY4URys7f5F6a0D6RxzW3i/VM=",1757784319,["ms"]],
-  "debug@0.7": ["0.7.4","npm:debug@0.7.4","sha256-sz/fgo91BRCCq/Q3ulbOA6TCgaxK1hT2QEpTQT0p0Us=",1384373317,[],{"desc":"small debugging utility","pkg":"debug"}],
+  "debug@0.7": ["0.7.4","npm:debug@0.7.4","sha256-sz/fgo91BRCCq/Q3ulbOA6TCgaxK1hT2QEpTQT0p0Us=",1384373317,[],{"desc":"small debugging utility","insecure":["GHSA-9vvw-cc9w-f27h (CVE-2017-20165): debug Inefficient Regular Expression Complexity vulnerability","GHSA-gxpj-cx7g-858c (CVE-2017-16137): Regular Expression Denial of Service in debug"],"pkg":"debug"}],
   "debug@2": ["2.6.9","npm:debug@2.6.9","sha256-yjLKPyF9xMbY7K0K3TMRla3MIYOy/bDzb8nnwkHqa1Q=",1506087155,[["ms@2","ms"]],{"desc":"small debugging utility","license":"MIT","pkg":"debug"}],
   "debug@3": ["3.2.7","npm:debug@3.2.7","sha256-I/6cOvNxwUL2s2jkzM902xCRra9lubfqNuobyY3+deI=",1605790637,["ms"],{"desc":"small debugging utility","license":"MIT","pkg":"debug"}],
   "debug@4": ["4.3.4","npm:debug@4.3.4","sha256-S6cB3bQG4QiKORndkECqPyzcgJwPgetsh/AcbjSrW3I=",1647524327,[["ms@2","ms"]],{"desc":"Lightweight debugging utility for Node.js and the browser","license":"MIT","pkg":"debug"}]

@@ -9,7 +9,7 @@
   "cookie@0.7": ["0.7.2","npm:cookie@0.7.2","sha256-ObNXHr+CyJ4BT2Wew1UTokjcE6eysTJ5+T9AqUZJqTs=",1728272488,[],{"desc":"HTTP server cookie parsing and serialization","license":"MIT","pkg":"cookie"}],
   "cookie@1": ["1.1.1","npm:cookie@1.1.1","sha256-yooEb3x1EIQTTkvub6PcJXsRnb09BBkkmU/9rd5qT9A=",1764179420,[],{"desc":"HTTP server cookie parsing and serialization","license":"MIT","pkg":"cookie"}],
   "cookiejar": ["2.1.4","npm:cookiejar@2.1.4","sha256-j/J4qf5E1FhZYlGZh4BMp9Drxtm2qgl/HAe5TEl0nh0=",1673575689,[],{"desc":"simple persistent cookiejar system","license":"MIT"}],
-  "cookiejar@2": ["2.0.6","npm:cookiejar@2.0.6","sha256-XnnE9PloLwiir/ZzwdYMkFkzpuCG2aXz8fm6YCLxAZY=",1447274666,[],{"desc":"simple persistent cookiejar system","license":"MIT","pkg":"cookiejar"}],
+  "cookiejar@2": ["2.1.4","npm:cookiejar@2.1.4","sha256-j/J4qf5E1FhZYlGZh4BMp9Drxtm2qgl/HAe5TEl0nh0=",1673575689,[],{"desc":"simple persistent cookiejar system","license":"MIT","pkg":"cookiejar"}],
   "cookies": ["0.9.2","npm:cookies@0.9.2","sha256-i1q7+KRnTzGp+dljIYfFzIgzQAYsa8pqk1BZZRyVgsI=",1788996213,["depd","keygrip"],{"desc":"Cookies, optionally signed using Keygrip.","license":"MIT"}],
   "cookies@0.9": ["0.9.1","npm:cookies@0.9.1","sha256-U7XyRcS6Gcf1aJUeZL9nooKLNPn9AMflkFDfx6bFhsk=",1704164568,["depd","keygrip"],{"desc":"Cookies, optionally signed using Keygrip.","license":"MIT","pkg":"cookies"}]
 }

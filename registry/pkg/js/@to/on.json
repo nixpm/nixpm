@@ -1,4 +1,4 @@
 {
   "@tootallnate/once": ["3.0.1","npm:@tootallnate/once@3.0.1","sha256-33yOJABbsQTsZNcvjqjQsb4CL4STjigdlBRZocb0zdc=",1770661177,[],{"desc":"Creates a Promise that waits for a single event","license":"MIT"}],
-  "@tootallnate/once@1": ["1.1.2","npm:@tootallnate/once@1.1.2","sha256-PuDVi/61es6vfKMXunY8H7aa2xh4hYFAx98PxUrQDk0=",1587483659,[],{"desc":"Creates a Promise that waits for a single event","license":"MIT","pkg":"@tootallnate/once"}]
+  "@tootallnate/once@1": ["1.1.2","npm:@tootallnate/once@1.1.2","sha256-PuDVi/61es6vfKMXunY8H7aa2xh4hYFAx98PxUrQDk0=",1587483659,[],{"desc":"Creates a Promise that waits for a single event","insecure":["GHSA-vpq2-c234-7xj6 (CVE-2026-3449): @tootallnate/once vulnerable to Incorrect Control Flow Scoping"],"license":"MIT","pkg":"@tootallnate/once"}]
 }

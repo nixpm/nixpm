@@ -3,5 +3,5 @@
   "undefsafe": ["2.0.5","npm:undefsafe@2.0.5","sha256-dLhzadoKjpYEX2BsCmhRh7rbnsfCR5r6fazCrhZa2Qw=",1634463344,[],{"desc":"Undefined safe way of extracting object properties","license":"MIT"}],
   "underscore": ["1.13.8","npm:underscore@1.13.8","sha256-7DzgzRgHY1nEk6r2Co2Ynq610KD8JXI0vzrL0a29ByQ=",1771501334,[],{"desc":"JavaScript's functional programming helper library.","license":"MIT"}],
   "underscore.string": ["3.3.6","npm:underscore.string@3.3.6","sha256-ySpaMgkC6IL5X/qHfpicIAq3CDOaHWMpas/sLH4JPkE=",1642928387,["sprintf-js","util-deprecate"],{"desc":"String manipulation extensions for Underscore.js javascript library.","license":"MIT"}],
-  "underscore@1": ["1.6.0","npm:underscore@1.6.0","sha256-yajwAj29R4oLAF6v0xLs7wj4+149pFhfTo1zkC/yfEY=",1392066895,[],{"desc":"JavaScript's functional programming helper library.","pkg":"underscore"}]
+  "underscore@1": ["1.13.8","npm:underscore@1.13.8","sha256-7DzgzRgHY1nEk6r2Co2Ynq610KD8JXI0vzrL0a29ByQ=",1771501334,[],{"desc":"JavaScript's functional programming helper library.","pkg":"underscore"}]
 }

@@ -38,6 +38,6 @@
   "pathe": ["2.0.3","npm:pathe@2.0.3","sha256-th6yMc9z8GxlFwRt32KtGbiVtQPzklT6OAUQuo+3S1Y=",1739303255,[],{"desc":"Universal filesystem path utils","license":"MIT"}],
   "pathe@1": ["1.1.2","npm:pathe@1.1.2","sha256-vkAC7vmMzUfNq9RwzazRhsATWbI7jIF3glww1kMEfXg=",1704912393,[],{"desc":"Universal filesystem path utils","license":"MIT","pkg":"pathe"}],
   "pathval": ["2.0.1","npm:pathval@2.0.1","sha256-IiQYAnzUUgGdYV1VkAgifFsgm3FLll3d9b+DwCC3CVI=",1750840030,[],{"desc":"Object value retrieval given a string path","license":"MIT"}],
-  "pathval@0.1": ["0.1.1","npm:pathval@0.1.1","sha256-H6qN6D/tyUtR9xt5RRafGzWQmcseYpiphuizSt7CoBA=",1388445267,[],{"desc":"Object value retrieval given a string path","license":"MIT","pkg":"pathval"}],
+  "pathval@0.1": ["0.1.1","npm:pathval@0.1.1","sha256-H6qN6D/tyUtR9xt5RRafGzWQmcseYpiphuizSt7CoBA=",1388445267,[],{"desc":"Object value retrieval given a string path","insecure":["GHSA-g6ww-v8xp-vmwg (CVE-2020-7751): Prototype pollution in pathval"],"license":"MIT","pkg":"pathval"}],
   "pathval@1": ["1.1.1","npm:pathval@1.1.1","sha256-NzCQx9mxDqGgasRoR4Mejob1NVWgJvcNXMCNTkY9O9o=",1611656317,[],{"desc":"Object value retrieval given a string path","license":"MIT","pkg":"pathval"}]
 }

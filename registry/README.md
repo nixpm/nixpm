@@ -100,6 +100,11 @@ nixpm ingest --registry . --recursive crate:rustversion@1.0.23
 nixpm registry fmt --registry .
 nixpm registry check --registry .
 
+# Automated OSV.dev security audit (syncs extra.insecure across npm/Go/crates.io) & verified updates (5d cooldown)
+nixpm registry audit-security --registry . --write
+nixpm registry update --registry . --security-only --verify
+nixpm registry update --registry . --min-age 5d --limit 50 --verify
+
 # Compute PR-scoped reverse-dependency cone for CI
 nixpm registry affected --registry . --base origin/main
 

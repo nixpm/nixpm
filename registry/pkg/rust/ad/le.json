@@ -1,5 +1,5 @@
 {
-  "adler": ["1.0.2","crate:adler@1.0.2","sha256-DeZwo3Ke93VEPoGmgY4Ku09qlUwiRa8adIhIivMrUZ4=",1614341522,[],{"desc":"A simple clean-room implementation of the Adler-32 checksum","edition":"2015","features":["default","std"],"license":"0BSD OR MIT OR Apache-2.0"}],
+  "adler": ["1.0.2","crate:adler@1.0.2","sha256-DeZwo3Ke93VEPoGmgY4Ku09qlUwiRa8adIhIivMrUZ4=",1614341522,[],{"desc":"A simple clean-room implementation of the Adler-32 checksum","edition":"2015","features":["default","std"],"insecure":["RUSTSEC-2025-0056: adler crate is unmaintained, use adler2 instead"],"license":"0BSD OR MIT OR Apache-2.0"}],
   "adler2": ["2.0.1","crate:adler2@2.0.1","sha256-m2FCS1KYVPuEQGVfcXtV4OaglqfrHH7zh4T41Ea7wyQ=",1749508313,[],{"build":false,"desc":"A simple clean-room implementation of the Adler-32 checksum","features":["default","std"],"license":"0BSD OR MIT OR Apache-2.0"}],
   "adler32": ["1.2.0","crate:adler32@1.2.0","sha256-N6yWg6q+YKkhII5wmChgVw+SX6XySMPb40SrtSRZLz0=",1596135916,[],{"desc":"Minimal Adler32 implementation for Rust.","edition":"2018","features":["default","std"],"license":"Zlib"}]
 }

@@ -1,4 +1,4 @@
 {
-  "bitmaps": ["3.2.1","crate:bitmaps@3.2.1","sha256-ZmxTX24l86z9D0nxzl426r0tP8t3Zr0gucS64jA5OUo=",1706814718,[],{"desc":"Fixed size boolean arrays","features":["default","std"],"license":"MPL-2.0+"}],
-  "bitmaps@2": ["2.1.0","crate:bitmaps@2.1.0","sha256-Sr9ZFixzqnPD3f93YJnybSMAGLIkpiClSRa9vY1Ffh0=",1585229600,["typenum"],{"desc":"Fixed size boolean arrays","edition":"2018","features":["default","std"],"license":"MPL-2.0+"}]
+  "bitmaps": ["3.2.1","crate:bitmaps@3.2.1","sha256-ZmxTX24l86z9D0nxzl426r0tP8t3Zr0gucS64jA5OUo=",1706814718,[],{"desc":"Fixed size boolean arrays","features":["default","std"],"insecure":["RUSTSEC-2025-0167: `Bitmap::try_from(&[u8])` can create invalid values","RUSTSEC-2026-0247: bitmaps is unmaintained"],"license":"MPL-2.0+"}],
+  "bitmaps@2": ["2.1.0","crate:bitmaps@2.1.0","sha256-Sr9ZFixzqnPD3f93YJnybSMAGLIkpiClSRa9vY1Ffh0=",1585229600,["typenum"],{"desc":"Fixed size boolean arrays","edition":"2018","features":["default","std"],"insecure":["RUSTSEC-2026-0247: bitmaps is unmaintained"],"license":"MPL-2.0+"}]
 }

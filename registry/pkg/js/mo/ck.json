@@ -1,5 +1,5 @@
 {
   "mock-fs": ["5.5.0","npm:mock-fs@5.5.0","sha256-xnbvrLce0uwoiAt+bO2sH7bBLZAmeLKwwcouLi9J/9s=",1738859814,[],{"desc":"A configurable mock file system. You know, for testing.","license":"MIT"}],
   "mocked-exports": ["0.1.1","npm:mocked-exports@0.1.1","sha256-4Oj0SRd585iWrfNyDUqukJsYoMgB4Pyc1DTDKCNMK2I=",1741559078,[],{"license":"MIT"}],
-  "mockjs": ["1.1.0","npm:mockjs@1.1.0","sha256-mfjRQ1DUD+gxdlWssZEMeMql7sLF/VHOw0aiJBaLB5U=",1571970260,["commander"],{"bin":{"random":"bin/random"},"desc":"生成随机数据 & 拦截 Ajax 请求"}]
+  "mockjs": ["1.1.0","npm:mockjs@1.1.0","sha256-mfjRQ1DUD+gxdlWssZEMeMql7sLF/VHOw0aiJBaLB5U=",1571970260,["commander"],{"bin":{"random":"bin/random"},"desc":"生成随机数据 & 拦截 Ajax 请求","insecure":["GHSA-mh8j-9jvh-gjf6 (CVE-2023-26158): mockjs vulnerable to Prototype Pollution via the Util.extend function"]}]
 }

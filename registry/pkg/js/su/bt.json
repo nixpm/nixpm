@@ -1,3 +1,3 @@
 {
-  "subtext": ["6.0.12","npm:subtext@6.0.12","sha256-X82BbPmzZy/ThIOV7CqttVevVdtkHWC1F8zJ5vt/bbY=",1548963418,[["boom@7","boom"],"bourne","content",["hoek@6","hoek"],"pez",["wreck@14","wreck"]],{"desc":"HTTP payload parsing","license":"BSD-3-Clause"}]
+  "subtext": ["6.0.12","npm:subtext@6.0.12","sha256-X82BbPmzZy/ThIOV7CqttVevVdtkHWC1F8zJ5vt/bbY=",1548963418,[["boom@7","boom"],"bourne","content",["hoek@6","hoek"],"pez",["wreck@14","wreck"]],{"desc":"HTTP payload parsing","insecure":["GHSA-2mvq-xp48-4c77: Denial of Service in subtext"],"license":"BSD-3-Clause"}]
 }

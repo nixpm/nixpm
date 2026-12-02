@@ -2,6 +2,6 @@
   "zod": ["4.6.7","npm:zod@4.6.7","sha256-A/QixWHNjdXaDi0y+IJyNTtG/gJSFcnkD38c0HG5siY=",1791822577,[],{"desc":"TypeScript-first schema declaration and validation library with static type inference","license":"MIT"}],
   "zod-to-json-schema": ["3.25.2","npm:zod-to-json-schema@3.25.2","sha256-ROK2BlBEJiM0AY2cfvNsMFv8lhvoXvgvVO2Be5/72vk=",1774595379,[],{"desc":"Converts Zod schemas to Json Schemas","license":"ISC"}],
   "zod-validation-error": ["5.0.0","npm:zod-validation-error@5.0.0","sha256-tBbkBWZu3F5wLdYTzsAMOsfAfB0ghvNFUyB8D4RlB6E=",1762168313,[],{"desc":"Wrap zod validation errors in user-friendly readable messages","license":"MIT"}],
-  "zod@3": ["3.25.76","npm:zod@3.25.76","sha256-pWjjUgdfKjeqIvEkjvmqmf0U3BW8x+mDes8sLUanltA=",1751965818,[],{"desc":"TypeScript-first schema declaration and validation library with static type inference","license":"MIT","pkg":"zod"}],
-  "zod@4": ["4.1.8","npm:zod@4.1.8","sha256-3Efr97+i0lc7iurDF5DS5JsiCIb/fQAsIKDgLm/oMCA=",1757613668,[],{"desc":"TypeScript-first schema declaration and validation library with static type inference","license":"MIT","pkg":"zod"}]
+  "zod@3": ["3.25.76","npm:zod@3.25.76","sha256-pWjjUgdfKjeqIvEkjvmqmf0U3BW8x+mDes8sLUanltA=",1751965818,[],{"desc":"TypeScript-first schema declaration and validation library with static type inference","insecure":["GHSA-mrhx-c7xc-m3w5 (CVE-2023-54404): Zod can exhaust memory while validating oversized constrained collections"],"license":"MIT","pkg":"zod"}],
+  "zod@4": ["4.6.7","npm:zod@4.6.7","sha256-A/QixWHNjdXaDi0y+IJyNTtG/gJSFcnkD38c0HG5siY=",1791822577,[],{"desc":"TypeScript-first schema declaration and validation library with static type inference","license":"MIT","pkg":"zod"}]
 }

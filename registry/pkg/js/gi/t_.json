@@ -1,5 +1,5 @@
 {
-  "git-clone": ["0.1.0","npm:git-clone@0.1.0","sha256-S6v5U1tKOUGSNzH9+fuhC2PEUAePOQNch7G5nYMDkyM=",1425211014,[],{"desc":"Clone a git repository","license":"ISC"}],
+  "git-clone": ["0.1.0","npm:git-clone@0.1.0","sha256-S6v5U1tKOUGSNzH9+fuhC2PEUAePOQNch7G5nYMDkyM=",1425211014,[],{"desc":"Clone a git repository","insecure":["GHSA-8jmw-wjr8-2x66 (CVE-2022-25900): Command injection in git-clone"],"license":"ISC"}],
   "git-hooks-list": ["4.2.1","npm:git-hooks-list@4.2.1","sha256-4j4VG9LB5R51csKZdmEy/QKsx6yim7uTzmc0kguQOxc=",1768724407,[],{"desc":"List of Git hooks","license":"MIT"}],
   "git-raw-commits": ["2.0.11","npm:git-raw-commits@2.0.11","sha256-kncLO4B+/Jm0vuY54nVZZ2dEiScGfzlfWcGiRvOXkZc=",1640806803,["dargs","lodash",["meow@8","meow"],["split2@3","split2"],["through2@4","through2"]],{"bin":{"git-raw-commits":"cli.js"},"desc":"Get raw git commits out of your repository using git-log(1)","license":"MIT"}],
   "git-raw-commits@5": ["5.0.1","npm:git-raw-commits@5.0.1","sha256-l30W6NK7q+PT8RLIOEjjNm0OcXOsF93hfSLpVqXPyDQ=",1772394319,[["@conventional-changelog/git-client@2","@conventional-changelog/git-client"],["meow@13","meow"]],{"bin":{"git-raw-commits":"src/cli.js"},"desc":"Get raw git commits out of your repository using git-log(1).","license":"MIT","pkg":"git-raw-commits"}],

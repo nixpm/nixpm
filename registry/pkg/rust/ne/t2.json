@@ -1,3 +1,3 @@
 {
-  "net2": ["0.2.39","crate:net2@0.2.39","sha256-naivqDzWa/CZ27i6Sc8umzhWrIdEZ73a6tjsA7zUx5c=",1686765751,[["cfg-if@0.1","cfg_if"],"libc"],{"desc":"Extensions to the standard library's networking types as proposed in RFC 1158.","edition":"2015","features":["default","duration"],"license":"MIT/Apache-2.0"}]
+  "net2": ["0.2.39","crate:net2@0.2.39","sha256-naivqDzWa/CZ27i6Sc8umzhWrIdEZ73a6tjsA7zUx5c=",1686765751,[["cfg-if@0.1","cfg_if"],"libc"],{"desc":"Extensions to the standard library's networking types as proposed in RFC 1158.","edition":"2015","features":["default","duration"],"insecure":["RUSTSEC-2020-0016: `net2` crate has been deprecated; use `socket2` instead"],"license":"MIT/Apache-2.0"}]
 }

@@ -1,3 +1,3 @@
 {
-  "github.com/disintegration/imaging": ["v1.6.2","gomod:github.com/disintegration/imaging@v1.6.2","sha256-weenn+fUhtm5lb+5p/fZ6CGhm4YCQV2EOUhThvl4IkU=",1573937005,["golang.org/x/image"]]
+  "github.com/disintegration/imaging": ["v1.6.2","gomod:github.com/disintegration/imaging@v1.6.2","sha256-weenn+fUhtm5lb+5p/fZ6CGhm4YCQV2EOUhThvl4IkU=",1573937005,["golang.org/x/image"],{"insecure":["GHSA-q7pp-wcgr-pffx (CVE-2023-36308): Crash when processing crafted TIFF files"]}]
 }

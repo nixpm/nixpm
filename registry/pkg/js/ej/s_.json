@@ -1,6 +1,6 @@
 {
   "ejs": ["7.0.2","npm:ejs@7.0.2","sha256-HfBlXw9n0WzUrvp7160u4GX+xwCT2i5HdeGlg3NQHuo=",1792296444,[],{"bin":{"ejs":"bin/cli.js"},"desc":"Embedded JavaScript templates","license":"Apache-2.0"}],
-  "ejs@2": ["2.7.4","npm:ejs@2.7.4","sha256-+FmERfxd5RlmVe+NzdRt6apGkEjs2D8bOB/NTFeGoBg=",1574190991,[],{"desc":"Embedded JavaScript templates","license":"Apache-2.0","pkg":"ejs"}],
+  "ejs@2": ["2.7.4","npm:ejs@2.7.4","sha256-+FmERfxd5RlmVe+NzdRt6apGkEjs2D8bOB/NTFeGoBg=",1574190991,[],{"desc":"Embedded JavaScript templates","insecure":["GHSA-ghr5-ch3p-vcr6 (CVE-2024-33883): ejs lacks certain pollution protection","GHSA-phwq-j96m-2c2q (CVE-2022-29078): ejs template injection vulnerability"],"license":"Apache-2.0","pkg":"ejs"}],
   "ejs@3": ["3.1.10","npm:ejs@3.1.10","sha256-B+0BzWoOJrdwNJpMwAa/qC78i+jfyW38e4uKFfgkggQ=",1712935389,[["jake@10","jake"]],{"bin":{"ejs":"bin/cli.js"},"desc":"Embedded JavaScript templates","license":"Apache-2.0","pkg":"ejs"}],
   "ejs@6": ["6.0.1","npm:ejs@6.0.1","sha256-Zzs7GzO5irNFD8QgWX2wBJ6l4NloHzVQXeBfA4rhkik=",1779769638,[],{"bin":{"ejs":"bin/cli.js"},"desc":"Embedded JavaScript templates","license":"Apache-2.0","pkg":"ejs"}]
 }

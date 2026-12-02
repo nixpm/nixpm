@@ -1,5 +1,5 @@
 {
   "diff": ["0.1.13","crate:diff@0.1.13","sha256-ry/vPEI3ztO9d2L2poRUhrh3YP5/nWY/RoCw/Lj+Ja8=",1656467530,[],{"desc":"An LCS based slice and string diffing implementation.","edition":"2015","license":"MIT OR Apache-2.0"}],
-  "difference": ["2.0.0","crate:difference@2.0.0","sha256-ibBMueZG7YOp0SqDz/YmZlnhXUtCqAZzQxzC2TsnYuY=",1516728715,[],{"desc":"A Rust text diffing and assertion library.","edition":"2015","features":["default"],"license":"MIT"}],
+  "difference": ["2.0.0","crate:difference@2.0.0","sha256-ibBMueZG7YOp0SqDz/YmZlnhXUtCqAZzQxzC2TsnYuY=",1516728715,[],{"desc":"A Rust text diffing and assertion library.","edition":"2015","features":["default"],"insecure":["RUSTSEC-2020-0095: difference is unmaintained"],"license":"MIT"}],
   "difflib": ["0.4.0","crate:difflib@0.4.0","sha256-cWoREMbcG3Sloptqs5IVhZsm3vF3WgVWLjTQch2edig=",1532263674,[],{"desc":"Port of Python's difflib library to Rust.","edition":"2015","license":"MIT"}]
 }

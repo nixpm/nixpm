@@ -1,7 +1,7 @@
 {
   "clean-base-url": ["1.0.0","npm:clean-base-url@1.0.0","sha256-HUAHl6+mpTe+Ja9pP9ny1A+RrMwqYQKLGNQbWLK25m0=",1433292693,[],{"license":"ISC"}],
   "clean-css": ["5.3.3","npm:clean-css@5.3.3","sha256-+FM3xfC+Nqtzmu+B8kAEZXEmYB7adg31anxfcHJ5HdQ=",1701335104,["source-map"],{"desc":"A well-tested CSS minifier","license":"MIT"}],
-  "clean-css@3": ["3.4.28","npm:clean-css@3.4.28","sha256-Vlfj1JqJRikQo9ZKbUTGtW5+Ki6z+35wXu9AH9p85MI=",1500037671,[["commander@2","commander"],["source-map@0.4","source-map"]],{"bin":{"cleancss":"bin/cleancss"},"desc":"A well-tested CSS minifier","license":"MIT","pkg":"clean-css"}],
+  "clean-css@3": ["3.4.28","npm:clean-css@3.4.28","sha256-Vlfj1JqJRikQo9ZKbUTGtW5+Ki6z+35wXu9AH9p85MI=",1500037671,[["commander@2","commander"],["source-map@0.4","source-map"]],{"bin":{"cleancss":"bin/cleancss"},"desc":"A well-tested CSS minifier","insecure":["GHSA-wxhq-pm8v-cw75: Regular Expression Denial of Service in clean-css"],"license":"MIT","pkg":"clean-css"}],
   "clean-css@4": ["4.2.3","npm:clean-css@4.2.3","sha256-4LsHmm+/fcM4Bnt9hZM7T4R789MFtgQePHHhDT/LQVk=",1580233490,["source-map"],{"desc":"A well-tested CSS minifier","license":"MIT","pkg":"clean-css"}],
   "clean-stack": ["7.0.0","npm:clean-stack@7.0.0","sha256-cWq1+FwwTqHSK4FipQBQuzjWz140BQfnaWwW68Pk7HM=",1793654194,[["escape-string-regexp@5","escape-string-regexp"],"url-extras"],{"desc":"Clean up error stack traces","license":"MIT"}],
   "clean-stack@3": ["3.0.1","npm:clean-stack@3.0.1","sha256-oQyJnByCS+EWcKVB4LzJxH3eRlbEnV7n7fc5z/QHPnI=",1605704134,["escape-string-regexp"],{"desc":"Clean up error stack traces","license":"MIT","pkg":"clean-stack"}],

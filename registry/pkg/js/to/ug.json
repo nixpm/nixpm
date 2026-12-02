@@ -1,6 +1,6 @@
 {
   "tough-cookie": ["6.1.0","npm:tough-cookie@6.1.0","sha256-3KaF8SYKog/IQK2yKvW8jvZ0SCW6EHaUa+2uFhnwsLE=",1793985961,["tldts"],{"desc":"RFC6265 Cookies and Cookie Jar for node.js","license":"BSD-3-Clause"}],
-  "tough-cookie@2": ["2.5.0","npm:tough-cookie@2.5.0","sha256-g9P0Sn+A0G6gbhlGMVNu/B/FyG8zuyMhF5pf9uDcsSU=",1543273126,["psl","punycode"],{"desc":"RFC6265 Cookies and Cookie Jar for node.js","license":"BSD-3-Clause","pkg":"tough-cookie"}],
+  "tough-cookie@2": ["2.5.0","npm:tough-cookie@2.5.0","sha256-g9P0Sn+A0G6gbhlGMVNu/B/FyG8zuyMhF5pf9uDcsSU=",1543273126,["psl","punycode"],{"desc":"RFC6265 Cookies and Cookie Jar for node.js","insecure":["GHSA-72xf-g2v4-qvf3 (CVE-2023-26136): tough-cookie Prototype Pollution vulnerability"],"license":"BSD-3-Clause","pkg":"tough-cookie"}],
   "tough-cookie@4": ["4.1.4","npm:tough-cookie@4.1.4","sha256-KGQxyuRX5+KE6S6DixYTomTJpTIFyhWQglUt0zFl/kc=",1714399902,["psl","punycode",["universalify@0.2","universalify"],"url-parse"],{"desc":"RFC6265 Cookies and Cookie Jar for node.js","license":"BSD-3-Clause","pkg":"tough-cookie"}],
   "tough-cookie@5": ["5.1.2","npm:tough-cookie@5.1.2","sha256-6oe5AL1BKoTYygL45HZq4P4M6QHKZsymcNfIgVMpF7Y=",1740767269,[["tldts@6","tldts"]],{"desc":"RFC6265 Cookies and Cookie Jar for node.js","license":"BSD-3-Clause","pkg":"tough-cookie"}]
 }

@@ -1,4 +1,4 @@
 {
   "github.com/qri-io/jsonpointer": ["v0.1.1","gomod:github.com/qri-io/jsonpointer@v0.1.1","sha256-hTASSSN0iEwB37tLZz1cqSnmaAm246OA0nKPLCJmCdQ=",1588811030],
-  "github.com/qri-io/jsonschema": ["v0.2.1","gomod:github.com/qri-io/jsonschema@v0.2.1","sha256-GaFsKu0UH8Gf2wnyZsuqCmlxcODQOcVwSzXgeMx5Sm0=",1617015899,["github.com/qri-io/jsonpointer"]]
+  "github.com/qri-io/jsonschema": ["v0.2.1","gomod:github.com/qri-io/jsonschema@v0.2.1","sha256-GaFsKu0UH8Gf2wnyZsuqCmlxcODQOcVwSzXgeMx5Sm0=",1617015899,["github.com/qri-io/jsonpointer"],{"insecure":["GO-2026-6941: Bypass of additionalProperties validation via nested object property names in github.com/qri-io/jsonschema"]}]
 }

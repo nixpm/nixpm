@@ -1,5 +1,5 @@
 {
-  "merge": ["1.2.1","npm:merge@1.2.1","sha256-FZvk99hrHNpeC9wYl07GZIsQFnw2SOyS40MQ5ZewE7M=",1540661718,[],{"desc":"Merge multiple objects into one, optionally creating a new cloned object. Similar to the jQuery.extend but more flexible. Works in Node.js and the browser.","license":"MIT"}],
+  "merge": ["1.2.1","npm:merge@1.2.1","sha256-FZvk99hrHNpeC9wYl07GZIsQFnw2SOyS40MQ5ZewE7M=",1540661718,[],{"desc":"Merge multiple objects into one, optionally creating a new cloned object. Similar to the jQuery.extend but more flexible. Works in Node.js and the browser.","insecure":["GHSA-7wpw-2hjm-89gp (CVE-2020-28499): Prototype Pollution in merge"],"license":"MIT"}],
   "merge-descriptors": ["2.0.0","npm:merge-descriptors@2.0.0","sha256-R4WZydLe8HOucaH/8ypVSFLGv/a9LON72DrBA7r6u2I=",1700160560,[],{"desc":"Merge objects using their property descriptors","license":"MIT"}],
   "merge-descriptors@1": ["1.0.3","npm:merge-descriptors@1.0.3","sha256-a0HreI3cCG1KEH9bFyTQMnWFT+qmCbCbXoyatQ+9ZHA=",1700155732,[],{"desc":"Merge objects using descriptors","license":"MIT","pkg":"merge-descriptors"}],
   "merge-options": ["1.0.1","npm:merge-options@1.0.1","sha256-07qu1xHsHvee/nY2+8iia4eXS3XrphV7Jna7Jbe958M=",1525080161,[["is-plain-obj@1","is-plain-obj"]],{"desc":"Merge Option Objects","license":"MIT"}],

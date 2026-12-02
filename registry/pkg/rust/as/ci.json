@@ -1,6 +1,6 @@
 {
   "ascii": ["1.1.0","crate:ascii@1.1.0","sha256-OkK7sX6SMgB9paJ3EdkYjgEkXbYbWq6GXMjRQkDpepU=",1663506252,[],{"desc":"ASCII-only equivalents to `char`, `str` and `String`.","edition":"2015","features":["alloc","default","std"],"license":"Apache-2.0 OR MIT"}],
   "ascii-canvas": ["4.0.0","crate:ascii-canvas@4.0.0","sha256-kvVgHSFfjK7MiIENeoYS5oEGaYqPnS7gjph1THKmZAQ=",1727714050,["term"],{"build":false,"desc":"simple canvas for drawing lines and styled text and emitting to the terminal","license":"Apache-2.0/MIT"}],
-  "ascii@0.8": ["0.8.7","crate:ascii@0.8.7","sha256-o/JZVH03MC8+CLdMsN7wPyrcG+6zwYKqcK0y2AB1jLc=",1522912430,[],{"desc":"ASCII-only equivalents to `char`, `str` and `String`.","edition":"2015","features":["default","std"],"license":"Apache-2.0 / MIT"}],
+  "ascii@0.8": ["0.8.7","crate:ascii@0.8.7","sha256-o/JZVH03MC8+CLdMsN7wPyrcG+6zwYKqcK0y2AB1jLc=",1522912430,[],{"desc":"ASCII-only equivalents to `char`, `str` and `String`.","edition":"2015","features":["default","std"],"insecure":["RUSTSEC-2023-0015: Ascii allows out-of-bounds array indexing in safe code"],"license":"Apache-2.0 / MIT"}],
   "ascii_utils": ["0.9.3","crate:ascii_utils@0.9.3","sha256-bK6wcOR8qYWQC/ln8SLxgI2LFo2pvC4ZF96M4r7otSs=",1485860579,[],{"desc":"Utilities to handle ASCII characters","edition":"2015","license":"MPL-2.0"}]
 }

@@ -1,4 +1,4 @@
 {
   "telejson": ["7.2.0","npm:telejson@7.2.0","sha256-eMO12Q+Lr5N9f2atgF0F6grVJ0SbaSCYd8JXqXvhr1c=",1692599931,["memoizerific"],{"license":"MIT"}],
-  "telejson@3": ["3.3.0","npm:telejson@3.3.0","sha256-TnWOh5hSJZ5WB0Hh09XokmkfMhX+BRBKM8B9um0mXsg=",1574679620,["@types/is-function","global","is-function","is-regex","is-symbol",["isobject@4","isobject"],"lodash","memoizerific"],{"license":"MIT","pkg":"telejson"}]
+  "telejson@3": ["3.3.0","npm:telejson@3.3.0","sha256-TnWOh5hSJZ5WB0Hh09XokmkfMhX+BRBKM8B9um0mXsg=",1574679620,["@types/is-function","global","is-function","is-regex","is-symbol",["isobject@4","isobject"],"lodash","memoizerific"],{"insecure":["GHSA-ccgf-5rwj-j3hv (CVE-2026-47099): TeleJSON: DOM XSS via unsanitised constructor name in `new Function()`"],"license":"MIT","pkg":"telejson"}]
 }

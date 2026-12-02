@@ -129,6 +129,11 @@ nixpm ingest --registry ./registry --recursive crate:itoa@1.0.19
 nixpm registry fmt --registry ./registry
 nixpm registry check --registry ./registry
 
+# Automated OSV.dev security audit (marks extra.insecure / clears fixed CVEs) & verified slot-preserving updates
+nixpm registry audit-security --registry ./registry --write
+nixpm registry update --registry ./registry --security-only --verify
+nixpm registry update --registry ./registry --min-age 5d --limit 50 --verify
+
 # Compute PR-scoped reverse-dependency cone for CI
 nixpm registry affected --registry ./registry --base origin/main
 

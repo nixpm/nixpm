@@ -1,0 +1,133 @@
+name: Automated Registry Package Updates
+
+on:
+  schedule:
+    # Daily routine updates (respecting 5-day minimum release age + major version slots)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+    inputs:
+      eco:
+        description: "Optional ecosystem filter (js, go, rust, or empty for all)"
+        type: string
+        default: ""
+      limit:
+        description: "Max routine packages to update per run"
+        type: string
+        default: "50"
+      security_only:
+        description: "Only upgrade packages with active extra.insecure advisories"
+        type: boolean
+        default: false
+      allow_young_security:
+        description: "Bypass 5d cooldown specifically for security-only CVE patches"
+        type: boolean
+        default: false
+
+concurrency:
+  group: auto-update-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    name: Update & Hermetically Verify Packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout nixpm/registry
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Nix (Determinate Nix Installer)
+        uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.nixpm.org
+            extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=
+            max-jobs = auto
+
+      - name: Build nixpm CLI
+        run: nix build github:nixpm/nixpm#nixpm -o /tmp/nixpm-cli
+
+      - name: Priority 1 — Upgrade insecure packages & verify hermetically
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ -n "${{ github.event.inputs.eco }}" ]; then
+            EXTRA_ARGS+=(--eco "${{ github.event.inputs.eco }}")
+          fi
+          if [ "${{ github.event.inputs.allow_young_security }}" = "true" ]; then
+            EXTRA_ARGS+=(--allow-young)
+          fi
+          /tmp/nixpm-cli/bin/nixpm registry update \
+            --registry . \
+            --security-only \
+            --limit 30 \
+            --verify \
+            --markdown-out /tmp/sec-updates.md \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Priority 2 — Routine slot-compatible minor/patch updates (5d cooldown)
+        if: github.event.inputs.security_only != 'true'
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=()
+          if [ -n "${{ github.event.inputs.eco }}" ]; then
+            EXTRA_ARGS+=(--eco "${{ github.event.inputs.eco }}")
+          fi
+          LIMIT="${{ github.event.inputs.limit || '50' }}"
+          /tmp/nixpm-cli/bin/nixpm registry update \
+            --registry . \
+            --min-age 5d \
+            --limit "$LIMIT" \
+            --verify \
+            --markdown-out /tmp/routine-updates.md \
+            "${EXTRA_ARGS[@]}"
+
+      - name: Re-audit OSV.dev to clear resolved advisories & validate registry
+        run: |
+          set -euo pipefail
+          /tmp/nixpm-cli/bin/nixpm registry audit-security \
+            --registry . \
+            --write \
+            --markdown-out /tmp/post-audit.md
+          /tmp/nixpm-cli/bin/nixpm registry check --registry .
+
+      - name: Open or update Automated Updates PR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet; then
+            echo "No verified package updates available."
+            exit 0
+          fi
+          {
+            echo "# Automated Registry Updates"
+            echo ""
+            [ -f /tmp/sec-updates.md ] && cat /tmp/sec-updates.md && echo ""
+            [ -f /tmp/routine-updates.md ] && cat /tmp/routine-updates.md && echo ""
+            [ -f /tmp/post-audit.md ] && cat /tmp/post-audit.md
+          } > /tmp/pr-body.md
+
+          BRANCH="bot/auto-update"
+          git config user.name "nixpm-bot"
+          git config user.email "bot@nixpm.org"
+          git checkout -B "$BRANCH"
+          git add -A
+          git commit -m "chore(registry): automated verified package updates & advisory sync"
+          git push --force origin "$BRANCH"
+          if gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
+            PR_NUM="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+            gh pr edit "$PR_NUM" --body-file /tmp/pr-body.md
+            echo "Updated existing PR #${PR_NUM}"
+          else
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(registry): automated verified package updates" \
+              --body-file /tmp/pr-body.md
+          fi

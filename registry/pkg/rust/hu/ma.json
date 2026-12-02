@@ -1,5 +1,5 @@
 {
   "humansize": ["2.1.3","crate:humansize@2.1.3","sha256-GsYKqg3v1IkYWst1Huue242vGebvJTFKOmN4dg1I4dc=",1672489918,["libm"],{"desc":"A configurable crate to easily represent sizes in a human-readable format.","license":"MIT/Apache-2.0"}],
-  "humantime": ["2.4.0","crate:humantime@2.4.0","sha256-28dfPAo0WRwTz3VQxCJaeL5sjZF7roXJgvqH6yDpb40=",1782992337,[],{"build":false,"desc":"A parser and formatter for std::time::{Duration, SystemTime}","license":"MIT OR Apache-2.0"}],
+  "humantime": ["2.4.0","crate:humantime@2.4.0","sha256-28dfPAo0WRwTz3VQxCJaeL5sjZF7roXJgvqH6yDpb40=",1782992337,[],{"build":false,"desc":"A parser and formatter for std::time::{Duration, SystemTime}","insecure":["RUSTSEC-2026-0542: humantime is unmaintained"],"license":"MIT OR Apache-2.0"}],
   "humantime-serde": ["1.1.1","crate:humantime-serde@1.1.1","sha256-UwiJ1svNc+9Box5ERNui8cAuVq1JD9k+7nV1pZRS0RY=",1647029458,["humantime","serde"],{"desc":"Serde support for the `humantime` crate","edition":"2018","license":"MIT OR Apache-2.0"}]
 }

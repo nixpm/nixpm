@@ -1,5 +1,5 @@
 {
-  "github.com/golang-jwt/jwt": ["v3.2.2+incompatible","gomod:github.com/golang-jwt/jwt@v3.2.2+incompatible","sha256-Q1a5iT9UUWI056AmlQd7BHZ9mJ+AuYe9KevHet1g09g=",1627678444],
+  "github.com/golang-jwt/jwt": ["v3.2.2+incompatible","gomod:github.com/golang-jwt/jwt@v3.2.2+incompatible","sha256-Q1a5iT9UUWI056AmlQd7BHZ9mJ+AuYe9KevHet1g09g=",1627678444,[],{"insecure":["GO-2025-3553 (CVE-2025-30204): Excessive memory allocation during header parsing in github.com/golang-jwt/jwt"]}],
   "github.com/golang-jwt/jwt/v4": ["v4.5.2","gomod:github.com/golang-jwt/jwt/v4@v4.5.2","sha256-uASjC706ycfavnmPC8cKT/Ix5Jj/62EYDmW+2fYoInA=",1742590170],
   "github.com/golang-jwt/jwt/v5": ["v5.3.1","gomod:github.com/golang-jwt/jwt/v5@v5.3.1","sha256-frhtZ/1rSC8kj2modq/g3QE/+QdsNeId1KoP/cYTbfk=",1769630293]
 }

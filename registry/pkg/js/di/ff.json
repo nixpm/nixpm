@@ -2,7 +2,7 @@
   "diff": ["9.0.0","npm:diff@9.0.0","sha256-cW9eX7r0oy9cABMNiBQixDcPfGaUxLDRuiWioD7Hqrg=",1776083964,[],{"desc":"A JavaScript text diff implementation.","license":"BSD-3-Clause"}],
   "diff-match-patch": ["1.0.5","npm:diff-match-patch@1.0.5","sha256-8u43rO0fSUdoisrIi8VSLqNVZfwsfXgT9ayE8ZCnq5k=",1590013073,[],{"desc":"npm package for https://github.com/google/diff-match-patch","license":"Apache-2.0"}],
   "diff-sequences": ["29.6.3","npm:diff-sequences@29.6.3","sha256-tQB7VzkHqFbn91GIXXmCIAv/qmSSS0uh7yrMtlHAATU=",1692621537,[],{"desc":"Compare items in two sequences to find a longest common subsequence","license":"MIT"}],
-  "diff@1": ["1.4.0","npm:diff@1.4.0","sha256-ygmXUYbbAM7Ny93e3JlpUzS8XiH/2SyUPq15Tnfmvk8=",1430922691,[],{"desc":"A javascript text diff implementation.","pkg":"diff"}],
+  "diff@1": ["1.4.0","npm:diff@1.4.0","sha256-ygmXUYbbAM7Ny93e3JlpUzS8XiH/2SyUPq15Tnfmvk8=",1430922691,[],{"desc":"A javascript text diff implementation.","insecure":["GHSA-73rr-hh4g-fpgx (CVE-2026-24001): jsdiff has a Denial of Service vulnerability in parsePatch and applyPatch","GHSA-h6ch-v84p-w6p9: Regular Expression Denial of Service (ReDoS)"],"pkg":"diff"}],
   "diff@3": ["3.5.1","npm:diff@3.5.1","sha256-Eq6A4TM7n5hcroX2Qv+/60tr5fH1n9ry9jZd8PCV9ho=",1769602804,[],{"desc":"A javascript text diff implementation.","license":"BSD-3-Clause","pkg":"diff"}],
   "diff@4": ["4.0.4","npm:diff@4.0.4","sha256-ztRWtSIiNbOAbxgfzNiWCxbln0TkElLmQlSEd2avoyo=",1768914849,[],{"desc":"A javascript text diff implementation.","license":"BSD-3-Clause","pkg":"diff"}],
   "diff@5": ["5.2.2","npm:diff@5.2.2","sha256-kaJYXb/ZBFY4d2zXdggbsxkCmx1J1ar5Q2KyM8v9i7o=",1768914408,[],{"desc":"A JavaScript text diff implementation.","license":"BSD-3-Clause","pkg":"diff"}],

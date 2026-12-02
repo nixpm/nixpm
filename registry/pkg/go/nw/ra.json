@@ -1,4 +1,4 @@
 {
-  "github.com/nwaples/rardecode": ["v1.1.3","gomod:github.com/nwaples/rardecode@v1.1.3","sha256-HzFd/Zl5Pp1a+2BEcFV3vjtjP7LAgysWQg2I5xqWxOw=",1646537131],
+  "github.com/nwaples/rardecode": ["v1.1.3","gomod:github.com/nwaples/rardecode@v1.1.3","sha256-HzFd/Zl5Pp1a+2BEcFV3vjtjP7LAgysWQg2I5xqWxOw=",1646537131,[],{"insecure":["GO-2025-4020 (CVE-2025-11579): DoS risk due to unrestricted RAR dictionary sizes in github.com/nwaples/rardecode"]}],
   "github.com/nwaples/rardecode/v2": ["v2.4.5","gomod:github.com/nwaples/rardecode/v2@v2.4.5","sha256-G9HlnzhH/G6lDQwvjeCTsXbjIjEpvqRD++Qf2/Wdp0Q=",1791883071]
 }

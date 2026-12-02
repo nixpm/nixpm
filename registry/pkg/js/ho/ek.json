@@ -1,5 +1,5 @@
 {
-  "hoek": ["2.16.3","npm:hoek@2.16.3","sha256-b9oZHybcMxa73eNJ4JqeQGyQ/jmX3HtbsLL6VRaI5S0=",1442857660,[],{"desc":"General purpose node utilities","license":"BSD-3-Clause"}],
-  "hoek@4": ["4.3.1","npm:hoek@4.3.1","sha256-DDe5dTOaPG22JBgKvCR3vuWlhTkwaJzfN+63ZbUdTg8=",1703582555,[],{"desc":"General purpose node utilities","license":"SEE LICENSE IN LICENSE.md","pkg":"hoek"}],
-  "hoek@6": ["6.1.3","npm:hoek@6.1.3","sha256-tD7creUL43LwPO/dlnnhI0iKINMvBM1KAsc7qQycsy0=",1553646736,[],{"desc":"General purpose node utilities","license":"BSD-3-Clause","pkg":"hoek"}]
+  "hoek": ["2.16.3","npm:hoek@2.16.3","sha256-b9oZHybcMxa73eNJ4JqeQGyQ/jmX3HtbsLL6VRaI5S0=",1442857660,[],{"desc":"General purpose node utilities","insecure":["GHSA-c429-5p7v-vgjp (CVE-2020-36604): hoek subject to prototype pollution via the clone function.","GHSA-jp4x-w63m-7wgm (CVE-2018-3728): Prototype Pollution in hoek"],"license":"BSD-3-Clause"}],
+  "hoek@4": ["4.3.1","npm:hoek@4.3.1","sha256-DDe5dTOaPG22JBgKvCR3vuWlhTkwaJzfN+63ZbUdTg8=",1703582555,[],{"desc":"General purpose node utilities","insecure":["GHSA-c429-5p7v-vgjp (CVE-2020-36604): hoek subject to prototype pollution via the clone function."],"license":"SEE LICENSE IN LICENSE.md","pkg":"hoek"}],
+  "hoek@6": ["6.1.3","npm:hoek@6.1.3","sha256-tD7creUL43LwPO/dlnnhI0iKINMvBM1KAsc7qQycsy0=",1553646736,[],{"desc":"General purpose node utilities","insecure":["GHSA-c429-5p7v-vgjp (CVE-2020-36604): hoek subject to prototype pollution via the clone function."],"license":"BSD-3-Clause","pkg":"hoek"}]
 }

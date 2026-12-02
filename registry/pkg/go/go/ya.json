@@ -1,4 +1,4 @@
 {
   "github.com/go-openapi/swag/yamlutils": ["v0.29.2","gomod:github.com/go-openapi/swag/yamlutils@v0.29.2","sha256-idmp3VOaxGGx0BMN8vrwuczTIjbXW3ihnaHL5HI5DNY=",1788549618,["github.com/go-openapi/swag/conv","github.com/go-openapi/swag/jsonutils","github.com/go-openapi/swag/typeutils","go.yaml.in/yaml/v3"]],
-  "github.com/go-yaml/yaml": ["v0.0.0-20250401170010-944c86a7d293","gomod:github.com/go-yaml/yaml@v0.0.0-20250401170010-944c86a7d293","sha256-XrF+YMvgZ8sW5+n9c3dmrGnJljC6ij7IB0rHt6ghpjs=",1743526810]
+  "github.com/go-yaml/yaml": ["v0.0.0-20250401170010-944c86a7d293","gomod:github.com/go-yaml/yaml@v0.0.0-20250401170010-944c86a7d293","sha256-XrF+YMvgZ8sW5+n9c3dmrGnJljC6ij7IB0rHt6ghpjs=",1743526810,[],{"insecure":["GO-2020-0036 (CVE-2019-11254): Excessive resource consumption in YAML parsing in gopkg.in/yaml.v2","GO-2021-0061 (CVE-2021-4235): Denial of service in gopkg.in/yaml.v2"]}]
 }

@@ -1,4 +1,4 @@
 {
   "katex": ["0.19.1","npm:katex@0.19.1","sha256-bP++b7lOt0oCTLexgigdp91IYGtDw1cm9Pt1BaKEoeM=",1792788096,["commander"],{"bin":{"katex":"cli.js"},"desc":"Fast math typesetting for the web.","license":"MIT"}],
-  "katex@0.16": ["0.16.47","npm:katex@0.16.47","sha256-NCl1R5UyI6/8Vsx9fba7QnasusNWH/r72rkAuObrtvs=",1778917715,[["commander@8","commander"]],{"bin":{"katex":"cli.js"},"desc":"Fast math typesetting for the web.","license":"MIT","pkg":"katex"}]
+  "katex@0.16": ["0.16.47","npm:katex@0.16.47","sha256-NCl1R5UyI6/8Vsx9fba7QnasusNWH/r72rkAuObrtvs=",1778917715,[["commander@8","commander"]],{"bin":{"katex":"cli.js"},"desc":"Fast math typesetting for the web.","insecure":["GHSA-238p-pmpm-9mq7 (CVE-2026-103923): KaTeX: Existing prototype pollution can bypass trust restrictions"],"license":"MIT","pkg":"katex"}]
 }

@@ -1,5 +1,5 @@
 {
-  "content": ["4.0.6","npm:content@4.0.6","sha256-NbGOXtUVp5n+dljgVlyqPuqnSj0M3E97N1BCjr2J3aY=",1541204657,[["boom@7","boom"]],{"desc":"HTTP Content-* headers parsing","license":"BSD-3-Clause"}],
+  "content": ["4.0.6","npm:content@4.0.6","sha256-NbGOXtUVp5n+dljgVlyqPuqnSj0M3E97N1BCjr2J3aY=",1541204657,[["boom@7","boom"]],{"desc":"HTTP Content-* headers parsing","insecure":["GHSA-5854-jvxx-2cg9: Denial of Service in content","GHSA-8494-f6mr-cjpv (CVE-2026-119202): @hapi/content: quadratic-time parsing of Content-Disposition parameters allows denial of service"],"license":"BSD-3-Clause"}],
   "content-disposition": ["1.0.1","npm:content-disposition@1.0.1","sha256-lFF2JVOlnlJZylARn0+c92wcqTz2Kd5OluqAjXr0Xfw=",1763477976,[],{"desc":"Create and parse Content-Disposition header","license":"MIT"}],
   "content-disposition@0.5": ["0.5.4","npm:content-disposition@0.5.4","sha256-HoWvvs/NOfQNvYEKv7AY4HZqk/pE4gMnAAInhChkPF0=",1639176934,["safe-buffer"],{"desc":"Create and parse Content-Disposition header","license":"MIT","pkg":"content-disposition"}],
   "content-disposition@2": ["2.0.1","npm:content-disposition@2.0.1","sha256-W5sSW0NAlUoUo2r1haBxZGm3qP0igknXfFztzSQxqH0=",1779936870,[],{"desc":"Create and parse Content-Disposition header","license":"MIT","pkg":"content-disposition"}],

@@ -1,3 +1,3 @@
 {
-  "ash": ["0.32.1","crate:ash@0.32.1","sha256-nfT3OTiNcJGx2th6v50Ev9Us/jCiyeRaWq1Ok8dOGB0=",1617018698,[["libloading@0.7","libloading"]],{"desc":"Vulkan bindings for Rust","edition":"2018","features":["default","libloading"],"license":"MIT"}]
+  "ash": ["0.32.1","crate:ash@0.32.1","sha256-nfT3OTiNcJGx2th6v50Ev9Us/jCiyeRaWq1Ok8dOGB0=",1617018698,[["libloading@0.7","libloading"]],{"desc":"Vulkan bindings for Rust","edition":"2018","features":["default","libloading"],"insecure":["RUSTSEC-2021-0090 (CVE-2021-45688): Reading on uninitialized memory may cause UB ( `util::read_spv()` )"],"license":"MIT"}]
 }

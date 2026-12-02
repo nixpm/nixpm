@@ -1,4 +1,4 @@
 {
-  "github.com/vektah/gqlparser": ["v1.3.1","gomod:github.com/vektah/gqlparser@v1.3.1","sha256-QUWgIlImNmWBgY+b6PZmBRujz1vhjynRx6JbBuZfc0w=",1581142432,["github.com/agnivade/levenshtein","github.com/andreyvit/diff","golang.org/x/tools","gopkg.in/yaml.v2"]],
+  "github.com/vektah/gqlparser": ["v1.3.1","gomod:github.com/vektah/gqlparser@v1.3.1","sha256-QUWgIlImNmWBgY+b6PZmBRujz1vhjynRx6JbBuZfc0w=",1581142432,["github.com/agnivade/levenshtein","github.com/andreyvit/diff","golang.org/x/tools","gopkg.in/yaml.v2"],{"insecure":["GO-2024-2920 (CVE-2023-49559): Denial of service vulnerability via the parseDirectives function in github.com/vektah/gqlparser"]}],
   "github.com/vektah/gqlparser/v2": ["v2.5.64","gomod:github.com/vektah/gqlparser/v2@v2.5.64","sha256-YkbW/PSrT8jEG0kDAUQYJccxzz9mZbewFh+zM3hAxgM=",1792701782,["github.com/agnivade/levenshtein","github.com/stretchr/testify","go.yaml.in/yaml/v3"]]
 }

@@ -5,7 +5,7 @@
   "extend-shallow@2": ["2.0.1","npm:extend-shallow@2.0.1","sha256-qV88mKQTirm3t4No4yrzHIotGX0WrTMTWeZrluPz5Rc=",1437089316,[["is-extendable@0.1","is-extendable"]],{"desc":"Extend an object with the properties of additional objects. node.js/javascript util.","license":"MIT","pkg":"extend-shallow"}],
   "extend2": ["4.0.0","npm:extend2@4.0.0","sha256-PIi0bxSI7jRmtRRtN/p9YRLxXHhimYCI96w+0s9MV/A=",1718417771,[],{"desc":"Port of jQuery.extend for Node.js","license":"MIT"}],
   "extend2@1": ["1.0.1","npm:extend2@1.0.1","sha256-QoXXJ/YO0DjYTycXE+M7H8CNQO2E0ACDrDhXMhl4fhQ=",1640957473,[],{"desc":"Port of jQuery.extend for node.js and the browser","license":"MIT","pkg":"extend2"}],
-  "extend@3": ["3.0.0","npm:extend@3.0.0","sha256-A5Pmxe90EQJjCrl348g6+78bqm2wqk9smlULcUKzLUQ=",1435783626,[],{"desc":"Port of jQuery.extend for node.js and the browser","license":"MIT","pkg":"extend"}],
+  "extend@3": ["3.0.2","npm:extend@3.0.2","sha256-fMaYYzkBS/Ut/IEysYn5eAUvOswEP/rcpCah/joRGBM=",1532032091,[],{"desc":"Port of jQuery.extend for node.js and the browser","license":"MIT","pkg":"extend"}],
   "external-editor": ["3.1.0","npm:external-editor@3.1.0","sha256-TQIi/bkxkQKvfO7rks73hNlSRxWs1fLS9mPjwkhGG0g=",1562602033,[["chardet@0.7","chardet"],["iconv-lite@0.4","iconv-lite"],["tmp@0.0","tmp"]],{"desc":"Edit a string with the users preferred text editor using $VISUAL or $ENVIRONMENT","license":"MIT"}],
   "external-editor@2": ["2.2.0","npm:external-editor@2.2.0","sha256-uwZr47YKOUdH0bAW5TpKTPmtWlXc2MntG/UQHdvKH4w=",1522681453,[["chardet@0.4","chardet"],["iconv-lite@0.4","iconv-lite"],["tmp@0.0","tmp"]],{"desc":"Edit a string with the users preferred text editor using $VISUAL or $ENVIRONMENT","license":"MIT","pkg":"external-editor"}]
 }
