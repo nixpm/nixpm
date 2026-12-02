@@ -1,0 +1,6 @@
+{
+  "highlight.js": ["11.12.0","npm:highlight.js@11.12.0","sha256-fcEJdFLzFkMR1rlm9sPVCr6A8YhUgm6+JNlLjMIrHk0=",1786507618,[],{"desc":"Syntax highlighting with language autodetection.","license":"BSD-3-Clause"}],
+  "highlight.js@10": ["10.7.3","npm:highlight.js@10.7.3","sha256-BVVIUGojuqLer6FC+cQRtgzhsS0F3FtMhOow5HQ3jHI=",1622770839,[],{"desc":"Syntax highlighting with language autodetection.","license":"BSD-3-Clause","pkg":"highlight.js"}],
+  "highlight.js@11": ["11.11.2","npm:highlight.js@11.11.2","sha256-TNlQ2AHt5fztMOI94FH2SoNCKXAWrtx9O/2kEkZ9w08=",1786432377,[],{"desc":"Syntax highlighting with language autodetection.","license":"BSD-3-Clause","pkg":"highlight.js"}],
+  "highlight.js@9": ["9.18.5","npm:highlight.js@9.18.5","sha256-WTGgSkBE2ruAXgsyQaZj9iHbtIuvyWafCKnM4M27Fao=",1605807936,[],{"desc":"Syntax highlighting with language autodetection.","license":"BSD-3-Clause","pkg":"highlight.js"}]
+}

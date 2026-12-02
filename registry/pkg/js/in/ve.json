@@ -1,0 +1,5 @@
+{
+  "inversify": ["5.1.1","npm:inversify@5.1.1","sha256-PsM0Lhb3OrcXU7qJmGLQQVP8EeQNKkq5cviXYyeGSUQ=",1619389935,[],{"desc":"A powerful and lightweight inversion of control container for JavaScript and Node.js apps powered by TypeScript.","license":"MIT"}],
+  "invert-kv": ["1.0.0","npm:invert-kv@1.0.0","sha256-GRr4emEpY77Di1b5CSP7LcD9jval/fd/2pSS5W1SsIQ=",1407957720,[],{"desc":"Invert the key/value of an object. Example: {foo: 'bar'} → {bar: 'foo'}","license":"MIT"}],
+  "invert-kv@2": ["2.0.0","npm:invert-kv@2.0.0","sha256-6TehIhy0M8saQu2AIDs+Zoh13ydhMozowS6FHm1Cks0=",1515768649,[],{"desc":"Invert the key/value of an object. Example: `{foo: 'bar'}` → `{bar: 'foo'}`","license":"MIT","pkg":"invert-kv"}]
+}

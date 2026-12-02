@@ -1,0 +1,3 @@
+{
+  "@protobufjs/pool": ["1.1.0","npm:@protobufjs/pool@1.1.0","sha256-5IK74PDDH8mRthI9ZtUgRXH18jJpItuXzN0JUD+D15w=",1485367999,[],{"desc":"A general purpose buffer pool.","license":"BSD-3-Clause"}]
+}

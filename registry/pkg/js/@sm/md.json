@@ -1,0 +1,3 @@
+{
+  "@smithy/md5-js": ["4.5.2","npm:@smithy/md5-js@4.5.2","sha256-bW0Ospr+brlYxjkoO4yVLMN4gx8iF7I+WhS50APv2Bo=",1786814702,["@smithy/core","tslib"],{"license":"Apache-2.0"}]
+}

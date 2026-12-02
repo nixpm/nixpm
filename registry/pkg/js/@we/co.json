@@ -1,0 +1,3 @@
+{
+  "@web/config-loader": ["1.0.1","npm:@web/config-loader@1.0.1","sha256-Wqw8wB3noAdROJOBuliJDBeLLvoxctkJVwYoCBqJw/8=",1794316037,[],{"desc":"Load a esm or cjs config from the file system","license":"MIT"}]
+}

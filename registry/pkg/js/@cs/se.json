@@ -1,0 +1,4 @@
+{
+  "@csstools/selector-resolve-nested": ["4.0.2","npm:@csstools/selector-resolve-nested@4.0.2","sha256-qmfCSEF8Lz23WFytbfIQc5JT9hEBOQOSRctEh7GSvRA=",1790346003,[],{"desc":"Resolve nested CSS selectors","license":"MIT-0"}],
+  "@csstools/selector-specificity": ["6.0.1","npm:@csstools/selector-specificity@6.0.1","sha256-osqAbKkohtzfYKfdrQlhsU/zUYK+4uSiKODREBrDY9Q=",1791230196,[],{"desc":"Determine selector specificity with postcss-selector-parser","license":"MIT-0"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@azure/msal-browser": ["5.30.0","npm:@azure/msal-browser@5.30.0","sha256-Rz3XGwbWcbHIJrGBaUc6K75d10C5Og5qOsn4kSbieBs=",1795040068,["@azure/msal-common"],{"desc":"Microsoft Authentication Library for js","license":"MIT"}],
+  "@azure/msal-common": ["16.17.0","npm:@azure/msal-common@16.17.0","sha256-j9jOzjzOJNEes2hZnzibYnqlcM6c6Rb4gr/YX4/3UV8=",1795039639,[],{"desc":"Microsoft Authentication Library for js","license":"MIT"}],
+  "@azure/msal-node": ["7.2.3","npm:@azure/msal-node@7.2.3","sha256-eK2+Wm2sG9iQJUkkzeSKSdZ/JPDpVUdvK3nZxFPSGZE=",1795039798,["@azure/msal-common","jsonwebtoken"],{"desc":"Microsoft Authentication Library for Node","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@jest/snapshot-utils": ["30.5.1","npm:@jest/snapshot-utils@30.5.1","sha256-HNYd1CiWbfiLAisahs4YGshI2JutYXoOe/Hi+p4tXK0=",1788249524,["@jest/types",["chalk@4","chalk"],"graceful-fs","natural-compare"],{"license":"MIT"}]
+}

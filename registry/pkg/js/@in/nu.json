@@ -1,0 +1,4 @@
+{
+  "@inquirer/number": ["4.3.1","npm:@inquirer/number@4.3.1","sha256-D8sus7768c+lDQaCnHsJihNsq6nzEKEYr5k7RZsRcTA=",1795305847,["@inquirer/core","@inquirer/type"],{"desc":"Inquirer number prompt","license":"MIT"}],
+  "@internationalized/number": ["3.6.9","npm:@internationalized/number@3.6.9","sha256-B+7VAx2B4hAxSrq+mby3TU1tYhFTwaM39nWOKC1r8RE=",1791421305,["@swc/helpers"],{"desc":"Internationalized number formatting and parsing utilities","license":"Apache-2.0"}]
+}

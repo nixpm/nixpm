@@ -1,0 +1,3 @@
+{
+  "@discordjs/builders": ["1.15.0","npm:@discordjs/builders@1.15.0","sha256-of9UWmIgDZX6o2fucZU9RqjrHGLz728Dr/f+pMP+dXM=",1793396393,["@discordjs/formatters","@discordjs/util","@sapphire/shapeshift","discord-api-types","fast-deep-equal","ts-mixer","tslib"],{"desc":"A set of builders that you can use when creating your bot","license":"Apache-2.0"}]
+}

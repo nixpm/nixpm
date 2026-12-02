@@ -1,0 +1,3 @@
+{
+  "@rc-component/virtual-list": ["1.6.0","npm:@rc-component/virtual-list@1.6.0","sha256-/3gsl78njfWlQWnq2OvtIf21VEr89Vi8wkKnBfjchYc=",1792480638,["@babel/runtime","@rc-component/resize-observer","@rc-component/util","clsx"],{"desc":"Virtual scrolling list component for React.","license":"MIT"}]
+}

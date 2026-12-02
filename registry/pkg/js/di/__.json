@@ -1,0 +1,3 @@
+{
+  "di": ["0.0.1","npm:di@0.0.1","sha256-sHBEDzwAD4GyIkXnOkCR85ginI9yp1YnE+YaHS6sRZQ=",1365021513,[],{"desc":"Dependency Injection for Node.js. Heavily inspired by AngularJS.","license":"MIT"}]
+}

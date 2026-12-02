@@ -1,0 +1,3 @@
+{
+  "@isaacs/fs-minipass": ["4.0.1","npm:@isaacs/fs-minipass@4.0.1","sha256-L6jqIgHfwkbgHo7jkSo3HlrrBl37Hl1yItEKs8eX9LY=",1713460485,["minipass"],{"desc":"fs read and write streams based on minipass","license":"ISC"}]
+}

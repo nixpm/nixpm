@@ -1,0 +1,3 @@
+{
+  "drizzle-orm": ["0.45.4","npm:drizzle-orm@0.45.4","sha256-WfI7Z5eqQZjVlMc8xIMwiB0U3L2R4pKmWNbgu7DDVcs=",1791456641,[],{"desc":"Drizzle ORM package for SQL databases","license":"Apache-2.0"}]
+}

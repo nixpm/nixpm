@@ -1,0 +1,5 @@
+{
+  "tunnel": ["0.0.6","npm:tunnel@0.0.6","sha256-Us/yIIPH39UQZny7yC11SDWKrZPGS8u3SaxGd8I/23M=",1536647955,[],{"desc":"Node HTTP/HTTPS Agents for tunneling proxies","license":"MIT"}],
+  "tunnel-agent": ["0.6.0","npm:tunnel-agent@0.6.0","sha256-dwtOgVXwIaimJaDtTc7pUe6RKsRMIBgMCF4MtuQnDZ8=",1488673801,["safe-buffer"],{"desc":"HTTP proxy tunneling agent. Formerly part of mikeal/request, now a standalone module.","license":"Apache-2.0"}],
+  "tunnel-agent@0.4": ["0.4.3","npm:tunnel-agent@0.4.3","sha256-wB0cyi7k2hfjGLfT9/WleuqSpHfYwq6IxJFuoJyKN6k=",1462396471,[],{"desc":"HTTP proxy tunneling agent. Formerly part of mikeal/request, now a standalone module.","license":"Apache-2.0","pkg":"tunnel-agent"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@vue/web-component-wrapper": ["1.3.0","npm:@vue/web-component-wrapper@1.3.0","sha256-R2AEuHH7OyWA8PGpOR8AtmZ+P4wr4yOFhoHssrynhjs=",1613216488,[],{"desc":"wrap a vue component as a web component.","license":"MIT"}]
+}

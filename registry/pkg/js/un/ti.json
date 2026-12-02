@@ -1,0 +1,5 @@
+{
+  "until-async": ["3.0.3","npm:until-async@3.0.3","sha256-N2UyVzYXGlQM3gs0UN1A77LcjUqfpicWd0fJvCb+cDU=",1795431066,[],{"desc":"Gracefully handle a Promise using async/await.","license":"MIT"}],
+  "untildify": ["6.0.0","npm:untildify@6.0.0","sha256-9ZsGCqelov64N29Z/2E6vEEZ8ATu1OuV99kaTEFVgOc=",1757445859,[],{"desc":"Convert a tilde path to an absolute path: `~/dev` → `/Users/sindresorhus/dev`","license":"MIT"}],
+  "untildify@4": ["4.0.0","npm:untildify@4.0.0","sha256-BUTJoKCtI9QKW5ntqWK9CfSZrjoJh+41L8ZpDIbbB9M=",1556510926,[],{"desc":"Convert a tilde path to an absolute path: `~/dev` → `/Users/sindresorhus/dev`","license":"MIT","pkg":"untildify"}]
+}

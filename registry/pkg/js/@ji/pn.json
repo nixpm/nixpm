@@ -1,0 +1,3 @@
+{
+  "@jimp/pngjs": ["2.2.0","npm:@jimp/pngjs@2.2.0","sha256-0g729XSNPiXA2hGBfff7RixsecNMNqsI4U5m/5Q3hUw=",1795629169,["pako"],{"desc":"PNG encoder and decoder in pure JavaScript, for Node.js and browsers. A maintained fork of pngjs.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "tmatch": ["4.0.0","npm:tmatch@4.0.0","sha256-Fy4Jn/9lEudfJ3Z625FyDBaPtHr8PXh9B/TOVe/AaaM=",1526428241,[],{"desc":"This module exists to facilitate the `t.match()` method in [`tap`](http://npm.im/tap).","license":"ISC"}]
+}

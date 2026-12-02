@@ -1,0 +1,3 @@
+{
+  "needle": ["3.5.0","npm:needle@3.5.0","sha256-0uAE6fBBgQxAudkke36JZXgTZZkKNpafD8egcNs/S3E=",1773354295,[["iconv-lite@0.6","iconv-lite"],"sax"],{"bin":{"needle":"bin/needle"},"desc":"The leanest and most handsome HTTP client in the Nodelands.","license":"MIT"}]
+}

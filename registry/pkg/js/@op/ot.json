@@ -1,0 +1,5 @@
+{
+  "@opentelemetry/otlp-exporter-base": ["0.301.2","npm:@opentelemetry/otlp-exporter-base@0.301.2","sha256-xoiOm+X/2kxQkxiYNojhFDo9lTnYAnaNzLT7Wak5gfs=",1794503012,["@opentelemetry/core","@opentelemetry/otlp-transformer"],{"desc":"OpenTelemetry OTLP Exporter base (for internal use only)","license":"Apache-2.0"}],
+  "@opentelemetry/otlp-grpc-exporter-base": ["0.301.2","npm:@opentelemetry/otlp-grpc-exporter-base@0.301.2","sha256-ACalJG7hPa/0FysabJ5U2ZgcOD638zjyCRJ71P0a8zU=",1794502993,["@grpc/grpc-js","@opentelemetry/core","@opentelemetry/otlp-exporter-base","@opentelemetry/otlp-transformer"],{"desc":"OpenTelemetry OTLP-gRPC Exporter base (for internal use only)","license":"Apache-2.0"}],
+  "@opentelemetry/otlp-transformer": ["0.301.2","npm:@opentelemetry/otlp-transformer@0.301.2","sha256-DEW/MFChtqGz9RYPBpCSmOmmM+DIGiJCfynEHtOtdHU=",1794502898,["@opentelemetry/core","@opentelemetry/resources","@opentelemetry/sdk-logs","@opentelemetry/sdk-metrics",["@opentelemetry/sdk-trace@3","@opentelemetry/sdk-trace"]],{"desc":"Transform OpenTelemetry SDK data into OTLP","license":"Apache-2.0"}]
+}

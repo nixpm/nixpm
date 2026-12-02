@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/signature-v4-multi-region": ["3.996.52","npm:@aws-sdk/signature-v4-multi-region@3.996.52","sha256-kNTuXhqxlJZ6rQmdzS1iCVobbi2jkuUbaPgp8aMCKhU=",1794255241,["@aws-sdk/types","@smithy/signature-v4","@smithy/types","tslib"],{"license":"Apache-2.0"}]
+}

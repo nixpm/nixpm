@@ -1,0 +1,3 @@
+{
+  "@oclif/test": ["5.0.3","npm:@oclif/test@5.0.3","sha256-II8WATQZSRARjewDi+29tmeMqnk98Phjdj2Q3oIJFFY=",1791610262,[["ansis@3","ansis"],"debug"],{"desc":"test helpers for oclif components","license":"MIT"}]
+}

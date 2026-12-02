@@ -1,0 +1,3 @@
+{
+  "csrf": ["3.1.0","npm:csrf@3.1.0","sha256-s++T4vM8u6As6yejbVrgKkFVptoujKC3dg/Qu+HV+eU=",1554867350,["rndm","tsscmp","uid-safe"],{"desc":"primary logic behind csrf tokens","license":"MIT"}]
+}

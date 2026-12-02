@@ -1,0 +1,3 @@
+{
+  "@solana/options": ["8.6.0","npm:@solana/options@8.6.0","sha256-fMsF89ksAAndlqrJFObbuMRH+n5D9bvU+HP5BHEoFrI=",1793217331,["@solana/codecs-core","@solana/codecs-data-structures","@solana/codecs-numbers","@solana/codecs-strings","@solana/errors"],{"desc":"Managing and serializing Rust-like Option types in JavaScript","license":"MIT"}]
+}

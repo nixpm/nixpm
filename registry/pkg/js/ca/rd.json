@@ -1,0 +1,3 @@
+{
+  "cardinal": ["2.1.1","npm:cardinal@2.1.1","sha256-1r8zToT4MrhF7WiOtQie719U9zWqJ8+9t5D5Yxx+PzY=",1527011077,["ansicolors","redeyed"],{"bin":{"cdl":"bin/cdl.js"},"desc":"Syntax highlights JavaScript code with ANSI colors to be printed to the terminal.","license":"MIT"}]
+}

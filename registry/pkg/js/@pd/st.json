@@ -1,0 +1,3 @@
+{
+  "@pdf-lib/standard-fonts": ["1.0.0","npm:@pdf-lib/standard-fonts@1.0.0","sha256-DKn6xDKFxaPLS19dfBye11NVDI84MMdTvlVAuELta5s=",1600024584,[["pako@1","pako"]],{"desc":"Metrics for the Standard 14 PDF fonts and their encodings","license":"MIT"}]
+}

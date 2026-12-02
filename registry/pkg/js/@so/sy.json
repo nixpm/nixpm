@@ -1,0 +1,4 @@
+{
+  "@solana-program/system": ["0.16.0","npm:@solana-program/system@0.16.0","sha256-A/XO7CjJ4GNqRIiXmx665DtH3fWomabKSGJgEfXW+BY=",1792148327,[],{"desc":"JavaScript client for the System program","license":"Apache-2.0"}],
+  "@solana/sysvars": ["8.6.0","npm:@solana/sysvars@8.6.0","sha256-NZ+w+rbAKB+X0jhRsFmc4siX79cFy4sQQfynUp/S3lo=",1793217498,["@solana/accounts","@solana/codecs-core","@solana/codecs-data-structures","@solana/codecs-numbers","@solana/errors","@solana/rpc-types"],{"desc":"An abstraction layer over signing messages and transactions in Solana","license":"MIT"}]
+}

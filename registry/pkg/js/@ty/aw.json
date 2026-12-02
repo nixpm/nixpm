@@ -1,0 +1,3 @@
+{
+  "@types/aws-lambda": ["8.10.164","npm:@types/aws-lambda@8.10.164","sha256-nsGO9ZCJUmQTCQM0SZUkoa7dFkuCPDiwo6Mc34SOSmI=",1790640909,[],{"desc":"TypeScript definitions for aws-lambda","license":"MIT"}]
+}

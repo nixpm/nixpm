@@ -1,0 +1,4 @@
+{
+  "esm": ["3.2.25","npm:esm@3.2.25","sha256-OP2ddzMmLhqXrcKsJlS9d4oqcx+9vZWevd+DnTAI04Q=",1558070681,[],{"desc":"Tomorrow's ECMAScript modules today!","license":"MIT"}],
+  "esm-env": ["1.2.2","npm:esm-env@1.2.2","sha256-Ay4SzQ2nrwGZ/9pjhVWPv1Tmw6ROV7Ls1V5WJaWukgc=",1736368354,[],{"license":"MIT"}]
+}

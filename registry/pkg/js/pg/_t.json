@@ -1,0 +1,4 @@
+{
+  "pg-types": ["4.1.0","npm:pg-types@4.1.0","sha256-HoO2wuDrcNZXihspjtEoyas9GkIyvPKM1Ol/yrDjOHA=",1753889821,["pg-int8","pg-numeric","postgres-array","postgres-bytea","postgres-date",["postgres-interval@3","postgres-interval"],"postgres-range"],{"desc":"Query result type converters for node-postgres","license":"MIT"}],
+  "pg-types@2": ["2.2.0","npm:pg-types@2.2.0","sha256-VMEUW2tEGEA2eDEnE3ygJ1+7SIIvfE7JtUYbvYy4DGU=",1565140533,["pg-int8",["postgres-array@2","postgres-array"],["postgres-bytea@1","postgres-bytea"],["postgres-date@1","postgres-date"],["postgres-interval@1","postgres-interval"]],{"desc":"Query result type converters for node-postgres","license":"MIT","pkg":"pg-types"}]
+}

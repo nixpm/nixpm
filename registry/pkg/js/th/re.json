@@ -1,3 +1,6 @@
 {
-  "thread-stream": ["4.2.1","npm:thread-stream@4.2.1","sha256-XbD6TrK+DU8fL50yuG5/TCRlfpZMNi4G0ni5/6VEs0M=",1793640608,["real-require"],{"desc":"A streaming way to send data to a Node.js Worker Thread","license":"MIT"}]
+  "thread-loader": ["3.0.4","npm:thread-loader@3.0.4","sha256-8U3Qvj9avxRHN4V2MOYRuttnq/cht12GjpWZDk9hzxA=",1620664177,["json-parse-better-errors","loader-runner",["loader-utils@2","loader-utils"],"neo-async",["schema-utils@3","schema-utils"]],{"desc":"Runs the following loaders in a worker pool","license":"MIT"}],
+  "thread-stream": ["4.2.1","npm:thread-stream@4.2.1","sha256-XbD6TrK+DU8fL50yuG5/TCRlfpZMNi4G0ni5/6VEs0M=",1793640608,["real-require"],{"desc":"A streaming way to send data to a Node.js Worker Thread","license":"MIT"}],
+  "thread-stream@0.15": ["0.15.2","npm:thread-stream@0.15.2","sha256-Y/uFNlIZ+zxUv7N3YP/bIey914HhAstw3cM2cxUfzPc=",1649755633,[["real-require@0.1","real-require"]],{"desc":"A streaming way to send data to a Node.js Worker Thread","license":"MIT","pkg":"thread-stream"}],
+  "three": ["0.187.0","npm:three@0.187.0","sha256-HFdldQ0izSBNUuHYo8517KrH3MFFXr8/S9pzI0iVHFE=",1793347764,[],{"desc":"JavaScript 3D library","license":"MIT"}]
 }

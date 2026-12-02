@@ -1,0 +1,5 @@
+{
+  "watch": ["1.0.2","npm:watch@1.0.2","sha256-zAqeukx+aISuFTvzUxYTN+2UP3GgX5/3aqp9HdPcOT0=",1487355767,["exec-sh","minimist"],{"bin":{"watch":"cli.js"},"desc":"Utilities for watching file trees.","license":"Apache-2.0"}],
+  "watchify": ["4.0.0","npm:watchify@4.0.0","sha256-mK0NxZJ5Px0fMN7bpTx7gjQ4stFmrnZn8Z7NePGRicY=",1611859827,["anymatch","browserify",["chokidar@3","chokidar"],"defined","outpipe",["through2@4","through2"],"xtend"],{"bin":{"watchify":"bin/cmd.js"},"desc":"watch mode for browserify builds","license":"MIT"}],
+  "watchpack": ["2.6.4","npm:watchpack@2.6.4","sha256-ijHz22h1CsOT8NnI/kwzlZ7P+0eYae4hB/EzyTPsDUo=",1794063208,["graceful-fs"],{"license":"MIT"}]
+}

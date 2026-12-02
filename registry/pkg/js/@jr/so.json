@@ -1,0 +1,4 @@
+{
+  "@jridgewell/source-map": ["0.3.11","npm:@jridgewell/source-map@0.3.11","sha256-yDYzbGcipQi8nVDCQl38jmpAmZhL6qU7hFd0pOtmYGE=",1754981026,["@jridgewell/gen-mapping","@jridgewell/trace-mapping"],{"desc":"Packages @jridgewell/trace-mapping and @jridgewell/gen-mapping into the familiar source-map API","license":"MIT"}],
+  "@jridgewell/sourcemap-codec": ["1.6.0","npm:@jridgewell/sourcemap-codec@1.6.0","sha256-O48ZGoAgjP5JkyBhX66ilmiiN5Var94WzPA9gLqxd0g=",1787879687,[],{"desc":"Encode/decode sourcemap mappings","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@types/css-tree": ["2.3.11","npm:@types/css-tree@2.3.11","sha256-l9COgRj7BQ2AC7+O8U1RcuvWa8c4wDFMq8K13owHKLc=",1759179742,[],{"desc":"TypeScript definitions for css-tree","license":"MIT"}]
+}

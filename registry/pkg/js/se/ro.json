@@ -1,0 +1,4 @@
+{
+  "seroval": ["1.8.2","npm:seroval@1.8.2","sha256-y++55xWJxZpEmYKk3I0WCDt9qmll31R1LIScjBF3kSA=",1794960224,[],{"desc":"Stringify JS values","license":"MIT"}],
+  "seroval-plugins": ["1.8.0","npm:seroval-plugins@1.8.0","sha256-4nJ1433TMZXuHr/Chm8i+zgELsz+ioiY/lVF4DRPKZM=",1794210946,[],{"desc":"Stringify JS values","license":"MIT"}]
+}

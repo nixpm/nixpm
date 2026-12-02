@@ -1,0 +1,4 @@
+{
+  "zwitch": ["2.0.4","npm:zwitch@2.0.4","sha256-1YB5sa7Bgll2SIIqSVZP7UQe1wuWj8eJu2saUalphXE=",1668589754,[],{"desc":"Handle values based on a property","license":"MIT"}],
+  "zwitch@1": ["1.0.5","npm:zwitch@1.0.5","sha256-Mn79gs94uGO3N3LIk2mWXbeh9EjqJWDglbJKZf1Fdt8=",1579951529,[],{"desc":"Handle values based on a property","license":"MIT","pkg":"zwitch"}]
+}

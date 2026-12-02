@@ -1,0 +1,3 @@
+{
+  "silent-error": ["1.1.1","npm:silent-error@1.1.1","sha256-LyGR2WwkMqPcKqTVVSnVgFpzo4S9d/pbm3Jf9Yd30Kg=",1539152764,[["debug@2","debug"]],{"desc":"stackless unless otherwise requested error","license":"ISC"}]
+}

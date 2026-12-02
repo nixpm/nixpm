@@ -1,0 +1,3 @@
+{
+  "section-matter": ["1.0.0","npm:section-matter@1.0.0","sha256-0qqkDRj6fkedX9uzQmYQD8JFavZdyFed2+k8AoN+w5Q=",1508743550,[["extend-shallow@2","extend-shallow"],"kind-of"],{"desc":"Like front-matter, but supports multiple sections in a document.","license":"MIT"}]
+}

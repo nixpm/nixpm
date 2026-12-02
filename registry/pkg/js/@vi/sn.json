@@ -1,0 +1,3 @@
+{
+  "@vitest/snapshot": ["5.1.2","npm:@vitest/snapshot@5.1.2","sha256-GqOwF6TVlXoosj/AISWJj4VgpAYL+vblOEdUePKjM1M=",1795607458,["@vitest/pretty-format","@vitest/utils","magic-string","pathe"],{"desc":"Vitest snapshot manager","license":"MIT"}]
+}

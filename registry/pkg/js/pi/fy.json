@@ -1,0 +1,7 @@
+{
+  "pify": ["6.1.0","npm:pify@6.1.0","sha256-syRW6Ujm/Vnb/CW6m1rDtPtypit+Igdj+s4dg1sT6lg=",1662123321,[],{"desc":"Promisify a callback-style function","license":"MIT"}],
+  "pify@2": ["2.3.0","npm:pify@2.3.0","sha256-c++MxUctkx7igWbY+9CPJduQfusEULEeIb7B+mHyCE8=",1445865378,[],{"desc":"Promisify a callback-style function","license":"MIT","pkg":"pify"}],
+  "pify@3": ["3.0.0","npm:pify@3.0.0","sha256-2gp+36DzctIkp1sfyIgd9+yV+Rk21pbF+YF+AJlmbAU=",1495952728,[],{"desc":"Promisify a callback-style function","license":"MIT","pkg":"pify"}],
+  "pify@4": ["4.0.1","npm:pify@4.0.1","sha256-CzCNMpPoU163pOhz5nZksrp0ap8vXcIYfY4ESPdlv44=",1540213139,[],{"desc":"Promisify a callback-style function","license":"MIT","pkg":"pify"}],
+  "pify@5": ["5.0.0","npm:pify@5.0.0","sha256-od6b0qlZFARHjvo66ZFk78kmNIJjFan07MA1cer++/w=",1581697595,[],{"desc":"Promisify a callback-style function","license":"MIT","pkg":"pify"}]
+}

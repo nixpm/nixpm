@@ -1,0 +1,5 @@
+{
+  "yeoman-assert": ["3.1.1","npm:yeoman-assert@3.1.1","sha256-jLrrNhsF6woGzwqBi11pLeyDB1xrJC9JFYohc7ceGpQ=",1521996932,[],{"desc":"Assert utility from yeoman","license":"BSD-2-Clause"}],
+  "yeoman-generator": ["10.3.1","npm:yeoman-generator@10.3.1","sha256-YVB3wTV0ni5hsBZI5UFgJ3NEXpMlDgOUKsNAVrtQj/U=",1794855034,["@types/debug","@types/lodash-es","@yeoman/namespace","chalk","debug","execa","find-up-simple","latest-version","lodash-es","mem-fs-editor","minimist","semver","simple-git","sort-keys","text-table",["type-fest@5","type-fest"]],{"desc":"Rails-inspired generator system that provides scaffolding for your apps","license":"BSD-2-Clause"}],
+  "yeoman-test": ["11.8.2","npm:yeoman-test@11.8.2","sha256-Sdv6fOF3b7i+QYwhVOZ5sZvuTJDQdxAJF8MN+tEFRmQ=",1788777900,["lodash-es","mem-fs-editor","signal-exit",["type-fest@5","type-fest"]],{"desc":"Test utilities for Yeoman generators","license":"MIT"}]
+}

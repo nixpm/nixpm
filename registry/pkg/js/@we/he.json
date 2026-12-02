@@ -1,0 +1,7 @@
+{
+  "@webassemblyjs/helper-api-error": ["1.13.2","npm:@webassemblyjs/helper-api-error@1.13.2","sha256-j5nMC9AXeM5ZjMbOSX8LmzxppbLcC7aGN5LSkeWp5mM=",1730929429,[],{"desc":"Common API errors","license":"MIT"}],
+  "@webassemblyjs/helper-buffer": ["1.14.1","npm:@webassemblyjs/helper-buffer@1.14.1","sha256-h2sVGACBMalS1E31vEuVlN/KbqiQxh3h9cY4BUzVIsE=",1730930015,[],{"desc":"Buffer manipulation utility","license":"MIT"}],
+  "@webassemblyjs/helper-numbers": ["1.13.2","npm:@webassemblyjs/helper-numbers@1.13.2","sha256-+k/2rcqnVKns6Z8eY+PyvGiVh6t8/YKGD7EIe2z8Xmw=",1730929431,["@webassemblyjs/floating-point-hex-parser","@webassemblyjs/helper-api-error","@xtuc/long"],{"desc":"Number parsing utility","license":"MIT"}],
+  "@webassemblyjs/helper-wasm-bytecode": ["1.13.2","npm:@webassemblyjs/helper-wasm-bytecode@1.13.2","sha256-FjCRf11K6h3TcOHFdHKlgiXcPNVyC5nkFv9gzlst2WQ=",1730929429,[],{"desc":"WASM's Bytecode constants","license":"MIT"}],
+  "@webassemblyjs/helper-wasm-section": ["1.14.1","npm:@webassemblyjs/helper-wasm-section@1.14.1","sha256-WUH2BwZ6r6G3/WKljdRBzkdAj6Qfdq1plUVuovURl4A=",1730930020,["@webassemblyjs/ast","@webassemblyjs/helper-buffer","@webassemblyjs/helper-wasm-bytecode","@webassemblyjs/wasm-gen"],{"license":"MIT"}]
+}

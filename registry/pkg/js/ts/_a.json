@@ -1,0 +1,5 @@
+{
+  "ts-algebra": ["2.0.0","npm:ts-algebra@2.0.0","sha256-FpVh/BkU4DbBC1XXVT5mgs1x2V6G/QCTdeJZgR0ffCk=",1714838368,[],{"desc":"Types on steroids 💊","license":"MIT"}],
+  "ts-api-utils": ["2.5.0","npm:ts-api-utils@2.5.0","sha256-otOvX9ZvQgc+A8fQ0AHLXd6ZF62NUVDdlalJpv9L7Cc=",1773888649,[],{"desc":"Utility functions for working with TypeScript's API. Successor to the wonderful tsutils. 🛠️️","license":"MIT"}],
+  "ts-api-utils@1": ["1.4.3","npm:ts-api-utils@1.4.3","sha256-7RgZxIsfnOQI92Ov2CrkM4gs5bGLZ/Gijb4fHxQEbFQ=",1732844805,[],{"desc":"Utility functions for working with TypeScript's API. Successor to the wonderful tsutils. 🛠️️","license":"MIT","pkg":"ts-api-utils"}]
+}

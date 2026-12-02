@@ -1,0 +1,5 @@
+{
+  "jscs": ["3.0.7","npm:jscs@3.0.7","sha256-pFsL7oZhC0EsSA/9litNdKS7Ahy/2jiYH4zkJRD5/S4=",1468456512,[["chalk@1","chalk"],"cli-table",["commander@2","commander"],"cst",["estraverse@4","estraverse"],"exit",["glob@5","glob"],["htmlparser2@3","htmlparser2"],["js-yaml@3","js-yaml"],"jscs-jsdoc","jscs-preset-wikimedia","jsonlint",["lodash@3","lodash"],["minimatch@3","minimatch"],["natural-compare@1","natural-compare"],["pathval@0.1","pathval"],["prompt@0.2","prompt"],"reserved-words","resolve",["strip-bom@2","strip-bom"],["strip-json-comments@1","strip-json-comments"],"to-double-quotes","to-single-quotes","vow","vow-fs",["xmlbuilder@3","xmlbuilder"]],{"bin":{"jscs":"bin/jscs"},"desc":"JavaScript Code Style","license":"MIT"}],
+  "jscs-jsdoc": ["2.0.0","npm:jscs-jsdoc@2.0.0","sha256-UZPkUKNO3upe0mbm15X3HWfLswWt3fPtNjEYQrJW9TM=",1460633896,[["comment-parser@0.3","comment-parser"],"jsdoctypeparser"],{"desc":"JSCS jsdoc plugin","license":"MIT"}],
+  "jscs-preset-wikimedia": ["1.0.1","npm:jscs-preset-wikimedia@1.0.1","sha256-3/ZV11/sLQWqh//ExXHerIyulLuGDYPRJtlbiXw2IrI=",1522391805,[],{"desc":"JSCS preset for Wikimedia coding style.","license":"MIT"}]
+}

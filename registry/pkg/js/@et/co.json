@@ -1,0 +1,4 @@
+{
+  "@ethersproject/constants": ["5.8.0","npm:@ethersproject/constants@5.8.0","sha256-9tkgGtf6IhXo+5D9/8nQaYVRCD5wCQjEBz1PECVF/lk=",1740607272,["@ethersproject/bignumber"],{"desc":"Common Ethereum constants used for ethers.","license":"MIT"}],
+  "@ethersproject/contracts": ["5.8.0","npm:@ethersproject/contracts@5.8.0","sha256-OMPGUGIJK5EJvO5DJxxVgCGg0++s7TzuDjAM88+zdh8=",1740607537,["@ethersproject/abi","@ethersproject/abstract-provider","@ethersproject/abstract-signer","@ethersproject/address","@ethersproject/bignumber","@ethersproject/bytes","@ethersproject/constants","@ethersproject/logger","@ethersproject/properties","@ethersproject/transactions"],{"desc":"Contract abstraction meta-class for ethers.","license":"MIT"}]
+}

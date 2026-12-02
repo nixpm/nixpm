@@ -1,0 +1,7 @@
+{
+  "reselect": ["5.3.0","npm:reselect@5.3.0","sha256-bHwlJqZGkT3EgN5LGQ3enGgsmUVfVIFAt/fUVAsk1KU=",1787364780,[],{"desc":"Selectors for Redux.","license":"MIT"}],
+  "reselect@4": ["4.1.8","npm:reselect@4.1.8","sha256-OWPBjw6ndITKCRsgGzYtZA7Xs9mERqYecgDE0EI+zYo=",1681677100,[],{"desc":"Selectors for Redux.","license":"MIT","pkg":"reselect"}],
+  "reselect@5": ["5.2.0","npm:reselect@5.2.0","sha256-wNLOYCdAEuy8iQm2Sa4KImrM+heICxTv9eYEyQSMyys=",1778860301,[],{"desc":"Selectors for Redux.","license":"MIT","pkg":"reselect"}],
+  "reserved-identifiers": ["1.2.0","npm:reserved-identifiers@1.2.0","sha256-S7j3IqhwpLg+rgcIAx+2rr411rTFoInQch5MVYyuy8o=",1761368644,[],{"desc":"Provides a list of reserved identifiers for JavaScript","license":"MIT"}],
+  "reserved-words": ["0.1.2","npm:reserved-words@0.1.2","sha256-V3/GKmpf81wcRPPvZs5hmKtQHJnuf1ex8P9BRraTMo0=",1502544648,[],{"desc":"ECMAScript reserved words checker","license":"MIT"}]
+}

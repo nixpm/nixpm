@@ -1,0 +1,4 @@
+{
+  "@prisma/client": ["7.2.0","npm:@prisma/client@7.2.0","sha256-nNoHISEJtWmdOTOMYY371IDzhzbOmWfaVqbSAZxqPN0=",1765983927,["@prisma/client-runtime-utils"],{"desc":"Prisma Client is an auto-generated, type-safe and modern JavaScript/TypeScript ORM for Node.js that's tailored to your data. Supports PostgreSQL, CockroachDB, M","license":"Apache-2.0"}],
+  "@prisma/client-runtime-utils": ["7.2.0","npm:@prisma/client-runtime-utils@7.2.0","sha256-cGkVf6ZD2l2dfOUjv5hzozIccWO0voil9qcp47TE+d4=",1765983155,[],{"desc":"Utility types and singletons used by the Prisma Client.","license":"Apache-2.0"}]
+}

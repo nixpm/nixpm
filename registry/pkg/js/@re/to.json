@@ -1,0 +1,3 @@
+{
+  "@reduxjs/toolkit": ["2.15.0","npm:@reduxjs/toolkit@2.15.0","sha256-5c45msRxTwn1Vnvn0GB7ja4AnDyeFAABaGnhnqob5yc=",1795031326,["@standard-schema/spec","@standard-schema/utils","immer","redux","redux-thunk","reselect"],{"desc":"The official, opinionated, batteries-included toolset for efficient Redux development","license":"MIT"}]
+}

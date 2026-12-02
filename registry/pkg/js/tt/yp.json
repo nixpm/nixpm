@@ -1,0 +1,3 @@
+{
+  "ttypescript": ["2.5.2","npm:ttypescript@2.5.2","sha256-Eo4yxQX/SWlDIz62HZtTyw9/mjzzfvQb0CX61nYa55Y=",1497795207,[],{"bin":{"ttsc":"bin/tsc","ttsserver":"bin/tsserver"},"desc":"TypeScript is a language for application scale JavaScript development","license":"Apache-2.0"}]
+}

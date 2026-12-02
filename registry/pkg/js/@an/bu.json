@@ -1,0 +1,4 @@
+{
+  "@angular-devkit/build-ng-packagr": ["0.1002.4","npm:@angular-devkit/build-ng-packagr@0.1002.4","sha256-i/bB0VxkLsHQAGVyCHurNMqJYp3rUQiR6CIeXiqnZLY=",1639615329,[["@angular-devkit/architect@0.1002","@angular-devkit/architect"],["rxjs@6","rxjs"]],{"desc":"Angular Build Architect for ng-packagr","license":"MIT"}],
+  "@angular-devkit/build-webpack": ["0.2203.0","npm:@angular-devkit/build-webpack@0.2203.0","sha256-DfUS1ZTOfLiX+PZENXrX6XaHPnrxhHJ83kGEr5EfZcA=",1795048873,["@angular-devkit/architect","rxjs"],{"desc":"Webpack Builder for Architect","license":"MIT"}]
+}

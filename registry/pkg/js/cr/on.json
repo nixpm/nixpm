@@ -1,0 +1,4 @@
+{
+  "cron-parser": ["5.10.7","npm:cron-parser@5.10.7","sha256-DhnEHF2GGLwwIiYn5DWVm3t/rUnOQnyaSltqkxBsBJY=",1795616905,["luxon"],{"desc":"Node.js library for parsing crontab instructions","license":"MIT"}],
+  "cron-parser@4": ["4.9.0","npm:cron-parser@4.9.0","sha256-5XWogDA8DT8v3j9CcoupcGwwnBOqDrMcqnZXLs2Q8/Y=",1692022282,["luxon"],{"desc":"Node.js library for parsing crontab instructions","license":"MIT","pkg":"cron-parser"}]
+}

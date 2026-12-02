@@ -1,0 +1,6 @@
+{
+  "winston": ["3.19.0","npm:winston@3.19.0","sha256-XR69Nk30kXoSFhWlv9yfAQfLUGCqvewH2FAO4BtiVc8=",1765093036,["@colors/colors","@dabh/diagnostics","async",["is-stream@2","is-stream"],"logform","one-time",["readable-stream@3","readable-stream"],"safe-stable-stringify",["stack-trace@0.0","stack-trace"],"triple-beam","winston-transport"],{"desc":"A logger for just about everything.","license":"MIT"}],
+  "winston-transport": ["4.9.0","npm:winston-transport@4.9.0","sha256-AJXcHgCv7r6waubqEFTsV0JBqol8h72SvsyiBZtylpQ=",1731206319,["logform",["readable-stream@3","readable-stream"],"triple-beam"],{"desc":"Base stream implementations for winston@3 and up.","license":"MIT"}],
+  "winston@0.8": ["0.8.3","npm:winston@0.8.3","sha256-+jb27eb81lVqs6qkzfC3F6c2kd2o3j27iurqKD/yFu4=",1415144758,[["async@0.2","async"],["colors@0.6","colors"],"cycle","eyes","isstream",["pkginfo@0.3","pkginfo"],["stack-trace@0.0","stack-trace"]],{"desc":"A multi-transport async logging library for Node.js","pkg":"winston"}],
+  "winston@2": ["2.4.7","npm:winston@2.4.7","sha256-JHK6lRZXqaXHXwbkX+WEM2pPfTQe/jhyXGM8ffLtVAQ=",1668530744,[["async@2","async"],["colors@1","colors"],"cycle","eyes","isstream",["stack-trace@0.0","stack-trace"]],{"desc":"A multi-transport async logging library for Node.js","license":"MIT","pkg":"winston"}]
+}

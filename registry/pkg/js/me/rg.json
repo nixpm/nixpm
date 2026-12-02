@@ -1,4 +1,12 @@
 {
+  "merge": ["1.2.1","npm:merge@1.2.1","sha256-FZvk99hrHNpeC9wYl07GZIsQFnw2SOyS40MQ5ZewE7M=",1540661718,[],{"desc":"Merge multiple objects into one, optionally creating a new cloned object. Similar to the jQuery.extend but more flexible. Works in Node.js and the browser.","license":"MIT"}],
   "merge-descriptors": ["2.0.0","npm:merge-descriptors@2.0.0","sha256-R4WZydLe8HOucaH/8ypVSFLGv/a9LON72DrBA7r6u2I=",1700160560,[],{"desc":"Merge objects using their property descriptors","license":"MIT"}],
+  "merge-descriptors@1": ["1.0.3","npm:merge-descriptors@1.0.3","sha256-a0HreI3cCG1KEH9bFyTQMnWFT+qmCbCbXoyatQ+9ZHA=",1700155732,[],{"desc":"Merge objects using descriptors","license":"MIT","pkg":"merge-descriptors"}],
+  "merge-options": ["1.0.1","npm:merge-options@1.0.1","sha256-07qu1xHsHvee/nY2+8iia4eXS3XrphV7Jna7Jbe958M=",1525080161,[["is-plain-obj@1","is-plain-obj"]],{"desc":"Merge Option Objects","license":"MIT"}],
+  "merge-source-map": ["1.1.0","npm:merge-source-map@1.1.0","sha256-utl2Az7CmFsbYzFta520sujzLy9KN/MRb7PN3la+eS4=",1514162242,["source-map"],{"desc":"Merge old source map and new source map in multi-transform flow","license":"MIT"}],
+  "merge-source-map@1": ["1.0.4","npm:merge-source-map@1.0.4","sha256-zHsZWpzymQ4HumjNbXvZfATeA8/uILqFIRplMfOhRxQ=",1497882010,[["source-map@0.5","source-map"]],{"desc":"Merge old source map and new source map in multi-transform flow","license":"MIT","pkg":"merge-source-map"}],
+  "merge-stream": ["2.0.0","npm:merge-stream@2.0.0","sha256-0ZC11XNq6TaUxEXOV9bwaS71Qd3wQoqZAkFRvtnab5I=",1558618605,[],{"desc":"Create a stream that emits events from multiple other streams","license":"MIT"}],
+  "merge-trees": ["1.0.1","npm:merge-trees@1.0.1","sha256-pB7azJ+J9E1FvZw0rq5hH7UFNNHpRDWohC4YqY0CVSY=",1488484131,["can-symlink","fs-tree-diff","heimdalljs","heimdalljs-logger",["rimraf@2","rimraf"],"symlink-or-copy"],{"desc":"Incrementally merge directories.","license":"MIT"}],
+  "merge-trees@2": ["2.0.0","npm:merge-trees@2.0.0","sha256-CbmTg+BaSddMbY5s021iqFnbmJEZTRC3iT1X+xfrjUg=",1519088043,["fs-updater","heimdalljs"],{"desc":"Incrementally merge directories.","license":"MIT","pkg":"merge-trees"}],
   "merge2": ["1.4.1","npm:merge2@1.4.1","sha256-EzedluwbDyO4GYNtgb6NskqXg5w/gF/jdYO2UNyiUDc=",1591169950,[],{"desc":"Merge multiple streams into one stream in sequence or parallel.","license":"MIT"}]
 }

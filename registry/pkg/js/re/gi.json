@@ -1,0 +1,9 @@
+{
+  "registry-auth-token": ["5.1.1","npm:registry-auth-token@5.1.1","sha256-pcdk+Z5ZMmCxp/l9YdDRYv3ItKdTvqWgzSEUCTmffaM=",1768529331,["@pnpm/npm-conf"],{"desc":"Get the auth token set for an npm registry (if any)","license":"MIT"}],
+  "registry-auth-token@3": ["3.3.2","npm:registry-auth-token@3.3.2","sha256-PQzPly55veLhP/08KX8DTJpHTMH5ok/seEz135tg/e8=",1516955851,["rc","safe-buffer"],{"desc":"Get the auth token set for an npm registry (if any)","license":"MIT","pkg":"registry-auth-token"}],
+  "registry-auth-token@4": ["4.2.2","npm:registry-auth-token@4.2.2","sha256-lmwS6qm/a8SGoXvIgRoescrydiD4S2n/Io1tedu78aM=",1655383379,["rc"],{"desc":"Get the auth token set for an npm registry (if any)","license":"MIT","pkg":"registry-auth-token"}],
+  "registry-url": ["7.2.0","npm:registry-url@7.2.0","sha256-Q938+9wNaogMTPrCsOFi5amTbENVr9wBCRyzfJwg5eU=",1744741692,["find-up-simple",["ini@5","ini"]],{"desc":"Get the set npm registry URL","license":"MIT"}],
+  "registry-url@3": ["3.1.0","npm:registry-url@3.1.0","sha256-IbcFYFgLwUHdN/ggXTiMNGKrjS1cKq1V9zJvUmtWX0o=",1459781197,["rc"],{"desc":"Get the set npm registry URL","license":"MIT","pkg":"registry-url"}],
+  "registry-url@5": ["5.1.0","npm:registry-url@5.1.0","sha256-yx74c0xVAB6JfuWYfJBz76SQ+QuCwil1H+SND6hn5pA=",1554349685,["rc"],{"desc":"Get the set npm registry URL","license":"MIT","pkg":"registry-url"}],
+  "registry-url@6": ["6.0.1","npm:registry-url@6.0.1","sha256-xP6i3cWrvonYhl/gvX0pqK6fYErJuXk+/S0NX+Rc5ks=",1655918091,["rc"],{"desc":"Get the set npm registry URL","license":"MIT","pkg":"registry-url"}]
+}

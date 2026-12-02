@@ -1,0 +1,3 @@
+{
+  "xpath": ["0.1.0","npm:xpath@0.1.0","sha256-fuDV3cHdH8YrYL6Rz0sKC6GIZZDSHAr9pjGFmKDkZLs=",1795366526,[],{"desc":"DOM 3 XPath implemention and helper for node.js and the web","license":"MIT"}]
+}

@@ -1,0 +1,10 @@
+{
+  "indent-string": ["6.0.0","npm:indent-string@6.0.0","sha256-AvFMkEkPov+HnXCghST02AsXgcE9vqeshZAzCYZJeZI=",1794760975,[],{"desc":"Indent each line in a string","license":"MIT"}],
+  "indent-string@2": ["2.1.0","npm:indent-string@2.1.0","sha256-jsDFNzaZvzLXeVD0O9YBqUyQmJRJGOSkN1ZtduX3c44=",1440160512,["repeating"],{"desc":"Indent each line in a string","license":"MIT","pkg":"indent-string"}],
+  "indent-string@3": ["3.2.0","npm:indent-string@3.2.0","sha256-xGV53zA4lrUAUMap0ei2IZ1bN7aJKkRUl66mV4Tq7XA=",1500831461,[],{"desc":"Indent each line in a string","license":"MIT","pkg":"indent-string"}],
+  "indent-string@4": ["4.0.0","npm:indent-string@4.0.0","sha256-W9b4E+WHsnHAhViCA940yL6iiSaz/wzLiPzdXvX1MXw=",1555486273,[],{"desc":"Indent each line in a string","license":"MIT","pkg":"indent-string"}],
+  "indent-string@5": ["5.0.0","npm:indent-string@5.0.0","sha256-l5+5/fn8ueOXAZcbGUI1ZakQ4D1kAnlvWs155wQvuzg=",1618679420,[],{"desc":"Indent each line in a string","license":"MIT","pkg":"indent-string"}],
+  "index-to-position": ["1.2.0","npm:index-to-position@1.2.0","sha256-YD8l1k0KzmYoA/oU2Jg9J9DYZ8kMZjPeAyqnbLmwS7g=",1758773015,[],{"desc":"Convert a string index to its line and column position","license":"MIT"}],
+  "indexes-of": ["1.0.1","npm:indexes-of@1.0.1","sha256-vzokRltfr6t0PMnV7YFFw++PhpzgdRWkrbNQH6aH6Lo=",1384655111,[],{"desc":"line String/Array#indexOf but return all the indexes in an array","license":"MIT"}],
+  "indexof": ["0.0.1","npm:indexof@0.0.1","sha256-CTFZQNKiLj/33KlmkdZedF1dkIyZE2JjOHauo+h3emA=",1346430014,[],{"desc":"Microsoft sucks"}]
+}

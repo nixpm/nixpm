@@ -1,0 +1,3 @@
+{
+  "@material-ui/icons": ["4.11.3","npm:@material-ui/icons@4.11.3","sha256-aaKMKX2z90Ih9z7fYmBHkadJ/loHIj6FKgjjRe26gVU=",1648996656,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Material Design Svg Icons converted to Material-UI React components.","license":"MIT"}]
+}

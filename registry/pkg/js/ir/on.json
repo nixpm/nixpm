@@ -1,0 +1,4 @@
+{
+  "iron": ["5.0.6","npm:iron@5.0.6","sha256-9Ae1ilFVV0qpdopthtdawWn+NqBL6wiKrF9Qzda1dFs=",1541205785,["b64",["boom@7","boom"],["cryptiles@4","cryptiles"],["hoek@6","hoek"]],{"desc":"Encapsulated tokens (encrypted and mac'ed objects)","license":"BSD-3-Clause"}],
+  "iron-webcrypto": ["1.2.1","npm:iron-webcrypto@1.2.1","sha256-ooeUQNQ4lszpH7CxgWDfqbYIP3FlHItEQWgVEW184hs=",1715289408,[],{"desc":"a cryptographic utility for sealing-unsealing a JSON object using symmetric key encryption with message integrity verification","license":"MIT"}]
+}

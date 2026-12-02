@@ -1,0 +1,4 @@
+{
+  "can-symlink": ["1.0.0","npm:can-symlink@1.0.0","sha256-UOV61HuHaCST1iYzvkGe/LSmA3aiFWgf3ZqhsGytQSc=",1450715373,[["tmp@0.0","tmp"]],{"bin":{"can-symlink":"can-symlink.js"},"desc":"Utility module to determine if fs.symlink commands will succeed. Useful for win32 enviornments where special permission is required for symlinking.","license":"MIT"}],
+  "can-use-dom": ["0.1.0","npm:can-use-dom@0.1.0","sha256-j+aiF2ynrhxZNvQlvKgdZoxqg1P9uHpHFRPOoQEo9Pw=",1422946795,[],{"desc":"Test if you can use dom in the current environment","license":"MIT"}]
+}

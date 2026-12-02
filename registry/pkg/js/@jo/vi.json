@@ -1,0 +1,3 @@
+{
+  "@joshwooding/vite-plugin-react-docgen-typescript": ["0.7.0","npm:@joshwooding/vite-plugin-react-docgen-typescript@0.7.0","sha256-JVxEBqfK/GIG+0KFohRPN7KD2vb9PJmAXruWnhGyEJk=",1774439992,[["glob@13","glob"],"react-docgen-typescript"],{"desc":"A vite plugin to inject react typescript docgen information","license":"MIT"}]
+}

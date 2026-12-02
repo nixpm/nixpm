@@ -1,0 +1,3 @@
+{
+  "@eggjs/multipart": ["5.1.0","npm:@eggjs/multipart@5.1.0","sha256-UjRgdCGCKd1BNnFqhmL6QKFi2XtIOoT6cZNMQTVMd/A=",1791361194,["@eggjs/path-matching","bytes","co-busboy","dayjs"],{"desc":"Multipart plugin for egg","license":"MIT"}]
+}

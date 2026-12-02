@@ -1,0 +1,3 @@
+{
+  "@eggjs/jsonp": ["4.1.0","npm:@eggjs/jsonp@4.1.0","sha256-W7UYElZkGgFeCHoDhp9hbRWAxL6NSr7sDSYaOsWKxj4=",1791361115,["jsonp-body"],{"desc":"jsonp support for egg","license":"MIT"}]
+}

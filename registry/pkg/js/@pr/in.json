@@ -1,0 +1,3 @@
+{
+  "@protobufjs/inquire": ["1.1.2","npm:@protobufjs/inquire@1.1.2","sha256-k3OPCmJyD3uiS9UAy21hbBqZkKTk8SN+G7bsBYBMnFI=",1779031124,[],{"desc":"Requires a module only if available and hides the require call from bundlers.","license":"BSD-3-Clause"}]
+}

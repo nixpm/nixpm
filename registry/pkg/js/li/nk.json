@@ -1,3 +1,5 @@
 {
-  "linkify-it": ["6.1.0","npm:linkify-it@6.1.0","sha256-w1XRmNEJ0KVGsWRgZBzzEiS4/x6BO93WuC24eesX8y4=",1784757051,["uc.micro"],{"desc":"Links recognition library with FULL unicode support","license":"MIT"}]
+  "linkify-it": ["6.1.0","npm:linkify-it@6.1.0","sha256-w1XRmNEJ0KVGsWRgZBzzEiS4/x6BO93WuC24eesX8y4=",1784757051,["uc.micro"],{"desc":"Links recognition library with FULL unicode support","license":"MIT"}],
+  "linkify-it@5": ["5.0.2","npm:linkify-it@5.0.2","sha256-lRfy43+R65qG3bR6a8EcLwuTjHcFjPVbq2Ch9U2csEo=",1782949858,[["uc.micro@2","uc.micro"]],{"desc":"Links recognition library with FULL unicode support","license":"MIT","pkg":"linkify-it"}],
+  "linkifyjs": ["4.4.0","npm:linkifyjs@4.4.0","sha256-S4StWoHeNxQ7kOfORIIP3xlb1qJU6gUexerX/KsZllY=",1792719611,[],{"desc":"Find URLs, email addresses, #hashtags and @mentions in plain-text strings, then convert them into HTML <a> links.","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@restart/ui": ["1.9.4","npm:@restart/ui@1.9.4","sha256-mjaIdN4Xj3u+RJTJENns22XDvNPGfw5CByxQOpisrWA=",1738197960,[["@babel/runtime@7","@babel/runtime"],"@popperjs/core","@react-aria/ssr",["@restart/hooks@0.5","@restart/hooks"],"@types/warning","dequal",["dom-helpers@5","dom-helpers"],"uncontrollable","warning"],{"desc":"Utilities for creating robust overlay components","license":"MIT"}]
+}

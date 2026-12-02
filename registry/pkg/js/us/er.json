@@ -1,0 +1,5 @@
+{
+  "user": ["0.0.0","npm:user@0.0.0","sha256-IdH66W7pv26Mgy7MWm9BSRuMelYK7bfWthwUuZQJUs8=",1390506327,[],{"desc":"users use your site","license":"MIT"}],
+  "user-home": ["3.0.0","npm:user-home@3.0.0","sha256-eZw7ZwR8Rls8e6pT1sxcmRhkkIJLASZ7Z6fGQroMg3c=",1617975195,[["os-homedir@1","os-homedir"]],{"desc":"Get the path to the user home directory","license":"MIT"}],
+  "username-sync": ["1.0.3","npm:username-sync@1.0.3","sha256-M6PeY3laZgYNRZuD7D0MPMntbaj0JdQP2ls9X2hoF38=",1628019790,[],{"desc":"username but only sync and for node 0.12","license":"MIT"}]
+}

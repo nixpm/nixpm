@@ -1,0 +1,3 @@
+{
+  "@gerrit0/mini-shiki": ["3.23.0","npm:@gerrit0/mini-shiki@3.23.0","sha256-/3BfcvL4NnFPtT4llays9BbiYfc9Zc/QqqBSQfgRmzA=",1772065010,[["@shikijs/engine-oniguruma@3","@shikijs/engine-oniguruma"],["@shikijs/langs@3","@shikijs/langs"],["@shikijs/themes@3","@shikijs/themes"],["@shikijs/types@3","@shikijs/types"],"@shikijs/vscode-textmate"],{"license":"MIT"}]
+}

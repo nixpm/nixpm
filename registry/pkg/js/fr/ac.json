@@ -1,0 +1,4 @@
+{
+  "frac": ["1.1.2","npm:frac@1.1.2","sha256-AHPWLC4cxgYVEQUIn0iUjuprQbp8ErqSvo4cLlFDQZE=",1519160776,[],{"desc":"Rational approximation with bounded denominator","license":"Apache-2.0"}],
+  "fraction.js": ["5.3.4","npm:fraction.js@5.3.4","sha256-3MZjWKY1GOa3hJ9rMBg77otYMLG87LWSzKZBLDBi6fE=",1755863085,[],{"desc":"The RAW rational numbers library","license":"MIT"}]
+}

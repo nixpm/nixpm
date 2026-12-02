@@ -1,0 +1,3 @@
+{
+  "jiti": ["2.7.0","npm:jiti@2.7.0","sha256-oPonUKfp30HUGa5NRgyRoVqpf+s5ztkB1YpUNOAUJIA=",1778014967,[],{"bin":{"jiti":"lib/jiti-cli.mjs"},"desc":"Runtime typescript and ESM support for Node.js","license":"MIT"}]
+}

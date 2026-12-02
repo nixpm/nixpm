@@ -1,0 +1,8 @@
+{
+  "base": ["0.11.2","npm:base@0.11.2","sha256-TuRTiQGQ+zMEwazWvwOHZVk4ulxnFwSQ53HDXNeA6Vk=",1504834552,["cache-base","class-utils",["component-emitter@1","component-emitter"],["define-property@1","define-property"],"isobject","mixin-deep","pascalcase"],{"desc":"base is the foundation for creating modular, unit testable and highly pluggable node.js applications, starting with a handful of common methods, like `set`, `ge","license":"MIT"}],
+  "base-individual-comfortable-crop": ["31.3.43","npm:base-individual-comfortable-crop@31.3.43","sha256-tAsTgMgqn5revTymfT7+1yr+tCUl1C1MWoXRT5yAKbU=",1710550305,[["@ant-design/web3-common@1","@ant-design/web3-common"],["@ant-design/web3-icons@1","@ant-design/web3-icons"],"child_process","random-words",["undici@6","undici"]],{"desc":"base-individual-comfortable-crop","license":"MIT"}],
+  "base-x": ["3.0.11","npm:base-x@3.0.11","sha256-Y64vskTiJSLL+C1xI9GdjwKw6OLhoWQ4FOHXxwwc0b8=",1741396101,["safe-buffer"],{"desc":"Fast base encoding / decoding of any given alphabet","license":"MIT"}],
+  "base64-arraybuffer": ["1.0.2","npm:base64-arraybuffer@1.0.2","sha256-H5dW4YbteTLZ7SYh+/UwHGGH1cZQe9OmqcBqtsdPwd8=",1642861873,[],{"desc":"Encode/decode base64 data into ArrayBuffers","license":"MIT"}],
+  "base64-js": ["1.5.1","npm:base64-js@1.5.1","sha256-LZGj7J4BbIJL9l6ECGOwv/mtGWvPNoNs9F+RrJUH9Ds=",1605123228,[],{"desc":"Base64 encoding/decoding in pure JS","license":"MIT"}],
+  "baseline-browser-mapping": ["2.11.40","npm:baseline-browser-mapping@2.11.40","sha256-p/McF9unOJi5/IatP1KArOpMhNTjtQ0R/zYyheQNrV4=",1795733708,[],{"bin":{"baseline-browser-mapping":"dist/cli.cjs"},"desc":"A library for obtaining browser versions with their maximum supported Baseline feature set and Widely Available status.","license":"Apache-2.0"}]
+}

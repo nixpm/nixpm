@@ -1,0 +1,7 @@
+{
+  "ini": ["7.0.0","npm:ini@7.0.0","sha256-lVuVmcE7Qvut4OZl11XHy/vQRir+ISABY8/A1gAftR8=",1778265386,[],{"desc":"An ini encoder/decoder for node","license":"ISC"}],
+  "ini@1": ["1.3.8","npm:ini@1.3.8","sha256-zX9o4qsCsgLbZ/XCCnq9F/1fkx41mv4Y2AbsY0f345g=",1607716677,[],{"desc":"An ini encoder/decoder for node","license":"ISC","pkg":"ini"}],
+  "ini@4": ["4.1.1","npm:ini@4.1.1","sha256-Dt/zTcj7Unz0jREKCd51gn8atb9RmzxI4hdOuWvcLIM=",1684259926,[],{"desc":"An ini encoder/decoder for node","license":"ISC","pkg":"ini"}],
+  "ini@5": ["5.0.0","npm:ini@5.0.0","sha256-fg9uvwSYDEKcCk00Oo9lShv/3IEGh6Eo0r6zVSugHWY=",1725486618,[],{"desc":"An ini encoder/decoder for node","license":"ISC","pkg":"ini"}],
+  "ini@6": ["6.0.0","npm:ini@6.0.0","sha256-7p44PGQcQ5BtqVqvTg+ZI+FcevOcycUHKKrxuria6mA=",1761146695,[],{"desc":"An ini encoder/decoder for node","license":"ISC","pkg":"ini"}]
+}

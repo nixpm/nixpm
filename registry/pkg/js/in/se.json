@@ -1,0 +1,3 @@
+{
+  "insert-module-globals": ["7.2.1","npm:insert-module-globals@7.2.1","sha256-EsdfZveLBe8xVCAyRZTL3OYbnE8KIBjrb/gJZMfgV7c=",1602241509,["JSONStream","acorn-node","combine-source-map",["concat-stream@1","concat-stream"],["is-buffer@1","is-buffer"],["path-is-absolute@1","path-is-absolute"],"process",["through2@2","through2"],"undeclared-identifiers","xtend"],{"bin":{"insert-module-globals":"bin/cmd.js"},"desc":"insert implicit module globals into a module-deps stream","license":"MIT"}]
+}

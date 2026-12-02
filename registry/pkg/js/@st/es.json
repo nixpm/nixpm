@@ -1,0 +1,4 @@
+{
+  "@stylistic/eslint-plugin": ["5.10.0","npm:@stylistic/eslint-plugin@5.10.0","sha256-mrlEHgOnzrZRiNHQJTpZcXhI5ok2KVlFo5beokKMDAU=",1772769609,["@eslint-community/eslint-utils","@typescript-eslint/types",["eslint-visitor-keys@4","eslint-visitor-keys"],["espree@10","espree"],"estraverse","picomatch"],{"license":"MIT"}],
+  "@stylistic/eslint-plugin@4": ["4.4.1","npm:@stylistic/eslint-plugin@4.4.1","sha256-tizoj9P9+5HeUbOGqnukTHMjKzyRJX5Y7V43i+S4NQ0=",1749014091,["@typescript-eslint/utils",["eslint-visitor-keys@4","eslint-visitor-keys"],["espree@10","espree"],"estraverse","picomatch"],{"license":"MIT","pkg":"@stylistic/eslint-plugin"}]
+}

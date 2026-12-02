@@ -1,0 +1,4 @@
+{
+  "shiki": ["4.6.0","npm:shiki@4.6.0","sha256-QDZvxUndP/TIANcfUUQCZVDRWzVDSXT46hC4bxtwEUw=",1793594178,["@shikijs/core","@shikijs/engine-javascript","@shikijs/engine-oniguruma","@shikijs/langs","@shikijs/themes","@shikijs/types","@shikijs/vscode-textmate","@types/hast"],{"desc":"A beautiful Syntax Highlighter.","license":"MIT"}],
+  "shiki@2": ["2.5.0","npm:shiki@2.5.0","sha256-9wr5Kl/FEiJL9VMNI86mz+liodCFJxQdSI+gUrgJ/UQ=",1739869830,[["@shikijs/core@2","@shikijs/core"],["@shikijs/engine-javascript@2","@shikijs/engine-javascript"],["@shikijs/engine-oniguruma@2","@shikijs/engine-oniguruma"],["@shikijs/langs@2","@shikijs/langs"],["@shikijs/themes@2","@shikijs/themes"],["@shikijs/types@2","@shikijs/types"],"@shikijs/vscode-textmate","@types/hast"],{"desc":"A beautiful Syntax Highlighter.","license":"MIT","pkg":"shiki"}]
+}

@@ -1,0 +1,3 @@
+{
+  "nomnom": ["1.8.1","npm:nomnom@1.8.1","sha256-r7jyzFZZ6Y82CKxQIqzmqcvkidxcxSuBHO6BfpOEIQ8=",1415384272,[["chalk@0.4","chalk"],["underscore@1","underscore"]],{"desc":"Option parser with generated usage and commands"}]
+}

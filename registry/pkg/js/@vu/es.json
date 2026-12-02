@@ -1,0 +1,5 @@
+{
+  "@vue/eslint-config-prettier": ["10.2.0","npm:@vue/eslint-config-prettier@10.2.0","sha256-t2+909c+aMObT8lvI0u+C+NF3p3cr5EqfIOKwzl3w6A=",1737187413,["eslint-config-prettier","eslint-plugin-prettier"],{"desc":"eslint-config-prettier for create-vue","license":"MIT"}],
+  "@vue/eslint-config-standard": ["9.0.1","npm:@vue/eslint-config-standard@9.0.1","sha256-99cJ1BQ1JyZq4ZbhTT/4nJCkIB0LTyBQBWb1YX2FnM8=",1741849817,[["@stylistic/eslint-plugin@4","@stylistic/eslint-plugin"],"eslint-import-resolver-next","eslint-plugin-import-x",["eslint-plugin-n@17","eslint-plugin-n"],"eslint-plugin-promise",["globals@16","globals"]],{"desc":"eslint-config-standard for Vue.js projects","license":"MIT"}],
+  "@vue/eslint-config-typescript": ["14.9.0","npm:@vue/eslint-config-typescript@14.9.0","sha256-qB8U2js/+9QvqKGomcElH0Z/cc/71ri0hl6iBNgX96U=",1782052194,["@typescript-eslint/utils","fast-glob","typescript-eslint","vue-eslint-parser"],{"bin":{"vue-eslint-config-typescript":"dist/bin.js"},"desc":"ESLint config for TypeScript + Vue.js projects","license":"MIT"}]
+}

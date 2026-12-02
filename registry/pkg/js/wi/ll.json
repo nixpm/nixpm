@@ -1,0 +1,3 @@
+{
+  "will-call": ["1.0.1","npm:will-call@1.0.1","sha256-hfa0YhY91bBEmeBXs59HOQYSpdasG/u53FtCUIddo7s=",1510240585,[],{"desc":"check that expected function calls are actually made","license":"MIT"}]
+}

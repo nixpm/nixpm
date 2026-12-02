@@ -1,0 +1,3 @@
+{
+  "@posthog/browser-common": ["0.14.2","npm:@posthog/browser-common@0.14.2","sha256-lr17XbaCzFmDVetk6V2hG4bm1njuB4VuXfb02IrNRaI=",1795633832,["@posthog/core","@posthog/types","dompurify",["preact@10","preact"]],{"desc":"Internal shared browser utilities and extension primitives for PostHog Browser SDKs","license":"MIT"}]
+}

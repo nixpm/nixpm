@@ -1,0 +1,4 @@
+{
+  "@warp-drive/core": ["5.9.1","npm:@warp-drive/core@5.9.1","sha256-PzWyw4MWLOJD3eesynDM+XSaZEiJTsb0gpIsHB3Wa/w=",1788592839,["@embroider/macros","@warp-drive/build-config"],{"desc":"Core package for WarpDrive | All the Universal Basics","license":"MIT"}],
+  "@warp-drive/core-types": ["5.9.1","npm:@warp-drive/core-types@5.9.1","sha256-VwM4L5dy8CmVUlZhgqXJqu2/CuV9UpTM5xJ+iAUuxQo=",1788592848,["@embroider/macros","@warp-drive/core"],{"desc":"(Legacy) Core logic, utils and types for WarpDrive and EmberData","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "trivial-deferred": ["2.0.0","npm:trivial-deferred@2.0.0","sha256-X43WVbJ4RGpnYg2wLogbfb27GIhMrNCjQ36cTThVPc0=",1681080807,[],{"desc":"The most dead-simple trivial Deferred implementation","license":"ISC"}],
+  "trivial-deferred@1": ["1.1.2","npm:trivial-deferred@1.1.2","sha256-8eZesPImbljLzQB4vohywhhzTK+8YRkPfE4l9QsasN8=",1679511074,[],{"desc":"The most dead-simple trivial Deferred implementation","license":"ISC","pkg":"trivial-deferred"}]
+}

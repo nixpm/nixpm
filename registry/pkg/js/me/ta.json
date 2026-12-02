@@ -1,0 +1,3 @@
+{
+  "metalsmith": ["2.7.0","npm:metalsmith@2.7.0","sha256-OV6pMo9JTWZ2UE7vEm5V2WetWxjABJyBzUogB/phb5k=",1770671100,[["chokidar@4","chokidar"],["commander@11","commander"],"debug","gray-matter","is-utf8","lodash.clonedeepwith","micromatch","stat-mode","ware"],{"bin":{"metalsmith":"bin/metalsmith"},"desc":"An extremely simple, pluggable static site generator.","license":"MIT"}]
+}

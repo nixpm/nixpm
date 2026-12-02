@@ -1,0 +1,3 @@
+{
+  "renderkid": ["3.0.0","npm:renderkid@3.0.0","sha256-qE2v5c+gXrq/r7sx0FxCM0RZyEbWWcOZVcdR1CBahRk=",1635005880,[["css-select@4","css-select"],"dom-converter",["htmlparser2@6","htmlparser2"],"lodash",["strip-ansi@6","strip-ansi"]],{"desc":"Stylish console.log for node","license":"MIT"}]
+}

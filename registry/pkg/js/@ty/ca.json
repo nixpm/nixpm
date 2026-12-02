@@ -1,0 +1,5 @@
+{
+  "@types/cacheable-request": ["8.3.6","npm:@types/cacheable-request@8.3.6","sha256-EhKGhTxFJy/W5wqeBPO+UBAy81KX90vaCQ8g3AqV9BM=",1729651217,["cacheable-request"],{"desc":"Stub TypeScript definitions entry for cacheable-request, which provides its own types definitions","license":"MIT"}],
+  "@types/cacheable-request@6": ["6.0.3","npm:@types/cacheable-request@6.0.3","sha256-mbu5Kty848w3rLxLJhXAbkt3EB75gKZCS2axKW+QwVY=",1668011575,["@types/http-cache-semantics",["@types/keyv@3","@types/keyv"],"@types/node",["@types/responselike@1","@types/responselike"]],{"desc":"TypeScript definitions for cacheable-request","license":"MIT","pkg":"@types/cacheable-request"}],
+  "@types/caseless": ["0.12.5","npm:@types/caseless@0.12.5","sha256-mAq/DDDr4aQ6tgI9dBbkpP8stL3zlthvQ0LgjDbWuQg=",1699316480,[],{"desc":"TypeScript definitions for caseless","license":"MIT"}]
+}

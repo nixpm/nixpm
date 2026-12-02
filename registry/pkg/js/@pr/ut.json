@@ -1,0 +1,3 @@
+{
+  "@protobufjs/utf8": ["1.1.2","npm:@protobufjs/utf8@1.1.2","sha256-MRgb4WpCGjelSX+MZ+OQ3Iu+7V24Gz6r/zTS9Zewuc8=",1783293482,[],{"desc":"A minimal UTF8 implementation for number arrays.","license":"BSD-3-Clause"}]
+}

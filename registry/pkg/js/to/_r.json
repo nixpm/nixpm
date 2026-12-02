@@ -1,3 +1,6 @@
 {
-  "to-regex-range": ["5.0.1","npm:to-regex-range@5.0.1","sha256-+vtC2A5vM5ixOFrv1pRteDxoFLswFln/YcK09AmMbQM=",1554617077,["is-number"],{"desc":"Pass two numbers, get a regex-compatible source string for matching ranges. Validated against more than 2.78 million test assertions.","license":"MIT"}]
+  "to-readable-stream": ["1.0.0","npm:to-readable-stream@1.0.0","sha256-oUs+lTEL34BOqb96dNa26/1unmc0Abc1X5tN0S2ykPg=",1525169760,[],{"desc":"Convert a string/Buffer/Uint8Array to a readable stream","license":"MIT"}],
+  "to-regex": ["3.0.2","npm:to-regex@3.0.2","sha256-uPRe+lmezGzCJgbkGLVxtFcn+jXAQCisgJRUyJ8SQkM=",1519460972,["define-property","extend-shallow","regex-not",["safe-regex@1","safe-regex"]],{"desc":"Generate a regex from a string or array of strings.","license":"MIT"}],
+  "to-regex-range": ["5.0.1","npm:to-regex-range@5.0.1","sha256-+vtC2A5vM5ixOFrv1pRteDxoFLswFln/YcK09AmMbQM=",1554617077,["is-number"],{"desc":"Pass two numbers, get a regex-compatible source string for matching ranges. Validated against more than 2.78 million test assertions.","license":"MIT"}],
+  "to-regex-range@2": ["2.1.1","npm:to-regex-range@2.1.1","sha256-azGXDJjRJQOGqXVizLJKXDsCUKxdaLJsQ/wO3hqAHxw=",1493300070,[["is-number@3","is-number"],"repeat-string"],{"desc":"Pass two numbers, get a regex-compatible source string for matching ranges. Validated against more than 2.78 million test assertions.","license":"MIT","pkg":"to-regex-range"}]
 }

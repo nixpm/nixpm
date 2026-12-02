@@ -1,0 +1,3 @@
+{
+  "netmask": ["2.1.2","npm:netmask@2.1.2","sha256-l6AHGuoVonCgjFtGD/GBAu9RP4UVnFhWAyY9Clt2I3I=",1795205675,[],{"desc":"Parse and lookup IP network blocks","license":"MIT"}]
+}

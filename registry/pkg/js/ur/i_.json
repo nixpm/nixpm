@@ -1,3 +1,4 @@
 {
-  "uri-js": ["4.4.1","npm:uri-js@4.4.1","sha256-iMLypOgKbMR/XBQ4pWT/gOyOA0W8YKt1rQ8BUBCNzoY=",1610239392,["punycode"]]
+  "uri-js": ["4.4.1","npm:uri-js@4.4.1","sha256-iMLypOgKbMR/XBQ4pWT/gOyOA0W8YKt1rQ8BUBCNzoY=",1610239392,["punycode"]],
+  "uri-path": ["1.0.0","npm:uri-path@1.0.0","sha256-EfPXg8gD6drk/PbFvIMlQhqtdLxDsQiiyUG/Sv4maMQ=",1445647026,[],{"desc":"Convert relative file system paths into safe URI paths","license":"WTFPL OR MIT"}]
 }

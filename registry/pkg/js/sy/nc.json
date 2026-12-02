@@ -1,0 +1,9 @@
+{
+  "sync-content": ["2.0.5","npm:sync-content@2.0.5","sha256-azBB/AXzTsfmVuslodHVBL6q/QphQEB36z8rCKFgD4Q=",1793726225,["glob","mkdirp","path-scurry","rimraf"],{"bin":{"sync-content":"dist/esm/bin.mjs"},"desc":"Synchronize the contents of one folder to another location, only copying files if contents differ.","license":"BlueOak-1.0.0"}],
+  "sync-disk-cache": ["2.1.0","npm:sync-disk-cache@2.1.0","sha256-kShjr8zD2EE+pxuMp9rP6Rhllpxfi97cxVHrf0p99o4=",1593017772,["debug","heimdalljs",["mkdirp@0.5","mkdirp"],["rimraf@3","rimraf"],"username-sync"],{"desc":"sync disk cache"}],
+  "sync-disk-cache@1": ["1.3.4","npm:sync-disk-cache@1.3.4","sha256-ktqWTSCwsZxXSQvxBV4dG5EUFBCnnaJzvMljnTD0jc8=",1572468819,[["debug@2","debug"],"heimdalljs",["mkdirp@0.5","mkdirp"],["rimraf@2","rimraf"],"username-sync"],{"desc":"sync disk cache","pkg":"sync-disk-cache"}],
+  "sync-fetch": ["0.7.1","npm:sync-fetch@0.7.1","sha256-0/f+cbueOcZjfPwXsdPHhf9mQey2pvd5aI75JZidh+c=",1789431991,["node-fetch","timeout-signal","whatwg-mimetype"],{"desc":"Synchronous version of the Fetch API","license":"MIT"}],
+  "synchronous-promise": ["2.0.18","npm:synchronous-promise@2.0.18","sha256-3ViWW0o9EI+aFZoCJ3NR4iqCcQz9qXQjmzwiX5DmdFg=",1784800267,[],{"desc":"Synchronous Promise-like prototype to use in testing where you would have used an ES6 Promise","license":"BSD-3-Clause"}],
+  "synckit": ["0.12.3","npm:synckit@0.12.3","sha256-e9+Ml+6ydgo+XuT/4QsqFV044wzBz8MOIu8hgtMeOtc=",1791704917,["@dual-bundle/import-meta-resolve","@pkgr/core"],{"desc":"Perform async work synchronously in Node.js using `worker_threads` with first-class TypeScript support.","license":"MIT"}],
+  "synckit@0.11": ["0.11.13","npm:synckit@0.11.13","sha256-j3Yx8m4Or9dhXqHuxIbqosMN4Bm0NfOirXe4otwfQRo=",1779956887,["@pkgr/core"],{"desc":"Perform async work synchronously in Node.js using `worker_threads` with first-class TypeScript support.","license":"MIT","pkg":"synckit"}]
+}

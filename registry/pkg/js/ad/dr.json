@@ -1,0 +1,4 @@
+{
+  "address": ["1.2.2","npm:address@1.2.2","sha256-y8tBkkvPd9c0EwY4/IpyHu1Ld5TjCil7XGGvG1kh6pM=",1671290769,[],{"desc":"Get current machine IP, MAC and DNS servers.","license":"MIT"}],
+  "address@2": ["2.0.3","npm:address@2.0.3","sha256-G1FGvv8AS5t0xGRa3NO2Axlj6Eycmk35vW56vPPpnlY=",1718764314,[],{"desc":"Get current machine IP, MAC and DNS servers.","license":"MIT","pkg":"address"}]
+}

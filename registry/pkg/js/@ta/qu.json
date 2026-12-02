@@ -1,0 +1,3 @@
+{
+  "@tanstack/query-core": ["5.108.4","npm:@tanstack/query-core@5.108.4","sha256-judXXTmhOAA8Nfrrp7sH+6VvCp5ENqHShKaYAa+E4E0=",1795440127,[],{"desc":"The framework agnostic core that powers TanStack Query","license":"MIT"}]
+}

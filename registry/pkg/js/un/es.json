@@ -1,0 +1,3 @@
+{
+  "unescape": ["1.0.1","npm:unescape@1.0.1","sha256-B6I7KJMVGYvhz5sq6tWFbe2Ywu2oRjFUbQdPnw7Bx9A=",1496950387,[["extend-shallow@2","extend-shallow"]],{"desc":"Convert HTML entities to HTML characters, e.g. `&gt;` converts to `>`.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@ljharb/resumer": ["0.1.3","npm:@ljharb/resumer@0.1.3","sha256-OUvUvVVEizbc1DMMQ6nThkKc1gN/F8Mbpk4SF7a8QCY=",1710005755,["@ljharb/through","call-bind"],{"desc":"a through stream that starts paused and resumes on the next tick","license":"MIT"}]
+}

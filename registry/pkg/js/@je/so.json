@@ -1,0 +1,3 @@
+{
+  "@jest/source-map": ["30.5.2","npm:@jest/source-map@30.5.2","sha256-8O2QpW9KEJGyvxnLBLqPD1v+63uRTrokyPy7yCMxQn8=",1789739979,["@jridgewell/trace-mapping",["callsites@3","callsites"],"convert-source-map","graceful-fs"],{"license":"MIT"}]
+}

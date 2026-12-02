@@ -1,0 +1,3 @@
+{
+  "@ethersproject/address": ["5.8.0","npm:@ethersproject/address@5.8.0","sha256-SRz0CLub9NRY+qApBMAEdxOrITPjXUL1ELcsjr/06/k=",1740607354,["@ethersproject/bignumber","@ethersproject/bytes","@ethersproject/keccak256","@ethersproject/logger","@ethersproject/rlp"],{"desc":"Utilities for handling Ethereum Addresses for ethers.","license":"MIT"}]
+}

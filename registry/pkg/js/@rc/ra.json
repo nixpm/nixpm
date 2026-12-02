@@ -1,0 +1,3 @@
+{
+  "@rc-component/rate": ["1.0.1","npm:@rc-component/rate@1.0.1","sha256-CVpd6gEHCsaTBurNSzprpye5sj6miEMyjBJIrFXbTpk=",1764298809,["@rc-component/util","clsx"],{"desc":"React Star Rate Component","license":"MIT"}]
+}

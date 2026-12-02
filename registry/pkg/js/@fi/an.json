@@ -1,0 +1,5 @@
+{
+  "@firebase/analytics": ["0.10.26","npm:@firebase/analytics@0.10.26","sha256-EcYk743qtlbVKi7o5Bz1OqdDSnrS0CV0glFN8zKUcPE=",1794863489,["@firebase/component","@firebase/installations","@firebase/logger","@firebase/util","tslib"],{"desc":"A analytics package for new firebase packages","license":"Apache-2.0"}],
+  "@firebase/analytics-compat": ["0.2.32","npm:@firebase/analytics-compat@0.2.32","sha256-jOCuYnkfOl/PpWhfWWNWhFRrix8GrhR6cloEXe6IjOM=",1794863402,["@firebase/analytics","@firebase/analytics-types","@firebase/component","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/analytics-types": ["0.8.5","npm:@firebase/analytics-types@0.8.5","sha256-50VpmKoQw5bw9DLODWE2a4SfQA9sPIHaBJn2PbT8bJA=",1787170936,[],{"desc":"@firebase/analytics Types","license":"Apache-2.0"}]
+}

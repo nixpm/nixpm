@@ -1,0 +1,3 @@
+{
+  "@vueuse/integrations": ["12.8.2","npm:@vueuse/integrations@12.8.2","sha256-BWL90tIpdKGsoSU+1VEtHQFOxBJqbhSy/2OevoYhhEM=",1741174894,[["@vueuse/core@12","@vueuse/core"],["@vueuse/shared@12","@vueuse/shared"],"vue"],{"desc":"Integration wrappers for utility libraries","license":"MIT"}]
+}

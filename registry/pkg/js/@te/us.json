@@ -1,0 +1,4 @@
+{
+  "@testing-library/user-event": ["14.6.13","npm:@testing-library/user-event@14.6.13","sha256-FXoiPxbC6Dp/tPLsprLNQQmIkSjEOjKgVkEwSoz0sws=",1795046394,[],{"desc":"Fire events the same way the user does","license":"MIT"}],
+  "@testing-library/user-event@14": ["14.5.2","npm:@testing-library/user-event@14.5.2","sha256-9e64KIvTgkXvT2V6QxJCocRij4dgZBgSoDMXd5ONRGs=",1703865248,[],{"desc":"Fire events the same way the user does","license":"MIT","pkg":"@testing-library/user-event"}]
+}

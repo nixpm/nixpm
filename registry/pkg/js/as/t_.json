@@ -1,0 +1,11 @@
+{
+  "ast-kit": ["2.2.0","npm:ast-kit@2.2.0","sha256-6OpMuVHu4qDhisE3wHSOUCQgMaYZUmNBxLB5rEUx1ss=",1762537773,[["@babel/parser@7","@babel/parser"],"pathe"],{"desc":"A toolkit for easy Babel AST generation and manipulation.","license":"MIT"}],
+  "ast-metadata-inferer": ["0.8.1","npm:ast-metadata-inferer@0.8.1","sha256-g4QBT/KsMopzIbdCBrdKfT4sPCjwCxthgrmUlFD9ong=",1733946162,[["@mdn/browser-compat-data@5","@mdn/browser-compat-data"]],{"license":"MIT"}],
+  "ast-types": ["0.16.3","npm:ast-types@0.16.3","sha256-FbSnnBP6/dUH6ZAQ24rGP/vnxZy232B+Zb7MoYv6/7w=",1788122414,["tslib"],{"desc":"Esprima-compatible implementation of the Mozilla JS Parser API","license":"MIT"}],
+  "ast-types-flow": ["0.0.8","npm:ast-types-flow@0.0.8","sha256-y1LOQazbEWEPoGbs4O9/3OPZ0iuTy2ciztb/GPXbhgk=",1681518840,[],{"desc":"Flow types for the Javascript AST","license":"MIT"}],
+  "ast-types-flow@0.0": ["0.0.7","npm:ast-types-flow@0.0.7","sha256-UcLvjFpq+yr7zoyF1RcMr8cip2SZz+AumqFtZATN3aA=",1446187724,[],{"desc":"Flow types for the Javascript AST","license":"ISC","pkg":"ast-types-flow"}],
+  "ast-types@0.13": ["0.13.4","npm:ast-types@0.13.4","sha256-qRNLMfd2Q2QcObI3wwY3wGZGWGNQMb+1133rfU7ZSCA=",1598222167,["tslib"],{"desc":"Esprima-compatible implementation of the Mozilla JS Parser API","license":"MIT","pkg":"ast-types"}],
+  "ast-types@0.14": ["0.14.2","npm:ast-types@0.14.2","sha256-7oXV7cfWx1xFvFx42qYVVc6T+c9DdAxC2U3Jj51ZKko=",1599937608,["tslib"],{"desc":"Esprima-compatible implementation of the Mozilla JS Parser API","license":"MIT","pkg":"ast-types"}],
+  "ast-types@0.9": ["0.9.6","npm:ast-types@0.9.6","sha256-fYI5Ofg9LIdcjsjGtfD7j7hRlOFCFOMX9IHgIGj+/cQ=",1489336326,[],{"desc":"Esprima-compatible implementation of the Mozilla JS Parser API","license":"MIT","pkg":"ast-types"}],
+  "ast-v8-to-istanbul": ["1.0.8","npm:ast-v8-to-istanbul@1.0.8","sha256-5yowOXDxKBoT2M67QcWd7/7pljplqYcO4tTU6kQchkM=",1794126604,["@jridgewell/trace-mapping","estree-walker","js-tokens"],{"desc":"AST-aware v8-to-istanbul","license":"MIT"}]
+}

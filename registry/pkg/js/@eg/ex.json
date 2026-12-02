@@ -1,0 +1,3 @@
+{
+  "@eggjs/extend2": ["5.1.0","npm:@eggjs/extend2@5.1.0","sha256-VJhuuk9624tER9SsJaW/slZ67vmdiyrMypJCLK2p53E=",1791361050,[],{"desc":"Port of jQuery.extend for Node.js","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "ai": ["7.0.183","npm:ai@7.0.183","sha256-JfDBvHllcB/xjjN7dYckj4jFSEcF9Wx/m7dY2jmsr6w=",1795667820,["@ai-sdk/gateway","@ai-sdk/provider","@ai-sdk/provider-utils"],{"desc":"AI SDK by Vercel - build apps like ChatGPT, Claude, Gemini, and more with a single interface for any model using the Vercel AI Gateway or go direct to OpenAI, A","license":"Apache-2.0"}]
+}

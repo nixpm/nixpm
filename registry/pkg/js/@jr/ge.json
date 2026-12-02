@@ -1,0 +1,3 @@
+{
+  "@jridgewell/gen-mapping": ["0.3.13","npm:@jridgewell/gen-mapping@0.3.13","sha256-NApXjWMjRmBDo5lJxa9lkVnoQGrMSapomXNezs6Ypks=",1754981001,["@jridgewell/sourcemap-codec","@jridgewell/trace-mapping"],{"desc":"Generate source maps","license":"MIT"}]
+}

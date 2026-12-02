@@ -1,0 +1,4 @@
+{
+  "os-name": ["7.0.1","npm:os-name@7.0.1","sha256-7AGfnSKoEyZk+S9b4rS9lq+TYsvRSZ4eQNoa2EOubMc=",1789767703,["macos-release","windows-release"],{"desc":"Get the name of the current operating system. Example: macOS Sierra","license":"MIT"}],
+  "os-name@1": ["1.0.3","npm:os-name@1.0.3","sha256-bThGyGXNjDXddtt3pZASJ/FOfBFqlQlMcutNdxjAk9o=",1422424932,["osx-release","win-release"],{"bin":{"os-name":"cli.js"},"desc":"Get the name of the current operating system. Example: OS X Mavericks","license":"MIT","pkg":"os-name"}]
+}

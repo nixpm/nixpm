@@ -1,0 +1,3 @@
+{
+  "unbash": ["6.0.5","npm:unbash@6.0.5","sha256-z+Z6NfhgiDTscE2+p8pJLE5XP5b/okyJIEsH7JpC9ZE=",1795332536,[],{"desc":"The best bash parser in JavaScript. Fast, complete, typed.","license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "pod-install": ["1.2.1","npm:pod-install@1.2.1","sha256-bNh7qM0Mt+8MtJjk7vqenZWza8rrkdWAGCWE4qWIs5c=",1790694848,[],{"bin":{"pod-install":"bin/pod-install.js"},"desc":"A fast, zero-dependency package for cutting down on common issues developers have when running pod install.","license":"MIT"}]
+}

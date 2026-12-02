@@ -1,0 +1,3 @@
+{
+  "@eggjs/i18n": ["4.1.0","npm:@eggjs/i18n@4.1.0","sha256-AfcOsU6fy0YZbknH2yUVMzTisXfoBGso+bem5lePHrU=",1791361170,[["@eggjs/utils@5","@eggjs/utils"],["humanize-ms@2","humanize-ms"],["ini@6","ini"],["js-yaml@4","js-yaml"],"utility"],{"desc":"i18n plugin for egg","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@textlint/markdown-to-ast": ["15.8.0","npm:@textlint/markdown-to-ast@15.8.0","sha256-pSQ5WETsPGMGiN7U9InEDTBOe1A4NL2QlvrMNra7T+g=",1785557782,["@textlint/ast-node-types","debug",["mdast-util-gfm-autolink-literal@0.1","mdast-util-gfm-autolink-literal"],"neotraverse","remark-footnotes","remark-frontmatter",["remark-gfm@1","remark-gfm"],["remark-parse@9","remark-parse"],"structured-source",["unified@9","unified"]],{"desc":"Parse Markdown to AST with location info.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "cjs-module-lexer": ["2.3.0","npm:cjs-module-lexer@2.3.0","sha256-NCCufm/DuVMwt3lmepH7fyyJGXBPkR3IA8dw6qJ5fxE=",1791187044,[],{"desc":"Lexes CommonJS modules, returning their named exports metadata","license":"MIT"}],
+  "cjs-module-lexer@1": ["1.4.3","npm:cjs-module-lexer@1.4.3","sha256-AS0wbhIz8OYKPoqNzanw7dOCkJtDKcfCsaFDfBTbXxQ=",1738279292,[],{"desc":"Lexes CommonJS modules, returning their named exports metadata","license":"MIT","pkg":"cjs-module-lexer"}]
+}

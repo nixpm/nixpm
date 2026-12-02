@@ -1,0 +1,3 @@
+{
+  "@solana-program/loader-v3": ["0.8.0","npm:@solana-program/loader-v3@0.8.0","sha256-FtCvOrDhtPfJkU/oXUGopCTaigsuLbs8SxfDfp8VP6c=",1792150503,[],{"desc":"JavaScript client for the Solana Loader V3 program","license":"MIT"}]
+}

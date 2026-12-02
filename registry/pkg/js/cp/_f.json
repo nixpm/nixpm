@@ -1,0 +1,3 @@
+{
+  "cp-file": ["6.2.0","npm:cp-file@6.2.0","sha256-LpJ+/ozbGdS/eIC/w25vSHTRq4n5LSofSEFgEX9YEZc=",1554352203,["graceful-fs",["make-dir@2","make-dir"],"nested-error-stacks",["pify@4","pify"],"safe-buffer"],{"desc":"Copy a file","license":"MIT"}]
+}

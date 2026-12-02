@@ -1,0 +1,4 @@
+{
+  "ts-easing": ["0.2.0","npm:ts-easing@0.2.0","sha256-FK9pRIQrza7l1fXGe+Ztj1k1zLWe+lH+bogNUCYfugI=",1542131377,[],{"desc":"Collection of easing functions in TypeScript","license":"Unlicense"}],
+  "ts-essentials": ["7.0.3","npm:ts-essentials@7.0.3","sha256-2hS8HNITRNQK87m4jb7ecbicOpzjh4jWgEdPa3+D/p0=",1627751295,[],{"desc":"All essential TypeScript types in one place","license":"MIT"}]
+}

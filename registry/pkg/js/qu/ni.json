@@ -1,0 +1,4 @@
+{
+  "qunit": ["3.0.0","npm:qunit@3.0.0","sha256-OuXB3ZP950hjoZAIpGgcbUn6qMeIBqW4o3lphR+epRk=",1790544565,[["commander@12","commander"],"node-watch","tiny-glob"],{"bin":{"qunit":"bin/qunit.js"},"desc":"The powerful, easy-to-use testing framework.","license":"MIT"}],
+  "qunit-dom": ["3.6.0","npm:qunit-dom@3.6.0","sha256-icSOIkCfFm4JE+cyuKnV4umKjOUMD6muKBrCLfsLrEc=",1783974246,["dom-element-descriptors"],{"desc":"High Level DOM Assertions for QUnit","license":"MIT"}]
+}

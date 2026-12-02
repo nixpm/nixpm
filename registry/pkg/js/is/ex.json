@@ -1,3 +1,5 @@
 {
-  "isexe": ["2.0.0","npm:isexe@2.0.0","sha256-l3Fv+HpHS6H1TqfC1WSGjsGlX08oDHyHdsEu9JQkvhE=",1490230396]
+  "isexe": ["2.0.0","npm:isexe@2.0.0","sha256-l3Fv+HpHS6H1TqfC1WSGjsGlX08oDHyHdsEu9JQkvhE=",1490230396],
+  "isexe@3": ["3.1.5","npm:isexe@3.1.5","sha256-cFCGEq89gqvyf3ObWPt6D7ZYIe24S/+nT7/KwAY3vzc=",1770654441,[],{"desc":"Minimal module to check if a file is executable.","license":"BlueOak-1.0.0","pkg":"isexe"}],
+  "isexe@4": ["4.0.0","npm:isexe@4.0.0","sha256-vgU2Zl8R+82x9+Pxx+j0FBsMcy3yb5xs8zNA/lV67l8=",1770654482,[],{"desc":"Minimal module to check if a file is executable.","license":"BlueOak-1.0.0","pkg":"isexe"}]
 }

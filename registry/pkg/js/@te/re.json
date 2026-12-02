@@ -1,0 +1,4 @@
+{
+  "@testing-library/react": ["16.3.3","npm:@testing-library/react@16.3.3","sha256-hLj1IqpQDJ3vm1Nmr93mGWunpesEX5RLL6f6xRZNULQ=",1787852478,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Simple and complete React DOM testing utilities that encourage good testing practices.","license":"MIT"}],
+  "@testing-library/react-hooks": ["8.0.1","npm:@testing-library/react-hooks@8.0.1","sha256-BoiZF20oTzLXMeuPMA64kkFLQPjvYNgYG4bpDNnk0xw=",1655558419,[["@babel/runtime@7","@babel/runtime"],["react-error-boundary@3","react-error-boundary"]],{"desc":"Simple and complete React hooks testing utilities that encourage good testing practices.","license":"MIT"}]
+}

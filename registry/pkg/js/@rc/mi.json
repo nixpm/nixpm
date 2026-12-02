@@ -1,0 +1,3 @@
+{
+  "@rc-component/mini-decimal": ["1.1.4","npm:@rc-component/mini-decimal@1.1.4","sha256-WExr737F1e2hl+kxzjeAK3xZCa1ViObJZ2SF3Qbc+/E=",1780676446,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Lite lib to only support decimal add calculation","license":"MIT"}]
+}

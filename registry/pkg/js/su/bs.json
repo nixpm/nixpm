@@ -1,0 +1,3 @@
+{
+  "subsume": ["4.0.0","npm:subsume@4.0.0","sha256-5ZOxlVB45LvjbdV9hG6mR8ELRbuQGijvB8zVdYWM73w=",1628775398,[["escape-string-regexp@5","escape-string-regexp"],"unique-string"],{"desc":"Embed data in other data and easily extract it when needed","license":"MIT"}]
+}

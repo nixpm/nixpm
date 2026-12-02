@@ -1,0 +1,3 @@
+{
+  "bser": ["2.1.2","npm:bser@2.1.2","sha256-ZLsRyX4yiDBjgVUEW9bqcNeG0m4g6FcKATCmdCbFwP4=",1791566982,["node-int64"],{"desc":"JavaScript implementation of the BSER Binary Serialization","license":"MIT"}]
+}

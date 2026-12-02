@@ -1,0 +1,4 @@
+{
+  "ieee754": ["1.2.1","npm:ieee754@1.2.1","sha256-tFbpZ+yAyaBm8/G327gTlNUtZS5zfUaAHi8W3HG6q48=",1603839967,[],{"desc":"Read/write IEEE754 floating point numbers from/to a Buffer or array-like object","license":"BSD-3-Clause"}],
+  "ieee754@1": ["1.1.13","npm:ieee754@1.1.13","sha256-uxHIVntNe7VXjapCA4ZrVG6Bv/wV3dEbZfPc0h9zovY=",1553578439,[],{"desc":"Read/write IEEE754 floating point numbers from/to a Buffer or array-like object","license":"BSD-3-Clause","pkg":"ieee754"}]
+}

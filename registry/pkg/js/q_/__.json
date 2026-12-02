@@ -1,0 +1,4 @@
+{
+  "q": ["1.5.1","npm:q@1.5.1","sha256-LEBK2xiAJXBYkkBjNcLPe5rlVY32EUE5oXoSM2G6dVU=",1508435737,[],{"desc":"A library for promises (CommonJS/Promises/A,B,D)","license":"MIT"}],
+  "q@1": ["1.4.1","npm:q@1.4.1","sha256-pmTidRvZPbp7jqbUaKxseYnE/d+TrQzf0oSLYZihxh4=",1431836707,[],{"desc":"A library for promises (CommonJS/Promises/A,B,D)","pkg":"q"}]
+}

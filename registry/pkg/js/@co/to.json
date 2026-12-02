@@ -1,0 +1,4 @@
+{
+  "@commitlint/to-lines": ["21.0.1","npm:@commitlint/to-lines@21.0.1","sha256-Bmry+wlMJ9Vc1eUGNjGqGV0v7/Mi7jvp0tBl8vi4bM0=",1778595997,[],{"desc":"Lint your commit messages","license":"MIT"}],
+  "@commitlint/top-level": ["21.2.0","npm:@commitlint/top-level@21.2.0","sha256-dCeKghg6tC2Npb393SgZXc1qBuk7LUls6o4xcAalZfY=",1782813229,["escalade"],{"desc":"Lint your commit messages","license":"MIT"}]
+}

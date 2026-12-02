@@ -1,0 +1,7 @@
+{
+  "@xhmikosr/decompress": ["11.1.4","npm:@xhmikosr/decompress@11.1.4","sha256-qZYnjcKeODPUN61SJP+5pfF5nrjTW6I+MPb/SMXRbH4=",1785942976,["@xhmikosr/decompress-tar","@xhmikosr/decompress-tarbz2","@xhmikosr/decompress-targz","@xhmikosr/decompress-unzip","graceful-fs",["strip-dirs@3","strip-dirs"]],{"desc":"Extracting archives made easy","license":"MIT"}],
+  "@xhmikosr/decompress-tar": ["9.0.2","npm:@xhmikosr/decompress-tar@9.0.2","sha256-mA321EWj0n2jbjHS1AYPpW7UT2qnmnx6PX618c7oLLA=",1785680659,[["file-type@21","file-type"],"is-stream",["tar-stream@3","tar-stream"]],{"desc":"decompress tar plugin","license":"MIT"}],
+  "@xhmikosr/decompress-tarbz2": ["9.0.2","npm:@xhmikosr/decompress-tarbz2@9.0.2","sha256-2xj+Turbd0QRFfqfgj3pybi9HIviMBbBSIQWLh5mehk=",1780467446,["@xhmikosr/decompress-tar",["file-type@21","file-type"],"is-stream",["seek-bzip@2","seek-bzip"],"unbzip2-stream"],{"desc":"decompress tar.bz2 plugin","license":"MIT"}],
+  "@xhmikosr/decompress-targz": ["9.0.1","npm:@xhmikosr/decompress-targz@9.0.1","sha256-BTBhQnHGTG9GNmM97wBxDlZH+IBqn1TwOEYsj7jtAgo=",1771955578,["@xhmikosr/decompress-tar",["file-type@21","file-type"],"is-stream"],{"desc":"decompress tar.gz plugin","license":"MIT"}],
+  "@xhmikosr/decompress-unzip": ["8.2.1","npm:@xhmikosr/decompress-unzip@8.2.1","sha256-q/2FqG+IoDjA/qFFaQY355sCFH5O09QlnxmBrEOzRYo=",1781244881,[["file-type@21","file-type"],"get-stream","yauzl"],{"desc":"decompress zip plugin","license":"MIT"}]
+}

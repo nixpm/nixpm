@@ -1,0 +1,4 @@
+{
+  "extglob": ["2.0.4","npm:extglob@2.0.4","sha256-u+F9PeGBP6U5g9a3g/FZktLXrLyLbXVE5mkHM5uPRsI=",1515795087,["array-unique",["define-property@1","define-property"],"expand-brackets",["extend-shallow@2","extend-shallow"],"fragment-cache","regex-not","snapdragon","to-regex"],{"desc":"Extended glob support for JavaScript. Adds (almost) the expressive power of regular expressions to glob patterns.","license":"MIT"}],
+  "extglob@0.3": ["0.3.2","npm:extglob@0.3.2","sha256-bu8kd5DlCMVrIkzyak47NuUwPqZ0d5TXursEejC7z3Q=",1453279498,[["is-extglob@1","is-extglob"]],{"desc":"Convert extended globs to regex-compatible strings. Add (almost) the expressive power of regular expressions to glob patterns.","license":"MIT","pkg":"extglob"}]
+}

@@ -1,0 +1,5 @@
+{
+  "pako": ["3.0.3","npm:pako@3.0.3","sha256-SH/PG/QQzn/0LfcOa7BGf67j52OPNTh47sYEOZLGAEY=",1793048641,[],{"desc":"zlib port to javascript - fast, modularized, with browser support","license":"(MIT AND Zlib)"}],
+  "pako@1": ["1.0.11","npm:pako@1.0.11","sha256-St7nKpcYlJQl8qMmPkEHwmTufOHAeZK4lBZHo8VRXLA=",1580283969,[],{"desc":"zlib port to javascript - fast, modularized, with browser support","license":"(MIT AND Zlib)","pkg":"pako"}],
+  "pako@2": ["2.2.0","npm:pako@2.2.0","sha256-lJIfNdoTde+SAFP5r7Pinh6yqz771/tSVOs2Us5ZHdk=",1782151845,[],{"desc":"zlib port to javascript - fast, modularized, with browser support","license":"(MIT AND Zlib)","pkg":"pako"}]
+}

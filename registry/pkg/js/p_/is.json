@@ -1,0 +1,4 @@
+{
+  "p-is-promise": ["1.1.0","npm:p-is-promise@1.1.0","sha256-iICxtvXVa5kwecDDQ3L4Mr0iZH7KxnkoizHkLCb5GVY=",1480311620,[],{"desc":"Check if something is a promise","license":"MIT"}],
+  "p-is-promise@2": ["2.1.0","npm:p-is-promise@2.1.0","sha256-w3rZtrz2a1OVgYvS6jV6zyoghpNMt8fBTqtJFCySYDs=",1554551868,[],{"desc":"Check if something is a promise","license":"MIT","pkg":"p-is-promise"}]
+}

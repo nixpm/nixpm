@@ -1,0 +1,3 @@
+{
+  "@nestjs/schematics": ["12.0.17","npm:@nestjs/schematics@12.0.17","sha256-DTeED1gVZaRm6FAh4Pjgq94Vjq/DYtfKBbFn2rezM10=",1795692553,[["@angular-devkit/core@22","@angular-devkit/core"],["@angular-devkit/schematics@22","@angular-devkit/schematics"],"comment-json","jsonc-parser","pluralize"],{"desc":"The generators behind the Nest CLI: scaffold NestJS applications, libraries, modules, controllers, services and CRUD resources.","license":"MIT"}]
+}

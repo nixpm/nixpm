@@ -1,3 +1,6 @@
 {
-  "qs": ["6.17.1","npm:qs@6.17.1","sha256-QsbgKwm3FmYhigcHRJEI0WbZDxfR6CphW7lYnXrfEmI=",1793230907,["es-define-property","side-channel"],{"desc":"A querystring parser that supports nesting and arrays, with a depth limit","license":"BSD-3-Clause"}]
+  "qs": ["6.17.1","npm:qs@6.17.1","sha256-QsbgKwm3FmYhigcHRJEI0WbZDxfR6CphW7lYnXrfEmI=",1793230907,["es-define-property","side-channel"],{"desc":"A querystring parser that supports nesting and arrays, with a depth limit","license":"BSD-3-Clause"}],
+  "qs@2": ["2.3.3","npm:qs@2.3.3","sha256-te8dJxzWB7iKRUaEOYSMF7U/p34xvRfEOM5nQhiNhvc=",1415926459,[],{"desc":"A querystring parser that supports nesting and arrays, with a depth limit","pkg":"qs"}],
+  "qs@5": ["5.2.1","npm:qs@5.2.1","sha256-AXhHtAbcUZSjvujUnl1bHtx2MG1zB1R/b/q7ZRqPqUU=",1469043461,[],{"desc":"A querystring parser that supports nesting and arrays, with a depth limit","license":"BSD-3-Clause","pkg":"qs"}],
+  "qs@6": ["6.5.5","npm:qs@6.5.5","sha256-5rlVEPs34IdhO1/628GjEbi4/oXWCeZavWK0uiSOW/M=",1770943349,[],{"desc":"A querystring parser that supports nesting and arrays, with a depth limit","license":"BSD-3-Clause","pkg":"qs"}]
 }

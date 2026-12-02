@@ -1,0 +1,3 @@
+{
+  "to-valid-identifier": ["1.0.0","npm:to-valid-identifier@1.0.0","sha256-kBxlz5bkP7bVQ98JGEQ8wk2BXTnWtjjrJ1NMhPQNdTE=",1760495018,["@sindresorhus/base62","reserved-identifiers"],{"desc":"Convert a string to a valid JavaScript identifier","license":"MIT"}]
+}

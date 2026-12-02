@@ -1,0 +1,5 @@
+{
+  "@changesets/types": ["7.0.0","npm:@changesets/types@7.0.0","sha256-oUP8pjbMZ8r3KC38ENuqHowD58wwPRV7YCEAmVRpXuQ=",1786450271,[],{"desc":"Common types shared between changeset packages","license":"MIT"}],
+  "@chevrotain/types": ["13.2.0","npm:@chevrotain/types@13.2.0","sha256-eqsPExsEp7hRBwjSZT6jl/mSZKtzJRodF53pQ+I6Dvw=",1785592905,[],{"desc":"Type Signatures and API Website for Chevrotain","license":"Apache-2.0"}],
+  "@chevrotain/types@11": ["11.0.3","npm:@chevrotain/types@11.0.3","sha256-LLuRLShLT5/UdfHfgyai9ecj19+cO7dCkmZYNBivfSQ=",1692054445,[],{"desc":"Type Signatures and API Website for Chevrotain","license":"Apache-2.0","pkg":"@chevrotain/types"}]
+}

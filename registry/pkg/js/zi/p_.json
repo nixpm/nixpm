@@ -1,0 +1,5 @@
+{
+  "zip-object": ["0.1.0","npm:zip-object@0.1.0","sha256-G7bXnr1OgPv190fgPs1Qiz7zWYRKPZrdIlZqMmGaLUE=",1390610861,[],{"desc":"Create an object from from arrays of keys and values","license":"MIT"}],
+  "zip-stream": ["7.0.5","npm:zip-stream@7.0.5","sha256-5Vz606DuKOpvLNyeU2R71gFbLskWO3N5PghFQ1K3ngY=",1778227067,["compress-commons","normalize-path","readable-stream"],{"desc":"a streaming zip archive generator.","license":"MIT"}],
+  "zip-stream@4": ["4.1.1","npm:zip-stream@4.1.1","sha256-HqmTrHo8KiS5uLP5vyKe+WRiteuo/3daTlOsNoKi48M=",1693695709,[["archiver-utils@3","archiver-utils"],["compress-commons@4","compress-commons"],["readable-stream@3","readable-stream"]],{"desc":"a streaming zip archive generator.","license":"MIT","pkg":"zip-stream"}]
+}

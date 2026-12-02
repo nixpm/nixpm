@@ -1,0 +1,7 @@
+{
+  "bl": ["7.0.19","npm:bl@7.0.19","sha256-VGBFCdlmLR569RCJzqmuIhzmPOvwP2hJe7tLWqsuwfo=",1795577044,[],{"desc":"Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too","license":"MIT"}],
+  "bl@0.8": ["0.8.2","npm:bl@0.8.2","sha256-6bcxS6pZzW+5aB86P/VjoqhXwLRDqqf5xU6Dvto5eWQ=",1403930715,[["readable-stream@1","readable-stream"]],{"desc":"Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!","license":"MIT","pkg":"bl"}],
+  "bl@1": ["1.2.3","npm:bl@1.2.3","sha256-e1Q8tQBbMnD+iEhy8LVMbscHbdDV2VK5Jld5bJHZJNs=",1599126736,[["readable-stream@2","readable-stream"],"safe-buffer"],{"desc":"Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!","license":"MIT","pkg":"bl"}],
+  "bl@4": ["4.1.0","npm:bl@4.1.0","sha256-XAYUTdeJ3lqt70AKQGXcvlTAOFWNfkw3plBepm9BMQc=",1612867055,[["buffer@5","buffer"],"inherits",["readable-stream@3","readable-stream"]],{"desc":"Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!","license":"MIT","pkg":"bl"}],
+  "bl@6": ["6.1.6","npm:bl@6.1.6","sha256-m6LcbubizDQP59yGpIFlF4PNa30yPS7AK/yA0PSmKsM=",1764843527,["@types/readable-stream","buffer","inherits","readable-stream"],{"desc":"Buffer List: collect buffers and access with a standard readable Buffer interface, streamable too!","license":"MIT","pkg":"bl"}]
+}

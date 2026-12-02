@@ -1,0 +1,3 @@
+{
+  "@ethersproject/random": ["5.8.0","npm:@ethersproject/random@5.8.0","sha256-khrUF18YUspxay/nBzmfppbVVTO7skUGeN5bRLOUNWU=",1740607326,["@ethersproject/bytes","@ethersproject/logger"],{"desc":"Random utility functions for ethers.","license":"MIT"}]
+}

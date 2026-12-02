@@ -1,0 +1,4 @@
+{
+  "es-html-parser": ["0.3.2","npm:es-html-parser@0.3.2","sha256-c+dA/SEsx3KSHT10Ns9jyJE8r21FNe9sfOloyrrYTeY=",1789570570,[],{"license":"MIT"}],
+  "es-html-parser@0.3": ["0.3.1","npm:es-html-parser@0.3.1","sha256-BZNoIw84dmBV0wG9/SZQUd+/HgdZISFGaTMit+W43xM=",1760364109,[],{"license":"MIT","pkg":"es-html-parser"}]
+}

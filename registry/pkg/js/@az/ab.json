@@ -1,0 +1,3 @@
+{
+  "@azure/abort-controller": ["2.2.0","npm:@azure/abort-controller@2.2.0","sha256-Tugvh7Y1aY0tf3O2tcD9NA++pLznNyRBOpaH8UpWKbw=",1783969860,["tslib"],{"desc":"Microsoft Azure SDK for JavaScript - Aborter","license":"MIT"}]
+}

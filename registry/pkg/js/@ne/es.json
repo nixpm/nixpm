@@ -1,0 +1,4 @@
+{
+  "@next/eslint-plugin-next": ["16.4.6","npm:@next/eslint-plugin-next@16.4.6","sha256-58bG/gRHSdYjOtB6SIjo81MxfGRlB37wVLk/GKUH+6M=",1794255765,[["@eslint-community/eslint-utils@4","@eslint-community/eslint-utils"],["fast-glob@3","fast-glob"]],{"desc":"ESLint plugin for Next.js.","license":"MIT"}],
+  "@next/eslint-plugin-next@12": ["12.3.7","npm:@next/eslint-plugin-next@12.3.7","sha256-hggE4pV0HJ5lE/R6QFH3wBgYQ7eelg5Gm536ZM88jBM=",1743199781,[["glob@7","glob"]],{"desc":"ESLint plugin for NextJS.","license":"MIT","pkg":"@next/eslint-plugin-next"}]
+}

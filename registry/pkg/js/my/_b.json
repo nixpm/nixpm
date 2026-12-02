@@ -1,0 +1,3 @@
+{
+  "my-bad": ["1.3.1","npm:my-bad@1.3.1","sha256-XXk8uEUQruvTOFfY4LoXc+LM+GyifJQBn+f+IyOn090=",1795357413,["clickable-path","errx","fnv1a-64"],{"desc":"Beautiful dev-server error pages: HTML, ANSI and JSON from one sourcemapped report","license":"MIT"}]
+}

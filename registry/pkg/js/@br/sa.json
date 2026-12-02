@@ -1,0 +1,3 @@
+{
+  "@braintree/sanitize-url": ["7.1.2","npm:@braintree/sanitize-url@7.1.2","sha256-8z6lzwZHkhWwwHAhF7/A6A+71oYjgNcrcDvRExurURk=",1769710728,[],{"desc":"A url sanitizer","license":"MIT"}]
+}

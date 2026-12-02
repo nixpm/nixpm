@@ -1,0 +1,3 @@
+{
+  "abort-controller": ["3.0.0","npm:abort-controller@3.0.0","sha256-8iDKo2rTwnYtzjP8LMIiR+7lAZz33Lwm1eMIZUf1KfU=",1553937332,["event-target-shim"],{"desc":"An implementation of WHATWG AbortController interface.","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "editions": ["6.22.0","npm:editions@6.22.0","sha256-jA9Tik+LRvOjQQgUEE/oT9dhwAp38blYhqggRD6nilc=",1755025933,["version-range"],{"desc":"Publish multiple editions for your JavaScript packages consistently and easily (e.g. source edition, esnext edition, es2015 edition)","license":"Artistic-2.0"}],
+  "editions@1": ["1.3.4","npm:editions@1.3.4","sha256-Zi/BwOTQxY0OVYVTG+w7WQLLvyN377YvkzBaLKUIxw4=",1517357127,[],{"desc":"Publish multiple editions for your JavaScript packages consistently and easily (e.g. source edition, esnext edition, es2015 edition)","license":"MIT","pkg":"editions"}],
+  "editorconfig": ["3.0.2","npm:editorconfig@3.0.2","sha256-7IrqpI4ZGS/ABNbTcP3Bdt+Usd7C3Kcpe6ZsPpicqV0=",1772242707,["@one-ini/wasm",["commander@14","commander"],["minimatch@10","minimatch"],"semver"],{"desc":"EditorConfig File Locator and Interpreter for Node.js","license":"MIT"}],
+  "editorconfig@1": ["1.0.7","npm:editorconfig@1.0.7","sha256-VGMkibZkZImU40/9DujnO5n+gx9yhJLuEEnBfUDabD8=",1772234208,[["@one-ini/wasm@0.1","@one-ini/wasm"],["commander@10","commander"],["minimatch@9","minimatch"],"semver"],{"desc":"EditorConfig File Locator and Interpreter for Node.js","license":"MIT","pkg":"editorconfig"}]
+}

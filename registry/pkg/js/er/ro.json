@@ -1,0 +1,9 @@
+{
+  "error": ["7.2.1","npm:error@7.2.1","sha256-3lOjYQg5YiXrDbL0Jq5Nnqvp35jw7zSFq85mW+EzLz0=",1573370075,["string-template"],{"desc":"Custom errors"}],
+  "error-ex": ["1.3.4","npm:error-ex@1.3.4","sha256-tz/1NgXpSYoUv3cbV6m3+7rhcXScetvddjlPrBD0hiU=",1757948321,[["is-arrayish@0.2","is-arrayish"]],{"desc":"Easy error subclassing and stack customization","license":"MIT"}],
+  "error-stack-parser": ["3.0.0","npm:error-stack-parser@3.0.0","sha256-MiY+RYDxOCYzn9Geulzs+TE1JSCFfWbeeJ55u/D8/NU=",1654473797,["stackframe"],{"desc":"Extract meaning from JS Errors","license":"MIT"}],
+  "error-stack-parser-es": ["2.0.1","npm:error-stack-parser-es@2.0.1","sha256-lLjOuYBRJkl592toMsHbN+b5KMBeTguLjFFsdJBe80U=",1783086559,[],{"desc":"Cross-browser Error parser","license":"MIT"}],
+  "error-stack-parser-es@1": ["1.0.5","npm:error-stack-parser-es@1.0.5","sha256-Jtt8wImtKj2C9O1AnEB/A4dnRP3+4ldzF/4jaU0VkBU=",1736412718,[],{"desc":"Cross-browser Error parser","license":"MIT","pkg":"error-stack-parser-es"}],
+  "error-stack-parser@2": ["2.1.4","npm:error-stack-parser@2.1.4","sha256-iTpr5+5UV5wKOrLsBCGM68EdueU/H/yhRLdC1C99xJw=",1654553797,["stackframe"],{"desc":"Extract meaning from JS Errors","license":"MIT","pkg":"error-stack-parser"}],
+  "errorstacks": ["2.4.2","npm:errorstacks@2.4.2","sha256-BzLaiiVOl6iDZ6xiJD4W8+X/i+q6R8p/dWjt11D8B2c=",1779015085,[],{"desc":"Parse error stack traces","license":"MIT"}]
+}

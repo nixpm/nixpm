@@ -1,0 +1,4 @@
+{
+  "es-to-primitive": ["1.3.4","npm:es-to-primitive@1.3.4","sha256-EB9ppb8hWULL7WUIqOZLrWA2bAeTJwvUkzt1ip3zS4g=",1782438786,["es-abstract-get","es-define-property","es-errors","is-callable","is-date-object","is-symbol"],{"desc":"ECMAScript “ToPrimitive” algorithm. Provides ES5 and ES2015 versions.","license":"MIT"}],
+  "es-toolkit": ["1.53.2","npm:es-toolkit@1.53.2","sha256-KzFHZQkskt/j23F5MRBQaLCPXyGI7crhx+WApt+uUHs=",1793957374,[],{"desc":"A state-of-the-art, high-performance JavaScript utility library with a small bundle size and strong type annotations.","license":"MIT"}]
+}

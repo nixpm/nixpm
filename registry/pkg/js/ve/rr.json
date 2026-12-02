@@ -1,0 +1,4 @@
+{
+  "verror": ["1.10.1","npm:verror@1.10.1","sha256-mhFxjgUQZ0ZxmWtW+AsSuQ6NrS9A17QayHkuVk8nVI0=",1635884956,["assert-plus",["core-util-is@1","core-util-is"],"extsprintf"],{"desc":"richer JavaScript errors","license":"MIT"}],
+  "verror@1": ["1.10.0","npm:verror@1.10.0","sha256-PmCAyfAYR9+2rdg7TLcJj3Vy279BZs3syUoBqc8aBX0=",1493743247,["assert-plus",["core-util-is@1","core-util-is"],"extsprintf"],{"desc":"richer JavaScript errors","license":"MIT","pkg":"verror"}]
+}

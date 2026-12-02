@@ -1,0 +1,4 @@
+{
+  "decimal.js": ["10.6.0","npm:decimal.js@10.6.0","sha256-lk6Hp8/6E2QoPQvqcxrU3T0sg+3sm3Y8+OhU7uOcBkA=",1751842238,[],{"desc":"An arbitrary-precision Decimal type for JavaScript.","license":"MIT"}],
+  "decimal.js-light": ["2.5.1","npm:decimal.js-light@2.5.1","sha256-mD+h3ijncUVG76e+0Sfvm4AYTWobMiUbGBGXV39QpOw=",1601500257,[],{"desc":"An arbitrary-precision Decimal type for JavaScript.","license":"MIT"}]
+}

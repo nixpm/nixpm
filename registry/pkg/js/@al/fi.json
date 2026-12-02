@@ -1,0 +1,3 @@
+{
+  "@alifd/field": ["2.0.4","npm:@alifd/field@2.0.4","sha256-fpphcY7pIu3uQMY8IP7yUyVEV3ujGsMM+cG5uChJIk0=",1740974060,["@alifd/validate","tslib"],{"desc":"Fields can be used to manage data when it comes to form data manipulation and validation. After being associated with a component, the form data can be automati","license":"MIT"}]
+}

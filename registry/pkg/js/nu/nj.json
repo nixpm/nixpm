@@ -1,0 +1,3 @@
+{
+  "nunjucks": ["3.2.4","npm:nunjucks@3.2.4","sha256-/VCz2F5RJ+97FErVJdpSVwJzzvTNHUPgta4Q763L2cU=",1681396986,["a-sync-waterfall","asap",["commander@5","commander"]],{"bin":{"nunjucks-precompile":"bin/precompile"},"desc":"A powerful templating engine with inheritance, asynchronous control, and more (jinja2 inspired)","license":"BSD-2-Clause"}]
+}

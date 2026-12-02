@@ -1,0 +1,4 @@
+{
+  "release-it": ["21.1.3","npm:release-it@21.1.3","sha256-7g1u2FLM+c8zuBdXhsgM+eBMQu2DY86aGi5RHClp7/g=",1795330285,[["@inquirer/prompts@8","@inquirer/prompts"],"@octokit/rest","@phun-ky/typeof","async-retry","c12","ci-info","defu","eta","git-url-parse","issue-parser","lodash.merge","mime-types","new-github-release-url","open",["ora@9","ora"],"os-name","proxy-agent","tinyglobby",["undici@7","undici"],"url-join","verkit","wildcard-match"],{"bin":{"release-it":"bin/release-it.js"},"desc":"Generic CLI tool to automate versioning and package publishing-related tasks.","license":"MIT"}],
+  "release-zalgo": ["1.0.0","npm:release-zalgo@1.0.0","sha256-Jjsmog1RmT6S7jPflLd0y4UOzXnqbuzITgj+IemcNgA=",1486135248,["es6-error"],{"desc":"Helps you write code with promise-like chains that can run both synchronously and asynchronously","license":"ISC"}]
+}

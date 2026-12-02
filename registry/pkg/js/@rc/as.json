@@ -1,0 +1,3 @@
+{
+  "@rc-component/async-validator": ["6.0.0","npm:@rc-component/async-validator@6.0.0","sha256-z5oj9zjlT3qRsqXzO6cPBWWyUuCuGBZSuAV05YbY2k0=",1781172431,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Validate form asynchronous","license":"MIT"}]
+}

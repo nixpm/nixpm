@@ -1,0 +1,6 @@
+{
+  "@electric-sql/pglite": ["0.6.0","npm:@electric-sql/pglite@0.6.0","sha256-3cXAZMTWQ8DSr5Vyd6yMc2w2qf0MkXlJCmbI6Cd0OmE=",1795433814,[],{"desc":"PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js and Bun, with no need to inst","license":"Apache-2.0"}],
+  "@electric-sql/pglite-socket": ["0.1.3","npm:@electric-sql/pglite-socket@0.1.3","sha256-DvUVhgbOZc8bqoH4FSVqbijzAa/xgob7gtG1x5shpjQ=",1775134359,[],{"bin":{"pglite-server":"dist/scripts/server.js"},"desc":"A socket implementation for PGlite enabling remote connections","license":"Apache-2.0"}],
+  "@electric-sql/pglite-tools": ["0.3.3","npm:@electric-sql/pglite-tools@0.3.3","sha256-R8+vXlMoWV/9XhOo6O5CC9DUX4khFka+CxL9tuVgPkw=",1775134361,[],{"desc":"Tools for working with PGlite databases","license":"Apache-2.0"}],
+  "@electric-sql/pglite@0.4": ["0.4.3","npm:@electric-sql/pglite@0.4.3","sha256-br0cjGPqd5X0xjhklsqtNg7x+X9MNQXntEJ2rWbekIM=",1775134366,[],{"desc":"PGlite is a WASM Postgres build packaged into a TypeScript client library that enables you to run Postgres in the browser, Node.js and Bun, with no need to inst","license":"Apache-2.0","pkg":"@electric-sql/pglite"}]
+}

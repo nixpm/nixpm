@@ -1,0 +1,3 @@
+{
+  "fd-slicer": ["1.1.0","npm:fd-slicer@1.1.0","sha256-DrmDo6xFhqwrktmUdoT1tv43SQLAD/8att/ZAD53Bfw=",1528068502,["pend"],{"desc":"safely create multiple ReadStream or WriteStream objects from the same file descriptor","license":"MIT"}]
+}

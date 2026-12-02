@@ -1,0 +1,3 @@
+{
+  "@fimbul/ymir": ["0.21.0","npm:@fimbul/ymir@0.21.0","sha256-auC4LN3LIG0LoIGI39J6Ibi7GcTTbNrcXAn+65ch+cs=",1559850895,["inversify",["reflect-metadata@0.1","reflect-metadata"],["tslib@1","tslib"]],{"desc":"Core library for the Fimbullinter project","license":"Apache-2.0"}]
+}

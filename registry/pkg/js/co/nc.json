@@ -1,0 +1,8 @@
+{
+  "concat-map": ["0.0.2","npm:concat-map@0.0.2","sha256-3gzWtNl/zsj2AIE36B4hZPmaF+mfWHtwwPBPfy5T7r4=",1665592370,[],{"desc":"concatenative mapdashery","license":"MIT"}],
+  "concat-map@0.0": ["0.0.1","npm:concat-map@0.0.1","sha256-ZY5/rMtzNK56p81EGaPcoIRr+J9j7yWh4szGxIOFYFA=",1391051195,[],{"desc":"concatenative mapdashery","license":"MIT","pkg":"concat-map"}],
+  "concat-stream": ["2.0.0","npm:concat-stream@2.0.0","sha256-WxdgPgJGpy19S5tlkg42D+q8qJ8n0Tg7wmmyvkcOoIw=",1545402135,["buffer-from","inherits",["readable-stream@3","readable-stream"],"typedarray"],{"desc":"writable stream that concatenates strings or binary data and calls a callback with the result","license":"MIT"}],
+  "concat-stream@1": ["1.6.2","npm:concat-stream@1.6.2","sha256-CfwfI5xd2C2msUWR0Q6qSTlFhGCDe5PwvPRba+Ql1D0=",1521645450,["buffer-from","inherits",["readable-stream@2","readable-stream"],"typedarray"],{"desc":"writable stream that concatenates strings or binary data and calls a callback with the result","license":"MIT","pkg":"concat-stream"}],
+  "concat-with-sourcemaps": ["1.1.0","npm:concat-with-sourcemaps@1.1.0","sha256-6QfILdaaB7ymfOIxOxTnLC/BsyyGPVGbvwIPlHKTGuU=",1525299863,["source-map"],{"desc":"Concatenate file contents with a custom separator and generate a source map","license":"ISC"}],
+  "concurrently": ["10.0.7","npm:concurrently@10.0.7","sha256-oJ3jc/k1Xy2KneTaGERyFDWRuXi0XCp1cw+emndfvlY=",1794044532,[["chalk@5","chalk"],"rxjs","shell-quote",["supports-color@10","supports-color"],"tree-kill",["yargs@18","yargs"]],{"bin":{"conc":"dist/bin/index.js","concurrently":"dist/bin/index.js"},"desc":"Run commands concurrently","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@eggjs/security": ["5.1.0","npm:@eggjs/security@5.1.0","sha256-Sh4lHO6y3BC4xiHZDIMdhLVhbTyCGiFZF/6Kpge0b1Y=",1791361373,["@eggjs/ip","@eggjs/path-matching","csrf","escape-html","extend","koa-compose",["matcher@4","matcher"],["nanoid@5","nanoid"],["type-is@2","type-is"],"xss",["zod@3","zod"]],{"desc":"security plugin in egg framework","license":"MIT"}],
+  "@eggjs/session": ["5.1.0","npm:@eggjs/session@5.1.0","sha256-gGBgjIzoLEmeWKvQ6Q3E+f5ncqtNWdCtV8anZTwUc48=",1791361183,["koa-session",["zod@3","zod"]],{"desc":"session plugin for egg","license":"MIT"}]
+}

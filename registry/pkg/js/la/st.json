@@ -1,0 +1,3 @@
+{
+  "last-call-webpack-plugin": ["3.0.0","npm:last-call-webpack-plugin@3.0.0","sha256-0fLeTZUJWRs7qwgmHnf6JRXBekI9TT/EOIpQ5b4KqJA=",1520186835,["lodash",["webpack-sources@1","webpack-sources"]],{"desc":"A Webpack plugin that allows to transform \\ modify assets just before Webpack emits them.","license":"MIT"}]
+}

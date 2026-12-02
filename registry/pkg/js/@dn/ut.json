@@ -1,0 +1,3 @@
+{
+  "@dnd-kit/utilities": ["3.2.2","npm:@dnd-kit/utilities@3.2.2","sha256-DCvoWPL1IWZnY+J2nhUBDs9HFs13Yvl0rfRwTFmMZrY=",1699309207,["tslib"],{"desc":"Internal utilities to bee shared between `@dnd-kit` packages","license":"MIT"}]
+}

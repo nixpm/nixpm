@@ -1,0 +1,5 @@
+{
+  "fbjs": ["3.0.5","npm:fbjs@3.0.5","sha256-dE4afxmSYhAzdgBXSt+GkVxWPnskMA8o+qQH60xJ1YE=",1685641198,[["cross-fetch@3","cross-fetch"],"fbjs-css-vars","loose-envify","object-assign",["promise@7","promise"],"setimmediate",["ua-parser-js@1","ua-parser-js"]],{"desc":"A collection of utility libraries used by other Facebook JS projects","license":"MIT"}],
+  "fbjs-css-vars": ["1.0.2","npm:fbjs-css-vars@1.0.2","sha256-INiK68YRPxUMDjdv3e1Xy9yWvAx+lMEiHfwb6HZ9wM8=",1545089928,[],{"desc":"This package exports a few of the CSS variables that we use in Facebook projects. This is not the full list we have internally but focused on making available t","license":"MIT"}],
+  "fbjs@0.8": ["0.8.18","npm:fbjs@0.8.18","sha256-YbfPI4dA+ozn5Ts4d8LOeom3gVmn45cuIiHBn6H5qTk=",1635006098,[["core-js@1","core-js"],["isomorphic-fetch@2","isomorphic-fetch"],"loose-envify","object-assign",["promise@7","promise"],"setimmediate",["ua-parser-js@0.7","ua-parser-js"]],{"desc":"A collection of utility libraries used by other Facebook JS projects","license":"MIT","pkg":"fbjs"}]
+}

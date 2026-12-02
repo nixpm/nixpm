@@ -1,0 +1,3 @@
+{
+  "@commitlint/format": ["21.2.3","npm:@commitlint/format@21.2.3","sha256-8OhY1yhemWK782gR738FLEo/i+67CPXXwbr17qii+uE=",1789836651,["@commitlint/types","picocolors"],{"desc":"Format commitlint reports","license":"MIT"}]
+}

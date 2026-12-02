@@ -1,0 +1,3 @@
+{
+  "opts": ["2.0.2","npm:opts@2.0.2","sha256-tyK1k/4B/B11vmu+n870Kr8M6qIqhvkfQ87247xDZpU=",1597440659,[],{"desc":"Command line argument parser with automatic help text generation.","license":"BSD-2-Clause"}]
+}

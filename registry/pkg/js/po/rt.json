@@ -1,0 +1,4 @@
+{
+  "portfinder": ["1.0.38","npm:portfinder@1.0.38","sha256-HnpUKbHtoKx8er7LFlN7VZElRozei3ha7ezzRXEXDy4=",1757662722,["async","debug"],{"desc":"A simple tool to find an open port on the current machine","license":"MIT"}],
+  "portscanner": ["2.2.0","npm:portscanner@2.2.0","sha256-IN2MK47FMsWKvaX9NA22xtYKLrodkvjLA3GoXIWghEc=",1526277347,[["async@2","async"],"is-number-like"],{"desc":"Asynchronous port scanner for Node.js","license":"MIT"}]
+}

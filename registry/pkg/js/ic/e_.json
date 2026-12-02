@@ -1,0 +1,3 @@
+{
+  "ice-cap": ["0.0.4","npm:ice-cap@0.0.4","sha256-nuC/moYwBhIWA3WIZsBk/9FlK2+J3peSb1g9opRADeQ=",1462120048,[["cheerio@0.20","cheerio"],["color-logger@0.0","color-logger"]],{"desc":"Programmable DOM-based HTML template library.","license":"MIT"}]
+}

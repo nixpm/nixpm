@@ -1,0 +1,3 @@
+{
+  "@rc-component/overflow": ["1.0.1","npm:@rc-component/overflow@1.0.1","sha256-Rdmuz7B3oXBXd/jP4g/7DQdgu2yELOmPubd1RAwhzQo=",1776160123,[["@babel/runtime@7","@babel/runtime"],"@rc-component/resize-observer","@rc-component/util","clsx"],{"desc":"Auto collapse box when overflow","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "rx-lite": ["4.0.8","npm:rx-lite@4.0.8","sha256-BvoD8r0Fi0PM4EBEd7h8I5UlkuocL/ApyiUuhdvqa+Q=",1455670076,[],{"desc":"Lightweight library for composing asynchronous and event-based operations in JavaScript"}],
+  "rx-lite-aggregates": ["4.0.8","npm:rx-lite-aggregates@4.0.8","sha256-SSpR7cr2TnP4L3JZLQ5knMcb3P8abg1MT3S0a8efa3E=",1455670082,["rx-lite"],{"desc":"Lightweight library with aggregate functions for composing asynchronous and event-based operations in JavaScript"}]
+}

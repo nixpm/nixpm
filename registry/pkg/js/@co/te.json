@@ -1,0 +1,3 @@
+{
+  "@conventional-changelog/template": ["1.4.1","npm:@conventional-changelog/template@1.4.1","sha256-RdCmP3PUsdI4PpIVxH2CGV8b6MxzQLaNXv4hLes48CA=",1793562786,[],{"desc":"Template utilities for conventional changelog generation.","license":"MIT"}]
+}

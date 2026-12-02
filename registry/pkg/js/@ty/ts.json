@@ -1,0 +1,5 @@
+{
+  "@typescript-eslint/tsconfig-utils": ["8.74.0","npm:@typescript-eslint/tsconfig-utils@8.74.0","sha256-dW4xRZCXwhK/5aAG/ttc/AIRoRyvex5c6GanJfoXG80=",1795453626,[],{"desc":"Utilities for collecting TSConfigs for linting scenarios.","license":"MIT"}],
+  "@typescript-eslint/tsconfig-utils@8": ["8.56.1","npm:@typescript-eslint/tsconfig-utils@8.56.1","sha256-UN3uxTyawA70YVsY1BKVpV4ijrsLRwko1tie997xt9I=",1771867476,[],{"desc":"Utilities for collecting TSConfigs for linting scenarios.","license":"MIT","pkg":"@typescript-eslint/tsconfig-utils"}],
+  "@typespec/ts-http-runtime": ["0.3.11","npm:@typespec/ts-http-runtime@0.3.11","sha256-6VQ7912RmrlVnBIWIgV9+5vMiX4f9vOJBtZDa4pkflo=",1794952946,[["http-proxy-agent@7","http-proxy-agent"],["https-proxy-agent@7","https-proxy-agent"],"tslib"],{"desc":"Isomorphic client library for making HTTP requests in node.js and browser.","license":"MIT"}]
+}

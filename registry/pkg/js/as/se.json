@@ -1,0 +1,8 @@
+{
+  "assert": ["2.1.0","npm:assert@2.1.0","sha256-V5Zooi9N8xX+qjNlVyAp0CQS/uRz9aUsRXW9DzKIQpk=",1694111070,["call-bind","is-nan","object-is","object.assign","util"],{"desc":"The assert module from Node.js, for the browser.","license":"MIT"}],
+  "assert-never": ["1.4.0","npm:assert-never@1.4.0","sha256-+KhXNXnQXAddB6GhFRqmd+tvm9Ph0RtCWRI5svERyeo=",1734430231,[],{"desc":"Helper function for exhaustive checks of discriminated unions in TypeScript","license":"MIT"}],
+  "assert-plus": ["1.0.0","npm:assert-plus@1.0.0","sha256-/QjGpVP8wg2XWpVer/N5GYhLdIlcj7u3XxNwyVB89RM=",1453921418,[],{"desc":"Extra assertions on top of node's assert module","license":"MIT"}],
+  "assert@1": ["1.5.1","npm:assert@1.5.1","sha256-26uRyLVvnn+1qKBJXOJh7WB5R+5ATXT4D40ihI4rHPA=",1694111385,["object.assign",["util@0.10","util"]],{"desc":"The node.js assert module, re-packaged for web browsers.","license":"MIT","pkg":"assert"}],
+  "assertion-error": ["2.0.1","npm:assertion-error@2.0.1","sha256-qOb30Ey/6+hyQOVox6yg7jCjpr3oUDPTsgrjkFqE+Rs=",1697652253,[],{"desc":"Error constructor for test and validation frameworks that implements standardized AssertionError specification.","license":"MIT"}],
+  "assertion-error@1": ["1.1.0","npm:assertion-error@1.1.0","sha256-p8AcEyrpvgkKxcowNB2m8OqfISSGuVskQSiv1WfLNSs=",1515337171,[],{"desc":"Error constructor for test and validation frameworks that implements standardized AssertionError specification.","license":"MIT","pkg":"assertion-error"}]
+}

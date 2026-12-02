@@ -1,0 +1,6 @@
+{
+  "@jest/types": ["30.5.1","npm:@jest/types@30.5.1","sha256-lyb1ELZmp7uA7mbOW+IhtJZhXbJ++UOwfcN+S8cx+I8=",1788249583,["@jest/pattern","@jest/schemas","@types/istanbul-lib-coverage","@types/istanbul-reports","@types/node","@types/yargs",["chalk@4","chalk"]],{"license":"MIT"}],
+  "@jest/types@26": ["26.6.2","npm:@jest/types@26.6.2","sha256-mA8Jq+7p1WDP4QK32aJYdsDUBwc9ye6G0/yc5ICSARA=",1604321473,["@types/istanbul-lib-coverage","@types/istanbul-reports","@types/node",["@types/yargs@15","@types/yargs"],["chalk@4","chalk"]],{"license":"MIT","pkg":"@jest/types"}],
+  "@jest/types@27": ["27.5.1","npm:@jest/types@27.5.1","sha256-v1JY3F2dNvEWA7OZWOBi8ZfLfA9aP0IAeu0+YMyPw1Y=",1644317532,["@types/istanbul-lib-coverage","@types/istanbul-reports","@types/node",["@types/yargs@16","@types/yargs"],["chalk@4","chalk"]],{"license":"MIT","pkg":"@jest/types"}],
+  "@jest/types@29": ["29.6.3","npm:@jest/types@29.6.3","sha256-5kT66AVG84GdCR9l3NBmQ0UYpE1XAV0LJCXlsGRfCDc=",1692621539,[["@jest/schemas@29","@jest/schemas"],"@types/istanbul-lib-coverage","@types/istanbul-reports","@types/node","@types/yargs",["chalk@4","chalk"]],{"license":"MIT","pkg":"@jest/types"}]
+}

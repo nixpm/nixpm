@@ -1,3 +1,12 @@
 {
+  "hash-base": ["3.1.2","npm:hash-base@3.1.2","sha256-Z9WqlGodGcz5uOJpCLoY7d2dFqcncT5qsDQTX/mfKA0=",1758585746,["inherits",["readable-stream@2","readable-stream"],"safe-buffer","to-buffer"],{"desc":"abstract base class for hash-streams","license":"MIT"}],
+  "hash-base@3": ["3.0.5","npm:hash-base@3.0.5","sha256-2/XfSW+KWmX+HHEmPX0AGlPB2OpTrANiPTHZrZeBtik=",1732435106,["inherits","safe-buffer"],{"desc":"abstract base class for hash-streams","license":"MIT","pkg":"hash-base"}],
+  "hash-for-dep": ["1.5.2","npm:hash-for-dep@1.5.2","sha256-eYyHwPqD2hbxRIaLSXyPX2EfTDBWOwyHh0RxrrgCLcw=",1771864921,["heimdalljs","heimdalljs-logger","resolve","resolve-package-path"],{"desc":"generates a hash that represents a module and its depenencies uniqueness","license":"ISC"}],
+  "hash-sum": ["1.0.2","npm:hash-sum@1.0.2","sha256-y6YU4ocsHKiTb3ycItzYMAxMUiy7CJ1i8uNpCnNK0/Q=",1436901057,[],{"desc":"Blazing fast unique hash generator","license":"MIT"}],
+  "hash-sum@2": ["2.0.0","npm:hash-sum@2.0.0","sha256-d8Mwm7Z9XabCsCFeKxk3vMLGEz+DiwOXNv+1XmEVOz4=",1561757208,[],{"desc":"Blazing fast unique hash generator","license":"MIT","pkg":"hash-sum"}],
+  "hash.js": ["1.1.7","npm:hash.js@1.1.7","sha256-wgBuNAA/Cf6zsjqaaDsQ6e6qfe+EYRkvvGNvXV24NWE=",1543607403,["inherits","minimalistic-assert"],{"desc":"Various hash functions that could be run by both browser and node","license":"MIT"}],
+  "hasha": ["5.2.2","npm:hasha@5.2.2","sha256-Q8oUv73b0+htS9zpQykaxJa3mituDJPE77uvIKBoCDI=",1602203022,[["is-stream@2","is-stream"],["type-fest@0.8","type-fest"]],{"desc":"Hashing made simple. Get the hash of a buffer/string/stream/file.","license":"MIT"}],
+  "hasha@2": ["2.2.0","npm:hasha@2.2.0","sha256-XgqFW2VjlSjhgxWE+ggHM40TQzDoEq+7X+QnngOskbk=",1450961817,[["is-stream@1","is-stream"],"pinkie-promise"],{"desc":"Hashing made simple. Get the hash of a buffer/string/stream/file.","license":"MIT","pkg":"hasha"}],
+  "hasha@3": ["3.0.0","npm:hasha@3.0.0","sha256-s9mUu3zsbF5rbGYSt124Iz0a5cXwAVQncs4NFmPgO8Y=",1494382033,[["is-stream@1","is-stream"]],{"desc":"Hashing made simple. Get the hash of a buffer/string/stream/file.","license":"MIT","pkg":"hasha"}],
   "hashery": ["1.5.1","npm:hashery@1.5.1","sha256-PqljrZjlfqh3qd+xvRiHs7EYGMGgZPJ4uYuHrqeoEig=",1774116110,[["hookified@1","hookified"]]]
 }

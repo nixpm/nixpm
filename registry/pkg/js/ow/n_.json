@@ -1,0 +1,5 @@
+{
+  "own-keys": ["1.0.2","npm:own-keys@1.0.2","sha256-XGHkfJj3U1+szGVPU1hxpZzzVhXncDzxslZVoTKHTK4=",1784648284,["call-bound","get-intrinsic","object-keys","safe-push-apply"],{"desc":"Robustly get an object's own property keys (strings and symbols), including non-enumerables when possible","license":"MIT"}],
+  "own-or": ["1.0.0","npm:own-or@1.0.0","sha256-Q6HUIfexCikwNCPBPwbOxbCS/pF9ycKYbhA5QJ9aHR4=",1484783691,[],{"desc":"Either use the object's own property, or a fallback","license":"ISC"}],
+  "own-or-env": ["1.0.2","npm:own-or-env@1.0.2","sha256-M+8ciB0EohSowMIvw/e0a/Yj/6+UvqK272lZx6zKs+c=",1631570248,["own-or"],{"desc":"Use an objects own property, or an environment variable. Optionally treat as a boolean if the env should be set to 1 or 0.","license":"ISC"}]
+}

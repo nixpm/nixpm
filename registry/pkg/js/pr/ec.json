@@ -1,0 +1,3 @@
+{
+  "precss": ["4.0.0","npm:precss@4.0.0","sha256-Ae7mhLBDv56sK8TR9t+7cjYBfXjL5wvv7s86yM1TelQ=",1542986806,["postcss-advanced-variables","postcss-atroot","postcss-extend-rule",["postcss-nested@4","postcss-nested"],["postcss-preset-env@6","postcss-preset-env"],"postcss-property-lookup",["postcss@7","postcss"]],{"desc":"Use Sass-like markup and staged CSS features in CSS","license":"CC0-1.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "element-plus": ["2.14.9","npm:element-plus@2.14.9","sha256-R7CdjyhL3jvyC2K7yUkbkfWvg+iCDJmRD2gsVib4Bs8=",1795790262,[["@ctrl/tinycolor@4","@ctrl/tinycolor"],"@element-plus/icons-vue","@floating-ui/dom",["@sxzz/popperjs-es","@popperjs/core"],"@types/lodash","@types/lodash-es",["@vueuse/core@15","@vueuse/core"],["async-validator@4","async-validator"],"dayjs","lodash","lodash-es","lodash-unified",["memoize-one@6","memoize-one"],"normalize-wheel-es","vue-component-type-helpers"],{"desc":"A Component Library for Vue 3","license":"MIT"}],
+  "element-ui": ["2.15.14","npm:element-ui@2.15.14","sha256-tBDkyT+X8H0VN6uXXVak7hpbxqsA3atzqtbvBIfO2/Q=",1692884341,["async-validator","babel-helper-vue-jsx-merge-props",["deepmerge@1","deepmerge"],"normalize-wheel","resize-observer-polyfill",["throttle-debounce@1","throttle-debounce"]],{"desc":"A Component Library for Vue.js.","license":"MIT"}]
+}

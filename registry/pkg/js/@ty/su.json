@@ -1,0 +1,6 @@
+{
+  "@types/superagent": ["8.1.11","npm:@types/superagent@8.1.11","sha256-rY7XZLTJv/pB/Aml54wP9gJsiknu36W4niZBKrtmgHQ=",1784016938,["@types/cookiejar","@types/methods","@types/node","form-data"],{"desc":"TypeScript definitions for superagent","license":"MIT"}],
+  "@types/supertest": ["7.2.1","npm:@types/supertest@7.2.1","sha256-ElnXQcKDK/NK0FQ1IlEdjq9YmLTZsP98sJHIZzXkJW0=",1784016942,["@types/methods","@types/superagent"],{"desc":"TypeScript definitions for supertest","license":"MIT"}],
+  "@types/supertest@2": ["2.0.16","npm:@types/supertest@2.0.16","sha256-9jsf/a+TPwpVXDjGT3/ZMPtX7c6zxnfDecUhQlgX6yI=",1699377717,["@types/superagent"],{"desc":"TypeScript definitions for supertest","license":"MIT","pkg":"@types/supertest"}],
+  "@types/supports-color": ["8.1.3","npm:@types/supports-color@8.1.3","sha256-e7V82Rf0gnER9+kD7FXV+MLrSwZzl7Kj4IEmDlFFwB8=",1699377733,[],{"desc":"TypeScript definitions for supports-color","license":"MIT"}]
+}

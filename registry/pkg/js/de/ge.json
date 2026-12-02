@@ -1,0 +1,3 @@
+{
+  "degenerator": ["7.0.2","npm:degenerator@7.0.2","sha256-JHd8/0TTf9kHNnBXbQbpNFxdoAlAb8C7kVnjbkNVNXE=",1794854178,[["ast-types@0.13","ast-types"],"escodegen","esprima"],{"desc":"Compiles sync functions into async generator functions","license":"MIT"}]
+}

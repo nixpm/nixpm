@@ -1,0 +1,5 @@
+{
+  "repeat-element": ["1.1.4","npm:repeat-element@1.1.4","sha256-mgyECYvfekBX5EXK4bsTd1LhSzak+SXqbLvmQ6VFrjs=",1617837181,[],{"desc":"Create an array by repeating the given value n times.","license":"MIT"}],
+  "repeat-string": ["1.6.1","npm:repeat-string@1.6.1","sha256-5xjHXPheX5RO8QkgMlPGomOe/YZ3kf6fmiVyZywsox4=",1477241640,[],{"desc":"Repeat the given string n times. Fastest implementation for repeating a string.","license":"MIT"}],
+  "repeating": ["2.0.1","npm:repeating@2.0.1","sha256-Bps/GHFRelJxd6+aC5nIhDSREbdLEG2MeksN0ZREhHA=",1460395967,["is-finite"],{"desc":"Repeat a string - fast","license":"MIT"}]
+}

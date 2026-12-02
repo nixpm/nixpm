@@ -1,0 +1,4 @@
+{
+  "latest-version": ["9.0.0","npm:latest-version@9.0.0","sha256-jgW1RDxK5UhI/l8G9hHi0rFBAuwrcKpxEwTslFOmk14=",1709015584,["package-json"],{"desc":"Get the latest version of an npm package","license":"MIT"}],
+  "latest-version@3": ["3.1.0","npm:latest-version@3.1.0","sha256-8gSrkZLrEj66NYWL99vx3ghaEe/xUxrUb6aHnCwI4nA=",1490525406,[["package-json@4","package-json"]],{"desc":"Get the latest version of an npm package","license":"MIT","pkg":"latest-version"}]
+}

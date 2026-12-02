@@ -1,0 +1,3 @@
+{
+  "@tanstack/router-core": ["1.171.39","npm:@tanstack/router-core@1.171.39","sha256-foze/KRCSTZJQVeMj/9/E6Gbj7DrBta3EFa8SE1mnRc=",1792699814,["@tanstack/history","cookie-es","seroval","seroval-plugins"],{"desc":"Modern and scalable routing for React applications","license":"MIT"}]
+}

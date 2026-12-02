@@ -1,0 +1,3 @@
+{
+  "@webassemblyjs/floating-point-hex-parser": ["1.13.2","npm:@webassemblyjs/floating-point-hex-parser@1.13.2","sha256-b9wKa3EqJwb7/cluVV5nGjdk0I021EyZOdhqZDEh9yU=",1730929429,[],{"desc":"A function to parse floating point hexadecimal strings as defined by the WebAssembly specification","license":"MIT"}]
+}

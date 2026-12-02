@@ -1,0 +1,4 @@
+{
+  "@formatjs/icu-messageformat-parser": ["3.5.23","npm:@formatjs/icu-messageformat-parser@3.5.23","sha256-WU/LSwr36mmAdkHLOExkMh1zltp88UgyFGwDYQt/OGI=",1794175734,["@formatjs/icu-skeleton-parser"],{"license":"MIT"}],
+  "@formatjs/icu-skeleton-parser": ["2.1.13","npm:@formatjs/icu-skeleton-parser@2.1.13","sha256-m2XtGpB+ZQN16zMaxdEndL4Q1pxr3mFo6IILdrR+VAw=",1794175652,[],{"license":"MIT"}]
+}

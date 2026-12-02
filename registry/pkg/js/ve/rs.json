@@ -1,0 +1,3 @@
+{
+  "version-range": ["4.15.0","npm:version-range@4.15.0","sha256-zglkwkOzJvsqqZxhZKdIxux4oDD0IeCO+FVTrHCjoGQ=",1754632243,[],{"desc":"Check version ranges like `>=N` and `X || Y || Z` with support for Node.js, Web Browsers, Deno, and TypeScript.","license":"Artistic-2.0"}]
+}

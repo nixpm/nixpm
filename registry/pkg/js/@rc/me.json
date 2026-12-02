@@ -1,0 +1,4 @@
+{
+  "@rc-component/mentions": ["1.14.1","npm:@rc-component/mentions@1.14.1","sha256-YLIc3sEs5B3pKBTrv5UdsOrHQu/TkNUMBP10zLikQG8=",1791884242,["@rc-component/input","@rc-component/menu","@rc-component/trigger","@rc-component/util","clsx"],{"desc":"React Mentions","license":"MIT"}],
+  "@rc-component/menu": ["1.6.3","npm:@rc-component/menu@1.6.3","sha256-Dcwttgl4hXTpam0GwWX3N9KgDvmYR8dQi0QnXw6dfKs=",1795424859,["@rc-component/motion","@rc-component/overflow","@rc-component/trigger","@rc-component/util","clsx"],{"desc":"menu ui component for react","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@vitest/spy": ["5.1.2","npm:@vitest/spy@5.1.2","sha256-+EVS+nwvFeMTKVkkucznsKXftfsKmi1mYRyuXmiuwos=",1795607512,[],{"desc":"Lightweight Jest compatible spy implementation","license":"MIT"}],
+  "@vitest/spy@2": ["2.0.5","npm:@vitest/spy@2.0.5","sha256-3AVDwAiKjhBYqgGS/QvmXzUmgFkN1uKml0855ZIb/ZE=",1722422391,[["tinyspy@3","tinyspy"]],{"desc":"Lightweight Jest compatible spy implementation","license":"MIT","pkg":"@vitest/spy"}],
+  "@vitest/spy@3": ["3.2.4","npm:@vitest/spy@3.2.4","sha256-9DJwHJzBkAj3jqWUN3TKzYVWzvW5yXIZRosHTxqR3JI=",1750182835,["tinyspy"],{"desc":"Lightweight Jest compatible spy implementation","license":"MIT","pkg":"@vitest/spy"}]
+}

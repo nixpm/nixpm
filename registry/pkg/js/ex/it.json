@@ -1,0 +1,6 @@
+{
+  "exit": ["0.1.2","npm:exit@0.1.2","sha256-VTlgbIOOKaE8jGTtOWzOZj+Hv3DEY1J8zSlGa1+fy+M=",1385493888,[],{"desc":"A replacement for process.exit that ensures stdio are fully drained before exiting."}],
+  "exit-hook": ["5.1.0","npm:exit-hook@5.1.0","sha256-aUtyivztzGJiQVf9TDziE9TgHalFFwb5Z7vLDXzIqqw=",1770180355,[],{"desc":"Run some code when the process exits","license":"MIT"}],
+  "exit-hook@1": ["1.1.1","npm:exit-hook@1.1.1","sha256-Fb0JR0olYIizcHYVT2FMJMkER7ZN0J6Pz8/Y7/RK2QI=",1409577290,[],{"desc":"Run some code when the process exits","license":"MIT","pkg":"exit-hook"}],
+  "exit-x": ["0.2.2","npm:exit-x@0.2.2","sha256-uNWZTyvbKe1D7aH9V8xgaHN/gpn3tG9yl/2EJIijXYU=",1733322175,[],{"desc":"A replacement for process.exit that ensures stdio are fully drained before exiting.","license":"MIT"}]
+}

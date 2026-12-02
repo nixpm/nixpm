@@ -1,3 +1,4 @@
 {
-  "signal-exit": ["4.1.0","npm:signal-exit@4.1.0","sha256-Q5q+oTprNbVFB59m0furPTLasr3L0TAuB9O67xR6z8s=",1690609496,[],{"desc":"when you want to fire an event no matter how a process exits.","license":"ISC"}]
+  "signal-exit": ["4.1.0","npm:signal-exit@4.1.0","sha256-Q5q+oTprNbVFB59m0furPTLasr3L0TAuB9O67xR6z8s=",1690609496,[],{"desc":"when you want to fire an event no matter how a process exits.","license":"ISC"}],
+  "signal-exit@3": ["3.0.7","npm:signal-exit@3.0.7","sha256-2mSrADWJKHoX/YwLWk/Mdb4mjpL/6QYU8Evqtm24fdE=",1643922334,[],{"desc":"when you want to fire an event no matter how a process exits.","license":"ISC","pkg":"signal-exit"}]
 }

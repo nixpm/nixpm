@@ -1,0 +1,3 @@
+{
+  "teex": ["1.0.1","npm:teex@1.0.1","sha256-5+FWh3QDABNNR6N76UKQN7dUy2AAZBBUUc8xscuY91I=",1662971955,["streamx"],{"desc":"Turn a readable stream into multiple readable streamx streams","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@one-ini/wasm": ["0.2.1","npm:@one-ini/wasm@0.2.1","sha256-KQtaCwob2apR5XpYDdCtYKk1lSirw50dQj9W0XF1h/A=",1771867988,[],{"desc":"Parse EditorConfig-INI file contents into AST","license":"MIT"}],
+  "@one-ini/wasm@0.1": ["0.1.1","npm:@one-ini/wasm@0.1.1","sha256-XHe4jL57acFZzOnttOwxdiLSRn5WmT8laHWUpzH8Z4Y=",1666731461,[],{"desc":"Parse EditorConfig-INI file contents into AST","license":"MIT","pkg":"@one-ini/wasm"}]
+}

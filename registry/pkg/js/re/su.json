@@ -1,0 +1,3 @@
+{
+  "resumer": ["0.0.0","npm:resumer@0.0.0","sha256-cB4yp7LBz8biEAbqBM0hLES+dBdN0+OOdswMxfeybJY=",1368829255,["through"],{"desc":"a through stream that starts paused and resumes on the next tick","license":"MIT"}]
+}

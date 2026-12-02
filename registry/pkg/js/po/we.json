@@ -1,0 +1,10 @@
+{
+  "power-assert-context-formatter": ["1.2.0","npm:power-assert-context-formatter@1.2.0","sha256-pQGBDkV3bMk6lR73Bv9wCFTX84/Cqr1idmHjCTsmGZs=",1528787606,[["core-js@2","core-js"],"power-assert-context-traversal"],{"desc":"format power-assert context","license":"MIT"}],
+  "power-assert-context-reducer-ast": ["1.2.0","npm:power-assert-context-reducer-ast@1.2.0","sha256-GNZRL3l0S2y9Nz86hZu1/BAieCzmmaABa5AFfCJ8pFw=",1528787587,["acorn-es7-plugin",["acorn@5","acorn"],["core-js@2","core-js"],["espurify@1","espurify"],["estraverse@4","estraverse"]],{"desc":"append AST into power-assert context","license":"MIT"}],
+  "power-assert-context-traversal": ["1.2.0","npm:power-assert-context-traversal@1.2.0","sha256-Sjiq5BMd+U5g5eDSnCNF4R1IcVTP6jUCVpvKK2P0tZ4=",1528787586,[["core-js@2","core-js"],["estraverse@4","estraverse"]],{"desc":"traverse power-assert context","license":"MIT"}],
+  "power-assert-renderer-assertion": ["1.2.0","npm:power-assert-renderer-assertion@1.2.0","sha256-flzIrWJbCXoY4pbRMuIrvaq5gyqwCPKyH4QCTv/SUjE=",1528787606,["power-assert-renderer-base","power-assert-util-string-width"],{"desc":"assertion renderer for power-assert context","license":"MIT"}],
+  "power-assert-renderer-base": ["1.1.1","npm:power-assert-renderer-base@1.1.1","sha256-+aw2/YS58bZ0bcBWSUqYJne+7jVEKtPMXXNuy3AThac=",1478765798,[],{"desc":"base renderer for power-assert context","license":"MIT"}],
+  "power-assert-util-string-width": ["1.2.0","npm:power-assert-util-string-width@1.2.0","sha256-Z6dXmnlY2/91AOYhNMpxzdurXMO2FIxeE6orLy74rsg=",1528787598,[["eastasianwidth@0.2","eastasianwidth"]],{"desc":"calculates width of given string","license":"MIT"}],
+  "powershell-utils": ["0.2.1","npm:powershell-utils@0.2.1","sha256-7ElXPbo5dJh8NIHRqYCbPHj9OhNyt72wXSC6amY9tiQ=",1788008294,[],{"desc":"Utilities for executing PowerShell commands","license":"MIT"}],
+  "powershell-utils@0.1": ["0.1.0","npm:powershell-utils@0.1.0","sha256-n2rihnxGWvT/anpQTWADg7rF05pSke+kuwPBF6AWmMc=",1763194224,[],{"desc":"Utilities for executing PowerShell commands","license":"MIT","pkg":"powershell-utils"}]
+}

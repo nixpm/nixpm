@@ -1,0 +1,4 @@
+{
+  "methods": ["2.0.0","npm:methods@2.0.0","sha256-Imke7yzbyNJz8b7vOJPtTNX7oPEy0Opu01hnM0eI4g8=",1795632122,[],{"desc":"HTTP methods that node supports","license":"MIT"}],
+  "methods@1": ["1.1.2","npm:methods@1.1.2","sha256-VFL4Eugpaw6fMOStn1SHfJT0JL1LCSE6cRsfqWq3Jvg=",1453085636,[],{"desc":"HTTP methods that node supports","license":"MIT","pkg":"methods"}]
+}

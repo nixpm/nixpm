@@ -1,0 +1,6 @@
+{
+  "ssri": ["14.0.0","npm:ssri@14.0.0","sha256-0LUj2uyRTC3kBRk0EDl+FpVPx62yiJJFD+BlH+lweck=",1778265190,["minipass"],{"desc":"Standard Subresource Integrity library -- parses, serializes, generates, and verifies integrity metadata according to the SRI spec.","license":"ISC"}],
+  "ssri@13": ["13.0.1","npm:ssri@13.0.1","sha256-f2D2bcDqO8ceZC0U9BCbqBM/JbVevPkarF2oy4x83C4=",1770673582,["minipass"],{"desc":"Standard Subresource Integrity library -- parses, serializes, generates, and verifies integrity metadata according to the SRI spec.","license":"ISC","pkg":"ssri"}],
+  "ssri@6": ["6.0.2","npm:ssri@6.0.2","sha256-s3csOg+o7D+zBTvC1G0JlVDHWOkJLQE8biHpcm8DlBo=",1617825680,["figgy-pudding"],{"desc":"Standard Subresource Integrity library -- parses, serializes, generates, and verifies integrity metadata according to the SRI spec.","license":"ISC","pkg":"ssri"}],
+  "ssri@8": ["8.0.1","npm:ssri@8.0.1","sha256-oQEI1+TC6rhwrGO891nY5S6GxRL9QGlBDbMOmUl0RIU=",1611776087,[["minipass@3","minipass"]],{"desc":"Standard Subresource Integrity library -- parses, serializes, generates, and verifies integrity metadata according to the SRI spec.","license":"ISC","pkg":"ssri"}]
+}

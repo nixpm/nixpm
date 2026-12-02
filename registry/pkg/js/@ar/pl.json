@@ -1,0 +1,5 @@
+{
+  "@artus-cli/plugin-autocomplete": ["0.1.1","npm:@artus-cli/plugin-autocomplete@0.1.1","sha256-G6A0FDrEQ8v6yIAQKPOqv1Ch6wHSxZ7uKYV0EI+Jvyo=",1675699204,[["inquirer@8","inquirer"],"tslib",["yargs-parser@21","yargs-parser"]],{"desc":"autocomplete plugin","license":"MIT"}],
+  "@artus-cli/plugin-help": ["1.1.0","npm:@artus-cli/plugin-help@1.1.0","sha256-UNpBGsfmmvrfrkvVjPsnrycoSVOki5rAnje4/DfjLYY=",1680059558,[["command-line-usage@6","command-line-usage"],"tslib"],{"desc":"show help information for @artus-cli","license":"MIT"}],
+  "@artus-cli/plugin-version": ["1.0.2","npm:@artus-cli/plugin-version@1.0.2","sha256-hOVJOB6o6zUZuFrDQfFzgODaNk0V/GbTcEuObc/17eE=",1678338023,["tslib"],{"desc":"version plugin for artus cli","license":"MIT"}]
+}

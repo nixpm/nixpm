@@ -1,0 +1,6 @@
+{
+  "fs-merger": ["3.2.1","npm:fs-merger@3.2.1","sha256-S6+aDyJtC7QSYsRlt9zK2NkO+PedUZSOzTDxKeE9OeI=",1619886127,["broccoli-node-api","broccoli-node-info",["fs-extra@8","fs-extra"],["fs-tree-diff@2","fs-tree-diff"],["walk-sync@2","walk-sync"]],{"desc":"Reads files from a real location","license":"MIT"}],
+  "fs-minipass": ["3.0.3","npm:fs-minipass@3.0.3","sha256-Fdumg+73J70wPQBmeVkUo28jSo9SjprjVsJVhYDG5oo=",1692039587,["minipass"],{"desc":"fs read and write streams based on minipass","license":"ISC"}],
+  "fs-mkdirp-stream": ["1.0.0","npm:fs-mkdirp-stream@1.0.0","sha256-14+3RM8ncr5Pg9Nbgkn8yzJp/jvsv4lxI1m4j8RY6Vo=",1494720271,["graceful-fs",["through2@2","through2"]],{"desc":"Ensure directories exist before writing to them.","license":"MIT"}],
+  "fs-monkey": ["1.1.0","npm:fs-monkey@1.1.0","sha256-n5oZOG5rzcsWu3oHVFaYnboZKurrEf2LXZnqvG8Fb28=",1752865352,[],{"desc":"Monkey patches for file system related things.","license":"Unlicense"}]
+}

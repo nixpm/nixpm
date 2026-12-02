@@ -1,0 +1,3 @@
+{
+  "amdefine": ["1.0.1","npm:amdefine@1.0.1","sha256-BGd7waiBPD9+c1uP0axujZVhQ9ySIoTSvBIIBzUV3kA=",1478062851,[],{"desc":"Provide AMD's define() API for declaring modules in the AMD format","license":"BSD-3-Clause OR MIT"}]
+}

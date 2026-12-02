@@ -1,0 +1,5 @@
+{
+  "symbol-observable": ["4.0.0","npm:symbol-observable@4.0.0","sha256-WD6+F5+RXbww9bnbZE9KnMxLWP4ScbkWnC9BjD6VRXc=",1618450059,[],{"desc":"Symbol.observable ponyfill","license":"MIT"}],
+  "symbol-observable@1": ["1.2.0","npm:symbol-observable@1.2.0","sha256-pCr91FlTMiTI6FS2NsbUehW0Osd/uCyzeqFxS9KkXq0=",1516988510,[],{"desc":"Symbol.observable ponyfill","license":"MIT","pkg":"symbol-observable"}],
+  "symbol-tree": ["3.2.4","npm:symbol-tree@3.2.4","sha256-bnfA5/+ZeusXRxzRJhE+M9zgmeRbbaqex638kYPSad4=",1560363021,[],{"desc":"Turn any collection of objects into its own efficient tree or linked list using Symbol","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "q-i": ["2.0.1","npm:q-i@2.0.1","sha256-SwH0txcv1rmBe1A6Ep7+rmoj+k35PK1Ovc2TdsqwGRk=",1513788428,[["ansi-styles@3","ansi-styles"],["is-plain-object@2","is-plain-object"],["stringify-object@3","stringify-object"]],{"desc":"Node.js objects inspector with color highlighting","license":"MIT"}]
+}

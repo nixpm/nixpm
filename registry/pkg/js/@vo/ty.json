@@ -1,0 +1,4 @@
+{
+  "@volar/typescript": ["2.4.31","npm:@volar/typescript@2.4.31","sha256-zAcPHQL7K5G83D97zMOqqDpUH75pXFPSl9tIcEjpO1E=",1793999167,["@volar/language-core","@volar/language-service","path-browserify","vscode-uri"],{"license":"MIT"}],
+  "@volar/typescript@2": ["2.4.30","npm:@volar/typescript@2.4.30","sha256-qTQkouAq6TngB4/PXz9alw8nrorprebZl63cv35VM3c=",1792690918,[["@volar/language-core@2","@volar/language-core"],["@volar/language-service@2","@volar/language-service"],"path-browserify","vscode-uri"],{"license":"MIT","pkg":"@volar/typescript"}]
+}

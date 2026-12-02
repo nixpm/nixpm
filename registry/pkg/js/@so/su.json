@@ -1,0 +1,3 @@
+{
+  "@solana/subscribable": ["8.6.0","npm:@solana/subscribable@8.6.0","sha256-aHmqxj23GVo4hzhCWuzoXcLE/ka3YVmxDFDyiylmO8E=",1793217053,["@solana/errors","@solana/promises"],{"desc":"Helpers for creating subscription-based event emitters","license":"MIT"}]
+}

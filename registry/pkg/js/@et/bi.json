@@ -1,0 +1,3 @@
+{
+  "@ethersproject/bignumber": ["5.8.0","npm:@ethersproject/bignumber@5.8.0","sha256-qD44p6B+Kp+vsCvXSCEXl6diHwYhFQ0OaL/+apMVlnI=",1740607176,["@ethersproject/bytes","@ethersproject/logger","bn.js"],{"desc":"BigNumber library used in ethers.js.","license":"MIT"}]
+}

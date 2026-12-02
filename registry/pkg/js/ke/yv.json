@@ -1,3 +1,5 @@
 {
-  "keyv": ["5.6.0","npm:keyv@5.6.0","sha256-dqN24HWtvLEJDacYL+HXIknPjJjgWbmG+eJ+Cu6cvWs=",1768955966,["@keyv/serialize"]]
+  "keyv": ["5.6.0","npm:keyv@5.6.0","sha256-dqN24HWtvLEJDacYL+HXIknPjJjgWbmG+eJ+Cu6cvWs=",1768955966,["@keyv/serialize"]],
+  "keyv@3": ["3.0.0","npm:keyv@3.0.0","sha256-wMX10T0LV44JFVoF6PnCM412yzwmpoyRfK+dJh/HFGc=",1507037906,[["json-buffer@3","json-buffer"]],{"desc":"Simple key-value storage with support for multiple backends","license":"MIT","pkg":"keyv"}],
+  "keyv@4": ["4.5.4","npm:keyv@4.5.4","sha256-4KndhSBosICbN2D8DD8+SpslfyHngOoyP5PnLQk486U=",1696697634,["json-buffer"],{"desc":"Simple key-value storage with support for multiple backends","license":"MIT","pkg":"keyv"}]
 }

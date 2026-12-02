@@ -1,0 +1,4 @@
+{
+  "@types/ws": ["8.18.2","npm:@types/ws@8.18.2","sha256-KyPV1nfBhjQTH+IiE0Vzn2FBjYT+x2YryOk4TuhkBfw=",1790669265,["@types/node"],{"desc":"TypeScript definitions for ws","license":"MIT"}],
+  "@types/ws@8": ["8.5.3","npm:@types/ws@8.5.3","sha256-pcOtUmwDdOLHq3++W0ZDxWe0FKAbBr3IU8FpTYrs5hI=",1647041515,["@types/node"],{"desc":"TypeScript definitions for ws","license":"MIT","pkg":"@types/ws"}]
+}

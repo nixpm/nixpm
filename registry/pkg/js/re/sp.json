@@ -1,0 +1,6 @@
+{
+  "resp-modifier": ["6.0.2","npm:resp-modifier@6.0.2","sha256-lx1lHD/eX3ArwPIpzKTs+gzCYxelia6GSuz+KE0NRmo=",1467218792,[["debug@2","debug"],["minimatch@3","minimatch"]],{"desc":"Middleware for modifying a HTML response"}],
+  "responselike": ["4.0.2","npm:responselike@4.0.2","sha256-uk91FAYG6eKNLErgQGUs7vAsd6kcJPQF81ACvD3c3eo=",1760084021,[["lowercase-keys@3","lowercase-keys"]],{"desc":"A response-like object for mocking a Node.js HTTP response stream","license":"MIT"}],
+  "responselike@1": ["1.0.2","npm:responselike@1.0.2","sha256-SOKl2F3jun9u0xcgYEc+8rU1r1k2mHRfYKD+Uhaw9Jk=",1502988435,[["lowercase-keys@1","lowercase-keys"]],{"desc":"A response-like object for mocking a Node.js HTTP response stream","license":"MIT","pkg":"responselike"}],
+  "responselike@2": ["2.0.1","npm:responselike@2.0.1","sha256-w8d9lAUzEVmzT70USw0RbSAuxZF8ECJtfXHQsRmnHbc=",1658156809,[["lowercase-keys@2","lowercase-keys"]],{"desc":"A response-like object for mocking a Node.js HTTP response stream","license":"MIT","pkg":"responselike"}]
+}

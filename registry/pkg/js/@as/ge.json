@@ -1,0 +1,3 @@
+{
+  "@asamuzakjp/generational-cache": ["1.0.1","npm:@asamuzakjp/generational-cache@1.0.1","sha256-UGWfIrPQACvB5WTi9zxfba+3WBnJlyzZEi1JqUe9ZNU=",1776201252,[],{"desc":"A generational pseudo-LRU cache with strict maximum size limits.","license":"MIT"}]
+}

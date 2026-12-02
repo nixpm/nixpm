@@ -1,0 +1,3 @@
+{
+  "revalidator": ["0.1.8","npm:revalidator@0.1.8","sha256-G3mXPoRc1YY4Ij2HVIvHyyHGUKYEEm4JWeGMxspqQh4=",1400038992,[],{"desc":"A cross-browser / node.js validator used by resourceful","license":"Apache 2.0"}]
+}

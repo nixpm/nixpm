@@ -1,0 +1,5 @@
+{
+  "@types/pg": ["8.23.1","npm:@types/pg@8.23.1","sha256-qSNWIE1ZOgsOfE1TLNE8PsjzwUVgFQVqmbYbFD6U2BA=",1786997418,["@types/node","pg-protocol",["pg-types@2","pg-types"]],{"desc":"TypeScript definitions for pg","license":"MIT"}],
+  "@types/pg-pool": ["2.0.7","npm:@types/pg-pool@2.0.7","sha256-HcAYkWXl0KbLc2ZQxE+VGtafHXPl/X3jvEZ/VIwW7M4=",1765396939,["@types/pg"],{"desc":"TypeScript definitions for pg-pool","license":"MIT"}],
+  "@types/pg@8": ["8.15.6","npm:@types/pg@8.15.6","sha256-nJYZVd5qHjKqjLr9JnQEXzDld/LdGV2h4caYqnbADkk=",1761607944,["@types/node","pg-protocol",["pg-types@2","pg-types"]],{"desc":"TypeScript definitions for pg","license":"MIT","pkg":"@types/pg"}]
+}

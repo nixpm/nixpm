@@ -1,0 +1,6 @@
+{
+  "webidl-conversions": ["8.0.1","npm:webidl-conversions@8.0.1","sha256-i7dLcqBisDqeTGFiNXeTnBSKzdf7WT4vyOsZuXEMnjE=",1767358605,[],{"desc":"Implements the WebIDL algorithms for converting to and from JavaScript values","license":"BSD-2-Clause"}],
+  "webidl-conversions@2": ["2.0.1","npm:webidl-conversions@2.0.1","sha256-fL7ee9hJ7zHlIJKx1HsNXWFw2WypDnS7hjmVdbTMNfQ=",1447035111,[],{"desc":"Implements the WebIDL algorithms for converting to and from JavaScript values","license":"BSD-2-Clause","pkg":"webidl-conversions"}],
+  "webidl-conversions@3": ["3.0.1","npm:webidl-conversions@3.0.1","sha256-UMeIcOqew3KPWTe2NoYe714P0kLNWNMYG+YEqV5qTVg=",1451887685,[],{"desc":"Implements the WebIDL algorithms for converting to and from JavaScript values","license":"BSD-2-Clause","pkg":"webidl-conversions"}],
+  "webidl-conversions@7": ["7.0.0","npm:webidl-conversions@7.0.0","sha256-GD0Sli2FgnGuwbJrALGXal1IRwUhcZstqJ1bek+kXSU=",1631408586,[],{"desc":"Implements the WebIDL algorithms for converting to and from JavaScript values","license":"BSD-2-Clause","pkg":"webidl-conversions"}]
+}

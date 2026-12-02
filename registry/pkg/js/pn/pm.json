@@ -1,0 +1,4 @@
+{
+  "pnpm": ["12.24.0","npm:pnpm@12.24.0","sha256-GraInBZSzhH9zaLzdxFX4bXoFj+jvjrpRh7JXXEkevs=",1795704183,[],{"bin":{"pn":"pn","pnpm":"pnpm","pnpx":"pnpx","pnx":"pnx"},"desc":"Fast, disk space efficient package manager","license":"MIT"}],
+  "pnpm-workspace-yaml": ["1.9.1","npm:pnpm-workspace-yaml@1.9.1","sha256-f9VYXPI9bOKDDQUBs4syoND5Ei70t+eiEtzrlVwSczU=",1788312703,["yaml"],{"desc":"Utilities for managing pnpm-workspace.yaml","license":"MIT"}]
+}

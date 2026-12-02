@@ -1,0 +1,5 @@
+{
+  "@shikijs/themes": ["4.6.0","npm:@shikijs/themes@4.6.0","sha256-JCV4huwca1xjt38iC4scxRj72VWU1d72vcNt8GfYZWI=",1793594030,["@shikijs/types"],{"desc":"TextMate themes for Shiki in ESM","license":"MIT"}],
+  "@shikijs/themes@2": ["2.5.0","npm:@shikijs/themes@2.5.0","sha256-oKaQ2kQjCw7s888aivN8JiAycDDzOI5RCyCn7FOmd/o=",1739869804,[["@shikijs/types@2","@shikijs/types"]],{"desc":"TextMate themes for Shiki in ESM","license":"MIT","pkg":"@shikijs/themes"}],
+  "@shikijs/themes@3": ["3.23.0","npm:@shikijs/themes@3.23.0","sha256-+dwmHkvcSxzuqfLP7jg4GtTT8m/Erm7Mejhk1iFRfIg=",1771998070,[["@shikijs/types@3","@shikijs/types"]],{"desc":"TextMate themes for Shiki in ESM","license":"MIT","pkg":"@shikijs/themes"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@sigstore/verify": ["4.1.4","npm:@sigstore/verify@4.1.4","sha256-+c5c0rgfpGpOLGVj4QsW8p4J+n3jMzT8mJ51dvtqVng=",1795559276,["@sigstore/bundle","@sigstore/core","@sigstore/protobuf-specs"],{"desc":"Verification of Sigstore signatures","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@achrinza/node-ipc": ["9.2.10","npm:@achrinza/node-ipc@9.2.10","sha256-mhUE8WsSwsWhKCUlFfcXWyxUtLPXB6yZNb5lKBKVm+g=",1766320487,["@node-ipc/js-queue","event-pubsub","js-message"],{"desc":"A nodejs module for local and remote Inter Process Communication (IPC), Neural Networking, and able to facilitate machine learning.","license":"MIT"}]
+}

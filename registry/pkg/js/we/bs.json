@@ -1,0 +1,4 @@
+{
+  "websocket-driver": ["0.8.1","npm:websocket-driver@0.8.1","sha256-UV26FEhPb86lepDhBYDiYu+ElmUVAp1QkbcH/EudcIk=",1795714142,["http-parser-js","safe-buffer","websocket-extensions"],{"desc":"WebSocket protocol handler with pluggable I/O","license":"Apache-2.0"}],
+  "websocket-extensions": ["0.3.0","npm:websocket-extensions@0.3.0","sha256-e1MZtyM3rS6/8jj0SOShAQeHALfPMgtyOJTjRVQoaig=",1795643387,[],{"desc":"Generic extension manager for WebSocket connections","license":"Apache-2.0"}]
+}

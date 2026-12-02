@@ -1,0 +1,3 @@
+{
+  "@eggjs/lifecycle": ["4.1.0","npm:@eggjs/lifecycle@4.1.0","sha256-6HGOPQG07xFLS5nwd2aIHYFQBct+cDbdiWB9fjvk1kg=",1791361339,["@eggjs/core-decorator","@eggjs/tegg-types"],{"desc":"tegg lifecycle definition and decorators","license":"MIT"}]
+}

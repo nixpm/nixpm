@@ -1,0 +1,4 @@
+{
+  "title-case": ["3.0.3","npm:title-case@3.0.3","sha256-rhBIS9JBhJdjhVJQb43kXDbiif0w5Q5aXP3h/Ry1CKY=",1606869107,["tslib"],{"desc":"Transform a string into title case following English rules","license":"MIT"}],
+  "title-case@2": ["2.1.1","npm:title-case@2.1.1","sha256-tfIOAgAIoPoJxMVSM1sghYAG97vltZthJeXJO9zqVXo=",1489799378,[["no-case@2","no-case"],["upper-case@1","upper-case"]],{"desc":"Title case a string","license":"MIT","pkg":"title-case"}]
+}

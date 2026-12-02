@@ -1,0 +1,3 @@
+{
+  "subarg": ["1.0.0","npm:subarg@1.0.0","sha256-Kpxjr5lD2zK9/DUv80JArnhMrcyA/lpVOvfrBwpGDmo=",1412357754,["minimist"],{"desc":"parse arguments with recursive contexts","license":"MIT"}]
+}

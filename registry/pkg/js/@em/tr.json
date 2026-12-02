@@ -1,0 +1,3 @@
+{
+  "@ember-data/tracking": ["5.9.1","npm:@ember-data/tracking@5.9.1","sha256-nGM4wyT7lu2EQ8qyckBttXeC5RivQqP7CSjT0SMFC9U=",1788592891,["@embroider/macros","@warp-drive/core"],{"desc":"DEPRECATED - Use @warp-drive/ember","license":"MIT"}]
+}

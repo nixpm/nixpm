@@ -1,0 +1,4 @@
+{
+  "mysql": ["2.18.1","npm:mysql@2.18.1","sha256-x+Kh0YL+bsI83tuOxapywDgxcGicrPoA4qRHyBUAd6w=",1579802958,[["bignumber.js@9","bignumber.js"],["readable-stream@2","readable-stream"],["safe-buffer@5","safe-buffer"],"sqlstring"],{"desc":"A node.js driver for mysql. It is written in JavaScript, does not require compiling, and is 100% MIT licensed.","license":"MIT"}],
+  "mysql2": ["3.24.6","npm:mysql2@3.24.6","sha256-uUOq4A4mKwIX8TwFmaBLBHEjqhMWuguaLQMTNO5qRN4=",1791902019,["aws-ssl-profiles","generate-function","iconv-lite","long","lru.min","named-placeholders","sql-escaper"],{"desc":"fast mysql driver. Implements core protocol, prepared statements, ssl and compression in native JS","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@tybys/wasm-util": ["0.10.5","npm:@tybys/wasm-util@0.10.5","sha256-8STdWlzVpPaIasxWaW+Y8+9s94FIdnEwXSEi1lArQ/A=",1794814452,["tslib"],{"desc":"WASI polyfill for browser and some wasm util","license":"MIT"}],
+  "@types/warning": ["3.0.4","npm:@types/warning@3.0.4","sha256-1pksi7reWUex7ZLMjod/evP2yL2lX7O8C5qtXVMkf8k=",1773702469,[],{"desc":"TypeScript definitions for warning","license":"MIT"}]
+}

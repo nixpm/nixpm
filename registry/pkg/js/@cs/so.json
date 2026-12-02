@@ -1,0 +1,3 @@
+{
+  "@cspotcode/source-map-support": ["0.8.1","npm:@cspotcode/source-map-support@0.8.1","sha256-yrR9Ec94pzf1kOGVe1kNTRzFkeAIqbgVHTVW4v2jSX0=",1651497878,[["@jridgewell/trace-mapping@0.3","@jridgewell/trace-mapping"]],{"desc":"Fixes stack traces for files with source maps","license":"MIT"}]
+}

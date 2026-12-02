@@ -1,3 +1,4 @@
 {
-  "@eslint/object-schema": ["3.0.5","npm:@eslint/object-schema@3.0.5","sha256-mAiIEnb+Foe8CPo20VH0jqUnoFW+2R8X9AX8RbZjH5Q=",1775640154]
+  "@eslint/object-schema": ["3.0.5","npm:@eslint/object-schema@3.0.5","sha256-mAiIEnb+Foe8CPo20VH0jqUnoFW+2R8X9AX8RbZjH5Q=",1775640154],
+  "@eslint/object-schema@2": ["2.1.7","npm:@eslint/object-schema@2.1.7","sha256-nEZ2hWMCScqja4NgDTuvR5PoiWV8D5D34BBa9imOsKs=",1760723892,[],{"desc":"An object schema merger/validator","license":"Apache-2.0","pkg":"@eslint/object-schema"}]
 }

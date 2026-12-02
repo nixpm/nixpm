@@ -1,0 +1,4 @@
+{
+  "@simple-git/args-pathspec": ["1.0.4","npm:@simple-git/args-pathspec@1.0.4","sha256-A5CcajnuVMZVVAHGTFaqbSnujSM8XQ2tilw3hpTzFBQ=",1790332445,[],{"license":"MIT"}],
+  "@simple-git/argv-parser": ["3.0.0","npm:@simple-git/argv-parser@3.0.0","sha256-uwo1bHmrMiMIx/kt+ATBkoC4aRWihjtLhLj+UUOHWsc=",1794853511,["@simple-git/args-pathspec"],{"license":"MIT"}]
+}

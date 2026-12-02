@@ -1,0 +1,4 @@
+{
+  "youch": ["4.1.1","npm:youch@4.1.1","sha256-nyoMh5tkCi//rFn5GQbylvsLqD3SFLgmGi0nH3KnJOg=",1774681913,["@poppinss/colors","@poppinss/dumper","@speed-highlight/core","cookie-es","youch-core"],{"desc":"Pretty print JavaScript errors on the Web and the Terminal","license":"MIT"}],
+  "youch-core": ["0.3.3","npm:youch-core@0.3.3","sha256-tpPcrAm1ejesN+e7aQTdMuVU1md84IFdsPlgifJz0Go=",1751624394,["@poppinss/exception",["error-stack-parser-es@1","error-stack-parser-es"]],{"desc":"Error parser to parse an error instance into a collection of frames","license":"MIT"}]
+}

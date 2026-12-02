@@ -1,0 +1,4 @@
+{
+  "@shikijs/core": ["4.6.0","npm:@shikijs/core@4.6.0","sha256-fS8AtZoy9E/gS7cVvjKodEwBkt8i/mSPRjj/duoA6l8=",1793594136,["@shikijs/primitive","@shikijs/types","@shikijs/vscode-textmate","@types/hast","hast-util-to-html"],{"desc":"Core of Shiki","license":"MIT"}],
+  "@shikijs/core@2": ["2.5.0","npm:@shikijs/core@2.5.0","sha256-tMVpEpkwoR8D953dzrxaKb6SjItGYB51xgeng/dK56s=",1739869812,[["@shikijs/engine-javascript@2","@shikijs/engine-javascript"],["@shikijs/engine-oniguruma@2","@shikijs/engine-oniguruma"],["@shikijs/types@2","@shikijs/types"],"@shikijs/vscode-textmate","@types/hast","hast-util-to-html"],{"desc":"Core of Shiki","license":"MIT","pkg":"@shikijs/core"}]
+}

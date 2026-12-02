@@ -1,0 +1,3 @@
+{
+  "pngquant-bin": ["6.0.1","npm:pngquant-bin@6.0.1","sha256-l0wl+PYWnr/2G28njSv562Xod5whLHTweeZE0etSWHA=",1634218897,["bin-build","bin-wrapper",["execa@4","execa"]],{"bin":{"pngquant":"cli.js"},"desc":"`pngquant` wrapper that makes it seamlessly available as a local dependency","license":"GPL-3.0+"}]
+}

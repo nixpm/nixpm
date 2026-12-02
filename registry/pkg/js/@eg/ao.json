@@ -1,0 +1,5 @@
+{
+  "@eggjs/aop-decorator": ["4.1.0","npm:@eggjs/aop-decorator@4.1.0","sha256-QcNM5bK6ZstMohH8BI9Raw/fQt5L1iNbhd3eHGSRXiw=",1791361385,["@eggjs/core-decorator","@eggjs/tegg-common-util","@eggjs/tegg-types"],{"desc":"tegg aop decorator","license":"MIT"}],
+  "@eggjs/aop-plugin": ["4.1.0","npm:@eggjs/aop-plugin@4.1.0","sha256-A+muC9lFO6OANxDRdifYSdvY1V2mcDkDhgGwDWN4WBY=",1791361608,["@eggjs/aop-decorator","@eggjs/aop-runtime","@eggjs/core-decorator","@eggjs/lifecycle","@eggjs/metadata","@eggjs/module-common","@eggjs/tegg-runtime"],{"desc":"tegg aop plugin"}],
+  "@eggjs/aop-runtime": ["4.1.0","npm:@eggjs/aop-runtime@4.1.0","sha256-GPGnrv5bBLssPD2uriko7HlvaFZgXzU6AbDshSiht7U=",1791361355,["@eggjs/aop-decorator","@eggjs/core-decorator","@eggjs/lifecycle","@eggjs/metadata","@eggjs/tegg-common-util","@eggjs/tegg-runtime","@eggjs/tegg-types","koa-compose"],{"desc":"tegg aop runtime","license":"MIT"}]
+}

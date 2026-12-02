@@ -1,0 +1,4 @@
+{
+  "tweetnacl": ["1.0.3","npm:tweetnacl@1.0.3","sha256-6/GZEseS2C21pAvNOmJ5wBokji7Yd8bAuHnxPrYJAiU=",1581364145,[],{"desc":"Port of TweetNaCl cryptographic library to JavaScript","license":"Unlicense"}],
+  "tweetnacl@0.14": ["0.14.5","npm:tweetnacl@0.14.5","sha256-MCEPWBBw8I2D8KT4ztVQX2uq2LRsnNT/ENRZypBlTPc=",1481627516,[],{"desc":"Port of TweetNaCl cryptographic library to JavaScript","license":"Unlicense","pkg":"tweetnacl"}]
+}

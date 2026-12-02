@@ -1,0 +1,4 @@
+{
+  "@xmldom/xmldom": ["0.9.12","npm:@xmldom/xmldom@0.9.12","sha256-TbR9tp00iHsnpl0V28jBHJ59L+TF7+b++XXzyNdx158=",1787351562,[],{"desc":"A pure JavaScript W3C standard-based (XML DOM Level 2 Core) DOMParser and XMLSerializer module.","license":"MIT"}],
+  "@xmldom/xmldom@0.8": ["0.8.15","npm:@xmldom/xmldom@0.8.15","sha256-WLvj9/kylfC6kfVy7qtp7H1gTVUCgyPJ/LIeNAc8S9Y=",1787350829,[],{"desc":"A pure JavaScript W3C standard-based (XML DOM Level 2 Core) DOMParser and XMLSerializer module.","license":"MIT","pkg":"@xmldom/xmldom"}]
+}

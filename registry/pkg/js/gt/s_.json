@@ -1,0 +1,3 @@
+{
+  "gts": ["7.0.0","npm:gts@7.0.0","sha256-H+r2XiyMxtJytg0yzyDTeHsAIKVN+B3Nu0jgHavuzGE=",1765820665,[["@eslint/js@9","@eslint/js"],"@typescript-eslint/eslint-plugin","@typescript-eslint/parser",["chalk@4","chalk"],"eslint-config-prettier",["eslint-plugin-n@17","eslint-plugin-n"],"eslint-plugin-prettier",["eslint@9","eslint"],["execa@5","execa"],["inquirer@7","inquirer"],"json5",["meow@9","meow"],"ncp","prettier","typescript-eslint",["write-file-atomic@6","write-file-atomic"]],{"bin":{"gts":"build/src/cli.js"},"desc":"Google TypeScript Style","license":"Apache-2.0"}]
+}

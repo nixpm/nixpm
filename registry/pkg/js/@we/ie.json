@@ -1,0 +1,3 @@
+{
+  "@webassemblyjs/ieee754": ["1.13.2","npm:@webassemblyjs/ieee754@1.13.2","sha256-JP/MrIY5dmG67G/iQd4+tZfs7VR+Wg/3t2Nt2bJ5wXo=",1730929429,["@xtuc/ieee754"],{"desc":"IEEE754 decoder and encoder","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "bson": ["7.3.4","npm:bson@7.3.4","sha256-sbdqY7AkKRfLHwaMfn2Gu+GsiXjYQLeVaGIlOijJosM=",1793905857,[],{"desc":"A bson parser for node.js and the browser","license":"Apache-2.0"}]
+}

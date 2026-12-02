@@ -1,0 +1,3 @@
+{
+  "@docsearch/react": ["3.8.2","npm:@docsearch/react@3.8.2","sha256-eN9c1tqEfYZNKYR8IYop7bmrp9GubIjH46UM3Mt0PWA=",1734449676,["@algolia/autocomplete-core","@algolia/autocomplete-preset-algolia","@docsearch/css","algoliasearch"],{"desc":"React package for DocSearch, the best search experience for docs.","license":"MIT"}]
+}

@@ -1,0 +1,9 @@
+{
+  "@vue/devtools-api": ["8.2.1","npm:@vue/devtools-api@8.2.1","sha256-vXeAYLyXDrbsDWjy6vqNv9u3eOb2omNIidK8XtP4x0U=",1784965605,["@vue/devtools-kit"],{"license":"MIT"}],
+  "@vue/devtools-api@6": ["6.6.4","npm:@vue/devtools-api@6.6.4","sha256-kS+qqdwjed6DNK8qTBjOl873PkyCT5V+KuCBn+fQRT8=",1725885663,[],{"desc":"Interact with the Vue devtools from the page","license":"MIT","pkg":"@vue/devtools-api"}],
+  "@vue/devtools-api@7": ["7.7.10","npm:@vue/devtools-api@7.7.10","sha256-wrTAquQYufA7d3pKpiRAhMT6p63Q1JTkwdGEX1uoyQY=",1782392336,[["@vue/devtools-kit@7","@vue/devtools-kit"]],{"license":"MIT","pkg":"@vue/devtools-api"}],
+  "@vue/devtools-kit": ["8.2.1","npm:@vue/devtools-kit@8.2.1","sha256-kCuOKv9r8Q88JB9K7CAD6zQxUhp2ux9DfBY8IbfqixA=",1784965584,["@vue/devtools-shared","birpc",["hookable@5","hookable"],"perfect-debounce"],{"license":"MIT"}],
+  "@vue/devtools-kit@7": ["7.7.10","npm:@vue/devtools-kit@7.7.10","sha256-QthR97H5BirTi6n6o4N9gZKsRskRcD2qofaZ0Wg4dV0=",1782392324,[["@vue/devtools-shared@7","@vue/devtools-shared"],"birpc",["hookable@5","hookable"],"mitt",["perfect-debounce@1","perfect-debounce"],"speakingurl","superjson"],{"license":"MIT","pkg":"@vue/devtools-kit"}],
+  "@vue/devtools-shared": ["8.2.1","npm:@vue/devtools-shared@8.2.1","sha256-h6perhX/ci9JSMTC/8LNTld9g/mHpKnPmZL7vvXOOts=",1784965577,[],{"license":"MIT"}],
+  "@vue/devtools-shared@7": ["7.7.10","npm:@vue/devtools-shared@7.7.10","sha256-/lpmwZXlOBvAo5DK00Ae/sp5Ted8iMU4EsFPTKXq1kg=",1782392319,["rfdc"],{"license":"MIT","pkg":"@vue/devtools-shared"}]
+}

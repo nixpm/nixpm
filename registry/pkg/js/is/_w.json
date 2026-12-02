@@ -1,0 +1,14 @@
+{
+  "is-wayland": ["0.1.0","npm:is-wayland@0.1.0","sha256-P2/vLmVOBAAPkouxmS6z5zFncPqNSpKneSjzv24jpO0=",1758654457,[],{"desc":"Check if the current Linux session is using Wayland","license":"MIT"}],
+  "is-weakmap": ["2.0.2","npm:is-weakmap@2.0.2","sha256-CZrtkC+OWURnVapqqqv0PMrSnw+vM35/Cd9NBaXHHis=",1709929112,[],{"desc":"Is this value a JS WeakMap? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-weakref": ["1.1.1","npm:is-weakref@1.1.1","sha256-OsRa7vNMPD0ywzaoOsGHH1d2hOXGt3sLatD0bXMff7E=",1738625866,["call-bound"],{"desc":"Is this value a JS WeakRef? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-weakset": ["2.0.4","npm:is-weakset@2.0.4","sha256-SfejXlraj0KGBMJQ7oW9vDTa3D0ZdnvKqKOWcDDoKuM=",1734413863,["call-bound","get-intrinsic"],{"desc":"Is this value a JS WeakSet? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-what": ["5.5.7","npm:is-what@5.5.7","sha256-wy8d7qK0JbnGXWrH9YtU+EF4IuPULTSuwWCnD3qKdBI=",1790792781,[],{"desc":"JS type check (TypeScript supported) functions like `isPlainObject() isArray()` etc. A simple & small integration.","license":"MIT"}],
+  "is-what@4": ["4.1.16","npm:is-what@4.1.16","sha256-KOnSZQ2iLnX7iECDYqYfG5qZ8ile/Rsp62DYwZijIlY=",1698296214,[],{"desc":"JS type check (TypeScript supported) functions like `isPlainObject() isArray()` etc. A simple & small integration.","license":"MIT","pkg":"is-what"}],
+  "is-whitespace": ["0.3.0","npm:is-whitespace@0.3.0","sha256-IgH5lyY4XfjyvnP8g2WaURZ5paUTyoy51yz8z9WH9eA=",1427823775,[],{"desc":"Returns true if the value passed is all whitespace."}],
+  "is-windows": ["1.0.2","npm:is-windows@1.0.2","sha256-EDbnSF8ISsPa0Z5RjjkM04ykTNdIvwPry+01gPe4ZP0=",1518593803,[],{"desc":"Returns true if the platform is windows. UMD module, works with node.js, commonjs, browser, AMD, electron, etc.","license":"MIT"}],
+  "is-windows@0.2": ["0.2.0","npm:is-windows@0.2.0","sha256-+/dQp/sqUMVSvzfqSvXFicwfnUVgrZg+XRjtUaojQ84=",1465117631,[],{"desc":"Returns true if the platform is windwows.","license":"MIT","pkg":"is-windows"}],
+  "is-wsl": ["3.1.1","npm:is-wsl@3.1.1","sha256-6/qVmoNO1eKNhO01tqpMId+8PJ4krsOh8BsBdK3pDB8=",1771145104,["is-inside-container"],{"desc":"Check if the process is running inside Windows Subsystem for Linux (Bash on Windows)","license":"MIT"}],
+  "is-wsl@1": ["1.1.0","npm:is-wsl@1.1.0","sha256-l5M3/VzvP2LfprVAKmmh1iSz7aplRreZLI5S3cBFLSQ=",1492407587,[],{"desc":"Check if the process is running inside Windows Subsystem for Linux (Bash on Windows)","license":"MIT","pkg":"is-wsl"}],
+  "is-wsl@2": ["2.2.0","npm:is-wsl@2.2.0","sha256-yRcLQTaMu6gAhtlr8muchJnaa6WFh4Lkl/LV6NxY4Dc=",1588492633,[["is-docker@2","is-docker"]],{"desc":"Check if the process is running inside Windows Subsystem for Linux (Bash on Windows)","license":"MIT","pkg":"is-wsl"}]
+}

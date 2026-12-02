@@ -1,0 +1,3 @@
+{
+  "one-time": ["1.0.0","npm:one-time@1.0.0","sha256-umNQ02fQDn/UOPV+nqjsWtUaBUNOf7gjaJxhbJlpqlQ=",1557098998,["fn.name"],{"desc":"Run the supplied function exactly one time (once)","license":"MIT"}]
+}

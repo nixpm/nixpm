@@ -1,0 +1,3 @@
+{
+  "homedir-polyfill": ["1.0.3","npm:homedir-polyfill@1.0.3","sha256-WOZ84cGUdrly+yokQl3N2k8nk6LiT40frikByipvW5c=",1550774527,["parse-passwd"],{"desc":"Node.js os.homedir polyfill for older versions of node.js.","license":"MIT"}]
+}

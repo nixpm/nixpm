@@ -1,0 +1,7 @@
+{
+  "connect": ["3.7.0","npm:connect@3.7.0","sha256-x45HxeV7LY3w7Ktmgirhhprx0PK8vA0ssDvGpnYeYfI=",1558141125,[["debug@2","debug"],["finalhandler@1","finalhandler"],"parseurl","utils-merge"],{"desc":"High performance middleware framework","license":"MIT"}],
+  "connect-history-api-fallback": ["2.0.0","npm:connect-history-api-fallback@2.0.0","sha256-NQvodWPtCYg2gh3k0v3QiuYhMf450ZY5/PwdMGBGrms=",1656312786,[],{"desc":"Provides a fallback for non-existing directories so that the HTML 5 history API can be used.","license":"MIT"}],
+  "connect-history-api-fallback@1": ["1.6.0","npm:connect-history-api-fallback@1.6.0","sha256-jvlGbSYfZ4ivpbLU7NlyWXX7pOfLcWTtEEoRCBnYvak=",1546936380,[],{"desc":"Provides a fallback for non-existing directories so that the HTML 5 history API can be used.","license":"MIT","pkg":"connect-history-api-fallback"}],
+  "connect-livereload": ["0.6.1","npm:connect-livereload@0.6.1","sha256-JLAI+94634827BlDOaMdvljlWQKpJoelEkRK2ktMqp4=",1545313378,[],{"desc":"connect middleware for adding the livereload script to the response","license":"MIT"}],
+  "connect@3": ["3.6.6","npm:connect@3.6.6","sha256-81n1q9tz2FoYcniLgt6Lqz0Z/f3MTuGrpXImQ51wQZ4=",1518673055,[["debug@2","debug"],["finalhandler@1","finalhandler"],"parseurl","utils-merge"],{"desc":"High performance middleware framework","license":"MIT","pkg":"connect"}]
+}

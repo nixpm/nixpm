@@ -1,0 +1,3 @@
+{
+  "bourne": ["1.3.3","npm:bourne@1.3.3","sha256-lil8+ns9doZ30VVgHbZGzHpa8waZtlEijT37TXaiAOQ=",1704114190,[],{"desc":"JSON parse with prototype poisoning protection","license":"SEE LICENSE IN LICENSE.md"}]
+}

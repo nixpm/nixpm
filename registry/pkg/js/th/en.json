@@ -1,0 +1,5 @@
+{
+  "thenby": ["1.4.1","npm:thenby@1.4.1","sha256-CNy3kt3vZwpWHX8hi+fbNGtqHJ/Gx0X7gLSyWYkiIas=",1776711992,[],{"desc":"Micro library for sorting arrays using the firstBy().thenBy().thenBy() syntax","license":"Apache-2.0"}],
+  "thenify": ["3.3.1","npm:thenify@3.3.1","sha256-d2NfLIezl4DKTUh/9oxpLlyHJomcXfReg0HBB+I3kVU=",1592415057,["any-promise"],{"desc":"Promisify a callback-based function","license":"MIT"}],
+  "thenify-all": ["1.6.0","npm:thenify-all@1.6.0","sha256-OVYy6Nm65TUSu0KN4CL7dX3S9pEytln0fY1IPlQJtpk=",1420910664,["thenify"],{"desc":"Promisifies all the selected functions in an object","license":"MIT"}]
+}

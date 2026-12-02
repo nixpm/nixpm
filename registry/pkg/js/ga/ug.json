@@ -1,0 +1,4 @@
+{
+  "gauge": ["5.0.2","npm:gauge@5.0.2","sha256-CC2EGWUvNrrLgkL12NKh9q4FAaGns3/dcvg1GqmjwFA=",1714785038,["aproba","color-support","console-control-strings","has-unicode","signal-exit",["string-width@4","string-width"],["strip-ansi@6","strip-ansi"],"wide-align"],{"desc":"A terminal based horizontal gauge","license":"ISC"}],
+  "gauge@3": ["3.0.2","npm:gauge@3.0.2","sha256-9ZlNOr/is0TIWUiS9K12r07U0bVbjoNYkG8EMAjVAYY=",1639420962,["aproba","color-support","console-control-strings","has-unicode","object-assign",["signal-exit@3","signal-exit"],["string-width@4","string-width"],["strip-ansi@6","strip-ansi"],"wide-align"],{"desc":"A terminal based horizontal guage","license":"ISC","pkg":"gauge"}]
+}

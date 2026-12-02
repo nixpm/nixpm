@@ -1,0 +1,4 @@
+{
+  "@rc-component/segmented": ["1.4.0","npm:@rc-component/segmented@1.4.0","sha256-aHVEl5sTWJ2Ly7etHZSV+C2lNioopsY12gSw/oPENgg=",1787035922,["@babel/runtime","@rc-component/motion","@rc-component/util","clsx"],{"desc":"React segmented controls used in ant.design","license":"MIT"}],
+  "@rc-component/select": ["1.12.1","npm:@rc-component/select@1.12.1","sha256-5nLsa18oDDJEK6Ckcw5SofwE26nsrbpp4h2+B4Rh2zs=",1795508705,["@rc-component/overflow","@rc-component/trigger","@rc-component/util","@rc-component/virtual-list","clsx"],{"desc":"React Select","license":"MIT"}]
+}

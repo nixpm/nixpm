@@ -1,0 +1,3 @@
+{
+  "@expo/spawn-async": ["1.8.0","npm:@expo/spawn-async@1.8.0","sha256-DCriL4cKBuFLTurFvxWJnuwmB4lv5MvYRFxqGKu7TsQ=",1779209154,["cross-spawn"],{"desc":"A Promise-based interface into processes created by child_process.spawn","license":"MIT"}]
+}

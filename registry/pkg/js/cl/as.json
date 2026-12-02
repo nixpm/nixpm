@@ -1,3 +1,8 @@
 {
+  "class-transformer": ["0.5.1","npm:class-transformer@0.5.1","sha256-zZBzn/Xrsm8EgDmNb+5FeVQaZ3vhlUAuDVXJFIvaptw=",1637607849,[],{"desc":"Proper decorator-based transformation / serialization / deserialization of plain javascript objects to class constructors","license":"MIT"}],
+  "class-utils": ["0.3.6","npm:class-utils@0.3.6","sha256-qsg7KNbM4tu2al9SoFttUj06lAQ6pTJlhEz4mVXMoUI=",1515682163,["arr-union",["define-property@0.2","define-property"],"isobject","static-extend"],{"desc":"Utils for working with JavaScript classes and prototype methods.","license":"MIT"}],
+  "class-validator": ["0.15.1","npm:class-validator@0.15.1","sha256-ejcxJB7yrQDcfYIdTnfzwhOKoaxsTFgg7zFz0HwVfI8=",1772102815,["@types/validator","libphonenumber-js","validator"],{"desc":"Decorator-based property validation for classes.","license":"MIT"}],
+  "class-variance-authority": ["0.7.1","npm:class-variance-authority@0.7.1","sha256-tnRHCf3KT4ZZrRkB4cIh2zkguhhKRjbx4os+t9eBanE=",1732609234,["clsx"],{"desc":"Class Variance Authority 🧬","license":"Apache-2.0"}],
+  "classcat": ["5.0.5","npm:classcat@5.0.5","sha256-FrknuggA/0UHYHUBEPnsVGze5qhZTzhEQOpM+Nc4yuU=",1712089075,[],{"desc":"Build a class attribute string quickly.","license":"MIT"}],
   "classnames": ["2.5.1","npm:classnames@2.5.1","sha256-D3r/TRYkePZDhm9BahrgKo+yvLyS7T5Nz0rVZP3ZQ38=",1703865316,[],{"desc":"A simple utility for conditionally joining classNames together","license":"MIT"}]
 }

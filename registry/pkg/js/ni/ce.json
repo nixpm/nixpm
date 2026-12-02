@@ -1,0 +1,3 @@
+{
+  "nice-try": ["1.0.5","npm:nice-try@1.0.5","sha256-ehIIY7sON7g9oA3R5y9u4gYe1Yc2j1iWu2zGUX52Scw=",1535223789,[],{"desc":"Tries to execute a function and discards any error that occurs","license":"MIT"}]
+}

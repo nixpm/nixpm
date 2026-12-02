@@ -1,0 +1,7 @@
+{
+  "env-ci": ["11.2.0","npm:env-ci@11.2.0","sha256-JQDyCBddkImW7CuQsPozD4mcqn20/8hGdWyjD3nPAJU=",1756740806,[["execa@8","execa"],"java-properties"],{"desc":"Get environment variables exposed by CI services","license":"MIT"}],
+  "env-editor": ["1.3.0","npm:env-editor@1.3.0","sha256-9NRqyMUpQkPm0yRQfKq1AYVgK06cJgnmX/Da08DcweY=",1757529819,[],{"desc":"Get metadata on the default editor or a specific editor","license":"MIT"}],
+  "env-paths": ["2.2.1","npm:env-paths@2.2.1","sha256-LOuBHhPrx99UQ18s8lcCzuRIhrqKysps3RqSN3AWiDY=",1615206666,[],{"desc":"Get paths for storing things like data, config, cache, etc","license":"MIT"}],
+  "env-paths@3": ["3.0.0","npm:env-paths@3.0.0","sha256-hvJ9pCy/Z0E0sDHdcHsWNrZq+8nV7SvbOqzuJUsuJ1Q=",1630095370,[],{"desc":"Get paths for storing things like data, config, cache, etc","license":"MIT","pkg":"env-paths"}],
+  "env-paths@4": ["4.0.0","npm:env-paths@4.0.0","sha256-vt3VVuZsimO1JmOu0RlCelZAlwvpIK86Nfu1Y+tHmKo=",1769264947,["is-safe-filename"],{"desc":"Get paths for storing things like data, config, cache, etc","license":"MIT","pkg":"env-paths"}]
+}

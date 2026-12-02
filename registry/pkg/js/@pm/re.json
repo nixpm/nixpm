@@ -1,0 +1,3 @@
+{
+  "@pmmmwh/react-refresh-webpack-plugin": ["0.5.17","npm:@pmmmwh/react-refresh-webpack-plugin@0.5.17","sha256-6poFYLx0Ykcay7K7pRwCPdJHpE7aih5ggPOAzlRvX3Y=",1750892227,["ansi-html","core-js-pure",["error-stack-parser@2","error-stack-parser"],"html-entities",["loader-utils@2","loader-utils"],"schema-utils",["source-map@0.7","source-map"]],{"desc":"An **EXPERIMENTAL** Webpack plugin to enable \"Fast Refresh\" (also previously known as _Hot Reloading_) for React components.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "fancy-log": ["1.3.3","npm:fancy-log@1.3.3","sha256-LmWwoqRsmDcgn0JxbnrHfwNBj6xJ8ZMMIKByrAtI6cI=",1543535708,["ansi-gray","color-support","parse-node-version","time-stamp"],{"desc":"Log things, prefixed with a timestamp.","license":"MIT"}],
+  "fancy-log@2": ["2.0.0","npm:fancy-log@2.0.0","sha256-+sLMxRMwNJA43lTnwfNvUz6q8K0qZfrQpXy/QdEeCwQ=",1641582584,["color-support"],{"desc":"Log things, prefixed with a timestamp.","license":"MIT","pkg":"fancy-log"}]
+}

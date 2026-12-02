@@ -1,0 +1,3 @@
+{
+  "@types/mkdirp": ["2.0.0","npm:@types/mkdirp@2.0.0","sha256-qbktJp1cUEBhMQ+1uaC4GZiX7P/s+4hcLzAUNO5YpV8=",1676322182,["mkdirp"],{"desc":"Stub TypeScript definitions entry for mkdirp, which provides its own types definitions","license":"MIT"}]
+}

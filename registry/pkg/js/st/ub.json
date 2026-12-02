@@ -1,0 +1,5 @@
+{
+  "stubborn-fs": ["2.0.0","npm:stubborn-fs@2.0.0","sha256-THqg3ObFovX9NTeqyguoOSMKy4+WYzSmoMAm1RJwyRM=",1761509635,["stubborn-utils"],{"desc":"Stubborn versions of Node's fs functions that try really hard to do their job.","license":"MIT"}],
+  "stubborn-utils": ["1.0.2","npm:stubborn-utils@1.0.2","sha256-yfVdYD2ef87Dcgrv8WvdDbo1W024TuTQC7K0AeZX4n4=",1762003630,[],{"desc":"A small collection of utilities for making functions somewhat resilient against errors.","license":"MIT"}],
+  "stubs": ["3.0.0","npm:stubs@3.0.0","sha256-oC4PC441WxCt7Q4ldXK5Y8d3z0K5fPN0OqQPdFQQgKg=",1484320349,[],{"desc":"Easy method stubber.","license":"MIT"}]
+}

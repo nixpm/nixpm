@@ -1,0 +1,3 @@
+{
+  "@rushstack/ts-command-line": ["4.21.0","npm:@rushstack/ts-command-line@4.21.0","sha256-cDg0ChNO3vtdCu/0Fq76SS3L/RwGK4qnI2+oCtguI84=",1715872462,["@rushstack/terminal",["@types/argparse@1","@types/argparse"],["argparse@1","argparse"],["string-argv@0.3","string-argv"]],{"desc":"An object-oriented command-line parser for TypeScript","license":"MIT"}]
+}

@@ -1,0 +1,7 @@
+{
+  "is-text-path": ["1.0.1","npm:is-text-path@1.0.1","sha256-dDaBvMRlzoNeCR1Bc5/fauh0wtpgHtDzLlJzblbUu3c=",1432553459,["text-extensions"],{"desc":"Check if a filepath is a text file","license":"MIT"}],
+  "is-type-of": ["2.2.0","npm:is-type-of@2.2.0","sha256-JDq4nO57vqdLUUkDJu5XrwvWQaNH39cCTckAg1S+ppw=",1733718024,[],{"desc":"complete type checking for node","license":"MIT"}],
+  "is-type-of@1": ["1.4.0","npm:is-type-of@1.4.0","sha256-OPXK2Qo2GslTsVSE8yNBA4hEB8G8ioZ3YvdTQZfMxpU=",1683185467,["core-util-is","is-class-hotfix","isstream"],{"desc":"complete type checking for node","license":"MIT","pkg":"is-type-of"}],
+  "is-typed-array": ["1.1.15","npm:is-typed-array@1.1.15","sha256-p1H4anz2KLswEvPpF+IHE37EbnmuMMX+2aHp0gmdeo8=",1734542407,["which-typed-array"],{"desc":"Is this value a JS Typed Array? This module works cross-realm/iframe, does not depend on `instanceof` or mutable properties, and despite ES6 Symbol.toStringTag.","license":"MIT"}],
+  "is-typedarray": ["1.0.0","npm:is-typedarray@1.0.0","sha256-KV/7NxzQDyhkz9Q5WFDM6T+JXnFOBf7qW9eK4XowMtw=",1431824619,[],{"desc":"Detect whether or not an object is a Typed Array","license":"MIT"}]
+}

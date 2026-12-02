@@ -1,0 +1,15 @@
+{
+  "promise": ["8.3.0","npm:promise@8.3.0","sha256-Z62+2W/y1mx7eOM5srt/yJkgyP9xJYpxR3vKx90ISKg=",1666704072,["asap"],{"desc":"Bare bones Promises/A+ implementation","license":"MIT"}],
+  "promise-finally": ["3.0.1","npm:promise-finally@3.0.1","sha256-cCsNB5lLa8R0R3pWkDvhsZuibcBwIbKxnRTcc08Wonk=",1573008688,[],{"desc":"Simple wrapper to run promise \"finally\" logic","license":"MIT"}],
+  "promise-inflight": ["1.0.1","npm:promise-inflight@1.0.1","sha256-XV8M3LYInv6Vpkkw1pPu7EwW3rny87h6tRiZAEYLkz4=",1488077339,[],{"desc":"One promise for multiple requests in flight to avoid async duplication","license":"ISC"}],
+  "promise-map-series": ["0.2.3","npm:promise-map-series@0.2.3","sha256-Rsg88E18avPIZN5xrkyhV3gjOGBnt0RybxrbBUzf1NU=",1470692313,["rsvp"],{"desc":"Map over array avoiding parallel execution, using promises","license":"MIT"}],
+  "promise-map-series@0.3": ["0.3.0","npm:promise-map-series@0.3.0","sha256-FjoyVlXijX6tO2iAmOtLo1eTNxmBhgGCrxNW5DWvzfk=",1576848623,[],{"desc":"Map over array avoiding parallel execution, using promises","license":"MIT","pkg":"promise-map-series"}],
+  "promise-retry": ["2.0.1","npm:promise-retry@2.0.1","sha256-dNrmMImqAzbT+4Vt7Qg5tBQ5m2wy1SAShhLkY55nkP8=",1592140142,["err-code",["retry@0.12","retry"]],{"desc":"Retries a function that returns a promise, leveraging the power of the retry module.","license":"MIT"}],
+  "promise.series": ["0.2.0","npm:promise.series@0.2.0","sha256-7Qdt+ky921w9STxZiIqXLK/pyWB1M8Dbtmzcvxz5J8c=",1495397166,[],{"desc":"Run Promise in series.","license":"MIT"}],
+  "promise@2": ["2.0.0","npm:promise@2.0.0","sha256-qeOiuZH9v2TCLBXWD+gD0MQtk8pU4Pd/G/biT3Xf7Kc=",1362450762,[["is-promise@1","is-promise"]],{"desc":"Bare bones Promises/A+ implementation","license":"MIT","pkg":"promise"}],
+  "promise@6": ["6.1.0","npm:promise@6.1.0","sha256-38WmJr/wkEQFG3t49sgbb/vev9BesMZqZ0cgwNZMV1Q=",1421233463,[["asap@1","asap"]],{"desc":"Bare bones Promises/A+ implementation","license":"MIT","pkg":"promise"}],
+  "promise@7": ["7.3.1","npm:promise@7.3.1","sha256-qHC3l3x2eUb68YDGDh2wDwH2epLCqZ5msHxcd+n82ZQ=",1497910543,["asap"],{"desc":"Bare bones Promises/A+ implementation","license":"MIT","pkg":"promise"}],
+  "prompt": ["1.3.0","npm:prompt@1.3.0","sha256-lT4oI8IbVpM9kift/7XQp06JVScuJXv4IcbCquHf+jQ=",1649690036,[["@colors/colors@1","@colors/colors"],["async@3","async"],"read","revalidator",["winston@2","winston"]],{"desc":"A beautiful command-line prompt for node.js","license":"MIT"}],
+  "prompt@0.2": ["0.2.14","npm:prompt@0.2.14","sha256-Wvi+BW+u5Q4BxKh006tdVmrtg6wlSWr8NBnnwQk8joo=",1410815427,["pkginfo","read","revalidator","utile",["winston@0.8","winston"]],{"desc":"A beautiful command-line prompt for node.js","pkg":"prompt"}],
+  "prompts": ["2.4.2","npm:prompts@2.4.2","sha256-E/G2OK8TyexZ9g/C3SYchJOBGLzfFsEhaUxgZrLCf7c=",1633641837,[["kleur@3","kleur"],["sisteransi@1","sisteransi"]],{"desc":"Lightweight, beautiful and user-friendly prompts","license":"MIT"}]
+}

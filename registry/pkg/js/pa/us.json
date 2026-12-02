@@ -1,0 +1,4 @@
+{
+  "pause": ["0.0.1","npm:pause@0.0.1","sha256-PsqLpc6TH+JtpeWdEg2yhhqwpfsDmUZh1yHZq0uHLxE=",1342720832,[],{"desc":"Pause streams..."}],
+  "pause-stream": ["0.0.11","npm:pause-stream@0.0.11","sha256-3qLJUV6QX99te6CvYZmlo9joaTR6ycWU7zY6QZEJ4j8=",1379715111,["through"],{"desc":"a ThroughStream that strictly buffers all readable events when paused."}]
+}

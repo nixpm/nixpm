@@ -1,0 +1,3 @@
+{
+  "@eggjs/errors": ["3.1.0","npm:@eggjs/errors@3.1.0","sha256-Oh2ZVtLIGMZpKPca+ULG2FvSKEkay2Jh7OYUd/T8qrE=",1791361145,[],{"desc":"@eggjs/errors provide two kinds of errors that is Error and Exception.","license":"MIT"}]
+}

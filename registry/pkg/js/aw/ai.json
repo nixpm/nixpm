@@ -1,0 +1,5 @@
+{
+  "await-event": ["2.1.0","npm:await-event@2.1.0","sha256-aYVvjI9/m8gtPKpIrqQYtqshcw5CyQea/ZFeeU4Z+uY=",1490322673,[],{"desc":"yield an event with generators","license":"MIT"}],
+  "await-first": ["1.0.0","npm:await-first@1.0.0","sha256-noZT2MjpN+zo52Z70HN0u717+K5DR/k7YAbJB/WnQg0=",1511453431,["ee-first"],{"desc":"Wait the first event in a set of event emitters and event pairs, then clean up after itself.","license":"MIT"}],
+  "await-to-js": ["3.0.0","npm:await-to-js@3.0.0","sha256-C4KnVSDRiQkHsaV5MJD5NVG8Txx17U/fFQywA23nKm0=",1615304789,[],{"desc":"Async/await wrapper for easy error handling in js","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@npmcli/name-from-folder": ["5.0.0","npm:@npmcli/name-from-folder@5.0.0","sha256-bQ6eFRF+NwUFafDT1BZp9/PJPkubts/SImjin8r9FcY=",1778265647,[],{"desc":"Get the package name from a folder path","license":"ISC"}],
+  "@npmcli/name-from-folder@2": ["2.0.0","npm:@npmcli/name-from-folder@2.0.0","sha256-CORiOfHhtFIEnTLsSLMOR7SS5JWMaOQVHDRw1pUVBNQ=",1670909723,[],{"desc":"Get the package name from a folder path","license":"ISC","pkg":"@npmcli/name-from-folder"}],
+  "@npmcli/name-from-folder@4": ["4.0.0","npm:@npmcli/name-from-folder@4.0.0","sha256-NV5XJo0LgV/qzu4oJS7c88oiimcpwF4qXhT39USBuOU=",1761146993,[],{"desc":"Get the package name from a folder path","license":"ISC","pkg":"@npmcli/name-from-folder"}]
+}

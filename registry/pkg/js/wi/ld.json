@@ -1,0 +1,4 @@
+{
+  "wildcard": ["2.0.1","npm:wildcard@2.0.1","sha256-JyQ64T6Uk48gvNn/g0YLizIp37f2Vm+b5Ba3G8zttr0=",1682344851,[],{"desc":"Wildcard matching tools","license":"MIT"}],
+  "wildcard-match": ["5.1.6","npm:wildcard-match@5.1.6","sha256-JsgaXLhlG+JpLPyBVCi5xF2qgFahmhh9VZA6fZXit0Y=",1791031394,[],{"desc":"A tiny and extremely fast library for compiling and matching basic glob patterns","license":"ISC"}]
+}

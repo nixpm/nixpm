@@ -1,0 +1,3 @@
+{
+  "@emotion/css": ["10.0.27","npm:@emotion/css@10.0.27","sha256-HjCLPaw2TD1SGqXO+sMFP6943lTKsjyR7WTXELlO+mg=",1577056277,[["@emotion/serialize@0.11","@emotion/serialize"],["@emotion/utils@0.11","@emotion/utils"],"babel-plugin-emotion"],{"desc":"a function to serialize css and object styless","license":"MIT"}]
+}

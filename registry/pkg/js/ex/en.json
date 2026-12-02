@@ -1,0 +1,3 @@
+{
+  "exenv": ["1.2.2","npm:exenv@1.2.2","sha256-YTBDrG/9bIy/w6HuxTweFu6LplrMH3nAp5VrKOFzAFc=",1492933425,[],{"desc":"React's ExecutionEnvironment module extracted for use in other packages & components","license":"BSD-3-Clause"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@octokit/request": ["10.0.16","npm:@octokit/request@10.0.16","sha256-JkfKK9mdITmidJDH05iw/cnDnBrtCZ6S3spPdTJV/Yg=",1788103038,["@octokit/endpoint","@octokit/request-error","@octokit/types",["content-type@3","content-type"],"json-with-bigint","universal-user-agent"],{"desc":"Send parameterized requests to GitHub's APIs with sensible defaults in browsers and Node","license":"MIT"}],
+  "@octokit/request-error": ["7.1.2","npm:@octokit/request-error@7.1.2","sha256-R5JGt06S9bQUad3NPVtRbKmNnJQDbbBfVCWoab8w2UY=",1788102575,["@octokit/types"],{"desc":"Error class for Octokit request errors","license":"MIT"}],
+  "@octokit/rest": ["22.0.1","npm:@octokit/rest@22.0.1","sha256-r62bC9npaMuUX1OeOu8lWb+ytwrjjF8ICOxPJwQDrzU=",1761944376,["@octokit/core",["@octokit/plugin-paginate-rest@14","@octokit/plugin-paginate-rest"],"@octokit/plugin-request-log",["@octokit/plugin-rest-endpoint-methods@17","@octokit/plugin-rest-endpoint-methods"]],{"desc":"GitHub REST API client for Node.js","license":"MIT"}]
+}

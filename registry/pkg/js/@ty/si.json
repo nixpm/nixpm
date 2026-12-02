@@ -1,0 +1,4 @@
+{
+  "@types/sinon": ["22.0.2","npm:@types/sinon@22.0.2","sha256-UYSB0AdSZ94W3wgoOwvJIrbCtmt0BmIkvrhDa8luzGE=",1792868629,["@sinonjs/fake-timers"],{"desc":"TypeScript definitions for sinon","license":"MIT"}],
+  "@types/sinon-chai": ["4.0.1","npm:@types/sinon-chai@4.0.1","sha256-MGKXp4q3JeREtq6rhuVrM3/UP4sed/gIHqjuEEDRvWs=",1792563320,["@types/chai","@types/sinon"],{"desc":"TypeScript definitions for sinon-chai","license":"MIT"}]
+}

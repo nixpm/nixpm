@@ -1,0 +1,3 @@
+{
+  "@esm-bundle/chai": ["4.3.4","npm:@esm-bundle/chai@4.3.4","sha256-gplR5PisEgYaFM+arWgpWxAqD4fFTATJ7cKtKdUkn+s=",1615584896,[["@types/chai@4","@types/chai"]],{"desc":"BDD/TDD assertion library for node.js and the browser. Test framework agnostic.","license":"MIT"}]
+}

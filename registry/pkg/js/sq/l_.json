@@ -1,0 +1,4 @@
+{
+  "sql-escaper": ["1.9.1","npm:sql-escaper@1.9.1","sha256-K6q/v9AWcpNIiLKshYMvF8eDJtaFLAHdEWwG98K9oVk=",1794980345,[],{"desc":"🛡️ Faster SQL escape and format for JavaScript (Node.js, Bun, and Deno).","license":"MIT"}],
+  "sql-highlight": ["6.1.0","npm:sql-highlight@6.1.0","sha256-LRNocXe4edr6i8qQcq9A3Q2Ybe2m/w6V+maUUC7LCO4=",1749207194,[],{"desc":"A simple and lightweight library for highlighting SQL queries written in pure JavaScript","license":"MIT"}]
+}

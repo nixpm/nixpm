@@ -1,0 +1,8 @@
+{
+  "hosted-git-info": ["10.1.1","npm:hosted-git-info@10.1.1","sha256-hC0LCsza46YSTiJHm5XbmW90nw+ZIgXNVPnt3xQxC3Y=",1779120246,["lru-cache"],{"desc":"Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab","license":"ISC"}],
+  "hosted-git-info@2": ["2.8.9","npm:hosted-git-info@2.8.9","sha256-jCPJw+0WqYSPtpRNJ9zu5yDrS7L7QWgrJsnZtF3+Mso=",1617825874,[],{"desc":"Provides metadata and conversions from repository urls for Github, Bitbucket and Gitlab","license":"ISC","pkg":"hosted-git-info"}],
+  "hosted-git-info@4": ["4.1.0","npm:hosted-git-info@4.1.0","sha256-C/jnwAAhnVr7C7+fNlx0Wnh+s+LRA/F3cKE8alRua2s=",1641485809,[["lru-cache@6","lru-cache"]],{"desc":"Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab","license":"ISC","pkg":"hosted-git-info"}],
+  "hosted-git-info@6": ["6.1.3","npm:hosted-git-info@6.1.3","sha256-dSEYiabfVI9f0h9T2DY00uameZxrrwicnFNaBqP4ndI=",1732222371,[["lru-cache@7","lru-cache"]],{"desc":"Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab","license":"ISC","pkg":"hosted-git-info"}],
+  "hosted-git-info@7": ["7.0.2","npm:hosted-git-info@7.0.2","sha256-84lx61k/taQUIscKlxmoHmK5OE6f/dLAq7mMZliPy28=",1714785057,[["lru-cache@10","lru-cache"]],{"desc":"Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab","license":"ISC","pkg":"hosted-git-info"}],
+  "hosted-git-info@9": ["9.0.3","npm:hosted-git-info@9.0.3","sha256-lMZrl62+GlB6TcFaOUf943GB3UCxSwfRCeuv1Ts7uvg=",1777651581,["lru-cache"],{"desc":"Provides metadata and conversions from repository urls for GitHub, Bitbucket and GitLab","license":"ISC","pkg":"hosted-git-info"}]
+}

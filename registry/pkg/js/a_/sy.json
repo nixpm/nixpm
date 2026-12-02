@@ -1,0 +1,3 @@
+{
+  "a-sync-waterfall": ["1.0.1","npm:a-sync-waterfall@1.0.1","sha256-xgdUj8Fc51b0e+ir8bQJ7/rNmsTnamlM1PjLbosZHiA=",1535699417,[],{"desc":"Runs a list of async tasks, passing the results of each into the next one","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@npmcli/config": ["8.3.4","npm:@npmcli/config@8.3.4","sha256-Gab3ghe4QWkM+qE+VLZom6CvqfYqpVswkxZZYhxEY34=",1720631116,[["@npmcli/map-workspaces@3","@npmcli/map-workspaces"],["@npmcli/package-json@5","@npmcli/package-json"],"ci-info",["ini@4","ini"],["nopt@7","nopt"],["proc-log@4","proc-log"],"semver",["walk-up-path@3","walk-up-path"]],{"desc":"Configuration management for the npm cli","license":"ISC"}]
+}

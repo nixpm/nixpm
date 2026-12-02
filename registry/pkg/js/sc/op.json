@@ -1,0 +1,3 @@
+{
+  "scoped-regex": ["3.0.0","npm:scoped-regex@3.0.0","sha256-uGib6ERPw67Ec0hI0J2ujzCQYWMUc2JTAAqg+y8qZJ0=",1618683693,[],{"desc":"Regular expression for matching scoped npm package names","license":"MIT"}]
+}

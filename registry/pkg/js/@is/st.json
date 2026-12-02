@@ -1,0 +1,3 @@
+{
+  "@isaacs/string-locale-compare": ["1.1.0","npm:@isaacs/string-locale-compare@1.1.0","sha256-ZrMnxmkNyfSIgLmtatJ3KEF6jfkeMonl5ceFdRhATyg=",1632852853,[],{"desc":"Compare strings with Intl.Collator if available, falling back to String.localeCompare otherwise","license":"ISC"}]
+}

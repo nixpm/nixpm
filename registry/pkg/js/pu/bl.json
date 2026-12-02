@@ -1,0 +1,4 @@
+{
+  "public-encrypt": ["4.0.3","npm:public-encrypt@4.0.3","sha256-ljuFWpuidzr+0+p8EH4sTGXDQAEzWH/DYi3EXiVYWNE=",1538423236,[["bn.js@4","bn.js"],"browserify-rsa","create-hash","parse-asn1","randombytes","safe-buffer"],{"desc":"browserify version of publicEncrypt & privateDecrypt","license":"MIT"}],
+  "publint": ["0.3.25","npm:publint@0.3.25","sha256-okV5StcwHuL2gNg0LvUuOH2YH6t7kTut6kpw/wuN+xI=",1790877813,["@publint/pack","package-manager-detector","picocolors","sade"],{"bin":{"publint":"src/cli.js"},"desc":"Lint packaging errors","license":"MIT"}]
+}

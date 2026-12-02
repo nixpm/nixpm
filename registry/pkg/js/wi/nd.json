@@ -1,0 +1,3 @@
+{
+  "windows-release": ["7.1.1","npm:windows-release@7.1.1","sha256-Ia48ufo/NhyKJmkk4f7wioRV72T0c3H2CHCsT3o+TcM=",1771946750,["powershell-utils"],{"desc":"Get the name of a Windows version from the release number: `5.1.2600` → `XP`","license":"MIT"}]
+}

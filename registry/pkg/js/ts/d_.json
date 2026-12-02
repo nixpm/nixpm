@@ -1,0 +1,3 @@
+{
+  "tsd": ["0.33.0","npm:tsd@0.33.0","sha256-XrVCe2SWfRBo7Z5ni9G6bSvhv8oQWobJ6YK5WMd7vo0=",1754395004,["@tsd/typescript",["eslint-formatter-pretty@4","eslint-formatter-pretty"],["globby@11","globby"],["jest-diff@29","jest-diff"],["meow@9","meow"],"path-exists",["read-pkg-up@7","read-pkg-up"]],{"bin":{"tsd":"dist/cli.js"},"desc":"Check TypeScript type definitions","license":"MIT"}]
+}

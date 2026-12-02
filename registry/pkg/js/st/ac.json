@@ -1,0 +1,14 @@
+{
+  "stack-generator": ["2.0.10","npm:stack-generator@2.0.10","sha256-RChG7z62JaTXk3gLSOigHD381YFqCnXFbVMIfARLI0o=",1654525506,["stackframe"],{"desc":"Generate artificial backtrace by walking arguments.callee.caller chain","license":"MIT"}],
+  "stack-trace": ["1.0.0","npm:stack-trace@1.0.0","sha256-GM+QRdKOgFoZsqBLPhRH1+EVj7VlQAHNGj+4esoGftk=",1777744594,[],{"desc":"Get v8 stack traces as an array of CallSite objects.","license":"MIT"}],
+  "stack-trace@0.0": ["0.0.10","npm:stack-trace@0.0.10","sha256-Sct0Tqxixyq1/Fp+CuZiUp5nsWLpeou6gG3yo4Mz4Kc=",1494918433,[],{"desc":"Get v8 stack traces as an array of CallSite objects.","license":"MIT","pkg":"stack-trace"}],
+  "stack-utils": ["2.0.6","npm:stack-utils@2.0.6","sha256-yJBI15szqsjkCcJ2+mMFL2VXIxQhujWZ4kncVGPoP5Y=",1667921994,[["escape-string-regexp@2","escape-string-regexp"]],{"desc":"Captures and cleans stack traces","license":"MIT"}],
+  "stack-utils@1": ["1.0.5","npm:stack-utils@1.0.5","sha256-V3YE+qelyYruoopZdkG6tQ9IUs/jiJAZtGrzyXIzeN0=",1617646430,[["escape-string-regexp@2","escape-string-regexp"]],{"desc":"Captures and cleans stack traces","license":"MIT","pkg":"stack-utils"}],
+  "stackblur-canvas": ["3.0.1","npm:stackblur-canvas@3.0.1","sha256-wZvIy9AeYVFQDOXamZ3QAEiC0Zq7YBBumCj9B/xdWHo=",1773451060,[],{"desc":"Fast and almost Gaussian blur by Mario Klingemann","license":"MIT"}],
+  "stackblur-canvas@2": ["2.7.0","npm:stackblur-canvas@2.7.0","sha256-+AMi0lijqttd+HWQ9yzChJgkhjhik8DZrQwEGSBPyYU=",1707488396,[],{"desc":"Fast and almost Gaussian blur by Mario Klingemann","license":"MIT","pkg":"stackblur-canvas"}],
+  "stackframe": ["1.3.4","npm:stackframe@1.3.4","sha256-h1GALyfu9xkzkWbC2Q9bLi3eu7zTJemSYrvuyaBKfTA=",1654488489,[],{"desc":"JS Object representation of a stack frame","license":"MIT"}],
+  "stacktrace-gps": ["3.1.2","npm:stacktrace-gps@3.1.2","sha256-8gjSVVZb9Cb7M8CMWQe+g+DJYhSVmPxDqq3oiOGwOrU=",1654525557,[["source-map@0.5","source-map"],"stackframe"],{"desc":"Turns partial code location into precise code location","license":"MIT"}],
+  "stacktrace-js": ["2.0.2","npm:stacktrace-js@2.0.2","sha256-9wzS0FZnhZ+ePje7gmTwuICtb8JlxEcOpVj8olfy9oo=",1578372100,[["error-stack-parser@2","error-stack-parser"],"stack-generator","stacktrace-gps"],{"desc":"Framework-agnostic, micro-library for getting stack traces in all environments","license":"MIT"}],
+  "stacktrace-parser": ["0.1.11","npm:stacktrace-parser@0.1.11","sha256-dzj8LnuM0J2ooyigdaTIqxfW9pBDI+E1NXJcK3oddQs=",1739865020,[["type-fest@0.7","type-fest"]],{"desc":"Parses every stack trace into a nicely formatted array of hashes.","license":"MIT"}],
+  "stacktrace-parser@0.1": ["0.1.10","npm:stacktrace-parser@0.1.10","sha256-dORE6CyCdSgbsgdihEWAsjWzFE21Kc+2IF4y/QIhTJ4=",1588838827,[["type-fest@0.7","type-fest"]],{"desc":"Parses every stack trace into a nicely formatted array of hashes.","license":"MIT","pkg":"stacktrace-parser"}]
+}

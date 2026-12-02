@@ -1,0 +1,4 @@
+{
+  "font-awesome": ["4.7.0","npm:font-awesome@4.7.0","sha256-c7VvpSJmt1Fr8PP6yzHls6U5RUZVlNBj+cC05mhb3fY=",1477344820,[],{"desc":"The iconic font and CSS framework","license":"(OFL-1.1 AND MIT)"}],
+  "fontkit": ["3.0.0","npm:fontkit@3.0.0","sha256-INnk70xxCSEXoQ79lkLFKawvPhxXmpsl0dZWz0do0rs=",1794440055,["brotli","dfa","fflate","restructure","unicode-properties","unicode-trie"],{"desc":"An advanced font engine for Node and the browser","license":"MIT"}]
+}

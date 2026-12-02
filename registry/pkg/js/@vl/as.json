@@ -1,0 +1,3 @@
+{
+  "@vladfrangu/async_event_emitter": ["2.4.7","npm:@vladfrangu/async_event_emitter@2.4.7","sha256-zFzHSWGQFid6Xuo5seNd88uDxECxTAWvPhreYpvpDFI=",1759590504,[],{"desc":"An event emitter implementation with async support in mind","license":"MIT"}]
+}

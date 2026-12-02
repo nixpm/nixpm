@@ -1,0 +1,9 @@
+{
+  "create-ecdh": ["4.0.5","npm:create-ecdh@4.0.5","sha256-K6aqMKZkj4pa/vJIPgzDUoKg1IOI0jGAD5sOsfKbZQQ=",1794638879,[["bn.js@4","bn.js"],"elliptic"],{"desc":"createECDH but browserifiable","license":"MIT"}],
+  "create-error-class": ["3.0.2","npm:create-error-class@3.0.2","sha256-/M2fC5wdYo4B+gQxtuBSOaK88ggfvH58i4sLlRZPI0U=",1459840491,["capture-stack-trace"],{"desc":"Create Error classes","license":"MIT"}],
+  "create-hash": ["1.2.0","npm:create-hash@1.2.0","sha256-xe15v8Js80Fmz9m/8K+CHj0f++YwdqAoBZaXLV9sQ2I=",1523451264,["cipher-base","inherits","md5.js","ripemd160","sha.js"],{"desc":"create hashes for browserify","license":"MIT"}],
+  "create-hmac": ["1.1.7","npm:create-hmac@1.1.7","sha256-VU84TvW6RgNbMQ9WYe7m2+TfRPco+DSJJmofBG1jGEU=",1523449880,["cipher-base","create-hash","inherits","ripemd160","safe-buffer","sha.js"],{"desc":"node style hmacs in the browser","license":"MIT"}],
+  "create-react-class": ["15.7.0","npm:create-react-class@15.7.0","sha256-xR8UUMvFYjxaBBQ/cW63gy66LxQl4MCxCpKgSHgOEqU=",1602800856,["loose-envify","object-assign"],{"desc":"Legacy API for creating React components.","license":"MIT"}],
+  "create-react-context": ["0.3.0","npm:create-react-context@0.3.0","sha256-1EvoWQVcL9olARs7ao8vrdN3M1JdXHwAkPyOt6LBIzU=",1559774443,["gud","warning"],{"desc":"Polyfill for the proposed React context API","license":"MIT"}],
+  "create-require": ["1.1.1","npm:create-require@1.1.1","sha256-38kVM+g971zydkx2f2J/BhOwgLJS1MxSVFNvjI5Ia9E=",1606398092,[],{"desc":"Polyfill for Node.js module.createRequire (<= v12.2.0)","license":"MIT"}]
+}

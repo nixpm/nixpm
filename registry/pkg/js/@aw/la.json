@@ -1,0 +1,3 @@
+{
+  "@aws/lambda-invoke-store": ["0.3.0","npm:@aws/lambda-invoke-store@0.3.0","sha256-Xf3n1SZ2hph8RY5zOnPi39rZU/Jzca5qs1OPm3C6Xys=",1782923163,[],{"desc":"Invoke scoped data storage for AWS Lambda Node.js Runtime Environment","license":"Apache-2.0"}]
+}

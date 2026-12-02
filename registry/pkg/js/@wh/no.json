@@ -1,0 +1,3 @@
+{
+  "@whatwg-node/node-fetch": ["0.9.4","npm:@whatwg-node/node-fetch@0.9.4","sha256-jffY6QXgP5ApKAje7b3MPYCK6jwVfPysl4qFsppbFDc=",1794351758,["@fastify/busboy","@whatwg-node/disposablestack","@whatwg-node/promise-helpers","tslib"],{"desc":"Fetch API implementation for Node","license":"MIT"}]
+}

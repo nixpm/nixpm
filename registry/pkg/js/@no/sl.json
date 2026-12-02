@@ -1,0 +1,3 @@
+{
+  "@nomicfoundation/slang": ["1.3.10","npm:@nomicfoundation/slang@1.3.10","sha256-+oLghR3KWR3E8b7vWzfXPi83st16khft32ZUBHc6Srw=",1793222790,["@bytecodealliance/preview2-shim"],{"desc":"A modular set of compiler APIs empowering the next generation of Solidity code analysis and developer tooling. Written in Rust and distributed in multiple langu","license":"MIT"}]
+}

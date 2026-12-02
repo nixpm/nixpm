@@ -1,0 +1,4 @@
+{
+  "@mdn/browser-compat-data": ["6.1.5","npm:@mdn/browser-compat-data@6.1.5","sha256-nxf44zdJ8cmV2nNha9xr5L4YRt863ONOz9BjbW2wMC4=",1755883781,[],{"desc":"Browser compatibility data provided by MDN Web Docs","license":"CC0-1.0"}],
+  "@mdn/browser-compat-data@5": ["5.7.6","npm:@mdn/browser-compat-data@5.7.6","sha256-5cP+Fcgqx4Yj2RziByGYRTowDQBmOaT1h2kYCp8kZDE=",1742909994,[],{"desc":"Browser compatibility data provided by MDN Web Docs","license":"CC0-1.0","pkg":"@mdn/browser-compat-data"}]
+}

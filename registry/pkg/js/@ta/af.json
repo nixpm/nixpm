@@ -1,0 +1,4 @@
+{
+  "@tapjs/after": ["3.3.13","npm:@tapjs/after@3.3.13","sha256-4zCDhk582Lx+5wkoA15VOqiC1wpEX4hb5Euyj71IQlI=",1793744226,["is-actual-promise"],{"desc":"a built-in tap extension for t.after() and t.teardown()","license":"BlueOak-1.0.0"}],
+  "@tapjs/after-each": ["4.3.13","npm:@tapjs/after-each@4.3.13","sha256-IbXf/1gijtP9LLp4ip0BqdT+1V5QrZo7HeVlyVBkaiA=",1793744396,["function-loop"],{"desc":"a built-in tap extension for t.afterEach()","license":"BlueOak-1.0.0"}]
+}

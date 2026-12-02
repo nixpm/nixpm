@@ -1,3 +1,8 @@
 {
-  "bytes": ["3.1.2","npm:bytes@3.1.2","sha256-LoddC5jWJ3zZFTxkJV1wr3Jx6Matq/48fhGPY4GC7Hw=",1643346157,[],{"desc":"Utility to parse a string bytes to bytes and vice-versa","license":"MIT"}]
+  "byte": ["2.0.0","npm:byte@2.0.0","sha256-LVX8JAHcAPzgTd0hBDNmcp0lZon7SScRvvKJ6gNyYug=",1526440674,[["debug@3","debug"],["long@4","long"],["utility@1","utility"]],{"desc":"Input Buffer and Output Buffer, just like Java ByteBuffer","license":"MIT"}],
+  "byte-counter": ["0.1.0","npm:byte-counter@0.1.0","sha256-MW2vYM6cVvbLoGVxw2/YpuCc0hZJ/q6OZVsefnYlJEU=",1761737926,[],{"desc":"Count bytes passing through a stream","license":"MIT"}],
+  "bytes": ["3.1.2","npm:bytes@3.1.2","sha256-LoddC5jWJ3zZFTxkJV1wr3Jx6Matq/48fhGPY4GC7Hw=",1643346157,[],{"desc":"Utility to parse a string bytes to bytes and vice-versa","license":"MIT"}],
+  "bytes@1": ["1.0.0","npm:bytes@1.0.0","sha256-4fCQ7JwYDQG6SkB2t0qne3J5qwwiwBwEaj76Z9VUgl8=",1399333940,[],{"desc":"byte size string parser / serializer","pkg":"bytes"}],
+  "bytes@3": ["3.0.0","npm:bytes@3.0.0","sha256-4+v51LGH553lQ5LtG0mdFSRfP+xNdKpyCqkI+bm1LMw=",1504216365,[],{"desc":"Utility to parse a string bytes to bytes and vice-versa","license":"MIT","pkg":"bytes"}],
+  "bytestreamjs": ["2.0.1","npm:bytestreamjs@2.0.1","sha256-QjIG/H8EX95tNAowYqttcfDoVGdeA84fx77k8OoRCs0=",1662557857,[],{"desc":"ByteStream is a library making possible to manipulates single bytes and bits on pure JavaScript","license":"BSD-3-Clause"}]
 }

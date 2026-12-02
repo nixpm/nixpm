@@ -1,0 +1,3 @@
+{
+  "@octokit/graphql": ["9.0.6","npm:@octokit/graphql@9.0.6","sha256-UPDBV0O4izL7amxyNRWyGJxntgIar0fYgPDcdRe75lg=",1795725313,["@octokit/request","@octokit/types","universal-user-agent"],{"desc":"GitHub GraphQL API client for browsers and Node","license":"MIT"}]
+}

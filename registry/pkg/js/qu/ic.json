@@ -1,3 +1,10 @@
 {
-  "quick-format-unescaped": ["4.0.4","npm:quick-format-unescaped@4.0.4","sha256-rfCMUTKIHg0LFYoIng8uoIGclAJNtecvA1CKwz6J5rE=",1632233918,[],{"desc":"Solves a problem with util.format","license":"MIT"}]
+  "quick-format-unescaped": ["4.0.4","npm:quick-format-unescaped@4.0.4","sha256-rfCMUTKIHg0LFYoIng8uoIGclAJNtecvA1CKwz6J5rE=",1632233918,[],{"desc":"Solves a problem with util.format","license":"MIT"}],
+  "quick-lru": ["8.0.0","npm:quick-lru@8.0.0","sha256-GWng1JMmxz26eW6yLLs/Ih0dxZggaCXsAttC/MnQ/Os=",1794685460,[],{"desc":"Simple “Least Recently Used” (LRU) cache","license":"MIT"}],
+  "quick-lru@4": ["4.0.1","npm:quick-lru@4.0.1","sha256-m472f8mCbdfWQrR/kClfWoYaxAu18MfQ3B1G/vKpAig=",1559150490,[],{"desc":"Simple \"Least Recently Used\" (LRU) cache","license":"MIT","pkg":"quick-lru"}],
+  "quick-lru@5": ["5.1.1","npm:quick-lru@5.1.1","sha256-3H1oVTeNvg5BHcvarItHP+hgcMuTWDBCmXCRAytJYgw=",1591017090,[],{"desc":"Simple “Least Recently Used” (LRU) cache","license":"MIT","pkg":"quick-lru"}],
+  "quick-lru@7": ["7.3.0","npm:quick-lru@7.3.0","sha256-7+GGPPCATuAszH3fnT2GB//U1W85QvmLvnD+69i3/5I=",1760082965,[],{"desc":"Simple “Least Recently Used” (LRU) cache","license":"MIT","pkg":"quick-lru"}],
+  "quick-temp": ["0.1.9","npm:quick-temp@0.1.9","sha256-5lLAY6QXh5yZzIZEwWsUmhhIVEH7zB/pUYQniGAxSU4=",1764026387,["mktemp",["rimraf@5","rimraf"],"underscore.string"],{"desc":"Create and remove temporary directories with minimal effort","license":"MIT"}],
+  "quickjs-wasi": ["3.7.0","npm:quickjs-wasi@3.7.0","sha256-AkDxhZR0Md4uAFQuOLXvomMWdzvd2sUXsj3b4464ooQ=",1794533591,[],{"desc":"Snapshotable JavaScript runtime via WebAssembly. QuickJS-NG compiled to WASM with snapshot/restore support.","license":"MIT"}],
+  "quickselect": ["3.0.0","npm:quickselect@3.0.0","sha256-j3AG1zwnsOnoBZmfHqsUxy3yfV0xNhy7XPCggkFn9C4=",1719998312,[],{"desc":"A tiny and fast selection algorithm in JavaScript.","license":"ISC"}]
 }

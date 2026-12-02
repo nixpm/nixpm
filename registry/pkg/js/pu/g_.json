@@ -1,0 +1,14 @@
+{
+  "pug": ["3.0.4","npm:pug@3.0.4","sha256-TFlcpi+DtWvUCzHzNcp7xKlvUt/1CflOJ8Sj6Mimd+k=",1773414761,["pug-code-gen","pug-filters","pug-lexer","pug-linker","pug-load","pug-parser","pug-runtime","pug-strip-comments"],{"desc":"A clean, whitespace-sensitive template language for writing HTML","license":"MIT"}],
+  "pug-attrs": ["3.0.0","npm:pug-attrs@3.0.0","sha256-u89yN2GiKZHRejkz/Q+fYHqyKyciRoZnpZsZ2rmGnvY=",1590409152,["constantinople","js-stringify","pug-runtime"],{"desc":"Generate code for Pug attributes","license":"MIT"}],
+  "pug-code-gen": ["3.0.4","npm:pug-code-gen@3.0.4","sha256-s7ylqVeSM2l04xh9cV+1G9CDgUhwAlyPfTtB+yT2FvE=",1773414756,["constantinople","doctypes","js-stringify","pug-attrs","pug-error","pug-runtime","void-elements","with"],{"desc":"Default code-generator for pug. It generates HTML via a JavaScript template function.","license":"MIT"}],
+  "pug-error": ["2.1.0","npm:pug-error@2.1.0","sha256-7C64ySgaeX8TXhWIdfqxHAQUHZSi5mg7LsGxCqyc66E=",1716572101,[],{"desc":"Standard error objects for pug","license":"MIT"}],
+  "pug-filters": ["4.0.0","npm:pug-filters@4.0.0","sha256-OuZekkgnibgk2hI18L3EBxipAYIp7/bi4IdLHjof1YE=",1590409185,["constantinople","jstransformer","pug-error","pug-walk","resolve"],{"desc":"Code for processing filters in pug templates","license":"MIT"}],
+  "pug-lexer": ["5.0.1","npm:pug-lexer@5.0.1","sha256-FL7+tljvDjhl1mYsEOPnQ1Tfmc/TaOWYz+ibN+Zqq2w=",1614540719,["character-parser","is-expression","pug-error"],{"desc":"The pug lexer (takes a string and converts it to an array of tokens)","license":"MIT"}],
+  "pug-linker": ["4.0.0","npm:pug-linker@4.0.0","sha256-ET/0SnJIn5VEukAIY8NtElO4AXW1PlMCQS7kLY6yy4s=",1590409190,["pug-error","pug-walk"],{"desc":"Link multiple pug ASTs together using include/extends","license":"MIT"}],
+  "pug-load": ["3.0.0","npm:pug-load@3.0.0","sha256-KlKTDeYhJiWbOi2tBQwXjOyakc7WVn+da8x58HVwZIQ=",1590409181,["object-assign","pug-walk"],{"desc":"The Pug loader is responsible for loading the depenendencies of a given Pug file.","license":"MIT"}],
+  "pug-parser": ["6.0.0","npm:pug-parser@6.0.0","sha256-xUVueBDlU5bdEIlNISfkgPW/qRXF+GFgpeW2foMWEZU=",1590409171,["pug-error","token-stream"],{"desc":"The pug parser (takes an array of tokens and converts it to an abstract syntax tree)","license":"MIT"}],
+  "pug-runtime": ["3.0.1","npm:pug-runtime@3.0.1","sha256-SP8gDZLdejsy8mRIEJjivLXHiMd3qfF5XuwP4EZU4DM=",1614540714,[],{"desc":"The runtime components for the pug templating language","license":"MIT"}],
+  "pug-strip-comments": ["2.0.0","npm:pug-strip-comments@2.0.0","sha256-LCGaENY3qxrQa6PqF/pjRRgt7/oF8atyS5vpYqdjLtA=",1590409194,["pug-error"],{"desc":"Strip comments from a Pug token stream (from the lexer)","license":"MIT"}],
+  "pug-walk": ["2.0.0","npm:pug-walk@2.0.0","sha256-x1+jMRMEFMhnL+JHtMy1UHtP6dBQA+qmXfFopNZTCDI=",1590409177,[],{"desc":"Walk and transform a pug AST","license":"MIT"}]
+}

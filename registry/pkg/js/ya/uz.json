@@ -1,0 +1,4 @@
+{
+  "yauzl": ["3.4.0","npm:yauzl@3.4.0","sha256-e9vj7BnZGzwI1SkiKZ6L1auIXKZd0+nWGJ8T3SZWz0g=",1780837048,["pend"],{"desc":"yet another unzip library for node","license":"MIT"}],
+  "yauzl@2": ["2.10.0","npm:yauzl@2.10.0","sha256-eYHuqM8pwtggRWn5R/pYmloLYXpCsXUsSUZLIrGB5Zs=",1530590433,[["buffer-crc32@0.2","buffer-crc32"],"fd-slicer"],{"desc":"yet another unzip library for node","license":"MIT","pkg":"yauzl"}]
+}

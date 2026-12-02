@@ -1,0 +1,5 @@
+{
+  "case-sensitive-paths-webpack-plugin": ["2.4.0","npm:case-sensitive-paths-webpack-plugin@2.4.0","sha256-JbURac3nLGAkjicO6m7vwtLnx6OlpQveLPzFVFXQIxo=",1614018066,[],{"desc":"Enforces module path case sensitivity in Webpack","license":"MIT"}],
+  "caseless": ["0.12.0","npm:caseless@0.12.0","sha256-PCMJPKAV5jgZK0X8JrkGO1eGAmPo6xvI+n0bH0mwC7o=",1485466650,[],{"desc":"Caseless object set/get/has, very useful when working with HTTP headers.","license":"Apache-2.0"}],
+  "caseless@0.11": ["0.11.0","npm:caseless@0.11.0","sha256-YfbAYjoITzAfpxIYr3ZmfKiKLAYU/NeaVGpISXgnbUQ=",1435268362,[],{"desc":"Caseless object set/get/has, very useful when working with HTTP headers.","license":"Apache-2.0","pkg":"caseless"}]
+}

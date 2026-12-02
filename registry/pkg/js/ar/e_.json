@@ -1,0 +1,6 @@
+{
+  "are-docs-informative": ["0.1.2","npm:are-docs-informative@0.1.2","sha256-/NykjGloVuT5bVgreSdXNfoZoPpq4c56/MOG75UmYG4=",1795486841,[],{"desc":"Checks whether a documentation description introduces any new information. ℹ️","license":"MIT"}],
+  "are-docs-informative@0.0": ["0.0.2","npm:are-docs-informative@0.0.2","sha256-7AZoJ/tTblD5/AtVqRGxtQfDm35DG4bUISDg05aB98c=",1681238489,[],{"desc":"Checks whether a documentation description introduces any new information.","license":"MIT","pkg":"are-docs-informative"}],
+  "are-we-there-yet": ["4.0.2","npm:are-we-there-yet@4.0.2","sha256-L38Vm9SmTXCm/I9V+G2P1ivjRfBOdZeE3ARgUWrjvSY=",1704468940,[],{"desc":"Keep track of the overall completion of many disparate processes","license":"ISC"}],
+  "are-we-there-yet@2": ["2.0.0","npm:are-we-there-yet@2.0.0","sha256-tul/CrN/u2jO7o2JMdVaJlcCV/MRimPdw35JoxcFWAs=",1630592829,["delegates",["readable-stream@3","readable-stream"]],{"desc":"Keep track of the overall completion of many disparate processes","license":"ISC","pkg":"are-we-there-yet"}]
+}

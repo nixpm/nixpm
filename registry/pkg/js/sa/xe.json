@@ -1,0 +1,4 @@
+{
+  "saxes": ["6.0.0","npm:saxes@6.0.0","sha256-H3wsRr6fcz173oGj12OT24TDwjcNWoAKTz4AxW8t05c=",1636311991,["xmlchars"],{"desc":"An evented streaming XML parser in JavaScript","license":"ISC"}],
+  "saxes@5": ["5.0.1","npm:saxes@5.0.1","sha256-suHyrooPLHxI00PciE6rDS9lr68wzP+h1lm1E+OmQy4=",1586556244,["xmlchars"],{"desc":"An evented streaming XML parser in JavaScript","license":"ISC","pkg":"saxes"}]
+}

@@ -1,0 +1,3 @@
+{
+  "birpc": ["2.9.0","npm:birpc@2.9.0","sha256-xw5/kNstByyUDzOZvOI46fAPdijMVBg39ivrs+JCn3Y=",1764744016,[],{"desc":"Message based Two-way remote procedure call","license":"MIT"}]
+}

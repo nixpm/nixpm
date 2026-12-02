@@ -1,0 +1,3 @@
+{
+  "unquote": ["1.1.1","npm:unquote@1.1.1","sha256-sJFmLRFgWXKLGYKhhXWYpxpl35otD/eOtGxRbjoZQLM=",1513569273,[],{"desc":"Remove wrapping quotes from a string.","license":"MIT"}]
+}

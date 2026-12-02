@@ -1,3 +1,5 @@
 {
+  "queue": ["7.0.0","npm:queue@7.0.0","sha256-HG18o5nE4q0G3QwQVJo3H7BNMfV0ERCe25nRmeiruso=",1681230245,[],{"desc":"asynchronous function queue with adjustable concurrency","license":"MIT"}],
+  "queue-lit": ["1.5.2","npm:queue-lit@1.5.2","sha256-aiphJ3Vbnu6KIlkAIwvWpeSusSxQPWfjCu7TNin0elI=",1696535560,[],{"desc":"queue-lit is a tiny queue data structure in case you `Array#push()` or `Array#shift()` on large arrays very often","license":"MIT"}],
   "queue-microtask": ["1.2.3","npm:queue-microtask@1.2.3","sha256-toA5eXCuEXuopI11sr2erVOgFPTNlS3krZO/l7Ob2CQ=",1616391430,[],{"desc":"fast, tiny `queueMicrotask` shim for modern engines","license":"MIT"}]
 }

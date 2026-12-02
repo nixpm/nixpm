@@ -1,0 +1,3 @@
+{
+  "viewport-dimensions": ["0.2.0","npm:viewport-dimensions@0.2.0","sha256-g1j9pZ+rhnc0N8zYrPGZ3pv5lfJlSY86t3ldv9q4OOg=",1441297584,[],{"desc":"Simple utility for watching and retrieving browser viewport width, height, vmin and vmax","license":"MIT"}]
+}

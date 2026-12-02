@@ -1,0 +1,4 @@
+{
+  "@eggjs/standalone-decorator": ["4.1.0","npm:@eggjs/standalone-decorator@4.1.0","sha256-mH19mD3jfoCewpQJilWPIUuPnRvTObxVxlAk20XLWqc=",1791361434,["@eggjs/core-decorator","@eggjs/dynamic-inject","@eggjs/tegg-types"],{"desc":"tegg standalone decorator","license":"MIT"}],
+  "@eggjs/static": ["4.1.0","npm:@eggjs/static@4.1.0","sha256-4Kc/JtFfGmjSOQ7YYXDtv6iXlYvhipy0BhzV4EeCtHQ=",1791361384,["@eggjs/koa-static-cache","koa-compose","koa-range","ylru"],{"desc":"static server plugin for egg","license":"MIT"}]
+}

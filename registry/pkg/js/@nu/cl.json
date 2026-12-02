@@ -1,0 +1,3 @@
+{
+  "@nuxt/cli": ["4.1.0","npm:@nuxt/cli@4.1.0","sha256-66mlbQjCx8f4mvane8t3Z3t/hf0eozdp8IHklsDfmQM=",1795387069,["@clack/prompts","args-tokenizer","clickable-path","confbox","consola","defu","exsolve","fuzzysort","get-port-please","my-bad","obug","package-manager-detector","pathe","perfect-debounce","pkg-types","rc9","scule","srvx","std-env",["tinyclip@1","tinyclip"],"tinyexec","uqr","verkit"],{"bin":{"nuxi":"bin/nuxi.mjs","nuxi-ng":"bin/nuxi.mjs","nuxt":"bin/nuxi.mjs","nuxt-cli":"bin/nuxi.mjs"},"desc":"Nuxt CLI","license":"MIT"}]
+}

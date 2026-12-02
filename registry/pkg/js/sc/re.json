@@ -1,0 +1,3 @@
+{
+  "screenfull": ["5.2.0","npm:screenfull@5.2.0","sha256-29wFM+nKucVCCRB8ALqMu9dZRzJdOOtq1VKY8SS6YbE=",1635920148,[],{"desc":"Simple wrapper for cross-browser usage of the JavaScript Fullscreen API, which lets you bring the page or any element into fullscreen.","license":"MIT"}]
+}

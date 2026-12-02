@@ -1,0 +1,4 @@
+{
+  "@babel/eslint-parser": ["8.1.2","npm:@babel/eslint-parser@8.1.2","sha256-VT2agV8L/9nXJ5AHOskkQmW2EM5noaeyU12XywNvAlY=",1794426879,["eslint-scope","eslint-visitor-keys","verkit"],{"desc":"ESLint parser that allows for linting of experimental syntax transformed by Babel","license":"MIT"}],
+  "@babel/eslint-parser@7": ["7.29.13","npm:@babel/eslint-parser@7.29.13","sha256-OocWD4FxyPAO+O44kxauP7Pb/mjvF2SdPxL5uPLI1qI=",1793810103,["@nicolo-ribaudo/eslint-scope-5-internals",["eslint-visitor-keys@2","eslint-visitor-keys"],["semver@6","semver"]],{"desc":"ESLint parser that allows for linting of experimental syntax transformed by Babel","license":"MIT","pkg":"@babel/eslint-parser"}]
+}

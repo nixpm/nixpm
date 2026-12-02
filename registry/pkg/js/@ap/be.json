@@ -1,0 +1,3 @@
+{
+  "@apideck/better-ajv-errors": ["0.3.7","npm:@apideck/better-ajv-errors@0.3.7","sha256-UMFFwmQ+oUwwlNSWjbg7Jc4ExF4J5FK93nQouAAbS/0=",1774698000,["jsonpointer",["leven@3","leven"]],{"desc":"Human-friendly JSON Schema validation for APIs","license":"MIT"}]
+}

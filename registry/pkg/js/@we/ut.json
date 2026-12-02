@@ -1,0 +1,3 @@
+{
+  "@webassemblyjs/utf8": ["1.13.2","npm:@webassemblyjs/utf8@1.13.2","sha256-lTN6f6D9YL97Rhp0HRj7vaOBmI+TYpVLESpEdGwsqYw=",1730929429,[],{"desc":"UTF8 encoder/decoder for WASM","license":"MIT"}]
+}

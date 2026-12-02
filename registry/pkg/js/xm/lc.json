@@ -1,0 +1,4 @@
+{
+  "xmlchars": ["2.2.0","npm:xmlchars@2.2.0","sha256-aQUUQgn0vYzX8MpPb3B3Cfm6W4bZMMT5nNv3jNg4g2c=",1567787931,[],{"desc":"Utilities for determining if characters belong to character classes defined by the XML specs.","license":"MIT"}],
+  "xmlcreate": ["2.0.4","npm:xmlcreate@2.0.4","sha256-wDYyZjLnGNykvr/FtL40dP5+idrL/UT28OJzlPbRsOU=",1635631844,[],{"desc":"Simple XML builder for Node.js","license":"Apache-2.0"}]
+}

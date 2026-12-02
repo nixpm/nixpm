@@ -1,0 +1,3 @@
+{
+  "@expo/env": ["2.6.0","npm:@expo/env@2.6.0","sha256-fU1sgQsAmQginfs4NNA10tBLcKcA5agCYY6fFE5ObF0=",1794399828,[["chalk@4","chalk"],"debug"],{"desc":"hydrate environment variables from .env files into process.env","license":"MIT"}]
+}

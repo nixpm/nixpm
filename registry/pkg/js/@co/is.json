@@ -1,0 +1,3 @@
+{
+  "@commitlint/is-ignored": ["21.2.3","npm:@commitlint/is-ignored@21.2.3","sha256-VEnEIlIX9CEZ9+K/WIjN+Xl8JQkfwGZMZfJTS9bjO8k=",1789836671,["@commitlint/types","semver"],{"desc":"Lint your commit messages","license":"MIT"}]
+}

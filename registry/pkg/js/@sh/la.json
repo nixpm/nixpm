@@ -1,0 +1,5 @@
+{
+  "@shikijs/langs": ["4.6.0","npm:@shikijs/langs@4.6.0","sha256-DQ/6Vz4zrvwyYZ9POfnC6vQEEUY3ssyrJMc04w72gxw=",1793594074,["@shikijs/types"],{"desc":"TextMate grammars for Shiki in ESM","license":"MIT"}],
+  "@shikijs/langs@2": ["2.5.0","npm:@shikijs/langs@2.5.0","sha256-cjtJYIhUUEQhe+bF9rQ9aG+vXYGhfP8FvTxY1fpD1ps=",1739869779,[["@shikijs/types@2","@shikijs/types"]],{"desc":"TextMate grammars for Shiki in ESM","license":"MIT","pkg":"@shikijs/langs"}],
+  "@shikijs/langs@3": ["3.23.0","npm:@shikijs/langs@3.23.0","sha256-jO1RBkaYIP+CglXYg/eXUynuKgTD058xZKOTeVQcXZY=",1771998046,[["@shikijs/types@3","@shikijs/types"]],{"desc":"TextMate grammars for Shiki in ESM","license":"MIT","pkg":"@shikijs/langs"}]
+}

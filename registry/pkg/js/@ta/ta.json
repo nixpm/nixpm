@@ -1,0 +1,3 @@
+{
+  "@tanstack/table-core": ["9.3.1","npm:@tanstack/table-core@9.3.1","sha256-bLfpS08dFAzVC+vs4at/I1Z3PIYlR2R7zCH1Wv5g3js=",1791823889,["@tanstack/store"],{"desc":"Headless UI for building powerful tables & datagrids for TS/JS.","license":"MIT"}]
+}

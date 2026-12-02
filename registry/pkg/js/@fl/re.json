@@ -1,0 +1,4 @@
+{
+  "@floating-ui/react": ["0.27.20","npm:@floating-ui/react@0.27.20","sha256-LKOGdB6wTbybAam244nDJW1V+w3w3AWhdl4J2fvi3WA=",1783759293,["@floating-ui/react-dom","@floating-ui/utils","tabbable"],{"desc":"Floating UI for React","license":"MIT"}],
+  "@floating-ui/react-dom": ["2.1.9","npm:@floating-ui/react-dom@2.1.9","sha256-0MZFHQ9qrJThE8/SaQnVt7/8TuC57QZaMA6/havCLus=",1783759292,["@floating-ui/dom"],{"desc":"Floating UI for React DOM","license":"MIT"}]
+}

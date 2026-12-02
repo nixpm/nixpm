@@ -1,0 +1,3 @@
+{
+  "new-github-release-url": ["2.0.0","npm:new-github-release-url@2.0.0","sha256-5kEFRXnefOF/XQGerWqZb3dvKrWAN11XQ2sDaj5E5dk=",1634572205,[["type-fest@2","type-fest"]],{"desc":"Generate a URL for opening a new GitHub release with prefilled tag, body, and other fields","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@lit/reactive-element": ["2.1.2","npm:@lit/reactive-element@2.1.2","sha256-X/JY80+cyzYJCaUHc3/L6/PfQ0etDBL2lx+VZw5KcgA=",1766527411,["@lit-labs/ssr-dom-shim"],{"desc":"A simple low level base class for creating fast, lightweight web components","license":"BSD-3-Clause"}]
+}

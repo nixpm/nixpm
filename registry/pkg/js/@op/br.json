@@ -1,0 +1,4 @@
+{
+  "@opentelemetry/browser-api": ["0.1.0","npm:@opentelemetry/browser-api@0.1.0","sha256-G4dRdwqHrxL3/sr3+nnSzmREuCwzzvcp6Y0aO7v8ygI=",1794358280,["@opentelemetry/api-logs"],{"desc":"OpenTelemetry browser API: the contract between browser SDKs and instrumentations.","license":"Apache-2.0"}],
+  "@opentelemetry/browser-instrumentation": ["0.11.0","npm:@opentelemetry/browser-instrumentation@0.11.0","sha256-qSVNl1l33qTjNwR0clGZnkqF/bT2E6FcA7rYMOQk23M=",1794358286,["@opentelemetry/api-logs","@opentelemetry/browser-api","@opentelemetry/semantic-conventions","web-vitals"],{"desc":"OpenTelemetry browser instrumentations.","license":"Apache-2.0"}]
+}

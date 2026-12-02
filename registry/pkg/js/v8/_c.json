@@ -1,0 +1,4 @@
+{
+  "v8-compile-cache": ["2.4.0","npm:v8-compile-cache@2.4.0","sha256-WdBFg8uSk7Cb4JPFJ4o1de2k+9Fqwb0z5usqDFKClcE=",1692049126,[],{"desc":"Require hook for automatic V8 compile cache persistence","license":"MIT"}],
+  "v8-compile-cache-lib": ["3.0.1","npm:v8-compile-cache-lib@3.0.1","sha256-g2oJ03XWSbKQCUD8fZGVDsauWJrYN9xEpj3elQkXH2w=",1650071019,[],{"desc":"Require hook for automatic V8 compile cache persistence","license":"MIT"}]
+}

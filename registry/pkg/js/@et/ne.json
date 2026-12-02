@@ -1,0 +1,3 @@
+{
+  "@ethersproject/networks": ["5.8.0","npm:@ethersproject/networks@5.8.0","sha256-cGO8Ti+rtr4B5pLzu3rLaVwubvt0j5X55/NpWcw1kFY=",1740607295,["@ethersproject/logger"],{"desc":"Network definitions for ethers.","license":"MIT"}]
+}

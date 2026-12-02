@@ -1,0 +1,4 @@
+{
+  "@storybook/storybook-deployer": ["2.8.16","npm:@storybook/storybook-deployer@2.8.16","sha256-6yS2Aa3DuQjlmj6aW+VWpwqgZYkvF4wtFieQfoTVH+E=",1666211997,[["git-url-parse@12","git-url-parse"],["glob@7","glob"],"parse-repo",["shelljs@0.8","shelljs"],["yargs@15","yargs"]],{"bin":{"storybook-to-aws-s3":"bin/storybook_to_aws_s3","storybook-to-ghpages":"bin/storybook_to_ghpages"},"desc":"Deploy your storybook as a webapp.","license":"MIT"}],
+  "@stripe/stripe-js": ["10.4.0","npm:@stripe/stripe-js@10.4.0","sha256-9vD8+7hWv+3eO7k/FAIbSiPQhNZ4pEAcxVeJhgIB+0U=",1795549400,[],{"desc":"Stripe.js loading utility","license":"MIT"}]
+}

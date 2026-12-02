@@ -1,0 +1,4 @@
+{
+  "vlq": ["2.0.4","npm:vlq@2.0.4","sha256-c57Tn6QnUQu6slmft2nADrwoeOZ23PHOeiMgHDg91og=",1634577153,[],{"desc":"Generate, and decode, base64 VLQ mappings for source maps and other uses","license":"MIT"}],
+  "vlq@0.2": ["0.2.3","npm:vlq@0.2.3","sha256-eauPsMKlN/MGjM42zUnOWDecu+6PA0wm9ZKupEthQMQ=",1507042933,[],{"desc":"Generate, and decode, base64 VLQ mappings for source maps and other uses","license":"MIT","pkg":"vlq"}]
+}

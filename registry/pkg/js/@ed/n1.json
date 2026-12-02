@@ -1,0 +1,3 @@
+{
+  "@edsdk/n1ed-react": ["2.0.0","npm:@edsdk/n1ed-react@2.0.0","sha256-wEbu4eYnznekHVgScCxuUmaaUi4tB7ozzES0VW3xTes=",1794763628,["@tinymce/tinymce-react",["react-dom@18","react-dom"],["react@18","react"]],{"desc":"N1ED editor as a React component","license":"LGPL v3"}]
+}

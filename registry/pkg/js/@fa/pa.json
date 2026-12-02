@@ -1,0 +1,4 @@
+{
+  "@fast-csv/parse": ["5.0.8","npm:@fast-csv/parse@5.0.8","sha256-UGu3mzLDXLuPkErH++SfJlrEY5tgQ9HeH60OtQC/tKs=",1791214684,[],{"desc":"fast-csv parsing package","license":"MIT"}],
+  "@fast-csv/parse@4": ["4.3.6","npm:@fast-csv/parse@4.3.6","sha256-2PbOQnzeNEqqK4PsMQqJaOTYVNUGFqxzN0IuD4gMsPU=",1607061465,[["@types/node@14","@types/node"],"lodash.escaperegexp","lodash.groupby","lodash.isfunction","lodash.isnil","lodash.isundefined","lodash.uniq"],{"desc":"fast-csv parsing package","license":"MIT","pkg":"@fast-csv/parse"}]
+}

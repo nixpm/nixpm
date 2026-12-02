@@ -1,0 +1,3 @@
+{
+  "@hypnosphi/create-react-context": ["0.3.1","npm:@hypnosphi/create-react-context@0.3.1","sha256-MhT6syEiGPvu001/LuZc/VKmHxkBCKh0uJ/WX51S1VA=",1610391756,["gud","warning"],{"desc":"Polyfill for the proposed React context API","license":"MIT"}]
+}

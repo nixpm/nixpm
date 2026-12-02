@@ -1,0 +1,4 @@
+{
+  "@jsonjoy.com/buffers": ["17.67.0","npm:@jsonjoy.com/buffers@17.67.0","sha256-kuZMJ+6dSFY+rjgGs02M0bWH/SokLPi/gH2IMog7P9Y=",1770378924,[],{"desc":"Various helper utilities for working with buffers and binary data","license":"Apache-2.0"}],
+  "@jsonjoy.com/buffers@1": ["1.2.1","npm:@jsonjoy.com/buffers@1.2.1","sha256-E8WPOTtVHdHjfi6ezfzoMaNEfAWMPu0m+mrDBeiv6ZE=",1760636799,[],{"desc":"Various helper utilities for working with buffers and binary data","license":"Apache-2.0","pkg":"@jsonjoy.com/buffers"}]
+}

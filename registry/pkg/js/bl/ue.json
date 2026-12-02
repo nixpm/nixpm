@@ -1,0 +1,3 @@
+{
+  "bluebird": ["3.7.2","npm:bluebird@3.7.2","sha256-QFpOsRwV395zYalDbfym5+yuox74B7wgEJVXs+cJgsA=",1574981740,[],{"desc":"Full featured Promises/A+ implementation with exceptionally good performance","license":"MIT"}]
+}

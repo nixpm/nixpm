@@ -1,0 +1,3 @@
+{
+  "@material-ui/core": ["4.12.4","npm:@material-ui/core@4.12.4","sha256-bDc5eSt8CdKvm1rl85r/+Hf2WkdsegZmWGdjMMtA7Dg=",1648996659,[["@babel/runtime@7","@babel/runtime"],"@material-ui/styles","@material-ui/system","@material-ui/types","@material-ui/utils","@types/react-transition-group",["clsx@1","clsx"],"hoist-non-react-statics","popper.js","prop-types",["react-is@16","react-is"],"react-transition-group"],{"desc":"React components that implement Google's Material Design.","license":"MIT"}]
+}

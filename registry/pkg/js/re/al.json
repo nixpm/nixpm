@@ -1,3 +1,4 @@
 {
-  "real-require": ["1.0.0","npm:real-require@1.0.0","sha256-tUgjSIUC1mcidfAliTwsuAYOYrDxiiWCtaAIY4tDfiM=",1773509309,[],{"desc":"Keep require and import consistent after bundling or transpiling","license":"MIT"}]
+  "real-require": ["1.0.0","npm:real-require@1.0.0","sha256-tUgjSIUC1mcidfAliTwsuAYOYrDxiiWCtaAIY4tDfiM=",1773509309,[],{"desc":"Keep require and import consistent after bundling or transpiling","license":"MIT"}],
+  "real-require@0.1": ["0.1.0","npm:real-require@0.1.0","sha256-f7NmNNhyEOgGlUPLcDME6Y1jchJEWqp/sMzAW5Nq2AM=",1636110252,[],{"desc":"Keep require and import consistent after bundling or transpiling","license":"MIT","pkg":"real-require"}]
 }

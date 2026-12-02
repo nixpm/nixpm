@@ -1,0 +1,6 @@
+{
+  "@storybook/csf": ["0.1.13","npm:@storybook/csf@0.1.13","sha256-f2N9MvtW2tysXk7qcE8gWabfZmTfUUiKxZFAFMJ/ol8=",1735034186,[["type-fest@2","type-fest"]],{"desc":"Component Story Format (CSF) utilities","license":"MIT"}],
+  "@storybook/csf-plugin": ["8.6.19","npm:@storybook/csf-plugin@8.6.19","sha256-bRh9YIJBjMQ4VfN/Rs1VsH7IC9BUZXp4qz+plPGv2UQ=",1791832041,[["unplugin@1","unplugin"]],{"desc":"Enrich CSF files via static analysis","license":"MIT"}],
+  "@storybook/csf@0.0": ["0.0.1","npm:@storybook/csf@0.0.1","sha256-EMx2ntyGIjr+qB2NWIuf9vvHWB+GJn24opYJUf9jSQ4=",1575874602,["lodash"],{"desc":"Storybook Component Story Format (CSF) utilities","license":"MIT","pkg":"@storybook/csf"}],
+  "@styled-system/css": ["5.1.5","npm:@styled-system/css@5.1.5","sha256-BWrQVGvQe1UzcFBTNQtrNs/598GY+5woa7u6HARsjpQ=",1581971562,[],{"desc":"Styled System for the `css` prop","license":"MIT"}]
+}

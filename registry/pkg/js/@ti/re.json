@@ -1,0 +1,4 @@
+{
+  "@tippyjs/react": ["4.1.0","npm:@tippyjs/react@4.1.0","sha256-itqeicitsKhVK/iu7hrwFmkuTBDFqMyx3eWJSbDi6Rw=",1593747446,["tippy.js"],{"desc":"React component for Tippy.js","license":"MIT"}],
+  "@tiptap/react": ["3.35.1","npm:@tiptap/react@3.35.1","sha256-NRyOWIzDN3D3hrN36cFOo+ZoI8rosKO1h+LGXlaI5Ws=",1795784431,[["@types/use-sync-external-store@0.0","@types/use-sync-external-store"],["fast-equals@5","fast-equals"],"use-sync-external-store"],{"desc":"React components for tiptap","license":"MIT"}]
+}

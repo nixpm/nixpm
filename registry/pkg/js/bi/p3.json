@@ -1,0 +1,3 @@
+{
+  "bip39": ["3.1.2","npm:bip39@3.1.2","sha256-3l4tW6Kgo7CCWRVYUkpS0kbJ/6eSZDxNMkd9yTB/T5g=",1791913108,[["@noble/hashes@1","@noble/hashes"]],{"desc":"Bitcoin BIP39: Mnemonic code for generating deterministic keys","license":"ISC"}]
+}

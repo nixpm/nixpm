@@ -1,0 +1,4 @@
+{
+  "@smithy/querystring-builder": ["4.5.2","npm:@smithy/querystring-builder@4.5.2","sha256-NP3hVp3yxObsZgajFjoK+dNG+2W+BXsg/kIk3MvxzKU=",1786814706,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/querystring-parser": ["4.5.2","npm:@smithy/querystring-parser@4.5.2","sha256-/GuOOppcpGwqoWCyklzSgeSc8RRNZMwViImxVyw+GFk=",1786814707,["@smithy/core","tslib"],{"license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@hutson/parse-repository-url": ["3.0.2","npm:@hutson/parse-repository-url@3.0.2","sha256-YPRlczH5dp9I7ojkzaFfB7it1JLJI5S7VbJ14Q8QaHY=",1553750637,[],{"desc":"Parse repository URLs to extract, SCM platform, domain, user, and project information.","license":"Apache-2.0"}],
+  "@hutson/parse-repository-url@5": ["5.0.0","npm:@hutson/parse-repository-url@5.0.0","sha256-eF8/neuizWQVtrq0V2qu2WX7YEQgTXTmUETRw/bNcDU=",1581895591,[],{"desc":"Parse repository URLs to extract, SCM platform, domain, user, and project information.","license":"Apache-2.0","pkg":"@hutson/parse-repository-url"}]
+}

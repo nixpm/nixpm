@@ -1,0 +1,3 @@
+{
+  "@supabase/functions-js": ["2.119.2","npm:@supabase/functions-js@2.119.2","sha256-HLcjs3KvhpZwCZMwm4MOyhZKZ8j4M8bQcyEEm/AKG+c=",1795084959,[["tslib@2","tslib"]],{"desc":"JS SDK to interact with Supabase Functions.","license":"MIT"}]
+}

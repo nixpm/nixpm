@@ -1,0 +1,3 @@
+{
+  "@rc-component/steps": ["1.2.5","npm:@rc-component/steps@1.2.5","sha256-BTWAPOx9IWBjOkpXD8iw7rA63pyw5jz5tT4Kfn2MX54=",1795594412,["@rc-component/util","clsx"],{"desc":"Step workflow component for React","license":"MIT"}]
+}

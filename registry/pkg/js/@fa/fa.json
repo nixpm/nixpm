@@ -1,3 +1,4 @@
 {
+  "@faker-js/faker": ["10.6.0","npm:@faker-js/faker@10.6.0","sha256-eotzTABDWHbaRJwtxhxaFQ3ks7grpeGK1YgIXeg1eMY=",1786726661,[],{"desc":"Generate massive amounts of fake contextual data","license":"MIT"}],
   "@fastify/fast-json-stringify-compiler": ["5.2.0","npm:@fastify/fast-json-stringify-compiler@5.2.0","sha256-GBBH1QJK2K49NkMlDw9UwH+GZJxf83fS/DdzEOjMRfs=",1794487706,["fast-json-stringify"],{"desc":"Build and manage the fast-json-stringify instances for the fastify framework","license":"MIT"}]
 }

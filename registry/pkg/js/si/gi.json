@@ -1,0 +1,3 @@
+{
+  "siginfo": ["2.0.0","npm:siginfo@2.0.0","sha256-coSKGNAemGVz4ZLZv1rHakLa/oUiOrnMJsMkm/tvZ0s=",1592339423,[],{"desc":"Utility module to print pretty messages on SIGINFO/SIGUSR1","license":"ISC"}]
+}

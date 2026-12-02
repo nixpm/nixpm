@@ -1,0 +1,3 @@
+{
+  "dmd": ["7.1.1","npm:dmd@7.1.1","sha256-MdEX9FjhZ1bUN07HxUBv04f7qUJN3dhwvf7VWDNnhmw=",1732893918,["array-back","cache-point","common-sequence","file-set","handlebars",["marked@4","marked"],["walk-back@5","walk-back"]],{"desc":"The default output template for jsdoc-to-markdown","license":"MIT"}]
+}

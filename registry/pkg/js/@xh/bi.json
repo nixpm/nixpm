@@ -1,0 +1,4 @@
+{
+  "@xhmikosr/bin-check": ["8.3.0","npm:@xhmikosr/bin-check@8.3.0","sha256-JgYvyE3/d8MMYpAbTfn5Tn/sQqac1ek3R1qkHjphBFc=",1791301002,[["isexe@4","isexe"],"tinyexec"],{"desc":"Check if a binary is working","license":"MIT"}],
+  "@xhmikosr/bin-wrapper": ["14.5.2","npm:@xhmikosr/bin-wrapper@14.5.2","sha256-srUQ1yMVVp+ZJ/2VrO16QhbdRXWMJ7fK4CH+tyJPHQc=",1791793444,["@xhmikosr/bin-check","@xhmikosr/downloader","@xhmikosr/os-filter-obj","binary-version-check"],{"desc":"Binary wrapper that makes your programs seamlessly available as local dependencies","license":"MIT"}]
+}

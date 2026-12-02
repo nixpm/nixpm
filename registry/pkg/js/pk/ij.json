@@ -1,0 +1,3 @@
+{
+  "pkijs": ["3.4.3","npm:pkijs@3.4.3","sha256-SMCXxKBnKTgsh0N/K4BNptBdVmOSSk1HXeIL+QYOxrY=",1792587238,[["@noble/hashes@1","@noble/hashes"],["asn1js@3","asn1js"],"bytestreamjs","pvtsutils",["pvutils@1","pvutils"],"tslib"],{"desc":"Public Key Infrastructure (PKI) is the basis of how identity and key management is performed on the web today. PKIjs is a pure JavaScript library implementing t","license":"BSD-3-Clause"}]
+}

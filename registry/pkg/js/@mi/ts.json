@@ -1,0 +1,8 @@
+{
+  "@microsoft/ts-command-line": ["4.2.3","npm:@microsoft/ts-command-line@4.2.3","sha256-Dkp7JvihzJyfb6TWG8qIFsJZy5Gcqu/OfWIFsfTcXq4=",1544202541,["@types/argparse",["@types/node@8","@types/node"],["argparse@1","argparse"],["colors@1","colors"]],{"desc":"An object-oriented command-line parser for TypeScript","license":"MIT"}],
+  "@microsoft/tsdoc": ["0.12.5","npm:@microsoft/tsdoc@0.12.5","sha256-Vu0zenM53mkN6Ma4h9X83OuduNnGP9a96vf/303oVK0=",1548802216,[],{"desc":"A parser for the TypeScript doc comment syntax","license":"MIT"}],
+  "@microsoft/tsdoc-config": ["0.16.2","npm:@microsoft/tsdoc-config@0.16.2","sha256-TvmTSJK+aUASj42hpTiA1JIHswXi2F60IkDuUoAje8Y=",1663124123,[["@microsoft/tsdoc@0.14","@microsoft/tsdoc"],["ajv@6","ajv"],"jju",["resolve@1","resolve"]],{"desc":"A loader for the tsdoc.json file","license":"MIT"}],
+  "@microsoft/tsdoc-config@0.18": ["0.18.3","npm:@microsoft/tsdoc-config@0.18.3","sha256-61aEEGPaJ2vFbJmuYsSz4sfpfTG5KIkspD3EpXTxzuo=",1790711478,[["@microsoft/tsdoc@0.17","@microsoft/tsdoc"],["ajv@8","ajv"],"jju","resolve"],{"desc":"A loader for the tsdoc.json file","license":"MIT","pkg":"@microsoft/tsdoc-config"}],
+  "@microsoft/tsdoc@0.14": ["0.14.2","npm:@microsoft/tsdoc@0.14.2","sha256-TxzV7rdI7FgewNjAx2fLfYTaZPstFaDfOnT9v9mr7cc=",1663124120,[],{"desc":"A parser for the TypeScript doc comment syntax","license":"MIT","pkg":"@microsoft/tsdoc"}],
+  "@microsoft/tsdoc@0.17": ["0.17.1","npm:@microsoft/tsdoc@0.17.1","sha256-Wl1BHiv7fSricG51DWcpi6ccxFA6SXAbd0XKwzs/fMs=",1790711338,[],{"desc":"A parser for the TypeScript doc comment syntax","license":"MIT","pkg":"@microsoft/tsdoc"}]
+}

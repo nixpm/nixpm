@@ -1,0 +1,3 @@
+{
+  "@opentelemetry/web-common": ["0.301.2","npm:@opentelemetry/web-common@0.301.2","sha256-RgAcYO1H5HT9KoNN3HUh3Vv6NMYanmtMgMKuDd6sNMc=",1794502964,["@opentelemetry/core","@opentelemetry/sdk-logs",["@opentelemetry/sdk-trace@3","@opentelemetry/sdk-trace"]],{"desc":"Common utilities for web instrumentation","license":"Apache-2.0"}]
+}

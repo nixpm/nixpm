@@ -1,0 +1,3 @@
+{
+  "loud-rejection": ["1.6.0","npm:loud-rejection@1.6.0","sha256-QI2MnBrSyF5ayorUMd30QcW9M9JTIhGMJqsgOSRPI3s=",1467583454,["currently-unhandled",["signal-exit@3","signal-exit"]],{"desc":"Make unhandled promise rejections fail loudly instead of the default silent fail","license":"MIT"}]
+}

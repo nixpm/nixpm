@@ -1,0 +1,3 @@
+{
+  "d3-brush": ["3.0.1","npm:d3-brush@3.0.1","sha256-ufvkQsgQ830+K6s1RZkCCGkO32hpnHa/qBZcLsVsSlw=",1793691002,["d3-dispatch","d3-drag","d3-interpolate","d3-selection","d3-transition"],{"desc":"Select a one- or two-dimensional region using the mouse or touch.","license":"ISC"}]
+}

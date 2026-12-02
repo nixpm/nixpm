@@ -1,0 +1,3 @@
+{
+  "@pkgjs/parseargs": ["0.11.0","npm:@pkgjs/parseargs@0.11.0","sha256-jYPBPivU/KM9c+qLyOi6CBeyiRI8sdVbU3GPZEROsw8=",1665411524,[],{"desc":"Polyfill of future proposal for `util.parseArgs()`","license":"MIT"}]
+}

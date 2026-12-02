@@ -1,0 +1,3 @@
+{
+  "@changesets/get-dependents-graph": ["3.0.0","npm:@changesets/get-dependents-graph@3.0.0","sha256-1c5HmIZlYQoHZYoK30I+6ADARBxKqlj8PfZ7LkKWKjI=",1786450275,["@changesets/types","semver"],{"desc":"Get the graph of dependents in a monorepo","license":"MIT"}]
+}

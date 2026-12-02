@@ -1,0 +1,5 @@
+{
+  "cluster-client": ["3.7.0","npm:cluster-client@3.7.0","sha256-DDuXV2D4yzYwWx57noVdsgGiE/Dgp6mCsHnKl5bdwNs=",1716639265,["byte","co","egg-logger",["is-type-of@1","is-type-of"],"json-stringify-safe",["long@4","long"],["sdk-base@4","sdk-base"],"serialize-json","tcp-base","utility"],{"desc":"Sharing Connection among Multi-Process Nodejs","license":"MIT"}],
+  "cluster-key-slot": ["1.1.2","npm:cluster-key-slot@1.1.2","sha256-/F6gs49103UQtvA9WYK6DzXCaVfBSQE8+YPS66b78kM=",1667311386,[],{"desc":"Generates CRC hashes for strings - for use by node redis clients to determine key slots.","license":"Apache-2.0"}],
+  "cluster-reload": ["2.0.0","npm:cluster-reload@2.0.0","sha256-kalflz8TxiwKEZ50+Zt77v51ixC/EpOTTU0GlsPmzX4=",1734267901,[],{"desc":"cluster workers reload","license":"MIT"}]
+}

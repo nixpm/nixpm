@@ -1,0 +1,3 @@
+{
+  "@oclif/screen": ["1.0.4","npm:@oclif/screen@1.0.4","sha256-h3XyMP3w8RlofMp/hGPIuC5Kiq294o/2q3cpO37gOcY=",1539401656,[],{"desc":"get stdout/stderr columns","license":"MIT"}]
+}

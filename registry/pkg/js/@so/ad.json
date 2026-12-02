@@ -1,0 +1,4 @@
+{
+  "@solana-program/address-lookup-table": ["0.16.0","npm:@solana-program/address-lookup-table@0.16.0","sha256-CJJXvJHO/iPYR8PlSW7E4PgF7OMBeusjCyT4UNTHc/k=",1792149847,[],{"desc":"The Solana Address Lookup Table program and its clients","license":"Apache-2.0"}],
+  "@solana/addresses": ["8.6.0","npm:@solana/addresses@8.6.0","sha256-az3oHn3UBkXNDwVBVALy0hKBkU2JplqXtXZxe2RXyDI=",1793217297,["@solana/assertions","@solana/codecs-core","@solana/codecs-strings","@solana/errors","@solana/nominal-types"],{"desc":"Helpers for generating account addresses","license":"MIT"}]
+}

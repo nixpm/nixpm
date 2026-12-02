@@ -1,0 +1,3 @@
+{
+  "capital-case": ["1.0.4","npm:capital-case@1.0.4","sha256-zcbFV+zyxjXI6L67seXVwAExcuID9rb64U71pNrZZh0=",1606869116,[["no-case@3","no-case"],"tslib",["upper-case-first@2","upper-case-first"]],{"desc":"Transform into a space separated string with each word capitalized","license":"MIT"}]
+}

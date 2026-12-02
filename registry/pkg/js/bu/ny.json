@@ -1,0 +1,3 @@
+{
+  "bunyan": ["2.0.5","npm:bunyan@2.0.5","sha256-Nh7VV/MaIL/l3nhqxc/+n8pJAHdIMK0FSqIRuryB/38=",1610148863,["dtrace-provider","exeunt","moment","mv","safe-json-stringify"],{"bin":{"bunyan":"bin/bunyan"},"desc":"a JSON logging library for node.js services","license":"MIT"}]
+}

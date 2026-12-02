@@ -1,3 +1,5 @@
 {
-  "iconv-lite": ["0.7.3","npm:iconv-lite@0.7.3","sha256-nug9GRBmRRozV1g8VR06VNUrFmtwR6NtbBKZAIczhI0=",1783101191,["safer-buffer"],{"desc":"Convert character encodings in pure javascript.","license":"MIT"}]
+  "iconv-lite": ["0.7.3","npm:iconv-lite@0.7.3","sha256-nug9GRBmRRozV1g8VR06VNUrFmtwR6NtbBKZAIczhI0=",1783101191,["safer-buffer"],{"desc":"Convert character encodings in pure javascript.","license":"MIT"}],
+  "iconv-lite@0.4": ["0.4.24","npm:iconv-lite@0.4.24","sha256-AKyquJsE0pmfPSGiC+7IuhvniNI9MEFVEub2XcvIKjc=",1534969392,["safer-buffer"],{"desc":"Convert character encodings in pure javascript.","license":"MIT","pkg":"iconv-lite"}],
+  "iconv-lite@0.6": ["0.6.3","npm:iconv-lite@0.6.3","sha256-5WTD6wj4xQL0yKVTnCsqIUkbWZ6/A1wPKJeLlMvP6xA=",1621825217,["safer-buffer"],{"desc":"Convert character encodings in pure javascript.","license":"MIT","pkg":"iconv-lite"}]
 }

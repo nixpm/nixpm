@@ -1,0 +1,3 @@
+{
+  "b64": ["4.1.2","npm:b64@4.1.2","sha256-m2pbO2w6nUHoJ1rSMCUpXm5LGl/ZQMwMhjqSp4fMHNo=",1541204139,[["hoek@6","hoek"]],{"desc":"Base64 streaming encoder and decoder","license":"BSD-3-Clause"}]
+}

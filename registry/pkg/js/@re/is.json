@@ -1,0 +1,3 @@
+{
+  "@redux-saga/is": ["1.2.1","npm:@redux-saga/is@1.2.1","sha256-z44nTs/9Fg5viNnKEp8sa5ul4NC+ud7vjHRrOzMHfj0=",1761035141,["@redux-saga/symbols","@redux-saga/types"],{"desc":"Runtime type checking helpers","license":"MIT"}]
+}

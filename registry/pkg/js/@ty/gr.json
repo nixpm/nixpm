@@ -1,0 +1,4 @@
+{
+  "@types/graceful-fs": ["4.1.9","npm:@types/graceful-fs@4.1.9","sha256-d93kTBdA5BJ9VJH3eOWJM/udL6cvu7yMrwtd3unKlXQ=",1699339058,["@types/node"],{"desc":"TypeScript definitions for graceful-fs","license":"MIT"}],
+  "@types/graphql": ["14.5.0","npm:@types/graphql@14.5.0","sha256-mgE5wjMCMkS9KWSFY5sWi4Ti8Fqvyt8FlMo1qByXfTs=",1566575263,["graphql"],{"desc":"Stub TypeScript definitions entry for graphql, which provides its own types definitions","license":"MIT"}]
+}

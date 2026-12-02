@@ -1,0 +1,7 @@
+{
+  "replace-ext": ["0.0.1","npm:replace-ext@0.0.1","sha256-JU2aoSfXqDQlZfrl2OfCgJ0kWpMZH3oSfcAHzUXul2Y=",1393364054,[],{"desc":"Replaces a file extension with another one"}],
+  "replace-ext@1": ["1.0.1","npm:replace-ext@1.0.1","sha256-BUPdtDorxijuWqvzrjna7TH8QGUwJCi2QMKDvsk7SI0=",1588547348,[],{"desc":"Replaces a file extension with another one","license":"MIT","pkg":"replace-ext"}],
+  "replace-ext@2": ["2.0.0","npm:replace-ext@2.0.0","sha256-9s7liEgvgQYv+ad/Da3Za+6SCArEmGLFV2dWIV+OS1U=",1588554462,[],{"desc":"Replaces a file extension with another one.","license":"MIT","pkg":"replace-ext"}],
+  "replace-in-file": ["9.0.0","npm:replace-in-file@9.0.0","sha256-lT1wuwoMjZji01aHu3hLq9I6pXJ9FPPjfj/D2A0hL3c=",1785658447,["chalk",["glob@13","glob"],"yargs"],{"bin":{"replace-in-file":"dist/bin/cli.js"},"desc":"A simple utility to quickly replace text in one or more files.","license":"MIT"}],
+  "replacestream": ["4.0.3","npm:replacestream@4.0.3","sha256-aHhAQosm3fCd+mnjsd3ZGTG8Ujf5hQczKSi6gisefMk=",1505467274,[["escape-string-regexp@1","escape-string-regexp"],"object-assign",["readable-stream@2","readable-stream"]],{"desc":"A node.js through stream that does basic streaming text search and replace and is chunk boundary friendly","license":"BSD-3-Clause"}]
+}

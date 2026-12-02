@@ -1,0 +1,3 @@
+{
+  "cvss": ["1.0.5","npm:cvss@1.0.5","sha256-5oAPvJstII77m1PI4nsfu/OGru/P0biaa4QKzYKx3zY=",1546552601,[],{"desc":"A CommonJS library for working with Common Vulnerability Scoring System vectors and scores.","license":"ISC"}]
+}

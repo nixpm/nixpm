@@ -1,0 +1,4 @@
+{
+  "@sentry/server-runtime-injection": ["11.19.0","npm:@sentry/server-runtime-injection@11.19.0","sha256-m2iTMLYiSQsloO3NGqGN/sji16KN2bP2ShCXvwBPeJ0=",1795699815,["@sentry/core","@sentry/server-utils"],{"desc":"Runtime diagnostics-channel injection hooks for the Sentry JavaScript SDKs. Must be kept external (not bundled) when bundling a server.","license":"MIT"}],
+  "@sentry/server-utils": ["11.19.0","npm:@sentry/server-utils@11.19.0","sha256-FYQvxfAL8oSu6Fa7CiM+GfHUxfNpgm6t3q507POAAno=",1795699985,["@opentelemetry/api","@sentry/conventions","@sentry/core"],{"desc":"Server Utilities for all Sentry JavaScript SDKs","license":"MIT"}]
+}

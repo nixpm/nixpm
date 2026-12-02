@@ -1,0 +1,3 @@
+{
+  "@ember/edition-utils": ["1.2.0","npm:@ember/edition-utils@1.2.0","sha256-KAOFCm44ogEalEDV4baosIgTf3c2r10XhkaywSgV9Fc=",1576092035,[],{"desc":"Utilities to detect if a given edition is in use in an ember-cli application.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@changesets/cli": ["3.0.3","npm:@changesets/cli@3.0.3","sha256-bSsSye5Qz6JOJ4RXLJPXVZaCoJa2asoq7qhPV1waMtY=",1789399874,["@changesets/apply-release-plan","@changesets/assemble-release-plan","@changesets/changelog-git","@changesets/config","@changesets/errors","@changesets/get-dependents-graph","@changesets/git","@changesets/pre","@changesets/read","@changesets/should-skip-package","@changesets/types","@changesets/write","@clack/prompts","@manypkg/get-packages","@pnpm/deps.graph-sequencer","cac","import-meta-resolve","launch-editor","package-manager-detector","semver","tinyexec"],{"bin":{"changeset":"bin.js"},"desc":"A tool to manage versioning and changelogs with a focus on monorepos","license":"MIT"}]
+}

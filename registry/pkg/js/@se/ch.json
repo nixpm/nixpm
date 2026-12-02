@@ -1,0 +1,3 @@
+{
+  "@semantic-release/changelog": ["7.0.0","npm:@semantic-release/changelog@7.0.0","sha256-4mkbb6lZukg4bcqYqsnRljaLwCieXFDGpFBzT/5j8po=",1784623080,["@semantic-release/error","aggregate-error","lodash-es"],{"desc":"semantic-release plugin to create or update a changelog file","license":"MIT"}]
+}

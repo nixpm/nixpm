@@ -1,0 +1,4 @@
+{
+  "pidtree": ["1.0.0","npm:pidtree@1.0.0","sha256-RtIRIbeFX8SLBWzFl16FTE1HlYs9yPDEYwgJtwJWR6I=",1780918955,[],{"bin":{"pidtree":"bin/pidtree.js"},"desc":"Cross platform children list of a PID","license":"MIT"}],
+  "pidtree@0.3": ["0.3.1","npm:pidtree@0.3.1","sha256-IR9i/nAycIS837KPHJVED8cL078siyi7u1FMMoV/LVc=",1585264449,[],{"bin":{"pidtree":"bin/pidtree.js"},"desc":"Cross platform children list of a PID","license":"MIT","pkg":"pidtree"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@aws-crypto/supports-web-crypto": ["5.2.0","npm:@aws-crypto/supports-web-crypto@5.2.0","sha256-US9wD0pzwIoDN8pTfokCfgmnG51u8lFVJqcsVJ7ZXuQ=",1697485485,["tslib"],{"desc":"Provides functions for detecting if the host environment supports the WebCrypto API","license":"Apache-2.0"}]
+}

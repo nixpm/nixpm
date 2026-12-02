@@ -1,4 +1,11 @@
 {
+  "flat": ["6.0.1","npm:flat@6.0.1","sha256-VU0sPTKPpA7Y4BP/h6VgJZxIlbSQUk6fgr+VCKpFAyA=",1695134839,[],{"bin":{"flat":"cli.js"},"desc":"Take a nested Javascript object and flatten it, or unflatten an object with delimited keys","license":"BSD-3-Clause"}],
   "flat-cache": ["6.1.23","npm:flat-cache@6.1.23","sha256-9CfdCynNvD3FrmqqBCIqn4jJtFdVVo5F+l25n7Z9kkM=",1782584427,["cacheable","flatted",["hookified@1","hookified"]]],
-  "flatted": ["3.5.0","npm:flatted@3.5.0","sha256-FZYOJ1Eb2WyyfMr3oN2gW/QvRHqZ0864SNPVJ+HxPHQ=",1796037996]
+  "flat-cache@2": ["2.0.1","npm:flat-cache@2.0.1","sha256-cJ0Edw+F/IlcVgQhog5r/IPG0UVLvQP04/q7CVx+K38=",1547002329,[["flatted@2","flatted"],["rimraf@2","rimraf"],"write"],{"desc":"A stupidly simple key/value storage using files to persist some data","license":"MIT","pkg":"flat-cache"}],
+  "flat-cache@3": ["3.2.0","npm:flat-cache@3.2.0","sha256-iL7WP9EZ9VEMuI2CnNUkJUBFVBeohkmWTlUksc9PONs=",1699834035,["flatted",["keyv@4","keyv"],["rimraf@3","rimraf"]],{"desc":"A stupidly simple key/value storage using files to persist some data","license":"MIT","pkg":"flat-cache"}],
+  "flat-cache@4": ["4.0.1","npm:flat-cache@4.0.1","sha256-XZCjihsP2H9Raj08W1+SjfaeJKflBmtjpyGxCtWY62E=",1709395781,["flatted",["keyv@4","keyv"]],{"desc":"A stupidly simple key/value storage using files to persist some data","license":"MIT","pkg":"flat-cache"}],
+  "flat@5": ["5.0.2","npm:flat@5.0.2","sha256-ezYyo/YmLbt2ZYlsHJEvsmE3IggEDnohmqmmjnRmjVA=",1596727742,[],{"bin":{"flat":"cli.js"},"desc":"Take a nested Javascript object and flatten it, or unflatten an object with delimited keys","license":"BSD-3-Clause","pkg":"flat"}],
+  "flatted": ["3.5.0","npm:flatted@3.5.0","sha256-FZYOJ1Eb2WyyfMr3oN2gW/QvRHqZ0864SNPVJ+HxPHQ=",1796037996],
+  "flatted@2": ["2.0.2","npm:flatted@2.0.2","sha256-+bwSR2U9sU4RYnuMWsOs+pyTnkCvcnuUS2cSsNDPgVs=",1585469156,[],{"desc":"A super light and fast circular JSON parser.","license":"ISC","pkg":"flatted"}],
+  "flatten": ["1.0.3","npm:flatten@1.0.3","sha256-I/nUbCgXkGA9kE6t9MvWh6w4elEnOwL67fL1RCLM7lE=",1572489831,[],{"desc":"Flatten arbitrarily nested arrays into a non-nested list of non-array items. Maintained for legacy compatibility.","license":"MIT"}]
 }

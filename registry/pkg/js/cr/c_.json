@@ -1,0 +1,4 @@
+{
+  "crc": ["3.8.0","npm:crc@3.8.0","sha256-+YZdyXStWcF/nAHXvLpravcZCHodarDty0u6kwiYGNM=",1532567395,[["buffer@5","buffer"]],{"desc":"Module for calculating Cyclic Redundancy Check (CRC) for Node.js and the Browser.","license":"MIT"}],
+  "crc-32": ["1.2.2","npm:crc-32@1.2.2","sha256-qjyyYOy3PdleireH+XZT/6OIF0UEYncSLzW0/Bd/HRw=",1649113552,[],{"bin":{"crc32":"bin/crc32.njs"},"desc":"Pure-JS CRC-32","license":"Apache-2.0"}]
+}

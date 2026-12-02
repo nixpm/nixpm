@@ -1,0 +1,4 @@
+{
+  "@storybook/test": ["8.6.19","npm:@storybook/test@8.6.19","sha256-avjGfSLueJFhdksTF1HZLx8eYgZoXW//o/0wGJZuofE=",1791832052,["@storybook/global","@storybook/instrumenter",["@testing-library/dom@10","@testing-library/dom"],["@testing-library/jest-dom@6","@testing-library/jest-dom"],["@testing-library/user-event@14","@testing-library/user-event"],["@vitest/expect@2","@vitest/expect"],["@vitest/spy@2","@vitest/spy"]],{"license":"MIT"}],
+  "@storybook/testing-library": ["0.2.2","npm:@storybook/testing-library@0.2.2","sha256-BXQPIHLeBsoLpq1wcDaH13Jh0yAB6SGmgWXOUhVN7kk=",1696241053,[["@testing-library/dom@9","@testing-library/dom"],"@testing-library/user-event","ts-dedent"],{"desc":"Instrumented version of Testing Library for Storybook Interactions","license":"MIT"}]
+}

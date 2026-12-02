@@ -1,0 +1,3 @@
+{
+  "@commitlint/rules": ["21.2.4","npm:@commitlint/rules@21.2.4","sha256-GJmKnZrU5YV5V/xY9nURoICBAOCcaw9b4dN5gMv2gcc=",1792327896,["@commitlint/ensure","@commitlint/message","@commitlint/to-lines","@commitlint/types"],{"desc":"Lint your commit messages","license":"MIT"}]
+}

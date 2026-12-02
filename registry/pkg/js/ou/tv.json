@@ -1,0 +1,3 @@
+{
+  "outvariant": ["1.4.3","npm:outvariant@1.4.3","sha256-BZMzrQzXJyllfUpLDY8q93zI3z7LVAiTx3LtB2hrzJA=",1720173728,[],{"desc":"Type-safe implementation of invariant with positionals.","license":"MIT"}]
+}

@@ -1,0 +1,15 @@
+{
+  "@types/co-body": ["6.1.3","npm:@types/co-body@6.1.3","sha256-GNUn+612Sx3dJSbaz0OQAPNonHiwXng/iqlsax1ace0=",1699317890,["@types/node","@types/qs"],{"desc":"TypeScript definitions for co-body","license":"MIT"}],
+  "@types/command-line-args": ["5.2.3","npm:@types/command-line-args@5.2.3","sha256-xlfbHzUK33CeBp/t75HOJ/rMcdckDSqJEWwtm/eReB8=",1699386721,[],{"desc":"TypeScript definitions for command-line-args","license":"MIT"}],
+  "@types/commander": ["2.12.5","npm:@types/commander@2.12.5","sha256-ZIf0dioUkhhnauI9LWOYTI2+aXOtcBz+HsCiMnr9WLI=",1729648035,["commander"],{"desc":"Stub TypeScript definitions entry for commander, which provides its own types definitions","license":"MIT"}],
+  "@types/connect": ["3.4.38","npm:@types/connect@3.4.38","sha256-oDFlyqhIJAoDT1gM7R3bpJIymAqWyuuRoUJKK3tdS7g=",1699318654,["@types/node"],{"desc":"TypeScript definitions for connect","license":"MIT"}],
+  "@types/connect-history-api-fallback": ["1.5.4","npm:@types/connect-history-api-fallback@1.5.4","sha256-B+blDCRBAPtPaYMTgf5+yBT5PDfFMPqwRToIw5ah2sc=",1700524395,["@types/express-serve-static-core","@types/node"],{"desc":"TypeScript definitions for connect-history-api-fallback","license":"MIT"}],
+  "@types/content-disposition": ["0.5.9","npm:@types/content-disposition@0.5.9","sha256-Qinfic9dRC/edqv3q4eRky5x0r/PWagzYqzyfIBKOoQ=",1749262551,[],{"desc":"TypeScript definitions for content-disposition","license":"MIT"}],
+  "@types/convert-source-map": ["2.0.3","npm:@types/convert-source-map@2.0.3","sha256-IwnPLNcYixAdQj77V2/lLm2bIW4OPwfTkYyW7fomp+M=",1699318978,[],{"desc":"TypeScript definitions for convert-source-map","license":"MIT"}],
+  "@types/cookie": ["1.0.0","npm:@types/cookie@1.0.0","sha256-IuORbiXr85GhM8jqaMV0fP8WbZ8FWGxZuvkclSz/HXs=",1730242986,["cookie"],{"desc":"Stub TypeScript definitions entry for cookie, which provides its own types definitions","license":"MIT"}],
+  "@types/cookie-session": ["2.0.49","npm:@types/cookie-session@2.0.49","sha256-Znont7Eu2z9QeWL4oUW0hmLFpkC54BIVaR3hwNY5gJs=",1713339369,["@types/express","@types/keygrip"],{"desc":"TypeScript definitions for cookie-session","license":"MIT"}],
+  "@types/cookiejar": ["2.1.5","npm:@types/cookiejar@2.1.5","sha256-qQ6fI5O1GZOPDqk8NCCBUGNiXOwe9YflecB0lsVlDf8=",1700524437,[],{"desc":"TypeScript definitions for cookiejar","license":"MIT"}],
+  "@types/cookies": ["0.9.2","npm:@types/cookies@0.9.2","sha256-M1BK0sUisg+7YnO5E7nx0dge08B1FIeTSyP4EO29nQc=",1761278848,["@types/connect","@types/express","@types/keygrip","@types/node"],{"desc":"TypeScript definitions for cookies","license":"MIT"}],
+  "@types/core-js": ["2.5.8","npm:@types/core-js@2.5.8","sha256-qgjtpHA14kXqhJTVVfEDdzXirOfKE/p44eeYe8902Po=",1699319258,[],{"desc":"TypeScript definitions for core-js","license":"MIT"}],
+  "@types/cors": ["2.8.19","npm:@types/cors@2.8.19","sha256-YpZpIceWUWAMhGBQuI20+EMLCxFTJx4+3NZRY265H0Y=",1749262586,["@types/node"],{"desc":"TypeScript definitions for cors","license":"MIT"}]
+}

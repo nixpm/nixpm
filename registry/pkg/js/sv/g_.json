@@ -1,0 +1,6 @@
+{
+  "svg-parser": ["2.1.0","npm:svg-parser@2.1.0","sha256-OyYEbwt9Cf4bBYYHu662+sxpW7B5tmJQFbeIEosr6gs=",1787509968,[],{"desc":"Create a JSON-friendly object from an SVG string","license":"MIT"}],
+  "svg-pathdata": ["9.0.0","npm:svg-pathdata@9.0.0","sha256-O95e8ZVckbig4czO+eJ2ev6qcHtQlZIAys87FIBo134=",1774619611,[],{"desc":"Manipulate SVG path data (path[d] attribute content) simply and efficiently.","license":"MIT"}],
+  "svg-pathdata@6": ["6.0.3","npm:svg-pathdata@6.0.3","sha256-uMpu8eaB1g/lTdBd6ZtatMgWI79mNtLiOSiOJrIAYUE=",1631977615,[],{"desc":"Manipulate SVG path data (path[d] attribute content) simply and efficiently.","license":"MIT","pkg":"svg-pathdata"}],
+  "svg-tags": ["1.0.0","npm:svg-tags@1.0.0","sha256-XqFEu4fKYAmxxua/33V/ysZttPbUk8d4Zwm2cuzbREU=",1409778536,[],{"desc":"List of standard SVG tags."}]
+}

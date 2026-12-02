@@ -1,0 +1,4 @@
+{
+  "@eggjs/dynamic-inject": ["4.1.0","npm:@eggjs/dynamic-inject@4.1.0","sha256-ayaB8SyCLse5nUAr1T9XTpgc2TOVAJ3b3WRjd1QpoWY=",1791361354,["@eggjs/core-decorator","@eggjs/tegg-types"],{"desc":"tegg dynamic inject decorator","license":"MIT"}],
+  "@eggjs/dynamic-inject-runtime": ["4.1.0","npm:@eggjs/dynamic-inject-runtime@4.1.0","sha256-lIlhIroUlATk1yT+qXqpXG2wzZwvGhsh8Gf2/ft/dEs=",1791361754,["@eggjs/core-decorator","@eggjs/dynamic-inject","@eggjs/lifecycle","@eggjs/metadata","@eggjs/tegg-common-util","@eggjs/tegg-runtime","@eggjs/tegg-types"],{"desc":"tegg dynamic inject runtime","license":"MIT"}]
+}

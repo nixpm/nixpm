@@ -1,0 +1,3 @@
+{
+  "@soda/get-current-script": ["1.0.2","npm:@soda/get-current-script@1.0.2","sha256-F03q3jf8n1FCzvwtwBBaQR/8GolTp159v8AjJN4+f4Q=",1592273055,[],{"desc":"get the current executing script, with polyfills for IE9+ and Firefox","license":"MIT"}]
+}

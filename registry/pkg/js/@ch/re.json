@@ -1,0 +1,4 @@
+{
+  "@changesets/read": ["1.0.1","npm:@changesets/read@1.0.1","sha256-eGphSiumDPUAVQkFfwmylBgCuUKRpsy1QHYYMUK7rw0=",1788508098,["@changesets/git","@changesets/parse","@changesets/types"],{"desc":"Read changesets from disc, and return the information as JSON","license":"MIT"}],
+  "@chevrotain/regexp-to-ast": ["11.0.3","npm:@chevrotain/regexp-to-ast@11.0.3","sha256-Qtkat1Iy5u0L4ss8QMQQEgBVWl9d19xJxHuduw0dAUg=",1692054445,[],{"desc":"Parses a Regular Expression and outputs an AST","license":"Apache-2.0"}]
+}

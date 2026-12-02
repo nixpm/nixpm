@@ -1,0 +1,10 @@
+{
+  "metro-babel7-plugin-react-transform": ["0.39.1","npm:metro-babel7-plugin-react-transform@0.39.1","sha256-JK59YIgKLovkATA22WOCoP8gTzuzEEyZVGu9LZuaQDo=",1528993102,[["@babel/helper-module-imports@7","@babel/helper-module-imports"],"lodash"]],
+  "metro-cache": ["0.88.1","npm:metro-cache@0.88.1","sha256-eYkizHXcl519nBT8NK6z7LBJKSXJzAJLANs4oddMfa8=",1795707161,["exponential-backoff","flow-enums-runtime",["https-proxy-agent@7","https-proxy-agent"],"metro-core"],{"desc":"🚇 Cache layers for Metro.","license":"MIT"}],
+  "metro-cache-key": ["0.88.1","npm:metro-cache-key@0.88.1","sha256-3Bk1jEDzd27tpP66iGOTFFDMGzyG2fdBEv83lY6m/4k=",1795707137,["flow-enums-runtime"],{"desc":"🚇 Cache key utility.","license":"MIT"}],
+  "metro-core": ["0.88.1","npm:metro-core@0.88.1","sha256-ZXioJMycDd1+3pZOvjJfdU2Iiwg57PhlDRlAkskQlhc=",1795707092,["flow-enums-runtime","metro-resolver"],{"desc":"🚇 Metro's core package.","license":"MIT"}],
+  "metro-file-map": ["0.88.1","npm:metro-file-map@0.88.1","sha256-cQ+YPYUAD/ehAcRuizJ3Vp1t1d3/wxqdc1J8ng0fsMc=",1795707118,["debug","fb-watchman","flow-enums-runtime","invariant",["jest-worker@29","jest-worker"],"nullthrows"],{"desc":"[Experimental] - 🚇 File crawling, watching and mapping for Metro","license":"MIT"}],
+  "metro-minify-terser": ["0.88.1","npm:metro-minify-terser@0.88.1","sha256-1ZrDx7QT3qbcuor0eMrIg8lIQpArypyiCkSuuNVdlfk=",1795707183,["flow-enums-runtime","terser"],{"desc":"🚇 Minifier for Metro based on Terser.","license":"MIT"}],
+  "metro-resolver": ["0.88.1","npm:metro-resolver@0.88.1","sha256-i94FiNdB2uP7/M/QqPqJtmvks29IS2obgMV9z7uLkeM=",1795707106,["flow-enums-runtime"],{"desc":"🚇 Implementation of Metro's resolution logic.","license":"MIT"}],
+  "metro-runtime": ["0.88.1","npm:metro-runtime@0.88.1","sha256-fdC/9SXRA3eBm8qyKy1PjZa343sm1IZ10aggjSEItus=",1795707109,[["@babel/runtime@7","@babel/runtime"],"flow-enums-runtime"],{"desc":"🚇 Module required for evaluating Metro bundles.","license":"MIT"}]
+}

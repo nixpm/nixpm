@@ -1,0 +1,3 @@
+{
+  "neotraverse": ["0.6.18","npm:neotraverse@0.6.18","sha256-KFyEeJITnsfNlhjbEakGXR9nuKd0RSnt/qia6ojCNqk=",1723222199,[],{"desc":"traverse and transform objects by visiting every node on a recursive walk","license":"MIT"}]
+}

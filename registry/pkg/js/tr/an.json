@@ -1,0 +1,4 @@
+{
+  "transformers": ["2.1.0","npm:transformers@2.1.0","sha256-c2sUGHdLDv1sR96MnVMM4eOrmkMAocFyrYgpZ9B+Uo8=",1373674285,[["css@1","css"],["promise@2","promise"],["uglify-js@2","uglify-js"]],{"desc":"String/Data transformations for use in templating libraries, static site generators and web frameworks","license":"MIT"}],
+  "transliteration": ["2.7.0","npm:transliteration@2.7.0","sha256-V2cuV2vfxvnK9K1vZA7FBPMC54EeYQ/itGvlxkmfUGs=",1792762089,[],{"bin":{"slugify":"dist/bin/slugify","transliterate":"dist/bin/transliterate"},"desc":"Unicode to ASCII transliteration / slugify module for node.js, browser, Web Worker, ReactNative and CLI.","license":"MIT"}]
+}

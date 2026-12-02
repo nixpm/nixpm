@@ -1,0 +1,3 @@
+{
+  "syntax-error": ["1.4.0","npm:syntax-error@1.4.0","sha256-4nMaY9ZE3uTPSIrrshHygiCZVLIGnEptsY9ubma6u48=",1518173831,["acorn-node"],{"desc":"detect and report syntax errors in source code strings","license":"MIT"}]
+}

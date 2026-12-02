@@ -1,0 +1,3 @@
+{
+  "@dxup/nuxt": ["0.5.11","npm:@dxup/nuxt@0.5.11","sha256-GuT0tqShQRLuXLJ2hyBy57MLwA7E52Nc7PfQ0Ourzds=",1793873164,["@dxup/unimport","@nuxt/kit","@vue/compiler-dom","chokidar","knitwork","magic-string","pathe","tinyglobby","unplugin"],{"desc":"TypeScript plugin for Nuxt","license":"MIT"}]
+}

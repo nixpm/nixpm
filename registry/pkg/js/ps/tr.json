@@ -1,0 +1,3 @@
+{
+  "pstree.remy": ["1.1.8","npm:pstree.remy@1.1.8","sha256-u/zHhUvpSDUPGBEQawXGTrp6uwupxExDIZ8AIA5fojU=",1589641123,[],{"desc":"Collects the full tree of processes from /proc","license":"MIT"}]
+}

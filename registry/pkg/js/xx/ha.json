@@ -1,0 +1,4 @@
+{
+  "xxhash-wasm": ["1.1.0","npm:xxhash-wasm@1.1.0","sha256-N0Nh4fcaTbczHyt5rFfxHOBB4/l7/cA/ttzTg3kVckg=",1732023743,[],{"desc":"A WebAssembly implementation of xxHash","license":"MIT"}],
+  "xxhashjs": ["0.2.2","npm:xxhashjs@0.2.2","sha256-dk99BKJgKWjizq9+pfgweySW4fdSEGI3HDw1gs1lwxY=",1516258669,["cuint"],{"desc":"xxHash in Javascript","license":"MIT"}]
+}

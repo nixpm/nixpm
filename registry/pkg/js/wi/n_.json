@@ -1,0 +1,3 @@
+{
+  "win-release": ["1.1.1","npm:win-release@1.1.1","sha256-OYgSE71RZ11krJQBvKDdPa80RtkyKe1Z0ALSLldGjvs=",1441994858,[["semver@5","semver"]],{"desc":"Get the name of a Windows version from the release number: 5.1.2600 → XP","license":"MIT"}]
+}

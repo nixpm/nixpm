@@ -1,0 +1,5 @@
+{
+  "bplist-creator": ["0.1.1","npm:bplist-creator@0.1.1","sha256-Ffb8RK3UCDEOW5cFreqrOmY9p2ZTF9RiYK+9XxXLdVU=",1651613592,[["stream-buffers@2","stream-buffers"]],{"desc":"Binary Mac OS X Plist (property list) creator.","license":"MIT"}],
+  "bplist-parser": ["0.7.0","npm:bplist-parser@0.7.0","sha256-0T6B65M3/DLhTFhigogGsB6s68Qt90Hb6KO4KpFeGIk=",1795630439,[],{"desc":"Binary plist parser.","license":"MIT"}],
+  "bplist-parser@0.3": ["0.3.2","npm:bplist-parser@0.3.2","sha256-6AX89vfJKMLhNYrcoKZ74Hd+xRMlnZz0/EDoVub7X4s=",1651613473,["big-integer"],{"desc":"Binary plist parser.","license":"MIT","pkg":"bplist-parser"}]
+}

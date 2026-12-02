@@ -1,0 +1,3 @@
+{
+  "@bytecodealliance/preview2-shim": ["0.30.0","npm:@bytecodealliance/preview2-shim@0.30.0","sha256-P8zA48l6vIwh7yOTNTkSLxfeMvTgtbYWSk5a8OP5A9c=",1792080504,["@bytecodealliance/jco-node-fs"],{"desc":"WASI Preview2 shim for JS environments","license":"(Apache-2.0 WITH LLVM-exception)"}]
+}

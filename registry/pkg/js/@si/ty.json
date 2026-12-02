@@ -1,0 +1,4 @@
+{
+  "@sinclair/typebox": ["0.34.52","npm:@sinclair/typebox@0.34.52","sha256-DtxYzI5d12WgOs0tNBWbOEhnQwKd2i/mduXtroj0JCw=",1783804108,[],{"desc":"Json Schema Type Builder with Static Type Resolution for TypeScript","license":"MIT"}],
+  "@sinclair/typebox@0.27": ["0.27.12","npm:@sinclair/typebox@0.27.12","sha256-ljyB7Bu3bMhKwuScZyQAwqHU3tT3WxFxmRTxG6ZHd+Q=",1784196264,[],{"desc":"JSONSchema Type Builder with Static Type Resolution for TypeScript","license":"MIT","pkg":"@sinclair/typebox"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@shikijs/transformers": ["2.5.0","npm:@shikijs/transformers@2.5.0","sha256-2VSTaQr87UQ2ETv7k6D/FdgepptFmj1o1Kh0uGmkc64=",1739869836,[["@shikijs/core@2","@shikijs/core"],["@shikijs/types@2","@shikijs/types"]],{"desc":"Collective of common transformers transformers for Shiki","license":"MIT"}]
+}

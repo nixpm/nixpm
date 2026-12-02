@@ -1,0 +1,3 @@
+{
+  "@alifd/overlay": ["0.3.7","npm:@alifd/overlay@0.3.7","sha256-b2vO+XyK0pzumHB6+WxIeJKh8qx6yq6FWyhddAte9DU=",1741259271,["resize-observer-polyfill"],{"desc":"overlay base component","license":"MIT"}]
+}

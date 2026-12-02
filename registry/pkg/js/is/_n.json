@@ -1,4 +1,16 @@
 {
+  "is-nan": ["1.3.2","npm:is-nan@1.3.2","sha256-Ab/SegCE04V46SsS/BtseLUNu/pdo/jY6e/LpUa1nj0=",1608788623,["call-bind","define-properties"],{"desc":"ES2015-compliant shim for Number.isNaN - the global isNaN returns false positives.","license":"MIT"}],
+  "is-natural-number": ["4.0.1","npm:is-natural-number@4.0.1","sha256-4NpdlZl4+8HcxvO3brjd0z4Bqa0FQ/XSkjluYXerPVU=",1463398968,[],{"desc":"Check if a value is a natural number","license":"MIT"}],
+  "is-negated-glob": ["1.0.0","npm:is-negated-glob@1.0.0","sha256-NR2ZhRJHoEvM247BLE7OsYA5YNsJqsgvbf+P688vNg0=",1473377897,[],{"desc":"Returns an object with a `negated` boolean and the `!` stripped from negation patterns. Also respects extglobs.","license":"MIT"}],
+  "is-negative-zero": ["2.0.3","npm:is-negative-zero@2.0.3","sha256-pjmzOInFOe+sG4SnLIj7RRNjNilwl/XDxotGlBIV/Uo=",1708373326,[],{"desc":"Is this value negative zero? === will lie to you","license":"MIT"}],
   "is-network-error": ["1.3.2","npm:is-network-error@1.3.2","sha256-ZWgimNs5xjtfPHDOwwiEeIJyqiWTHz1wmI27be0kykk=",1778221069,[],{"desc":"Check if a value is a Fetch network error","license":"MIT"}],
-  "is-number": ["7.0.0","npm:is-number@7.0.0","sha256-sOcAFDhYCindWvE4jW6RNeoCBP4VZEyS7M3dq7cGgNI=",1530716938,[],{"desc":"Returns true if a number or string value is a finite number. Useful for regex matches, parsing, user input, etc.","license":"MIT"}]
+  "is-node-process": ["1.2.0","npm:is-node-process@1.2.0","sha256-P68CCqyFWqzqzn1gKhkzyd6KEjSEb1YwrAnOsTzq2d0=",1679589806,[],{"desc":"Reliably determines if the code is running in Node.js","license":"MIT"}],
+  "is-npm": ["6.1.0","npm:is-npm@6.1.0","sha256-KKgRoJQDkcNS6Z5arSQG71GrNvTIblrCSePZQWQUFM0=",1757524537,[],{"desc":"Check if your code is running as an npm script","license":"MIT"}],
+  "is-npm@1": ["1.0.0","npm:is-npm@1.0.0","sha256-yEJyxVfvRWvmUhMqXmWy8ulatK8KF1tX9DfpLaKsJTA=",1405848972,[],{"desc":"Check if your code is running as an npm script","license":"MIT","pkg":"is-npm"}],
+  "is-number": ["7.0.0","npm:is-number@7.0.0","sha256-sOcAFDhYCindWvE4jW6RNeoCBP4VZEyS7M3dq7cGgNI=",1530716938,[],{"desc":"Returns true if a number or string value is a finite number. Useful for regex matches, parsing, user input, etc.","license":"MIT"}],
+  "is-number-like": ["1.0.8","npm:is-number-like@1.0.8","sha256-e97xl0m+UXwjDqLSKadLaandoib6QkQrcajozJI/Cd4=",1498307707,["lodash.isfinite"],{"desc":"Checks whether provided parameter looks like a number","license":"ISC"}],
+  "is-number-object": ["1.1.1","npm:is-number-object@1.1.1","sha256-EAvKejiavTv/DGqwykBw7ZXiVrI+Y7JQgCLnShfswO4=",1734317956,["call-bound","has-tostringtag"],{"desc":"Is this value a JS Number object? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-number@2": ["2.1.0","npm:is-number@2.1.0","sha256-gOOq3CM4LvlBryFmgyUtb3pfCpBYr92CBiw2AJIlSCY=",1448200616,[["kind-of@3","kind-of"]],{"desc":"Returns true if the value is a number. comprehensive tests.","license":"MIT","pkg":"is-number"}],
+  "is-number@3": ["3.0.0","npm:is-number@3.0.0","sha256-iwxV0galuDYWXJ4R3386SK+vhLyZ0IPcIMTBdK9fLjg=",1473555090,[["kind-of@3","kind-of"]],{"desc":"Returns true if the value is a number. comprehensive tests.","license":"MIT","pkg":"is-number"}],
+  "is-number@4": ["4.0.0","npm:is-number@4.0.0","sha256-ejcTiqWVR9hmcdgLYIJtmGxwypWn7tbqANawue0dVi0=",1508219036,[],{"desc":"Returns true if the value is a number. comprehensive tests.","license":"MIT","pkg":"is-number"}]
 }

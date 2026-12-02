@@ -1,0 +1,7 @@
+{
+  "is-map": ["2.0.3","npm:is-map@2.0.3","sha256-IbeVvViHlKHhSs7mb7Cpv9ouxJaTyXrHgQWdraVDXIc=",1709916547,[],{"desc":"Is this value a JS Map? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-mobile": ["5.0.0","npm:is-mobile@5.0.0","sha256-O9/a5mYgya83zwy990izuWM3ZSupeVjGYOP6id4xqqo=",1729078177,[],{"desc":"Check if mobile browser.","license":"MIT"}],
+  "is-module": ["1.0.0","npm:is-module@1.0.0","sha256-wdzB+hziYJqUrSX103+NoHIc86HhxezrEkKnoKFWpMo=",1396313909,[],{"desc":"check if a source string is an es6 module","license":"MIT"}],
+  "is-my-ip-valid": ["1.0.1","npm:is-my-ip-valid@1.0.1","sha256-R9/fsj3MLz6pC08fwJ+1dEKezNKNCfo5/Yr1kZ2aZZc=",1646151758,[],{"license":"MIT"}],
+  "is-my-json-valid": ["2.20.6","npm:is-my-json-valid@2.20.6","sha256-a5aA8gB8Py2dRROYUo5X4sZvyTpdMkfJPOs8MedjXmc=",1636548621,["generate-function","generate-object-property","is-my-ip-valid","jsonpointer","xtend"],{"license":"MIT"}]
+}

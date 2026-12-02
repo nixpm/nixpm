@@ -1,0 +1,7 @@
+{
+  "graceful": ["2.0.0","npm:graceful@2.0.0","sha256-/VcXjWYJ5O1kQlN2clB0aumGnC5TZEh1hDYtBQgbjpk=",1734252306,["@fengmk2/ps-tree",["humanize-ms@2","humanize-ms"]],{"desc":"Graceful exit when `uncaughtException` emit, base on `process.on('uncaughtException')`.","license":"MIT"}],
+  "graceful-fs": ["4.2.12","npm:graceful-fs@4.2.12","sha256-66zdtlHDVmq4B+qyb7W+oKtOk8g9TLME7SeKTMpX57Y=",1794485184,[],{"desc":"A drop-in replacement for fs, making various improvements.","license":"BlueOak-1.0.0"}],
+  "graceful-fs@2": ["2.0.3","npm:graceful-fs@2.0.3","sha256-h1wWa6VJxIgiyTDE0gBaZCJxdQMLWjjbM5dWnpPCX30=",1395275586,[],{"desc":"A drop-in replacement for fs, making various improvements.","license":"BSD","pkg":"graceful-fs"}],
+  "graceful-fs@4": ["4.2.10","npm:graceful-fs@4.2.10","sha256-AUh4d+JbA0dSyhYmzx3ijrByR9pa70BABBehjnWiwG0=",1649092200,[],{"desc":"A drop-in replacement for fs, making various improvements.","license":"ISC","pkg":"graceful-fs"}],
+  "graceful-process": ["2.2.0","npm:graceful-process@2.2.0","sha256-wPYCLXNwgSM2jkHycgwsiMABk++NAu5a32A5o/tEnaE=",1747462146,["read-env-value"],{"desc":"graceful exit process even parent exit on SIGKILL.","license":"MIT"}]
+}

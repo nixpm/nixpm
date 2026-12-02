@@ -1,0 +1,5 @@
+{
+  "@swc/core": ["1.16.22","npm:@swc/core@1.16.22","sha256-Cjopnaw8zcDHywLn/PFaZ0cMXeDVnER3xOKqRVuVXMs=",1793875365,["@swc/counter","@swc/types"],{"desc":"Super-fast alternative for babel","license":"Apache-2.0"}],
+  "@swc/core@1": ["1.9.2","npm:@swc/core@1.9.2","sha256-D+kaFsUY7t4vZdVdFZsG4CKA2KbVYBwm1iLVzVe7SGQ=",1731297192,["@swc/counter","@swc/types"],{"desc":"Super-fast alternative for babel","license":"Apache-2.0","pkg":"@swc/core"}],
+  "@swc/counter": ["0.1.3","npm:@swc/counter@0.1.3","sha256-0BKnF7dbE3y4dTBypWRiKCXeTdiLqgRwPceIoVTpti0=",1707121186,[],{"desc":"Downloade counter for the swc project","license":"Apache-2.0"}]
+}

@@ -1,0 +1,8 @@
+{
+  "@types/web-bluetooth": ["0.0.22","npm:@types/web-bluetooth@0.0.22","sha256-WRoZRVlWxv3AZR97C64M91mTZ6jIzD8v7XxyGu/QV7A=",1792624071,[],{"desc":"TypeScript definitions for web-bluetooth","license":"MIT"}],
+  "@types/web-bluetooth@0.0": ["0.0.21","npm:@types/web-bluetooth@0.0.21","sha256-BjDvY0JaexbaxKIx/ljuJp/Cm962FKp5wjfkswH1Sn4=",1740785525,[],{"desc":"TypeScript definitions for web-bluetooth","license":"MIT","pkg":"@types/web-bluetooth"}],
+  "@types/webidl-conversions": ["7.0.3","npm:@types/webidl-conversions@7.0.3","sha256-ZlbkWcReZ/Ycz86qrELikIveY9TuJBrhgOrIfRNoyPs=",1699383700,[],{"desc":"TypeScript definitions for webidl-conversions","license":"MIT"}],
+  "@types/webpack": ["5.28.5","npm:@types/webpack@5.28.5","sha256-u1O8YhbRTFIDfT160/NZEWEhBx+BiQfiRiDWTA8X3Fw=",1699390224,["@types/node","tapable","webpack"],{"desc":"TypeScript definitions for webpack","license":"MIT"}],
+  "@types/webpack-env": ["1.18.8","npm:@types/webpack-env@1.18.8","sha256-JjG/KrRbVxIKQ1PpRFO24HOuUp2iPSFBs/L4VtrFTck=",1738098155,[],{"desc":"TypeScript definitions for webpack-env","license":"MIT"}],
+  "@types/webxr": ["0.5.24","npm:@types/webxr@0.5.24","sha256-lCeRqi9I7YzyKkYie1APc5u2aojzN+S7YDgMLMRMc0k=",1759171223,[],{"desc":"TypeScript definitions for webxr","license":"MIT"}]
+}

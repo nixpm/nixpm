@@ -1,3 +1,4 @@
 {
+  "@es-joy/resolve.exports": ["1.2.0","npm:@es-joy/resolve.exports@1.2.0","sha256-oyO57YBtgPhx6qUmpxJhUdy7hoeLDYUTERVMJ/FLdGk=",1761669739,[],{"desc":"A tiny (952b), correct, general-purpose, and configurable \"exports\" and \"imports\" resolver without file-system reliance","license":"MIT"}],
   "@eslint-community/regexpp": ["4.12.4","npm:@eslint-community/regexpp@4.12.4","sha256-fBDRrupJWoW/pZYhSYDf6SoW9A90eagcjqFA2ZXPn2Q=",1795776897]
 }

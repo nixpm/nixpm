@@ -1,0 +1,6 @@
+{
+  "@algolia/recommend": ["5.65.0","npm:@algolia/recommend@5.65.0","sha256-C5N7bwwj0QLgYj+MPgjx64V665N4EMn16KToO3Cu3vs=",1794923577,["@algolia/client-common","@algolia/requester-browser-xhr","@algolia/requester-fetch","@algolia/requester-node-http"],{"desc":"JavaScript client for recommend","license":"MIT"}],
+  "@algolia/requester-browser-xhr": ["5.65.0","npm:@algolia/requester-browser-xhr@5.65.0","sha256-xmUV4RYJLdRkujlacAyPryGBlvAVAb2Op+DZkhzBq+w=",1794923468,["@algolia/client-common"],{"desc":"Promise-based request library for browser using xhr.","license":"MIT"}],
+  "@algolia/requester-fetch": ["5.65.0","npm:@algolia/requester-fetch@5.65.0","sha256-y4UzQoJZRGuPJyoh7yz1CeOnxmMI1S2mmKYVE+RwKmE=",1794923449,["@algolia/client-common"],{"desc":"Promise-based request library using Fetch.","license":"MIT"}],
+  "@algolia/requester-node-http": ["5.65.0","npm:@algolia/requester-node-http@5.65.0","sha256-yyRjRA8Zm23D3/wDVOIZeFt8QxlhR5C4iIt2jzb4U/s=",1794923448,["@algolia/client-common"],{"desc":"Promise-based request library for node using the native http module.","license":"MIT"}]
+}

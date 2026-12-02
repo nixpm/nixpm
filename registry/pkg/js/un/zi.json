@@ -1,0 +1,4 @@
+{
+  "unzip-response": ["2.0.1","npm:unzip-response@2.0.1","sha256-FAX8gnmk9VZJOw5vbvAFWysf2sTjVMZ/6mP7fSCyUdo=",1473187388,[],{"desc":"Unzip a HTTP response if needed","license":"MIT"}],
+  "unzipper": ["0.12.5","npm:unzipper@0.12.5","sha256-2615pisxH3A3jSH+5gLdGVri3nQoLlFCW4EbAPBvOWE=",1782059763,["bluebird","duplexer2",["fs-extra@11","fs-extra"],"graceful-fs","node-int64"],{"desc":"Unzip cross-platform streaming API","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@ember-data/adapter": ["5.9.1","npm:@ember-data/adapter@5.9.1","sha256-b9U3n7y1u0p0x/ZalHZ/3RQvm1JAkGJpmPFIc8humTg=",1788592653,["@embroider/macros","@warp-drive/core","@warp-drive/legacy","@warp-drive/utilities","warp-drive"],{"desc":"(Legacy) JSON:API and REST Implementations of the Adapter Interface for use with @ember-data/store","license":"MIT"}],
+  "@embroider/addon-shim": ["1.11.0","npm:@embroider/addon-shim@1.11.0","sha256-bF6/EAHCqZdIA7i/sAkPebD6MC4NMJFK82zi4EPuD8g=",1792778694,[],{"desc":"Make v2 addons work in non-Embroider apps.","license":"MIT"}]
+}

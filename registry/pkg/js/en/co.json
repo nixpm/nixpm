@@ -1,3 +1,6 @@
 {
-  "encodeurl": ["2.0.3","npm:encodeurl@2.0.3","sha256-HAgDFvkLaXAiVuu8LlxxS+3SfzY7PqX7tlQnbQI3CZI=",1794507330,[],{"desc":"Encode a URL to a percent-encoded form, excluding already-encoded sequences","license":"MIT"}]
+  "encodeurl": ["2.0.3","npm:encodeurl@2.0.3","sha256-HAgDFvkLaXAiVuu8LlxxS+3SfzY7PqX7tlQnbQI3CZI=",1794507330,[],{"desc":"Encode a URL to a percent-encoded form, excluding already-encoded sequences","license":"MIT"}],
+  "encodeurl@1": ["1.0.4","npm:encodeurl@1.0.4","sha256-zi6fCMQouJpRxTPuxEn/fy5tUjAheoT15+k/nCbW2/s=",1794507324,[],{"desc":"Encode a URL to a percent-encoded form, excluding already-encoded sequences","license":"MIT","pkg":"encodeurl"}],
+  "encoding": ["0.1.14","npm:encoding@0.1.14","sha256-OJwuDyDLYsZyMFpUXLgetw08tUc4RKZifskBxc+Xmiw=",1792667926,["iconv-lite"],{"desc":"Convert encodings, uses iconv-lite","license":"MIT"}],
+  "encoding-sniffer": ["0.2.1","npm:encoding-sniffer@0.2.1","sha256-fCvqeScny3QC0wehKFEZO6F2m6i5uoXGyAiJgxWBC78=",1749412300,[["iconv-lite@0.6","iconv-lite"],"whatwg-encoding"],{"desc":"Implementation of the HTML encoding sniffer algo, with stream support","license":"MIT"}]
 }

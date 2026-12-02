@@ -1,0 +1,5 @@
+{
+  "ts-mixer": ["6.0.4","npm:ts-mixer@6.0.4","sha256-tW7jVs4XV3Xa31AiaPO+g5YEeejAOwwQrhkyHQfBXdA=",1708402811,[],{"desc":"A very small TypeScript library that provides tolerable Mixin functionality.","license":"MIT"}],
+  "ts-mocha": ["11.1.0","npm:ts-mocha@11.1.0","sha256-y+w++FGK45YAq5RNgDfTR0hOba/IMGsYGOfjb7vIdxk=",1740075761,[],{"bin":{"ts-mocha":"bin/ts-mocha"},"desc":"Mocha thin wrapper that allows running TypeScript tests with TypeScript runtime (ts-node) to get rid of compilation complexity","license":"MIT"}],
+  "ts-morph": ["28.0.0","npm:ts-morph@28.0.0","sha256-ViQOxHSVA1K2y0skPdwaqrtNJIf20j/jt4w6tQIDcec=",1776018627,["@ts-morph/common","code-block-writer"],{"desc":"TypeScript compiler wrapper for static analysis and code manipulation.","license":"MIT"}]
+}

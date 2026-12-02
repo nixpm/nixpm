@@ -1,0 +1,3 @@
+{
+  "@rc-component/picker": ["1.17.0","npm:@rc-component/picker@1.17.0","sha256-jPrmDCXInIplzysf5Yra8RPV3BpRvEBgWPiMaeAijI0=",1793686482,["@rc-component/overflow","@rc-component/resize-observer","@rc-component/trigger","@rc-component/util","clsx"],{"desc":"React date & time picker","license":"MIT"}]
+}

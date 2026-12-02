@@ -1,0 +1,3 @@
+{
+  "@storybook/global": ["5.0.0","npm:@storybook/global@5.0.0","sha256-BKhsBkmYXvHsItvOIM7cBzNwUs+HGksSE4StbEO+Nbk=",1670613282,[],{"desc":"Require global variables","license":"MIT"}]
+}

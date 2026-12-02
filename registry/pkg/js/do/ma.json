@@ -1,0 +1,4 @@
+{
+  "domain-browser": ["1.2.0","npm:domain-browser@1.2.0","sha256-n7p/XHF7BVu9MD5X6R7X7dC6CaxmhSbI/TeimUjFmJo=",1516946801,[],{"desc":"Node's domain module for the web browser. This is merely an evented try...catch with the same API as node, nothing more.","license":"MIT"}],
+  "domain-browser@4": ["4.23.0","npm:domain-browser@4.23.0","sha256-fx5nfv4gGQu5MNhJVfWvVssgqG5eMiz+IOESlgmXeoc=",1698771856,[],{"desc":"Node's domain module for the web browser. This is merely an evented try...catch with the same API as node, nothing more.","license":"Artistic-2.0","pkg":"domain-browser"}]
+}

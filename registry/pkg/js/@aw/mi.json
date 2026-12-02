@@ -1,0 +1,15 @@
+{
+  "@aws-sdk/middleware-bucket-endpoint": ["3.972.65","npm:@aws-sdk/middleware-bucket-endpoint@3.972.65","sha256-LAChs9bhW0QE7hMYGwm6RFbx88b7nlGZl4roDAbI7+c=",1795549449,["@aws-sdk/middleware-sdk-s3","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-eventstream": ["3.972.39","npm:@aws-sdk/middleware-eventstream@3.972.39","sha256-XNXCZfVi7yM8bCN3SZuY7Uexo8xiB6XPuWw20+6IAs4=",1795549506,["@aws-sdk/types","@smithy/core","@smithy/types","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-expect-continue": ["3.972.61","npm:@aws-sdk/middleware-expect-continue@3.972.61","sha256-XXJKEcyRoGBMN4SF2LKW6Im8BxMfp9VQwbLMw9WATPU=",1795549506,["@aws-sdk/middleware-sdk-s3","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-flexible-checksums": ["3.974.70","npm:@aws-sdk/middleware-flexible-checksums@3.974.70","sha256-wbGkhZmSNKGrhlLoC7l8sElNQhy0YPkZdvafvghtWfk=",1795549454,["@aws-sdk/checksums","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-host-header": ["3.972.61","npm:@aws-sdk/middleware-host-header@3.972.61","sha256-1D3+XFGhd6MzPJ0K8IwWdntdiH904pyfHS5Hz3U1TDo=",1795549455,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-location-constraint": ["3.972.58","npm:@aws-sdk/middleware-location-constraint@3.972.58","sha256-XvI1pKKRTQb+xwOVmLPQgzrjiqNr8mhEXD+eFzgh+j8=",1795549505,["@aws-sdk/middleware-sdk-s3","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-logger": ["3.972.60","npm:@aws-sdk/middleware-logger@3.972.60","sha256-aeqBJaIXIL4OeMUvg37lhQpfOJOZHQcoHCpzpITiKxA=",1795549627,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-recursion-detection": ["3.972.62","npm:@aws-sdk/middleware-recursion-detection@3.972.62","sha256-fqJ09/SPiTv7zOwnOQ5zmo0MTXNU1LLIgyMBo3vJ8fk=",1795549476,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-sdk-s3": ["3.972.92","npm:@aws-sdk/middleware-sdk-s3@3.972.92","sha256-jqwqyGFVEJHTH06SDR+OHWssP65orAdhElEzWqbLbm8=",1795549470,["@aws-sdk/core","@aws-sdk/signature-v4-multi-region","@aws-sdk/types","@smithy/core","@smithy/types","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-sdk-sqs": ["3.972.51","npm:@aws-sdk/middleware-sdk-sqs@3.972.51","sha256-ackxprOwVh2jHUd1N2bP3gUrLGJ/HgBwUiWyHoQHxbY=",1795549541,["@aws-sdk/types","@smithy/core","@smithy/types","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-ssec": ["3.972.58","npm:@aws-sdk/middleware-ssec@3.972.58","sha256-+/5r4YnzXgLryjjezpsqJtXTzW+8V24A5fvX6wsDQTo=",1795549518,["@aws-sdk/middleware-sdk-s3","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-user-agent": ["3.972.90","npm:@aws-sdk/middleware-user-agent@3.972.90","sha256-UwwptSB7MDH8trdzxc8lvDu3TQu8r3lfOy2fBsAAmn0=",1795549698,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/middleware-websocket": ["3.972.68","npm:@aws-sdk/middleware-websocket@3.972.68","sha256-h7uaZHbH+xYQCSyXx/7DOTzP8fHZin0F00H/mejVMeE=",1795549547,["@aws-sdk/core","@aws-sdk/types","@smithy/core","@smithy/fetch-http-handler","@smithy/signature-v4","@smithy/types","tslib"],{"license":"Apache-2.0"}]
+}

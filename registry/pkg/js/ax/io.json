@@ -1,3 +1,4 @@
 {
-  "axios": ["1.21.1","npm:axios@1.21.1","sha256-RzhmAllVTmemzZ6yiFitbTvPeXhrmSeHPDoginoji2U=",1794241075,["follow-redirects","form-data","https-proxy-agent","proxy-from-env"],{"desc":"Promise based HTTP client for the browser and node.js","license":"MIT"}]
+  "axios": ["1.21.1","npm:axios@1.21.1","sha256-RzhmAllVTmemzZ6yiFitbTvPeXhrmSeHPDoginoji2U=",1794241075,["follow-redirects","form-data","https-proxy-agent","proxy-from-env"],{"desc":"Promise based HTTP client for the browser and node.js","license":"MIT"}],
+  "axios-mock-adapter": ["2.1.0","npm:axios-mock-adapter@2.1.0","sha256-wEAYc3XJdyfiJQUu87JxXj9T/Hm8M5K78u52+oknKyo=",1728487857,["fast-deep-equal","is-buffer"],{"desc":"Axios adapter that allows to easily mock requests","license":"MIT"}]
 }

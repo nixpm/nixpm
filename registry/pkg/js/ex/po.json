@@ -1,0 +1,4 @@
+{
+  "exponential-backoff": ["3.1.3","npm:exponential-backoff@3.1.3","sha256-1bKHhu+MCBLN5r3d7j4KKPi1IXBKVG4t90ZdXE4bAdA=",1760137807,[],{"desc":"A utility that allows retrying a function with an exponential delay between attempts.","license":"Apache-2.0"}],
+  "exports-loader": ["5.0.0","npm:exports-loader@5.0.0","sha256-jK1Ur24n6C7dHIC4/0VIYC5Fvq/JmXBcxVtyaonqoI8=",1705419324,["source-map"],{"desc":"exports loader module for webpack","license":"MIT"}]
+}

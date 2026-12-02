@@ -1,0 +1,3 @@
+{
+  "elkjs": ["0.13.0","npm:elkjs@0.13.0","sha256-oRN6+KgG0kqXeS2Grqf6kqOm2garTtwtWxKjF9EBNlc=",1793189731,[],{"desc":"Automatic graph layout based on Sugiyama's algorithm. Specialized for data flow diagrams and ports.","license":"EPL-2.0 OR GPL-3.0-or-later"}]
+}

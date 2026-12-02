@@ -1,0 +1,3 @@
+{
+  "@ember-data/legacy-compat": ["5.9.1","npm:@ember-data/legacy-compat@5.9.1","sha256-vKKGPOMrrn+KCm9bEkIisT+GXSaU98L9UKaJfnBkjyA=",1788592765,["@embroider/macros","@warp-drive/core","@warp-drive/legacy","@warp-drive/utilities"],{"desc":"Compatibility Shims for Older (Legacy) EmberData","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "@types/undertaker": ["1.2.12","npm:@types/undertaker@1.2.12","sha256-9RAgCqJPm1Gp15Iu+Sp8wKAQ0DglcG0kqUu4quqaJvM=",1761280426,["@types/node","@types/undertaker-registry",["async-done@1","async-done"]],{"desc":"TypeScript definitions for undertaker","license":"MIT"}],
+  "@types/undertaker-registry": ["1.0.4","npm:@types/undertaker-registry@1.0.4","sha256-oAFlEY+PyZ77aW6BSOFi05gDDHPn90sU4BOsmuNyt5g=",1699381432,[],{"desc":"TypeScript definitions for undertaker-registry","license":"MIT"}],
+  "@types/unist": ["3.0.3","npm:@types/unist@3.0.3","sha256-LwVsQ51jLs0tvJSpoUL3HdJx17BrZEkPoRg6UcqUB2k=",1723688356,[],{"desc":"TypeScript definitions for unist","license":"MIT"}],
+  "@types/unist@2": ["2.0.11","npm:@types/unist@2.0.11","sha256-hlm6QmYbo+oB3Lx5eVWV6hVddFaX+qDjEp5GITxojQk=",1723688364,[],{"desc":"TypeScript definitions for unist","license":"MIT","pkg":"@types/unist"}]
+}

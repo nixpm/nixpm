@@ -1,0 +1,3 @@
+{
+  "unset-value": ["1.0.0","npm:unset-value@1.0.0","sha256-IUl+xJ6KBDcryGLqoOl+rFCADPUsG0svnKiIe6El4bU=",1488061635,[["has-value@0.3","has-value"],"isobject"],{"desc":"Delete nested properties from an object using dot notation.","license":"MIT"}]
+}

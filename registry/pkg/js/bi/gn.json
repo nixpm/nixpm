@@ -1,0 +1,4 @@
+{
+  "bignumber.js": ["9.3.1","npm:bignumber.js@9.3.1","sha256-qEDUwA3yKjuD0rfkXY6N1l6Lw8JhR1BvsgcftP0glps=",1752251918,[],{"desc":"A library for arbitrary-precision decimal and non-decimal arithmetic","license":"MIT"}],
+  "bignumber.js@9": ["9.0.0","npm:bignumber.js@9.0.0","sha256-EIVXhAQdqgkkSI/FjgZzm6BZeow9rRGMZ8fz80y7JJg=",1558977627,[],{"desc":"A library for arbitrary-precision decimal and non-decimal arithmetic","license":"MIT","pkg":"bignumber.js"}]
+}

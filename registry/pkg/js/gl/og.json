@@ -1,0 +1,4 @@
+{
+  "glogg": ["2.2.0","npm:glogg@2.2.0","sha256-YcoBPkpfvq8WZmAaGXK0K5Mkx6q7tDAeYxs2K+V552A=",1711233648,["sparkles"],{"desc":"Global logging utility","license":"MIT"}],
+  "glogg@1": ["1.0.2","npm:glogg@1.0.2","sha256-vFdhZ89YFaEtsD1tYWwey3+6A6R1f+Bu6gaPNDlVdlw=",1544473264,[["sparkles@1","sparkles"]],{"desc":"Global logging utility","license":"MIT","pkg":"glogg"}]
+}

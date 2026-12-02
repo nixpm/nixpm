@@ -1,0 +1,6 @@
+{
+  "coffee": ["5.5.1","npm:coffee@5.5.1","sha256-+GFq1iczS5F5GkeY1Iboh8F86c+LUq7Y5O8JikN/VgM=",1695142890,[["cross-spawn@6","cross-spawn"],"debug",["is-type-of@1","is-type-of"]],{"desc":"Test command line on Node.js.","license":"MIT"}],
+  "coffee-script": ["1.12.7","npm:coffee-script@1.12.7","sha256-n9xKZVZdemDrF8gp3zPU32CetLql10UD195lzF7+ZwQ=",1500274516,[],{"bin":{"cake":"bin/cake","coffee":"bin/coffee"},"desc":"Unfancy JavaScript","license":"MIT"}],
+  "coffeescript": ["1.12.7","npm:coffeescript@1.12.7","sha256-9Sa6HhZEP8OoJtJuh6NzZDi+buL4z9QMzrvOQDbFQ6k=",1500274642,[],{"bin":{"cake":"bin/cake","coffee":"bin/coffee"},"desc":"Unfancy JavaScript","license":"MIT"}],
+  "coffeescript@2": ["2.7.1","npm:coffeescript@2.7.1","sha256-LzyZ1j8Y2ix+NW+v8PKQ3pLUcxz8PizGW+v6fhTSY8w=",1792950381,[],{"bin":{"cake":"bin/cake","coffee":"bin/coffee"},"desc":"Unfancy JavaScript","license":"MIT","pkg":"coffeescript"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@eggjs/transaction-decorator": ["4.1.0","npm:@eggjs/transaction-decorator@4.1.0","sha256-iGiRVmsIaqTa/NN61sUZiMsbQHa6T+nZBn4UftD64x4=",1791361385,["@eggjs/core-decorator","@eggjs/tegg-types"],{"desc":"tegg transaction decorator","license":"MIT"}]
+}

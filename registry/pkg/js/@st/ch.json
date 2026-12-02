@@ -1,0 +1,4 @@
+{
+  "@storybook/channels": ["7.6.24","npm:@storybook/channels@7.6.24","sha256-JFzvjzwqO6buRGmSpfbOguf431SH6K6y/pa6EUsuIhA=",1772795419,["@storybook/client-logger","@storybook/core-events","@storybook/global","qs","telejson","tiny-invariant"],{"license":"MIT"}],
+  "@storybook/channels@5": ["5.3.21","npm:@storybook/channels@5.3.21","sha256-fwsu2NATvC+gUGTsKPYsZkB/8S0eYWe/eThMkOJgqck=",1598573387,["core-js"],{"license":"MIT","pkg":"@storybook/channels"}]
+}

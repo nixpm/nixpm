@@ -1,0 +1,3 @@
+{
+  "noms": ["0.0.0","npm:noms@0.0.0","sha256-ZfzHFlyh7c4h6dviL0E0oX/srQFYmdAmRdrkr1/vpr0=",1409832211,["inherits",["readable-stream@1","readable-stream"]],{"desc":"easily make yummy noms for other streams","license":"ISC"}]
+}

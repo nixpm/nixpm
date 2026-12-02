@@ -1,0 +1,8 @@
+{
+  "@semantic-release/commit-analyzer": ["13.0.1","npm:@semantic-release/commit-analyzer@13.0.1","sha256-DiTA9pAP9XYZMi1JK+/q0qZrgfOU30mJ6THuH2yh8ZM=",1735877359,[["conventional-changelog-angular@8","conventional-changelog-angular"],["conventional-changelog-writer@8","conventional-changelog-writer"],["conventional-commits-filter@5","conventional-commits-filter"],["conventional-commits-parser@6","conventional-commits-parser"],"debug","import-from-esm","lodash-es","micromatch"],{"desc":"semantic-release plugin to analyze commits with conventional-changelog","license":"MIT"}],
+  "@sentry/conventions": ["0.36.0","npm:@sentry/conventions@0.36.0","sha256-f+KrDGYTSDIg8pCZgNAZQDJdzizDTsyhFdZiaFRNpXE=",1795440773,[],{"license":"MIT"}],
+  "@sentry/conventions@0.16": ["0.16.0","npm:@sentry/conventions@0.16.0","sha256-QNauptkqRAI9xKw3iHxEqh323WzXwqW5vP+CorsyDWE=",1783942098,[],{"license":"MIT","pkg":"@sentry/conventions"}],
+  "@sentry/core": ["11.19.0","npm:@sentry/core@11.19.0","sha256-m8QYWSm/b/Toli89PJ3c6HO2cIi0Dz1rqRMgEPrWFRQ=",1795699920,["@sentry/conventions"],{"desc":"Base implementation for all Sentry JavaScript SDKs","license":"MIT"}],
+  "@sentry/core@10": ["10.78.0","npm:@sentry/core@10.78.0","sha256-TnvYXfoZUn66Dp7mGNodA3bFFSQQeQWQqJJGdmWDCLo=",1793206732,[["@sentry/conventions@0.16","@sentry/conventions"]],{"desc":"Base implementation for all Sentry JavaScript SDKs","license":"MIT","pkg":"@sentry/core"}],
+  "@sentry/core@9": ["9.47.2","npm:@sentry/core@9.47.2","sha256-LFlQg46N23W60PVcABp2gs3fnPJiyqnpASwbsWZEWx4=",1790672092,[],{"desc":"Base implementation for all Sentry JavaScript SDKs","license":"MIT","pkg":"@sentry/core"}]
+}

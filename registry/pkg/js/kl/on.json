@@ -1,0 +1,3 @@
+{
+  "klona": ["2.0.6","npm:klona@2.0.6","sha256-uiH1k1IXq7KIkQ3XvxGBHAmPIGNfcHmCm/1uIB2VJeM=",1673896829,[],{"desc":"A tiny (240B to 501B) and fast utility to \"deep clone\" Objects, Arrays, Dates, RegExps, and more!","license":"MIT"}]
+}

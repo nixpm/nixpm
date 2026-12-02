@@ -1,0 +1,5 @@
+{
+  "@redocly/config": ["0.79.1","npm:@redocly/config@0.79.1","sha256-/2pgoSCz3taADjbgf2ZxASYTvLLIJJ8HL61f35/uPsw=",1795788637,[],{"license":"MIT"}],
+  "@redux-saga/core": ["1.6.0","npm:@redux-saga/core@1.6.0","sha256-Lxwb5CaL3Y6qLBC8xX4WckWv3YBRLth+5nLffYtH4rw=",1794558797,[["@babel/runtime@7","@babel/runtime"],"@redux-saga/deferred","@redux-saga/delay-p","@redux-saga/is","@redux-saga/symbols","@redux-saga/types"],{"desc":"Saga middleware for Redux to handle Side Effects","license":"MIT"}],
+  "@release-it/conventional-changelog": ["12.0.2","npm:@release-it/conventional-changelog@12.0.2","sha256-v8yDsRX+gvpbgMNylMASNC0iyq2Sz0pXdx7ykoJQUa4=",1789367332,["@conventional-changelog/git-client","concat-stream","conventional-changelog-angular","conventional-changelog-conventionalcommits",["conventional-changelog@8","conventional-changelog"],["conventional-recommended-bump@12","conventional-recommended-bump"],"semver"],{"desc":"Conventional changelog plugin for release-it","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "escodegen": ["2.1.0","npm:escodegen@2.1.0","sha256-4zKYZqsYdUmOdrQ7L069KwSU3fglcHXRHgCJmwzucCI=",1688069917,["esprima","estraverse","esutils","source-map"],{"bin":{"escodegen":"bin/escodegen.js","esgenerate":"bin/esgenerate.js"},"desc":"ECMAScript code generator","license":"BSD-2-Clause"}],
+  "escodegen@1": ["1.8.1","npm:escodegen@1.8.1","sha256-Eqof8gBgf3PRkEQL5cIfIw/MlRAZf//gdcEgC2H7rbA=",1470506723,[["esprima@2","esprima"],["estraverse@1","estraverse"],"esutils",["optionator@0.8","optionator"],["source-map@0.2","source-map"]],{"bin":{"escodegen":"bin/escodegen.js","esgenerate":"bin/esgenerate.js"},"desc":"ECMAScript code generator","license":"BSD-2-Clause","pkg":"escodegen"}]
+}

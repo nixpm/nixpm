@@ -1,0 +1,6 @@
+{
+  "system-architecture": ["0.1.0","npm:system-architecture@0.1.0","sha256-gwmuu84+pBAEmG47t7HUOouOMpmG3pJGnroakaoE03A=",1698047305,[],{"desc":"Get the operating system CPU architecture","license":"MIT"}],
+  "system-architecture@1": ["1.0.0","npm:system-architecture@1.0.0","sha256-1I7jobe4EnXisZX/ybtsjx2kQ2BZDMBjBZNQvG8HhkE=",1723966464,[],{"desc":"Get the operating system CPU architecture","license":"MIT","pkg":"system-architecture"}],
+  "systeminformation": ["5.33.26","npm:systeminformation@5.33.26","sha256-hEXENRYY5rkEt02x+8cPfjm3M8ypQzKH65V/lIdhFwg=",1795539757,[],{"bin":{"systeminformation":"lib/cli.js"},"desc":"Advanced, lightweight system and OS information library","license":"MIT"}],
+  "systemjs": ["6.15.1","npm:systemjs@6.15.1","sha256-IuHjraVWDd8GieaNWTwfbDXaApCnLfEc1FBWUrC1whs=",1714255276,[],{"desc":"Dynamic ES module loader","license":"MIT"}]
+}

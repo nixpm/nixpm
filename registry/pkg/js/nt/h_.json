@@ -1,0 +1,5 @@
+{
+  "nth-check": ["3.0.1","npm:nth-check@3.0.1","sha256-73bxbtQi/K8CyNSeC//zE+G5soUUh5L+Ufr03J7aNo4=",1773789177,["boolbase"],{"desc":"Parses and compiles CSS nth-checks to highly optimized functions.","license":"BSD-2-Clause"}],
+  "nth-check@1": ["1.0.2","npm:nth-check@1.0.2","sha256-aBLGWj6AoKWhUq2di08RM8JTVZUEGhzbfoMhpqg4grw=",1540159926,[["boolbase@1","boolbase"]],{"desc":"performant nth-check parser & compiler","license":"BSD-2-Clause","pkg":"nth-check"}],
+  "nth-check@2": ["2.1.1","npm:nth-check@2.1.1","sha256-5WNrs7bRNuo2i4rsSDGnT2JCBDJqRwD1xHwIcswoEn0=",1653300321,[["boolbase@1","boolbase"]],{"desc":"Parses and compiles CSS nth-checks to highly optimized functions.","license":"BSD-2-Clause","pkg":"nth-check"}]
+}

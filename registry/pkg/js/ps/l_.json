@@ -1,0 +1,3 @@
+{
+  "psl": ["1.15.0","npm:psl@1.15.0","sha256-CYk0GiIY++X/eSGMW+l34LYnNIdSrCsBo3gxwA1fiGA=",1733134564,["punycode"],{"desc":"Domain name parser based on the Public Suffix List","license":"MIT"}]
+}

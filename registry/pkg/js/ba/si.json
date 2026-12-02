@@ -1,0 +1,5 @@
+{
+  "basic-auth": ["3.1.0","npm:basic-auth@3.1.0","sha256-DDACtS7bRO5UTLXbp3pwJSr4nopyVR0kuEfz5E+z3HY=",1793814940,[],{"desc":"Basic auth parser","license":"MIT"}],
+  "basic-auth@2": ["2.0.1","npm:basic-auth@2.0.1","sha256-vBxSx5bcsx3GlsHgQFPijmZGXfeq3J1MGcF19f4jEq0=",1537413962,[["safe-buffer@5","safe-buffer"]],{"desc":"node.js basic auth parser","license":"MIT","pkg":"basic-auth"}],
+  "basic-ftp": ["6.2.6","npm:basic-ftp@6.2.6","sha256-b5Mwi+tZXinaM0EmkuJiELFZ4+Z3nY7JFS7lQFy/Kds=",1793825931,[],{"desc":"FTP client for Node.js, supports FTPS over TLS, IPv6, Async/Await, and Typescript.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "algoliasearch": ["5.65.0","npm:algoliasearch@5.65.0","sha256-ZJYn0XJ/2VHsRzDq0SYARVR0gjoO0Bd0QsRGEoxvHGE=",1794923519,["@algolia/abtesting","@algolia/client-abtesting","@algolia/client-analytics","@algolia/client-common","@algolia/client-insights","@algolia/client-personalization","@algolia/client-query-suggestions","@algolia/client-search","@algolia/ingestion","@algolia/monitoring","@algolia/recommend","@algolia/requester-browser-xhr","@algolia/requester-fetch","@algolia/requester-node-http"],{"desc":"A fully-featured and blazing-fast JavaScript API client to interact with Algolia API.","license":"MIT"}]
+}

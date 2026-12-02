@@ -1,3 +1,11 @@
 {
-  "is-interactive": ["2.0.0","npm:is-interactive@2.0.0","sha256-lCE4FlWudK8Wn+JPTQ6YXvFw+KK9ZiPD9HsdY5JV5l4=",1620073149,[],{"desc":"Check if stdout or stderr is interactive","license":"MIT"}]
+  "is-identifier": ["1.1.0","npm:is-identifier@1.1.0","sha256-jAvQR+OKIF5D59oI/ceOsgUNEPZMHPK9jkkoP8OKqrw=",1783210833,["identifier-regex","super-regex"],{"desc":"Check if a string is a valid JavaScript identifier","license":"MIT"}],
+  "is-in-browser": ["1.1.3","npm:is-in-browser@1.1.3","sha256-EbmUB+poX4Q5BL4NXGbkj+5JJuKcLwlSeg5KwF0SyZE=",1484458003,[],{"desc":"Simple check to see if current app is running in browser","license":"MIT"}],
+  "is-in-ci": ["1.0.0","npm:is-in-ci@1.0.0","sha256-gKrfAl39Z/0EYnyGKCxZoFZDnvnTKFZSl0wFY1eWo0Q=",1721993592,[],{"bin":{"is-in-ci":"cli.js"},"desc":"Check if the process is running in a Continuous Integration (CI) environment","license":"MIT"}],
+  "is-in-ssh": ["1.0.0","npm:is-in-ssh@1.0.0","sha256-YF6OQBVbHJh1MdAiMc4sKMz7vYiBJc6DmautQnYigA4=",1762961509,[],{"desc":"Check if the process is running in an SSH session","license":"MIT"}],
+  "is-inside-container": ["1.0.0","npm:is-inside-container@1.0.0","sha256-AqytmDzekkbh7x7JlFCQ4x8BQ9gF6TUae0gBQ7JR14A=",1676443849,["is-docker"],{"bin":{"is-inside-container":"cli.js"},"desc":"Check if the process is running inside a container (Docker/Podman)","license":"MIT"}],
+  "is-installed-globally": ["1.0.1","npm:is-installed-globally@1.0.1","sha256-Uc4jaDO2hRn/F8+ggCcQ7C67ifYlBxCjUOiFQxkn7zs=",1790050523,["global-directory","is-path-inside"],{"desc":"Check if your package was installed globally","license":"MIT"}],
+  "is-installed-globally@0.1": ["0.1.0","npm:is-installed-globally@0.1.0","sha256-ldq5iRmw3ANSLztKl774x+8xY5/neS1wdw3vHI1HoCY=",1498431003,["global-dirs",["is-path-inside@1","is-path-inside"]],{"desc":"Check if your package was installed globally","license":"MIT","pkg":"is-installed-globally"}],
+  "is-interactive": ["2.0.0","npm:is-interactive@2.0.0","sha256-lCE4FlWudK8Wn+JPTQ6YXvFw+KK9ZiPD9HsdY5JV5l4=",1620073149,[],{"desc":"Check if stdout or stderr is interactive","license":"MIT"}],
+  "is-interactive@1": ["1.0.0","npm:is-interactive@1.0.0","sha256-TboEkh+DocpJDLYeEBrm+hU2todHBAQ3aXhlSxDlsHM=",1563723083,[],{"desc":"Check if stdout or stderr is interactive","license":"MIT","pkg":"is-interactive"}]
 }

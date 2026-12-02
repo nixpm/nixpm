@@ -1,0 +1,4 @@
+{
+  "fs-tree-diff": ["0.5.9","npm:fs-tree-diff@0.5.9","sha256-FDZN7B+TnPptEm6PCdfMwEdVfzR/kl1jX6dNC2rJZZM=",1534452691,["heimdalljs-logger","object-assign","path-posix","symlink-or-copy"],{"desc":"Backs out file tree changes","license":"MIT"}],
+  "fs-tree-diff@2": ["2.0.1","npm:fs-tree-diff@2.0.1","sha256-KoY+e1CUGs5qmPjpzdvZF3Sf2F21ZAjLd0ABNT9vjbI=",1556928601,["@types/symlink-or-copy","heimdalljs-logger","object-assign","path-posix","symlink-or-copy"],{"desc":"Backs out file tree changes","license":"MIT","pkg":"fs-tree-diff"}]
+}

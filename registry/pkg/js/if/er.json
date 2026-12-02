@@ -1,0 +1,3 @@
+{
+  "iferr": ["0.1.5","npm:iferr@0.1.5","sha256-HpHAg++l+2PuambDbvfjRUx3bsPmdmSUzreHT/Qzvxg=",1417527353,[],{"desc":"Higher-order functions for easier error handling","license":"MIT"}]
+}

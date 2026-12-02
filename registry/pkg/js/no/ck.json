@@ -1,0 +1,3 @@
+{
+  "nock": ["15.0.6","npm:nock@15.0.6","sha256-gAfZJe/rge+ZsSP7r+hw7iqQBvx50NXV71PcZjptAdA=",1793921802,["@mswjs/interceptors"],{"desc":"HTTP server mocking and expectations library for Node.js","license":"MIT"}]
+}

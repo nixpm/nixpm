@@ -1,0 +1,3 @@
+{
+  "selfsigned": ["5.5.0","npm:selfsigned@5.5.0","sha256-YYg+1Lmp4OUNr1Th/uHUU/gpKOPW8LZCTNS+9ZA+KOQ=",1768229864,[["@peculiar/x509@1","@peculiar/x509"],"pkijs"],{"desc":"Generate self signed certificates private and public keys","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "ethereum-bloom-filters": ["1.2.0","npm:ethereum-bloom-filters@1.2.0","sha256-iVuVusKQpbei8L/xPTlSaQ8bqJIzrrIJHHsGBk2TpFQ=",1721937560,[["@noble/hashes@1","@noble/hashes"]],{"desc":"Ability to test bloom filters for ethereum.","license":"MIT"}],
+  "ethereum-cryptography": ["2.2.1","npm:ethereum-cryptography@2.2.1","sha256-8ohb8dsE2BXUZkPfJV6GRcRC0iq2Bk5z10+WfaXAAPs=",1719848343,[["@noble/curves@1","@noble/curves"],["@noble/hashes@1","@noble/hashes"],"@scure/bip32","@scure/bip39"],{"desc":"All the cryptographic primitives used in Ethereum","license":"MIT"}],
+  "ethereum-cryptography@3": ["3.2.0","npm:ethereum-cryptography@3.2.0","sha256-CblKcKPqg/+KqgbD0jCNfXep7ngtIuZktfStLR/g6mw=",1745591568,[["@noble/ciphers@1","@noble/ciphers"],["@noble/curves@1","@noble/curves"],["@noble/hashes@1","@noble/hashes"],["@scure/bip32@1","@scure/bip32"],["@scure/bip39@1","@scure/bip39"]],{"desc":"All the cryptographic primitives used in Ethereum.","license":"MIT","pkg":"ethereum-cryptography"}]
+}

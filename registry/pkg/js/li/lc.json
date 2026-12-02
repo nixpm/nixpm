@@ -1,0 +1,4 @@
+{
+  "lilconfig": ["3.1.5","npm:lilconfig@3.1.5","sha256-SWDamoDsYuIYM8dpOhOuZbk95nP0u0+RCXLjVNICKBw=",1794268760,[],{"desc":"A zero-dependency alternative to cosmiconfig","license":"MIT"}],
+  "lilconfig@2": ["2.1.0","npm:lilconfig@2.1.0","sha256-Frn8b5WofAM65ZIDChyOlfTvuQibkx7zl28Zft5zHD0=",1677785943,[],{"desc":"A zero-dependency alternative to cosmiconfig","license":"MIT","pkg":"lilconfig"}]
+}

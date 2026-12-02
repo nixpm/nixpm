@@ -1,0 +1,3 @@
+{
+  "@axe-core/playwright": ["4.14.1","npm:@axe-core/playwright@4.14.1","sha256-dH+uY89umhwITxELZ44BjvRsg1G69O04c/9ne9lFrA0=",1795535978,["axe-core"],{"desc":"Provides a method to inject and analyze web pages using axe","license":"MPL-2.0"}]
+}

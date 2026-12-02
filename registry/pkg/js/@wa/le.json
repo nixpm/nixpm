@@ -1,0 +1,3 @@
+{
+  "@warp-drive/legacy": ["5.9.1","npm:@warp-drive/legacy@5.9.1","sha256-hApgb4epOplR8E/r+D0lXLtgGjXEC0E9USQl0c96Zmc=",1788592971,["@embroider/macros"],{"desc":"Decommissioned Packages for WarpDrive | Things your app might still want to maintain use of for a little longer.","license":"MIT"}]
+}

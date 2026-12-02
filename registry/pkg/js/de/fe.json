@@ -1,0 +1,5 @@
+{
+  "defer-to-connect": ["2.0.1","npm:defer-to-connect@2.0.1","sha256-5kgefOxD02A33S+fI8qQnhAVJE6BHh/NOCGEx+D1k6s=",1614210982,[],{"desc":"The safe way to handle the `connect` socket event","license":"MIT"}],
+  "defer-to-connect@1": ["1.1.3","npm:defer-to-connect@1.1.3","sha256-SHBazq/CKTwsvJiL18CIApq1pvhrCYiRRGYZWPvlU3g=",1580233775,[],{"desc":"The safe way to handle the `connect` socket event","license":"MIT","pkg":"defer-to-connect"}],
+  "deferred-leveldown": ["0.2.0","npm:deferred-leveldown@0.2.0","sha256-CXDGWeHum7mBV0/EQ9cnzcQE8WVEjeBLF1WfddPd3CU=",1398479675,["abstract-leveldown"],{"desc":"For handling delayed-open on LevelDOWN compatible libraries","license":"MIT"}]
+}

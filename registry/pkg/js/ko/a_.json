@@ -1,4 +1,11 @@
 {
   "koa": ["3.3.0","npm:koa@3.3.0","sha256-fO4+qOccLUYhMWHyRXwIzYA7VuWFovXMeH3gz6Z5j/Y=",1793669338,[["accepts@1","accepts"],"content-disposition",["content-type@1","content-type"],"cookies","delegates","destroy","encodeurl","escape-html","fresh","http-assert","http-errors","koa-compose","mime-types","on-finished","parseurl","statuses",["type-is@2","type-is"],"vary"],{"desc":"Koa web app framework","license":"MIT"}],
-  "koa-compose": ["4.2.0","npm:koa-compose@4.2.0","sha256-e+Xk5u2d90QL9LkoFf9EZNlF7tZrgoaXXRa35VGwqvg=",1599759188,[],{"desc":"compose Koa middleware","license":"MIT"}]
+  "koa-bodyparser": ["4.4.1","npm:koa-bodyparser@4.4.1","sha256-c7qq+CwqBBsoeumF0nB0V5LnErUifk7S4ig1evp+m/s=",1687416755,["co-body","copy-to",["type-is@1","type-is"]],{"desc":"a body parser for Koa","license":"MIT"}],
+  "koa-compose": ["4.2.0","npm:koa-compose@4.2.0","sha256-e+Xk5u2d90QL9LkoFf9EZNlF7tZrgoaXXRa35VGwqvg=",1599759188,[],{"desc":"compose Koa middleware","license":"MIT"}],
+  "koa-override": ["4.0.0","npm:koa-override@4.0.0","sha256-o1+hWw4ksb+xznKiNk2+AfXnBqL0gqBBmKES+FdDX9Y=",1719157358,[],{"desc":"method override middleware for koa","license":"MIT"}],
+  "koa-range": ["0.3.0","npm:koa-range@0.3.0","sha256-vxZa5/C3ESFlBffsHbQeI/CYfUOVTIBP7oEs/+Y+i/Q=",1486172648,["stream-slice"],{"desc":"range request implementation for koa","license":"MIT"}],
+  "koa-router": ["14.0.0","npm:koa-router@14.0.0","sha256-u0ETXP+EK+8C7DaI+5HnC0huQ4SkfbmMcVCOzK0Gy74=",1754155231,["debug","http-errors","koa-compose",["path-to-regexp@8","path-to-regexp"]],{"desc":"Router middleware for koa. Maintained by Forward Email and Lad.","license":"MIT"}],
+  "koa-send": ["5.0.1","npm:koa-send@5.0.1","sha256-clhlo7XWXvlUnu2708p29IC204NKIBd/hJsomT6+mJ8=",1594225675,["debug",["http-errors@1","http-errors"],"resolve-path"],{"desc":"Transfer static files","license":"MIT"}],
+  "koa-session": ["7.0.2","npm:koa-session@7.0.2","sha256-KJbpUd3Z0dV0DwW0fr5pweDQ7AaJfZ7qfKF+fnz5KN8=",1737279319,["crc","is-type-of",["zod@3","zod"]],{"desc":"Koa cookie session middleware with external store support","license":"MIT"}],
+  "koa-static": ["5.0.0","npm:koa-static@5.0.0","sha256-9bxOD3J0/yJ5sdSybKzvrB9/G4I2T6VWkOfvkF/2vw0=",1529376786,[["debug@3","debug"],"koa-send"],{"desc":"Static file serving middleware for koa","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@mui/system": ["9.6.0","npm:@mui/system@9.6.0","sha256-bcBNvezd+pU6r9JzPE0R0nakrvVaNCaiABlX477GTYo=",1795423946,["@babel/runtime","@mui/private-theming","@mui/styled-engine","@mui/types","@mui/utils","clsx","csstype","prop-types"],{"desc":"MUI System is a set of CSS utilities to help you build custom designs more efficiently. It makes it possible to rapidly lay out custom designs.","license":"MIT"}]
+}

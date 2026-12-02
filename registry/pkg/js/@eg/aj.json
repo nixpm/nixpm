@@ -1,0 +1,6 @@
+{
+  "@eggjs/ajv-decorator": ["4.1.0","npm:@eggjs/ajv-decorator@4.1.0","sha256-O6w5zkSboGcZR9vOge+DaPr0Ripvh6CnEbJNxsTAFy0=",1791361393,[["ajv@8","ajv"],"typebox"],{"desc":"tegg ajv decorator","license":"MIT"}],
+  "@eggjs/ajv-formats": ["3.0.1","npm:@eggjs/ajv-formats@3.0.1","sha256-x6FoT3Ee/9ShNA3NDs5oXx//CNxQDpZco2OvPziz/rQ=",1712471683,[["ajv@8","ajv"]],{"desc":"Format validation for Ajv v7+","license":"MIT"}],
+  "@eggjs/ajv-keywords": ["5.1.1","npm:@eggjs/ajv-keywords@5.1.1","sha256-WY0kbBZDuuSPQWK5Z3IK6OYGoJTfRAVKlg+AAZMGees=",1712481608,[["ajv@8","ajv"],"fast-deep-equal"],{"desc":"Additional JSON-Schema keywords for Ajv JSON validator","license":"MIT"}],
+  "@eggjs/ajv-plugin": ["4.1.0","npm:@eggjs/ajv-plugin@4.1.0","sha256-vkXRffzHNzP66UR2i+e9xsvxFYW+NuDsynyJXpN20ks=",1791361536,["@eggjs/ajv-decorator","@eggjs/ajv-formats","@eggjs/ajv-keywords","@eggjs/core-decorator","@eggjs/lifecycle",["ajv@8","ajv"]],{"desc":"ajv plugin for egg and tegg"}]
+}

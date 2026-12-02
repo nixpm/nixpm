@@ -1,0 +1,5 @@
+{
+  "@rc-component/collapse": ["1.3.0","npm:@rc-component/collapse@1.3.0","sha256-bl2ZMXsNp25H776IueQD0RI4D50Q2KLDvz4xPGy+idk=",1793632571,["@babel/runtime","@rc-component/motion","@rc-component/util","clsx"],{"desc":"rc-collapse ui component for react","license":"MIT"}],
+  "@rc-component/color-picker": ["3.1.1","npm:@rc-component/color-picker@3.1.1","sha256-EMXEON0SybN+OLNmlyVSNaVIrT0NUAm/gCr5CZ7DsDo=",1772156786,["@ant-design/fast-color","@rc-component/util","clsx"],{"desc":"React Color Picker","license":"MIT"}],
+  "@rc-component/context": ["2.0.2","npm:@rc-component/context@2.0.2","sha256-c1rcMiqP52MYJFtavkH7xtzwIpzD8j2K7BFcuNaHT3U=",1780676261,["@rc-component/util"],{"desc":"React way perf context selector","license":"MIT"}]
+}

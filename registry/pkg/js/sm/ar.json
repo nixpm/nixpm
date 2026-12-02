@@ -1,0 +1,3 @@
+{
+  "smart-buffer": ["4.2.0","npm:smart-buffer@4.2.0","sha256-IUxIDwNI5kPaW5+sqahq2lh6rGvobXK+Ub/4ixdZz+o=",1628317134,[],{"desc":"smart-buffer is a Buffer wrapper that adds automatic read & write offset tracking, string operations, data insertions, and more.","license":"MIT"}]
+}

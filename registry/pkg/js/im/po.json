@@ -1,0 +1,16 @@
+{
+  "import-cwd": ["3.0.0","npm:import-cwd@3.0.0","sha256-+ZkPgXV742Eligrpt+9iXoNYteCtKrqEMAWOd0F4E/M=",1556380453,[["import-from@3","import-from"]],{"desc":"Import a module like with `require()` but from the current working directory","license":"MIT"}],
+  "import-fresh": ["4.0.1","npm:import-fresh@4.0.1","sha256-x/YZPcLkwx/BEBHwGHJTZb8NTBuSRq5S4rVvI6IzHAo=",1790360808,[],{"desc":"Import a module while bypassing the cache","license":"MIT"}],
+  "import-fresh@3": ["3.3.1","npm:import-fresh@3.3.1","sha256-NXr6G5y00nD6eHazRHaxIcw+vXXrRbkOIvh8Lfb5f9U=",1738489541,[["parent-module@1","parent-module"],["resolve-from@4","resolve-from"]],{"desc":"Import a module while bypassing the cache","license":"MIT","pkg":"import-fresh"}],
+  "import-from": ["4.0.0","npm:import-from@4.0.0","sha256-r1nb8i8cWtY/2EciVPXAGADaBLryauERkHPDZ0Qs7QM=",1622533805,[],{"desc":"Import a module like with `require()` but from a given path","license":"MIT"}],
+  "import-from-esm": ["2.0.0","npm:import-from-esm@2.0.0","sha256-qB5EptO7PHTvO8YEEibyEvl8g4BbDvv3YK47fqiNMb8=",1735606035,["debug","import-meta-resolve"],{"desc":"Import a module like with require() but from a given path (for ESM)","license":"MIT"}],
+  "import-from@3": ["3.0.0","npm:import-from@3.0.0","sha256-4YxeKHyuNgXwlYQW4rB/3Z7Y52QOZGmIVSWVe573HwI=",1556361033,["resolve-from"],{"desc":"Import a module like with `require()` but from a given path","license":"MIT","pkg":"import-from"}],
+  "import-in-the-middle": ["3.7.0","npm:import-in-the-middle@3.7.0","sha256-DdZZV7GqjPHx6FkWvbsVY9CQFGp/wA6OUfRJ6oA+7x8=",1795549061,["cjs-module-lexer","es-module-lexer","module-details-from-path"],{"desc":"Intercept imports in Node.js","license":"Apache-2.0"}],
+  "import-lazy": ["4.0.0","npm:import-lazy@4.0.0","sha256-hn2ZnFU3HrNOlJ15YokmEh9OZvrT0KBMkrvHoVQ2p0A=",1556361731,[],{"desc":"Import a module lazily","license":"MIT"}],
+  "import-lazy@2": ["2.1.0","npm:import-lazy@2.1.0","sha256-w/57hG6x5Ez/pchTGoA+LOxmtfBwvczhH06IQP7fuqM=",1495360148,[],{"desc":"Import modules lazily","license":"MIT","pkg":"import-lazy"}],
+  "import-lazy@3": ["3.1.0","npm:import-lazy@3.1.0","sha256-E2W5dOVZOYuFtoR2aW4Q/D0N9PzEctnaS2SugB90v1k=",1509719453,[],{"desc":"Import a module lazily","license":"MIT","pkg":"import-lazy"}],
+  "import-local": ["3.2.0","npm:import-local@3.2.0","sha256-TTumYMW1chUJeF4UW0RHsXIWCCGgl8BeG3+LKYsc5wE=",1721645808,[["pkg-dir@4","pkg-dir"],"resolve-cwd"],{"bin":{"import-local-fixture":"fixtures/cli.js"},"desc":"Let a globally installed package use a locally installed version of itself if available","license":"MIT"}],
+  "import-meta-resolve": ["4.2.0","npm:import-meta-resolve@4.2.0","sha256-7acUrWyxwFGuWoxHcbkklbf8+jyzpmbITyXcGy73IsI=",1756493175,[],{"desc":"Resolve things like Node.js — ponyfill for `import.meta.resolve`","license":"MIT"}],
+  "imports-loader": ["5.0.0","npm:imports-loader@5.0.0","sha256-HtV5sYA5igzO8twI00dEQpQrwLkAOXDYWy//zvvM28c=",1705416585,["source-map-js","strip-comments"],{"desc":"imports loader module for webpack","license":"MIT"}],
+  "impound": ["1.2.1","npm:impound@1.2.1","sha256-Hhz+miX5DUKFIc1/8FVN9zrFJBiJM4ZHDiF7/wOXH4U=",1792582895,["@jridgewell/trace-mapping","es-module-lexer","pathe","unplugin",["unplugin-utils@0.3","unplugin-utils"]],{"desc":"Builder-agnostic plugin to allow restricting import patterns in certain parts of your code-base.","license":"MIT"}]
+}

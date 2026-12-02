@@ -1,0 +1,3 @@
+{
+  "ts-interface-checker": ["0.1.13","npm:ts-interface-checker@0.1.13","sha256-li0gewA/g/ORdXhocUhEdOXTjv3m8hl/2PGaeEEcIv0=",1596576032,[],{"desc":"Runtime library to validate data against TypeScript interfaces","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "dependency-graph": ["1.0.0","npm:dependency-graph@1.0.0","sha256-XNfU/5c6tcwKAMfbeBzY0PdyEvomitwpial8GcFC10o=",1701821385,[],{"desc":"Simple dependency graph.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "svgo": ["4.1.0","npm:svgo@4.1.0","sha256-Wm68YITXLr7jkb/+QceCAofc90G5MIRR9bCczr+rELI=",1787573436,[["commander@11","commander"],["css-select@6","css-select"],"css-tree",["css-what@7","css-what"],"csso","picocolors","sax"],{"bin":{"svgo":"bin/svgo.js"},"desc":"SVGO is a Node.js library and command-line application for optimizing vector images.","license":"MIT"}],
+  "svgo@2": ["2.8.4","npm:svgo@2.8.4","sha256-kpvLBc9l5uesJZGGMFHjeizdXajmGqyjqrFLaIFC8Rw=",1787571136,[["commander@7","commander"],["css-select@4","css-select"],["css-tree@1","css-tree"],["csso@4","csso"],"picocolors","sax","stable"],{"bin":{"svgo":"bin/svgo"},"desc":"Nodejs-based tool for optimizing SVG vector graphics files","license":"MIT","pkg":"svgo"}]
+}

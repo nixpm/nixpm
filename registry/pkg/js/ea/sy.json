@@ -1,0 +1,5 @@
+{
+  "easy-extender": ["2.3.4","npm:easy-extender@2.3.4","sha256-ZHNx4UsU+AoTaNpKqBfD+9FMyXUvSMaqJQFkRMI51XQ=",1535296084,["lodash"],{"desc":"plugin/hooks interface"}],
+  "easy-stack": ["1.0.1","npm:easy-stack@1.0.1","sha256-JC2ca+NCy95IDzlqUtru0hPGYFZFGdrqFaicryVpVBs=",1605128916,[],{"desc":"Simple JS stack with auto run for node and browsers","license":"MIT"}],
+  "easy-transform-stream": ["1.0.1","npm:easy-transform-stream@1.0.1","sha256-d+9c35E/cty6sL45bQkQz9Uhl1FjbwUqFPU8bc1fy70=",1698786956,[],{"desc":"Create a transform stream using await instead of callbacks","license":"MIT"}]
+}

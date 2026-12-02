@@ -1,0 +1,3 @@
+{
+  "mixin-deep": ["1.3.2","npm:mixin-deep@1.3.2","sha256-4W9tjfQeDAi7WVHHA+KjtCONEzgQdB7JvCTQ+6qGKLM=",1561408427,["for-in","is-extendable"],{"desc":"Deeply mix the properties of objects into the first object. Like merge-deep, but doesn't clone.","license":"MIT"}]
+}

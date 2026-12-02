@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/xml-builder": ["3.972.43","npm:@aws-sdk/xml-builder@3.972.43","sha256-sr0u9D3Y3j8tgw/OjxfmjvlZtIQ/EBw0IGgla/8a/S0=",1794255215,["@smithy/types","tslib"],{"desc":"XML utilities for the AWS SDK","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "fragment-cache": ["0.2.1","npm:fragment-cache@0.2.1","sha256-t/OgDc0EtHrkH4Lh31vfntgdTZQ6Dr0pIQY5cULHFAQ=",1489523818,["map-cache"],{"desc":"A cache for managing namespaced sub-caches","license":"MIT"}]
+}

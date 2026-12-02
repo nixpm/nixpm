@@ -1,0 +1,3 @@
+{
+  "rewire": ["9.0.1","npm:rewire@9.0.1","sha256-Gi7kIdHyui3AUPUnCn6lXXoQOUHDqFmo5npOrhTCeOg=",1755289121,[["eslint@9","eslint"],"pirates"],{"desc":"Easy dependency injection for node.js unit testing","license":"MIT"}]
+}

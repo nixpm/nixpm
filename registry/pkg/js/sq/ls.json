@@ -1,0 +1,4 @@
+{
+  "sqlstring": ["2.3.1","npm:sqlstring@2.3.1","sha256-rY9SVcUXbdk7vS4RsxuyFLR+Z/bd1U5zeNeJ6J0VVmY=",1519516938,[],{"desc":"Simple SQL escape and format for MySQL","license":"MIT"}],
+  "sqlstring@2": ["2.3.3","npm:sqlstring@2.3.3","sha256-PMMaqPNToi7dSjFnjdk59rR/YhFrFaFBSs0a3TdVF5U=",1646600680,[],{"desc":"Simple SQL escape and format for MySQL","license":"MIT","pkg":"sqlstring"}]
+}

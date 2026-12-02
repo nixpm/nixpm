@@ -1,0 +1,3 @@
+{
+  "@nestjs/testing": ["12.6.3","npm:@nestjs/testing@12.6.3","sha256-Avaa5PHdprtWm/MPIqkC6qyKek+ujzUHrgh267uQcfE=",1795691254,["tslib"],{"desc":"Testing for NestJS: build a test module, replace providers with mocks, and run end-to-end tests against a real application.","license":"MIT"}]
+}

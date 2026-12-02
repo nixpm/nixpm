@@ -1,0 +1,3 @@
+{
+  "@dnd-kit/sortable": ["10.0.0","npm:@dnd-kit/sortable@10.0.0","sha256-8babrRz2gmzWFlJE/weymjBte4aA3Vz4IZm4zHWAo+0=",1733337552,["@dnd-kit/utilities","tslib"],{"desc":"Official sortable preset and sensors for dnd kit","license":"MIT"}]
+}

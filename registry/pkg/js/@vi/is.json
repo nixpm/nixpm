@@ -1,0 +1,4 @@
+{
+  "@vitest/istanbul-lib-coverage": ["2.1.1","npm:@vitest/istanbul-lib-coverage@2.1.1","sha256-tSgNFSv0svt9fdonMgG+Kdnq5Hu8guNGAI1q+gEGs7w=",1795092959,[],{"desc":"Data library for istanbul coverage objects","license":"MIT"}],
+  "@vitest/istanbul-lib-report": ["2.1.1","npm:@vitest/istanbul-lib-report@2.1.1","sha256-uFJIMyHjXUA764GJtEbwftXli6MLPCNBhWRICHnmNNo=",1795092895,["@vitest/istanbul-lib-coverage"],{"desc":"Base reporting library and report generators for istanbul","license":"MIT"}]
+}

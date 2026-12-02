@@ -1,0 +1,3 @@
+{
+  "axe-core": ["4.14.1","npm:axe-core@4.14.1","sha256-tQAUrNS7wjTaawUcHiSxFmRl7GkJ9vr2740iiTtdIBk=",1794830188,[],{"desc":"Accessibility engine for automated Web UI testing","license":"MPL-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@jsdoc/salty": ["0.2.12","npm:@jsdoc/salty@0.2.12","sha256-RWPib5eOJYVQ3Ec0kefQh6CbUxW75M2R9bAirx4nQsc=",1775323742,["lodash"],{"desc":"A drop-in replacement for (some of) TaffyDB.","license":"Apache-2.0"}]
+}

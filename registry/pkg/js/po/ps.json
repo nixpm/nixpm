@@ -1,0 +1,7 @@
+{
+  "popsicle": ["9.2.0","npm:popsicle@9.2.0","sha256-FCwpSBzcF7RQN6Zz8vrOTQRlRYKjWuyB5aEB7tRet1c=",1511037900,[["concat-stream@1","concat-stream"],["form-data@2","form-data"],"make-error-cause",["tough-cookie@2","tough-cookie"]],{"desc":"Simple HTTP requests for node and the browser","license":"MIT"}],
+  "popsicle-proxy-agent": ["3.0.0","npm:popsicle-proxy-agent@3.0.0","sha256-GTadM/HEDt/rWxVXaIG7P1ztFwOOqMQ/KDWxt9nNyEk=",1468539668,[["http-proxy-agent@1","http-proxy-agent"],["https-proxy-agent@1","https-proxy-agent"]],{"desc":"Enable proxy support for Popsicle (for node)","license":"Apache-2.0"}],
+  "popsicle-retry": ["3.2.1","npm:popsicle-retry@3.2.1","sha256-SPeNg6vpF1nKH9kGtYXTohyQ7R9dVua28cUWfS/LIWA=",1466444480,["any-promise","xtend"],{"desc":"Enable request retries for Popsicle","license":"Apache-2.0"}],
+  "popsicle-rewrite": ["1.0.0","npm:popsicle-rewrite@1.0.0","sha256-jE1mhHxWxVRQB4+a2usFK91aIsFreS4T1PIA0RCDx4k=",1475421727,[],{"desc":"Popsicle plugin to transform URLs before performing requests","license":"MIT"}],
+  "popsicle-status": ["2.0.1","npm:popsicle-status@2.0.1","sha256-Rf5GPWdSG3cErLwYAhThNR/B2tIS6edc50AJHt/FbhI=",1495561101,[],{"desc":"Reject Popsicle responses on HTTP failure status codes","license":"MIT"}]
+}

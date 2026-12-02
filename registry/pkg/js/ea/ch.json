@@ -1,0 +1,3 @@
+{
+  "each-props": ["3.0.0","npm:each-props@3.0.0","sha256-gvbGoAC8TCXvfRKYsy3ttciqjdidLCMlxNiJXSJiefw=",1665271689,["is-plain-object","object.defaults"],{"desc":"Processes each properties of an object deeply.","license":"MIT"}]
+}

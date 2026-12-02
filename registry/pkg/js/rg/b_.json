@@ -1,0 +1,4 @@
+{
+  "rgb": ["0.1.0","npm:rgb@0.1.0","sha256-08hqSUX5AdlbA7s+6T3fVMWN/j31Q5uqNWkhqYSsfP4=",1398953660,[],{"bin":{"rgb":"bin/rgb"},"desc":"converts all sorts of colors to rgb format.","license":"MIT (http://mootools.net/license.txt)"}],
+  "rgb-hex": ["2.1.0","npm:rgb-hex@2.1.0","sha256-g2NJZf2HPmY4TJ1brQN8XKfQH/0zbLwRoyBh2IFcw1w=",1478233584,[],{"desc":"Convert RGB(A) color to HEX","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "sass": ["1.108.2","npm:sass@1.108.2","sha256-Wnxh9crINp6HxSACBviIqpHe6hhJVr6kiXRr5LDk7fI=",1794361796,[["chokidar@5","chokidar"],"immutable","source-map-js"],{"bin":{"sass":"sass.js"},"desc":"A pure JavaScript implementation of Sass.","license":"MIT"}],
+  "sass-loader": ["17.1.1","npm:sass-loader@17.1.1","sha256-P99R6QhcU3YJfrkeEeWxK5OYcZZ2lV0xg4LmfcT8wIA=",1795177871,[],{"desc":"Sass loader for webpack","license":"MIT"}]
+}

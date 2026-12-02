@@ -1,0 +1,3 @@
+{
+  "uqr": ["0.1.3","npm:uqr@0.1.3","sha256-sdnm1oUxA994GzieV8Dn7sXQqr1Ejxti2D5AcpLw0PI=",1775179427,[],{"desc":"Generate QR Code universally, in any runtime, to ANSI, Unicode or SVG.","license":"MIT"}]
+}

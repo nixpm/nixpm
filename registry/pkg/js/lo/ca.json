@@ -1,3 +1,10 @@
 {
-  "locate-path": ["6.0.0","npm:locate-path@6.0.0","sha256-bqbrOtZJVUwbqlw3MeIhr30gfcn1Unv2jM3LYAXal9Q=",1597081750,["p-locate"]]
+  "localforage": ["1.10.0","npm:localforage@1.10.0","sha256-HyfU/kIudANALwfqvPpb0Bsvwcf4AUR2TbHYOwjHwV0=",1629321728,[["lie@3","lie"]],{"desc":"Offline storage, improved.","license":"Apache-2.0"}],
+  "locate-character": ["3.0.0","npm:locate-character@3.0.0","sha256-mncK0A0BOdAukKKVe34rSrU7wIH1GgPdzof4qEheZ94=",1686845802,[],{"desc":"Get the line and column number of a specific character in a string","license":"MIT"}],
+  "locate-path": ["6.0.0","npm:locate-path@6.0.0","sha256-bqbrOtZJVUwbqlw3MeIhr30gfcn1Unv2jM3LYAXal9Q=",1597081750,["p-locate"]],
+  "locate-path@2": ["2.0.0","npm:locate-path@2.0.0","sha256-nlPtXnN75D81NctSR6VAj2Kjby65HJM4OXgxCa+VwoY=",1480310853,[["p-locate@2","p-locate"],["path-exists@3","path-exists"]],{"desc":"Get the first path that exists on disk of multiple paths","license":"MIT","pkg":"locate-path"}],
+  "locate-path@3": ["3.0.0","npm:locate-path@3.0.0","sha256-PL6JLv3yHkyLXYpeBBdTZ7/bFNiCbCjlr1YNfze21F4=",1529269166,[["p-locate@3","p-locate"],["path-exists@3","path-exists"]],{"desc":"Get the first path that exists on disk of multiple paths","license":"MIT","pkg":"locate-path"}],
+  "locate-path@5": ["5.0.0","npm:locate-path@5.0.0","sha256-gWogKcdUNqt/VW2g03Z2vjwEVQDwMbjTqaeDCyIcv1I=",1556974807,[["p-locate@4","p-locate"]],{"desc":"Get the first path that exists on disk of multiple paths","license":"MIT","pkg":"locate-path"}],
+  "locate-path@7": ["7.2.0","npm:locate-path@7.2.0","sha256-E/yoJC2ausmD/hV7usWs/e1Zq1qPab9fSW0qxl55jiM=",1675931391,[["p-locate@6","p-locate"]],{"desc":"Get the first path that exists on disk of multiple paths","license":"MIT","pkg":"locate-path"}],
+  "locate-path@8": ["8.0.0","npm:locate-path@8.0.0","sha256-S2VURxUDdYi/QbmH0hc1/qKWyLsy8Bb/t8UuKLaArRQ=",1757978258,[["p-locate@6","p-locate"]],{"desc":"Get the first path that exists on disk of multiple paths","license":"MIT","pkg":"locate-path"}]
 }

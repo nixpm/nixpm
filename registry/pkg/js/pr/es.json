@@ -1,0 +1,4 @@
+{
+  "presentable-error": ["0.0.1","npm:presentable-error@0.0.1","sha256-fVmCWm1f3vt/CDsLvkbslXiLdwjIy441PsW6v2oueD4=",1692925267,[],{"desc":"Make presentable errors","license":"MIT"}],
+  "preserve": ["0.2.0","npm:preserve@0.2.0","sha256-Ok3Vzx4C0FWfr2CY1g0KwPKFbPh68o365+WuJLIpfrc=",1420928978,[],{"desc":"Temporarily substitute tokens in the given `string` with placeholders, then put them back after transforming the string."}]
+}

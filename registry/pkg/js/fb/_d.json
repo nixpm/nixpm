@@ -1,0 +1,3 @@
+{
+  "fb-dotslash": ["0.5.8","npm:fb-dotslash@0.5.8","sha256-FUr7ivDislwOfqGRImQQNahUXPM0v+gfggx89sKc+44=",1755713941,[],{"bin":{"dotslash":"bin/dotslash"},"desc":"Command-line tool to facilitate fetching an executable, caching it, and then running it.","license":"(MIT OR Apache-2.0)"}]
+}

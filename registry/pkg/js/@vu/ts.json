@@ -1,0 +1,3 @@
+{
+  "@vue/tsconfig": ["0.9.1","npm:@vue/tsconfig@0.9.1","sha256-vcu22Kw5dEnN9BIlKWsycCyDPVvjImbWYO72VeV9qWQ=",1774316614,[],{"desc":"A base TSConfig for working with Vue.js","license":"MIT"}]
+}

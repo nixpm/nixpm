@@ -1,0 +1,3 @@
+{
+  "@listr2/prompt-adapter-inquirer": ["4.3.4","npm:@listr2/prompt-adapter-inquirer@4.3.4","sha256-haTN/MzX8xCxRZsamy4xSApnl9GbNHsv1Twecrarc7o=",1794230083,["@inquirer/type"],{"desc":"Listr2 prompt adapter for inquirer.","license":"MIT"}]
+}

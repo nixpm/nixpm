@@ -1,0 +1,3 @@
+{
+  "jspm-config": ["0.3.4","npm:jspm-config@0.3.4","sha256-GfX8O8pqNgPZcbtlA+/xerpTZFKSGha2NG8+53G4zB8=",1484376721,["any-promise","graceful-fs","make-error-cause","object.pick",["parse-json@2","parse-json"],["strip-bom@3","strip-bom"],"thenify",["throat@3","throat"],"xtend"],{"desc":"Read jspm config and such","license":"MIT"}]
+}

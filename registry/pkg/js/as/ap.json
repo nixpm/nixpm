@@ -1,0 +1,4 @@
+{
+  "asap": ["2.0.6","npm:asap@2.0.6","sha256-VGF+fmtuChbJCwWa1gk8lWgMfReMWyQdybsHDBJYH1w=",1499700096,[],{"desc":"High-priority task queue for Node.js and browsers","license":"MIT"}],
+  "asap@1": ["1.0.0","npm:asap@1.0.0","sha256-WK4tLmFgwnco3rAOTgPzfKvTfZFrCpyAX/F0HBstwyU=",1373406469,[],{"desc":"High-priority task queue for Node.js and browsers","pkg":"asap"}]
+}

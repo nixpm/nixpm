@@ -1,0 +1,3 @@
+{
+  "rx": ["4.1.0","npm:rx@4.1.0","sha256-ntJvP3OnjjWnwzG6eQ8+WtUCxra2fXmO+C5kPeTQpjw=",1457382321,[],{"desc":"Library for composing asynchronous and event-based operations in JavaScript","license":"Apache-2.0"}]
+}

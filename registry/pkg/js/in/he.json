@@ -1,3 +1,4 @@
 {
-  "inherits": ["2.0.4","npm:inherits@2.0.4","sha256-EnwyCC7V9GbsUCFpqRNJtPNfbbEqyJTYxbRqR5SgYW0=",1560975532,[],{"desc":"Browser-friendly inheritance fully compatible with standard node.js inherits()","license":"ISC"}]
+  "inherits": ["2.0.4","npm:inherits@2.0.4","sha256-EnwyCC7V9GbsUCFpqRNJtPNfbbEqyJTYxbRqR5SgYW0=",1560975532,[],{"desc":"Browser-friendly inheritance fully compatible with standard node.js inherits()","license":"ISC"}],
+  "inherits@2": ["2.0.3","npm:inherits@2.0.3","sha256-22zUqLVWkfP4BE6cWMFZ6MMYq3nPWJzZwzMvpRL6WzI=",1473295778,[],{"desc":"Browser-friendly inheritance fully compatible with standard node.js inherits()","license":"ISC","pkg":"inherits"}]
 }

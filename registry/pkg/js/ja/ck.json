@@ -1,0 +1,4 @@
+{
+  "jackspeak": ["4.2.3","npm:jackspeak@4.2.3","sha256-8KNbQXj029H0Lf8FAjbbWKLh4QLn0AEB3ZLUYES+mA8=",1770441082,["@isaacs/cliui"],{"desc":"A very strict and proper argument parser.","license":"BlueOak-1.0.0"}],
+  "jackspeak@3": ["3.4.3","npm:jackspeak@3.4.3","sha256-LpmffFDW4CU+NA/ka3A6rxAYNpy9VxICfekcUrBYe74=",1720626620,[["@isaacs/cliui@8","@isaacs/cliui"]],{"desc":"A very strict and proper argument parser.","license":"BlueOak-1.0.0","pkg":"jackspeak"}]
+}

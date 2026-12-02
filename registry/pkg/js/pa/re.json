@@ -1,0 +1,5 @@
+{
+  "parent-module": ["3.2.0","npm:parent-module@3.2.0","sha256-bET7AgUYC8KAKA72CvoHRtmr5wIQOtYcVgmdrS06l8I=",1757920845,["callsites"],{"desc":"Get the path of the parent module","license":"MIT"}],
+  "parent-module@1": ["1.0.1","npm:parent-module@1.0.1","sha256-di+kefBp4+PYz6izBuMghrrb7tOQQfrW/7tMfibKBI8=",1553772832,[["callsites@3","callsites"]],{"desc":"Get the path of the parent module","license":"MIT","pkg":"parent-module"}],
+  "parents": ["1.0.1","npm:parents@1.0.1","sha256-r8Xn/UbcoPWV6P5kSQrJ/zG0LJx3kVvcy4REpleUxZ8=",1421261295,["path-platform"],{"desc":"return all the parent directories for a directory","license":"MIT"}]
+}

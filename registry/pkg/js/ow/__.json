@@ -1,0 +1,4 @@
+{
+  "ow": ["2.0.0","npm:ow@2.0.0","sha256-mLghAdrEampdKNnDdAN8PayxjpAr4789qkjsXscu4F0=",1714935614,[["@sindresorhus/is@6","@sindresorhus/is"],"callsites",["dot-prop@8","dot-prop"],"environment",["fast-equals@5","fast-equals"],"is-identifier"],{"desc":"Function argument validation for humans","license":"MIT"}],
+  "ow@0.17": ["0.17.0","npm:ow@0.17.0","sha256-uiT0orlAZgqMu5IugMSHGPhG0KlfVBq9RtI0Sh+mJ8c=",1582372715,[["type-fest@0.11","type-fest"]],{"desc":"Function argument validation for humans","license":"MIT","pkg":"ow"}]
+}

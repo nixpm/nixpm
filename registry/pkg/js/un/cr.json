@@ -1,0 +1,3 @@
+{
+  "uncrypto": ["0.1.3","npm:uncrypto@0.1.3","sha256-867xtWjpc4R0v1kZBM3yi+VsBLTV0MVFTvEEGa2kQpY=",1686083462,[],{"desc":"Single API for Web Crypto API and Crypto Subtle working in Node.js, Browsers and other runtimes","license":"MIT"}]
+}

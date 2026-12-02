@@ -1,0 +1,9 @@
+{
+  "multer": ["2.5.0","npm:multer@2.5.0","sha256-nd1jrLqgaMrLhlu4SyE5fWgr3I2GNYw1/Ux7t/HDBmk=",1792670326,["append-field","busboy",["type-is@1","type-is"]],{"desc":"Middleware for handling `multipart/form-data`.","license":"MIT"}],
+  "multicast-dns": ["7.2.5","npm:multicast-dns@7.2.5","sha256-KL60MaISzBs9LgZBkM25PE8gHIm+j9W36j/IFaaZdIg=",1652689135,["dns-packet","thunky"],{"bin":{"multicast-dns":"cli.js"},"desc":"Low level multicast-dns implementation in pure javascript","license":"MIT"}],
+  "multimatch": ["8.0.0","npm:multimatch@8.0.0","sha256-Mp7JxiAi5zF4XNUdwh4eACHB5D11+Nv3uSFLtqxcua4=",1771583273,[["array-differ@4","array-differ"],"array-union",["minimatch@10","minimatch"]],{"desc":"Extends `minimatch.match()` with support for multiple patterns","license":"MIT"}],
+  "multimatch@4": ["4.0.0","npm:multimatch@4.0.0","sha256-li2kKflagiGm/OvUBNJ9vkVgDPxXE6S2tz4I7BRKPiI=",1555920194,[["@types/minimatch@3","@types/minimatch"],["array-differ@3","array-differ"],["array-union@2","array-union"],["arrify@2","arrify"],["minimatch@3","minimatch"]],{"desc":"Extends `minimatch.match()` with support for multiple patterns","license":"MIT","pkg":"multimatch"}],
+  "multimatch@7": ["7.0.0","npm:multimatch@7.0.0","sha256-n4S8JOxaNVRpoR2bMN55BIXedhgXctbaKRnQQxEv0AM=",1698427043,[["array-differ@4","array-differ"],"array-union",["minimatch@9","minimatch"]],{"desc":"Extends `minimatch.match()` with support for multiple patterns","license":"MIT","pkg":"multimatch"}],
+  "multipasta": ["0.2.9","npm:multipasta@0.2.9","sha256-3S+vWZ80CMRk+cFmKxZzRf7KOaHFIh+O4X+kR+pf3t8=",1792620729,[],{"license":"MIT"}],
+  "multipipe": ["0.1.2","npm:multipipe@0.1.2","sha256-Gy7L+OW26LigC1e1JJ+GnNmdFV344AuvqTnJ+AjbTIo=",1415111488,[["duplexer2@0.0","duplexer2"]],{"desc":"pipe streams with centralized error handling","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "cpy": ["13.2.3","npm:cpy@13.2.3","sha256-I9NNV99XiY1NMGZAwwspKzUiorzCdYq9eB3v+IVh7s4=",1788289220,["copy-file","globby","junk","micromatch","p-filter","p-map"],{"desc":"Copy files","license":"MIT"}],
+  "cpy-cli": ["7.0.0","npm:cpy-cli@7.0.0","sha256-cEJWC8oJF1vAKB7oGdo+vTpgXmlkCedF6r3K5UYnYEQ=",1770277168,["cpy","globby","meow"],{"bin":{"cpy":"cli.js"},"desc":"Copy files","license":"MIT"}]
+}

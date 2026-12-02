@@ -1,0 +1,8 @@
+{
+  "slice-ansi": ["10.0.1","npm:slice-ansi@10.0.1","sha256-xwW2P6Qx1a/hrCiOFnv7MoliKdGpvS7aojaqWmvOzdk=",1794161073,["ansi-styles",["string-width@8","string-width"]],{"desc":"Slice a string with ANSI escape codes","license":"MIT"}],
+  "slice-ansi@0.0": ["0.0.4","npm:slice-ansi@0.0.4","sha256-Lah4UfdaQP9Y2XSQaJmVqr63edHe2INF/7dDtBz9WeA=",1443254008,[],{"desc":"Slice a string with ANSI escape codes","license":"MIT","pkg":"slice-ansi"}],
+  "slice-ansi@1": ["1.0.0","npm:slice-ansi@1.0.0","sha256-FMK6AAeXNbPW5Xw21eSLbPmRNT12T66mqOUdI4rVE44=",1499681933,[["is-fullwidth-code-point@2","is-fullwidth-code-point"]],{"desc":"Slice a string with ANSI escape codes","license":"MIT","pkg":"slice-ansi"}],
+  "slice-ansi@2": ["2.1.0","npm:slice-ansi@2.1.0","sha256-xeIsDa/vtMkV+btZlnp0jaVGzBC/XWUFoQ9LqRWIIZw=",1548450993,[["ansi-styles@3","ansi-styles"],["astral-regex@1","astral-regex"],["is-fullwidth-code-point@2","is-fullwidth-code-point"]],{"desc":"Slice a string with ANSI escape codes","license":"MIT","pkg":"slice-ansi"}],
+  "slice-ansi@4": ["4.0.0","npm:slice-ansi@4.0.0","sha256-Xn07t4myALG3lrY8iJmZE5PrSqK8MlYt5Arz1fAeMvM=",1581872767,[["ansi-styles@4","ansi-styles"],"astral-regex",["is-fullwidth-code-point@3","is-fullwidth-code-point"]],{"desc":"Slice a string with ANSI escape codes","license":"MIT","pkg":"slice-ansi"}],
+  "slice-ansi@9": ["9.0.1","npm:slice-ansi@9.0.1","sha256-OnLglCHZ904nbJWQv4G4dZ29ZHTTpnj9XAtVfzTTsn8=",1789758982,[["ansi-styles@6","ansi-styles"],"is-fullwidth-code-point"],{"desc":"Slice a string with ANSI escape codes","license":"MIT","pkg":"slice-ansi"}]
+}

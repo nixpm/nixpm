@@ -1,0 +1,4 @@
+{
+  "@types/uuid": ["11.0.0","npm:@types/uuid@11.0.0","sha256-dV9ZuSacECj9MWiqsFXLvz28vXs/ZWY8YeczduPXnFc=",1758058395,["uuid"],{"desc":"Stub TypeScript definitions entry for uuid, which provides its own types definitions","license":"MIT"}],
+  "@types/uuid@9": ["9.0.8","npm:@types/uuid@9.0.8","sha256-LVS5zSLQUco1IhXUEudCaonk+9z9XKxfgQ1FBBUT7P8=",1706224050,[],{"desc":"TypeScript definitions for uuid","license":"MIT","pkg":"@types/uuid"}]
+}

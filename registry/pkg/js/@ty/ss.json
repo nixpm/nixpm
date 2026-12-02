@@ -1,0 +1,4 @@
+{
+  "@types/ssh2": ["1.15.6","npm:@types/ssh2@1.15.6","sha256-rEPrJyQ1Ic89X2Of2RfZbSbYri/FLIf490WY6odOpN8=",1788347548,[["@types/node@18","@types/node"]],{"desc":"TypeScript definitions for ssh2","license":"MIT"}],
+  "@types/ssri": ["7.1.5","npm:@types/ssri@7.1.5","sha256-iRS44ZW6eNq9bNu/0npuCVSNcSda/c5WdnsnXqFmt78=",1700528899,["@types/node"],{"desc":"TypeScript definitions for ssri","license":"MIT"}]
+}

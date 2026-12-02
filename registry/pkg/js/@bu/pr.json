@@ -1,0 +1,3 @@
+{
+  "@bufbuild/protobuf": ["2.17.0","npm:@bufbuild/protobuf@2.17.0","sha256-lXfZqNRN8oWHQiFEVFty3JNAuqyIssGi4DNd5Zvjy/k=",1793867961,[],{"desc":"Protocol Buffers for ECMAScript. Fully compliant with the Protobuf conformance tests.","license":"(Apache-2.0 AND BSD-3-Clause)"}]
+}

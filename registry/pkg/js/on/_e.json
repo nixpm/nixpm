@@ -1,3 +1,4 @@
 {
-  "on-exit-leak-free": ["2.1.2","npm:on-exit-leak-free@2.1.2","sha256-WoyNwKC+pfUHF4XwDQQK8hh7w2BI9gpZWxmz9fHkY0Q=",1696344126,[],{"desc":"Execute a function on exit without leaking memory, allowing all objects to be garbage collected","license":"MIT"}]
+  "on-exit-leak-free": ["2.1.2","npm:on-exit-leak-free@2.1.2","sha256-WoyNwKC+pfUHF4XwDQQK8hh7w2BI9gpZWxmz9fHkY0Q=",1696344126,[],{"desc":"Execute a function on exit without leaking memory, allowing all objects to be garbage collected","license":"MIT"}],
+  "on-exit-leak-free@0.2": ["0.2.0","npm:on-exit-leak-free@0.2.0","sha256-yYtndqHsV00gTN+6pBnCwAqcvpqBNiNpuMv1P9UnJpQ=",1627043609,[],{"desc":"Execute a function on exit without leaking memory, allowing all objects to be garbage collected","license":"MIT","pkg":"on-exit-leak-free"}]
 }

@@ -1,0 +1,3 @@
+{
+  "victory-vendor": ["38.1.1","npm:victory-vendor@38.1.1","sha256-RGWgNz7KSJOiglHmtJCiFZK6GJGU7FBHHdD2uRjNaEc=",1795217730,["@types/d3-array","@types/d3-ease","@types/d3-interpolate","@types/d3-scale","@types/d3-shape","@types/d3-time","@types/d3-timer","d3-array","d3-ease","d3-interpolate","d3-scale","d3-shape","d3-time","d3-timer"],{"desc":"Vendored dependencies for Victory","license":"MIT AND ISC AND BSD-3-Clause"}]
+}

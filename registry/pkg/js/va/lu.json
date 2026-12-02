@@ -1,0 +1,3 @@
+{
+  "value-or-function": ["3.0.0","npm:value-or-function@3.0.0","sha256-4ZtBujpqOt0PQKgF+sdAEeDZiuCNtxASmM0dVy4CN/Q=",1500670078,[],{"desc":"Normalize a value or function, applying extra args to the function","license":"MIT"}]
+}

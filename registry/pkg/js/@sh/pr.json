@@ -1,0 +1,3 @@
+{
+  "@shikijs/primitive": ["4.6.0","npm:@shikijs/primitive@4.6.0","sha256-W7+NzrV8UO8IPwjuWjKMsei/u06pbiO/x2jIAYcblvI=",1793594066,["@shikijs/types","@shikijs/vscode-textmate","@types/hast"],{"desc":"Tokenizer primitives of Shiki","license":"MIT"}]
+}

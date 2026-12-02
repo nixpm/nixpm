@@ -1,0 +1,3 @@
+{
+  "@hookform/resolvers": ["7.0.9","npm:@hookform/resolvers@7.0.9","sha256-pUvc5kR7fqshx+AmqA1i7NPVL990r96dviTkGDoPhBI=",1795509926,["@standard-schema/utils"],{"desc":"React Hook Form validation resolvers: Yup, Joi, Superstruct, Zod, Vest, Class Validator, io-ts, Nope, computed-types, TypeBox, arktype, Typanion, Effect-TS and ","license":"MIT"}]
+}

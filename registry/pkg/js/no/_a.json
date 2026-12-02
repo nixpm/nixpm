@@ -1,0 +1,3 @@
+{
+  "no-arrowception": ["1.0.0","npm:no-arrowception@1.0.0","sha256-ZCF/X9jeGZBDKcyZkZSsBGvph8lvrqmeOTjb+12hJfE=",1446236707,[],{"desc":"ESLint rule preventing arrow functions that implicitly create arrow functions","license":"MIT"}]
+}

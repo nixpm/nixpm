@@ -1,0 +1,5 @@
+{
+  "gzip-size": ["7.0.0","npm:gzip-size@7.0.0","sha256-3e7U57ZYijhHzNjsyZflj+PhWdYdv4lXaIcJ5aFSjlc=",1637653797,["duplexer"],{"desc":"Get the gzipped size of a string or buffer","license":"MIT"}],
+  "gzip-size@5": ["5.1.1","npm:gzip-size@5.1.1","sha256-Qnq1SvbVzGyUH7KebcSDYDuYnXr+8RFqiaGIwg3iB+U=",1558413606,["duplexer",["pify@4","pify"]],{"desc":"Get the gzipped size of a string or buffer","license":"MIT","pkg":"gzip-size"}],
+  "gzip-size@6": ["6.0.0","npm:gzip-size@6.0.0","sha256-Rl81tdUwac48R2i+C/NoCWlPBJnBUMoUqk9RHo/V5qc=",1605524956,["duplexer"],{"desc":"Get the gzipped size of a string or buffer","license":"MIT","pkg":"gzip-size"}]
+}

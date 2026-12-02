@@ -1,0 +1,5 @@
+{
+  "@vueuse/metadata": ["15.1.0","npm:@vueuse/metadata@15.1.0","sha256-XK8VGLBkVQx1ZTYTq0kHZ1SwXGHO1ov7+IFWu/e9ehg=",1795438131,[],{"desc":"Metadata for VueUse functions","license":"MIT"}],
+  "@vueuse/metadata@12": ["12.8.2","npm:@vueuse/metadata@12.8.2","sha256-YtgUfaSh+oWbHsl2vlCu9NEqy+oi7uwOC4elK36cQzc=",1741174755,[],{"desc":"Metadata for VueUse functions","license":"MIT","pkg":"@vueuse/metadata"}],
+  "@vueuse/metadata@15": ["15.0.0","npm:@vueuse/metadata@15.0.0","sha256-3X9LqE35NxAW0W7P9LNfaqa+MFnNugWJfSirbz6h9pA=",1789557668,[],{"desc":"Metadata for VueUse functions","license":"MIT","pkg":"@vueuse/metadata"}]
+}

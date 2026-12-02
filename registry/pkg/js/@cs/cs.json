@@ -1,0 +1,11 @@
+{
+  "@csstools/css-calc": ["3.4.4","npm:@csstools/css-calc@3.4.4","sha256-FK9piUvI/7f3Zr+bdRorsZi0ZmV6vv4Q6q5y48ui8fU=",1794919792,[],{"desc":"Solve CSS math expressions","license":"MIT"}],
+  "@csstools/css-calc@2": ["2.1.4","npm:@csstools/css-calc@2.1.4","sha256-6fPPQcY9JAnTAV/6tDl2QslVIp+27Hk+SwMlcP94mqE=",1748342870,[],{"desc":"Solve CSS math expressions","license":"MIT","pkg":"@csstools/css-calc"}],
+  "@csstools/css-color-parser": ["4.2.8","npm:@csstools/css-color-parser@4.2.8","sha256-xnNQo9vQFgpMIz3EE1THBr3g0OyJroy0WOPdWTDcTJA=",1794919995,["@csstools/color-helpers","@csstools/css-calc"],{"desc":"Parse CSS color values","license":"MIT"}],
+  "@csstools/css-color-parser@3": ["3.1.0","npm:@csstools/css-color-parser@3.1.0","sha256-rcFAsJF1fvbMr8MOXqTfVGBZl7Tlou705JyTrGprUE0=",1755891795,[["@csstools/color-helpers@5","@csstools/color-helpers"],["@csstools/css-calc@2","@csstools/css-calc"]],{"desc":"Parse CSS color values","license":"MIT","pkg":"@csstools/css-color-parser"}],
+  "@csstools/css-parser-algorithms": ["4.0.3","npm:@csstools/css-parser-algorithms@4.0.3","sha256-SHGS2M0xcYdM/TSVjc4yslTQHR2PQpSfe5ajrckvJW4=",1794918179,[],{"desc":"Algorithms to help you parse CSS from an array of tokens.","license":"MIT"}],
+  "@csstools/css-parser-algorithms@3": ["3.0.5","npm:@csstools/css-parser-algorithms@3.0.5","sha256-4J7MaJxLYsOUwBgmqCGOBV+enGuybO9NdYPmAW0vFpA=",1748342805,[],{"desc":"Algorithms to help you parse CSS from an array of tokens.","license":"MIT","pkg":"@csstools/css-parser-algorithms"}],
+  "@csstools/css-syntax-patches-for-csstree": ["1.1.17","npm:@csstools/css-syntax-patches-for-csstree@1.1.17","sha256-pflIrrDjN+xeywCaggFWdPZ6wNiLdELrl3Q6xt2NOKc=",1794918236,[],{"desc":"CSS syntax patches for CSS tree","license":"MIT-0"}],
+  "@csstools/css-tokenizer": ["4.0.3","npm:@csstools/css-tokenizer@4.0.3","sha256-tKThCACLDiJC0OjT/ppFTK8pZWTmEtMTUTRhMYBQcLk=",1794918292,[],{"desc":"Tokenize CSS","license":"MIT"}],
+  "@csstools/css-tokenizer@3": ["3.0.4","npm:@csstools/css-tokenizer@3.0.4","sha256-ptVgIzZBHrCww+RWq08QAplgs2MtHwziKzgjqOtaij0=",1748342729,[],{"desc":"Tokenize CSS","license":"MIT","pkg":"@csstools/css-tokenizer"}]
+}

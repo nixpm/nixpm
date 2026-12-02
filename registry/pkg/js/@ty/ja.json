@@ -1,0 +1,4 @@
+{
+  "@types/jasmine": ["7.0.0","npm:@types/jasmine@7.0.0","sha256-r6EtL+XG2nh0EoiO/mqiPkXFaUMrXcl2UyO2QuGcdkQ=",1790669329,[],{"desc":"TypeScript definitions for jasmine","license":"MIT"}],
+  "@types/jasminewd2": ["2.0.13","npm:@types/jasminewd2@2.0.13","sha256-VLIwM10RDRj/m2HQ6V4JytIp1FThz19Xgb2MFHeHrZ8=",1699344940,["@types/jasmine"],{"desc":"TypeScript definitions for jasminewd2","license":"MIT"}]
+}

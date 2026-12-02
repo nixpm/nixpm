@@ -1,0 +1,4 @@
+{
+  "cycle": ["1.0.3","npm:cycle@1.0.3","sha256-jKGtLX6MqUtPu0a849PmrXekV4oBtw7fr2SKB/JX1YY=",1387218085,[],{"desc":"decycle your json"}],
+  "cyclist": ["1.0.2","npm:cyclist@1.0.2","sha256-bCTtEikInjLAcJMy+yrayQvOc2qDM+UpTJmqenzwWa0=",1685308525,[],{"desc":"Cyclist is an efficient cyclic list implemention.","license":"MIT"}]
+}

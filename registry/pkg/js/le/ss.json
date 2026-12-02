@@ -1,0 +1,5 @@
+{
+  "less": ["4.9.1","npm:less@4.9.1","sha256-DddjOwEqoz3+wMjTcQjS3vA5U9t9sI/PMdwGxMikm7Y=",1788379522,[["copy-anything@3","copy-anything"],"parse-node-version"],{"bin":{"lessc":"bin/lessc"},"desc":"Leaner CSS","license":"Apache-2.0"}],
+  "less-loader": ["13.1.1","npm:less-loader@13.1.1","sha256-grKsoZv6JriPsNEe/rpgGKUgm4aSjv6kwyFiuUeo9GY=",1795177346,["@types/less"],{"desc":"A Less loader for webpack. Compiles Less to CSS.","license":"MIT"}],
+  "less-plugin-sass2less": ["1.2.0","npm:less-plugin-sass2less@1.2.0","sha256-3ruRgHC3KuCd8xjZYan9b5LD9+E+MacbqVrGrhdPLy0=",1517073337,["cli","lodash",["mkdirp@0.5","mkdirp"]],{"bin":{"sass2less":"bin/cmd.js"},"desc":"A plugin for less that converts SASS files into LESS. It comes with a cmd utility too.","license":"MIT"}]
+}

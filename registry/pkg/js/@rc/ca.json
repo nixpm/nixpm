@@ -1,0 +1,3 @@
+{
+  "@rc-component/cascader": ["1.26.0","npm:@rc-component/cascader@1.26.0","sha256-PX/ruK6oYSs0HnnGTsk3qFsVFFjNs8IGIxzrcZa5SBA=",1791884209,["@rc-component/select","@rc-component/tree","@rc-component/util","clsx"],{"desc":"cascade select ui component for react","license":"MIT"}]
+}

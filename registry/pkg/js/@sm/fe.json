@@ -1,0 +1,3 @@
+{
+  "@smithy/fetch-http-handler": ["5.8.1","npm:@smithy/fetch-http-handler@5.8.1","sha256-4eB/kUegFiuI4u5z/XzRCtUfQhagf6eaIBSGotm0GYI=",1793896741,["@smithy/core","@smithy/types","tslib"],{"desc":"Provides a way to make requests","license":"Apache-2.0"}]
+}

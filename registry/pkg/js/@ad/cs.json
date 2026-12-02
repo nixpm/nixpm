@@ -1,0 +1,4 @@
+{
+  "@adobe/css-tools": ["4.5.0","npm:@adobe/css-tools@4.5.0","sha256-tKiBiMSybv0rDhPQuP/EfZwPAFGUGdeW40ir1p7OmVQ=",1779403068,[],{"desc":"A modern CSS parser and stringifier with TypeScript support","license":"MIT"}],
+  "@adobe/css-tools@4": ["4.3.3","npm:@adobe/css-tools@4.3.3","sha256-3C3so3PzwDqtHGry1IDnP9i1lHBsUOGaKFgmY40qUbs=",1706148391,[],{"desc":"CSS parser / stringifier","license":"MIT","pkg":"@adobe/css-tools"}]
+}

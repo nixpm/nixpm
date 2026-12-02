@@ -1,0 +1,3 @@
+{
+  "libnpmpublish": ["12.0.1","npm:libnpmpublish@12.0.1","sha256-FAEh/HJw6vAig1fQz+jgwrQXB8DJokCZ/brGb8iVPI0=",1790096687,["@npmcli/package-json","ci-info","npm-package-arg","npm-registry-fetch","proc-log","semver","sigstore","ssri"],{"desc":"Programmatic API for the bits behind npm publish and unpublish","license":"ISC"}]
+}

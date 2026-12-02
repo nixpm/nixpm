@@ -1,0 +1,3 @@
+{
+  "@ethersproject/web": ["5.8.0","npm:@ethersproject/web@5.8.0","sha256-HF0b+QYbZGGDOE3I6DlFgUnEjw4FIdb7WsBJsrFixaY=",1740607491,["@ethersproject/base64","@ethersproject/bytes","@ethersproject/logger","@ethersproject/properties","@ethersproject/strings"],{"desc":"Utility fucntions for managing web requests for ethers.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@types/symlink-or-copy": ["1.2.2","npm:@types/symlink-or-copy@1.2.2","sha256-NPptmc/4lqlJQdmdDz00rMwWXrYRhObrNgKlNwTPYAc=",1699378527,[],{"desc":"TypeScript definitions for symlink-or-copy","license":"MIT"}]
+}

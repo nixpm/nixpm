@@ -1,0 +1,3 @@
+{
+  "dtslint": ["4.2.1","npm:dtslint@4.2.1","sha256-VSWVGH9Xg2I2IvyEDpC7kNc0zfKoIMaVBn+evE27yF8=",1637263832,["@definitelytyped/header-parser","@definitelytyped/typescript-versions","@definitelytyped/utils","dts-critic",["fs-extra@6","fs-extra"],"json-stable-stringify",["strip-json-comments@2","strip-json-comments"],["tslint@5","tslint"],["tsutils@2","tsutils"],["yargs@15","yargs"]],{"bin":{"dtslint":"bin/index.js"},"desc":"Runs tests on TypeScript definition files","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "fs-updater": ["1.0.4","npm:fs-updater@1.0.4","sha256-XEuhFS+5MiD+nm9I5OBdEJ8UF3B3pdcvjQUMWRpQBn4=",1519087904,["can-symlink","clean-up-path","heimdalljs","heimdalljs-logger",["rimraf@2","rimraf"]],{"desc":"Incrementally update a directory based on an in-memory representation.","license":"MIT"}]
+}

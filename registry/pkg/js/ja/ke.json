@@ -1,0 +1,4 @@
+{
+  "jake": ["13.0.3","npm:jake@13.0.3","sha256-B+hNdn+v+5MHeaC/33SHUXcMFsarMMXVLKqECJf1KsE=",1792297338,["async","filelist","picocolors"],{"bin":{"jake":"bin/cli.js"},"desc":"JavaScript build tool, similar to Make or Rake","license":"Apache-2.0"}],
+  "jake@10": ["10.9.4","npm:jake@10.9.4","sha256-kGxq6/x91BqcaakginP5i5WyifzDSx/B9J7iDs97XhA=",1754263806,["async",["filelist@1","filelist"],"picocolors"],{"bin":{"jake":"bin/cli.js"},"desc":"JavaScript build tool, similar to Make or Rake","license":"Apache-2.0","pkg":"jake"}]
+}

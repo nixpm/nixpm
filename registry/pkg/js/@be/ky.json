@@ -1,0 +1,3 @@
+{
+  "@better-auth/kysely-adapter": ["1.7.28","npm:@better-auth/kysely-adapter@1.7.28","sha256-wvV8pPxvaviPlb3ByoUZd7q8QC2wnRDaKWJYJMm6hcs=",1795533045,[],{"desc":"Kysely adapter for Better Auth","license":"MIT"}]
+}

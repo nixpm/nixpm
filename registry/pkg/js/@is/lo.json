@@ -1,0 +1,3 @@
+{
+  "@istanbuljs/load-nyc-config": ["1.1.0","npm:@istanbuljs/load-nyc-config@1.1.0","sha256-LWYSi5zbGIqK85x9K09tMl+AfHvqY0dQMqcEZZK7/n4=",1589989479,[["camelcase@5","camelcase"],["find-up@4","find-up"],"get-package-type",["js-yaml@3","js-yaml"],"resolve-from"],{"desc":"Utility function to load nyc configuration","license":"ISC"}]
+}

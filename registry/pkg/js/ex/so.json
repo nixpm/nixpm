@@ -1,0 +1,3 @@
+{
+  "exsolve": ["1.2.0","npm:exsolve@1.2.0","sha256-ZpJKpFVhHJvQ6ugVTKWSN1aySrzGLcMbX2xF0QbZ2Tw=",1793097592,[],{"desc":"Module resolution utilities based on Node.js upstream implementation.","license":"MIT"}]
+}

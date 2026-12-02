@@ -1,0 +1,3 @@
+{
+  "@vitest/eslint-plugin": ["1.6.28","npm:@vitest/eslint-plugin@1.6.28","sha256-IbhETQxbbnh2MUam1g90Bqk09HlcKAyJBW+MCdluNSw=",1792701016,["@typescript-eslint/scope-manager","@typescript-eslint/utils"],{"desc":"ESLint plugin for Vitest","license":"MIT"}]
+}

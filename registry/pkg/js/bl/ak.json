@@ -1,0 +1,3 @@
+{
+  "blakejs": ["1.2.1","npm:blakejs@1.2.1","sha256-DSSfCmynUtXdZYxpOB6cvyblqQoeUq39SwgLMm+Qn7Y=",1647797878,[],{"desc":"Pure Javascript implementation of the BLAKE2b and BLAKE2s hash functions","license":"MIT"}]
+}

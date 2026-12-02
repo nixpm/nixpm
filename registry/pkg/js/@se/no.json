@@ -1,0 +1,4 @@
+{
+  "@sentry/node": ["11.19.0","npm:@sentry/node@11.19.0","sha256-b30vM775ZSdxRFmZLIgcPnKuJIw+zFyakQsGgbGYV+A=",1795699858,["@opentelemetry/api","@sentry/bundler-plugins","@sentry/conventions","@sentry/core","@sentry/opentelemetry","@sentry/server-runtime-injection","@sentry/server-utils"],{"desc":"Sentry Node SDK using OpenTelemetry for performance instrumentation","license":"MIT"}],
+  "@sentry/node-core": ["10.78.0","npm:@sentry/node-core@10.78.0","sha256-k+M2H98c4M/psEGZpYNX1v8S2fffxq1uCj3gNXZgTiY=",1793206674,[["@sentry/conventions@0.16","@sentry/conventions"],["@sentry/core@10","@sentry/core"],["@sentry/opentelemetry@10","@sentry/opentelemetry"],"import-in-the-middle"],{"desc":"Sentry Node-Core SDK","license":"MIT"}]
+}

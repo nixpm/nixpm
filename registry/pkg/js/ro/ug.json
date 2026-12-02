@@ -1,0 +1,3 @@
+{
+  "roughjs": ["4.6.6","npm:roughjs@4.6.6","sha256-OUXgHn+PGBQFQUMx2/QrFKYGmuF9shddpgaiMMsoJOI=",1700454686,["hachure-fill","path-data-parser",["points-on-curve@0.2","points-on-curve"],"points-on-path"],{"desc":"Create graphics using HTML Canvas or SVG with a hand-drawn, sketchy, appearance.","license":"MIT"}]
+}

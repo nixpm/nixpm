@@ -1,3 +1,4 @@
 {
-  "citty": ["0.2.2","npm:citty@0.2.2","sha256-aVub1DT8utC1WiENQWQCeXDSBHHIHXZcfCE6jFgQjMA=",1775067879,[],{"desc":"Elegant CLI Builder","license":"MIT"}]
+  "citty": ["0.2.2","npm:citty@0.2.2","sha256-aVub1DT8utC1WiENQWQCeXDSBHHIHXZcfCE6jFgQjMA=",1775067879,[],{"desc":"Elegant CLI Builder","license":"MIT"}],
+  "citty@0.1": ["0.1.6","npm:citty@0.1.6","sha256-bQiTvhn2laNH7DxX7/qcr5sjRyXvwQCyW874xL6CwsY=",1707916173,["consola"],{"desc":"Elegant CLI Builder","license":"MIT","pkg":"citty"}]
 }

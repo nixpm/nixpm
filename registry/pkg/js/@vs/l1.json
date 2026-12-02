@@ -1,0 +1,3 @@
+{
+  "@vscode/l10n": ["0.0.18","npm:@vscode/l10n@0.0.18","sha256-yitcXeMVkCexbt1M2QjIR2W+LcxhkapRapV0OiSCiAs=",1702245953,[],{"desc":"A helper library to assist in localizing subprocesses spun up by VS Code extensions","license":"MIT"}]
+}

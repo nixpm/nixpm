@@ -1,0 +1,10 @@
+{
+  "trim": ["0.0.1","npm:trim@0.0.1","sha256-U8P0VIZzOwktjmNPTZmQG/CSgeUNo3NKBv4LSNPJgGA=",1363111162,[],{"desc":"Trim string whitespace"}],
+  "trim-lines": ["3.0.1","npm:trim-lines@3.0.1","sha256-9slUoyasV4PYG9imld3Gml054glINSZ6+1xPf0w/QOo=",1656852860,[],{"desc":"Remove spaces and tabs around line-breaks","license":"MIT"}],
+  "trim-newlines": ["5.0.0","npm:trim-newlines@5.0.0","sha256-gEoAThNFHtKO5ZYJ55BOFPYa5stntGa2ABXO6i48SOE=",1679333812,[],{"desc":"Trim newlines from the start and/or end of a string","license":"MIT"}],
+  "trim-newlines@1": ["1.0.0","npm:trim-newlines@1.0.0","sha256-3FhkW2+LIYtrT0ui5UvrwuJ7SInsfdCw4Zwu0U8dEmk=",1443518907,[],{"desc":"Trim newlines from the start and/or end of a string","license":"MIT","pkg":"trim-newlines"}],
+  "trim-newlines@3": ["3.0.1","npm:trim-newlines@3.0.1","sha256-71ozA5jJ4Nijsb2sSG4AAl8Mur176STb13r9B+AHUM0=",1622220372,[],{"desc":"Trim newlines from the start and/or end of a string","license":"MIT","pkg":"trim-newlines"}],
+  "trim-newlines@4": ["4.1.1","npm:trim-newlines@4.1.1","sha256-+PZiDFgvCXSYVKr+MS4KpO5UIYpxLwCsuqxDu5gahgU=",1679333409,[],{"desc":"Trim newlines from the start and/or end of a string","license":"MIT","pkg":"trim-newlines"}],
+  "trim-repeated": ["1.0.0","npm:trim-repeated@1.0.0","sha256-P7kC9ntwn28S8iV/cm8AJPSVlujxcinCqIxl4iBfF9E=",1421166463,[["escape-string-regexp@1","escape-string-regexp"]],{"desc":"Trim a consecutively repeated substring: foo--bar---baz → foo-bar-baz","license":"MIT"}],
+  "trim-right": ["1.0.1","npm:trim-right@1.0.1","sha256-IFk11xj3vapvhOhsWz2wdgL7DflxpQALFhSLrLTB/Zs=",1436991595,[],{"desc":"Similar to String#trim() but removes only whitespace on the right","license":"MIT"}]
+}

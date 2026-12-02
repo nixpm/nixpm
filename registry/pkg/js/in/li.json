@@ -1,0 +1,5 @@
+{
+  "inline-source-map": ["0.6.3","npm:inline-source-map@0.6.3","sha256-bASXfdGoGTNLRAx6zNO/t3H/d8UmFdbVrtqgYQuL+Lw=",1708797911,[["source-map@0.5","source-map"]],{"desc":"Adds source mappings and base64 encodes them, so they can be inlined in your generated file.","license":"MIT"}],
+  "inline-style-parser": ["0.2.9","npm:inline-style-parser@0.2.9","sha256-sSnoaLl1UvEOLBaE7+KypGK5h5mMGTXO/39ybl56QMo=",1783315211,[],{"desc":"An inline style parser.","license":"MIT"}],
+  "inline-style-prefixer": ["7.0.1","npm:inline-style-prefixer@7.0.1","sha256-HUMP0jwZj5kzclbKqS3abiEVqW49XVk+RJ2xeW/SIrg=",1720096719,["css-in-js-utils"],{"desc":"Run-time Autoprefixer for JavaScript style objects","license":"MIT"}]
+}

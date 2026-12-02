@@ -1,0 +1,6 @@
+{
+  "big-integer": ["1.6.52","npm:big-integer@1.6.52","sha256-ecLzIPIf3iqlGJEZ3KsO7CMUAmtpYYWQnTEYEDbSJcg=",1700583490,[],{"desc":"An arbitrary length integer library for Javascript","license":"Unlicense"}],
+  "big.js": ["7.0.1","npm:big.js@7.0.1","sha256-qGLw0chDMqJYIwXCTbyxhxLum8pjaAY7+4P+k+aRvCA=",1745266421,[],{"desc":"A small, fast, easy-to-use library for arbitrary-precision decimal arithmetic","license":"MIT"}],
+  "big.js@5": ["5.2.2","npm:big.js@5.2.2","sha256-J12Ape5tLHJ/3SHCpM2rtQ9AgWnDcZjIEFV9l8w0xeI=",1539859966,[],{"desc":"A small, fast, easy-to-use library for arbitrary-precision decimal arithmetic","license":"MIT","pkg":"big.js"}],
+  "big.js@6": ["6.2.2","npm:big.js@6.2.2","sha256-AyRlHboKudqYM6xMHAlRu9A6aYhTM9aj4EzUdrTpgQc=",1725991004,[],{"desc":"A small, fast, easy-to-use library for arbitrary-precision decimal arithmetic","license":"MIT","pkg":"big.js"}]
+}

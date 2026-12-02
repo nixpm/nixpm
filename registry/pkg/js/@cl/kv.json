@@ -1,0 +1,4 @@
+{
+  "@cloudflare/kv-asset-handler": ["0.5.1","npm:@cloudflare/kv-asset-handler@0.5.1","sha256-+wLRL6udZFgSc1XjFxBNOVLPazUBKFiLRAiKf5cRD84=",1795037737,[],{"desc":"Routes requests to KV assets","license":"MIT OR Apache-2.0"}],
+  "@cloudflare/kv-asset-handler@0.4": ["0.4.2","npm:@cloudflare/kv-asset-handler@0.4.2","sha256-vFyhfqgpHsiGDftJYoNctlYG+TS/rayyBksscBmyJKA=",1768476116,[],{"desc":"Routes requests to KV assets","license":"MIT OR Apache-2.0","pkg":"@cloudflare/kv-asset-handler"}]
+}

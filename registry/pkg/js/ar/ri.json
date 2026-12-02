@@ -1,0 +1,5 @@
+{
+  "arrify": ["3.0.0","npm:arrify@3.0.0","sha256-Oj6AXIdKB1tc2gr73FsVE7TDyyPp/Ei2kPqSlDWvf1U=",1619598974,[],{"desc":"Convert a value to an array","license":"MIT"}],
+  "arrify@1": ["1.0.1","npm:arrify@1.0.1","sha256-LS0BNywhxm1JAm5vLkw1YDqIIK7vpZbUzGkvl01MVy0=",1449683318,[],{"desc":"Convert a value to an array","license":"MIT","pkg":"arrify"}],
+  "arrify@2": ["2.0.1","npm:arrify@2.0.1","sha256-JtrZ2q1J9647+tqA+ISiBHIPduncPsPmIJI+Ny01LVk=",1554796157,[],{"desc":"Convert a value to an array","license":"MIT","pkg":"arrify"}]
+}

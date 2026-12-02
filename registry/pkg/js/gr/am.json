@@ -1,0 +1,3 @@
+{
+  "grammex": ["3.1.13","npm:grammex@3.1.13","sha256-s/nnm0QyEqSjhNreJ+816QoELr3yOIiY/p4H387y1Ww=",1783792458,[],{"desc":"A tiny, PEG-like system for building language grammars with regexes.","license":"MIT"}]
+}

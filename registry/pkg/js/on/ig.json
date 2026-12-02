@@ -1,0 +1,5 @@
+{
+  "oniguruma-parser": ["0.12.2","npm:oniguruma-parser@0.12.2","sha256-yRZzCW/r+tKHSlTrt7PxYKgA2uYJuHBVmFxBUR198N8=",1776603136,[],{"desc":"Parse, validate, traverse, transform, and optimize Oniguruma regular expressions","license":"MIT"}],
+  "oniguruma-to-es": ["4.3.6","npm:oniguruma-to-es@4.3.6","sha256-Ja90d4eS/7I80nsle1+EL+tfbJkhN9hPhZYdR01u1VA=",1776604113,["oniguruma-parser","regex","regex-recursion"],{"desc":"Convert Oniguruma patterns to native JavaScript RegExp","license":"MIT"}],
+  "oniguruma-to-es@3": ["3.1.1","npm:oniguruma-to-es@3.1.1","sha256-SWFne4n24zzItlNC+SHal6RW2ctmuHsfDT1NjHfhSUw=",1740068377,[["emoji-regex-xs@1","emoji-regex-xs"],"regex","regex-recursion"],{"desc":"Convert Oniguruma patterns to native JavaScript RegExp","license":"MIT","pkg":"oniguruma-to-es"}]
+}

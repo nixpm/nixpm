@@ -1,0 +1,3 @@
+{
+  "@vitest/mocker": ["5.1.2","npm:@vitest/mocker@5.1.2","sha256-G9rWumGe8Ky1b9vmrGfiwrkUdRCi3hMUsuToQKilSO0=",1795607464,["@jridgewell/trace-mapping","@vitest/spy","estree-walker","magic-string"],{"desc":"Vitest module mocker implementation","license":"MIT"}]
+}

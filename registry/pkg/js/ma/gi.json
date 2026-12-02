@@ -1,0 +1,9 @@
+{
+  "magic-bytes.js": ["1.13.1","npm:magic-bytes.js@1.13.1","sha256-uVNi+fb6biYT8MEIE2o+eLzw4VCvGdCEJwsZzaYH+jk=",1784920514,[],{"desc":"Detect Filetype by bytes","license":"MIT"}],
+  "magic-string": ["1.4.5","npm:magic-string@1.4.5","sha256-zrZrGaMilT1dcv7xeOM7Vq1SNZZs2/u3Dp4kC06noOI=",1793079410,["@jridgewell/sourcemap-codec"],{"desc":"Modify strings, generate sourcemaps","license":"MIT"}],
+  "magic-string@0.22": ["0.22.5","npm:magic-string@0.22.5","sha256-AwMejwgj7fmJvpz3ytaHVIPg0WRTy2lxzY7jqGCQI5w=",1521039125,[["vlq@0.2","vlq"]],{"desc":"Modify strings, generate sourcemaps","license":"MIT","pkg":"magic-string"}],
+  "magic-string@0.25": ["0.25.9","npm:magic-string@0.25.9","sha256-DZQkG9gmtfcmQOclaDQzaNCzG0alqiIHVG+aF8g82aQ=",1646293912,["sourcemap-codec"],{"desc":"Modify strings, generate sourcemaps","license":"MIT","pkg":"magic-string"}],
+  "magic-string@0.30": ["0.30.21","npm:magic-string@0.30.21","sha256-DQWLMi69pfOYVBVewTppjvXTEh0B+Vs7x/CkyVugnL4=",1761267587,["@jridgewell/sourcemap-codec"],{"desc":"Modify strings, generate sourcemaps","license":"MIT","pkg":"magic-string"}],
+  "magic-string@1": ["1.4.1","npm:magic-string@1.4.1","sha256-g15nTXy6slpJ8RU6H/rkmxgc3k+jl1b13fjKK5sVmY8=",1789446940,["@jridgewell/sourcemap-codec"],{"desc":"Modify strings, generate sourcemaps","license":"MIT","pkg":"magic-string"}],
+  "magicast": ["0.5.5","npm:magicast@0.5.5","sha256-GZiqQvqoZBKIQge8MpFfYXTGuBDM0U5ZuWbSpJ78TXw=",1789097469,[["@babel/parser@7","@babel/parser"],["@babel/types@7","@babel/types"],"source-map-js"],{"desc":"Modify a JS/TS file and write back magically just like JSON!","license":"MIT"}]
+}

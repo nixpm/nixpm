@@ -1,0 +1,4 @@
+{
+  "chevrotain": ["11.0.3","npm:chevrotain@11.0.3","sha256-L2WklNAhvIbMlucIiNNcaS66XKQz5ehINTZfy7AKjc0=",1692054449,["@chevrotain/cst-dts-gen","@chevrotain/gast","@chevrotain/regexp-to-ast",["@chevrotain/types@11","@chevrotain/types"],"@chevrotain/utils",["lodash-es@4","lodash-es"]],{"desc":"Chevrotain is a high performance fault tolerant javascript parsing DSL for building recursive decent parsers","license":"Apache-2.0"}],
+  "chevrotain-allstar": ["0.3.1","npm:chevrotain-allstar@0.3.1","sha256-P11EMpLxO8XuMP2MKKUJEPCMMvUQZ85xUHL/26qhrts=",1693518644,["lodash-es"],{"desc":"LL(*) lookahead strategy for the Chevrotain parser library","license":"MIT"}]
+}

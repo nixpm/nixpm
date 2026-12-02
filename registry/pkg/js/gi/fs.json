@@ -1,0 +1,3 @@
+{
+  "gifsicle": ["5.3.0","npm:gifsicle@5.3.0","sha256-DJYf+tTwYADZr3FlFq8x7P+dlMz+rjpgzPPUBZQL6+Y=",1637666593,["bin-build","bin-wrapper",["execa@5","execa"]],{"bin":{"gifsicle":"cli.js"},"desc":"gifsicle wrapper that makes it seamlessly available as a local dependency","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "yorkie": ["2.0.0","npm:yorkie@2.0.0","sha256-xt+KE4vrkZ8yabBN/hawf0Cz/MfOP1IjwSZUzrEM2Wc=",1533828911,[["execa@0.8","execa"],["is-ci@1","is-ci"],["normalize-path@1","normalize-path"],["strip-indent@2","strip-indent"]],{"desc":"githooks management forked from husky","license":"MIT"}]
+}

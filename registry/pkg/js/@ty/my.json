@@ -1,0 +1,3 @@
+{
+  "@types/mysql": ["2.15.28","npm:@types/mysql@2.15.28","sha256-jbZoIe4bviGSimip9VCSocGWo2Ji8ZtzPW2aI6x9oJM=",1790660372,["@types/node"],{"desc":"TypeScript definitions for mysql","license":"MIT"}]
+}

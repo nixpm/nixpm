@@ -1,0 +1,4 @@
+{
+  "@storybook/builder-vite": ["10.6.9","npm:@storybook/builder-vite@10.6.9","sha256-VditLBMmuPQQWDUNd1njzURoCCTdnc+3HRGeyKvjHIM=",1795592698,["ts-dedent"],{"desc":"A Storybook builder to dev and build with Vite","license":"MIT"}],
+  "@storybook/builder-webpack5": ["10.6.9","npm:@storybook/builder-webpack5@10.6.9","sha256-uzYjWmwPCwqT1cwAQ+dbpFQntuzbL7KYeH2M9SSyCTE=",1795592529,["@storybook/core-webpack","case-sensitive-paths-webpack-plugin",["cjs-module-lexer@1","cjs-module-lexer"],"css-loader",["es-module-lexer@1","es-module-lexer"],"fork-ts-checker-webpack-plugin","html-webpack-plugin","magic-string","semver","style-loader","terser-webpack-plugin","ts-dedent","webpack",["webpack-dev-middleware@6","webpack-dev-middleware"],"webpack-hot-middleware","webpack-virtual-modules"],{"desc":"A Storybook builder to dev and build with Webpack","license":"MIT"}]
+}

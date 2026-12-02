@@ -1,0 +1,4 @@
+{
+  "meshoptimizer": ["1.3.0","npm:meshoptimizer@1.3.0","sha256-D1RALWqnLLIDkB7RRyCnwq0l+IrfaU16ayQ5StvfenA=",1790350927,[],{"desc":"Mesh optimization library that makes meshes smaller and faster to render","license":"MIT"}],
+  "meshoptimizer@1": ["1.1.1","npm:meshoptimizer@1.1.1","sha256-ZNYqMqYvrL/rwZy6zDZ+hL6adUvCsNr4h8PVP9EjR3w=",1776275919,[],{"desc":"Mesh optimization library that makes meshes smaller and faster to render","license":"MIT","pkg":"meshoptimizer"}]
+}

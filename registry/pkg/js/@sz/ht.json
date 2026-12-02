@@ -1,0 +1,5 @@
+{
+  "@szmarczak/http-timer": ["5.0.1","npm:@szmarczak/http-timer@5.0.1","sha256-ZN9YV9xPQwcuG+9ozRlBpyox/Czz5XQ9DteG21HVYMg=",1629501971,["defer-to-connect"],{"desc":"Timings for HTTP requests","license":"MIT"}],
+  "@szmarczak/http-timer@1": ["1.1.2","npm:@szmarczak/http-timer@1.1.2","sha256-eJFNz3JP6gSOS0qHMzdcz0a7gZ4TuThS3QmlWOAqWpM=",1546619937,[["defer-to-connect@1","defer-to-connect"]],{"desc":"Timings for HTTP requests","license":"MIT","pkg":"@szmarczak/http-timer"}],
+  "@szmarczak/http-timer@4": ["4.0.6","npm:@szmarczak/http-timer@4.0.6","sha256-HRdUhWageSbYLZQ+t00f+/8gI8u5eWSX/NiSGBB7Kjs=",1626125968,["defer-to-connect"],{"desc":"Timings for HTTP requests","license":"MIT","pkg":"@szmarczak/http-timer"}]
+}

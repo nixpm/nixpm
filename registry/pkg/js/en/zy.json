@@ -1,0 +1,3 @@
+{
+  "enzyme-to-json": ["3.6.2","npm:enzyme-to-json@3.6.2","sha256-DZp6HM8MJE/4QUH8vhDkkXX7pYZD81cpLj2KakgidGE=",1617878004,["@types/cheerio","lodash",["react-is@16","react-is"]],{"desc":"convert enzyme wrapper to a format compatible with Jest snapshot","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@solana/plugin-core": ["8.6.0","npm:@solana/plugin-core@8.6.0","sha256-4Y98q0yoCuF73SQtWfkkseMfrQBr1EKWS6MgLCdQ/ns=",1793216916,[],{"desc":"Core helpers for creating and extending Kit clients with plugins","license":"MIT"}],
+  "@solana/plugin-interfaces": ["8.6.0","npm:@solana/plugin-interfaces@8.6.0","sha256-7gxf+kaOGd8E1kntI7WlITw+5JSvDfyrtNepg9L+IhY=",1793217616,["@solana/accounts","@solana/addresses","@solana/instruction-plans","@solana/keys","@solana/rpc-spec","@solana/rpc-subscriptions-spec","@solana/rpc-types","@solana/signers","@solana/transactions"],{"desc":"TypeScript interfaces for building pluggable Solana clients","license":"MIT"}]
+}

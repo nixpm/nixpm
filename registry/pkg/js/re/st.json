@@ -1,3 +1,7 @@
 {
-  "restore-cursor": ["5.1.0","npm:restore-cursor@5.1.0","sha256-yNXgyb/9J9rtjTjGHnEQP2lAOJ7kBNKNj810qTgpPeQ=",1722002202,["onetime","signal-exit"],{"desc":"Gracefully restore the CLI cursor on exit","license":"MIT"}]
+  "restore-cursor": ["5.1.0","npm:restore-cursor@5.1.0","sha256-yNXgyb/9J9rtjTjGHnEQP2lAOJ7kBNKNj810qTgpPeQ=",1722002202,["onetime","signal-exit"],{"desc":"Gracefully restore the CLI cursor on exit","license":"MIT"}],
+  "restore-cursor@1": ["1.0.1","npm:restore-cursor@1.0.1","sha256-OPbS+Y5onC8x/SiOXSoHdhyGQ90EbUcpncyNFx0pcck=",1442583494,[["exit-hook@1","exit-hook"],["onetime@1","onetime"]],{"desc":"Gracefully restore the CLI cursor on exit","license":"MIT","pkg":"restore-cursor"}],
+  "restore-cursor@2": ["2.0.0","npm:restore-cursor@2.0.0","sha256-rEhgzZwBsfRuoZKqbZfwFsMfZtEShNZvQLaQPUdzbfA=",1483989431,[["onetime@2","onetime"],["signal-exit@3","signal-exit"]],{"desc":"Gracefully restore the CLI cursor on exit","license":"MIT","pkg":"restore-cursor"}],
+  "restore-cursor@3": ["3.1.0","npm:restore-cursor@3.1.0","sha256-BvtLjAQ8d4ScT7XihGdE4C8kyaT3NmBB3TE6z3IiiqA=",1556260175,[["onetime@5","onetime"],["signal-exit@3","signal-exit"]],{"desc":"Gracefully restore the CLI cursor on exit","license":"MIT","pkg":"restore-cursor"}],
+  "restructure": ["3.0.2","npm:restructure@3.0.2","sha256-MVD8qsOCQfjapCAqDyXk57LryL/HJZ8hFPiKkB2FLXc=",1718385377,[],{"desc":"Declaratively encode and decode binary data","license":"MIT"}]
 }

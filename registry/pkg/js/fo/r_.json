@@ -1,0 +1,6 @@
+{
+  "for-each": ["0.3.5","npm:for-each@0.3.5","sha256-s/cPWzaVxdc2/s4nfAyRP1dnZEPGHS6rOmtltb3erUg=",1739256963,["is-callable"],{"desc":"A better forEach","license":"MIT"}],
+  "for-in": ["1.0.2","npm:for-in@1.0.2","sha256-AASJRvEqnzDTszWRn3ksGLkYexihCAI0PcG2EepEG68=",1488298376,[],{"desc":"Iterate over the own and inherited enumerable properties of an object, and return an object with properties that evaluate to true from the callback. Exit early ","license":"MIT"}],
+  "for-own": ["1.0.0","npm:for-own@1.0.0","sha256-FUTOx1VbF3CDN4g8rVWzKQk7n93Lc1m4ZglAug6AnDo=",1488159207,["for-in"],{"desc":"Iterate over the own enumerable properties of an object, and return an object with properties that evaluate to true from the callback. Exit early by returning `","license":"MIT"}],
+  "for-own@0.1": ["0.1.5","npm:for-own@0.1.5","sha256-svbnuLjuXON40ImXqdY7HlLP5GlmJ36xaO6GiEmHtjg=",1488159173,["for-in"],{"desc":"Iterate over the own enumerable properties of an object, and return an object with properties that evaluate to true from the callback. Exit early by returning `","license":"MIT","pkg":"for-own"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@pnpm/npm-conf": ["3.0.3","npm:@pnpm/npm-conf@3.0.3","sha256-9ODcfKUw6Zxk+3BRI1fMWo1FHjFQDLC9p5wtEdR/Wac=",1781188163,["@pnpm/config.env-replace","@pnpm/network.ca-file","config-chain"],{"desc":"Get the npm config","license":"MIT"}]
+}

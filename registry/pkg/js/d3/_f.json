@@ -1,0 +1,5 @@
+{
+  "d3-fetch": ["3.0.2","npm:d3-fetch@3.0.2","sha256-p6h6FpL96wlBImymkdQnaJgQdBFmsnwYdC1eJecU2tw=",1793681179,["d3-dsv"],{"desc":"Convenient parsing for Fetch.","license":"ISC"}],
+  "d3-force": ["3.0.1","npm:d3-force@3.0.1","sha256-XVj/w3T6Y9IO8LQbkF/8GVPbcf1w/lzoH/nFTTVGbvY=",1793685514,["d3-dispatch","d3-quadtree","d3-timer"],{"desc":"Force-directed graph layout using velocity Verlet integration.","license":"ISC"}],
+  "d3-format": ["3.1.3","npm:d3-format@3.1.3","sha256-Ryz/QB8PR9DTA+bYA/fUDAYgOIdcCNYcFFR7nN0Swmc=",1793687587,[],{"desc":"Format numbers for human consumption.","license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "hmac-drbg": ["1.0.1","npm:hmac-drbg@1.0.1","sha256-q+yK6rrg7G+eLPWpwSSrFaCi9BuxfqeQnzb72NhfvTk=",1491777211,["hash.js","minimalistic-assert","minimalistic-crypto-utils"],{"desc":"Deterministic random bit generator (hmac)","license":"MIT"}]
+}

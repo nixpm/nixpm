@@ -1,3 +1,9 @@
 {
-  "is-glob": ["4.0.3","npm:is-glob@4.0.3","sha256-7FIQemaZXYPFuIoAykkbzU8g5B2TlAUoymUpYM0QO9A=",1632934367,["is-extglob"]]
+  "is-generator-fn": ["3.0.0","npm:is-generator-fn@3.0.0","sha256-8/WxLNzW6aMe5NN0yucIMmI612aLAHazgFEtQ2B0UBk=",1628686015,[],{"desc":"Check if something is a generator function","license":"MIT"}],
+  "is-generator-function": ["1.1.2","npm:is-generator-function@1.1.2","sha256-ggPZdmpHRg+9SGKjeDeH4RThgz33Ulo8KykKTUawzAg=",1759257674,["call-bound","generator-function","get-proto","has-tostringtag","safe-regex-test"],{"desc":"Determine if a function is a native generator function.","license":"MIT"}],
+  "is-gif": ["3.0.0","npm:is-gif@3.0.0","sha256-xS3GcdP7TYXOSHTesBu0zG071fLz5OeP2q37qVO8aps=",1541148219,[["file-type@10","file-type"]],{"desc":"Check if a Buffer/Uint8Array is a GIF image","license":"MIT"}],
+  "is-git-url": ["1.0.0","npm:is-git-url@1.0.0","sha256-RWLgj5PtbACLVQ2Z8liyaEoIWpRZspLW9X6PUFlQbhs=",1492481996,[],{"desc":"Regex to validate that a URL is a git url.","license":"MIT"}],
+  "is-glob": ["4.0.3","npm:is-glob@4.0.3","sha256-7FIQemaZXYPFuIoAykkbzU8g5B2TlAUoymUpYM0QO9A=",1632934367,["is-extglob"]],
+  "is-glob@2": ["2.0.1","npm:is-glob@2.0.1","sha256-2ESPVIzYDq4iIF/4Wxc4xuGahE1udlMl3qumNlbfF60=",1443760481,[["is-extglob@1","is-extglob"]],{"desc":"Returns `true` if the given string looks like a glob pattern or an extglob pattern. This makes it easy to create code that only uses external modules like node-","license":"MIT","pkg":"is-glob"}],
+  "is-glob@3": ["3.1.0","npm:is-glob@3.1.0","sha256-xnipZAB+pLdAZIr+4juBYnmSB0Ojze5ykHjsSKnD+KQ=",1476311827,["is-extglob"],{"desc":"Returns `true` if the given string looks like a glob pattern or an extglob pattern. This makes it easy to create code that only uses external modules like node-","license":"MIT","pkg":"is-glob"}]
 }

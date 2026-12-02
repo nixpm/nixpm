@@ -1,0 +1,3 @@
+{
+  "@ethersproject/strings": ["5.8.0","npm:@ethersproject/strings@5.8.0","sha256-RQOb+qYtMrfmZW6Z7jR567R/u3UFE5Hau9bQJC5i5LU=",1740607452,["@ethersproject/bytes","@ethersproject/constants","@ethersproject/logger"],{"desc":"String utility functions.","license":"MIT"}]
+}

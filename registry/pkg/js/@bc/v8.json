@@ -1,0 +1,4 @@
+{
+  "@bcoe/v8-coverage": ["1.0.2","npm:@bcoe/v8-coverage@1.0.2","sha256-BnWrc0gflzvCkybcv3SWYfz7Gae3Bu6hhxnWg6LM374=",1736962244,[],{"desc":"Helper functions for V8 coverage files.","license":"MIT"}],
+  "@bcoe/v8-coverage@0.2": ["0.2.3","npm:@bcoe/v8-coverage@0.2.3","sha256-IEMvAq0Fi3/i/XjNfhU8STSIp/XVGjGWpd+ojpZ1r5s=",1567807251,[],{"desc":"Helper functions for V8 coverage files.","license":"MIT","pkg":"@bcoe/v8-coverage"}]
+}

@@ -1,0 +1,3 @@
+{
+  "potpack": ["2.1.0","npm:potpack@2.1.0","sha256-sfwtseYH15Nr8LPyiAmjEvTEVUstt2CoBYFtOruP6JU=",1752482485,[],{"desc":"A tiny library for packing 2D rectangles (for sprite layouts)","license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "mississippi": ["3.0.0","npm:mississippi@3.0.0","sha256-4KyE7eLIKV4k9/42JTobgOdCuN4ALU5Ii8rbXHsd4KI=",1519675086,[["concat-stream@1","concat-stream"],["duplexify@3","duplexify"],"end-of-stream","flush-write-stream","from2","parallel-transform","pump","pumpify","stream-each",["through2@2","through2"]],{"desc":"a collection of useful streams","license":"BSD-2-Clause"}]
+}

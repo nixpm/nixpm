@@ -1,0 +1,5 @@
+{
+  "spawn-command": ["0.0.2","npm:spawn-command@0.0.2","sha256-pt4WeCMlIPbxnDSpwtWYjhlABBpqBF+mIxAhH6T4JKE=",1352241258,[],{"desc":"Spawn commands like `child_process.exec` does but return a `ChildProcess`"}],
+  "spawn-wrap": ["1.4.3","npm:spawn-wrap@1.4.3","sha256-SkqhgP+ccsGxZ8aZrpyRMEfpJMOcU0bvDx+ZG5AdAwA=",1566590440,[["foreground-child@1","foreground-child"],["mkdirp@0.5","mkdirp"],["os-homedir@1","os-homedir"],["rimraf@2","rimraf"],["signal-exit@3","signal-exit"],["which@1","which"]],{"desc":"Wrap all spawned Node.js child processes by adding environs and arguments ahead of the main JavaScript file argument.","license":"ISC"}],
+  "spawnback": ["1.0.1","npm:spawnback@1.0.1","sha256-+a+QRP/Fczw7oLvWWXivIVcLD/IF+Y2axxGgJSk+Afo=",1587824175,[],{"desc":"Simplified process spawning with buffered output in a callback"}]
+}

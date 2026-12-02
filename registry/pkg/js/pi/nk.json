@@ -1,0 +1,4 @@
+{
+  "pinkie": ["2.0.4","npm:pinkie@2.0.4","sha256-+i2vHY+RFAWikNxmsdH1LxbumDXHn6/VetBPjFxQIDg=",1454324926,[],{"desc":"Itty bitty little widdle twinkie pinkie ES2015 Promise implementation","license":"MIT"}],
+  "pinkie-promise": ["2.0.1","npm:pinkie-promise@2.0.1","sha256-zd7vL9ixzT9jnJhIOwO4bgu7P40VXNvZjyFjrxlgHvA=",1460309840,["pinkie"],{"desc":"ES2015 Promise ponyfill","license":"MIT"}]
+}

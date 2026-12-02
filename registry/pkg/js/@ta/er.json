@@ -1,0 +1,3 @@
+{
+  "@tapjs/error-serdes": ["4.3.2","npm:@tapjs/error-serdes@4.3.2","sha256-pB7PQlHtS85/i1dRdvzaxrZGXlivT/uQRhQCA/ZiBbc=",1777657031,["minipass"],{"desc":"Port of node's error_serdes.js to userland, plus test message streaming","license":"BlueOak-1.0.0"}]
+}

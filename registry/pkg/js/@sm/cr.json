@@ -1,0 +1,3 @@
+{
+  "@smithy/credential-provider-imds": ["4.5.2","npm:@smithy/credential-provider-imds@4.5.2","sha256-crOhSy24KJaAqj6Voui3dqWnl0TG98Aj0fPRz1dB6Gw=",1786814698,["@smithy/core","@smithy/types","tslib"],{"desc":"AWS credential provider that sources credentials from the EC2 instance metadata service and ECS container metadata service","license":"Apache-2.0"}]
+}

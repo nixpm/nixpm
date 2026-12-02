@@ -1,0 +1,3 @@
+{
+  "oxfmt": ["0.80.0","npm:oxfmt@0.80.0","sha256-17gDhkMkfVMuo+v6tsZUb5odknurqbTSZXsi6Ql6IaM=",1795450297,["tinypool"],{"bin":{"oxfmt":"bin/oxfmt"},"desc":"Formatter for the JavaScript Oxidation Compiler","license":"MIT"}]
+}

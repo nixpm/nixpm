@@ -1,0 +1,10 @@
+{
+  "undici": ["8.13.1","npm:undici@8.13.1","sha256-51yfrolEnkibrmy/6Q7XwXr3LSMW+PwB9he0e+G+7lY=",1795208655,[],{"desc":"An HTTP/1.1 client, written from scratch for Node.js","license":"MIT"}],
+  "undici-types": ["8.9.0","npm:undici-types@8.9.0","sha256-/FXYjrm4NYE7C2bOw+ZZrcRon4KjYILmIgEvsirmSVs=",1784896376,[],{"desc":"A stand-alone types package for Undici","license":"MIT"}],
+  "undici-types@5": ["5.26.5","npm:undici-types@5.26.5","sha256-X8Vk8y7kp/KyC8UOK9NYJqf7xhX7x+wcb8eqVHznKfM=",1698046044,[],{"desc":"A stand-alone types package for Undici","license":"MIT","pkg":"undici-types"}],
+  "undici-types@6": ["6.19.8","npm:undici-types@6.19.8","sha256-hPVAP4GI9I6c/HqiTpbE3QikGvdR6jHfQUX4YOuNHDw=",1724087971,[],{"desc":"A stand-alone types package for Undici","license":"MIT","pkg":"undici-types"}],
+  "undici-types@8": ["8.13.1","npm:undici-types@8.13.1","sha256-mYCSll6oKIwSKCP6vKQT3853UXl6yygTrACj5TQPfn4=",1795208507,[],{"desc":"A stand-alone types package for Undici","license":"MIT","pkg":"undici-types"}],
+  "undici@5": ["5.29.0","npm:undici@5.29.0","sha256-lyTZ5oAgVOKPEspOVXzmndMcAulOLs7vGnHtTZpAyiY=",1742407234,[["@fastify/busboy@2","@fastify/busboy"]],{"desc":"An HTTP/1.1 client, written from scratch for Node.js","license":"MIT","pkg":"undici"}],
+  "undici@6": ["6.29.1","npm:undici@6.29.1","sha256-/6bgAjU354FZWYi9GNtrnujBdRm/4gPUX4dXQyPibMI=",1792073968,[],{"desc":"An HTTP/1.1 client, written from scratch for Node.js","license":"MIT","pkg":"undici"}],
+  "undici@7": ["7.30.2","npm:undici@7.30.2","sha256-OJbkRzl82dw60cKQfVXdgcn9IY8fZHmTipdbDyzE9qg=",1793869618,[],{"desc":"An HTTP/1.1 client, written from scratch for Node.js","license":"MIT","pkg":"undici"}]
+}

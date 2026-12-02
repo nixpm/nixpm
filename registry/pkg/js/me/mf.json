@@ -1,0 +1,4 @@
+{
+  "memfs": ["4.80.1","npm:memfs@4.80.1","sha256-LvCloox1pCz9Pb9XaBDxvA+whnSrFUfiKTKcFtDs9wI=",1794517187,["@jsonjoy.com/fs-core","@jsonjoy.com/fs-fsa","@jsonjoy.com/fs-node","@jsonjoy.com/fs-node-builtins","@jsonjoy.com/fs-node-to-fsa","@jsonjoy.com/fs-node-utils","@jsonjoy.com/fs-print","@jsonjoy.com/fs-snapshot",["@jsonjoy.com/json-pack@1","@jsonjoy.com/json-pack"],["@jsonjoy.com/util@1","@jsonjoy.com/util"],"glob-to-regex.js","thingies","tree-dump","tslib"],{"desc":"In-memory file-system with Node's fs API.","license":"Apache-2.0"}],
+  "memfs@3": ["3.6.0","npm:memfs@3.6.0","sha256-gP3QpUEt8PsU5QLOk2aAGyYM/LMPoGMCvY3CKrUlMfA=",1686902897,["fs-monkey"],{"desc":"In-memory file-system with Node's fs API.","license":"Unlicense","pkg":"memfs"}]
+}

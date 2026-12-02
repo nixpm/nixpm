@@ -1,0 +1,3 @@
+{
+  "@tsconfig/recommended": ["1.0.14","npm:@tsconfig/recommended@1.0.14","sha256-8xc4/QozshkM4KMz4LrwC2jBrVTBZgs2BgRIEhQjfkg=",1794437445,[],{"desc":"A base TSConfig for working with Recommended.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "exeunt": ["1.1.0","npm:exeunt@1.1.0","sha256-dmTAIujKNQ6WIz/WiIK+kgy2lGwdfRbHw34YBPar4hQ=",1489773029,[],{"desc":"exiting a node.js process *and flushing stdout and stderr*","license":"MPL-2.0"}]
+}

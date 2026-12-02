@@ -1,0 +1,3 @@
+{
+  "@publint/pack": ["0.1.7","npm:@publint/pack@0.1.7","sha256-Q/CO3Gk4gWLVfsmz1unCnPhPLHmFyhHmWKK6sNUADEg=",1787121479,["tinyexec"],{"desc":"Utilities for packing and unpacking npm packages","license":"MIT"}]
+}

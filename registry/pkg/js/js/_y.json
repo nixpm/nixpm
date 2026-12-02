@@ -1,3 +1,5 @@
 {
-  "js-yaml": ["5.5.0","npm:js-yaml@5.5.0","sha256-QuFNb3qUNNa2tMFQUzL/apPCAGKEA4Qlg6yqx6v9eMA=",1792106917,["argparse"],{"bin":{"js-yaml":"bin/js-yaml.mjs"},"desc":"YAML 1.2 parser and serializer","license":"MIT"}]
+  "js-yaml": ["5.5.0","npm:js-yaml@5.5.0","sha256-QuFNb3qUNNa2tMFQUzL/apPCAGKEA4Qlg6yqx6v9eMA=",1792106917,["argparse"],{"bin":{"js-yaml":"bin/js-yaml.mjs"},"desc":"YAML 1.2 parser and serializer","license":"MIT"}],
+  "js-yaml@3": ["3.15.2","npm:js-yaml@3.15.2","sha256-K12eEyLfZbRdpKntMWro1N/IftQccww55OIJMwgvves=",1787777630,[["argparse@1","argparse"],"esprima"],{"bin":{"js-yaml":"bin/js-yaml.js"},"desc":"YAML 1.2 parser and serializer","license":"MIT","pkg":"js-yaml"}],
+  "js-yaml@4": ["4.3.2","npm:js-yaml@4.3.2","sha256-voClUhxbn8dPdA9tVidkj6wHAomJyLLd0cQ+lysjw54=",1787776968,[["argparse@2","argparse"]],{"bin":{"js-yaml":"bin/js-yaml.js"},"desc":"YAML 1.2 parser and serializer","license":"MIT","pkg":"js-yaml"}]
 }

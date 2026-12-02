@@ -1,0 +1,4 @@
+{
+  "loupe": ["3.2.1","npm:loupe@3.2.1","sha256-vUc+NzCv2Cv3n2s664+e20iUp8EGY3Pk8W91jAV7uMc=",1755788596,[],{"desc":"Inspect utility for Node.js and browsers","license":"MIT"}],
+  "loupe@2": ["2.3.7","npm:loupe@2.3.7","sha256-kvMgSUFHV6oWrlRvfyi44SVhgt9h6SJMd3Elsj3xmMI=",1697196675,["get-func-name"],{"desc":"Inspect utility for Node.js and browsers","license":"MIT","pkg":"loupe"}]
+}

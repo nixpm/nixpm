@@ -1,0 +1,3 @@
+{
+  "ant-design-vue": ["4.0.3","npm:ant-design-vue@4.0.3","sha256-Ry3DHaEw5GwFptqWcJ6qK90ope+gnrKvCGEQ8LCJIRE=",1694315356,[["@ant-design/colors@6","@ant-design/colors"],"@ant-design/icons-vue",["@babel/runtime@7","@babel/runtime"],"@ctrl/tinycolor","@emotion/hash",["@emotion/unitless@0.8","@emotion/unitless"],"@simonwep/pickr","array-tree-filter",["async-validator@4","async-validator"],"csstype","dayjs","dom-align","dom-scroll-into-view","lodash","lodash-es","resize-observer-polyfill",["scroll-into-view-if-needed@2","scroll-into-view-if-needed"],"shallow-equal","stylis","throttle-debounce","vue-types","warning"],{"desc":"An enterprise-class UI design language and Vue-based implementation","license":"MIT"}]
+}

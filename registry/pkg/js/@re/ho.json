@@ -1,0 +1,4 @@
+{
+  "@restart/hooks": ["0.4.16","npm:@restart/hooks@0.4.16","sha256-CaZaM7fQ5R7J0QuJ6grOGoCkEeCjDwu/vAeb/I7H02g=",1707524482,["dequal"],{"license":"MIT"}],
+  "@restart/hooks@0.5": ["0.5.1","npm:@restart/hooks@0.5.1","sha256-48bq4B9XU6pjyhJoXJC+yoC8lzcWDK6o+jvUN9dVsFs=",1735841541,["dequal"],{"license":"MIT","pkg":"@restart/hooks"}]
+}

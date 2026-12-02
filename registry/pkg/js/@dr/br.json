@@ -1,0 +1,3 @@
+{
+  "@drizzle-team/brocli": ["0.10.2","npm:@drizzle-team/brocli@0.10.2","sha256-oiNl4ZMzw6icR5gI/pQ7DM64YToQkRIm9dgqauQiegU=",1730130412,[],{"desc":"Modern type-safe way of building CLIs","license":"Apache-2.0"}]
+}

@@ -1,0 +1,5 @@
+{
+  "effect": ["4.1.4","npm:effect@4.1.4","sha256-4F5JptO3Mgzrbw/zOxYf2EA8jP+xTpZBqmIY7nBhqI0=",1794372857,[],{"desc":"The missing standard library for TypeScript, for writing production-grade software.","license":"MIT"}],
+  "effect@3": ["3.20.0","npm:effect@3.20.0","sha256-xsCU+9vER24/27eXHtabCBZw3ZoZcFK6DZEz1gNkz+k=",1773692336,["@standard-schema/spec",["fast-check@3","fast-check"]],{"desc":"The missing standard library for TypeScript, for writing production-grade software.","license":"MIT","pkg":"effect"}],
+  "effect@4": ["4.0.0","npm:effect@4.0.0","sha256-R+iRYIXD50pxafsKGBNsRoEn0iLwkureJnxSDcozBQs=",1790824288,[],{"desc":"The missing standard library for TypeScript, for writing production-grade software.","license":"MIT","pkg":"effect"}]
+}

@@ -1,3 +1,5 @@
 {
-  "light-my-request": ["6.8.1","npm:light-my-request@6.8.1","sha256-ci46um0FoqEmlQ49u1WYDS3wWcuC2ujIb+7/zsSh5n0=",1794679133,["@fastify/deepmerge","cookie","process-warning","set-cookie-parser"],{"desc":"Fake HTTP injection library","license":"BSD-3-Clause"}]
+  "light-my-request": ["6.8.1","npm:light-my-request@6.8.1","sha256-ci46um0FoqEmlQ49u1WYDS3wWcuC2ujIb+7/zsSh5n0=",1794679133,["@fastify/deepmerge","cookie","process-warning","set-cookie-parser"],{"desc":"Fake HTTP injection library","license":"BSD-3-Clause"}],
+  "lighthouse-logger": ["2.0.2","npm:lighthouse-logger@2.0.2","sha256-jeDQxfsDea7pksqchnpsKAduY+T0Ttp9BGNUAUN8m70=",1753290571,["debug","marky"],{"license":"Apache-2.0"}],
+  "lightningcss": ["1.33.0","npm:lightningcss@1.33.0","sha256-rhxD0dB6QHtBCaSs6e67ov4t3oyXn0cbfFAB+zMEAmc=",1784524269,["detect-libc"],{"desc":"A CSS parser, transformer, and minifier written in Rust","license":"MPL-2.0"}]
 }

@@ -1,0 +1,4 @@
+{
+  "nested-error-stacks": ["2.1.1","npm:nested-error-stacks@2.1.1","sha256-zOIOZPr9a5AxC9obrOY6XUq9AEHAwoszk0okmfRPZeU=",1648498912,[],{"desc":"An Error subclass that will chain nested Errors and dump nested stacktraces","license":"MIT"}],
+  "nested-object-assign": ["1.0.4","npm:nested-object-assign@1.0.4","sha256-G05OVRulRnRIoNzXLaiUCq0YwvlOuFzvkMpPBaofeOE=",1611821778,[],{"desc":"Package to support nested merging of objects & properties, using Object.Assign","license":"MIT"}]
+}

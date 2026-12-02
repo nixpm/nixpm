@@ -1,0 +1,3 @@
+{
+  "@changesets/git": ["4.0.1","npm:@changesets/git@4.0.1","sha256-9KHtyD0dWM+UMy7IuFfxaa65owKWzSK7V9aSJ2mZSek=",1788508271,["@changesets/errors","@changesets/types","@manypkg/get-packages","picomatch","tinyexec"],{"desc":"Some git helpers that changesets use to get information","license":"MIT"}]
+}

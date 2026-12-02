@@ -1,0 +1,3 @@
+{
+  "@rc-component/motion": ["1.4.0","npm:@rc-component/motion@1.4.0","sha256-aLs2m4KO22vQQPdoKg5JzGsiCdenYPfGtl94wktXy3M=",1794465881,["@rc-component/util","clsx"],{"desc":"React lifecycle controlled motion library","license":"MIT"}]
+}

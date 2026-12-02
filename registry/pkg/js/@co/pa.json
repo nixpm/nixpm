@@ -1,0 +1,3 @@
+{
+  "@commitlint/parse": ["21.2.3","npm:@commitlint/parse@21.2.3","sha256-bVgtep5HCWfUbrtHU7zs9mx6WN/lYBLNXSPkCpUB9qg=",1789836711,["@commitlint/types","conventional-changelog-angular","conventional-commits-parser"],{"desc":"Lint your commit messages","license":"MIT"}]
+}

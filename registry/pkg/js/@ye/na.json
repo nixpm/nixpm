@@ -1,0 +1,3 @@
+{
+  "@yeoman/namespace": ["2.1.0","npm:@yeoman/namespace@2.1.0","sha256-QosIO4ckTn8LI0YGogD3f9OLPoTnPFuu+IHSw6A2XRY=",1777335411,[],{"desc":"Namespace parsing for yeoman's generator/environment stack","license":"MIT"}]
+}

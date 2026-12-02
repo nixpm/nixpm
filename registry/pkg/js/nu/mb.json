@@ -1,0 +1,4 @@
+{
+  "number-is-nan": ["1.0.1","npm:number-is-nan@1.0.1","sha256-S8Fu6+137/kXYoL9GQDkyM8cTN/ZPrSVV/cQarZwSxU=",1475212313,[],{"desc":"ES2015 Number.isNaN() ponyfill","license":"MIT"}],
+  "number-to-bn": ["1.7.0","npm:number-to-bn@1.7.0","sha256-LOrW+OVe4VK1M9ldvpXeZ32lZxarj/jt2vnU7+sIPWQ=",1482200848,[["bn.js@4","bn.js"],"strip-hex-prefix"],{"desc":"A simple method that will convert numbers, hex, BN or bignumber.js object into a BN.js object.","license":"MIT"}]
+}

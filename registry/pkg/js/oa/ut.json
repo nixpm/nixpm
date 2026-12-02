@@ -1,0 +1,5 @@
+{
+  "oauth-sign": ["0.9.0","npm:oauth-sign@0.9.0","sha256-zV2PDn3Hb7/j5Y5A3X5ktufZ1YCE22PlYgYgyGENdiU=",1533233031,[],{"desc":"OAuth 1 signing. Formerly a vendor lib in mikeal/request, now a standalone module.","license":"Apache-2.0"}],
+  "oauth-sign@0.8": ["0.8.2","npm:oauth-sign@0.8.2","sha256-W5YOEwX8JjcUBNVi/6/KPFQESGhXjUmp7pVmuAM7xSw=",1462396401,[],{"desc":"OAuth 1 signing. Formerly a vendor lib in mikeal/request, now a standalone module.","license":"Apache-2.0","pkg":"oauth-sign"}],
+  "oauth4webapi": ["3.8.9","npm:oauth4webapi@3.8.9","sha256-kPwLXXptQOGjyQb4pILgjThkcVTYU/rtv5VZF+M8svw=",1795176716,[],{"desc":"Low-Level OAuth 2 / OpenID Connect Client API for JavaScript Runtimes","license":"MIT"}]
+}

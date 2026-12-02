@@ -1,3 +1,6 @@
 {
-  "chokidar": ["6.0.0","npm:chokidar@6.0.0","sha256-7C46XfaQx9EliWRitfbpOJ9EMfrRC2+hlc8g2QUyw6Q=",1792443161,["readdirp"],{"desc":"Minimal and efficient cross-platform file watching library","license":"MIT"}]
+  "chokidar": ["6.0.0","npm:chokidar@6.0.0","sha256-7C46XfaQx9EliWRitfbpOJ9EMfrRC2+hlc8g2QUyw6Q=",1792443161,["readdirp"],{"desc":"Minimal and efficient cross-platform file watching library","license":"MIT"}],
+  "chokidar@3": ["3.6.0","npm:chokidar@3.6.0","sha256-X3/dN98bBJbWvAMU2QHg2j/MQ85BdihkfFJZnRZHyhM=",1707260254,["anymatch","braces",["glob-parent@5","glob-parent"],["is-binary-path@2","is-binary-path"],"is-glob","normalize-path",["readdirp@3","readdirp"]],{"desc":"Minimal and efficient cross-platform file watching library","license":"MIT","pkg":"chokidar"}],
+  "chokidar@4": ["4.0.3","npm:chokidar@4.0.3","sha256-jHt3KvOIx8FgnhztNlLLOv7WERUS5wlgH7SF5k+Yxdg=",1734560494,[["readdirp@4","readdirp"]],{"desc":"Minimal and efficient cross-platform file watching library","license":"MIT","pkg":"chokidar"}],
+  "chokidar@5": ["5.0.0","npm:chokidar@5.0.0","sha256-YIKHqynOSOZLFH3Ayu5r3ZE2/3+AslTwQPCT6E97TiI=",1764113286,["readdirp"],{"desc":"Minimal and efficient cross-platform file watching library","license":"MIT","pkg":"chokidar"}]
 }

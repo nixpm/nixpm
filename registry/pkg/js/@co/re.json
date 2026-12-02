@@ -1,0 +1,4 @@
+{
+  "@commitlint/read": ["21.2.3","npm:@commitlint/read@21.2.3","sha256-//tE5UMgiFPFsez7SfmdSSdJ7t+A8SR3/FjgvzuXqPI=",1789836670,["@commitlint/top-level","@commitlint/types","@conventional-changelog/git-client","tinyexec"],{"desc":"Read commit messages from a specified range or last edit","license":"MIT"}],
+  "@commitlint/resolve-extends": ["21.2.3","npm:@commitlint/resolve-extends@21.2.3","sha256-qt4Xd3j7WcrZb7umY5AfjrbYePJp4jR/LKnsV/X9QKc=",1789836743,["@commitlint/config-validator","@commitlint/types","es-toolkit",["global-directory@5","global-directory"],"resolve-from"],{"desc":"Lint your commit messages","license":"MIT"}]
+}

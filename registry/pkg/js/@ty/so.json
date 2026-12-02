@@ -1,0 +1,3 @@
+{
+  "@types/source-map": ["0.5.2","npm:@types/source-map@0.5.2","sha256-ZUW6By+ztPM+GngJvea/3ReTS7pla5hv1XdsxT36ekM=",1508948723,[],{"desc":"TypeScript definitions for source-map","license":"MIT"}]
+}

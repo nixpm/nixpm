@@ -1,0 +1,4 @@
+{
+  "@storybook/react-dom-shim": ["10.6.9","npm:@storybook/react-dom-shim@10.6.9","sha256-Pln/efilMNrGX3dn1r0wve2VqtEc8hbhTeFljdIOaHc=",1795592570,[],{"license":"MIT"}],
+  "@storybook/react-dom-shim@8": ["8.6.19","npm:@storybook/react-dom-shim@8.6.19","sha256-O09j6S+M0TERwr+h0Csso66f2ybV0qmOFLez5HJDayQ=",1791832032,[],{"license":"MIT","pkg":"@storybook/react-dom-shim"}]
+}

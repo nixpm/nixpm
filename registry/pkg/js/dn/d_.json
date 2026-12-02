@@ -1,0 +1,3 @@
+{
+  "dnd-core": ["16.0.1","npm:dnd-core@16.0.1","sha256-qscJ47oeydncXQ6lZAruCzlCqY8oDshs5IW/viW3PIU=",1650391521,["@react-dnd/asap","@react-dnd/invariant",["redux@4","redux"]],{"desc":"Drag and drop sans the GUI","license":"MIT"}]
+}

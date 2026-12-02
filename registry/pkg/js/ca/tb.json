@@ -1,0 +1,4 @@
+{
+  "catbox": ["10.0.6","npm:catbox@10.0.6","sha256-sVhchzTvRYdgc/S6dn/ea4oodwd/29m4n6ysjRhCkIk=",1545147287,[["boom@7","boom"],["hoek@6","hoek"],["joi@14","joi"]],{"desc":"Multi-strategy object caching service","license":"BSD-3-Clause"}],
+  "catbox-memory": ["4.0.1","npm:catbox-memory@4.0.1","sha256-6KYdR0NyKShoLml27LxaJIY4p1Axu9JymNtcehKbMnU=",1541204463,[["boom@7","boom"],["hoek@6","hoek"]],{"desc":"Memory adapter for catbox","license":"BSD-3-Clause"}]
+}

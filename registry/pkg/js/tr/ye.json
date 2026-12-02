@@ -1,0 +1,3 @@
+{
+  "tryer": ["1.0.1","npm:tryer@1.0.1","sha256-Vfq/Q9XOd9ZbEBloJbrmLhnyl6Sc+1AtthLDco7GKpo=",1529826573,[],{"desc":"Because everyone loves a tryer! Conditional and repeated task invocation for node and browser.","license":"MIT"}]
+}

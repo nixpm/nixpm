@@ -1,0 +1,5 @@
+{
+  "@embroider/shared-internals": ["3.2.1","npm:@embroider/shared-internals@3.2.1","sha256-41APTnrSDsN4OdP3KPSYZRvUmcy6q2Ra2ExjspFF2d8=",1792675218,["babel-import-util","debug","ember-rfc176-data",["fs-extra@9","fs-extra"],"is-subdir","js-string-escape","lodash",["minimatch@3","minimatch"],"pkg-entry-points",["resolve-package-path@4","resolve-package-path"],"resolve.exports","semver","typescript-memoize"],{"desc":"Utilities shared among the other embroider packages","license":"MIT"}],
+  "@emotion/sheet": ["1.4.0","npm:@emotion/sheet@1.4.0","sha256-yatU/G4OzQYpqxyBwB+G40uGyrn5HVaoGxDV3Qa11jI=",1721461050,[],{"desc":"emotion's stylesheet","license":"MIT"}],
+  "@emotion/sheet@0.9": ["0.9.4","npm:@emotion/sheet@0.9.4","sha256-jyFtMyiu2WwcPo25dua2IMIK5Do7bIH72FZZQIKL7dU=",1577056283,[],{"desc":"emotion's stylesheet","license":"MIT","pkg":"@emotion/sheet"}]
+}

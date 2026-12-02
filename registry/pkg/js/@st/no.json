@@ -1,0 +1,4 @@
+{
+  "@storybook/node-logger": ["8.6.19","npm:@storybook/node-logger@8.6.19","sha256-IBDzugR6T8nCLrgCC3t3sX2Juy3sm/z9ka7iNrnZRTQ=",1791831934,[],{"license":"MIT"}],
+  "@storybook/node-logger@6": ["6.5.16","npm:@storybook/node-logger@6.5.16","sha256-micy6/g6YSomSoYuse0iIKP4IqWd9bDBQjRLEcLmn3M=",1674732677,[["@types/npmlog@4","@types/npmlog"],["chalk@4","chalk"],"core-js",["npmlog@5","npmlog"],"pretty-hrtime"],{"license":"MIT","pkg":"@storybook/node-logger"}]
+}

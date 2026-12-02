@@ -1,0 +1,3 @@
+{
+  "@solana/keys": ["8.6.0","npm:@solana/keys@8.6.0","sha256-7MfWNQz4mXnzPKBmYOw8S37moYL/b4ZzADidufy5bg4=",1793217283,["@solana/assertions","@solana/codecs-core","@solana/codecs-strings","@solana/errors","@solana/nominal-types","@solana/promises"],{"desc":"Helpers for generating and transforming key material","license":"MIT"}]
+}

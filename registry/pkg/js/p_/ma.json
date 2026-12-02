@@ -1,3 +1,6 @@
 {
-  "p-map": ["7.1.1","npm:p-map@7.1.1","sha256-zwfpXMKK30jdbOJVhntJSHKV5OtrhQr/DLrv5utDMQU=",1791732497,[],{"desc":"Map over promises concurrently","license":"MIT"}]
+  "p-map": ["7.1.1","npm:p-map@7.1.1","sha256-zwfpXMKK30jdbOJVhntJSHKV5OtrhQr/DLrv5utDMQU=",1791732497,[],{"desc":"Map over promises concurrently","license":"MIT"}],
+  "p-map-series": ["1.0.0","npm:p-map-series@1.0.0","sha256-gpXFCTvOtcAiph26Ld2VNzsZ6fBQH6sJI4BpRGqKrow=",1477024552,[["p-reduce@1","p-reduce"]],{"desc":"Map over promises serially","license":"MIT"}],
+  "p-map@1": ["1.2.0","npm:p-map@1.2.0","sha256-b81DKxlJY+SXxHrUD0Yi9HJD35lQVO2H8aZiXy2Ggeo=",1505195036,[],{"desc":"Map over promises concurrently","license":"MIT","pkg":"p-map"}],
+  "p-map@2": ["2.1.0","npm:p-map@2.1.0","sha256-7fwxJpnq10dXBZWyPyOeX1yIbGUI8E9nVAvG7F9X7mI=",1554564466,[],{"desc":"Map over promises concurrently","license":"MIT","pkg":"p-map"}]
 }

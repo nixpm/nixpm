@@ -1,0 +1,5 @@
+{
+  "@ember-data/serializer": ["5.9.1","npm:@ember-data/serializer@5.9.1","sha256-Y/owH0to+uXP1hcouMGuF0Uwt5ovdtjIcI1LK84rddA=",1788592781,["@embroider/macros","@warp-drive/core","@warp-drive/legacy","@warp-drive/utilities","warp-drive"],{"desc":"(Legacy) JSON, JSON:API and REST Implementations of the Serializer Interface for use with @ember-data/store","license":"MIT"}],
+  "@emotion/serialize": ["1.3.3","npm:@emotion/serialize@1.3.3","sha256-eMH0/HXB4VOEu3JL8oyMqDf/5fc8kwm2zvGHApCl4HQ=",1732089507,["@emotion/hash","@emotion/memoize","@emotion/unitless","@emotion/utils","csstype"],{"desc":"serialization utils for emotion","license":"MIT"}],
+  "@emotion/serialize@0.11": ["0.11.16","npm:@emotion/serialize@0.11.16","sha256-dydA8HtIz6kdncdaJ1NOZ4XzYegFTNyBsFwbUR1EwCk=",1583144154,[["@emotion/hash@0.8","@emotion/hash"],["@emotion/memoize@0.7","@emotion/memoize"],["@emotion/unitless@0.7","@emotion/unitless"],["@emotion/utils@0.11","@emotion/utils"],["csstype@2","csstype"]],{"desc":"serialization utils for emotion","license":"MIT","pkg":"@emotion/serialize"}]
+}

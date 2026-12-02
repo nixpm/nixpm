@@ -1,0 +1,8 @@
+{
+  "socket.io": ["4.8.4","npm:socket.io@4.8.4","sha256-kxDfUjABC39ARSUbcr1VWgwIEAJXexCx1raKvUYa96o=",1790326313,[["accepts@1","accepts"],"cors","debug","engine.io","socket.io-adapter","socket.io-parser"],{"desc":"node.js realtime framework server","license":"MIT"}],
+  "socket.io-adapter": ["2.5.9","npm:socket.io-adapter@2.5.9","sha256-RTWC7QQfwlti+ZBEQKieSEW2Oyq+p6rV4Mmf7mzsulc=",1795435740,["debug","ws"],{"desc":"default socket.io in-memory adapter","license":"MIT"}],
+  "socket.io-client": ["4.8.4","npm:socket.io-client@4.8.4","sha256-+5SjPuUIrsLphIUjRIlCccR62fBLzJMhFRdOX+C/IxE=",1790325302,["@socket.io/component-emitter","debug","engine.io-client","socket.io-parser"],{"desc":"Realtime application framework client","license":"MIT"}],
+  "socket.io-parser": ["4.2.7","npm:socket.io-parser@4.2.7","sha256-mCr1u4veQBVhAJRlKFxwn/rkkp/nQKrH/1qXPGxLzQM=",1784126692,["@socket.io/component-emitter","debug"],{"desc":"socket.io protocol parser","license":"MIT"}],
+  "socks": ["2.8.11","npm:socks@2.8.11","sha256-s++b4R3/5FbOx+BKvVfS7xog8ZI8puPP22T12R6eBY0=",1795114722,["ip-address","smart-buffer"],{"desc":"Fully featured SOCKS proxy client supporting SOCKSv4, SOCKSv4a, and SOCKSv5. Includes Bind and Associate functionality.","license":"MIT"}],
+  "socks-proxy-agent": ["10.1.0","npm:socks-proxy-agent@10.1.0","sha256-GWOCGPTCz/c43RnRlziMtXsy5a4JkS7TZgovtFeRwSY=",1780937251,[["agent-base@9","agent-base"],"debug","socks"],{"desc":"A SOCKS proxy `http.Agent` implementation for HTTP and HTTPS","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@ai-sdk/provider": ["4.0.39","npm:@ai-sdk/provider@4.0.39","sha256-bCkBGjJLX8sgTGd+smSCOu/W4sTEgFMbKuZZ32bbPNs=",1794940777,["json-schema"],{"license":"Apache-2.0"}],
+  "@ai-sdk/provider-utils": ["5.0.85","npm:@ai-sdk/provider-utils@5.0.85","sha256-kYkWa/MbfnPsu/1xuIco1LYRbH+NjkmtzEEBWyh21lY=",1795667661,["@ai-sdk/provider","@standard-schema/spec","@workflow/serde",["eventsource-parser@3","eventsource-parser"]],{"license":"Apache-2.0"}],
+  "@ai-sdk/provider@3": ["3.0.8","npm:@ai-sdk/provider@3.0.8","sha256-JDDSZiLjIhe45/0LKltb+nrAjJU8gRpQAZ6203p6fug=",1770414314,["json-schema"],{"license":"Apache-2.0","pkg":"@ai-sdk/provider"}]
+}

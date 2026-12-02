@@ -1,0 +1,4 @@
+{
+  "junk": ["4.0.1","npm:junk@4.0.1","sha256-lo5yNHIko1Vq9tX0jpK3Ji/uTW+JGC1mmpxy2KPj8b4=",1681912790,[],{"desc":"Filter out system junk files like .DS_Store and Thumbs.db","license":"MIT"}],
+  "junk@3": ["3.1.0","npm:junk@3.1.0","sha256-b9b0SfrZN71SffbyP8eGHJu5OaoF/6kzBpDVcZ7OlFs=",1554173007,[],{"desc":"Filter out system junk files like .DS_Store and Thumbs.db","license":"MIT","pkg":"junk"}]
+}

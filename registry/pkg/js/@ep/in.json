@@ -1,0 +1,3 @@
+{
+  "@epic-web/invariant": ["1.0.0","npm:@epic-web/invariant@1.0.0","sha256-t08KL9MaAomk5r+LPltQpNNovG5nPNrlCIFJMvoRMfo=",1702513685,[],{"desc":"Type safe utilities for throwing errors (and responses) if things aren't quite right. Inspired by npm.im/invariant","license":"MIT"}]
+}

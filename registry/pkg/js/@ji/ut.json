@@ -1,0 +1,3 @@
+{
+  "@jimp/utils": ["2.2.0","npm:@jimp/utils@2.2.0","sha256-vbYb4u5e0j+iKNtO76EJqcrVqjFSyJN5ZEelDzI/48Y=",1795629251,["@jimp/types","buffer","tinycolor2","zod"],{"license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "rimraf": ["6.1.4","npm:rimraf@6.1.4","sha256-bQibSn10rUqlCVNGhhpOEEkaao4u0b9l1tor222zDis=",1793726748,["glob","package-json-from-dist"],{"bin":{"rimraf":"dist/esm/bin.mjs"},"desc":"A deep deletion module for node (like `rm -rf`)","license":"BlueOak-1.0.0"}],
+  "rimraf@2": ["2.7.1","npm:rimraf@2.7.1","sha256-OxfYiCqJVQSRWipPcQtJTlricAulzkK1M1PzGkXlpJM=",1565801612,[["glob@7","glob"]],{"bin":{"rimraf":"bin.js"},"desc":"A deep deletion module for node (like `rm -rf`)","license":"ISC","pkg":"rimraf"}],
+  "rimraf@3": ["3.0.2","npm:rimraf@3.0.2","sha256-5ZflqftTdzdyQtoHawWDKLP29TBYks2sneUZTaH6VJM=",1581229117,[["glob@7","glob"]],{"bin":{"rimraf":"bin.js"},"desc":"A deep deletion module for node (like `rm -rf`)","license":"ISC","pkg":"rimraf"}],
+  "rimraf@5": ["5.0.10","npm:rimraf@5.0.10","sha256-EDP73iIcR/WrggDhmi0D6iqIVlZN1IXI+P+8IeDZH+4=",1722453953,[["glob@10","glob"]],{"bin":{"rimraf":"dist/esm/bin.mjs"},"desc":"A deep deletion module for node (like `rm -rf`)","license":"ISC","pkg":"rimraf"}]
+}

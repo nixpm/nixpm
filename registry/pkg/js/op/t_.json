@@ -1,0 +1,3 @@
+{
+  "opt-cli": ["1.5.1","npm:opt-cli@1.5.1","sha256-lJwc4pXh34BZkghWXrlnO+ePMo36v3JB6JUBBhmeM8k=",1466937703,[["commander@2","commander"],["lodash.clone@4","lodash.clone"],"manage-path","spawn-command"],{"bin":{"opt":"bin/index.js"},"desc":"Execute CLI Statements based upon Opt-In / Opt-Out Rules.","license":"MIT"}]
+}

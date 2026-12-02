@@ -1,0 +1,3 @@
+{
+  "exif-parser": ["0.1.12","npm:exif-parser@0.1.12","sha256-lUy441CcE2gml6sFw6UsXo8swckYYIi57GoLgHU1ovM=",1500485465,[],{"desc":"A javascript library to extract Exif metadata from images, in node and in the browser."}]
+}

@@ -1,0 +1,3 @@
+{
+  "@ioredis/commands": ["2.4.0","npm:@ioredis/commands@2.4.0","sha256-Qu0BEU3JiYyfVojnKETO8eT3aaTdBOsGXJdGXccCtEk=",1794483957,[],{"desc":"Redis commands","license":"MIT"}]
+}

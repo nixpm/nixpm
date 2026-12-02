@@ -1,0 +1,3 @@
+{
+  "fb-watchman": ["2.0.4","npm:fb-watchman@2.0.4","sha256-yQxPjmlHAWzk5i53HF1qF/OE9g314SUF3W19rod7qFA=",1791568165,["bser"],{"desc":"Bindings for the Watchman file watching service","license":"MIT"}]
+}

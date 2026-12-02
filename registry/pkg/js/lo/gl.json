@@ -1,0 +1,4 @@
+{
+  "loglevel": ["1.9.2","npm:loglevel@1.9.2","sha256-rAwifQ/ER6GbCPSwG4I4mlo3rvtXCY1cY7RvzHxIMBM=",1725635388,[],{"desc":"Minimal lightweight logging for JavaScript, adding reliable log level methods to any available console.log methods","license":"MIT"}],
+  "loglevel-colored-level-prefix": ["1.0.0","npm:loglevel-colored-level-prefix@1.0.0","sha256-rdZRk50NLP9+PaMANJOWdUBsCjT2Y21UakESzU/67xU=",1488219496,[["chalk@1","chalk"],"loglevel"],{"desc":"loglevel plugin that adds colored level prefix (node only)","license":"MIT"}]
+}

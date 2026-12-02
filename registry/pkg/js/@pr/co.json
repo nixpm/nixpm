@@ -1,0 +1,4 @@
+{
+  "@prisma/config": ["7.10.1","npm:@prisma/config@7.10.1","sha256-q5qVYGmUDSyIrAu9/+9/ZuaNeT0ODnIHOKNJu9mrvNo=",1792091915,["c12","deepmerge-ts",["effect@3","effect"],["empathic@2","empathic"]],{"desc":"Internal package used to define and read Prisma configuration files","license":"Apache-2.0"}],
+  "@protobufjs/codegen": ["2.0.5","npm:@protobufjs/codegen@2.0.5","sha256-MlpJ29f6UIMgIJe0TKmnFvqXsaPuqUpKuUkqKhlG60s=",1777321811,[],{"desc":"A minimalistic code generation utility.","license":"BSD-3-Clause"}]
+}

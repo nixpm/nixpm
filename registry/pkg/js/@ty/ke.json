@@ -1,0 +1,5 @@
+{
+  "@types/keygrip": ["1.0.6","npm:@types/keygrip@1.0.6","sha256-/ETGamSqbXGbo3ed8STe01PrOUGZ6fclpWaebS3MFxI=",1700526285,[],{"desc":"TypeScript definitions for keygrip","license":"MIT"}],
+  "@types/keyv": ["4.2.0","npm:@types/keyv@4.2.0","sha256-zVKW4JpgJeBSQGI36r3hJJWMVXxPAFv3TC2BizRX/2I=",1666127074,["keyv"],{"desc":"Stub TypeScript definitions entry for keyv, which provides its own types definitions","license":"MIT"}],
+  "@types/keyv@3": ["3.1.4","npm:@types/keyv@3.1.4","sha256-awrQTwRcWVqtsoz4xC/TN9ywkbs0TBl5gNJERUvB+1g=",1647495108,["@types/node"],{"desc":"TypeScript definitions for keyv","license":"MIT","pkg":"@types/keyv"}]
+}

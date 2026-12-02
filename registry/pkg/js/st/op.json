@@ -1,0 +1,3 @@
+{
+  "stop-iteration-iterator": ["1.1.0","npm:stop-iteration-iterator@1.1.0","sha256-eqizbjsiAMkwL9Kpku7FLyZLP9ewDmY/DoqAD3AE+WQ=",1734129212,["es-errors","internal-slot"],{"desc":"Firefox 17-26 iterators throw a StopIteration object to indicate \"done\". This normalizes it.","license":"MIT"}]
+}

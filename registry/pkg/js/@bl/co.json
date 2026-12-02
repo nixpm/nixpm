@@ -1,0 +1,3 @@
+{
+  "@blazediff/core": ["1.10.0","npm:@blazediff/core@1.10.0","sha256-deLmVqzsA3+xbmyYzoyInsP8fqskkBMDUNTvbIgT05Q=",1785763609,[],{"desc":"Blazing-fast pixel-by-pixel image comparison with block-based optimization. 1.5x times faster than pixelmatch","license":"MIT"}]
+}

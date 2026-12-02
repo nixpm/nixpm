@@ -1,0 +1,3 @@
+{
+  "@rc-component/qrcode": ["2.0.0","npm:@rc-component/qrcode@2.0.0","sha256-ByQMsdH5rvaQmkpQZq9YCq9EhPdQPhPMJ+CD9zp48QE=",1781162957,[["@babel/runtime@7","@babel/runtime"]],{"desc":"base abstract trigger component for react","license":"MIT"}]
+}

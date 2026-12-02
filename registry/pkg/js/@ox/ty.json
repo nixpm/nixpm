@@ -1,0 +1,7 @@
+{
+  "@oxc-project/types": ["0.160.0","npm:@oxc-project/types@0.160.0","sha256-W0YJI8yOcy/iuKAUWbz6V49TEa9j2o3BJjWM/+dtdN0=",1795431080,[],{"desc":"Types for Oxc AST nodes","license":"MIT"}],
+  "@oxc-project/types@0.130": ["0.130.0","npm:@oxc-project/types@0.130.0","sha256-t9AjFHquQYB3kdIC69XZqOknVKsmpp/i7Tu4n2NiXIY=",1778511936,[],{"desc":"Types for Oxc AST nodes","license":"MIT","pkg":"@oxc-project/types"}],
+  "@oxc-project/types@0.152": ["0.152.0","npm:@oxc-project/types@0.152.0","sha256-eSMOcwFAXZ7Od7XPm5WrSIHBy+xK3eeoGirZUoU40Kk=",1790588959,[],{"desc":"Types for Oxc AST nodes","license":"MIT","pkg":"@oxc-project/types"}],
+  "@oxc-project/types@0.156": ["0.156.0","npm:@oxc-project/types@0.156.0","sha256-UugegZf9fBmKwVluTSwsFcxfRM9BxHLgYGF5fwhkCOI=",1793071358,[],{"desc":"Types for Oxc AST nodes","license":"MIT","pkg":"@oxc-project/types"}],
+  "@oxc-project/types@0.158": ["0.158.0","npm:@oxc-project/types@0.158.0","sha256-BPhHIeiXHa/L/qzZg5MhID2Z2kq0kIfR6YBjVrSkLZA=",1794222559,[],{"desc":"Types for Oxc AST nodes","license":"MIT","pkg":"@oxc-project/types"}]
+}

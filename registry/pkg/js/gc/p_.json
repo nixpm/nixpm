@@ -1,0 +1,5 @@
+{
+  "gcp-metadata": ["9.2.3","npm:gcp-metadata@9.2.3","sha256-MgW9sSgwkHFLveKxQgF0dsJJKVtd8ppR558cN5Ffv3Y=",1793233081,["gaxios","google-logging-utils","json-bigint"],{"desc":"Get the metadata from a Google Cloud Platform environment","license":"Apache-2.0"}],
+  "gcp-metadata@4": ["4.3.1","npm:gcp-metadata@4.3.1","sha256-1+skX7u70wJ/xLvk1qGs5jBIAOvMCFQDbsBFWqJk4r4=",1630624924,[["gaxios@4","gaxios"],"json-bigint"],{"desc":"Get the metadata from a Google Cloud Platform environment","license":"Apache-2.0","pkg":"gcp-metadata"}],
+  "gcp-metadata@8": ["8.1.2","npm:gcp-metadata@8.1.2","sha256-vcC9tGdFKX1cT9fXsOGH/h/VTXECtR0Kea+Q5n/uV2A=",1761843807,[["gaxios@7","gaxios"],["google-logging-utils@1","google-logging-utils"],"json-bigint"],{"desc":"Get the metadata from a Google Cloud Platform environment","license":"Apache-2.0","pkg":"gcp-metadata"}]
+}

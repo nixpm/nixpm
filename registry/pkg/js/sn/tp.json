@@ -1,0 +1,3 @@
+{
+  "sntp": ["1.0.9","npm:sntp@1.0.9","sha256-LSayt1FXoaQHeA5TFvzTkdpuM1tWJ/2MwPiKGoSt4ps=",1409946921,["hoek"],{"desc":"SNTP Client"}]
+}

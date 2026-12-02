@@ -1,0 +1,9 @@
+{
+  "@types/yargs": ["17.0.35","npm:@types/yargs@17.0.35","sha256-DaXkQLwxJUxWhO9gdNVD710WdF8cK/t06OPmNi0oTiw=",1763143474,["@types/yargs-parser"],{"desc":"TypeScript definitions for yargs","license":"MIT"}],
+  "@types/yargs-parser": ["21.0.3","npm:@types/yargs-parser@21.0.3","sha256-r5IO1rCoCLOhFsTf8EkCMvAPF9YriIhY7vX+Rm+eYU8=",1699393025,[],{"desc":"TypeScript definitions for yargs-parser","license":"MIT"}],
+  "@types/yargs@15": ["15.0.20","npm:@types/yargs@15.0.20","sha256-mUTRVHLSCKYmoDADjszg5tr2vhEZFXU42ziTlB2c1EU=",1763143484,["@types/yargs-parser"],{"desc":"TypeScript definitions for yargs","license":"MIT","pkg":"@types/yargs"}],
+  "@types/yargs@16": ["16.0.11","npm:@types/yargs@16.0.11","sha256-Fx9WsJideZ5n3jSIFNQ5C8Xhf9+wnqmXDZtXemIk8p0=",1763143482,["@types/yargs-parser"],{"desc":"TypeScript definitions for yargs","license":"MIT","pkg":"@types/yargs"}],
+  "@types/yargs@17": ["17.0.24","npm:@types/yargs@17.0.24","sha256-esUw8vzwwHHaMHfHuGSstgIziHSyZzxXKomm1xOqiS4=",1679942280,["@types/yargs-parser"],{"desc":"TypeScript definitions for yargs","license":"MIT","pkg":"@types/yargs"}],
+  "@types/yauzl": ["3.4.0","npm:@types/yauzl@3.4.0","sha256-tyy7bhd8PXfgZIFl/RG3odxPCtO4h6SfK85I04J4YCA=",1781372265,["@types/node"],{"desc":"TypeScript definitions for yauzl","license":"MIT"}],
+  "@types/yauzl@2": ["2.10.3","npm:@types/yauzl@2.10.3","sha256-YmkRaLbTmRD2c1koCNohfU2L0pLCk5FjBVliIZwI18A=",1699385947,["@types/node"],{"desc":"TypeScript definitions for yauzl","license":"MIT","pkg":"@types/yauzl"}]
+}

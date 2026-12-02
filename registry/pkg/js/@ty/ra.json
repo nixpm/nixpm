@@ -1,0 +1,5 @@
+{
+  "@types/raf": ["3.4.3","npm:@types/raf@3.4.3","sha256-mMUs6rI8O9fogspBUdyO6EEQKkoM0mSmoxorEMcTWsE=",1699364537,[],{"desc":"TypeScript definitions for raf","license":"MIT"}],
+  "@types/ramda": ["0.32.0","npm:@types/ramda@0.32.0","sha256-x7bI1v7LeOiu8hFFI5vaQXXHFYPNyCQ9v3W8LgLqXLo=",1781897541,["types-ramda"],{"desc":"TypeScript definitions for ramda","license":"MIT"}],
+  "@types/range-parser": ["1.2.7","npm:@types/range-parser@1.2.7","sha256-YornI69vgpy0evzhZ1xkxDnKDD+XlDnvBaT4apEp32A=",1699364722,[],{"desc":"TypeScript definitions for range-parser","license":"MIT"}]
+}

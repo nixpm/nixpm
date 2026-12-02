@@ -1,0 +1,3 @@
+{
+  "thunky": ["1.1.0","npm:thunky@1.1.0","sha256-21Lcws4j553OZb2WY6igFAPZJ8VcChoC72iJwTkunes=",1571043270,[],{"desc":"delay the evaluation of a paramless async function and cache the result","license":"MIT"}]
+}

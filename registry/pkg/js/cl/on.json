@@ -1,0 +1,12 @@
+{
+  "clone": ["2.1.2","npm:clone@2.1.2","sha256-S0S3SNpXEV0YtekYUo1rfHigP6ED6ULni5U2G2ilbyw=",1521666430,[],{"desc":"deep cloning of objects and arrays","license":"MIT"}],
+  "clone-buffer": ["1.0.0","npm:clone-buffer@1.0.0","sha256-1woA2QMCCwqfuGmJd5FrCRzgu2FCnVHZf2GkewvL/rw=",1474782560,[],{"desc":"Easier Buffer cloning in node.","license":"MIT"}],
+  "clone-deep": ["4.0.1","npm:clone-deep@4.0.1","sha256-Hf+o/CvUbNwspP1i340K/IAkRFfSBGAL2VroOApDYDo=",1542844824,[["is-plain-object@2","is-plain-object"],"kind-of","shallow-clone"],{"desc":"Recursively (deep) clone JavaScript native types, like Object, Array, RegExp, Date as well as primitives.","license":"MIT"}],
+  "clone-response": ["2.0.0","npm:clone-response@2.0.0","sha256-XYz6oREMD8/dfC8R3miCs8LjvLaGMyIVcgsksUdLXyc=",1658070797,["mimic-response"],{"desc":"Clone a Node.js HTTP response stream","license":"MIT"}],
+  "clone-response@1": ["1.0.2","npm:clone-response@1.0.2","sha256-oJrKP7j7et865nDpaEzmdFaVs5xNQwA22e9XX4Oa7ro=",1502988275,[["mimic-response@1","mimic-response"]],{"desc":"Clone a Node.js HTTP response stream","license":"MIT","pkg":"clone-response"}],
+  "clone-stats": ["0.0.1","npm:clone-stats@0.0.1","sha256-WA2FZQYyLgZ61OicV1uw9eoN7tEXiNGsobTxDRGxhg0=",1389423795,[],{"desc":"Safely clone node's fs.Stats instances without losing their class methods","license":"MIT"}],
+  "clone-stats@1": ["1.0.0","npm:clone-stats@1.0.0","sha256-BFs7wXjBDAhBB9xHTAYNTWOR3TMzYkEmehzrrR/5UkE=",1463448821,[],{"desc":"Safely clone node's fs.Stats instances without losing their class methods","license":"MIT","pkg":"clone-stats"}],
+  "clone@0.1": ["0.1.19","npm:clone@0.1.19","sha256-ggh+L+Pbc2rPB7w/U7F43dbU7wQPw9wMrMW3ygtaUTs=",1417601335,[],{"desc":"deep cloning of objects and arrays","license":"MIT","pkg":"clone"}],
+  "clone@1": ["1.0.4","npm:clone@1.0.4","sha256-6RB8/hX1OY5L6zTOHHoUXfD/Y27sjA5C0azbpCEFV8M=",1521667285,[],{"desc":"deep cloning of objects and arrays","license":"MIT","pkg":"clone"}],
+  "cloneable-readable": ["1.1.3","npm:cloneable-readable@1.1.3","sha256-raeSogDlQcU55ClXNx9dvI04eLxerJvZYtN6lEXsRSQ=",1558805510,["inherits","process-nextick-args",["readable-stream@2","readable-stream"]],{"desc":"Clone a Readable stream, safely","license":"MIT"}]
+}

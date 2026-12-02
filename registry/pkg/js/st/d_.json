@@ -1,0 +1,4 @@
+{
+  "std-env": ["4.3.0","npm:std-env@4.3.0","sha256-U2OmruMrmEsPqWAzM/8vvzViz9DSD7Il6RzC/oALRkk=",1790685632,[],{"desc":"Runtime agnostic JS utils","license":"MIT"}],
+  "std-env@3": ["3.10.0","npm:std-env@3.10.0","sha256-Iqr+rBhEBdB+sbOLz9uk5L1gYxNd5xwsePYw5dYDlbs=",1760433826,[],{"desc":"Runtime agnostic JS utils","license":"MIT","pkg":"std-env"}]
+}

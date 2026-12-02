@@ -1,0 +1,4 @@
+{
+  "lcov-parse": ["1.0.0","npm:lcov-parse@1.0.0","sha256-t4cLgun/syfqnpy7eCfuc5DXA3g4AtnjfPEBXq3Gy1I=",1497276288,[],{"bin":{"lcov-parse":"bin/cli.js"},"desc":"Parse lcov results files and return JSON","license":"BSD-3-Clause"}],
+  "lcov-parse@0.0": ["0.0.10","npm:lcov-parse@0.0.10","sha256-6UEhQcbMzaicoQj0ask6jbz5xvVsJgyuDEmMWXJ++78=",1433338485,[],{"desc":"Parse lcov results files and return JSON","license":"BSD-3-Clause","pkg":"lcov-parse"}]
+}

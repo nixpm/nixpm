@@ -1,0 +1,9 @@
+{
+  "core-js": ["3.51.0","npm:core-js@3.51.0","sha256-oCLtDLVv/hCnwk0k364NxbmYdYnP1vhvZuTblmyCsfY=",1792407641,[],{"desc":"Standard library","license":"MIT"}],
+  "core-js-compat": ["3.51.0","npm:core-js-compat@3.51.0","sha256-zADW2UpNTx3KYyDKCaT1j3vkojud2SqHdmH8GzSbQT4=",1792407090,["browserslist"],{"desc":"core-js compat","license":"MIT"}],
+  "core-js-pure": ["3.51.0","npm:core-js-pure@3.51.0","sha256-7wLUyYjaJMkR4OuFhW31Rnf4vttDUlXdKY3GeCpwsZk=",1792407469,[],{"desc":"Standard library","license":"MIT"}],
+  "core-js@1": ["1.2.7","npm:core-js@1.2.7","sha256-MzxDEa7skD8Z8l75hYbhxiSZ/ROPfmOPbe/eICMvctA=",1468790520,[],{"desc":"Standard library","license":"MIT","pkg":"core-js"}],
+  "core-js@2": ["2.6.12","npm:core-js@2.6.12","sha256-167WzyS/6ppC/05s5ZZrXExdvpWp6DXCej7M5c52iSg=",1606327727,[],{"desc":"Standard library","license":"MIT","pkg":"core-js"}],
+  "core-util-is": ["1.0.3","npm:core-util-is@1.0.3","sha256-qCvKr2SdONoPvHXyBVzLDOLM94Y1ZWxoj+GYV4NUhRc=",1630420536,[],{"desc":"The `util.is*` functions introduced in Node v0.12.","license":"MIT"}],
+  "core-util-is@1": ["1.0.2","npm:core-util-is@1.0.2","sha256-Pxso4wcOkMB0sFixkb1eh2lhShu6umQzRlenu9DcW4U=",1447979853,[],{"desc":"The `util.is*` functions introduced in Node v0.12.","license":"MIT","pkg":"core-util-is"}]
+}

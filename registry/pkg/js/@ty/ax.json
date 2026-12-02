@@ -1,0 +1,3 @@
+{
+  "@types/axios": ["0.14.4","npm:@types/axios@0.14.4","sha256-+iaRQv1AX9BZbxnr1+6dsc/oKTzvxTQnONfAIbAVPmo=",1729651123,["axios"],{"desc":"Stub TypeScript definitions entry for axios, which provides its own types definitions","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@types/glob": ["7.2.0","npm:@types/glob@7.2.0","sha256-/YTNHzK1h0QKyWS/Nzb9wwI5h+upkzz5fOf1EeBFZ/Y=",1634680892,["@types/minimatch","@types/node"],{"desc":"TypeScript definitions for Glob","license":"MIT"}],
+  "@types/glob-stream": ["8.0.3","npm:@types/glob-stream@8.0.3","sha256-wZOZupapobWzHoZ7HLGkQvJ6WXm5RO+D5gFo8uEnRGQ=",1746471749,["@types/node","@types/picomatch","@types/streamx"],{"desc":"TypeScript definitions for glob-stream","license":"MIT"}],
+  "@types/glob-to-regexp": ["0.4.4","npm:@types/glob-to-regexp@0.4.4","sha256-YC6rXHo58vggbMboE00S0bHouV1dsNUGqQZA2ipTKNE=",1699337818,[],{"desc":"TypeScript definitions for glob-to-regexp","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@vue/language-core": ["3.3.14","npm:@vue/language-core@3.3.14","sha256-emKwP1oKdVKtMLEWfC5YhZmwfw1lWpE6XZW7UuRdVo4=",1793300750,[["@volar/language-core@2","@volar/language-core"],"@vue/compiler-dom","@vue/shared","alien-signals",["muggle-string@0.4","muggle-string"],"path-browserify","picomatch"],{"license":"MIT"}]
+}

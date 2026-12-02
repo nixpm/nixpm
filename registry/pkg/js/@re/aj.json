@@ -1,0 +1,3 @@
+{
+  "@redocly/ajv": ["8.18.3","npm:@redocly/ajv@8.18.3","sha256-RdCHB2a9Rzo1YpHsZah2lw7EXLDvPA25UOha8hMYaoQ=",1775493247,["fast-deep-equal","fast-uri",["json-schema-traverse@1","json-schema-traverse"],"require-from-string"],{"desc":"Another JSON Schema Validator","license":"MIT"}]
+}

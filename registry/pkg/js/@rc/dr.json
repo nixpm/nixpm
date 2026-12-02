@@ -1,0 +1,4 @@
+{
+  "@rc-component/drawer": ["1.4.3","npm:@rc-component/drawer@1.4.3","sha256-kQAIifbHRWqclygype73LyWBef6x8ARZyBle1g//uZM=",1794800187,["@rc-component/motion","@rc-component/portal","@rc-component/util","clsx"],{"desc":"drawer component for react","license":"MIT"}],
+  "@rc-component/dropdown": ["2.0.1","npm:@rc-component/dropdown@2.0.1","sha256-g4DyeNm4/QNZVowJGoc64BS/eJlpcvAxBGj6ExCYMas=",1789614668,["@rc-component/trigger","@rc-component/util","clsx"],{"desc":"dropdown ui component for react","license":"MIT"}]
+}

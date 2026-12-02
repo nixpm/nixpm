@@ -1,0 +1,10 @@
+{
+  "pkg-dir": ["9.0.0","npm:pkg-dir@9.0.0","sha256-PUm0BSV2Dj4KE4Jp5KJbLW+9qjH2jBwHMk5iaGDcpsY=",1749148418,["find-up-simple"],{"desc":"Find the root directory of a Node.js project or npm package","license":"MIT"}],
+  "pkg-dir@3": ["3.0.0","npm:pkg-dir@3.0.0","sha256-ReaDd7rzH4VTioB7KhOda68ili6sXhJyLi1sUgyO02Q=",1529322182,[["find-up@3","find-up"]],{"desc":"Find the root directory of a Node.js project or npm package","license":"MIT","pkg":"pkg-dir"}],
+  "pkg-dir@4": ["4.2.0","npm:pkg-dir@4.2.0","sha256-T2WIK6kImvw8h8UkVKVSXIBs7KNbQ3d8XkU9FV8CCXA=",1558431348,[["find-up@4","find-up"]],{"desc":"Find the root directory of a Node.js project or npm package","license":"MIT","pkg":"pkg-dir"}],
+  "pkg-dir@7": ["7.0.0","npm:pkg-dir@7.0.0","sha256-DkwHwwt6o7zLzTwCwbkyYY1pX5Z8u+72tft8PNW0SXY=",1660672338,[["find-up@6","find-up"]],{"desc":"Find the root directory of a Node.js project or npm package","license":"MIT","pkg":"pkg-dir"}],
+  "pkg-dir@8": ["8.0.0","npm:pkg-dir@8.0.0","sha256-gNwnfqZDWqoxHYaCqZc6pnFsSKIf4o7LcnHTMVxcblg=",1699041767,["find-up-simple"],{"desc":"Find the root directory of a Node.js project or npm package","license":"MIT","pkg":"pkg-dir"}],
+  "pkg-entry-points": ["1.1.2","npm:pkg-entry-points@1.1.2","sha256-BD5NaQq/R3EJUkrY7bNVtnxG5tdPxlckDzhguEdHONw=",1780907354,[],{"desc":"Get all entry-points for an npm package. Supports the `exports` field in `package.json`.","license":"MIT"}],
+  "pkg-types": ["2.4.0","npm:pkg-types@2.4.0","sha256-sB78vtCelvTbk2Hn2awfDe6si7ZfjeUcSt8KWZX+Fy8=",1792466970,["confbox","exsolve","pathe"],{"desc":"Node.js utilities and TypeScript definitions for `package.json` and `tsconfig.json`","license":"MIT"}],
+  "pkg-up": ["3.1.0","npm:pkg-up@3.1.0","sha256-PP01PP3xKkr3cKfXtWnVjy9XTCixrIHvLUQsv6WnjWQ=",1555300980,[["find-up@3","find-up"]],{"desc":"Find the closest package.json file","license":"MIT"}]
+}

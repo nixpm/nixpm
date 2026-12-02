@@ -1,0 +1,4 @@
+{
+  "oss-client": ["2.5.1","npm:oss-client@2.5.1","sha256-PKDfLwtCmeUSZJqUWugYJf707kI04YuE/OuDyEY665I=",1754722964,["is-type-of",["mime@3","mime"],"ms","oss-interface","stream-wormhole","urllib","utility","xml2js"],{"desc":"Aliyun OSS(Object Storage Service) Node.js Client","license":"MIT"}],
+  "oss-interface": ["1.5.0","npm:oss-interface@1.5.0","sha256-dOg+eyfQvc95a13pe0e22Q4t1d7dJG7Z39du8/KEUo8=",1763379998,[["type-fest@4","type-fest"]],{"desc":"OSS Client interface","license":"MIT"}]
+}

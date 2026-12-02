@@ -1,3 +1,4 @@
 {
-  "mitt": ["3.0.1","npm:mitt@3.0.1","sha256-LS56DpgjjxG08X2tnf/e1gcGDqpPUFuhChNTDzuNsM4=",1688491907,[],{"desc":"Tiny 200b functional Event Emitter / pubsub.","license":"MIT"}]
+  "mitt": ["3.0.1","npm:mitt@3.0.1","sha256-LS56DpgjjxG08X2tnf/e1gcGDqpPUFuhChNTDzuNsM4=",1688491907,[],{"desc":"Tiny 200b functional Event Emitter / pubsub.","license":"MIT"}],
+  "mitt@1": ["1.2.0","npm:mitt@1.2.0","sha256-xxgmkkrkAm2zGn+nEvw+hG24G8MDOe7Tu0Oo4H0QQOY=",1571676890,[],{"desc":"Tiny 200b functional Event Emitter / pubsub.","license":"MIT","pkg":"mitt"}]
 }

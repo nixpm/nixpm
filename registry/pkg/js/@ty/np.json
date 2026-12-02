@@ -1,0 +1,6 @@
+{
+  "@types/npm-package-arg": ["6.1.4","npm:@types/npm-package-arg@6.1.4","sha256-x0QEWW62XKhNxHRUnZfLy6tyBCRk+MuIyha78euThSk=",1699358781,[],{"desc":"TypeScript definitions for npm-package-arg","license":"MIT"}],
+  "@types/npm-registry-fetch": ["8.0.9","npm:@types/npm-registry-fetch@8.0.9","sha256-1qfKwin2uRh0ztN/vZ6VJ+uw9I2gjjgTnk4TScby2VY=",1761280617,["@types/node","@types/node-fetch","@types/npm-package-arg","@types/npmlog","@types/ssri"],{"desc":"TypeScript definitions for npm-registry-fetch","license":"MIT"}],
+  "@types/npmlog": ["7.0.0","npm:@types/npmlog@7.0.0","sha256-4tn3+fXiR5vvvdhZE9qieR4tyCCeJaiyIFuP1ok1E0I=",1700699020,["@types/node"],{"desc":"TypeScript definitions for npmlog","license":"MIT"}],
+  "@types/npmlog@4": ["4.1.6","npm:@types/npmlog@4.1.6","sha256-K6ayjcsDUDYa7WNXvkgyop5dMAsb9WWcKfkq8lG6Jig=",1699358891,["@types/node"],{"desc":"TypeScript definitions for npmlog","license":"MIT","pkg":"@types/npmlog"}]
+}

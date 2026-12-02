@@ -1,0 +1,3 @@
+{
+  "dynamic-dedupe": ["0.3.0","npm:dynamic-dedupe@0.3.0","sha256-nC5wJfU9pK2SZ6sCf+GqlWL7J2KOY7HYBqU5OElZCNI=",1509656529,["xtend"],{"desc":"Dedupes node modules as they are being required which works even when dependencies are linked via ln -s or npm link."}]
+}

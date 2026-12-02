@@ -1,0 +1,3 @@
+{
+  "aot-test-generators": ["0.1.0","npm:aot-test-generators@0.1.0","sha256-qCpjd72YnrNn6JT5hI7yqal8U1QK9xXNBo+6cbykdTg=",1493901137,[["jsesc@2","jsesc"]],{"desc":"Generate test suites for checks that already happened at build-time","license":"Apache-2.0"}]
+}

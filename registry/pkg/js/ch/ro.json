@@ -1,0 +1,6 @@
+{
+  "chromatic": ["18.15.3","npm:chromatic@18.15.3","sha256-ZwC0+1TO7YOslKLIfCydbN2hnVznyogmff6gZTRoCYg=",1795555777,["semver"],{"bin":{"chroma":"dist/bin.cjs","chromatic":"dist/bin.cjs","chromatic-cli":"dist/bin.cjs"},"desc":"Automate visual testing across browsers. Gather UI feedback. Versioned documentation.","license":"MIT"}],
+  "chrome-launcher": ["1.2.3","npm:chrome-launcher@1.2.3","sha256-VYgPydr9cD10pny8Jq6/JhJsHKxicvZ+vIQSFXMKZNw=",1793909815,["@types/node","escape-string-regexp",["is-wsl@2","is-wsl"],"lighthouse-logger"],{"bin":{"print-chrome-path":"bin/print-chrome-path.cjs"},"desc":"Launch latest Chrome with the Devtools Protocol port open","license":"Apache-2.0"}],
+  "chrome-trace-event": ["1.0.4","npm:chrome-trace-event@1.0.4","sha256-aHgFphGrUE9HPGVjWp2EM5Pvpq9HxRscwEJpxZ+Tzu8=",1717000855,[],{"desc":"A library to create a trace of your node app per Google's Trace Event format.","license":"MIT"}],
+  "chromium-bidi": ["17.0.2","npm:chromium-bidi@17.0.2","sha256-41Nqf0vf1QNd504a0weBGH9gEIgv+zfwn3PfTvwgLl0=",1783343016,["mitt",["zod@3","zod"]],{"desc":"An implementation of the WebDriver BiDi protocol for Chromium implemented as a JavaScript layer translating between BiDi and CDP, running inside a Chrome tab.","license":"Apache-2.0"}]
+}

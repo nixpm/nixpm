@@ -1,0 +1,3 @@
+{
+  "@warp-drive/build-config": ["5.9.1","npm:@warp-drive/build-config@5.9.1","sha256-WkWHvt/RqIwT5Qvz9PA7LU20fP4SqVgO1lBQGt/Cfm8=",1788592830,["@embroider/addon-shim","@embroider/macros","babel-import-util",["babel-plugin-debug-macros@2","babel-plugin-debug-macros"],"semver"],{"desc":"(Legacy) Build Configuration for projects using WarpDrive","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "kysely": ["0.29.9","npm:kysely@0.29.9","sha256-5PeRf+PMQSTcYgzcD680NIyt1IO+MdkYD5Btjm30ihI=",1794502082,[],{"desc":"Type safe SQL query builder","license":"MIT"}]
+}

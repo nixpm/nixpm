@@ -1,0 +1,6 @@
+{
+  "long": ["5.3.2","npm:long@5.3.2","sha256-y27h3M3habP1nlf5aDTpDTflYuBO1QS2naMyRVfF8M0=",1744911126,[],{"desc":"A Long class for representing a 64-bit two's-complement integer value.","license":"Apache-2.0"}],
+  "long@4": ["4.0.0","npm:long@4.0.0","sha256-RcImft2wBqUrFzi+FvQrlBa5FazLLz8Vnas03DMJ//k=",1517693731,[],{"desc":"A Long class for representing a 64-bit two's-complement integer value.","license":"Apache-2.0","pkg":"long"}],
+  "longest-streak": ["3.1.0","npm:longest-streak@3.1.0","sha256-CSHnysz1Cem8VmbOXSPO3sYqMsFwtRmOIwQKbUM0pbY=",1668514409,[],{"desc":"Count the longest repeating streak of a substring","license":"MIT"}],
+  "longest-streak@2": ["2.0.4","npm:longest-streak@2.0.4","sha256-2Y1eCDGvI2Exbl4VAX4Di9T1zlBlVTZffYfDW4zuOBg=",1579948323,[],{"desc":"Count the longest repeating streak of a character","license":"MIT","pkg":"longest-streak"}]
+}

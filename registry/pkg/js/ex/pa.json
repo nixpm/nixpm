@@ -1,0 +1,7 @@
+{
+  "expand-brackets": ["2.1.4","npm:expand-brackets@2.1.4","sha256-GBo+FOiqZKWLs7NtwREFHtNJC4bLHVl/nLRbr46sV3Q=",1481570590,[["debug@2","debug"],["define-property@0.2","define-property"],["extend-shallow@2","extend-shallow"],"posix-character-classes","regex-not","snapdragon","to-regex"],{"desc":"Expand POSIX bracket expressions (character classes) in glob patterns.","license":"MIT"}],
+  "expand-brackets@0.1": ["0.1.5","npm:expand-brackets@0.1.5","sha256-cb/e1PcZLVNsBvbJ+xZd3Jk3FPmMvfgaQAQcRbqoLII=",1459554508,["is-posix-bracket"],{"desc":"Expand POSIX bracket expressions (character classes) in glob patterns.","license":"MIT","pkg":"expand-brackets"}],
+  "expand-range": ["1.8.2","npm:expand-range@1.8.2","sha256-UZywavLpxQal8f/Q4Plyz7IG4BiTTxRjcXdPyYpAnDo=",1462440436,[["fill-range@2","fill-range"]],{"desc":"Fast, bash-like range expansion. Expand a range of numbers or letters, uppercase or lowercase. See the benchmarks. Used by micromatch.","license":"MIT"}],
+  "expand-template": ["2.0.3","npm:expand-template@2.0.3","sha256-gU2LbFCK8EUPpRGikfU6jDmwTtANLWXAvzzRv27Wl3A=",1543357847,[],{"desc":"Expand placeholders in a template string","license":"(MIT OR WTFPL)"}],
+  "expand-tilde": ["2.0.2","npm:expand-tilde@2.0.2","sha256-wn7y5RiD2cpQiTtTZICWNxD4CHFh9u8IOzuMUqorUGM=",1481174957,["homedir-polyfill"],{"desc":"Bash-like tilde expansion for node.js. Expands a leading tilde in a file path to the user home directory, or `~+` to the cwd.","license":"MIT"}]
+}

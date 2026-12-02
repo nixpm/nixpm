@@ -1,0 +1,6 @@
+{
+  "dash-ast": ["1.0.0","npm:dash-ast@1.0.0","sha256-2aCWZiYgyV0eXx7tnMIJCR8xVNw8Mk5E8Je00Glwq3w=",1527687908,[],{"desc":"walk an AST, quickly","license":"Apache-2.0"}],
+  "dash-ast@2": ["2.0.1","npm:dash-ast@2.0.1","sha256-falZX6VD7XiAqHLo0pUaDnKSU5fKgPwHU6UfpT5Fs0s=",1583920091,[],{"desc":"walk an AST, quickly","license":"Apache-2.0","pkg":"dash-ast"}],
+  "dashdash": ["2.0.0","npm:dashdash@2.0.0","sha256-ZaNwb4gGwY6zg5EK8qI5p6F5EneVZuUhSEPVJSYToIQ=",1601075104,["assert-plus"],{"desc":"A light, featureful and explicit option parsing library.","license":"MIT"}],
+  "dashdash@1": ["1.14.1","npm:dashdash@1.14.1","sha256-kR/UG43nguRG4uqv3YbhysWG8Ms+Tg/yPnceaRLPPVY=",1479854020,["assert-plus"],{"desc":"A light, featureful and explicit option parsing library.","license":"MIT","pkg":"dashdash"}]
+}

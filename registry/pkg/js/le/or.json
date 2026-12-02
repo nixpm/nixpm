@@ -1,0 +1,3 @@
+{
+  "leoric": ["2.16.0","npm:leoric@2.16.0","sha256-DrY1JLaetKuZX4GOIqDbUdxRXpBba4pjtA2EMfc4GO0=",1787033776,["dayjs",["debug@3","debug"],["deep-equal@2","deep-equal"],["pluralize@7","pluralize"],["reflect-metadata@0.1","reflect-metadata"],"sqlstring","tslib","validator"],{"desc":"yet another JavaScript object-relational mapping library","license":"BSD-3-Clause"}]
+}

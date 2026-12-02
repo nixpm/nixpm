@@ -1,0 +1,3 @@
+{
+  "sucrase": ["3.35.1","npm:sucrase@3.35.1","sha256-bAqCaiIaUiImwHLv47rjxZSaUuqpI96lSv/sHb2hsQA=",1763572251,["@jridgewell/gen-mapping",["commander@4","commander"],["lines-and-columns@1","lines-and-columns"],"mz","pirates","tinyglobby","ts-interface-checker"],{"bin":{"sucrase":"bin/sucrase","sucrase-node":"bin/sucrase-node"},"desc":"Super-fast alternative to Babel for when you can target modern JS runtimes","license":"MIT"}]
+}

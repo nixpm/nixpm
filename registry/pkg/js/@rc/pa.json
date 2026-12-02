@@ -1,0 +1,3 @@
+{
+  "@rc-component/pagination": ["1.7.0","npm:@rc-component/pagination@1.7.0","sha256-K0jUJG57ymbxxs94MzInB7A64FZBMxvBxIkaq8cWrNY=",1792640645,["@rc-component/util","clsx"],{"desc":"pagination ui component for react","license":"MIT"}]
+}

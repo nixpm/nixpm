@@ -1,0 +1,6 @@
+{
+  "@vitest/utils": ["5.1.2","npm:@vitest/utils@5.1.2","sha256-UaftpPbnRxc5SRymXPepgRCba8C1014ZMMmTAfjeVwU=",1795607512,["@vitest/pretty-format","convert-source-map","tinyrainbow"],{"desc":"Shared Vitest utility functions","license":"MIT"}],
+  "@vitest/utils@2": ["2.1.9","npm:@vitest/utils@2.1.9","sha256-d47d6W2+N06Y1PzpUetDkAfQktItyYD0EwZ+l9uQTb4=",1738590255,[["@vitest/pretty-format@2","@vitest/pretty-format"],"loupe",["tinyrainbow@1","tinyrainbow"]],{"desc":"Shared Vitest utility functions","license":"MIT","pkg":"@vitest/utils"}],
+  "@vitest/utils@3": ["3.2.4","npm:@vitest/utils@3.2.4","sha256-Pv+cGvFe7P7yOTrPGcxfV2feJUcpDpcYM7rOJ+Nj1TU=",1750182842,[["@vitest/pretty-format@3","@vitest/pretty-format"],"loupe",["tinyrainbow@2","tinyrainbow"]],{"desc":"Shared Vitest utility functions","license":"MIT","pkg":"@vitest/utils"}],
+  "@vitest/utils@4": ["4.1.12","npm:@vitest/utils@4.1.12","sha256-n7XumzegQD4UtyEiwPf3z805t7JvnHq6aKmYySqoxbI=",1792075274,[["@vitest/pretty-format@4","@vitest/pretty-format"],"convert-source-map","tinyrainbow"],{"desc":"Shared Vitest utility functions","license":"MIT","pkg":"@vitest/utils"}]
+}

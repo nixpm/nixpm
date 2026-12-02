@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/s3-request-presigner": ["3.1178.0","npm:@aws-sdk/s3-request-presigner@3.1178.0","sha256-cWHi+PZSmzKyywLQB/YkonLcTjrhgwSocErmR+phWpE=",1795635794,["@aws-sdk/core","@aws-sdk/signature-v4-multi-region","@aws-sdk/types","@smithy/core","@smithy/types","tslib"],{"license":"Apache-2.0"}]
+}

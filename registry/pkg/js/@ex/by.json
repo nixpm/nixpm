@@ -1,0 +1,3 @@
+{
+  "@exodus/bytes": ["1.16.0","npm:@exodus/bytes@1.16.0","sha256-eJgzcpYRmmCjmcd6iPuLf3PHOwVU9t14s4Z8lniaZiE=",1790083574,[],{"desc":"Various operations on Uint8Array data","license":"MIT"}]
+}

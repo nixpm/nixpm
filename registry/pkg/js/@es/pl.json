@@ -1,3 +1,5 @@
 {
-  "@eslint/plugin-kit": ["0.7.3","npm:@eslint/plugin-kit@0.7.3","sha256-IdGSnxoX7V1bqHpDvfVK2vfB3p4MnfMS2+V63g9U4Ps=",1788459003,["@eslint/core","levn"]]
+  "@eslint/plugin-kit": ["0.7.3","npm:@eslint/plugin-kit@0.7.3","sha256-IdGSnxoX7V1bqHpDvfVK2vfB3p4MnfMS2+V63g9U4Ps=",1788459003,["@eslint/core","levn"]],
+  "@eslint/plugin-kit@0.4": ["0.4.1","npm:@eslint/plugin-kit@0.4.1","sha256-CENT8ES+2kgZSx6y2GrGMZDDawbj4FAXg32mG29aSbQ=",1761747708,[["@eslint/core@0.17","@eslint/core"],"levn"],{"desc":"Utilities for building ESLint plugins.","license":"Apache-2.0","pkg":"@eslint/plugin-kit"}],
+  "@eslint/plugin-kit@0.6": ["0.6.1","npm:@eslint/plugin-kit@0.6.1","sha256-YtU+heJcqcNK8XkRuQrIAZlxF8I6vakjP1ixNR4q8BA=",1772835943,["@eslint/core","levn"],{"desc":"Utilities for building ESLint plugins.","license":"Apache-2.0","pkg":"@eslint/plugin-kit"}]
 }

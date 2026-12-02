@@ -1,0 +1,3 @@
+{
+  "atob": ["2.1.2","npm:atob@2.1.2","sha256-nVGOe0SmzjrEFXM5EumbT+Z2yV7h9DylSVOLE18wA2g=",1534587539,[],{"bin":{"atob":"bin/atob.js"},"desc":"atob for Node.JS and Linux / Mac / Windows CLI (it's a one-liner)","license":"(MIT OR Apache-2.0)"}]
+}

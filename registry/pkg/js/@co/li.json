@@ -1,0 +1,3 @@
+{
+  "@commitlint/lint": ["21.2.4","npm:@commitlint/lint@21.2.4","sha256-Fk8KxvXBYoly/5yymmvmhj0TAmAQwd/hiuqRhcgqQis=",1792327877,["@commitlint/is-ignored","@commitlint/parse","@commitlint/rules","@commitlint/types"],{"desc":"Lint a string against commitlint rules","license":"MIT"}]
+}

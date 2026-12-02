@@ -1,0 +1,5 @@
+{
+  "@dotenvx/primitives": ["3.3.1","npm:@dotenvx/primitives@3.3.1","sha256-98QqsEvon/QOkFYBczSSLvjHQbaTdsLNkKcKigfkGAw=",1792106152,[],{"desc":"a secure dotenv–from the creator of `dotenv`","license":"BSD-3-Clause"}],
+  "@dotenvx/primitives@4": ["4.4.0","npm:@dotenvx/primitives@4.4.0","sha256-iYxM+IeM3Duf8tFR5hIe+WhRrJyU14pY6z7DxH2QV8s=",1793985345,[],{"desc":"a secure dotenv–from the creator of `dotenv`","license":"BSD-3-Clause","pkg":"@dotenvx/primitives"}],
+  "@dotenvx/providers": ["0.3.13","npm:@dotenvx/providers@0.3.13","sha256-nO5lIxLXCqmGT0pYFlTKkdz4Im3oA7pcMVO40ErzxbI=",1793229140,[["@dotenvx/primitives@4","@dotenvx/primitives"],"@dotenvx/tooling"],{"desc":"Private key lookup for dotenvx","license":"BSD-3-Clause"}]
+}

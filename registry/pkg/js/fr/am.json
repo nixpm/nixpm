@@ -1,0 +1,3 @@
+{
+  "framer-motion": ["14.14.0","npm:framer-motion@14.14.0","sha256-BBG2OBIBc6oHyykzy0J7j0JT8KH7EBPtmKrVSO0zrVE=",1794581473,["motion-dom","motion-utils","tslib"],{"desc":"A simple and powerful JavaScript animation library","license":"MIT"}]
+}

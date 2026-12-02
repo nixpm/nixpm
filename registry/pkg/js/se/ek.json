@@ -1,0 +1,4 @@
+{
+  "seek-bzip": ["1.0.6","npm:seek-bzip@1.0.6","sha256-KJE2Fr2txnZfYpH9ILZLBm59NQRzwMOdm7VeunNW2t8=",1596215504,[["commander@2","commander"]],{"bin":{"seek-bunzip":"bin/seek-bunzip","seek-table":"bin/seek-bzip-table"},"desc":"a pure-JavaScript Node.JS module for random-access decoding bzip2 data","license":"MIT"}],
+  "seek-bzip@2": ["2.0.0","npm:seek-bzip@2.0.0","sha256-tp1CvHxnhkuaGkl+g3Ulv4DGpK0hLSwwvqVCxG7z5ko=",1596217196,[["commander@6","commander"]],{"bin":{"seek-bunzip":"bin/seek-bunzip","seek-table":"bin/seek-bzip-table"},"desc":"a pure-JavaScript Node.JS module for random-access decoding bzip2 data","license":"MIT","pkg":"seek-bzip"}]
+}

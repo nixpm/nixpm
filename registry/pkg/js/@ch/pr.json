@@ -1,0 +1,3 @@
+{
+  "@changesets/pre": ["3.0.0","npm:@changesets/pre@3.0.0","sha256-BS4noIOAZaSKQXl0I0o8ar70lEzdpvbkgFopm5gKIFY=",1786450275,["@changesets/errors","@changesets/types","@manypkg/get-packages"],{"desc":"Utils to make a Changesets repo enter and exit pre mode","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "jwks-rsa": ["4.1.0","npm:jwks-rsa@4.1.0","sha256-3LkFdAQgDfI1evlG3b1M4Px6zOqNfFFJoK23IqPgrCk=",1781858037,["@types/jsonwebtoken","debug","jose",["limiter@1","limiter"],"lru-cache","lru-memoizer"],{"desc":"Library to retrieve RSA public keys from a JWKS endpoint","license":"MIT"}]
+}

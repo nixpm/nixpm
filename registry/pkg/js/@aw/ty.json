@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/types": ["3.975.1","npm:@aws-sdk/types@3.975.1","sha256-rzQMjWOXs7lWnu9Q1lzjn8Q7Z2k1BSorLk3kdw7ZmX8=",1794255237,["@smithy/types","tslib"],{"desc":"Types for the AWS SDK","license":"Apache-2.0"}]
+}

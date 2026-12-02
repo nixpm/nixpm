@@ -1,0 +1,3 @@
+{
+  "to-buffer": ["1.2.2","npm:to-buffer@1.2.2","sha256-D3CsF1Vm1ylsL3TvtZg9jtJdxVEZbt2otO/LQYxXBgQ=",1758755621,["isarray","safe-buffer","typed-array-buffer"],{"desc":"Pass in a string, array, Buffer, Data View, or Uint8Array, and get a Buffer back.","license":"MIT"}]
+}

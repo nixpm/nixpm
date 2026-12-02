@@ -1,3 +1,10 @@
 {
-  "mimic-function": ["5.0.1","npm:mimic-function@5.0.1","sha256-3IbFo5Z1Xl507cbLe/dlrbVnnVFiYgU1solH18D0Cqo=",1710405462,[],{"desc":"Make a function mimic another one","license":"MIT"}]
+  "mimic-fn": ["5.0.0","npm:mimic-fn@5.0.0","sha256-zOJ67mo+5XayMUmfaeq43sR55sCcfvM5StIGOarhTSU=",1699214099,[],{"desc":"Make a function mimic another one","license":"MIT"}],
+  "mimic-fn@1": ["1.2.0","npm:mimic-fn@1.2.0","sha256-bKmECsKZMPkmbA2qjjCOgueKKYiRWC39jHAzXznDdns=",1517542098,[],{"desc":"Make a function mimic another one","license":"MIT","pkg":"mimic-fn"}],
+  "mimic-fn@2": ["2.1.0","npm:mimic-fn@2.1.0","sha256-up0po5F914aiPm0fCqnagVNmpVJeMAroQXpYiWZAOn0=",1554054814,[],{"desc":"Make a function mimic another one","license":"MIT","pkg":"mimic-fn"}],
+  "mimic-fn@4": ["4.0.0","npm:mimic-fn@4.0.0","sha256-4gq4guzIkxbI2PrFcSthURsGsVPdysKoVGg1vMd9x8M=",1617823422,[],{"desc":"Make a function mimic another one","license":"MIT","pkg":"mimic-fn"}],
+  "mimic-function": ["5.0.1","npm:mimic-function@5.0.1","sha256-3IbFo5Z1Xl507cbLe/dlrbVnnVFiYgU1solH18D0Cqo=",1710405462,[],{"desc":"Make a function mimic another one","license":"MIT"}],
+  "mimic-response": ["4.0.0","npm:mimic-response@4.0.0","sha256-TUnXDsYh4oQzaIaJGQf/cxH/oLc/0wfd6SasmEf6D6k=",1628692371,[],{"desc":"Mimic a Node.js HTTP response stream","license":"MIT"}],
+  "mimic-response@1": ["1.0.1","npm:mimic-response@1.0.1","sha256-92yCGjCahig+eb60uOwDrQKKOc1aSE8pZVZbOehX8cA=",1531308307,[],{"desc":"Mimic a Node.js HTTP response stream","license":"MIT","pkg":"mimic-response"}],
+  "mimic-response@3": ["3.1.0","npm:mimic-response@3.1.0","sha256-19JpS4wWC7aJczKnJEOrEbn1JN86yNCgXCQ1ibQcG8s=",1589481062,[],{"desc":"Mimic a Node.js HTTP response stream","license":"MIT","pkg":"mimic-response"}]
 }

@@ -1,0 +1,6 @@
+{
+  "doctoc": ["2.5.0","npm:doctoc@2.5.0","sha256-6Ug2ke0zNS3Vf9SySUAq7EGQWObjaGm09xn1qrVW39g=",1781288482,["@textlint/markdown-to-ast","anchor-markdown-header",["htmlparser2@7","htmlparser2"],"loglevel","minimist"],{"bin":{"doctoc":"doctoc.js"},"desc":"Generates TOC for markdown files of local git repo.","license":"MIT"}],
+  "doctrine": ["3.0.0","npm:doctrine@3.0.0","sha256-o01Hdcu2uhZR8r2cI2b7geXXkLjjXze+96vyIoMiNzU=",1541817481,["esutils"],{"desc":"JSDoc parser","license":"Apache-2.0"}],
+  "doctrine@0.7": ["0.7.2","npm:doctrine@0.7.2","sha256-xp5Fq56NryJNSjAmUXSjrbVUCHDarKya+WXmF8L4LZQ=",1448656800,[["esutils@1","esutils"],["isarray@0.0","isarray"]],{"desc":"JSDoc parser","pkg":"doctrine"}],
+  "doctypes": ["1.1.0","npm:doctypes@1.1.0","sha256-a24GdqlbNACf32WqTv2zsb198Gdquo74LFx/G6AAvzk=",1470804280,[],{"desc":"Shorthands for commonly used doctypes","license":"MIT"}]
+}

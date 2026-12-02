@@ -1,0 +1,3 @@
+{
+  "ammo": ["3.0.3","npm:ammo@3.0.3","sha256-bwJ0KR/KyYdZa1U2SaFZenkxCux9MZr+XVDhq3EAYlU=",1541204074,[["hoek@6","hoek"]],{"desc":"HTTP Range processing utilities","license":"BSD-3-Clause"}]
+}

@@ -1,0 +1,3 @@
+{
+  "solidity-coverage": ["0.8.17","npm:solidity-coverage@0.8.17","sha256-Pmq+HibD0OWX2DLFYBZqsLlYc3umn3zc5lQJj0CptmY=",1765429103,["@ethersproject/abi","@solidity-parser/parser",["chalk@2","chalk"],"death","difflib",["fs-extra@8","fs-extra"],"ghost-testrpc","global-modules",["globby@10","globby"],"jsonschema","lodash",["mocha@10","mocha"],["node-emoji@1","node-emoji"],["pify@4","pify"],"recursive-readdir","sc-istanbul","semver",["shelljs@0.8","shelljs"],["web3-utils@1","web3-utils"]],{"bin":{"solidity-coverage":"plugins/bin.js"},"desc":"Code coverage for Solidity testing","license":"ISC"}]
+}

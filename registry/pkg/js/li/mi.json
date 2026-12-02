@@ -1,0 +1,4 @@
+{
+  "limiter": ["4.1.0","npm:limiter@4.1.0","sha256-I+/2Kal/hhYIO6DGAwboFqIr3haR+hJ0NZGmUw8J72Y=",1789089910,[],{"desc":"A generic rate limiter for the web and node.js. Useful for API clients, web crawling, or other tasks that need to be throttled","license":"MIT"}],
+  "limiter@1": ["1.1.5","npm:limiter@1.1.5","sha256-MPxcnodlG/6QxQyjVYV2PAieUxY7ewZO2rPBcdMTza4=",1578443623,[],{"desc":"A generic rate limiter for node.js. Useful for API clients, web crawling, or other tasks that need to be throttled","pkg":"limiter"}]
+}

@@ -1,0 +1,5 @@
+{
+  "har-schema": ["2.0.0","npm:har-schema@2.0.0","sha256-ADOciTnc9IG4BIWzmodWXLjGC1nzKMsXbi5z7SpmYow=",1492544654,[],{"desc":"JSON Schema for HTTP Archive (HAR)","license":"ISC"}],
+  "har-validator": ["5.1.5","npm:har-validator@5.1.5","sha256-yGcWoB42XRkVWX4pleE8yNsyKI3d4umsN/3ag0ecrAg=",1596084153,["ajv","har-schema"],{"desc":"Extremely fast HTTP Archive (HAR) validator using JSON Schema","license":"MIT"}],
+  "har-validator@2": ["2.0.6","npm:har-validator@2.0.6","sha256-G+ReMqoL5Z0hKXey04h0nbNnQdikHGFhoqdR60Z4IIU=",1453245510,[["chalk@1","chalk"],["commander@2","commander"],"is-my-json-valid","pinkie-promise"],{"bin":{"har-validator":"bin/har-validator"},"desc":"Extremely fast HTTP Archive (HAR) validator using JSON Schema","license":"ISC","pkg":"har-validator"}]
+}

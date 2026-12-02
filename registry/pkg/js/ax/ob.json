@@ -1,0 +1,4 @@
+{
+  "axobject-query": ["4.1.0","npm:axobject-query@4.1.0","sha256-NZnyV11eH8s2XTt+A4NmOFyKPMqed39kl2s9QwYkEW0=",1721070513,[],{"desc":"Programmatic access to information about the AXObject Model","license":"Apache-2.0"}],
+  "axobject-query@2": ["2.0.2","npm:axobject-query@2.0.2","sha256-GSVfF9s6/aXq44EkhQT0w/Gxv/iyKT33jS98pEN2npY=",1539619815,[["ast-types-flow@0.0","ast-types-flow"]],{"desc":"Programmatic access to information about the AXObject Model","license":"Apache-2.0","pkg":"axobject-query"}]
+}

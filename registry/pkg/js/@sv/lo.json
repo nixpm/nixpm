@@ -1,0 +1,3 @@
+{
+  "@sveltejs/load-config": ["0.2.3","npm:@sveltejs/load-config@0.2.3","sha256-uzOkawLWr6l0w0C87v83eH+ipbqUDpLwFkmO5zvYXgA=",1786481345,[],{"desc":"Load Svelte config via vite.config or svelte.config","license":"MIT"}]
+}

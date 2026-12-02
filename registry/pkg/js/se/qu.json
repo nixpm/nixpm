@@ -1,0 +1,4 @@
+{
+  "sequelize": ["6.37.8","npm:sequelize@6.37.8","sha256-R/YsHhQgjhDtvXQajaTTWLedzsewi8WovRCxS3PGmao=",1772909083,["@types/debug","@types/validator","debug","dottie","inflection","lodash","moment",["moment-timezone@0.5","moment-timezone"],"pg-connection-string","retry-as-promised","semver","sequelize-pool","toposort-class",["uuid@8","uuid"],"validator","wkx"],{"desc":"Sequelize is a promise-based Node.js ORM tool for Postgres, MySQL, MariaDB, SQLite, Microsoft SQL Server, Amazon Redshift and Snowflake’s Data Cloud. It feature","license":"MIT"}],
+  "sequelize-pool": ["7.1.0","npm:sequelize-pool@7.1.0","sha256-QrE9Xu7aZrwQBr3NJxKbfK8jOk5HHiSuvUVAUqNbdJk=",1616644367,[],{"desc":"Resource pooling for Node.JS","license":"MIT"}]
+}

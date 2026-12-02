@@ -1,0 +1,4 @@
+{
+  "@tapjs/filter": ["4.3.13","npm:@tapjs/filter@4.3.13","sha256-laIFRd4b5oswvEi/Nv09qZiXFo9BNmCfXFHBVCSIg/8=",1793744311,[],{"desc":"tap plugin providing t.only() and grep option","license":"BlueOak-1.0.0"}],
+  "@tapjs/fixture": ["4.3.13","npm:@tapjs/fixture@4.3.13","sha256-VyjpJhqcPornCfMXGTZhMUM3mMUqAlvYBeVHP6xRC5U=",1793744176,["mkdirp","rimraf"],{"desc":"Tap plugin to provide t.testdir() and t.fixture()","license":"BlueOak-1.0.0"}]
+}

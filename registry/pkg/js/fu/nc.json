@@ -1,3 +1,10 @@
 {
-  "function-bind": ["1.1.2","npm:function-bind@1.1.2","sha256-b04gLPwWVBU4UwTcvImRG+TJhGrqWgHSklJ/ovQA9/U=",1697137699,[],{"desc":"Implementation of Function.prototype.bind","license":"MIT"}]
+  "function-bind": ["1.1.2","npm:function-bind@1.1.2","sha256-b04gLPwWVBU4UwTcvImRG+TJhGrqWgHSklJ/ovQA9/U=",1697137699,[],{"desc":"Implementation of Function.prototype.bind","license":"MIT"}],
+  "function-loop": ["4.0.0","npm:function-loop@4.0.0","sha256-YHhQvzn3/qDCmVKfiBPP+4npUn7J9CVi/W/zlKTmS2I=",1681081160,[],{"desc":"Run a list of functions in order in a given object context. The functions can be callback-taking or promise-returning.","license":"ISC"}],
+  "function-loop@1": ["1.0.2","npm:function-loop@1.0.2","sha256-2fSb8KOV+wxSCjolluUhcq3WOuhq0HRr0KC49wEDtAw=",1553731857,[],{"desc":"Run a list of functions in order in a given object context. The functions can be callback-taking or promise-returning.","license":"ISC","pkg":"function-loop"}],
+  "function-timeout": ["1.0.2","npm:function-timeout@1.0.2","sha256-lnaenaAH5j0yCSeezvfCIhu2fd6S3wwVl3vc2w7todE=",1715967003,[],{"desc":"Make a synchronous function have a timeout","license":"MIT"}],
+  "function.name-polyfill": ["1.0.6","npm:function.name-polyfill@1.0.6","sha256-jtWyF0fl2ONlYivA1Wsh1UV2rplI/1bX14Qc6km6a3c=",1526434711,[],{"desc":"Polyfill for the basic functionality of `Function.name` accessor property in its pre-ES6 form","license":"MIT"}],
+  "function.prototype.name": ["1.2.0","npm:function.prototype.name@1.2.0","sha256-sn62Y7O+Oo+Z4x/1Hgt6F4ND5oXIDDAj9VbP5ohhIWk=",1781215767,["call-bind","call-bound","es-define-property","es-errors","functions-have-names","has-property-descriptors","hasown","is-callable","is-document.all"],{"desc":"An ES2015 spec-compliant `Function.prototype.name` shim","license":"MIT"}],
+  "functional-red-black-tree": ["1.0.1","npm:functional-red-black-tree@1.0.1","sha256-4tfQ3pJyebQvay60I7ohYa1WW+y/G0FatgcOX8Y4pv8=",1412006712,[],{"desc":"A fully persistent balanced binary search tree","license":"MIT"}],
+  "functions-have-names": ["1.2.3","npm:functions-have-names@1.2.3","sha256-dVfHQ/TWDvhFrCqSX2JEBlW2wJ3THV0pbZ0zt7I0Olk=",1650390293,[],{"desc":"Does this JS environment support the `name` property on functions?","license":"MIT"}]
 }

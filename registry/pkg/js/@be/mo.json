@@ -1,0 +1,3 @@
+{
+  "@better-auth/mongo-adapter": ["1.7.28","npm:@better-auth/mongo-adapter@1.7.28","sha256-sEIsIPVD1rdXJtnW5Io3yV92Wu6md7ckvLrcNVGXjY4=",1795533071,[],{"desc":"Mongo adapter for Better Auth","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "isomorphic-fetch": ["3.0.0","npm:isomorphic-fetch@3.0.0","sha256-Rv9ANaddNWc7Q9DP14lyjJ7Mbkcrp5sDJhjrJQCjaxI=",1600846029,[["node-fetch@2","node-fetch"],"whatwg-fetch"],{"desc":"Isomorphic WHATWG Fetch API, for Node & Browserify","license":"MIT"}],
+  "isomorphic-fetch@2": ["2.2.1","npm:isomorphic-fetch@2.2.1","sha256-hEA19ooZcvoo3GDFrrHGwUYVfLL0Ud+FJhAw9wwYwCQ=",1452850062,[["node-fetch@1","node-fetch"],"whatwg-fetch"],{"desc":"Isomorphic WHATWG Fetch API, for Node & Browserify","license":"MIT","pkg":"isomorphic-fetch"}],
+  "isomorphic-ws": ["5.0.0","npm:isomorphic-ws@5.0.0","sha256-qMA4xvXCkMeF3Hc9G1WOC26dk02xYIdMnkOTTBNMHJM=",1656326876,[],{"desc":"Isomorphic implementation of WebSocket","license":"MIT"}]
+}

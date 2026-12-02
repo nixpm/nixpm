@@ -1,0 +1,6 @@
+{
+  "ci-info": ["4.5.0","npm:ci-info@4.5.0","sha256-uU9s3+XlZpSy+QlEkGgKdjuhcJydt4ug3vIKdoJHkDs=",1794220581,[],{"desc":"Get details about the current Continuous Integration environment","license":"MIT"}],
+  "ci-info@1": ["1.6.0","npm:ci-info@1.6.0","sha256-wMBcQqoVb6z/u/TUJcKJbtTkA9+O8f1A1gr+GhCDPIQ=",1537432621,[],{"desc":"Get details about the current Continuous Integration environment","license":"MIT","pkg":"ci-info"}],
+  "ci-info@2": ["2.0.0","npm:ci-info@2.0.0","sha256-lpvdoyNS43LFlCOXQQUC+1njCZR/UACFaFJWaDObcMs=",1544044708,[],{"desc":"Get details about the current Continuous Integration environment","license":"MIT","pkg":"ci-info"}],
+  "ci-info@3": ["3.9.0","npm:ci-info@3.9.0","sha256-qMnH3lRGBdVF8xiS81IAIpdrmOCZ+IINkJej6STlcYg=",1696395370,[],{"desc":"Get details about the current Continuous Integration environment","license":"MIT","pkg":"ci-info"}]
+}

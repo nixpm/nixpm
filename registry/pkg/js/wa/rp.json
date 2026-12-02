@@ -1,0 +1,3 @@
+{
+  "warp-drive": ["0.2.1","npm:warp-drive@0.2.1","sha256-Ku92c5ehLy5jsWPyABTljJ1sZ0ksEcM2pRro6YFP86Y=",1788592730,["@embroider/macros","@manypkg/get-packages","@warp-drive/core","comment-json","debug",["inflection@3","inflection"],"semver"],{"bin":{"warp-drive":"dist/warp-drive.js","warpdrive":"dist/warp-drive.js","wd":"dist/warp-drive.js"},"desc":"WarpDrive is the data framework for ambitious web applications","license":"MIT"}]
+}

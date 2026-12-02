@@ -1,0 +1,11 @@
+{
+  "define-data-property": ["1.1.4","npm:define-data-property@1.1.4","sha256-OllacPx8XqMtao5oanbxxZmPWErMZa2LvUjtjlKc1iY=",1707843362,["es-define-property","es-errors","gopd"],{"desc":"Define a data property on an object. Will fall back to assignment in an engine without descriptors.","license":"MIT"}],
+  "define-lazy-prop": ["3.0.0","npm:define-lazy-prop@3.0.0","sha256-g4qyble9/G/ELbdvv7M2oCU+ZLmLP/JIwSs6SbElmPI=",1618386845,[],{"desc":"Define a lazily evaluated property on an object","license":"MIT"}],
+  "define-lazy-prop@2": ["2.0.0","npm:define-lazy-prop@2.0.0","sha256-M71z/quwDyi92qjClHnh+irzyI3PjYB8e0RLlZM3FMk=",1554885465,[],{"desc":"Define a lazily evaluated property on an object","license":"MIT","pkg":"define-lazy-prop"}],
+  "define-properties": ["1.2.1","npm:define-properties@1.2.1","sha256-/h9DtDPtMtpjeRGz7lmpBXiptU5rIIYVG5tqMtKRhHE=",1694585113,["define-data-property","has-property-descriptors","object-keys"],{"desc":"Define multiple non-enumerable properties at once. Uses `Object.defineProperty` when available; falls back to standard assignment in older engines.","license":"MIT"}],
+  "define-property": ["2.0.2","npm:define-property@2.0.2","sha256-C6AZSBzDfNXToXE8/l5zdIp9UWt+BpfcjPPjySdKARo=",1516998262,["is-descriptor","isobject"],{"desc":"Define a non-enumerable property on an object. Uses Reflect.defineProperty when available, otherwise Object.defineProperty.","license":"MIT"}],
+  "define-property@0.2": ["0.2.5","npm:define-property@0.2.5","sha256-JKQmvrotGzN34kAMUn9DNwMPIoYz/nYfG0gG8hc1bGk=",1441002670,[["is-descriptor@0.1","is-descriptor"]],{"desc":"Define a non-enumerable property on an object.","license":"MIT","pkg":"define-property"}],
+  "define-property@1": ["1.0.0","npm:define-property@1.0.0","sha256-EP0qyyw0bScGhvPtCBeE/vo/m/TraoD1sc9XRyKnogo=",1492669183,["is-descriptor"],{"desc":"Define a non-enumerable property on an object.","license":"MIT","pkg":"define-property"}],
+  "defined": ["1.0.1","npm:defined@1.0.1","sha256-SVl21BUe2WPVauNVHAgz4AdTG7ovSe/mtauOWPU61h4=",1665583262,[],{"desc":"return the first argument that is `!== undefined`","license":"MIT"}],
+  "defined@0.0": ["0.0.0","npm:defined@0.0.0","sha256-EcAKcaO+ZGACqhHgi6hX1CSMsQtczhm/twUfMcxGpdk=",1353905606,[],{"desc":"return the first argument that is `!== undefined`","license":"MIT","pkg":"defined"}]
+}

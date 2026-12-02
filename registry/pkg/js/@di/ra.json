@@ -1,0 +1,4 @@
+{
+  "@dimforge/rapier3d-compat": ["0.21.0","npm:@dimforge/rapier3d-compat@0.21.0","sha256-vJQBP5/w065yofrV9knHTt0HVXPEjw76fh4xnefvnEw=",1790325983,[],{"desc":"3-dimensional physics engine in Rust - official JS bindings. Compatibility package with inlined webassembly as base64.","license":"Apache-2.0"}],
+  "@dimforge/rapier3d-compat@0.12": ["0.12.0","npm:@dimforge/rapier3d-compat@0.12.0","sha256-RglAwuIxDMa84Y9lStC4oBeFu3kUXRs9+fc9gB9Ruf8=",1706463873,[],{"desc":"3-dimensional physics engine in Rust - official JS bindings. Compatibility package with inlined webassembly as base64.","license":"Apache-2.0","pkg":"@dimforge/rapier3d-compat"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@protobufjs/aspromise": ["1.1.2","npm:@protobufjs/aspromise@1.1.2","sha256-xFfhoOOP4AsyKiCo4Am8I0PPFAMto0iPl6lVGjESS/U=",1493030312,[],{"desc":"Returns a promise from a node-style callback function.","license":"BSD-3-Clause"}]
+}

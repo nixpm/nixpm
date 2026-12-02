@@ -1,0 +1,4 @@
+{
+  "@hapi/hoek": ["11.0.7","npm:@hapi/hoek@11.0.7","sha256-IrGdlo4+ejc7cCgvsFGqQSv7/B4On7ozJccbhLkcX4c=",1731599672,[],{"desc":"General purpose node utilities","license":"BSD-3-Clause"}],
+  "@hapi/hoek@9": ["9.3.0","npm:@hapi/hoek@9.3.0","sha256-+mMIdq3LKlm/TFIkR9cHXWxNFjpCW3+/baaGe6ozkBs=",1651428095,[],{"desc":"General purpose node utilities","license":"BSD-3-Clause","pkg":"@hapi/hoek"}]
+}

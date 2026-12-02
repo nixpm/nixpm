@@ -1,0 +1,3 @@
+{
+  "@npmcli/redact": ["5.0.0","npm:@npmcli/redact@5.0.0","sha256-pUQKXqqAOUZHYjMiVEkMrSfxjMNOBhorNzKYY62eSWw=",1778265573,[],{"desc":"Redact sensitive npm information from output","license":"ISC"}]
+}

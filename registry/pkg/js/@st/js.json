@@ -1,0 +1,4 @@
+{
+  "@streamparser/json": ["0.0.26","npm:@streamparser/json@0.0.26","sha256-QyiAnjWazB44SChwBcXSu0i/POCG4/64Lmc9OMaR+Bc=",1787324381,[],{"desc":"Streaming JSON parser in Javascript for Node.js, Deno and the browser","license":"MIT"}],
+  "@streamparser/json-node": ["0.0.26","npm:@streamparser/json-node@0.0.26","sha256-rKthaO2+67NVJYOyjHq9/qX+idYSW/8ewag22j5D7bI=",1787324321,["@streamparser/json"],{"desc":"Streaming JSON parser in Javascript for Node.js, Deno and the browser","license":"MIT"}]
+}

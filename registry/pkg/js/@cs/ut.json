@@ -1,0 +1,5 @@
+{
+  "@csstools/utilities": ["3.0.0","npm:@csstools/utilities@3.0.0","sha256-ZUmeLwJu7ONMAAKrn+MAyfZ76wrCm5alDbRcDQg0hYs=",1768374890,[],{"desc":"Utilities for PostCSS plugins","license":"MIT-0"}],
+  "@csstools/utilities-for-private-properties": ["1.0.1","npm:@csstools/utilities-for-private-properties@1.0.1","sha256-lHjcM2uACAgqhUBRvxj3s90CwHVwPVGLMzE1rTkUMRI=",1794919768,["@csstools/generate-idents","@csstools/utilities-for-property-registrations"],{"desc":"Utilities for private custom properties","license":"MIT-0"}],
+  "@csstools/utilities-for-property-registrations": ["1.0.0","npm:@csstools/utilities-for-property-registrations@1.0.0","sha256-FFpCibWSL1x7lZGYbJ6UutWETfy3wufTzqDeUxbAba8=",1794918531,[],{"desc":"Utilities for custom property registrations","license":"MIT-0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "black-hole-stream": ["0.0.1","npm:black-hole-stream@0.0.1","sha256-bWN8NUAJZf+/znL8ApLHlbIJOjnLvxe7imTlXaAWQMY=",1385323335,[],{"desc":"A writeable stream which silently drops all incoming data similar to /dev/null","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "@algolia/autocomplete-core": ["1.17.7","npm:@algolia/autocomplete-core@1.17.7","sha256-u6DpzaCe0Q5VypqfN6nHBeH/Z+6qIyRaPvaWnEIqQHI=",1730819225,["@algolia/autocomplete-plugin-algolia-insights","@algolia/autocomplete-shared"],{"desc":"Core primitives for building autocomplete experiences.","license":"MIT"}],
+  "@algolia/autocomplete-plugin-algolia-insights": ["1.17.7","npm:@algolia/autocomplete-plugin-algolia-insights@1.17.7","sha256-olvF5i812o0xrCrqMlN0NLNu4WX4jI0MCY+0P1TKhQ4=",1730819243,["@algolia/autocomplete-shared"],{"desc":"A plugin to add Algolia Insights to Algolia Autocomplete.","license":"MIT"}],
+  "@algolia/autocomplete-preset-algolia": ["1.17.7","npm:@algolia/autocomplete-preset-algolia@1.17.7","sha256-xsqURELASHqHFXlOl8vSEATRiyXYZHVexyuEhZpn4i0=",1730819283,["@algolia/autocomplete-shared"],{"desc":"Presets for building autocomplete experiences with Algolia.","license":"MIT"}],
+  "@algolia/autocomplete-shared": ["1.17.7","npm:@algolia/autocomplete-shared@1.17.7","sha256-Xv+xKXhkrIh4Z2sb/rKsHBXq5fzGkO3fbkVQiaLRu7U=",1730819290,[],{"desc":"Shared utils for Autocomplete packages.","license":"MIT"}]
+}

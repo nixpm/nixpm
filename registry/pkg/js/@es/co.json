@@ -1,5 +1,10 @@
 {
+  "@eslint/compat": ["2.1.1","npm:@eslint/compat@2.1.1","sha256-TCzi/Mh7okoN8UlpZj2ENNmvbXTSHAYYsOLICfLKs/Y=",1788458998,["@eslint/core"],{"desc":"Compatibility utilities for ESLint","license":"Apache-2.0"}],
   "@eslint/config-array": ["0.23.7","npm:@eslint/config-array@0.23.7","sha256-i3SaOzjL32jh6uD16BD1KzxFXOizwD8rRMyzk+Sdwco=",1795793502,["@eslint/object-schema","debug","minimatch"]],
+  "@eslint/config-array@0.21": ["0.21.2","npm:@eslint/config-array@0.21.2","sha256-eB85IWhgn4GYWZMUSeYgGSxHWdQ55wvNMpK29ti6+uo=",1772826285,[["@eslint/object-schema@2","@eslint/object-schema"],"debug",["minimatch@3","minimatch"]],{"desc":"General purpose glob-based configuration matching.","license":"Apache-2.0","pkg":"@eslint/config-array"}],
   "@eslint/config-helpers": ["0.7.0","npm:@eslint/config-helpers@0.7.0","sha256-LbZyZLQt0e9Y4jKHdRBm6uGhl5nfZjiEQKi5yKpPqpw=",1784621435,["@eslint/core"]],
-  "@eslint/core": ["1.2.1","npm:@eslint/core@1.2.1","sha256-W0hsBTQEv9JZ6V3LKmxGQZHKYHV84y2uYHbQW1sxiMw=",1775640148,["@types/json-schema"]]
+  "@eslint/config-helpers@0.4": ["0.4.2","npm:@eslint/config-helpers@0.4.2","sha256-hX36RDDMh46SODO7WGwNpmLYqccJcKY7cNqkHOSDH5c=",1761747701,[["@eslint/core@0.17","@eslint/core"]],{"desc":"Helper utilities for creating ESLint configuration","license":"Apache-2.0","pkg":"@eslint/config-helpers"}],
+  "@eslint/config-helpers@0.5": ["0.5.5","npm:@eslint/config-helpers@0.5.5","sha256-idLbkhPuvTJEpvwbn6lVgBOTUx8ePeOlFClpVpRoCpw=",1775640160,["@eslint/core"],{"desc":"Helper utilities for creating ESLint configuration","license":"Apache-2.0","pkg":"@eslint/config-helpers"}],
+  "@eslint/core": ["1.2.1","npm:@eslint/core@1.2.1","sha256-W0hsBTQEv9JZ6V3LKmxGQZHKYHV84y2uYHbQW1sxiMw=",1775640148,["@types/json-schema"]],
+  "@eslint/core@0.17": ["0.17.0","npm:@eslint/core@0.17.0","sha256-nmOvcFcTgJrtQwxk4IXJMlW8eSCROOOTBryw0EZZjJ4=",1761747694,["@types/json-schema"],{"desc":"Runtime-agnostic core of ESLint","license":"Apache-2.0","pkg":"@eslint/core"}]
 }

@@ -1,0 +1,7 @@
+{
+  "recharts": ["3.11.2","npm:recharts@3.11.2","sha256-7jaSyzpnOrq9M/DxRBpGPlf/gHCJm8d+TrYXhF5h6co=",1795777417,["@reduxjs/toolkit","decimal.js-light","es-toolkit","eventemitter3","immer","react-redux",["reselect@5","reselect"],"tiny-invariant","use-sync-external-store","victory-vendor"],{"desc":"React charts","license":"MIT"}],
+  "recharts-scale": ["0.4.5","npm:recharts-scale@0.4.5","sha256-dFsJKknOkkuwpPDqF5iFbbjhVVO9FT/cIzSCberRPdQ=",1616639418,["decimal.js-light"],{"desc":"Scale of Cartesian Coordinates","license":"MIT"}],
+  "rechoir": ["1.0.0","npm:rechoir@1.0.0","sha256-eZ7jY+p3ihZ/F6NoYJOu6rtLrjvEo5oTSKxmuyNf6MU=",1791926583,[],{"desc":"Prepare a node environment to require files with different extensions.","license":"MIT"}],
+  "rechoir@0.6": ["0.6.2","npm:rechoir@0.6.2","sha256-Sp0alJk/IkJnudnWyOcMYTubwrHmZ7NyFNmUWrbbCic=",1437576146,["resolve"],{"desc":"Require any supported file as a node module.","pkg":"rechoir"}],
+  "rechoir@0.8": ["0.8.0","npm:rechoir@0.8.0","sha256-RDytYpTJwzOgfsy9/AfMTyG8vxp7u3VmNX6wiktfI5o=",1627101565,["resolve"],{"desc":"Prepare a node environment to require files with different extensions.","license":"MIT","pkg":"rechoir"}]
+}

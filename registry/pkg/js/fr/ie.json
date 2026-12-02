@@ -1,0 +1,3 @@
+{
+  "friendly-errors-webpack-plugin": ["1.7.0","npm:friendly-errors-webpack-plugin@1.7.0","sha256-gUOF8ABnf9nih9RXRScrIHpNF7AF0sShWrvmgoZWzH8=",1522933466,[["chalk@1","chalk"],["error-stack-parser@2","error-stack-parser"],["string-width@2","string-width"]],{"desc":"Recognizes certain classes of webpack errors and cleans, aggregates and prioritizes them to provide a better Developer Experience","license":"MIT"}]
+}

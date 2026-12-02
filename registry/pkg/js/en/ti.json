@@ -1,3 +1,10 @@
 {
-  "entities": ["8.1.0","npm:entities@8.1.0","sha256-qAS39T6ignMw/9OdJ/uusXaFJmUfFY+cVE7YtpO7TrY=",1788820924,[],{"desc":"Encode & decode XML and HTML entities with ease & speed","license":"BSD-2-Clause"}]
+  "entities": ["8.1.0","npm:entities@8.1.0","sha256-qAS39T6ignMw/9OdJ/uusXaFJmUfFY+cVE7YtpO7TrY=",1788820924,[],{"desc":"Encode & decode XML and HTML entities with ease & speed","license":"BSD-2-Clause"}],
+  "entities@1": ["1.0.0","npm:entities@1.0.0","sha256-XOkh0+gOrc7ogCI8eRSqLJ+RsHYmrxtPPJVZbFpCDgU=",1395087894,[],{"desc":"Encode & decode XML/HTML entities with ease","license":"BSD-like","pkg":"entities"}],
+  "entities@2": ["2.2.0","npm:entities@2.2.0","sha256-4N3ITVvYnpWrgvN09xn3y0bxlzMAPv9J0ThvJxmxUBE=",1611535297,[],{"desc":"Encode & decode XML and HTML entities with ease","license":"BSD-2-Clause","pkg":"entities"}],
+  "entities@3": ["3.0.1","npm:entities@3.0.1","sha256-GBOMXlE7jxGc+AKot4GyWhGA49o36DeopSn/wH9yalk=",1628508107,[],{"desc":"Encode & decode XML and HTML entities with ease","license":"BSD-2-Clause","pkg":"entities"}],
+  "entities@4": ["4.5.0","npm:entities@4.5.0","sha256-FRBvf+mPKHQu5H1bjJ1+DdlCx54TUNx89/GH7z8F5Ik=",1681408676,[],{"desc":"Encode & decode XML and HTML entities with ease & speed","license":"BSD-2-Clause","pkg":"entities"}],
+  "entities@6": ["6.0.1","npm:entities@6.0.1","sha256-wVFuYswMIIIFYq1o+EgiZ4NhNUhNFcMm8bfXhgXrTLg=",1749411084,[],{"desc":"Encode & decode XML and HTML entities with ease & speed","license":"BSD-2-Clause","pkg":"entities"}],
+  "entities@7": ["7.0.1","npm:entities@7.0.1","sha256-rBw1KPuwy2YpcAtyehTtAQyPDsal7tZWO15yJiagdFE=",1769003190,[],{"desc":"Encode & decode XML and HTML entities with ease & speed","license":"BSD-2-Clause","pkg":"entities"}],
+  "entities@9": ["9.0.0","npm:entities@9.0.0","sha256-LdkYFuqf3XPU2ppe7I69AFKzduIpRaZFSCy0r6VcRmA=",1793232495,[],{"desc":"Encode & decode XML and HTML entities with ease & speed","license":"BSD-2-Clause","pkg":"entities"}]
 }

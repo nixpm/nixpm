@@ -1,0 +1,3 @@
+{
+  "qqjs": ["0.3.11","npm:qqjs@0.3.11","sha256-qIsEQxWlKpFDiUDcQSF6cYA6kmGtwxOelb5790ceXb0=",1562955365,[["chalk@2","chalk"],"debug",["execa@0.10","execa"],["fs-extra@6","fs-extra"],["get-stream@5","get-stream"],["glob@7","glob"],["globby@10","globby"],"http-call",["load-json-file@6","load-json-file"],["pkg-dir@4","pkg-dir"],["tar-fs@2","tar-fs"],["tmp@0.1","tmp"],"write-json-file"],{"desc":"useful functions for writing node scripts","license":"MIT"}]
+}

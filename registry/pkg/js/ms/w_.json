@@ -1,0 +1,3 @@
+{
+  "msw": ["3.0.8","npm:msw@3.0.8","sha256-bmU1IimpW+naxIKE6bqf965zznu8wMfLEVLAQ3TXKpc=",1795655745,["@inquirer/confirm","@msw/url","@mswjs/interceptors","cookie","headers-polyfill","is-node-process","outvariant","rettime","tough-cookie",["type-fest@5","type-fest"],"until-async","yargs"],{"bin":{"msw":"cli/index.js"},"desc":"The industry standard for API mocking in JavaScript.","license":"MIT"}]
+}

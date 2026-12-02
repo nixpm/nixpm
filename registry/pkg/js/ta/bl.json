@@ -1,0 +1,6 @@
+{
+  "table": ["6.10.2","npm:table@6.10.2","sha256-DpQnKaa4vFjNb+/3S5L+FOGAHpzRpAdpCBDyRPyUmGU=",1795482284,[["ajv@8","ajv"],["slice-ansi@4","slice-ansi"],["string-width@4","string-width"],["strip-ansi@6","strip-ansi"]],{"desc":"Formats data into a string table.","license":"BSD-3-Clause"}],
+  "table-layout": ["4.1.1","npm:table-layout@4.1.1","sha256-ZMn2qBO+SKUCf2erAYSB+ItwA5kgb/tRIpFLb8EerlY=",1722457349,["array-back","wordwrapjs"],{"desc":"Stylable text tables, handling ansi colour. Useful for console output.","license":"MIT"}],
+  "table-layout@1": ["1.0.2","npm:table-layout@1.0.2","sha256-YY+4d+SIKIm0s1SdeSCxQ4kp1l7W7y/enwjc7xNbyDU=",1615117760,[["array-back@4","array-back"],"deep-extend",["typical@5","typical"],["wordwrapjs@4","wordwrapjs"]],{"desc":"Stylable text tables, handling ansi colour. Useful for console output.","license":"MIT","pkg":"table-layout"}],
+  "table@5": ["5.4.6","npm:table@5.4.6","sha256-oVHyEUy4ZX7eV3W6LMwamxZutV0PSRjE0XsKsWQjBMM=",1565881825,["ajv","lodash",["slice-ansi@2","slice-ansi"],["string-width@3","string-width"]],{"desc":"Formats data into a string table.","license":"BSD-3-Clause","pkg":"table"}]
+}

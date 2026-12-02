@@ -1,0 +1,3 @@
+{
+  "sshpk": ["1.18.0","npm:sshpk@1.18.0","sha256-AifCg8AtvICHtLHFmfBwXPVKFDZZ0YPmrh5Ir2W6L+c=",1697736191,["asn1","assert-plus","bcrypt-pbkdf",["dashdash@1","dashdash"],"ecc-jsbn","getpass",["jsbn@0.1","jsbn"],"safer-buffer",["tweetnacl@0.14","tweetnacl"]],{"desc":"A library for finding and using SSH public keys","license":"MIT"}]
+}

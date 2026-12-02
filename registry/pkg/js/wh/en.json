@@ -1,0 +1,3 @@
+{
+  "when-exit": ["2.1.5","npm:when-exit@2.1.5","sha256-Qm/dXrg/vWukgQQtg/UEBWE81MoIK9oVv+hiT9C+ASo=",1761691957,[],{"desc":"Execute a function right before the process, or the browser's tab, is about to exit.","license":"MIT"}]
+}

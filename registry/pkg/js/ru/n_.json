@@ -1,3 +1,9 @@
 {
-  "run-parallel": ["1.2.0","npm:run-parallel@1.2.0","sha256-u5XLCbdOHvL+vVMeQBK5Ha1Y/ZkdCSQM9X8KZL4EvsM=",1612925888,["queue-microtask"],{"desc":"Run an array of functions in parallel","license":"MIT"}]
+  "run-applescript": ["7.1.0","npm:run-applescript@7.1.0","sha256-wrHn8ZtiP/jeeFKtZT5uzuNEHsc1Q88Hmr5jM/IBoAA=",1757425356,[],{"desc":"Run AppleScript and get the result","license":"MIT"}],
+  "run-async": ["4.0.6","npm:run-async@4.0.6","sha256-JXC/2Paxk//PWz8+lebadqnyFoLsetkmlQ9W88OYwTU=",1754662626,[],{"desc":"Utility method to run function either synchronously or asynchronously using the common `this.async()` style.","license":"MIT"}],
+  "run-async@2": ["2.4.1","npm:run-async@2.4.1","sha256-YpfGr8h//jKeVRsndUCvmPtNnvCI11Mdym/BAGPYfdo=",1587966009,[],{"desc":"Utility method to run function either synchronously or asynchronously using the common `this.async()` style.","license":"MIT","pkg":"run-async"}],
+  "run-jxa": ["3.0.0","npm:run-jxa@3.0.0","sha256-38gooHShfUcQ30Yn5asOJo6ulOJck0ss62+jUrEHFHk=",1628778723,[["execa@5","execa"],"macos-version","subsume",["type-fest@2","type-fest"]],{"desc":"Run JXAcode and get the result","license":"MIT"}],
+  "run-parallel": ["1.2.0","npm:run-parallel@1.2.0","sha256-u5XLCbdOHvL+vVMeQBK5Ha1Y/ZkdCSQM9X8KZL4EvsM=",1612925888,["queue-microtask"],{"desc":"Run an array of functions in parallel","license":"MIT"}],
+  "run-queue": ["1.0.3","npm:run-queue@1.0.3","sha256-pN4q74kMA7LXKyMTfd6+LmsB/4FaQGxZ1b2R1o1XZKU=",1488161290,[["aproba@1","aproba"]],{"desc":"A promise based, dynamic priority queue runner, with concurrency limiting.","license":"ISC"}],
+  "run-sequence": ["2.2.1","npm:run-sequence@2.2.1","sha256-TpahBYIAYMKSoaNWjy3ZB+5rUtET/PBkmH+rtnOJ0OI=",1514996533,[["chalk@1","chalk"],"fancy-log",["plugin-error@0.1","plugin-error"]],{"desc":"Run a series of dependent gulp tasks in order","license":"MIT"}]
 }

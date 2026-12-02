@@ -1,0 +1,3 @@
+{
+  "vant": ["4.10.2","npm:vant@4.10.2","sha256-bZPV9ZcNpg1v8hbPxlZnO63Vk5Ap1PoQbI3EFANXDy8=",1788151823,["@vant/popperjs","@vant/use","@vue/shared"],{"desc":"Mobile UI Components built on Vue","license":"MIT"}]
+}

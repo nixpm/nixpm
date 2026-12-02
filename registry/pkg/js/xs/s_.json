@@ -1,0 +1,3 @@
+{
+  "xss": ["1.0.17","npm:xss@1.0.17","sha256-oWlB9qst5Yg+HxLxo5xsnZhWt/lRHaHWXy03nUipJws=",1792851729,[["commander@2","commander"],"cssfilter"],{"bin":{"xss":"bin/xss"},"desc":"Sanitize untrusted HTML (to prevent XSS) with a configuration specified by a Whitelist","license":"MIT"}]
+}

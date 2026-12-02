@@ -1,3 +1,5 @@
 {
+  "delaunator": ["5.1.0","npm:delaunator@5.1.0","sha256-hc7GK5GiVBoT2lIPTsemSGEL/89DJffSsz0mcd/UvQQ=",1774259603,["robust-predicates"],{"desc":"An incredibly fast JavaScript library for Delaunay triangulation of 2D points","license":"ISC"}],
+  "delay": ["7.0.0","npm:delay@7.0.0","sha256-6Zuiiyx2C6r65tqLpt5sYD63Lek62hvMOCo2ijjxoC4=",1761928453,["random-int","unlimited-timeout"],{"desc":"Delay a promise a specified amount of time","license":"MIT"}],
   "delayed-stream": ["1.0.0","npm:delayed-stream@1.0.0","sha256-kUE7OC4/g4RzhwzxU7Cj6hP07jok78tJwAsYWxWIQOc=",1430431829,[],{"desc":"Buffers events from a stream until you are ready to handle them.","license":"MIT"}]
 }

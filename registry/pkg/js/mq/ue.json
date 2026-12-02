@@ -1,0 +1,3 @@
+{
+  "mquery": ["6.0.1","npm:mquery@6.0.1","sha256-GbodlA5KSNC5/ItwwMG972y5nf4N2dCZl4GC2OGvyJ0=",1792771987,[],{"desc":"Expressive query building for MongoDB","license":"MIT"}]
+}

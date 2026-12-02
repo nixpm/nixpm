@@ -1,0 +1,4 @@
+{
+  "@jsonjoy.com/codegen": ["17.67.0","npm:@jsonjoy.com/codegen@17.67.0","sha256-IG1BXmg0YxtFNkZUjoIyR2Z3z/KuDzzTh1T5Jy+7rsg=",1770378926,[],{"desc":"No-dependencies, low-level, high-performance JIT code generation package for JavaScript","license":"Apache-2.0"}],
+  "@jsonjoy.com/codegen@1": ["1.0.0","npm:@jsonjoy.com/codegen@1.0.0","sha256-VGdlvpvEwxx2tIkvLro8hBLxnlZtw+x3ZmiEJ1UvujU=",1754064299,[],{"desc":"No-dependencies, low-level, high-performance JIT code generation package for JavaScript","license":"Apache-2.0","pkg":"@jsonjoy.com/codegen"}]
+}

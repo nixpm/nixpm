@@ -1,0 +1,3 @@
+{
+  "add-stream": ["1.0.0","npm:add-stream@1.0.0","sha256-UPohK1Hr3bNe90dpCFJ0RCC1pVjdEfHCH+ymXC65hRo=",1417907571,[],{"desc":"Append the contents of one stream onto another.","license":"MIT"}]
+}

@@ -1,0 +1,10 @@
+{
+  "lower-case": ["3.0.0","npm:lower-case@3.0.0","sha256-bqFuR6AN4AM9xEFOzpbqtOLXDl1XApBVVaR59sVNQZI=",1696037496,[],{"desc":"Transforms the string to lower case","license":"MIT"}],
+  "lower-case-first": ["1.0.2","npm:lower-case-first@1.0.2","sha256-j+tPNnDKI6XgzkMvASt90uyvBuExnbBgnDkhWVS4oRg=",1450224529,[["lower-case@1","lower-case"]],{"desc":"Lower case the first character of a string","license":"MIT"}],
+  "lower-case@1": ["1.1.4","npm:lower-case@1.1.4","sha256-iilrcfbrPMOoU4lttwZDgmMH9DZ4fLuh4jEaAAprY5k=",1487964266,[],{"desc":"Lowercase a string","license":"MIT","pkg":"lower-case"}],
+  "lower-case@2": ["2.0.2","npm:lower-case@2.0.2","sha256-F0d3hEf8Rd5x/k/ArcRB5R9VKDDYVpCmkiV+/OT/Lno=",1606869107,["tslib"],{"desc":"Transforms the string to lower case","license":"MIT","pkg":"lower-case"}],
+  "lowercase-keys": ["4.0.1","npm:lowercase-keys@4.0.1","sha256-ldT577h7AyR+nJLS/9rGym5iBAO0coyKQWc7xcqLrlg=",1770057935,[],{"desc":"Lowercase the keys of an object","license":"MIT"}],
+  "lowercase-keys@1": ["1.0.0","npm:lowercase-keys@1.0.0","sha256-oFbNVrZZHd6Hxive4xNRU2IQKH++aWuuWaE7Xe+fZ/g=",1422086387,[],{"desc":"Lowercase the keys of an object","license":"MIT","pkg":"lowercase-keys"}],
+  "lowercase-keys@2": ["2.0.0","npm:lowercase-keys@2.0.0","sha256-29bhbJUiGrh/vAlQpiY5YhqFHbJaQ7UzCIXJnM8bSFQ=",1556596803,[],{"desc":"Lowercase the keys of an object","license":"MIT","pkg":"lowercase-keys"}],
+  "lowercase-keys@3": ["3.0.0","npm:lowercase-keys@3.0.0","sha256-GX9taXzUGans1zOT8xULI7hqePxh3xDNT9D+yjl84As=",1634551702,[],{"desc":"Lowercase the keys of an object","license":"MIT","pkg":"lowercase-keys"}]
+}

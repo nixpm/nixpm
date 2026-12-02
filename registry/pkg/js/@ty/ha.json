@@ -1,0 +1,4 @@
+{
+  "@types/hast": ["3.0.5","npm:@types/hast@3.0.5","sha256-Vz3L2R93TQGCkx1I9cUNHATJ8gU19K6KTQ7R2TbKcCc=",1783594814,["@types/unist"],{"desc":"TypeScript definitions for hast","license":"MIT"}],
+  "@types/hast@2": ["2.3.10","npm:@types/hast@2.3.10","sha256-Md2W2sBvRZn1xyFbaTErlLB3iDdOmlhMe33RKvpRldc=",1706652385,[["@types/unist@2","@types/unist"]],{"desc":"TypeScript definitions for hast","license":"MIT","pkg":"@types/hast"}]
+}

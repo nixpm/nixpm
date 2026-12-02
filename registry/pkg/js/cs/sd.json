@@ -1,0 +1,4 @@
+{
+  "cssdb": ["8.12.1","npm:cssdb@8.12.1","sha256-eETI/+Ka9BTU/1V+rIuucV6DeAoTCpXBWYnrhYCEus8=",1793000289,[],{"desc":"A list of CSS features and their positions in the process of becoming implemented web standards","license":"MIT-0"}],
+  "cssdb@4": ["4.4.0","npm:cssdb@4.4.0","sha256-UAGBZLOwoXfyCOfSqgMt2CmkDpIygwT6GK/rljn+rOc=",1551999740,[],{"desc":"A comprehensive list of CSS features and their positions in the process of becoming implemented web standards","license":"CC0-1.0","pkg":"cssdb"}]
+}

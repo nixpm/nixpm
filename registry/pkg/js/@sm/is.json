@@ -1,0 +1,4 @@
+{
+  "@smithy/is-array-buffer": ["4.5.2","npm:@smithy/is-array-buffer@4.5.2","sha256-eIcs6Ez9S6C/wFuvs5UOVmx86VN6t7Lvw3ndFBMnpDI=",1786814702,["@smithy/core","tslib"],{"desc":"Provides a function for detecting if an argument is an ArrayBuffer","license":"Apache-2.0"}],
+  "@smithy/is-array-buffer@2": ["2.2.0","npm:@smithy/is-array-buffer@2.2.0","sha256-Cs6sfbxUnzl20wuFzXoss3Rg/nO6hBb0Hf+qI+ZOT/g=",1710457390,["tslib"],{"desc":"Provides a function for detecting if an argument is an ArrayBuffer","license":"Apache-2.0","pkg":"@smithy/is-array-buffer"}]
+}

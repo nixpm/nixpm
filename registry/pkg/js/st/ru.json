@@ -1,0 +1,3 @@
+{
+  "structured-source": ["4.0.0","npm:structured-source@4.0.0","sha256-fFjRKL0O4vVEX9wssycKb0n9q16MlrhJ6nxNMrsNG2M=",1673173961,["boundary"],{"desc":"Provides StructuredSource and functionality for converting range and loc vice versa.","license":"BSD-2-Clause"}]
+}

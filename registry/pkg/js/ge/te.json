@@ -1,0 +1,3 @@
+{
+  "getenv": ["2.0.0","npm:getenv@2.0.0","sha256-iIrHVKeQ4yJ7GqqX445Zc+yzpTr9Ydl1s0G86ecSYsA=",1746565940,[],{"desc":"Get and typecast environment variables.","license":"MIT"}]
+}

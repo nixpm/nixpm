@@ -1,0 +1,3 @@
+{
+  "@svgr/hast-util-to-babel-ast": ["8.0.0","npm:@svgr/hast-util-to-babel-ast@8.0.0","sha256-fQnybo03OxGi9kzrz/CaIwQL/ZScHM2T64Z7gCmOIOI=",1683615796,[["@babel/types@7","@babel/types"],["entities@4","entities"]],{"desc":"Transform HAST to Babel AST (JSX)","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "@html-eslint/template-parser": ["0.66.1","npm:@html-eslint/template-parser@0.66.1","sha256-Qls1SndRcOrPmN4lwD/a8W9t4POIBLXwgzzoaGPobhQ=",1789572237,["@html-eslint/types","es-html-parser"],{"desc":"HTML parser for template literals","license":"MIT"}],
+  "@html-eslint/template-parser@0.64": ["0.64.0","npm:@html-eslint/template-parser@0.64.0","sha256-sTbr2QCMELMRsg8G/UCzZS7dMBgKLWIBgpqXgSC6iJA=",1783673077,[["@html-eslint/types@0.64","@html-eslint/types"],["es-html-parser@0.3","es-html-parser"]],{"desc":"HTML parser for template literals","license":"MIT","pkg":"@html-eslint/template-parser"}],
+  "@html-eslint/template-syntax-parser": ["0.66.1","npm:@html-eslint/template-syntax-parser@0.66.1","sha256-BP0tLZ5H+2BvHnskD7dTgcchoNHuF7xPmJPgFCe2++M=",1789572051,["@html-eslint/types"],{"desc":"Parse template syntax","license":"MIT"}],
+  "@html-eslint/template-syntax-parser@0.64": ["0.64.0","npm:@html-eslint/template-syntax-parser@0.64.0","sha256-eNiUlAn7UzLA7NQFP/qIjSiFKRoqh9DsJl/GKkw/IZ0=",1783673077,[["@html-eslint/types@0.64","@html-eslint/types"]],{"desc":"Parse template syntax","license":"MIT","pkg":"@html-eslint/template-syntax-parser"}]
+}

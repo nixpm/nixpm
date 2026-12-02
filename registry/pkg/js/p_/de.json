@@ -1,0 +1,3 @@
+{
+  "p-defer": ["1.0.0","npm:p-defer@1.0.0","sha256-sUugXyJLK4MUdUh2tuHECkHvM2EjTZnnc9AvRjYSSm4=",1477026871,[],{"desc":"Create a deferred promise","license":"MIT"}]
+}

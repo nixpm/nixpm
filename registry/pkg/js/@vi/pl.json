@@ -1,0 +1,6 @@
+{
+  "@vitejs/plugin-react": ["6.3.0","npm:@vitejs/plugin-react@6.3.0","sha256-bnZHbhG1p5xYIdOLtB8yq75BB1O20G8QquOV7gmkBg8=",1794204751,["@rolldown/pluginutils"],{"desc":"The default Vite plugin for React projects","license":"MIT"}],
+  "@vitejs/plugin-react-swc": ["4.3.3","npm:@vitejs/plugin-react-swc@4.3.3","sha256-UkDlOJPkYFiV1UN24N+130KuwL6SxZYpYxO1eeSpMHI=",1785407103,["@rolldown/pluginutils","@swc/core"],{"desc":"Speed up your Vite dev server with SWC","license":"MIT"}],
+  "@vitejs/plugin-vue": ["6.0.11","npm:@vitejs/plugin-vue@6.0.11","sha256-b/qc6tTthPIgNgHBh8DISHCxw/JFVCVoT7EiiO/UNVw=",1794474135,["@rolldown/pluginutils"],{"desc":"The official plugin for Vue SFC support in Vite.","license":"MIT"}],
+  "@vitejs/plugin-vue@5": ["5.2.4","npm:@vitejs/plugin-vue@5.2.4","sha256-nLo0v1i4icmIZNPLDdGKs7jxq5x6LImbjFlGXf2T4Os=",1746784070,[],{"license":"MIT","pkg":"@vitejs/plugin-vue"}]
+}

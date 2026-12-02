@@ -1,0 +1,3 @@
+{
+  "@ethersproject/keccak256": ["5.8.0","npm:@ethersproject/keccak256@5.8.0","sha256-yW8gZrSmmkpkXm0JLPeke/nnaDD1m/oT3o3YXSrXyGQ=",1740607284,["@ethersproject/bytes","js-sha3"],{"desc":"The keccak256 hash function for ethers.","license":"MIT"}]
+}

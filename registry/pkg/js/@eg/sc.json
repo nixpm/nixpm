@@ -1,0 +1,5 @@
+{
+  "@eggjs/schedule": ["6.1.0","npm:@eggjs/schedule@6.1.0","sha256-LIW6x8A3I2idP2ju+8kQFFIvtFWgv2qEipThGrq/9to=",1791361488,[["@eggjs/utils@5","@eggjs/utils"],["cron-parser@4","cron-parser"],["humanize-ms@2","humanize-ms"],"is-type-of","safe-timers","utility"],{"desc":"schedule plugin for egg, support corn job.","license":"MIT"}],
+  "@eggjs/schedule-decorator": ["4.1.0","npm:@eggjs/schedule-decorator@4.1.0","sha256-lpKfVMlfi4MVhQHx+E7cTtSa6WLpop8PfwJp0TqP3wo=",1791361368,["@eggjs/core-decorator","@eggjs/tegg-common-util","@eggjs/tegg-types"],{"desc":"tegg schedule decorator","license":"MIT"}],
+  "@eggjs/schedule-plugin": ["4.1.0","npm:@eggjs/schedule-plugin@4.1.0","sha256-k9KpWnDzVyLADBOx690Opf72Idr92CKhhnIgjiHI0qU=",1791361474,["@eggjs/core-decorator","@eggjs/lifecycle","@eggjs/metadata","@eggjs/module-common","@eggjs/schedule-decorator","@eggjs/tegg-loader","@eggjs/tegg-runtime",["@eggjs/utils@5","@eggjs/utils"]],{"desc":"schedule decorator plugin for egg"}]
+}

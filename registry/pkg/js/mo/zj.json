@@ -1,0 +1,3 @@
+{
+  "mozjpeg": ["7.1.1","npm:mozjpeg@7.1.1","sha256-6D9bJc8sEhbT7xD7sF6vWkkhXxdtWCBrTw/SofMn8qg=",1634218634,["bin-build","bin-wrapper"],{"bin":{"mozjpeg":"cli.js"},"desc":"mozjpeg wrapper that makes it seamlessly available as a local dependency","license":"MIT"}]
+}

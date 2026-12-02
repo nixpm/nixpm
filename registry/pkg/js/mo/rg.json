@@ -1,0 +1,3 @@
+{
+  "morgan": ["1.12.1","npm:morgan@1.12.1","sha256-F8n0WiL4dgrcTzd9fsd0BjWRBeQKYAMMIlTNbZHw7VY=",1789117062,[["basic-auth@2","basic-auth"],["debug@2","debug"],"depd","on-finished","on-headers"],{"desc":"HTTP request logger middleware for node.js","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@html-eslint/parser": ["0.66.1","npm:@html-eslint/parser@0.66.1","sha256-a27KxC6kknIs4Innm/YFptW+r1/5XjdVksJHgFeQGrM=",1789572303,["@html-eslint/template-syntax-parser","@html-eslint/types","css-tree","es-html-parser"],{"desc":"Parser for @html-eslint/eslint-plugin","license":"MIT"}],
+  "@html-eslint/parser@0.64": ["0.64.0","npm:@html-eslint/parser@0.64.0","sha256-NmEls6/tXn5u7Fi2j6yCBVWeRAAEKGDcYTgONozOxgM=",1783673079,[["@html-eslint/template-syntax-parser@0.64","@html-eslint/template-syntax-parser"],["@html-eslint/types@0.64","@html-eslint/types"],"css-tree",["es-html-parser@0.3","es-html-parser"]],{"desc":"Parser for @html-eslint/eslint-plugin","license":"MIT","pkg":"@html-eslint/parser"}]
+}

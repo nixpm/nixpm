@@ -1,0 +1,4 @@
+{
+  "@eggjs/utils": ["4.4.1","npm:@eggjs/utils@4.4.1","sha256-+AgZhl6FLcDVCkavLnvbj5O8wca+alPFHETP3e/mOYg=",1741186800,[],{"desc":"Utils for all egg projects","license":"MIT"}],
+  "@eggjs/utils@5": ["5.1.0","npm:@eggjs/utils@5.1.0","sha256-DZch8akUS9zCo+IeyhWOYqtTZgeESj7iTTfgr/HvhfI=",1791361132,["@eggjs/typings"],{"desc":"Utils for all egg projects","license":"MIT","pkg":"@eggjs/utils"}]
+}

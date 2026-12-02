@@ -1,0 +1,6 @@
+{
+  "@ant-design/web3-common": ["2.0.0","npm:@ant-design/web3-common@2.0.0","sha256-zkll0vs6p4D1pDAGTVtKd5ms+osU+/ajQNB4negLcwo=",1703819654],
+  "@ant-design/web3-common@1": ["1.23.0","npm:@ant-design/web3-common@1.23.0","sha256-yKRYoL+yEfLG7f3jhXd7Hup5B04ABbnTImmw1SNc7nw=",1766744172,["lodash-es"],{"pkg":"@ant-design/web3-common"}],
+  "@ant-design/web3-icons": ["2.0.0","npm:@ant-design/web3-icons@2.0.0","sha256-RMe6yVhGbEQbgRUONcfaL57Qj4sKnrh4V+IUCYqg6JA=",1703819654,[["@ant-design/icons@5","@ant-design/icons"],"classnames"]],
+  "@ant-design/web3-icons@1": ["1.16.0","npm:@ant-design/web3-icons@1.16.0","sha256-cUl7VmfEsa2IFXQ/YO/bxbGmvGyxDLNbUQFkSqifaF8=",1763637857,[["@ant-design/icons@5","@ant-design/icons"],"@inline-svg-unique-id/react","classnames"],{"pkg":"@ant-design/web3-icons"}]
+}

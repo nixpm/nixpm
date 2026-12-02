@@ -1,0 +1,3 @@
+{
+  "@opencode-ai/plugin": ["1.19.6","npm:@opencode-ai/plugin@1.19.6","sha256-FzhKH/12/LdnPR2VKdPxbVp5ROA0SKJZa3hzRpNbKuM=",1794900157,[["@ai-sdk/provider@3","@ai-sdk/provider"],"@opencode-ai/sdk",["effect@4","effect"],["zod@4","zod"]],{"license":"MIT"}]
+}

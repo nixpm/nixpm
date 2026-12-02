@@ -1,0 +1,4 @@
+{
+  "bundle-name": ["4.1.1","npm:bundle-name@4.1.1","sha256-fJJxpCq7sBQBIbn5gv/AbJwgghfuqAw7KnENWO/HOcI=",1790359701,["run-applescript"],{"desc":"Get bundle name from a bundle identifier (macOS): `com.apple.Safari` → `Safari`","license":"MIT"}],
+  "bundle-require": ["5.1.0","npm:bundle-require@5.1.0","sha256-gffYVosJf335nPEEbhtlAOeGEDa8jmgVS/jBkuusgcE=",1734880394,["load-tsconfig"],{"desc":"bundle and require a file","license":"MIT"}]
+}

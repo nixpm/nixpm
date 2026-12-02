@@ -1,0 +1,3 @@
+{
+  "@solana/assertions": ["8.6.0","npm:@solana/assertions@8.6.0","sha256-bSGpGtxrR8rgKXnIM6IrS1JoPxe3XS7Azy0wciBP37s=",1793217026,["@solana/errors"],{"desc":"Helpers for asserting that a JavaScript environment supports certain features necessary for the operation of the Solana JavaScript SDK","license":"MIT"}]
+}

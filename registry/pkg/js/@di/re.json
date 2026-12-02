@@ -1,0 +1,3 @@
+{
+  "@discordjs/rest": ["2.6.3","npm:@discordjs/rest@2.6.3","sha256-0Vk6N3kwAKdnZWcfjzu+Gqeyh37ZGRCde5XCRrc8BhA=",1784476785,[["@discordjs/collection@2","@discordjs/collection"],"@discordjs/util","@sapphire/async-queue","@sapphire/snowflake","@vladfrangu/async_event_emitter","discord-api-types","magic-bytes.js","tslib",["undici@6","undici"]],{"desc":"The REST API for discord.js","license":"Apache-2.0"}]
+}

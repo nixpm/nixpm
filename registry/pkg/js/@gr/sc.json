@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/schema": ["11.0.10","npm:@graphql-tools/schema@11.0.10","sha256-j/o+yGjHP+qWwMN8f6bklD4cNtriqTnm7WURg0N1SFk=",1795615362,["@graphql-tools/merge","@graphql-tools/utils","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

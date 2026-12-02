@@ -1,0 +1,4 @@
+{
+  "@react-dnd/shallowequal": ["4.0.2","npm:@react-dnd/shallowequal@4.0.2","sha256-HEYylQHx/tX8v/lgwl2T7P8Lj7lYQN9zw3fDUIFSt8A=",1650400265,[],{"desc":"Like lodash isEqualWith but for shallow equal.","license":"MIT"}],
+  "@react-types/shared": ["3.37.0","npm:@react-types/shared@3.37.0","sha256-s9WH9d+tBwWEPDFtcoLq1eQIbfVNp4hqWLUfVHBvutw=",1791421202,[],{"desc":"Spectrum UI components in React","license":"Apache-2.0"}]
+}

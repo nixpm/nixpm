@@ -1,0 +1,5 @@
+{
+  "@angular-devkit/schematics": ["22.3.0","npm:@angular-devkit/schematics@22.3.0","sha256-gKsikZgr68tOxYmW/tGnpnxosJiFUAHhbHTvFrLFmhA=",1795048881,["@angular-devkit/core","jsonc-parser","magic-string","ora","rxjs"],{"desc":"Angular Schematics - Library","license":"MIT"}],
+  "@angular-devkit/schematics-cli": ["22.2.7","npm:@angular-devkit/schematics-cli@22.2.7","sha256-JmGpph4lJIdcoFcnep97uTSUiZJ5q7mtsIkGiQGFsuY=",1794490489,[["@angular-devkit/core@22","@angular-devkit/core"],["@angular-devkit/schematics@22","@angular-devkit/schematics"],["@inquirer/prompts@8","@inquirer/prompts"]],{"bin":{"schematics":"bin/schematics.js"},"desc":"Angular Schematics - CLI","license":"MIT"}],
+  "@angular-devkit/schematics@22": ["22.2.7","npm:@angular-devkit/schematics@22.2.7","sha256-Q0LRblJ0AlWm888xbcu89xmTmz95sOawiQrx8I4Bh1U=",1794490486,[["@angular-devkit/core@22","@angular-devkit/core"],"jsonc-parser",["magic-string@1","magic-string"],["ora@9","ora"],"rxjs"],{"desc":"Angular Schematics - Library","license":"MIT","pkg":"@angular-devkit/schematics"}]
+}

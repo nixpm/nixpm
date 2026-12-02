@@ -1,0 +1,4 @@
+{
+  "fflate": ["0.8.3","npm:fflate@0.8.3","sha256-VLa/ctMgDE2kWyFqCsIh7VUJlDYxNxh1GYbQl/LEQ+o=",1778890443,[],{"desc":"High performance (de)compression in an 8kB package","license":"MIT"}],
+  "fflate@0.4": ["0.4.9","npm:fflate@0.4.9","sha256-OxnhR2Nbg7TeBOvlNkKmV8gCPfVt8Elg54Tf1uu3ZsQ=",1784564426,[],{"desc":"High performance (de)compression in an 8kB package","license":"MIT","pkg":"fflate"}]
+}

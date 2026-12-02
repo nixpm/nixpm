@@ -1,3 +1,4 @@
 {
+  "abstract-leveldown": ["0.12.4","npm:abstract-leveldown@0.12.4","sha256-JsOtRd0ikpWYQsyZUqyVIropQ/4EenUFiFekBdeB21w=",1408502289,[["xtend@3","xtend"]],{"desc":"An abstract prototype matching the LevelDOWN API","license":"MIT"}],
   "abstract-logging": ["2.0.1","npm:abstract-logging@2.0.1","sha256-k+YmHt7r1uH5tkflll3yv8gzLFrig2kHyBCF3UQvQGE=",1602936948,[],{"desc":"A noop logger that conforms to the Log4j interface for modules to stub out internal logging","license":"MIT"}]
 }

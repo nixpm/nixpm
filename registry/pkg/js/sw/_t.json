@@ -1,0 +1,3 @@
+{
+  "sw-toolbox": ["3.6.0","npm:sw-toolbox@3.6.0","sha256-oPW3kiZnZUgL/AxCkLWTZ28eUuZ4uweP43XZHF1V+UA=",1487877968,[["path-to-regexp@1","path-to-regexp"],"serviceworker-cache-polyfill"],{"desc":"Service Worker Toolbox provides some simple helpers for use in creating your own service workers.","license":"Apache-2.0"}]
+}

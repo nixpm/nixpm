@@ -1,0 +1,3 @@
+{
+  "@changesets/write": ["1.0.1","npm:@changesets/write@1.0.1","sha256-6E1t9khupfW486lLfMWZtFDPcZ/69RLhKq1INCbDDlc=",1787118402,["@changesets/format","@changesets/types","human-id"],{"desc":"Writes a changeset to a file","license":"MIT"}]
+}

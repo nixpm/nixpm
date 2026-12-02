@@ -1,0 +1,6 @@
+{
+  "yallist": ["5.0.0","npm:yallist@5.0.0","sha256-S0095pyfOWxqT+3vQkIMc1z5f83TkmIb0FS1a3gAyuY=",1712690504,[],{"desc":"Yet Another Linked List","license":"BlueOak-1.0.0"}],
+  "yallist@2": ["2.1.2","npm:yallist@2.1.2","sha256-7pzwTcb5HYwHijzGwnD9XQWGoho5fzCwhlfFpEI/yfk=",1489443365,[],{"desc":"Yet Another Linked List","license":"ISC","pkg":"yallist"}],
+  "yallist@3": ["3.1.1","npm:yallist@3.1.1","sha256-7nmo2FncYulLdSGcz4BC/y0lbFEfMHmyOSCCUTbbBXc=",1569874038,[],{"desc":"Yet Another Linked List","license":"ISC","pkg":"yallist"}],
+  "yallist@4": ["4.0.0","npm:yallist@4.0.0","sha256-JQNNkqswg1ZH4o8PQS2R8WsZWJtv/5R3vRgc4d1vDR0=",1569874088,[],{"desc":"Yet Another Linked List","license":"ISC","pkg":"yallist"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@ljharb/now": ["1.0.1","npm:@ljharb/now@1.0.1","sha256-KZqqc6277MOTNmXQD/YyCu8vbYskuGBKLxNrG+76H24=",1780978104,["call-bind-apply-helpers","call-bound","get-intrinsic"],{"desc":"The current time in milliseconds, from the most precise monotonic clock available (`performance.now` → `process.hrtime` → `Date.now` → `new Date().getTime()`), ","license":"MIT"}]
+}

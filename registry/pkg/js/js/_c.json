@@ -1,0 +1,4 @@
+{
+  "js-cleanup": ["1.2.0","npm:js-cleanup@1.2.0","sha256-7FInmDokYyksFFEq0QV5s+UQd/W8FKR6ml5JkPv44Oo=",1600821103,[["magic-string@0.25","magic-string"],"perf-regexes","skip-regex"],{"desc":"Smart comment and whitespace cleaner for JavaScript-like files.","license":"MIT"}],
+  "js-cookie": ["3.0.8","npm:js-cookie@3.0.8","sha256-ZzvbHQpacXqv/snroFKnmYgKVpExLFczIdzKkRZE910=",1780051899,[],{"desc":"A simple, lightweight JavaScript API for handling cookies","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "prosemirror-changeset": ["2.4.6","npm:prosemirror-changeset@2.4.6","sha256-/NS7MOCEYd4aRZSGaKpt/ohuSq9PXM3l7LtRpSx7fbk=",1793647383,["prosemirror-transform"],{"desc":"Distills a series of editing steps into deleted and added ranges","license":"MIT"}],
+  "prosemirror-model": ["1.25.13","npm:prosemirror-model@1.25.13","sha256-ok1/bKkH7beXRjXFtFdKKSE163rF+srDPuw1/Ji/e84=",1794129436,["orderedmap"],{"desc":"ProseMirror's document model","license":"MIT"}],
+  "prosemirror-transform": ["1.12.7","npm:prosemirror-transform@1.12.7","sha256-PHlznYZUp+4mI3kAw9PmbgQZOGG/R7ylRLJr13lup9s=",1795092360,["prosemirror-model"],{"desc":"ProseMirror document transformations","license":"MIT"}]
+}

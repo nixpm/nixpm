@@ -1,0 +1,3 @@
+{
+  "tape": ["2.3.0","npm:tape@2.3.0","sha256-S9rjQzCglsQ2Sk3dXhJBXO/Y67AiOxGgS8viwZqxew4=",1385112841,[["deep-equal@0.1","deep-equal"],["defined@0.0","defined"],"inherits","jsonify","resumer",["split@0.2","split"],["stream-combiner@0.0","stream-combiner"],"through"],{"bin":{"tape":"bin/tape"},"desc":"tap-producing test harness for node and browsers","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@semantic-release/error": ["4.0.0","npm:@semantic-release/error@4.0.0","sha256-9sbSiUTUS0MMBtZ6+QO819hTxF9es03HmH24BDSpcDY=",1686171815,[],{"desc":"errors with more than just a message","license":"MIT"}]
+}

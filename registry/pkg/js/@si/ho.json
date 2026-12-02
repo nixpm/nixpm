@@ -1,0 +1,3 @@
+{
+  "@simple-libs/hosted-git-info": ["2.0.0","npm:@simple-libs/hosted-git-info@2.0.0","sha256-BP+2XsJDRLjB07sxf4UyHYjcS4DwobpJWvXJd8ZduBc=",1782386612,[],{"desc":"A small library to parse hosted git info.","license":"MIT"}]
+}

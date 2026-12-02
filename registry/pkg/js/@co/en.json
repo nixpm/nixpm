@@ -1,0 +1,3 @@
+{
+  "@commitlint/ensure": ["21.2.4","npm:@commitlint/ensure@21.2.4","sha256-tzBHKv/O4lulp5TDrdJl9bH5KNv61oVa0CZ+ksS0kFk=",1792327893,["@commitlint/types","es-toolkit"],{"desc":"Lint your commit messages","license":"MIT"}]
+}

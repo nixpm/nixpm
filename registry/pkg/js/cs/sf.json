@@ -1,0 +1,4 @@
+{
+  "cssfilter": ["0.0.10","npm:cssfilter@0.0.10","sha256-CKEig9CVxfEvYQF2GW4TKdRBIxcAY83l5NDIHeBWapQ=",1485917478,[],{"desc":"Sanitize untrusted CSS with a configuration specified by a Whitelist. 根据白名单过滤CSS","license":"MIT"}],
+  "cssfontparser": ["1.2.1","npm:cssfontparser@1.2.1","sha256-Ep1TO3nqql8XpAEJrruHEypo/s6umvJWriY2JTB+Jz8=",1431124319,[],{"desc":"parse shorthand css font strings\"","license":"MIT"}]
+}

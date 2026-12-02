@@ -1,0 +1,4 @@
+{
+  "@storybook/icons": ["2.2.0","npm:@storybook/icons@2.2.0","sha256-d0CRNDhnwJc5bC+PPqcqEhdRYzOvr7HEOd5/02gTkNw=",1791975144,[],{"desc":"Icon library from the Storybook team","license":"MIT"}],
+  "@storybook/icons@1": ["1.6.0","npm:@storybook/icons@1.6.0","sha256-svBrUDw7OuVUhmDvAWMuby1RinJOEYSbxhOSx0ov+o0=",1758046863,[],{"desc":"Icon library from the Storybook team","license":"MIT","pkg":"@storybook/icons"}]
+}

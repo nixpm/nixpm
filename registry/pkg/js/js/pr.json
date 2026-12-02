@@ -1,0 +1,4 @@
+{
+  "jsprim": ["2.0.2","npm:jsprim@2.0.2","sha256-3pIcILwN2IlHRfrZxsfLN6OU1pIkVyiyf+RO9yIQy6g=",1637110056,["assert-plus",["extsprintf@1","extsprintf"],"json-schema",["verror@1","verror"]],{"desc":"utilities for primitive JavaScript types","license":"MIT"}],
+  "jsprim@1": ["1.4.2","npm:jsprim@1.4.2","sha256-MUkhDXSwDuL/u/rM9Uo58jfABQ7TIOVfrFFnjKPmmWE=",1638199465,["assert-plus",["extsprintf@1","extsprintf"],"json-schema",["verror@1","verror"]],{"desc":"utilities for primitive JavaScript types","license":"MIT","pkg":"jsprim"}]
+}

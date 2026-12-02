@@ -1,0 +1,3 @@
+{
+  "@types/markdown-it": ["14.2.0","npm:@types/markdown-it@14.2.0","sha256-tFnqNrLivEIk8JhnDUAP/qpF8Y1XkD7cULYx3IqLhVQ=",1787010017,["@types/linkify-it","@types/mdurl"],{"desc":"TypeScript definitions for markdown-it","license":"MIT"}]
+}

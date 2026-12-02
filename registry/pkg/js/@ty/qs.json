@@ -1,0 +1,3 @@
+{
+  "@types/qs": ["6.15.1","npm:@types/qs@6.15.1","sha256-xCgngVgv2zEyZVaI/yzZTwoKtABne6X6+T4qdiU5IBQ=",1778111161,[],{"desc":"TypeScript definitions for qs","license":"MIT"}]
+}

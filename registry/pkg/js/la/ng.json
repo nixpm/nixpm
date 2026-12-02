@@ -1,0 +1,6 @@
+{
+  "langium": ["3.0.0","npm:langium@3.0.0","sha256-gyE3VW5CJuBE/ioxth+XowXsTPAPqajhzyFi3oOP160=",1709210724,["chevrotain","chevrotain-allstar","vscode-languageserver","vscode-languageserver-textdocument",["vscode-uri@3","vscode-uri"]],{"desc":"A language engineering tool for the Language Server Protocol","license":"MIT"}],
+  "language-subtag-registry": ["0.3.23","npm:language-subtag-registry@0.3.23","sha256-SYO3HsE1fDtMqvkwQzjor4E5/6/cAbsreDhTVEJnGbk=",1716278959,[],{"desc":"Full BCP 47 language subtag data from the official IANA repository, in JSON format with multiple indices.","license":"CC0-1.0"}],
+  "language-tags": ["2.1.0","npm:language-tags@2.1.0","sha256-JC9koV4Xz6MlmNZYYgQl6RxIobTKAHyUE7POO2EZO2s=",1747144294,["language-subtag-registry"],{"desc":"Work with IANA language tags.","license":"MIT"}],
+  "language-tags@1": ["1.0.9","npm:language-tags@1.0.9","sha256-s4MpCTY/BSDmLkEjcarJg9MTeNYQv1MsjPwkAw9R7+o=",1692203009,["language-subtag-registry"],{"desc":"Work with IANA language tags.","license":"MIT","pkg":"language-tags"}]
+}

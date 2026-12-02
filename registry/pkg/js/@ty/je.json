@@ -1,0 +1,3 @@
+{
+  "@types/jest": ["30.0.0","npm:@types/jest@30.0.0","sha256-XV5LvsS1UaushPV2LxTG/3Ek2peSpVEXKYNP7txxYxQ=",1750059350,["expect","pretty-format"],{"desc":"TypeScript definitions for jest","license":"MIT"}]
+}

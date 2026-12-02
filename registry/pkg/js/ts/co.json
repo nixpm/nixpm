@@ -1,0 +1,6 @@
+{
+  "tsconfck": ["3.1.6","npm:tsconfck@3.1.6","sha256-0Vg771ot8ZRnQ8CLrflu0jNw//MTe7WFvEDFBsgAEY0=",1747764016,[],{"bin":{"tsconfck":"bin/tsconfck.js"},"desc":"A utility to work with tsconfig.json without typescript","license":"MIT"}],
+  "tsconfig": ["7.0.0","npm:tsconfig@7.0.0","sha256-3XZ78DI6R3DCxeRVu2hRWuPOE+XrjMIYOSfkzxX437E=",1503963602,["@types/strip-bom","@types/strip-json-comments",["strip-bom@3","strip-bom"],["strip-json-comments@2","strip-json-comments"]],{"desc":"Resole and parse `tsconfig.json`, replicating to TypeScript's behaviour","license":"MIT"}],
+  "tsconfig-paths": ["4.2.0","npm:tsconfig-paths@4.2.0","sha256-NheU9C9cGwjZREAwSnajIXX+JW08wkHflRSrfOUwS7o=",1680122830,["json5","minimist",["strip-bom@3","strip-bom"]],{"desc":"Load node modules according to tsconfig paths, in run-time or via API.","license":"MIT"}],
+  "tsconfig-paths-webpack-plugin": ["4.2.0","npm:tsconfig-paths-webpack-plugin@4.2.0","sha256-jPIrXyramQXiwZo6lN17P2FjAmeDLBNUVoS5dCntU5Q=",1731654542,[["chalk@4","chalk"],"enhanced-resolve","tapable","tsconfig-paths"],{"desc":"Load modules according to tsconfig paths in webpack.","license":"MIT"}]
+}

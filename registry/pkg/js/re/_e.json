@@ -1,0 +1,3 @@
+{
+  "re-emitter": ["1.1.3","npm:re-emitter@1.1.3","sha256-fwvE4wyCwmT/2Isips5meGpll+N2lii4lia2sIS+SDo=",1457664351,[],{"desc":"Re emit events from another emitter","license":"MIT"}]
+}

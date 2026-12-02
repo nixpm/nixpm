@@ -1,0 +1,5 @@
+{
+  "tsc": ["2.0.4","npm:tsc@2.0.4","sha256-bKoUXtBJBDAvwIaKiSEpQrRjXpWsrJYCN4dIMnluM4k=",1642283054,[],{"bin":{"tsc":"bin/tsc"},"desc":"A deprecated release of the TypeScript compiler","license":"MIT"}],
+  "tsc-alias": ["1.9.12","npm:tsc-alias@1.9.12","sha256-XmVwjU3/l1Tx7JRpmxyVD/Ag1MU/tcjSSQsiOhBOeZc=",1795774119,[["chokidar@3","chokidar"],["commander@9","commander"],"get-tsconfig",["globby@11","globby"],"mylas","normalize-path","plimit-lit"],{"bin":{"tsc-alias":"dist/bin/index.js"},"desc":"Replace alias paths with relative paths after typescript compilation.","license":"MIT"}],
+  "tsc-watch": ["7.2.1","npm:tsc-watch@7.2.1","sha256-x0dlpvEnOtSpkm2P2nUGrO/LvqQKxlVEt97M9i0WbKA=",1782667151,["cross-spawn","node-cleanup","ps-tree",["string-argv@0.3","string-argv"]],{"bin":{"tsc-watch":"dist/lib/tsc-watch.js"},"desc":"The TypeScript compiler with onSuccess command","license":"MIT"}]
+}

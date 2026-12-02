@@ -1,0 +1,3 @@
+{
+  "@solana/errors": ["8.6.0","npm:@solana/errors@8.6.0","sha256-/J39iAW4JA7nd7mY3UxeipPv+0XMneiRxIe/PhZPiHE=",1793216874,[["chalk@5","chalk"],["commander@15","commander"]],{"bin":{"errors":"bin/cli.mjs"},"desc":"Throw, identify, and decode Solana JavaScript errors","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@warp-drive/json-api": ["5.9.1","npm:@warp-drive/json-api@5.9.1","sha256-CfSrHKR06FnRDnJJoJf75zFhrmz5OROvK1TwxkRb8Ug=",1788592886,["@embroider/macros","fuse.js","json-to-ast"],{"desc":"A {json:api} Cache Implementation for WarpDrive","license":"MIT"}]
+}

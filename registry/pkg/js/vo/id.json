@@ -1,0 +1,4 @@
+{
+  "void-elements": ["3.1.0","npm:void-elements@3.1.0","sha256-3ih4u7+f5s65DUCWMRouyPPo8ZXE5WPaFG9LYGZsSlk=",1484844537,[],{"desc":"Array of \"void elements\" defined by the HTML specification.","license":"MIT"}],
+  "void-elements@2": ["2.0.1","npm:void-elements@2.0.1","sha256-hkYhD64P22nFmg3CSf4M9AnmOII0gdYjPAWRiiMFs2c=",1422416810,[],{"desc":"Array of \"void elements\" defined by the HTML specification.","license":"MIT","pkg":"void-elements"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@react-native/js-polyfills": ["0.88.1","npm:@react-native/js-polyfills@0.88.1","sha256-kVj5rkTOZ8Th5zve8iSJ6b+DIJwVQIoyhDuqKTM9QV4=",1793103277,[],{"desc":"Polyfills for React Native.","license":"MIT"}],
+  "@redis/json": ["6.4.0","npm:@redis/json@6.4.0","sha256-gZsqCcBEp3VzbmrLcVsWf8S9W6cAiW+iiQ6qkC3DWZs=",1795439859,[],{"license":"MIT"}]
+}

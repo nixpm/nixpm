@@ -1,0 +1,6 @@
+{
+  "parallel-transform": ["1.2.0","npm:parallel-transform@1.2.0","sha256-3/uzgpI6BNJhZ/4+67ZzRRn++W2S/Kfy5cfBWFgVZxQ=",1567674646,["cyclist","inherits",["readable-stream@2","readable-stream"]],{"desc":"Transform stream that allows you to run your transforms in parallel without changing the order","license":"MIT"}],
+  "param-case": ["4.0.0","npm:param-case@4.0.0","sha256-VlxoGElVfwLPj7i4ch1MCz9WOKaiWDOrGXg4aLx2fz4=",1696037530,["no-case"],{"desc":"Transform into a lower cased string with dashes between words","license":"MIT"}],
+  "param-case@2": ["2.1.1","npm:param-case@2.1.1","sha256-z7jfPQhFI6VuogmiKwprMNKzzlMR6W5Zzgyg6YU9kys=",1489799046,[["no-case@2","no-case"]],{"desc":"Param case a string","license":"MIT","pkg":"param-case"}],
+  "param-case@3": ["3.0.4","npm:param-case@3.0.4","sha256-SARFpWxjYZ9+D9PHwfPUE0DHNt7a6pJBcprHimgcEuI=",1606869119,[["dot-case@3","dot-case"],"tslib"],{"desc":"Transform into a lower cased string with dashes between words","license":"MIT","pkg":"param-case"}]
+}

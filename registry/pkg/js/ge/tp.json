@@ -1,0 +1,3 @@
+{
+  "getpass": ["0.1.7","npm:getpass@0.1.7","sha256-6tZsrTjEb8BSDJYPBNXBcphG0vs5xIbuOMLGSrTIvHE=",1493163658,["assert-plus"],{"desc":"getpass for node.js","license":"MIT"}]
+}

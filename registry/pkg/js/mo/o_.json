@@ -1,0 +1,3 @@
+{
+  "moo-color": ["1.0.3","npm:moo-color@1.0.3","sha256-980Tn7t6fwsThRFvPj8CFD3AdZOkDzbNxMDUGB6YIu8=",1648999297,[["color-name@1","color-name"]],{"desc":"A javascript class that provides convenience for color parsing and manipulating.","license":"MIT"}]
+}

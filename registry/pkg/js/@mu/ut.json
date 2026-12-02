@@ -1,0 +1,3 @@
+{
+  "@mui/utils": ["9.6.0","npm:@mui/utils@9.6.0","sha256-jJI6+w3kr0yhxut0j3qExwNcm0HtWiUSrfFHO28zK/Y=",1795423908,["@babel/runtime","@mui/types","@types/prop-types","clsx","prop-types","react-is"],{"desc":"Utility functions for React components.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@smithy/config-resolver": ["4.7.2","npm:@smithy/config-resolver@4.7.2","sha256-7gPcITv0AzAASJ8Qd8aH35p6IpNNrLNZsDqX/UTf+Z0=",1786814696,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/core": ["3.41.1","npm:@smithy/core@3.41.1","sha256-m0t8KNgp+O0fk75Zk3GT8mi5eDPDETosU64nR/ZWDhk=",1795453517,["@smithy/types","tslib"],{"license":"Apache-2.0"}]
+}

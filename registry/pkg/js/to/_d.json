@@ -1,0 +1,3 @@
+{
+  "to-double-quotes": ["2.0.0","npm:to-double-quotes@2.0.0","sha256-Uno9c898973fFI0MQtaZ2fMMroaDV4TB82CVsqxfqtk=",1444294626,[],{"desc":"Convert matching single-quotes to double-quotes: I 'love' unicorns => I \"love\" unicorns","license":"MIT"}]
+}

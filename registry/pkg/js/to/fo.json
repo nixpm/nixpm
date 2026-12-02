@@ -1,0 +1,3 @@
+{
+  "toformat": ["2.0.0","npm:toformat@2.0.0","sha256-FqJGUGx+FsQG+jsgfv7WcSjj8C7AEfQF19ci6qeuXKo=",1508190310,[],{"desc":"Adds a `toFormat` instance method to decimal.js or big.js","license":"MIT"}]
+}

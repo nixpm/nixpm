@@ -1,0 +1,4 @@
+{
+  "@types/use-sync-external-store": ["1.7.0","npm:@types/use-sync-external-store@1.7.0","sha256-D1vHqAWgMlkOoMp+ye2v1sYKjbEjH8LxH6k1cw2DWUE=",1788977175,[],{"desc":"TypeScript definitions for use-sync-external-store","license":"MIT"}],
+  "@types/use-sync-external-store@0.0": ["0.0.6","npm:@types/use-sync-external-store@0.0.6","sha256-2MSxgbaBL4cNcWBodMmpvlWD6PK6KMizfIX6HaMDjDE=",1699382068,[],{"desc":"TypeScript definitions for use-sync-external-store","license":"MIT","pkg":"@types/use-sync-external-store"}]
+}

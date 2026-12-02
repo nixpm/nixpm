@@ -1,0 +1,4 @@
+{
+  "aproba": ["2.1.0","npm:aproba@2.1.0","sha256-TRQkfsaauwy5B3rSlRlQXqKHH3q97OnGBrw+azZbHfo=",1752340470,[],{"desc":"A ridiculously light-weight argument validator (now browser friendly)","license":"ISC"}],
+  "aproba@1": ["1.2.0","npm:aproba@1.2.0","sha256-yavduqRGG69o/vLLmOHzevlIpRWABMUpRvAxvYPbvqg=",1505861292,[],{"desc":"A ridiculously light-weight argument validator (now browser friendly)","license":"ISC","pkg":"aproba"}]
+}

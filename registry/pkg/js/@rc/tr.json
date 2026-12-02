@@ -1,0 +1,5 @@
+{
+  "@rc-component/tree": ["1.5.3","npm:@rc-component/tree@1.5.3","sha256-tK2/IpUXWskWE5qUU0evTQMlfqkt7uXO6SRkter7tNM=",1789027805,["@rc-component/motion","@rc-component/util","@rc-component/virtual-list","clsx"],{"desc":"🌲 Tree view component for React","license":"MIT"}],
+  "@rc-component/tree-select": ["1.19.0","npm:@rc-component/tree-select@1.19.0","sha256-kMETwB71l8uWcAtD87FSYJzQU+ccHTtNCQcjO+0N7K4=",1791884234,["@rc-component/select","@rc-component/tree","@rc-component/util","clsx"],{"desc":"tree-select ui component for react","license":"MIT"}],
+  "@rc-component/trigger": ["3.10.1","npm:@rc-component/trigger@3.10.1","sha256-GouGP5yBERpfbkKJrJmo05FZzBCctQI44xTjWlglO3A=",1784261245,["@rc-component/motion","@rc-component/portal","@rc-component/resize-observer","@rc-component/util","clsx"],{"desc":"Popup trigger and alignment primitive for React.","license":"MIT"}]
+}

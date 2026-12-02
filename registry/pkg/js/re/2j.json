@@ -1,0 +1,3 @@
+{
+  "re2js": ["2.10.0","npm:re2js@2.10.0","sha256-g+Zb+YPfT9birJmxS+nT+bAx3c+HdW0Jq4y95ex2QMk=",1794310935,[],{"desc":"RE2JS is the JavaScript port of RE2, a regular expression engine that provides linear time matching","license":"MIT"}]
+}

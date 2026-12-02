@@ -1,0 +1,4 @@
+{
+  "@rc-component/input": ["1.4.2","npm:@rc-component/input@1.4.2","sha256-7XrR9vvxfqm+p3nvb9NAUjJpdtDAPdCUYyDzWYgwb14=",1795431232,["@rc-component/resize-observer","@rc-component/util","clsx"],{"desc":"React input component","license":"MIT"}],
+  "@rc-component/input-number": ["1.8.0","npm:@rc-component/input-number@1.8.0","sha256-yszxPx1jTVH/IjI+hpMJ/cPZPK3ximykeyc3ylQcBv4=",1791881482,["@rc-component/mini-decimal","@rc-component/util","clsx"],{"desc":"React input-number component","license":"MIT"}]
+}

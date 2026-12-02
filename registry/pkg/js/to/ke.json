@@ -1,0 +1,4 @@
+{
+  "token-stream": ["1.0.0","npm:token-stream@1.0.0","sha256-gWponAOr2QX7k9saJ70oVIpilWsD94w3brBsjSqnKhA=",1464759272,[],{"desc":"Take an array of token and produce a more useful API to give to a parser","license":"MIT"}],
+  "token-types": ["6.2.0","npm:token-types@6.2.0","sha256-7btrgwKhatvrK/4pDmmpfzvcz/1XRm3tIf1GFoZeZFk=",1793612478,["@borewit/text-codec","@tokenizer/token","ieee754"],{"desc":"Common token types for decoding and encoding numeric and string values","license":"MIT"}]
+}

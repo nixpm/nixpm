@@ -1,0 +1,5 @@
+{
+  "isbinaryfile": ["6.0.0","npm:isbinaryfile@6.0.0","sha256-4j0qXEbCS7xcIzhNR1NDruQdXjfutxF+yzG3Yv28auA=",1764969021,[],{"desc":"Detects if a file is binary in Node.js. Similar to Perl's -B.","license":"MIT"}],
+  "isbinaryfile@4": ["4.0.10","npm:isbinaryfile@4.0.10","sha256-eJ4ETrDVkvXJtDSsymhaJkle0JcGId1uqy/4yy/CFaM=",1648221192,[],{"desc":"Detects if a file is binary in Node.js. Similar to Perl's -B.","license":"MIT","pkg":"isbinaryfile"}],
+  "isbinaryfile@5": ["5.0.7","npm:isbinaryfile@5.0.7","sha256-HKI2gT30kNzJ0/0xcld0e/Y3lD1QecixxYDTJwHxX3A=",1762894813,[],{"desc":"Detects if a file is binary in Node.js. Similar to Perl's -B.","license":"MIT","pkg":"isbinaryfile"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@csstools/custom-function-parser": ["2.0.0","npm:@csstools/custom-function-parser@2.0.0","sha256-U46J41aYiJ/q2fwHYT7hS4XDENCmLVSazHLnzCbrNiQ=",1794919763,[],{"desc":"Parse CSS custom function definitions and calls.","license":"MIT"}]
+}

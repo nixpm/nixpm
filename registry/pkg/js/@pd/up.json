@@ -1,0 +1,3 @@
+{
+  "@pdf-lib/upng": ["1.0.1","npm:@pdf-lib/upng@1.0.1","sha256-L9bw40CfgeoPEocNqWS3QC2LyRihRHochpmQPBZ68RA=",1582160256,[["pako@1","pako"]],{"desc":"Small, fast and advanced PNG / APNG encoder and decoder","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "clickable-path": ["0.1.1","npm:clickable-path@0.1.1","sha256-h4jdepOl9tHBl7ZA79HbBGplTXt/5ho0u4Q4ci/ezJw=",1788461730,[],{"desc":"Make file paths printed by CLIs ctrl/cmd-clickable, using OSC 8 hyperlinks","license":"MIT"}]
+}

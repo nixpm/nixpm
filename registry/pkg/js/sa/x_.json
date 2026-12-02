@@ -1,0 +1,4 @@
+{
+  "sax": ["1.6.1","npm:sax@1.6.1","sha256-slF5KCCLSucWmCIvkI8YZeYgSQZCiPLGgv+5yY/hj8Q=",1784919024,[],{"desc":"An evented streaming XML parser in JavaScript","license":"BlueOak-1.0.0"}],
+  "sax@1": ["1.2.1","npm:sax@1.2.1","sha256-9E6pCp/0UOVo4IyW/KP/t6nGkyKZprPN5nUK0q/ZUg4=",1458360406,[],{"desc":"An evented streaming XML parser in JavaScript","license":"ISC","pkg":"sax"}]
+}

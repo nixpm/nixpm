@@ -1,0 +1,5 @@
+{
+  "header-case": ["1.0.1","npm:header-case@1.0.1","sha256-Q0MakQgjTqt54ij4zcCpwS9w26DRjQDhhV+Zbsq9CNs=",1489797269,[["no-case@2","no-case"],["upper-case@1","upper-case"]],{"desc":"Header case a string","license":"MIT"}],
+  "header-case@2": ["2.0.4","npm:header-case@2.0.4","sha256-or8BuuV769ey1TtgAUuwWBBlp+5BAtoCQKK1rliux0A=",1606869124,["capital-case","tslib"],{"desc":"Transform into a dash separated string of capitalized words","license":"MIT","pkg":"header-case"}],
+  "headers-polyfill": ["5.0.1","npm:headers-polyfill@5.0.1","sha256-TCYtmfS06NnMNKwMUV+wYhOkF6kDepbw+xR0Sf+crS4=",1772703866,["@types/set-cookie-parser","set-cookie-parser"],{"desc":"A native \"Headers\" class polyfill.","license":"MIT"}]
+}

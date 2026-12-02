@@ -1,0 +1,3 @@
+{
+  "d3-interpolate": ["3.0.2","npm:d3-interpolate@3.0.2","sha256-0Wc3dzm8FM1BZN47gBZQl6Qt2ZnXfJZR9ldto3S93Lo=",1793683614,["d3-color"],{"desc":"Interpolate numbers, colors, strings, arrays, objects, whatever!","license":"ISC"}]
+}

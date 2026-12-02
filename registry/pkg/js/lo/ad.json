@@ -1,0 +1,16 @@
+{
+  "load-esm": ["1.0.3","npm:load-esm@1.0.3","sha256-KL4LvytSHrisF4Qh4qTUQiYyIUxVsBz4206D5ki0Yw4=",1756037373,[],{"desc":"Utility to dynamically load ESM modules in TypeScript CommonJS projects","license":"MIT"}],
+  "load-grunt-tasks": ["5.1.0","npm:load-grunt-tasks@5.1.0","sha256-l961oILUwUdMNI9nJdeVAYZ8cVvHaXjKc4/Gmj9bqAc=",1564586608,[["arrify@2","arrify"],["multimatch@4","multimatch"],"pkg-up","resolve-pkg"],{"desc":"Load multiple grunt tasks using globbing patterns","license":"MIT"}],
+  "load-json-file": ["7.0.1","npm:load-json-file@7.0.1","sha256-AhHe1BRVCBKsdY+bLVvfCtD4nY6e6ElKDqKKnN/cXVk=",1631508465,[],{"desc":"Read and parse a JSON file","license":"MIT"}],
+  "load-json-file@1": ["1.1.0","npm:load-json-file@1.1.0","sha256-vMiWw5rXeH73bI/gFY9uamsUAhiV75Jdfgai2R6H28Y=",1447529426,["graceful-fs",["parse-json@2","parse-json"],["pify@2","pify"],"pinkie-promise",["strip-bom@2","strip-bom"]],{"desc":"Read and parse a JSON file","license":"MIT","pkg":"load-json-file"}],
+  "load-json-file@2": ["2.0.0","npm:load-json-file@2.0.0","sha256-uHNecSR9uz1W8VeCNLVH+dIXJl2X+FPTClvFh08KXMw=",1462036669,["graceful-fs",["parse-json@2","parse-json"],["pify@2","pify"],["strip-bom@3","strip-bom"]],{"desc":"Read and parse a JSON file","license":"MIT","pkg":"load-json-file"}],
+  "load-json-file@4": ["4.0.0","npm:load-json-file@4.0.0","sha256-wYoKY4H6K5Vrw3tbU0e3txapGHbVAaVdEbAlbiZl5Rw=",1509782229,["graceful-fs",["parse-json@4","parse-json"],["pify@3","pify"],["strip-bom@3","strip-bom"]],{"desc":"Read and parse a JSON file","license":"MIT","pkg":"load-json-file"}],
+  "load-json-file@6": ["6.2.0","npm:load-json-file@6.2.0","sha256-Qc57WhedcawRE2AGGdbqzXaJSLS0rmesONH7MudhFzo=",1562833809,["graceful-fs",["parse-json@5","parse-json"],["strip-bom@4","strip-bom"],["type-fest@0.6","type-fest"]],{"desc":"Read and parse a JSON file","license":"MIT","pkg":"load-json-file"}],
+  "load-plugin": ["6.0.4","npm:load-plugin@6.0.4","sha256-18Veum4FQLgNgO0rGb0sIYcEk5BirT/ANNVaUmK6rCE=",1795774371,["@npmcli/config","import-meta-resolve"],{"desc":"Load a submodule, plugin, or file","license":"MIT"}],
+  "load-tsconfig": ["0.2.5","npm:load-tsconfig@0.2.5","sha256-eSVqhCNyIukYW92glbyOWQ/i96+kAPfiFF2pDdGgC5U=",1679228260,[],{"desc":"Load tsconfig.json","license":"MIT"}],
+  "loader-runner": ["4.3.2","npm:loader-runner@4.3.2","sha256-7lePA2U+XBe4/WdLtHdJ+RU5Qa5CzMy9H67w1iE+uvw=",1777040278,[],{"desc":"Runs (webpack) loaders","license":"MIT"}],
+  "loader-utils": ["3.3.1","npm:loader-utils@3.3.1","sha256-I0dj1rsN92+ht4YjHx3CwmdmpgC7PH9Rw2eIyFX6Tfc=",1717600443,[],{"desc":"utils for webpack loaders","license":"MIT"}],
+  "loader-utils@1": ["1.4.2","npm:loader-utils@1.4.2","sha256-0n/Vg2EyHsJUo80PuNrl/UA/x6dJCn5oHaZZTOCoUtw=",1668126910,[["big.js@5","big.js"],"emojis-list",["json5@1","json5"]],{"desc":"utils for webpack loaders","license":"MIT","pkg":"loader-utils"}],
+  "loader-utils@2": ["2.0.4","npm:loader-utils@2.0.4","sha256-X4o1CxYSLePjqfWkhPzfWtnRCnb4bBntBEUdu9E11a8=",1668126726,[["big.js@5","big.js"],"emojis-list","json5"],{"desc":"utils for webpack loaders","license":"MIT","pkg":"loader-utils"}],
+  "loader.js": ["4.7.0","npm:loader.js@4.7.0","sha256-afgh3j8e0ZTLzM8NvW8PhqyM8K5uVrWiaoBFQUcvndM=",1523473117,[],{"desc":"loader.js =========","license":"MIT"}]
+}

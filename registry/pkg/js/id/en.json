@@ -1,0 +1,4 @@
+{
+  "identifier-regex": ["1.1.0","npm:identifier-regex@1.1.0","sha256-buE+8ItySSHvIU7a/Lnk/SAdH8iNtRf2c5tbz8fgoWg=",1783209819,["reserved-identifiers"],{"desc":"Regular expression for matching JavaScript identifiers","license":"MIT"}],
+  "identity-obj-proxy": ["3.0.0","npm:identity-obj-proxy@3.0.0","sha256-/zetYxEk8fcLowHUZk/EGDjACwgqjLwSQAaDYhJUr1I=",1470207643,["harmony-reflect"],{"desc":"an identity object using ES6 proxies","license":"MIT"}]
+}

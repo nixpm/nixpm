@@ -1,0 +1,3 @@
+{
+  "rcloader": ["0.2.2","npm:rcloader@0.2.2","sha256-XLJZ6sJ0ZNmbQ4S62q+WtQYd5nVnbgLSIzZ7ZKFc89U=",1479153118,["lodash.assign","lodash.isobject","lodash.merge","rcfinder"],{"desc":"For build system plugins that need to fetch relative config files (like .jshintrc).","license":"MIT"}]
+}

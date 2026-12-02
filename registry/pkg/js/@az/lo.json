@@ -1,0 +1,3 @@
+{
+  "@azure/logger": ["1.4.0","npm:@azure/logger@1.4.0","sha256-YBClZdNz/TUguHAC2buO2vgtnZu2COakj+KnwVLUucU=",1783969838,["@typespec/ts-http-runtime","tslib"],{"desc":"Microsoft Azure SDK for JavaScript - Logger","license":"MIT"}]
+}

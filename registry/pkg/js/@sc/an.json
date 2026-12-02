@@ -1,0 +1,3 @@
+{
+  "@schematics/angular": ["22.3.0","npm:@schematics/angular@22.3.0","sha256-+1s22MdxFUPvkFQedqFX+74DfQceqEfGmlE4aR3RSnU=",1795048926,["@angular-devkit/core","@angular-devkit/schematics","jsonc-parser",["oxc-parser@0.158","oxc-parser"],"typescript"],{"desc":"Schematics specific to Angular","license":"MIT"}]
+}

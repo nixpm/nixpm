@@ -1,0 +1,3 @@
+{
+  "@gulp-sourcemaps/map-sources": ["1.0.0","npm:@gulp-sourcemaps/map-sources@1.0.0","sha256-dkOpvJk3UW8wLiXPnRWfSrc9Tl9QDVu0wM8/fQtPvUA=",1490310349,[["normalize-path@2","normalize-path"],["through2@2","through2"]],{"desc":"Gulp plugin for mapping sources of a sourcemap.","license":"MIT"}]
+}

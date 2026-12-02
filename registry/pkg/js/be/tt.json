@@ -1,0 +1,7 @@
+{
+  "better-auth": ["1.7.28","npm:better-auth@1.7.28","sha256-LpG3Vyid26pj5NQUyG2dnRoDuiBB8wlj2+wwnvvoTc4=",1795533400,["@better-auth/core","@better-auth/drizzle-adapter","@better-auth/kysely-adapter","@better-auth/memory-adapter","@better-auth/mongo-adapter","@better-auth/prisma-adapter","@better-auth/telemetry","@better-auth/utils","@better-fetch/fetch","@noble/ciphers","@noble/hashes",["better-call@1","better-call"],"defu","jose","kysely","nanostores","zod"],{"desc":"The most comprehensive authentication framework for TypeScript.","license":"MIT"}],
+  "better-call": ["2.0.6","npm:better-call@2.0.6","sha256-83qLE7RAeW2XygcQWVQ/lIcsfJYHsLxN19e74rweu9A=",1786092136,[["@better-auth/utils@0.4","@better-auth/utils"],"@better-fetch/fetch",["rou3@0.7","rou3"],"set-cookie-parser"],{"license":"MIT"}],
+  "better-call@1": ["1.4.6","npm:better-call@1.4.6","sha256-EPQwbjypv/5D2ezi0lcoACZNmtlmrYNU5b9thFu7Yew=",1795015097,["@better-auth/utils","@better-fetch/fetch",["rou3@0.9","rou3"],"set-cookie-parser"],{"license":"MIT","pkg":"better-call"}],
+  "better-path-resolve": ["1.0.0","npm:better-path-resolve@1.0.0","sha256-BOGHb//aypbh2YfjrGzO4t1E61rhXAzDVaPilCas7OQ=",1551482546,["is-windows"],{"desc":"A better path.resolve() that normalizes paths on Windows","license":"MIT"}],
+  "better-result": ["2.10.0","npm:better-result@2.10.0","sha256-nYcn6uaO5TD2UgdBEOaASF+1eg6eq78SvoVp4yHy+bk=",1784227813,[],{"desc":"Lightweight Result type with generator-based composition","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@warp-drive/utilities": ["5.9.1","npm:@warp-drive/utilities@5.9.1","sha256-Z+PCJ1Oel+hFwdiIMP3+Me7JKrthlvrMuokNUvHAxmg=",1788593020,["@embroider/macros"],{"desc":"Utilities package for WarpDrive | Things your app might find useful","license":"MIT"}]
+}

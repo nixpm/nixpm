@@ -1,0 +1,4 @@
+{
+  "fetch-blob": ["3.2.0","npm:fetch-blob@3.2.0","sha256-NFYQZHDb692B/8wXpY+ko6xIY6aM/OCng745YWdKkh8=",1657129531,["node-domexception","web-streams-polyfill"],{"desc":"Blob & File implementation in Node.js, originally from node-fetch.","license":"MIT"}],
+  "fetch-mock": ["12.6.0","npm:fetch-mock@12.6.0","sha256-66JdjJ9JzKtAtyt92g3GY4+dup6KO6/mwU/OJQWPV7A=",1761829420,["@types/glob-to-regexp","dequal","glob-to-regexp","regexparam"],{"desc":"Mock http requests made using fetch","license":"MIT"}]
+}

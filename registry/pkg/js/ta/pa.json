@@ -1,0 +1,5 @@
+{
+  "tapable": ["2.3.4","npm:tapable@2.3.4","sha256-abOPy19JIU/EQYfWdTroaZcUwg3FSzKT4vZ4gZzvAcg=",1794585331,[],{"desc":"Just a little module for plugins.","license":"MIT"}],
+  "tapable@0.1": ["0.1.10","npm:tapable@0.1.10","sha256-li4EnmtdnWmLyJec0kZ/Ih2DJ/CpAppR5sVZbjofq7E=",1448348004,[],{"desc":"Just a little module for plugins.","license":"MIT","pkg":"tapable"}],
+  "tapable@1": ["1.1.3","npm:tapable@1.1.3","sha256-6+BNXY82BWLB5D4l7D5y8DSKVMHNw8IWT0Md4209NVM=",1555054854,[],{"desc":"Just a little module for plugins.","license":"MIT","pkg":"tapable"}]
+}

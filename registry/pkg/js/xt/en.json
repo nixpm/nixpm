@@ -1,0 +1,5 @@
+{
+  "xtend": ["4.0.2","npm:xtend@4.0.2","sha256-IOz1PyuMvBoyB1LPRuqwnkcsh/NkPY/BI93P2fhUwlQ=",1562592945,[],{"desc":"extend like a boss","license":"MIT"}],
+  "xtend@2": ["2.0.6","npm:xtend@2.0.6","sha256-+DAe0yC6zAMEV8KIu/I4aL8GazOnv8wyZK8wezbzaW0=",1371763821,[["is-object@0.1","is-object"],["object-keys@0.2","object-keys"]],{"desc":"extend like a boss","pkg":"xtend"}],
+  "xtend@3": ["3.0.0","npm:xtend@3.0.0","sha256-aYorBkk2BnfdcKfhJcO7kbpMf3ErxecQLt1L/donfhA=",1397507730,[],{"desc":"extend like a boss","pkg":"xtend"}]
+}

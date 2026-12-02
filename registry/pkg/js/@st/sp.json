@@ -1,0 +1,4 @@
+{
+  "@standard-schema/spec": ["1.1.0","npm:@standard-schema/spec@1.1.0","sha256-se69ghnZgQehQxQVO1WlFy05GOOV9fdB5yPGEjifblg=",1765831786,[],{"desc":"A family of specs for interoperable TypeScript","license":"MIT"}],
+  "@styled-system/space": ["5.1.2","npm:@styled-system/space@5.1.2","sha256-G2qs8M6g4Z1c4RKBMEx6nHS9MhwiCLr/XiJM4fi11/o=",1568222060,["@styled-system/core"],{"license":"MIT"}]
+}

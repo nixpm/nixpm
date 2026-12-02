@@ -1,0 +1,3 @@
+{
+  "piscina": ["4.9.4","npm:piscina@4.9.4","sha256-9l4mxsK+jjGrJ8714GrdtKi3fQ+FtvvxLNr7PImHABw=",1787906323,[],{"desc":"A fast, efficient Node.js Worker Thread Pool implementation","license":"MIT"}]
+}

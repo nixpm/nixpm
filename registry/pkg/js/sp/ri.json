@@ -1,0 +1,4 @@
+{
+  "sprintf-js": ["1.1.3","npm:sprintf-js@1.1.3","sha256-2ZxWZssDZdUUUc+938UH/rfGAJ4u3jN4gS73pBh9kGM=",1694437929,[],{"desc":"JavaScript sprintf implementation","license":"BSD-3-Clause"}],
+  "sprintf-js@1": ["1.0.3","npm:sprintf-js@1.0.3","sha256-uUKz9y/hyOs58YEaXDOeVK7nhGxpTdNWE7IFSsdAtAc=",1436535689,[],{"desc":"JavaScript sprintf implementation","license":"BSD-3-Clause","pkg":"sprintf-js"}]
+}

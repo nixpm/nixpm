@@ -1,0 +1,3 @@
+{
+  "husky": ["9.1.7","npm:husky@9.1.7","sha256-pky7jV9CAJofYlSugq3A0pT+vhe/GxFmLiJZJ5HWaKY=",1731943706,[],{"bin":{"husky":"bin.js"},"desc":"Modern native Git hooks","license":"MIT"}]
+}

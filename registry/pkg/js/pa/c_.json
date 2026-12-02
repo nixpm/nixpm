@@ -1,0 +1,4 @@
+{
+  "pac-proxy-agent": ["9.1.1","npm:pac-proxy-agent@9.1.1","sha256-k6lLRBznt9zWgZKK/fo9UgZDVr2+z1iAfrokL9TSJS8=",1794854140,[["agent-base@9","agent-base"],"debug","get-uri","http-proxy-agent",["https-proxy-agent@9","https-proxy-agent"],"pac-resolver","quickjs-wasi","socks-proxy-agent"],{"desc":"A PAC file proxy `http.Agent` implementation for HTTP","license":"MIT"}],
+  "pac-resolver": ["9.0.2","npm:pac-resolver@9.0.2","sha256-3t1EC65tWyejlh1mgjTWsYll/2YsU/7OY+caa7p82+0=",1794854157,["degenerator","netmask"],{"desc":"Generates an asynchronous resolver function from a PAC file","license":"MIT"}]
+}

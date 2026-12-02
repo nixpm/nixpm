@@ -1,0 +1,3 @@
+{
+  "yarn": ["2.4.3","npm:yarn@2.4.3","sha256-1GIAjI4uVn+l3cmc0HQ8MwHwxYLgOMQAjolvL0bI324=",1630917121,[],{"bin":{"yarn":"bin/yarn.js","yarnpkg":"bin/yarn.js"},"desc":"📦🐈 Safe, stable, reproducible projects","license":"BSD-2-Clause"}]
+}

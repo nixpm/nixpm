@@ -1,0 +1,4 @@
+{
+  "@tokenizer/inflate": ["0.6.1","npm:@tokenizer/inflate@0.6.1","sha256-666E/3fxvCCYlQ++qmGLZTX+i3a8GTJ3MmCOpwN2ME0=",1794754330,["debug","strtok3","token-types"],{"desc":"Tokenized zip support","license":"MIT"}],
+  "@tokenizer/inflate@0.4": ["0.4.1","npm:@tokenizer/inflate@0.4.1","sha256-8UiFwJPXR9K+3YMVM8hbLfoHjTEgfuL6GRHJ2IU6LMM=",1763503579,["debug","token-types"],{"desc":"Tokenized zip support","license":"MIT","pkg":"@tokenizer/inflate"}]
+}

@@ -1,0 +1,3 @@
+{
+  "flush-write-stream": ["1.1.1","npm:flush-write-stream@1.1.1","sha256-6vKWBxApDMuH8OBMGRItxd74D9HLioxKovt0mMfcftE=",1549625425,["inherits",["readable-stream@2","readable-stream"]],{"desc":"A write stream constructor that supports a flush function that is called before finish is emitted","license":"MIT"}]
+}

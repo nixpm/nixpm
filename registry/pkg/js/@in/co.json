@@ -1,0 +1,5 @@
+{
+  "@inquirer/confirm": ["6.4.1","npm:@inquirer/confirm@6.4.1","sha256-LnbkjGNi+M1hNb7FX9fvMYFJbwl3adB1oHNgBuN5ZGA=",1795305857,["@inquirer/core","@inquirer/type"],{"desc":"Inquirer confirm prompt","license":"MIT"}],
+  "@inquirer/core": ["12.1.1","npm:@inquirer/core@12.1.1","sha256-ryMLeYcbp7PkTI41DzwSd6iL/JnXjCf+eOsA5CuDWlY=",1795305862,["@inquirer/ansi","@inquirer/figures","@inquirer/type","cli-width","fast-string-width","fast-wrap-ansi",["mute-stream@3","mute-stream"],"signal-exit"],{"desc":"Core Inquirer prompt API","license":"MIT"}],
+  "@inquirer/core@11": ["11.2.1","npm:@inquirer/core@11.2.1","sha256-b4sr2qQKzDof+JpKkcb+UU5IEqIlhKVBpx6JEAIMtTE=",1780091795,["@inquirer/ansi","@inquirer/figures","@inquirer/type","cli-width","fast-wrap-ansi",["mute-stream@3","mute-stream"],"signal-exit"],{"desc":"Core Inquirer prompt API","license":"MIT","pkg":"@inquirer/core"}]
+}

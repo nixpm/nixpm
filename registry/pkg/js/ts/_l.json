@@ -1,0 +1,3 @@
+{
+  "ts-loader": ["9.6.2","npm:ts-loader@9.6.2","sha256-IaVNV7Ys0DVOWfmLBULgmg4kTHDVEIDCl+anJXuMwSE=",1782112816,[["chalk@4","chalk"],"picomatch",["source-map@0.7","source-map"]],{"desc":"TypeScript loader for webpack","license":"MIT"}]
+}

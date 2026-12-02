@@ -1,0 +1,3 @@
+{
+  "@smithy/abort-controller": ["4.4.2","npm:@smithy/abort-controller@4.4.2","sha256-YvC17cE5E+loREORSOfpWrGPW07gffuCztBbmb81vmc=",1786814689,["@smithy/types","tslib"],{"desc":"A simple abort controller library","license":"Apache-2.0"}]
+}

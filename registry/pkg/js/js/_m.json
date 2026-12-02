@@ -1,0 +1,3 @@
+{
+  "js-message": ["1.0.7","npm:js-message@1.0.7","sha256-YyQ/4ASnfr/1GaHLCD2yf2Ve7z0RXLAGnmi1bhRPuME=",1605128685,[],{"desc":"normalized JS Object and JSON message and event protocol for node.js, vanialla js, react.js, components, actions, stores and dispatchers","license":"MIT"}]
+}

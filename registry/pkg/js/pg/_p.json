@@ -1,0 +1,4 @@
+{
+  "pg-pool": ["3.14.0","npm:pg-pool@3.14.0","sha256-hYoUH0Px0z8L/B3RFUs0+HrrSSsLGmXY9m0jLimbMQY=",1779105618,[],{"desc":"Connection pool for node-postgres","license":"MIT"}],
+  "pg-protocol": ["1.16.1","npm:pg-protocol@1.16.1","sha256-i+L2RMnc7QZUqS5f1ffLsjUZf3pg0gu7Je9H6+/3jsA=",1790782918,[],{"desc":"The postgres client/server binary protocol, implemented in TypeScript","license":"MIT"}]
+}

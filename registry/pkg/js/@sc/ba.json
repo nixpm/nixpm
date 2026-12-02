@@ -1,0 +1,5 @@
+{
+  "@scure/base": ["1.1.9","npm:@scure/base@1.1.9","sha256-NIzgcBVDziAksR/e7jMwN/uOpxcAJhTheiMfs24tT94=",1726635998,[],{"desc":"Secure, audited & 0-dep implementation of base64, bech32, base58, base32 & base16","license":"MIT"}],
+  "@scure/base@1": ["1.2.6","npm:@scure/base@1.2.6","sha256-D+S/YRmOqjweZ4NPZFpmaX33cDDZXCn8HL73xOVe1Co=",1748547898,[],{"desc":"Secure, audited & 0-dep implementation of base64, bech32, base58, base32 & base16","license":"MIT","pkg":"@scure/base"}],
+  "@scure/base@2": ["2.2.0","npm:@scure/base@2.2.0","sha256-mihIMgmXUg3UlgDbDx7CW85+ksWyTU9rNl6afdWvgfk=",1776798412,[],{"desc":"Secure, audited & 0-dep implementation of base64, bech32, base58, base32 & base16","license":"MIT","pkg":"@scure/base"}]
+}

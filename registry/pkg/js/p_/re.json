@@ -1,3 +1,7 @@
 {
-  "p-retry": ["9.0.0","npm:p-retry@9.0.0","sha256-LYqot612wa4szXFO8sLz7Kz+axnDqDZtjjt1wA7OkNE=",1793651995,["is-network-error"],{"desc":"Retry a promise-returning or async function","license":"MIT"}]
+  "p-reduce": ["3.0.0","npm:p-reduce@3.0.0","sha256-ba5Q2hdUjScc7MMwfN3VwHIiAem/DF5ZYYLLWNqV9Io=",1617905937,[],{"desc":"Reduce a list of values using promises into a promise for a value","license":"MIT"}],
+  "p-reduce@1": ["1.0.0","npm:p-reduce@1.0.0","sha256-wVIP/lgjKScENpGXh/EnLHD1xFfVSNOzRZAQZJedF4w=",1477023868,[],{"desc":"Reduce a list of values using promises into a promise for a value","license":"MIT","pkg":"p-reduce"}],
+  "p-retry": ["9.0.0","npm:p-retry@9.0.0","sha256-LYqot612wa4szXFO8sLz7Kz+axnDqDZtjjt1wA7OkNE=",1793651995,["is-network-error"],{"desc":"Retry a promise-returning or async function","license":"MIT"}],
+  "p-retry@4": ["4.6.2","npm:p-retry@4.6.2","sha256-iWwo85ci8Mwhcq3q7bG8FKIRYOurosAcYMiKYMrRLg4=",1651037055,[["@types/retry@0.12","@types/retry"],"retry"],{"desc":"Retry a promise-returning or async function","license":"MIT","pkg":"p-retry"}],
+  "p-retry@8": ["8.0.1","npm:p-retry@8.0.1","sha256-ZhviKBGQUgo/v8Tn3cZxVtDfek24L2M+4bigyXxUxgk=",1788268538,["is-network-error"],{"desc":"Retry a promise-returning or async function","license":"MIT","pkg":"p-retry"}]
 }

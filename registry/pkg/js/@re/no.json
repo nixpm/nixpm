@@ -1,0 +1,4 @@
+{
+  "@react-native/normalize-colors": ["0.88.1","npm:@react-native/normalize-colors@0.88.1","sha256-WHj1Qyq2cY3VBd3pRp8zCeE96Ef+cxI/Q8hijh03HT4=",1793103294,[],{"desc":"Color normalization for React Native.","license":"MIT"}],
+  "@react-native/normalize-colors@0.74": ["0.74.89","npm:@react-native/normalize-colors@0.74.89","sha256-HhSNdFPEA7/r3vHtDjiROV3Wl8k310Lkk7LmOHzPC5o=",1737976149,[],{"desc":"Color normalization for React Native.","license":"MIT","pkg":"@react-native/normalize-colors"}]
+}

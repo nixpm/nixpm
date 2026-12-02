@@ -1,0 +1,3 @@
+{
+  "@supabase/supabase-js": ["2.119.2","npm:@supabase/supabase-js@2.119.2","sha256-xCELzdQz7K0OPIm00zoMZgYX6qC4wECvH1e5/J0pY/4=",1795085026,["@supabase/auth-js","@supabase/functions-js","@supabase/postgrest-js","@supabase/realtime-js","@supabase/storage-js"],{"desc":"Isomorphic Javascript SDK for Supabase","license":"MIT"}]
+}

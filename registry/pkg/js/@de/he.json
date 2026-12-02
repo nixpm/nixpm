@@ -1,0 +1,3 @@
+{
+  "@definitelytyped/header-parser": ["0.2.35","npm:@definitelytyped/header-parser@0.2.35","sha256-Lfk58hl+mqwixArVId8wqWNAEXA014AhKhRy7pjeRmc=",1794424367,["@definitelytyped/typescript-versions","@definitelytyped/utils","semver"],{"license":"MIT"}]
+}

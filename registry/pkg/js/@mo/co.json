@@ -1,0 +1,3 @@
+{
+  "@modelcontextprotocol/core": ["2.4.0","npm:@modelcontextprotocol/core@2.4.0","sha256-UY8WBa5AOXjLfG1TSMKVK63HM8UHGc9Gz6by+Ci8Sfk=",1792779594,["zod"],{"desc":"Model Context Protocol for TypeScript — public Zod schemas (spec + OAuth/OpenID)","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@chevrotain/gast": ["11.0.3","npm:@chevrotain/gast@11.0.3","sha256-qn9KuSZm3ZDbu34tKsNLZbFoN7UuFZ4mP9Gv+IuYRac=",1692054447,[["@chevrotain/types@11","@chevrotain/types"],["lodash-es@4","lodash-es"]],{"desc":"Grammar AST structure for Chevrotain Parsers","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@img/colour": ["1.1.0","npm:@img/colour@1.1.0","sha256-Y1EdbT8vBORmX3oU/OMYTkYq0PpUhmpM6+I590ZwLiY=",1772361764,[],{"desc":"The ESM-only 'color' package made compatible for use with CommonJS runtimes","license":"MIT"}]
+}

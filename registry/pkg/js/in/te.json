@@ -1,0 +1,8 @@
+{
+  "internal-slot": ["1.1.0","npm:internal-slot@1.1.0","sha256-TgvZYHvRCkF9aIRuNCHcXTmnTo3BDd16XB62tsafhTc=",1734105749,["es-errors","hasown","side-channel"],{"desc":"ES spec-like internal slots","license":"MIT"}],
+  "internmap": ["2.0.3","npm:internmap@2.0.3","sha256-KIR9V1DKo0L+A86SoyglogHN3+BJNc/AHV5nKZys7yY=",1632107503,[],{"desc":"Map and Set with automatic key interning","license":"ISC"}],
+  "internmap@1": ["1.0.1","npm:internmap@1.0.1","sha256-obIWFoN6IIGTe9sW7tvcNEFOdQ5UcQoWSM6auJUXVio=",1615406475,[],{"desc":"Map and Set with automatic key interning","license":"ISC","pkg":"internmap"}],
+  "interpret": ["3.1.1","npm:interpret@3.1.1","sha256-SIuQHHnH+Ws4RCowdT2UPHHrOD45g+F212MJGWcnY5M=",1656537695,[],{"desc":"A dictionary of file extensions and associated module loaders.","license":"MIT"}],
+  "interpret@1": ["1.1.0","npm:interpret@1.1.0","sha256-IMEDoL4Mx8YpVFVVkDTG4nwtMLawTsOf3ocu1By3uPc=",1511808883,[],{"desc":"A dictionary of file extensions and associated module loaders.","license":"MIT","pkg":"interpret"}],
+  "interpret@2": ["2.2.0","npm:interpret@2.2.0","sha256-945wGwREQtcQgpv49wx/LqbRRm7ufgTp5rgp8W+XOtg=",1591167127,[],{"desc":"A dictionary of file extensions and associated module loaders.","license":"MIT","pkg":"interpret"}]
+}

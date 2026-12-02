@@ -1,0 +1,7 @@
+{
+  "@eslint/css": ["2.0.1","npm:@eslint/css@2.0.1","sha256-78uJCN5W1ayCHVpfSP+I9vGJTXeY14Wd5yilp5+teRw=",1792097978,["@eslint/core","@eslint/css-tree","@eslint/plugin-kit"],{"desc":"CSS linting plugin for ESLint","license":"Apache-2.0"}],
+  "@eslint/css-tree": ["4.1.4","npm:@eslint/css-tree@4.1.4","sha256-lqPW8xkXrxaVDfcZb9QaVigXpQPbT5wbo/LUvFTvq58=",1795626484,["mdn-data","source-map-js"],{"desc":"A tool set for CSS: fast detailed parser (CSS → AST), walker (AST traversal), generator (AST → CSS) and lexer (validation and matching) based on specs and brows","license":"MIT"}],
+  "@eslint/css-tree@3": ["3.6.9","npm:@eslint/css-tree@3.6.9","sha256-I8T37RpvsnOqS0+KXTPqXc3ERvER/3KgNT4XihPzxSY=",1770843237,[["mdn-data@2","mdn-data"],"source-map-js"],{"desc":"A tool set for CSS: fast detailed parser (CSS → AST), walker (AST traversal), generator (AST → CSS) and lexer (validation and matching) based on specs and brows","license":"MIT","pkg":"@eslint/css-tree"}],
+  "@eslint/css@0.14": ["0.14.1","npm:@eslint/css@0.14.1","sha256-SjewN1Kv7XkL0QLa8roRtAeneCwBIdM5kmO3w32m6IE=",1762271190,[["@eslint/core@0.17","@eslint/core"],["@eslint/css-tree@3","@eslint/css-tree"],["@eslint/plugin-kit@0.4","@eslint/plugin-kit"]],{"desc":"CSS linting plugin for ESLint","license":"Apache-2.0","pkg":"@eslint/css"}],
+  "@eslint/css@1": ["1.4.0","npm:@eslint/css@1.4.0","sha256-z35mvRr1dNC4g2xdvhyNCEBxRJumF8b/PZnmA0+lGww=",1782912385,["@eslint/core","@eslint/css-tree","@eslint/plugin-kit"],{"desc":"CSS linting plugin for ESLint","license":"Apache-2.0","pkg":"@eslint/css"}]
+}

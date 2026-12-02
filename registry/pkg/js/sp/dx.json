@@ -1,0 +1,8 @@
+{
+  "spdx-correct": ["3.2.0","npm:spdx-correct@3.2.0","sha256-y2ptKfHnrE2zfhU4MI4f2gbpO9EHJB4wo3zF6vTv7x4=",1678153998,["spdx-expression-parse","spdx-license-ids"],{"desc":"correct invalid SPDX expressions","license":"Apache-2.0"}],
+  "spdx-exceptions": ["2.5.0","npm:spdx-exceptions@2.5.0","sha256-n19cHPoCcCT0eIyo4GqSulcRRLYukMX5jsrnRRAbGLg=",1707966398,[],{"desc":"list of SPDX standard license exceptions","license":"CC-BY-3.0"}],
+  "spdx-expression-parse": ["3.0.1","npm:spdx-expression-parse@3.0.1","sha256-LCMRuYaQjyV+uyE5y4d4HaBpVpGuyU9x7jQwRoJB/QU=",1589386366,["spdx-exceptions","spdx-license-ids"],{"desc":"parse SPDX license expressions","license":"MIT"}],
+  "spdx-expression-parse@4": ["4.0.0","npm:spdx-expression-parse@4.0.0","sha256-jaa2cUteTzU2bJjSNAKt6XavVWyZiS11IaFZCe8vI2k=",1700595583,["spdx-exceptions","spdx-license-ids"],{"desc":"parse SPDX license expressions","license":"MIT","pkg":"spdx-expression-parse"}],
+  "spdx-expression-parse@5": ["5.0.0","npm:spdx-expression-parse@5.0.0","sha256-p1bhN+3K9UVnDYZ6k2UPTI6ZOl8EHciVPGbVajMUcbg=",1784163701,["spdx-exceptions","spdx-license-ids"],{"desc":"parse SPDX license expressions","license":"MIT","pkg":"spdx-expression-parse"}],
+  "spdx-license-ids": ["3.0.24","npm:spdx-license-ids@3.0.24","sha256-U4073IJ4rJpI5HyeANwkJVJyoVT4Vj6PmbOg233Z80I=",1789617039,[],{"desc":"A list of SPDX license identifiers","license":"CC0-1.0"}]
+}

@@ -1,0 +1,5 @@
+{
+  "enhanced-resolve": ["5.27.0","npm:enhanced-resolve@5.27.0","sha256-q7UaXIJkAE0ICccuWg4LwR6X9KjVnk8y6saE9AAVoKg=",1794497734,["graceful-fs","tapable"],{"desc":"Offers a async require.resolve function. It's highly configurable.","license":"MIT"}],
+  "enhanced-resolve@0.9": ["0.9.1","npm:enhanced-resolve@0.9.1","sha256-E9PoFbtnX7NUArYj7aOAILicI2yQzhBhBI/mpAI4KCg=",1445467729,["graceful-fs",["memory-fs@0.2","memory-fs"],["tapable@0.1","tapable"]],{"desc":"Offers a async require.resolve function. It's highly configurable.","pkg":"enhanced-resolve"}],
+  "enhanced-resolve@4": ["4.5.0","npm:enhanced-resolve@4.5.0","sha256-ejETZkfeQ8GsYHYtawiQwLoVYJmav1Tb4cpoNzSUHDw=",1610370107,["graceful-fs","memory-fs",["tapable@1","tapable"]],{"desc":"Offers a async require.resolve function. It's highly configurable.","pkg":"enhanced-resolve"}]
+}

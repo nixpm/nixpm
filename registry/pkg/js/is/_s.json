@@ -1,3 +1,16 @@
 {
-  "is-stream": ["4.0.1","npm:is-stream@4.0.1","sha256-4KwXB52nU6MxJXn4pCwl9jNREthjdCd4PFwKUdxZa6A=",1708370052,[],{"desc":"Check if something is a Node.js stream","license":"MIT"}]
+  "is-safe-filename": ["0.1.1","npm:is-safe-filename@0.1.1","sha256-6fB06cr64tZ43Xo+bJs1MKHAkhYrGUhgYP8gs57FUvg=",1769327060,[],{"desc":"Check if a filename is safe to use in a path join operation","license":"MIT"}],
+  "is-scoped": ["3.0.0","npm:is-scoped@3.0.0","sha256-SCPpqLXbf7e1+gXX1dnSgc2yb+GNW+lGH8l+Ul1+X1I=",1618683905,["scoped-regex"],{"desc":"Check if a string is a scoped npm package name","license":"MIT"}],
+  "is-set": ["2.0.3","npm:is-set@2.0.3","sha256-Rr1lGhC0R9BYxhbKAtAqj/9SX8QrRqsrqiMO+9vi/hU=",1709929103,[],{"desc":"Is this value a JS Set? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-shared-array-buffer": ["1.0.4","npm:is-shared-array-buffer@1.0.4","sha256-ddt32vandU+iUdEsZEAMXFdbog1/6HaD5WiuGkh2nfk=",1734539276,["call-bound"],{"desc":"Is this value a JS SharedArrayBuffer?","license":"MIT"}],
+  "is-ssh": ["1.4.1","npm:is-ssh@1.4.1","sha256-kyiuNjE7aLn3EdOV+baMu9qGBx7lGTl/J6EwGtb9HEI=",1739477813,["protocols"],{"desc":"Check if an input value is a ssh url or not.","license":"MIT"}],
+  "is-standalone-pwa": ["0.1.1","npm:is-standalone-pwa@0.1.1","sha256-fQnC52PqA8tq8OVuH4ZtMJvq3l8NUpVDcWPIQGMsXGQ=",1730978014,[],{"desc":"Detect if PWA is running in standalone mode","license":"MIT"}],
+  "is-stream": ["4.0.1","npm:is-stream@4.0.1","sha256-4KwXB52nU6MxJXn4pCwl9jNREthjdCd4PFwKUdxZa6A=",1708370052,[],{"desc":"Check if something is a Node.js stream","license":"MIT"}],
+  "is-stream@1": ["1.1.0","npm:is-stream@1.1.0","sha256-8fAw+WPWodAWy1fYEX1/2r/OSGINjzccB2Nw+VUluRA=",1460446915,[],{"desc":"Check if something is a Node.js stream","license":"MIT","pkg":"is-stream"}],
+  "is-stream@2": ["2.0.1","npm:is-stream@2.0.1","sha256-Fh80EDj5F2Taioq1Q5Q877MARryNTEB3CzpqWiSUlJQ=",1627296664,[],{"desc":"Check if something is a Node.js stream","license":"MIT","pkg":"is-stream"}],
+  "is-stream@3": ["3.0.0","npm:is-stream@3.0.0","sha256-1vnXxC/Da9IMv3J4hSA9lMDFmDrk+fxRkTAt0OLYcPk=",1628592734,[],{"desc":"Check if something is a Node.js stream","license":"MIT","pkg":"is-stream"}],
+  "is-string": ["1.1.1","npm:is-string@1.1.1","sha256-BSsPgf8wx3gSuJ51f3c+IHda/ps9DCQrsPKFf7754yc=",1734317940,["call-bound","has-tostringtag"],{"desc":"Is this value a JS String object or primitive? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-subdir": ["1.2.0","npm:is-subdir@1.2.0","sha256-A1e8P08+/4pCKOidyM3Q4+fh9uA1XLlqE4/nc0xZVfM=",1609865565,["better-path-resolve"],{"desc":"Return whether a directory is a subdirectory of another directory","license":"MIT"}],
+  "is-svg": ["4.4.0","npm:is-svg@4.4.0","sha256-h/r26k3s1TTxACQ8ONc06fVdk0ceGydTakPEtH3AxjY=",1677617681,[["fast-xml-parser@4","fast-xml-parser"]],{"desc":"Check if a string or buffer is SVG","license":"MIT"}],
+  "is-symbol": ["1.1.1","npm:is-symbol@1.1.1","sha256-Kvvn+hk5zq6BfIS+8bkfmCtSI0cjDNEqzw3ry0sg3bY=",1734075461,["call-bound","has-symbols","safe-regex-test"],{"desc":"Determine if a value is an ES6 Symbol or not.","license":"MIT"}]
 }

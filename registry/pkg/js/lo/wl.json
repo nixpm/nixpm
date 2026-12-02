@@ -1,0 +1,4 @@
+{
+  "lowlight": ["3.3.0","npm:lowlight@3.3.0","sha256-N1elMDhqS+wSFyV+glA9OtPTLMknXKvS/hT2g25W1us=",1734194062,["@types/hast","devlop",["highlight.js@11","highlight.js"]],{"desc":"Virtual syntax highlighting for virtual DOMs and non-HTML things","license":"MIT"}],
+  "lowlight@1": ["1.11.0","npm:lowlight@1.11.0","sha256-0PCovsY/9QjD6gthga0nBO88Q/i7zqvijOV4RnlVkzc=",1541248351,[["fault@1","fault"],["highlight.js@9","highlight.js"]],{"desc":"Virtual syntax highlighting for virtual DOMs and non-HTML things","license":"MIT","pkg":"lowlight"}]
+}

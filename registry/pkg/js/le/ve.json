@@ -1,0 +1,13 @@
+{
+  "level-blobs": ["0.1.7","npm:level-blobs@0.1.7","sha256-bIjgq+LrM0rdR/XYKzBHqlRrDljyjSmnD/2/CojnzUg=",1412929184,["level-peek","once",["readable-stream@1","readable-stream"]],{"desc":"Save binary blobs in level and stream then back"}],
+  "level-filesystem": ["1.2.0","npm:level-filesystem@1.2.0","sha256-z2/jIZNMHC5kgCUh1Go/d6aZLPnbZ8TBWqENhQiG5Fs=",1448974805,[["concat-stream@1","concat-stream"],"errno","fwd-stream","level-blobs","level-peek","level-sublevel","octal","once",["xtend@2","xtend"]],{"desc":"Full implementation of the fs module on top of leveldb"}],
+  "level-fix-range": ["1.0.2","npm:level-fix-range@1.0.2","sha256-WAic9r9Gk59aNw3M7xhqQKDuv3aPJW/I3P/RQfC3nrs=",1364318826,[],{"desc":"make using levelup reverse ranges easy","license":"MIT"}],
+  "level-fix-range@2": ["2.0.0","npm:level-fix-range@2.0.0","sha256-sqSkQz/u0ckMTxPYlw7oNsj20X8EuGfpdObuVZnp1iM=",1375106828,[["clone@0.1","clone"]],{"desc":"make using levelup reverse ranges easy","license":"MIT","pkg":"level-fix-range"}],
+  "level-hooks": ["4.5.0","npm:level-hooks@4.5.0","sha256-Ms9xPBuggtBD5vRbvEhSHz3RTEDRkpGcHP32uRrgIc8=",1403109400,["string-range"],{"desc":"pre/post hooks for leveldb"}],
+  "level-js": ["2.2.4","npm:level-js@2.2.4","sha256-Tb/2YauUzx6+M12kXedK6vAqs+ej5hMVE/2kDne9MOk=",1462795111,["abstract-leveldown","idb-wrapper","isbuffer","ltgt",["typedarray-to-buffer@1","typedarray-to-buffer"],["xtend@2","xtend"]],{"desc":"leveldown/leveldb library for browsers using IndexedDB","license":"BSD-2-Clause"}],
+  "level-peek": ["1.0.6","npm:level-peek@1.0.6","sha256-mGU+uS2oDjndw46zIMPdCKygxp0YluAxB8c0lQOazqs=",1364825627,["level-fix-range"],{"license":"MIT"}],
+  "level-sublevel": ["5.2.3","npm:level-sublevel@5.2.3","sha256-kbYzo6LjK3S+XcwxtUW4spM6P7aBP6QX5ROVITtWUSY=",1408908357,[["level-fix-range@2","level-fix-range"],"level-hooks","string-range",["xtend@2","xtend"]],{"desc":"partition levelup databases","license":"MIT"}],
+  "levelup": ["0.18.6","npm:levelup@0.18.6","sha256-XR/b9lHIriYfuhiOvX3rlSGZSLZbyADfhCBnU0LrWt4=",1406368780,[["bl@0.8","bl"],"deferred-leveldown","errno",["prr@0.0","prr"],["readable-stream@1","readable-stream"],["semver@2","semver"],["xtend@3","xtend"]],{"desc":"Fast & simple storage - a Node.js-style LevelDB wrapper","license":"MIT"}],
+  "leven": ["4.1.0","npm:leven@4.1.0","sha256-sBTRPPsqN1tQa9TUNVZ3hX+0iJ/ymYQW2KIC2A6Y1rY=",1757593672,[],{"desc":"Measure the difference between two strings using the Levenshtein distance algorithm","license":"MIT"}],
+  "leven@3": ["3.1.0","npm:leven@3.1.0","sha256-Lqb1AQUSH/47Zodo4pnzTiJ7YVH/ZJ1KxQDyUOvr3Ok=",1554353727,[],{"desc":"Measure the difference between two strings using the fastest JS implementation of the Levenshtein distance algorithm","license":"MIT","pkg":"leven"}]
+}

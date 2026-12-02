@@ -1,0 +1,3 @@
+{
+  "@types/rimraf": ["4.0.5","npm:@types/rimraf@4.0.5","sha256-pID++AK6hAR7WAR0iSCFIZj84AJzaa0mbN0ScIa7CMA=",1675368183,["rimraf"],{"desc":"Stub TypeScript definitions entry for rimraf, which provides its own types definitions","license":"MIT"}]
+}

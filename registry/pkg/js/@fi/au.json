@@ -1,0 +1,6 @@
+{
+  "@firebase/auth": ["1.13.11","npm:@firebase/auth@1.13.11","sha256-Fm+ZgXQCiJvwUmGH+KlrqCJU1NPFWfpBLVc48Fmvg7k=",1794863473,["@firebase/component","@firebase/logger","@firebase/util","tslib"],{"desc":"The Firebase Authenticaton component of the Firebase JS SDK.","license":"Apache-2.0"}],
+  "@firebase/auth-compat": ["0.6.16","npm:@firebase/auth-compat@0.6.16","sha256-t+zCQXg2x905faK0Dih8ZVJQA+JkXsyTuwJ/fr61zgo=",1794863479,["@firebase/auth","@firebase/auth-types","@firebase/component","@firebase/util","tslib"],{"desc":"FirebaseAuth compatibility package that uses API style compatible with Firebase@8 and prior versions","license":"Apache-2.0"}],
+  "@firebase/auth-interop-types": ["0.2.6","npm:@firebase/auth-interop-types@0.2.6","sha256-3MyficogVGj9dnL4b9Cr649FAoJZKMdI/vjUy3Mmcpg=",1787170746,[],{"desc":"@firebase/auth interop Types","license":"Apache-2.0"}],
+  "@firebase/auth-types": ["0.13.2","npm:@firebase/auth-types@0.13.2","sha256-c3bWuU2ZBvmY9iiED5tpjhWp3Divd1ZT97WYscd1AT8=",1787170678,[],{"desc":"@firebase/auth Types","license":"Apache-2.0"}]
+}

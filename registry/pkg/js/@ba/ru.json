@@ -1,0 +1,7 @@
+{
+  "@babel/runtime": ["8.1.3","npm:@babel/runtime@8.1.3","sha256-vQTYyukjTDCUMn75s0vwMnGxcMQhqWb2nQZ4v/i6AGY=",1795195617,[],{"desc":"babel's modular runtime helpers","license":"MIT"}],
+  "@babel/runtime-corejs2": ["7.29.15","npm:@babel/runtime-corejs2@7.29.15","sha256-xrvfQbmAUhkmD0lFvyH63Nc5U1nJX3+xR1tOCIzYK0k=",1795195573,[["core-js@2","core-js"]],{"desc":"babel's modular runtime helpers with core-js@2 polyfilling","license":"MIT"}],
+  "@babel/runtime-corejs3": ["8.1.3","npm:@babel/runtime-corejs3@8.1.3","sha256-Bq1zsoLcDJXUCzrFQF5vk1gXRXQ5G7GHO/XVe4IBKfg=",1795195507,["core-js-pure"],{"desc":"babel's modular runtime helpers with core-js@3 polyfilling","license":"MIT"}],
+  "@babel/runtime@7": ["7.29.15","npm:@babel/runtime@7.29.15","sha256-NYSuga0llQ9z5aKwT6nDgWs4AgmlqWHhyTTPVnEWTMw=",1795195523,[],{"desc":"babel's modular runtime helpers","license":"MIT","pkg":"@babel/runtime"}],
+  "@bazel/runfiles": ["6.5.0","npm:@bazel/runfiles@6.5.0","sha256-7zG24Ma/8kCMt0rS9sQ6wKYTLSYeS6VoDh+/cMyiZ0w=",1757706482,[],{"desc":"Node.js runfiles helpers for Bazel","license":"Apache-2.0"}]
+}

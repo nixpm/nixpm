@@ -1,0 +1,4 @@
+{
+  "java-properties": ["1.0.2","npm:java-properties@1.0.2","sha256-s00J9p8ix41VrfZAv7nPrHGwIiyDkgN0D/6XpO/JRIs=",1562892863,[],{"desc":"Reads and interpolates Java .properties files","license":"MIT"}],
+  "javascript-stringify": ["2.1.0","npm:javascript-stringify@2.1.0","sha256-wsoo9t8/Vo9RaICQBbhgLEGcP9KF4XXNPtGNOua3BFA=",1618360115,[],{"desc":"Stringify is to `eval` as `JSON.stringify` is to `JSON.parse`","license":"MIT"}]
+}

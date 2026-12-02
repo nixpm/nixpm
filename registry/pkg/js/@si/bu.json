@@ -1,0 +1,3 @@
+{
+  "@sigstore/bundle": ["5.0.1","npm:@sigstore/bundle@5.0.1","sha256-6WrXoOF+vjYtQnZGXb1jm/u47Ohm8Y+Tv3A0F5g4mDw=",1793837973,["@sigstore/protobuf-specs"],{"desc":"Sigstore bundle type","license":"Apache-2.0"}]
+}

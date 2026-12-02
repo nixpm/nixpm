@@ -1,0 +1,3 @@
+{
+  "bun-types": ["1.4.5","npm:bun-types@1.4.5","sha256-aU0lYkM7UttqsTNuIu3nQJqvLYaLxMMXI28JuHmxkrI=",1795078588,["@types/node","undici-types"],{"desc":"Type definitions and documentation for Bun, an incredibly fast JavaScript runtime","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "saucelabs": ["1.5.0","npm:saucelabs@1.5.0","sha256-z3TtwAIPYL/btwcEpekKhvleobkpRvDzB8FcTUZDi4I=",1525978160,[["https-proxy-agent@2","https-proxy-agent"]],{"desc":"A wrapper around Sauce Labs REST API"}],
+  "saucelabs@4": ["4.7.8","npm:saucelabs@4.7.8","sha256-3dS783z4nmOvNIzvtLn8Y+4PgWZPylq8cku/24sSvWU=",1622119038,["bin-wrapper",["change-case@4","change-case"],["form-data@3","form-data"],["got@11","got"],"hash.js","tunnel",["yargs@16","yargs"]],{"bin":{"sl":"bin/sl"},"desc":"A wrapper around Sauce Labs REST API","license":"Apache-2.0","pkg":"saucelabs"}]
+}

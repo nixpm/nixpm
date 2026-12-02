@@ -1,0 +1,6 @@
+{
+  "universal-user-agent": ["7.0.3","npm:universal-user-agent@7.0.3","sha256-hFle5nSG1ksqOrLNp/deZaimGwYUCsJG1BMjsn7otGg=",1747020901,[],{"desc":"Get a user agent string across all JavaScript Runtime Environments","license":"ISC"}],
+  "universalify": ["2.0.1","npm:universalify@2.0.1","sha256-vlmxtepTXfXmv31fD3EbNdbEwcc69zeUYuj8Fu2aHnM=",1698858765,[],{"desc":"Make a callback- or promise-based function support both promises and callbacks.","license":"MIT"}],
+  "universalify@0.1": ["0.1.2","npm:universalify@0.1.2","sha256-PkDgqRJyZNpsca4avOR/H4x+Nlp/4tsaJQiB9giHl1Q=",1529493431,[],{"desc":"Make a callback- or promise-based function support both promises and callbacks.","license":"MIT","pkg":"universalify"}],
+  "universalify@0.2": ["0.2.0","npm:universalify@0.2.0","sha256-4Gl72TmUB4hWdgt6GLiMdcGDrPRT1iL/96ibhoicODs=",1582129486,[],{"desc":"Make a callback- or promise-based function support both promises and callbacks.","license":"MIT","pkg":"universalify"}]
+}

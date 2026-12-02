@@ -1,0 +1,4 @@
+{
+  "toml": ["5.0.1","npm:toml@5.0.1","sha256-oLVKpgZwLxmMOQNhNyRXANQfGtsRxyhsXeVkHyc+5c8=",1791846108,[],{"desc":"TOML parser for Node.js (TOML v1.1.0 compliant)","license":"MIT"}],
+  "toml-eslint-parser": ["1.0.3","npm:toml-eslint-parser@1.0.3","sha256-/KF+qrZ9lhPxUovY225mJK4tGsBo3wj4ta55EVmdJvo=",1768603906,["eslint-visitor-keys"],{"desc":"A TOML parser that produces output compatible with ESLint","license":"MIT"}]
+}

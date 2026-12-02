@@ -1,0 +1,4 @@
+{
+  "@testing-library/jest-dom": ["8.0.0","npm:@testing-library/jest-dom@8.0.0","sha256-PEyVgQyNyDQhJG6l8LiMq2avHEzji3+uzrNwC1LCo4I=",1795057774,["@adobe/css-tools","aria-query","css.escape",["dom-accessibility-api@0.6","dom-accessibility-api"],"picocolors",["redent@3","redent"]],{"desc":"Custom jest matchers to test the state of the DOM","license":"MIT"}],
+  "@testing-library/jest-dom@6": ["6.9.1","npm:@testing-library/jest-dom@6.9.1","sha256-mccTDn6XmER9gmSRbtsUMIF6A+UaUg4V9pjsspqekR8=",1759349062,["@adobe/css-tools","aria-query","css.escape",["dom-accessibility-api@0.6","dom-accessibility-api"],"picocolors",["redent@3","redent"]],{"desc":"Custom jest matchers to test the state of the DOM","license":"MIT","pkg":"@testing-library/jest-dom"}]
+}

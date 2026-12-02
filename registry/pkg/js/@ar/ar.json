@@ -1,0 +1,3 @@
+{
+  "@artus-cli/artus-cli": ["0.2.10","npm:@artus-cli/artus-cli@0.2.10","sha256-iBrsWJ5w1dbzNLYb8/L/kgf4nJtVUEHkj758QE1uF1I=",1680767181,["@artus-cli/plugin-help","@artus-cli/plugin-version","@artus/core","@artus/injection","@artus/pipeline",["command-line-usage@6","command-line-usage"],"koa-compose","lodash","pkg-up",["reflect-metadata@0.1","reflect-metadata"],"tslib",["type-fest@3","type-fest"],["yargs-parser@21","yargs-parser"]],{"desc":"CLI framework with modern features","license":"MIT"}]
+}

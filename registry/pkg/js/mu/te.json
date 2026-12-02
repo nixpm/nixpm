@@ -1,0 +1,5 @@
+{
+  "mute-stream": ["4.0.0","npm:mute-stream@4.0.0","sha256-PiUL013q67cQVjtxpAEFq1R4IirZcgTS+2KMNz+ihwY=",1778265415,[],{"desc":"Bytes go in, but they don't come out (when muted).","license":"ISC"}],
+  "mute-stream@0.0": ["0.0.8","npm:mute-stream@0.0.8","sha256-b6IynQVWRKcRTE7LLylAZEyRkpF8xVoZ7NzkW68Kurg=",1545974629,[],{"desc":"Bytes go in, but they don't come out (when muted).","license":"ISC","pkg":"mute-stream"}],
+  "mute-stream@3": ["3.0.0","npm:mute-stream@3.0.0","sha256-tEoq3HsBL6AMOnTE36AUmQSJ2nrRqYbmCXaAosaWQTk=",1761146876,[],{"desc":"Bytes go in, but they don't come out (when muted).","license":"ISC","pkg":"mute-stream"}]
+}

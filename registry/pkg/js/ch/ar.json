@@ -1,0 +1,17 @@
+{
+  "char-regex": ["2.0.2","npm:char-regex@2.0.2","sha256-xbEkvVle6Q2f0SrrrHnzkl0V1HLDqoTtbIHixuDIo6M=",1732112722,[],{"desc":"A regex to match any full character, considering weird character ranges.","license":"MIT"}],
+  "character-entities": ["2.0.2","npm:character-entities@2.0.2","sha256-jK/EpyIGEf7fXiNp+OFMxvoAh76A9pel+NS4ZUXDNJY=",1655906466,[],{"desc":"Map of named character references","license":"MIT"}],
+  "character-entities-html4": ["2.1.0","npm:character-entities-html4@2.1.0","sha256-DhpXWE7m0xBHAIujCy3Bp1jjUqwks79lMJ767t8RPQ8=",1635517715,[],{"desc":"Map of named character references from HTML 4","license":"MIT"}],
+  "character-entities-legacy": ["3.0.0","npm:character-entities-legacy@3.0.0","sha256-n/jJxn9GASGq0I+SqFB9Vlm0rwqa6l1GwThDX+1Rb64=",1635511820,[],{"desc":"List of legacy HTML named character references that don’t need a trailing semicolon","license":"MIT"}],
+  "character-entities-legacy@1": ["1.1.4","npm:character-entities-legacy@1.1.4","sha256-V42gHHAEsakMHf/0vVIrSelFb/EDSIBeM5znAkt5lIE=",1579857832,[],{"desc":"HTML legacy character entity information","license":"MIT","pkg":"character-entities-legacy"}],
+  "character-entities@1": ["1.2.4","npm:character-entities@1.2.4","sha256-+RyF1Y/cOwjtDNdEWcXiEl9a7NjRa3aZTJ+SExIpHvI=",1579860892,[],{"desc":"HTML character entity information","license":"MIT","pkg":"character-entities"}],
+  "character-parser": ["2.2.0","npm:character-parser@2.2.0","sha256-jnOUtzMbjLtcKu0PDYMzydEMdDg+TisnzFSk0OyT1as=",1454944076,["is-regex"],{"desc":"Parse JavaScript one character at a time to look for snippets in Templates. This is not a validator, it's just designed to allow you to have sections of JavaScr","license":"MIT"}],
+  "character-parser@1": ["1.2.1","npm:character-parser@1.2.1","sha256-P6aA6VQ7XJEsiuQ/kVvUQWXS9r2jT0FoA57Lx9ZbU3s=",1405513639,[],{"desc":"Parse JavaScript one character at a time to look for snippets in Templates. This is not a validator, it's just designed to allow you to have sections of JavaScr","license":"MIT","pkg":"character-parser"}],
+  "character-reference-invalid": ["2.0.1","npm:character-reference-invalid@2.0.1","sha256-4oajzbVpCHoMhQziClxOx3WKgvw8460/8QYKpDKM+E0=",1635352551,[],{"desc":"Map of invalid numeric character references to their replacements, according to HTML","license":"MIT"}],
+  "character-reference-invalid@1": ["1.1.4","npm:character-reference-invalid@1.1.4","sha256-oTylJL92Q8G1J3vsw6Rr6tkEaEM6uwSd50bb7ygmHMo=",1579857600,[],{"desc":"HTML invalid numeric character reference information","license":"MIT","pkg":"character-reference-invalid"}],
+  "chardet": ["2.2.0","npm:chardet@2.2.0","sha256-Lfym6q/HuQmYOEFTCexpn9XknXtK4AgnvwxvzG55zew=",1781920837,[],{"desc":"Character encoding detector","license":"MIT"}],
+  "chardet@0.4": ["0.4.2","npm:chardet@0.4.2","sha256-i9Taf1Euzvy5LOCLhhOFPGdG/NDg5H6GFoToXkMnTJ8=",1511730123,[],{"desc":"Character detector","license":"MIT","pkg":"chardet"}],
+  "chardet@0.7": ["0.7.0","npm:chardet@0.7.0","sha256-TYQb2jo9Loir3T6zzXr34wuzAimgbXiLb6gnzqpQhPA=",1534546710,[],{"desc":"Character detector","license":"MIT","pkg":"chardet"}],
+  "charenc": ["0.0.2","npm:charenc@0.0.2","sha256-TG1iG2jGmBmqhCCGsKFzzhJSBAhCwcOvD4EI12Qx4gs=",1482450160,[],{"desc":"character encoding utilities","license":"BSD-3-Clause"}],
+  "chart.js": ["4.6.2","npm:chart.js@4.6.2","sha256-s01G8g09vKD3lG7MYILiYD4rx2ekf1yQ/mFTQ22I5yQ=",1795461778,["@kurkle/color"],{"desc":"Simple HTML5 charts using the canvas element.","license":"MIT"}]
+}

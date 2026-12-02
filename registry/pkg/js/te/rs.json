@@ -1,0 +1,5 @@
+{
+  "terser": ["5.51.4","npm:terser@5.51.4","sha256-FYGYcojmINUo8jOt9ATizYGGCmYFfJ6pgOIAsqNB/bQ=",1795198463,["@jridgewell/source-map","acorn",["commander@2","commander"],"source-map-support"],{"bin":{"terser":"bin/terser"},"desc":"JavaScript parser, mangler/compressor and beautifier toolkit for ES6+","license":"BSD-2-Clause"}],
+  "terser-webpack-plugin": ["5.6.1","npm:terser-webpack-plugin@5.6.1","sha256-fI4IXSLfn3r03hN3iKHpdVNWRMZL38JBcRn2/d3NsHk=",1779903094,["@jridgewell/trace-mapping",["jest-worker@27","jest-worker"],"schema-utils","terser"],{"desc":"Minimizer plugin for webpack","license":"MIT"}],
+  "terser@4": ["4.8.2","npm:terser@4.8.2","sha256-16WUT3EHAsz5loeHmnQC/Xbz8sM8t0YJcpUNIOd9/iU=",1795164396,[["commander@2","commander"],"source-map","source-map-support"],{"bin":{"terser":"bin/terser"},"desc":"JavaScript parser, mangler/compressor and beautifier toolkit for ES6+","license":"BSD-2-Clause","pkg":"terser"}]
+}

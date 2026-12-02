@@ -1,0 +1,5 @@
+{
+  "ts-declaration-location": ["1.0.7","npm:ts-declaration-location@1.0.7","sha256-8VXn+5pE6I+FJIG0npLlwSZcqtmjmWLn0p8WWy3xniQ=",1742681466,["picomatch"],{"desc":"Determine where a ts type declaration comes from","license":"BSD-3-Clause"}],
+  "ts-dedent": ["2.3.0","npm:ts-dedent@2.3.0","sha256-DhYD+eZ1z3MoL9vGiR/km033FOVlKKFil2u+Ni5S3/0=",1781073002,[],{"desc":"TypeScript package which smartly trims and strips indentation from multi-line strings","license":"MIT"}],
+  "ts-dedent@1": ["1.2.0","npm:ts-dedent@1.2.0","sha256-Uc9KfTKve6A+xr2GTNee4a4Y+rfi6oAu8olRbmjPmDA=",1601315071,[],{"desc":"TypeScript package which smartly trims and strips indentation from multi-line strings","license":"MIT","pkg":"ts-dedent"}]
+}

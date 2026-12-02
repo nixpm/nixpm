@@ -1,0 +1,3 @@
+{
+  "happy-dom": ["21.0.4","npm:happy-dom@21.0.4","sha256-dd4V6GCLBBo2ip2XMM8qAY3fgXwtrGCyMPWQ5OK7zAg=",1792519553,["@types/node","@types/whatwg-mimetype","@types/ws","buffer-image-size",["entities@7","entities"],["whatwg-mimetype@3","whatwg-mimetype"],"ws"],{"desc":"Happy DOM is a JavaScript implementation of a web browser without its graphical user interface. It includes many web standards from WHATWG DOM and HTML.","license":"MIT"}]
+}

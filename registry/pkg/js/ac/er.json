@@ -1,0 +1,3 @@
+{
+  "acertea": ["1.1.6","npm:acertea@1.1.6","sha256-cuF43K0XOlSy9CYCUIhfGCy+GcMqeyTz9aK4VBbymKI=",1716818145,[["dotenv@16","dotenv"]],{"desc":"## Description This project is a simple chat application built using Node.js and Socket.io. It allows users to send real-time messages to each other in a chat r","license":"ISC"}]
+}

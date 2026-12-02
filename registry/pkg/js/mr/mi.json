@@ -1,0 +1,3 @@
+{
+  "mrmime": ["2.0.1","npm:mrmime@2.0.1","sha256-CAsP7Ds474P4MO+2SaecDTvIbndHtORtqSrpDIkikbg=",1739816225,[],{"desc":"A tiny (2.8kB) and fast utility for getting a MIME type from an extension or filename","license":"MIT"}]
+}

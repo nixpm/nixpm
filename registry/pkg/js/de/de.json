@@ -1,0 +1,4 @@
+{
+  "dedent": ["1.7.2","npm:dedent@1.7.2","sha256-+0DlkhToJSVcPOdPljiq2Ha98OiHpZTPbYtKPB+0WV0=",1772381018,[],{"desc":"A string tag that strips indentation from multi-line strings. ⬅️","license":"MIT"}],
+  "dedent-js": ["1.0.1","npm:dedent-js@1.0.1","sha256-dCAOqMv14h4bb+c7ds6rAZkX3eD2euedixSO429jCvk=",1442694147,[],{"desc":"Remove indentation from multiline strings","license":"MIT"}]
+}

@@ -1,3 +1,6 @@
 {
-  "math-intrinsics": ["1.1.0","npm:math-intrinsics@1.1.0","sha256-ILg+h9Ne8i4onZXQ9lv6Q9FICTIOhVSqecj0sz12H+o=",1734587889,[],{"desc":"ES Math-related intrinsics and helpers, robustly cached.","license":"MIT"}]
+  "math-expression-evaluator": ["1.4.0","npm:math-expression-evaluator@1.4.0","sha256-/02rjJI0PqE6flNtiJCqp/mDbm7sqDPXeijwRaf4KwQ=",1656852756,[],{"desc":"A flexible math expression evaluator","license":"MIT"}],
+  "math-intrinsics": ["1.1.0","npm:math-intrinsics@1.1.0","sha256-ILg+h9Ne8i4onZXQ9lv6Q9FICTIOhVSqecj0sz12H+o=",1734587889,[],{"desc":"ES Math-related intrinsics and helpers, robustly cached.","license":"MIT"}],
+  "math-random": ["1.0.4","npm:math-random@1.0.4","sha256-AGDAIsE6PCNYdx5y7JCWYs7NHV9E3OKkPNPj4iW7XqA=",1547563044,[],{"license":"MIT"}],
+  "mathml-tag-names": ["4.0.0","npm:mathml-tag-names@4.0.0","sha256-y0uczYQU/J1tdOAEm7nWkOMCJBSHPSl9EtgLtxafFTc=",1739799548,[],{"desc":"List of known MathML tag names","license":"MIT"}]
 }

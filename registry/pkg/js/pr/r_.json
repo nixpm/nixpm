@@ -1,0 +1,4 @@
+{
+  "prr": ["1.0.1","npm:prr@1.0.1","sha256-6FRJUs1BEtOdHkoiVAKBO7/1Sx9ugCnqfvs9RrlXjWU=",1406011849,[],{"desc":"A better Object.defineProperty()","license":"MIT"}],
+  "prr@0.0": ["0.0.0","npm:prr@0.0.0","sha256-M7WzyJkxIgRCs9xqVgOkdwvyyouAQHU8WnDRRy5arZc=",1364836890,[],{"desc":"A better Object.defineProperty()","license":"MIT","pkg":"prr"}]
+}

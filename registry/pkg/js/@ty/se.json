@@ -1,0 +1,12 @@
+{
+  "@types/secp256k1": ["4.0.7","npm:@types/secp256k1@4.0.7","sha256-92utns9tyv6AEz4CUoLPNjlsa0q2EzXdbkBpwl1wCLI=",1759171217,["@types/node"],{"desc":"TypeScript definitions for secp256k1","license":"MIT"}],
+  "@types/selenium-webdriver": ["3.0.26","npm:@types/selenium-webdriver@3.0.26","sha256-bI+3w7Vycas0lge3D72wUizlvt1qIVD84qvypSauGs0=",1699389767,[],{"desc":"TypeScript definitions for selenium-webdriver","license":"MIT"}],
+  "@types/selenium-webdriver@4": ["4.35.7","npm:@types/selenium-webdriver@4.35.7","sha256-OGStmKa6YibUw+yBWwcX5feF+0mEfTGNV2obPuYMWR4=",1789412898,["@types/node","@types/ws"],{"desc":"TypeScript definitions for selenium-webdriver","license":"MIT","pkg":"@types/selenium-webdriver"}],
+  "@types/semver": ["7.8.0","npm:@types/semver@7.8.0","sha256-YOCI4xMDdu0Fvmdv97z8Zfrboy2GmEmbj0tFM1NmfZk=",1785657712,[],{"desc":"TypeScript definitions for semver","license":"MIT"}],
+  "@types/send": ["1.2.1","npm:@types/send@1.2.1","sha256-Kmv7G6PmK7GgEGYqDSIovliAVmHyG40yiVk4HmZtnWQ=",1761280656,["@types/node"],{"desc":"TypeScript definitions for send","license":"MIT"}],
+  "@types/send@0.17": ["0.17.6","npm:@types/send@0.17.6","sha256-va/QkjD+CK/2ui2kuTU6Nk9b9oBWPu3trrs7X8voN5M=",1761280662,[["@types/mime@1","@types/mime"],"@types/node"],{"desc":"TypeScript definitions for send","license":"MIT","pkg":"@types/send"}],
+  "@types/serve-index": ["1.9.4","npm:@types/serve-index@1.9.4","sha256-DiigWY2vy+G/viKBHvY6LwS2V3rDsjm5qaftCwtVPf4=",1699374053,["@types/express"],{"desc":"TypeScript definitions for serve-index","license":"MIT"}],
+  "@types/serve-static": ["2.2.0","npm:@types/serve-static@2.2.0","sha256-iv1YbolGiDKp6WxtNaSSu4/JvXN9U8U+uzO0wjG/lX0=",1761597369,["@types/http-errors","@types/node"],{"desc":"TypeScript definitions for serve-static","license":"MIT"}],
+  "@types/serve-static@1": ["1.15.10","npm:@types/serve-static@1.15.10","sha256-Ju4myb8na7pwnA4QBKNJMaTpwTn2mmwMRBAM6rLtnFQ=",1761280256,["@types/http-errors","@types/node",["@types/send@0.17","@types/send"]],{"desc":"TypeScript definitions for serve-static","license":"MIT","pkg":"@types/serve-static"}],
+  "@types/set-cookie-parser": ["2.4.10","npm:@types/set-cookie-parser@2.4.10","sha256-BY8pr3K47VeHfneSAwBM8U57kFBPnW8wrX16hWbE35s=",1720559226,["@types/node"],{"desc":"TypeScript definitions for set-cookie-parser","license":"MIT"}]
+}

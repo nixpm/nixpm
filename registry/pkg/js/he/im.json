@@ -1,0 +1,4 @@
+{
+  "heimdalljs": ["0.2.6","npm:heimdalljs@0.2.6","sha256-e0v7/rYZ9OxA5+Ud/8UtsPQEzsoM0fR5gt/w0rpil1E=",1534379677,[["rsvp@3","rsvp"]],{"desc":"Structured instrumentation library","license":"MIT"}],
+  "heimdalljs-logger": ["0.1.10","npm:heimdalljs-logger@0.1.10","sha256-kM2Tp2J67qBYAnS0SczHh9hrqiJbCbqY6xoQDHDnmuc=",1534467851,[["debug@2","debug"],"heimdalljs"],{"desc":"Structured logging via heimdalljs","license":"MIT"}]
+}

@@ -1,0 +1,9 @@
+{
+  "@aws-crypto/util": ["5.2.0","npm:@aws-crypto/util@5.2.0","sha256-4tkFAP7GkX5DIwmxUfSZ73S02R1BHTDA9rCnDX+bwaQ=",1697485485,["@aws-sdk/types",["@smithy/util-utf8@2","@smithy/util-utf8"],"tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/util-arn-parser": ["3.972.55","npm:@aws-sdk/util-arn-parser@3.972.55","sha256-x6VUELWgVoEzuuKNfIAgW0f3g71O2YsGQ/LsXXtpT2s=",1795549556,["@aws-sdk/core","tslib"],{"desc":"A parser to Amazon Resource Names","license":"Apache-2.0"}],
+  "@aws-sdk/util-endpoints": ["3.996.59","npm:@aws-sdk/util-endpoints@3.996.59","sha256-p4EiaN46OF/bZ5S7d4SNPbC+NIBGVUoLfF1ZJnoh+f0=",1795549559,["@aws-sdk/core","@smithy/core","tslib"],{"desc":"Utilities to help with endpoint resolution","license":"Apache-2.0"}],
+  "@aws-sdk/util-format-url": ["3.972.62","npm:@aws-sdk/util-format-url@3.972.62","sha256-Js9OkwG6WeZL1r+RPq3YnxeaIZ+PYLyftwv7biL64V0=",1795549477,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/util-locate-window": ["3.965.10","npm:@aws-sdk/util-locate-window@3.965.10","sha256-tcmkWq6UFvxqxGgvQVHJZwCLdqNkK5Z8mUQFFj0gQbk=",1786733674,["tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/util-user-agent-browser": ["3.972.61","npm:@aws-sdk/util-user-agent-browser@3.972.61","sha256-AS2Q5ps+9YL0RisWvBdEIHX+wt31pT1oS3Xq1YJjnG0=",1795549479,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}],
+  "@aws-sdk/util-user-agent-node": ["3.973.76","npm:@aws-sdk/util-user-agent-node@3.973.76","sha256-MGePkON0Z8jbJDahWZJxpbDDQBYKCx818tAHzTU7pC8=",1795549477,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}]
+}

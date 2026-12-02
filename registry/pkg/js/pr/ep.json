@@ -1,0 +1,4 @@
+{
+  "prepend-http": ["2.0.0","npm:prepend-http@2.0.0","sha256-HMcd1U5wa1phHL0Wn22+si7FLCxMVVaW3Ah/rZRWF7U=",1506153538,[],{"desc":"Prepend `http://` to humanized URLs like todomvc.com and localhost","license":"MIT"}],
+  "prepend-http@1": ["1.0.4","npm:prepend-http@1.0.4","sha256-ow6m41xpeY2rzDID9eVkpyAYVydPskt8/5iIV1vjqk8=",1462857683,[],{"desc":"Prepend `http://` to humanized URLs like todomvc.com and localhost","license":"MIT","pkg":"prepend-http"}]
+}

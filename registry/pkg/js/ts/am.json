@@ -1,0 +1,3 @@
+{
+  "tsame": ["2.0.1","npm:tsame@2.0.1","sha256-cLYyv2phB2j/iQmF9Q08V0BbhQ8nS4uuxlLz8koIP+E=",1542052834,[],{"desc":"the logic behind tap's t.same() and t.strictSame()","license":"ISC"}]
+}

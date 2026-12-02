@@ -1,0 +1,4 @@
+{
+  "uid": ["2.0.2","npm:uid@2.0.2","sha256-GEUPyKu0CyT5xVLMhkumheoWbVxi7bO0SxWWNFl5tk8=",1680294598,["@lukeed/csprng"],{"desc":"A tiny (130B to 205B) and fast utility to randomize unique IDs of fixed length","license":"MIT"}],
+  "uid-safe": ["2.1.5","npm:uid-safe@2.1.5","sha256-kSGQHgQfSG3ZxM2Q0qhYBsk7N+/fUn/8i1rOE0uPcxk=",1501730858,["random-bytes"],{"desc":"URL and cookie safe UIDs","license":"MIT"}]
+}

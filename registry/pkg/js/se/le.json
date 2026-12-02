@@ -1,0 +1,6 @@
+{
+  "select": ["1.1.2","npm:select@1.1.2","sha256-DbFBvybnUrxebJjmh4oPQIsUTsMa5Xzl/ylGjI6zbSo=",1486538734,[],{"desc":"Programmatically select the text of a HTML element","license":"MIT"}],
+  "selenium-server": ["3.141.59","npm:selenium-server@3.141.59","sha256-ReJe2OlKd3PS06XWOi1xXvtBwe6gVSJMuHW3X/bl5gA=",1542396123,[],{"bin":{"selenium":"bin/selenium"},"desc":"Selenium in an npm package","license":"BSD-3-Clause"}],
+  "selenium-webdriver": ["3.6.0","npm:selenium-webdriver@3.6.0","sha256-X2Xv3kVFv+D9ouBvRVep+TUvGB+ezSh12faqG0V3yRg=",1507248961,["jszip",["rimraf@2","rimraf"],["tmp@0.0","tmp"],["xml2js@0.4","xml2js"]],{"desc":"The official WebDriver JavaScript bindings from the Selenium project","license":"Apache-2.0"}],
+  "selenium-webdriver@4": ["4.27.0","npm:selenium-webdriver@4.27.0","sha256-KLSeeDwSQaHdW445yF/7ZDkYzVOuP8axka0LGi6A0w4=",1732544859,["@bazel/runfiles","jszip","tmp","ws"],{"desc":"The official WebDriver JavaScript bindings from the Selenium project","license":"Apache-2.0","pkg":"selenium-webdriver"}]
+}

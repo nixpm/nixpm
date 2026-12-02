@@ -1,0 +1,5 @@
+{
+  "d3-array": ["3.2.5","npm:d3-array@3.2.5","sha256-6txEjnIq3B9POn5dur7isgE24VYqGLmemk3FmmbgK8k=",1793682888,["internmap"],{"desc":"Array manipulation, ordering, searching, summarizing, etc.","license":"ISC"}],
+  "d3-array@2": ["2.12.1","npm:d3-array@2.12.1","sha256-AjqsUDFxmg09nq61Rn40arhRJm3sECDR5ktY58XTzhk=",1616604445,[["internmap@1","internmap"]],{"desc":"Array manipulation, ordering, searching, summarizing, etc.","license":"BSD-3-Clause","pkg":"d3-array"}],
+  "d3-axis": ["3.0.1","npm:d3-axis@3.0.1","sha256-wcnXMYIsumRpFHt0MCn6fzETPnmMAxYNbhK5vXVRWlQ=",1793693940,[],{"desc":"Displays automatic reference lines for scales.","license":"ISC"}]
+}

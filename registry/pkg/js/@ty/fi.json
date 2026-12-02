@@ -1,0 +1,3 @@
+{
+  "@types/figlet": ["1.12.0","npm:@types/figlet@1.12.0","sha256-BS0hIbnMJ1viJL0VJXEe1l7bcNPrVmkLyxxsHMP9PVM=",1793210740,["figlet"],{"desc":"Stub TypeScript definitions entry for figlet, which provides its own types definitions","license":"MIT"}]
+}

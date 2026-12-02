@@ -1,0 +1,3 @@
+{
+  "@changesets/parse": ["1.0.0","npm:@changesets/parse@1.0.0","sha256-bXY8a0IukKRU9cZe+YuPl2F9UAXk1iL5LuDO2QDpMcg=",1786450033,["@changesets/types","yaml"],{"desc":"Parse a changeset file's contents into a usable json object","license":"MIT"}]
+}

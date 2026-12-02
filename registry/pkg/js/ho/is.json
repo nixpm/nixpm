@@ -1,0 +1,4 @@
+{
+  "hoist-non-react-statics": ["3.3.2","npm:hoist-non-react-statics@3.3.2","sha256-eZiFEkmy/HthIpyyfuVH6yWBrq2Ot6tD5yRndqHMoUM=",1579735262,[["react-is@16","react-is"]],{"desc":"Copies non-react specific statics from a child component to a parent component","license":"BSD-3-Clause"}],
+  "hoist-non-react-statics@2": ["2.5.5","npm:hoist-non-react-statics@2.5.5","sha256-iTEKf8pilBvm9L3yvot0dsiPUeEvt+zYq75k1+j4gR0=",1529342763,[],{"desc":"Copies non-react specific statics from a child component to a parent component","license":"BSD-3-Clause","pkg":"hoist-non-react-statics"}]
+}

@@ -1,0 +1,5 @@
+{
+  "passport": ["0.7.0","npm:passport@0.7.0","sha256-IRM3Q1Iz4J7ktIaAGMDprY+BFqCb1F5Yu1mxaBM9ZmI=",1701125858,["passport-strategy","pause","utils-merge"],{"desc":"Simple, unobtrusive authentication for Node.js.","license":"MIT"}],
+  "passport-strategy": ["1.0.0","npm:passport-strategy@1.0.0","sha256-pE3yymfhDc+eCy+JXhbst7064PVvZKk5SwkncqUaFrI=",1375390394,[],{"desc":"An abstract class implementing Passport's strategy API."}],
+  "password-prompt": ["1.1.3","npm:password-prompt@1.1.3","sha256-F6UvqHwsmgG7Y2PQPTfT0smOAmqJM/upfduWHQQ9ZTU=",1690324248,[["ansi-escapes@4","ansi-escapes"],"cross-spawn"],{"desc":"cross-platform masked or hidden prompt","license":"0BSD"}]
+}

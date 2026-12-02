@@ -1,3 +1,8 @@
 {
-  "onetime": ["7.0.0","npm:onetime@7.0.0","sha256-TAZW9RajakZjMjRyFrv3acojz0gb9ahHuzEGtqWfM74=",1699216923,["mimic-function"],{"desc":"Ensure a function is only called once","license":"MIT"}]
+  "onetime": ["7.0.0","npm:onetime@7.0.0","sha256-TAZW9RajakZjMjRyFrv3acojz0gb9ahHuzEGtqWfM74=",1699216923,["mimic-function"],{"desc":"Ensure a function is only called once","license":"MIT"}],
+  "onetime@1": ["1.1.0","npm:onetime@1.1.0","sha256-p9KoXeRU2plmRPQRf8Uinc58PSVmdk0qvqfrJ5OqIBA=",1450398655,[],{"desc":"Only call a function once","license":"MIT","pkg":"onetime"}],
+  "onetime@2": ["2.0.1","npm:onetime@2.0.1","sha256-mNRwuXHq44+X88LSXDa/mDQo6Gbr7ail0os6Yn0j8ao=",1489980257,[["mimic-fn@1","mimic-fn"]],{"desc":"Ensure a function is only called once","license":"MIT","pkg":"onetime"}],
+  "onetime@5": ["5.1.2","npm:onetime@5.1.2","sha256-IlWxpAaeV+41VqHMcJLBSFazIsiYMEs5PrBtQGQyqrg=",1597004944,[["mimic-fn@2","mimic-fn"]],{"desc":"Ensure a function is only called once","license":"MIT","pkg":"onetime"}],
+  "onetime@6": ["6.0.0","npm:onetime@6.0.0","sha256-OLvqBehDSwwxnEBeno1ROWeoSM2+uo3qqSJv3QXtImk=",1617889684,[["mimic-fn@4","mimic-fn"]],{"desc":"Ensure a function is only called once","license":"MIT","pkg":"onetime"}],
+  "onetime@8": ["8.0.0","npm:onetime@8.0.0","sha256-jlVuGs3LiVlp/mF3c2q9deOGf7PeTDlEhPAdVnhYT2o=",1770018144,["mimic-function"],{"desc":"Ensure a function is only called once","license":"MIT","pkg":"onetime"}]
 }

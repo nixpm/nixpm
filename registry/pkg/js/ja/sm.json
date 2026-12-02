@@ -1,0 +1,12 @@
+{
+  "jasmine": ["7.0.0","npm:jasmine@7.0.0","sha256-0Mn/Wy7ywAbJYBaZ9Ya1q0wnkedp83JkYGizesyfRoI=",1786824797,["@jasminejs/reporters",["glob@10","glob"],["jasmine-core@7","jasmine-core"]],{"bin":{"jasmine":"bin/jasmine.js"},"desc":"CLI for Jasmine, a simple JavaScript testing framework for browsers and Node","license":"MIT"}],
+  "jasmine-core": ["4.6.1","npm:jasmine-core@4.6.1","sha256-ptFdqQqpONMB+WO3LSMdCCpjwOdpqKxq/ubHN1+MrNE=",1716657975,[],{"desc":"Simple JavaScript testing framework for browsers and node.js","license":"MIT"}],
+  "jasmine-core@2": ["2.8.0","npm:jasmine-core@2.8.0","sha256-1WGjLgrjK+ZtMeTJ9WK0hpozp0fGxqS8oPsAuqx9fGw=",1503600883,[],{"desc":"Official packaging of Jasmine's core files for use by Node.js projects.","license":"MIT","pkg":"jasmine-core"}],
+  "jasmine-core@7": ["7.0.2","npm:jasmine-core@7.0.2","sha256-clkFTae9liJNybzDbCGUEWSnAt5aB3Yd2qmwfQbjYu8=",1787186063,[],{"desc":"Simple JavaScript testing framework for browsers and node.js","license":"MIT","pkg":"jasmine-core"}],
+  "jasmine-growl-reporter": ["2.0.0","npm:jasmine-growl-reporter@2.0.0","sha256-LGvDoys2g2MsM9zWkzISFkK4hb6pDM1GYnlKyEQMn04=",1536305410,["growl"],{"license":"MIT"}],
+  "jasmine-node": ["3.0.0","npm:jasmine-node@3.0.0","sha256-N7O7gxrQiIJtykTp2GQroT+8Gc4bQzx69vAmioIU+Co=",1558476894,["coffeescript","gaze","jasmine-growl-reporter","jasmine-reporters",["mkdirp@0.3","mkdirp"],"requirejs",["underscore@1","underscore"],"walkdir"],{"bin":{"jasmine-node":"bin/jasmine-node"},"desc":"DOM-less simple JavaScript BDD testing framework for Node","license":"MIT"}],
+  "jasmine-reporters": ["1.0.2","npm:jasmine-reporters@1.0.2","sha256-yl+ULvkHKZfHkv7zl7276X1O2ZRHUTCzZkMJlvkRF3w=",1430332604,[["mkdirp@0.3","mkdirp"]],{"desc":"Reporters for the Jasmine BDD Framework"}],
+  "jasmine-spec-reporter": ["7.0.0","npm:jasmine-spec-reporter@7.0.0","sha256-HYZoZO9kCjZoJTMAT0dDCxdTBL234F1kH9Bikz/xICQ=",1618064289,["colors"],{"desc":"Spec reporter for jasmine behavior-driven development framework","license":"Apache-2.0"}],
+  "jasmine@2": ["2.8.0","npm:jasmine@2.8.0","sha256-g46eta4q2JQnhELand+fQpIxNTQgs5Y1dxoQi+zy7xY=",1503601512,["exit",["glob@7","glob"],["jasmine-core@2","jasmine-core"]],{"bin":{"jasmine":"bin/jasmine.js"},"desc":"Command line jasmine","license":"MIT","pkg":"jasmine"}],
+  "jasminewd2": ["2.2.0","npm:jasminewd2@2.2.0","sha256-hDEXQiwkJxzSk+QYv5WTvDipDRN2daYY3lohkTyNJiU=",1507244698,[],{"desc":"WebDriverJS adapter for Jasmine2.","license":"MIT"}]
+}

@@ -1,3 +1,5 @@
 {
-  "argparse": ["3.0.4","npm:argparse@3.0.4","sha256-j2FxwVqf9LgTN3VSzGU3jy9n/ShSE0nqOhCQ+BoNzQM=",1792826182,[],{"desc":"CLI arguments parser. Native port of python's argparse.","license":"PSF-2.0"}]
+  "argparse": ["3.0.4","npm:argparse@3.0.4","sha256-j2FxwVqf9LgTN3VSzGU3jy9n/ShSE0nqOhCQ+BoNzQM=",1792826182,[],{"desc":"CLI arguments parser. Native port of python's argparse.","license":"PSF-2.0"}],
+  "argparse@1": ["1.0.10","npm:argparse@1.0.10","sha256-6xIfdvWgo7qjBYOsYb2ONE1VoJTC1+6TSooyZlqqhVM=",1518704641,[["sprintf-js@1","sprintf-js"]],{"desc":"Very powerful CLI arguments parser. Native port of argparse - python's options parsing library","license":"MIT","pkg":"argparse"}],
+  "argparse@2": ["2.0.1","npm:argparse@2.0.1","sha256-+v7oJKHcy2HR8XoEtVbDpl5zL5DeGcDB2Q3HO7xJaLc=",1598649266,[],{"desc":"CLI arguments parser. Native port of python's argparse.","license":"Python-2.0","pkg":"argparse"}]
 }

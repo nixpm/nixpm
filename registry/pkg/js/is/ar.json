@@ -1,0 +1,5 @@
+{
+  "isarray": ["2.0.5","npm:isarray@2.0.5","sha256-RJLBeZgYHQtWnj9N67T92krmNciVv5R1mefQjp9Inic=",1562592082,[],{"desc":"Array#isArray for older browsers","license":"MIT"}],
+  "isarray@0.0": ["0.0.1","npm:isarray@0.0.1","sha256-V6gTdDJYc+rZ98vakiyeVCe/hR6GgyRbv305T0nmQUg=",1369676435,[],{"desc":"Array#isArray for older browsers","license":"MIT","pkg":"isarray"}],
+  "isarray@1": ["1.0.0","npm:isarray@1.0.0","sha256-MgGyCOqRFUXaO8KLEId+Y33InKHReFgmLkbofWbfhgA=",1449741907,[],{"desc":"Array#isArray for older browsers","license":"MIT","pkg":"isarray"}]
+}

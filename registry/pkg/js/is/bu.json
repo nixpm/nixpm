@@ -1,0 +1,3 @@
+{
+  "isbuffer": ["0.0.0","npm:isbuffer@0.0.0","sha256-cIfiTEjMHFgCNeph6IFK/cjbNJ9vuUNXRyEg1/sZKEc=",1368517320,[],{"desc":"isBuffer for node and browser (supports typed arrays)","license":"MIT"}]
+}

@@ -1,0 +1,9 @@
+{
+  "is-callable": ["1.2.7","npm:is-callable@1.2.7","sha256-7h/ZjgrSnEtMqP8EQvVCNjfvNS7ZQ03uQIqtAG7afmw=",1663973379,[],{"desc":"Is this JS value callable? Works with Functions and GeneratorFunctions, despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-ci": ["4.1.0","npm:is-ci@4.1.0","sha256-ykdcowI94ukZ351rZwBY9Oq20LyLEaYASLwMb6yp834=",1733646195,["ci-info"],{"bin":{"is-ci":"bin.js"},"desc":"Detect if the current environment is a CI server","license":"MIT"}],
+  "is-ci@1": ["1.2.1","npm:is-ci@1.2.1","sha256-LOSfpS+K6zcOs6ayWfinQMWc6iiwn/7a2j2JhOvhilk=",1536479359,[["ci-info@1","ci-info"]],{"bin":{"is-ci":"bin.js"},"desc":"Detect if the current environment is a CI server","license":"MIT","pkg":"is-ci"}],
+  "is-ci@2": ["2.0.0","npm:is-ci@2.0.0","sha256-iqQRiQ0SQ2PPnzJwlGXf6FGIZchkk0UxyY81rY1Ph5M=",1544046590,[["ci-info@2","ci-info"]],{"bin":{"is-ci":"bin.js"},"desc":"Detect if the current environment is a CI server","license":"MIT","pkg":"is-ci"}],
+  "is-class-hotfix": ["0.0.6","npm:is-class-hotfix@0.0.6","sha256-++UoY7+LR5LSUyOAdiz9+HSsjiOttc7J2KE6DS1r1h4=",1537545454,[],{"desc":"Check if function is an ES6 class.","license":"MIT"}],
+  "is-core-module": ["2.18.0","npm:is-core-module@2.18.0","sha256-GFGo38PHIE8h+/DfBCwc/MIHCMY01Lu+SFywbYJUgKY=",1793727946,["hasown"],{"desc":"Is this specifier a node.js core module?","license":"MIT"}],
+  "is-cwebp-readable": ["3.0.0","npm:is-cwebp-readable@3.0.0","sha256-Q8FGKUk+xnCMiTRpABP9ltAR3kncYlCWTgsFieMv3W8=",1545054532,[["file-type@10","file-type"]],{"desc":"Check if a Buffer/Uint8Array is available for cwebp image source","license":"ISC"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@ant-design/fast-color": ["3.0.1","npm:@ant-design/fast-color@3.0.1","sha256-lgapq4bUchq10ukO3UjzKC7y728qBEJIGp8QnQ4kdGk=",1769399294,[],{"desc":"fast and small color class","license":"MIT"}],
+  "@ant-design/fast-color@2": ["2.0.6","npm:@ant-design/fast-color@2.0.6","sha256-ZmKjLKyZ1uSYvol7M1qiOLgMM7OpFVPtk/xvL5oOfIw=",1722952943,[["@babel/runtime@7","@babel/runtime"]],{"desc":"fast and small color class","license":"MIT","pkg":"@ant-design/fast-color"}]
+}

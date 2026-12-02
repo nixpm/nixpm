@@ -1,0 +1,7 @@
+{
+  "buildcheck": ["0.0.7","npm:buildcheck@0.0.7","sha256-hSEqot7YHcDiul8x+mQ1/0g000WfOKAM9uka/tNT0aE=",1764111735,[],{"desc":"Build environment checking (a la autoconf) for node.js"}],
+  "builtin-modules": ["5.5.0","npm:builtin-modules@5.5.0","sha256-vcIQkEIeP9jJWczE1T6ikVISQ/HOSzMmpOte7g19t5I=",1793528966,[],{"desc":"A static list of the Node.js builtin modules from the latest Node.js version","license":"MIT"}],
+  "builtin-modules@1": ["1.1.1","npm:builtin-modules@1.1.1","sha256-bhuQ5gk+uuXVzh7PmDoRSDA0/7IBSJvJuBihd1qwizc=",1451655873,[],{"desc":"List of the Node.js builtin modules","license":"MIT","pkg":"builtin-modules"}],
+  "builtin-modules@3": ["3.3.0","npm:builtin-modules@3.3.0","sha256-+qfcZEJ1TO3KnLuSZt4pXtlj1yd2dAnkMfEGxPI24QI=",1652341713,[],{"desc":"List of the Node.js builtin modules","license":"MIT","pkg":"builtin-modules"}],
+  "builtin-status-codes": ["3.0.0","npm:builtin-status-codes@3.0.0","sha256-+nOuveq2Luq8266jxVlgQ8MLYlu6eZks5730D9sCONY=",1467230250,[],{"desc":"The map of HTTP status codes from the builtin http module","license":"MIT"}]
+}

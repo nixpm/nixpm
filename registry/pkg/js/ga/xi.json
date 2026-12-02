@@ -1,0 +1,5 @@
+{
+  "gaxios": ["8.3.3","npm:gaxios@8.3.3","sha256-Fra6ebNo/7Ji9uFWbja2vUlS5EzKYlsuMtlk34BtSi4=",1794587303,["extend",["https-proxy-agent@7","https-proxy-agent"],"node-fetch"],{"desc":"A simple common HTTP client specifically for Google APIs and services.","license":"Apache-2.0"}],
+  "gaxios@4": ["4.3.3","npm:gaxios@4.3.3","sha256-RTd9IJ5JR5DJQ5J/5CtdGwNvDlWht58vQz0MkVcnIqY=",1649710247,["abort-controller","extend","https-proxy-agent",["is-stream@2","is-stream"],["node-fetch@2","node-fetch"]],{"desc":"A simple common HTTP client specifically for Google APIs and services.","license":"Apache-2.0","pkg":"gaxios"}],
+  "gaxios@7": ["7.3.1","npm:gaxios@7.3.1","sha256-evaaf5CLczRsvAZ3aebV/iXLONgGVOjkwhUsAGio3c4=",1786558558,["extend",["https-proxy-agent@7","https-proxy-agent"],"node-fetch"],{"desc":"A simple common HTTP client specifically for Google APIs and services.","license":"Apache-2.0","pkg":"gaxios"}]
+}

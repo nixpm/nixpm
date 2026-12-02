@@ -1,0 +1,5 @@
+{
+  "@prisma/debug": ["7.10.1","npm:@prisma/debug@7.10.1","sha256-ZJbKUA+F95S0t+j1skMOXNQtneZ3nHjUw+2co11vs2Y=",1792091386,[],{"desc":"This package is intended for Prisma's internal use","license":"Apache-2.0"}],
+  "@prisma/debug@7": ["7.2.0","npm:@prisma/debug@7.2.0","sha256-1fgybI63YHtRZzhVDRqpCGq58ltX8WDh20bYLdFiIjA=",1765983182,[],{"desc":"This package is intended for Prisma's internal use","license":"Apache-2.0","pkg":"@prisma/debug"}],
+  "@prisma/dev": ["0.24.17","npm:@prisma/dev@0.24.17","sha256-WE/eZ0VvCD9vu5MxAXCuUmt4mYFUU0RqJFZwz4tljfc=",1785145594,["@electric-sql/pglite-socket","@electric-sql/pglite-tools",["@electric-sql/pglite@0.4","@electric-sql/pglite"],["@prisma/get-platform@7","@prisma/get-platform"],"@prisma/query-plan-executor","@prisma/streams-local",["find-my-way@9","find-my-way"],["foreground-child@3","foreground-child"],"get-port-please","pathe","proper-lockfile",["remeda@2","remeda"],["std-env@3","std-env"],["valibot@1","valibot"],"zeptomatch"],{"desc":"A local Prisma Postgres server for development and testing","license":"ISC"}]
+}

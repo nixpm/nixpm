@@ -1,0 +1,3 @@
+{
+  "@nicolo-ribaudo/eslint-scope-5-internals": ["5.1.1","npm:@nicolo-ribaudo/eslint-scope-5-internals@5.1.1","sha256-XaBVk2NZ3pV9n4GXOQ16wv/ysXtgtNb7/dW4jFY1UqU=",1662388319,[["eslint-scope@5","eslint-scope"]],{"desc":"Proxy package exposing internals of eslint-scope@5 for @babel/eslint-parser","license":"MIT"}]
+}

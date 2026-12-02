@@ -1,0 +1,3 @@
+{
+  "@nodable/entities": ["3.1.0","npm:@nodable/entities@3.1.0","sha256-aRDTtZP40flBW9ZsZW0RZI1uZDvzZMGeSgI3CYym5Vc=",1790655342,[],{"desc":"Entity parser for XML, HTML, External entites with security and NCR control","license":"MIT"}]
+}

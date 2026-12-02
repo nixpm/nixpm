@@ -1,0 +1,4 @@
+{
+  "irregular-plurals": ["3.5.0","npm:irregular-plurals@3.5.0","sha256-aDG9tJFV1eu92IzeMvD3LFYk4pJO0WMf409tnzYhNhI=",1678524105,[],{"desc":"Map of nouns to their irregular plural form","license":"MIT"}],
+  "irregular-plurals@1": ["1.4.0","npm:irregular-plurals@1.4.0","sha256-UQx0OVsyC/8oOgxdHWk3tpShZ8H5M1adx2PxevBJIhE=",1507866438,[],{"desc":"Map of nouns to their irregular plural form","license":"MIT","pkg":"irregular-plurals"}]
+}

@@ -1,0 +1,4 @@
+{
+  "fs-readdir-recursive": ["1.1.0","npm:fs-readdir-recursive@1.1.0","sha256-XtcUsiQvsMRNgwFRiaUTKAjKWgsREZRFCODTWiTsQ4w=",1510328890,[],{"desc":"Recursively read a directory","license":"MIT"}],
+  "fs.realpath": ["1.0.0","npm:fs.realpath@1.0.0","sha256-oPk2F5VP+ECdKr8qs3h0dziW0mK71uwTUrbgulLI/ks=",1466015945,[],{"desc":"Use node's fs.realpath, but fall back to the JS implementation if the native one fails","license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "damerau-levenshtein": ["1.0.8","npm:damerau-levenshtein@1.0.8","sha256-ztLc9UYtOBIyFKSJ7WnN2JwOWKNgfPO4AQC+mkEE3rY=",1641501169,[],{"desc":"Damerau - Levenshtein distance by The Spanish Inquisition + relative distance","license":"BSD-2-Clause"}]
+}

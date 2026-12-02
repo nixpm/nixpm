@@ -1,0 +1,3 @@
+{
+  "good-listener": ["1.2.2","npm:good-listener@1.2.2","sha256-wPo/Sg5ZCboEWBlmdFFCv0IupdKZ8jf4izEMSQK+zwM=",1488304566,["delegate"],{"desc":"A more versatile way of adding & removing event listeners","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@commitlint/message": ["21.2.0","npm:@commitlint/message@21.2.0","sha256-3sCjPwjSQZXfW2VcYmOlm1sgTYWU84HtiEJTuRFCBFs=",1782813229,[],{"desc":"Lint your commit messages","license":"MIT"}]
+}

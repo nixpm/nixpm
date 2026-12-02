@@ -1,0 +1,3 @@
+{
+  "vows": ["0.8.3","npm:vows@0.8.3","sha256-Rw+prnXKUF3ayvdmRPfAs6N6VS/xAqfX1P3klgzrPA8=",1571174457,[["diff@4","diff"],"eyes",["glob@7","glob"]],{"bin":{"vows":"bin/vows"},"desc":"Asynchronous BDD & continuous integration for node.js","license":"MIT"}]
+}

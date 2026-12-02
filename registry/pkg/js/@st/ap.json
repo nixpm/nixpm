@@ -1,0 +1,3 @@
+{
+  "@storybook/api": ["5.3.21","npm:@storybook/api@5.3.21","sha256-AxcuTcZ6ZEEyp0QPDoOy0sz9D2ufqW5r7NtgQ3RDDug=",1598573455,["@reach/router",["@storybook/channels@5","@storybook/channels"],["@storybook/client-logger@5","@storybook/client-logger"],["@storybook/core-events@5","@storybook/core-events"],["@storybook/csf@0.0","@storybook/csf"],["@storybook/router@5","@storybook/router"],["@storybook/theming@5","@storybook/theming"],"@types/reach__router","core-js",["fast-deep-equal@2","fast-deep-equal"],"global","lodash","memoizerific","prop-types",["react@16","react"],["semver@6","semver"],"shallow-equal","store2",["telejson@3","telejson"],"util-deprecate"],{"desc":"Core Storybook API & Context","license":"MIT"}]
+}

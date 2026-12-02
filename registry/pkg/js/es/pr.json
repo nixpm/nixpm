@@ -1,3 +1,10 @@
 {
-  "espree": ["11.2.0","npm:espree@11.2.0","sha256-Dtp1HstHDDQOfBIW1rRzr/wdamstl4BjGYR1Z6zbS7g=",1772836360,["acorn","acorn-jsx","eslint-visitor-keys"]]
+  "espree": ["11.2.0","npm:espree@11.2.0","sha256-Dtp1HstHDDQOfBIW1rRzr/wdamstl4BjGYR1Z6zbS7g=",1772836360,["acorn","acorn-jsx","eslint-visitor-keys"]],
+  "espree@10": ["10.4.0","npm:espree@10.4.0","sha256-FRQqQKUp86SDjHZ+MZR3lbk/nb7AI4H8oalhegOKGlE=",1749483963,["acorn","acorn-jsx",["eslint-visitor-keys@4","eslint-visitor-keys"]],{"desc":"An Esprima-compatible JavaScript parser built on Acorn","license":"BSD-2-Clause","pkg":"espree"}],
+  "espree@5": ["5.0.1","npm:espree@5.0.1","sha256-Ql6qE6xMNUR4ILeuD6U6WTXB8lo25T+Dj8NcqCPN4WI=",1550259578,["acorn-jsx",["acorn@6","acorn"],["eslint-visitor-keys@1","eslint-visitor-keys"]],{"desc":"An Esprima-compatible JavaScript parser built on Acorn","license":"BSD-2-Clause","pkg":"espree"}],
+  "espree@6": ["6.2.1","npm:espree@6.2.1","sha256-uHV4rljAHzPI7T2WrpP0bSnDJESRhOe57bTa98KFgNM=",1583869882,["acorn-jsx",["acorn@7","acorn"],["eslint-visitor-keys@1","eslint-visitor-keys"]],{"desc":"An Esprima-compatible JavaScript parser built on Acorn","license":"BSD-2-Clause","pkg":"espree"}],
+  "espree@9": ["9.6.1","npm:espree@9.6.1","sha256-MmLjL+4VVeLurXw+/6Byf4S6KvOotFT34h1UKIr/hN0=",1689349670,["acorn","acorn-jsx",["eslint-visitor-keys@3","eslint-visitor-keys"]],{"desc":"An Esprima-compatible JavaScript parser built on Acorn","license":"BSD-2-Clause","pkg":"espree"}],
+  "esprima": ["4.0.1","npm:esprima@4.0.1","sha256-1+SuAJDLWU9BTTp5ceLHWDAlVfETkd5VW35T9kxNNg0=",1531471154,[],{"bin":{"esparse":"bin/esparse.js","esvalidate":"bin/esvalidate.js"},"desc":"ECMAScript parsing infrastructure for multipurpose analysis","license":"BSD-2-Clause"}],
+  "esprima@2": ["2.7.3","npm:esprima@2.7.3","sha256-K+28KXg9mEsh42iKvfuBeJd6UvQNvqotsY1ijZACLEo=",1472013605,[],{"bin":{"esparse":"bin/esparse.js","esvalidate":"bin/esvalidate.js"},"desc":"ECMAScript parsing infrastructure for multipurpose analysis","license":"BSD-2-Clause","pkg":"esprima"}],
+  "esprima@3": ["3.1.3","npm:esprima@3.1.3","sha256-z9qhhpUu0QlTcW37jH1yiQppxx5hyqUIAFKZ3nFVm1o=",1482463106,[],{"bin":{"esparse":"bin/esparse.js","esvalidate":"bin/esvalidate.js"},"desc":"ECMAScript parsing infrastructure for multipurpose analysis","license":"BSD-2-Clause","pkg":"esprima"}]
 }

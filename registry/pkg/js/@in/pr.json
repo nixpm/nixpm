@@ -1,0 +1,4 @@
+{
+  "@inquirer/prompts": ["8.8.1","npm:@inquirer/prompts@8.8.1","sha256-M0/NF7EjyKfHJ2gfLOSp64Ik/Y4o2/mOGaxSAH76EDo=",1795305834,["@inquirer/checkbox","@inquirer/confirm","@inquirer/editor","@inquirer/expand","@inquirer/input","@inquirer/number","@inquirer/password","@inquirer/rawlist","@inquirer/search","@inquirer/select"],{"desc":"Inquirer prompts, combined in a single package","license":"MIT"}],
+  "@inquirer/prompts@8": ["8.8.0","npm:@inquirer/prompts@8.8.0","sha256-Zh3QeFOWRfGnCdyiC7KujMq5RaXcLQgq4M761EOKiTA=",1794348905,["@inquirer/checkbox","@inquirer/confirm","@inquirer/editor","@inquirer/expand","@inquirer/input","@inquirer/number","@inquirer/password","@inquirer/rawlist","@inquirer/search","@inquirer/select"],{"desc":"Inquirer prompts, combined in a single package","license":"MIT","pkg":"@inquirer/prompts"}]
+}

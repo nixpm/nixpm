@@ -1,0 +1,3 @@
+{
+  "filter-obj": ["6.1.0","npm:filter-obj@6.1.0","sha256-XCLHEP/g8ZEzsEcHeVzfox8qhRa0vNxphL5f63AWkY0=",1716806922,[],{"desc":"Filter object keys and values into a new object","license":"MIT"}]
+}

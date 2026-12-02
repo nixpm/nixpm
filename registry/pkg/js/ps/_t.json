@@ -1,0 +1,3 @@
+{
+  "ps-tree": ["1.2.0","npm:ps-tree@1.2.0","sha256-3DAhu7STWa6e8/rzdhtEHtwjnyjb8U7hHwDVDmj3DYc=",1543261164,[["event-stream@3","event-stream"]],{"bin":{"ps-tree":"bin/ps-tree.js"},"desc":"Get all children of a pid","license":"MIT"}]
+}

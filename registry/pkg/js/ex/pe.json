@@ -1,0 +1,5 @@
+{
+  "expect": ["30.5.2","npm:expect@30.5.2","sha256-+BWbGenLui6pWcjXCbANE8htbUbeBupDfUktdUteRtQ=",1789740049,["@jest/expect-utils","@jest/get-type","jest-matcher-utils","jest-message-util","jest-mock","jest-util"],{"license":"MIT"}],
+  "expect-type": ["1.4.0","npm:expect-type@1.4.0","sha256-4XAqSIHZw0LBpNGYrIxX4o15QyX9oMOBuetBFI6UpIU=",1782394883,[],{"license":"Apache-2.0"}],
+  "expect.js": ["0.3.1","npm:expect.js@0.3.1","sha256-GJ33a8IoD/D1CNwhKwVF5PcjpUAV++hJ4tD1N6FHMYA=",1392909827,[],{"desc":"BDD style assertions for node and the browser."}]
+}

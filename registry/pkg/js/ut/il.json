@@ -1,0 +1,11 @@
+{
+  "util": ["0.12.5","npm:util@0.12.5","sha256-JnT1T9zsNRe31xMo4eDxTv4nsYX1TX3Cp99WrGnPVA8=",1665951987,["inherits","is-arguments","is-generator-function","is-typed-array","which-typed-array"],{"desc":"Node.js's util module for all engines","license":"MIT"}],
+  "util-deprecate": ["1.0.2","npm:util-deprecate@1.0.2","sha256-rIdgRwu72yh5o+nvWoU8FWww1LMLAIKmtv8wPKglaeY=",1444243060,[],{"desc":"The Node.js `util.deprecate()` function with browser support","license":"MIT"}],
+  "util@0.10": ["0.10.4","npm:util@0.10.4","sha256-66MIkEKWGe14y4bbElt25jMlR1RRuqXvL6MzpPS+Uos=",1528061603,[["inherits@2","inherits"]],{"desc":"Node.JS util module","license":"MIT","pkg":"util"}],
+  "util@0.11": ["0.11.1","npm:util@0.11.1","sha256-ntuvQcxcXS6OUJfYmbPQJHQ3zO05TBQp75u952Fi5Sk=",1541076327,[["inherits@2","inherits"]],{"desc":"Node.JS util module","license":"MIT","pkg":"util"}],
+  "utila": ["0.4.0","npm:utila@0.4.0","sha256-rSdG+/++WuyWSrXcZdS8Kq4RhuOr1mv92eEZPd/q9AU=",1413972463,[],{"desc":"notareplacementforunderscore","license":"MIT"}],
+  "utile": ["0.2.1","npm:utile@0.2.1","sha256-0kf8b0L5tvOOFF2vEOWTiWtKNM/ooHzsh/J7+hno4HA=",1385966038,[["async@0.2","async"],"deep-equal","i",["mkdirp@0.5","mkdirp"],["ncp@0.4","ncp"],["rimraf@2","rimraf"]],{"desc":"A drop-in replacement for `util` with some additional advantageous functions"}],
+  "utility": ["2.5.1","npm:utility@2.5.1","sha256-wzGVFUjcd205y+d404cNfuWL6Yn+4M0CrNOQwbW9ZFo=",1794667779,["escape-html","unescape","ylru"],{"desc":"A collection of useful utilities.","license":"MIT"}],
+  "utility@1": ["1.18.0","npm:utility@1.18.0","sha256-QLL/v3OjaJoUgOelQc02f8BihsWZ/YvB6DqH3zGAa00=",1682501285,["copy-to","escape-html",["mkdirp@0.5","mkdirp"],"mz","unescape"],{"desc":"A collection of useful utilities.","license":"MIT","pkg":"utility"}],
+  "utils-merge": ["1.0.1","npm:utils-merge@1.0.1","sha256-x3OhaIt6aOdXy4+UVsOiK5n42zgXmtfmMyLrWUtazbg=",1505866719,[],{"desc":"merge() utility function","license":"MIT"}]
+}

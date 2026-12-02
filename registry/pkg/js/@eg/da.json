@@ -1,0 +1,5 @@
+{
+  "@eggjs/dal-decorator": ["4.1.0","npm:@eggjs/dal-decorator@4.1.0","sha256-NDclwLaEgqTz5quxhkXHTSUwa3LuqxvD9BCGgOloCfw=",1791361361,["@eggjs/core-decorator","@eggjs/rds","@eggjs/tegg-common-util","@eggjs/tegg-types","lodash.snakecase","pluralize"],{"desc":"tegg dal decorator","license":"MIT"}],
+  "@eggjs/dal-plugin": ["4.1.0","npm:@eggjs/dal-plugin@4.1.0","sha256-PzWNknV1nyI1frwpVB4cvfHMttHCykUCh/PyVHbqTQw=",1791361506,["@eggjs/aop-decorator","@eggjs/core-decorator","@eggjs/dal-decorator","@eggjs/dal-runtime","@eggjs/lifecycle","@eggjs/metadata","@eggjs/tegg-common-util","@eggjs/tegg-loader","@eggjs/tegg-types","@eggjs/transaction-decorator"],{"desc":"dal plugin for egg"}],
+  "@eggjs/dal-runtime": ["4.1.0","npm:@eggjs/dal-runtime@4.1.0","sha256-Q8sJY3nvrBNb/9jO2kqio6mK90uHEXjXpNNe34M1nyE=",1791361501,["@eggjs/core-decorator","@eggjs/dal-decorator","@eggjs/rds","@eggjs/tegg-loader","@eggjs/tegg-types",["js-beautify@1","js-beautify"],"lodash","nunjucks","sdk-base",["sqlstring@2","sqlstring"]],{"desc":"tegg dal runtime","license":"MIT"}]
+}

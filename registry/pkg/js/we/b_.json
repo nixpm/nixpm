@@ -1,0 +1,8 @@
+{
+  "web-namespaces": ["2.0.1","npm:web-namespaces@2.0.1","sha256-IhCbLbq2YI8EQz1CnV4al5IwckFwHWl8woeg/yEM3Oc=",1636136036,[],{"desc":"Map of web namespaces","license":"MIT"}],
+  "web-streams-polyfill": ["3.3.3","npm:web-streams-polyfill@3.3.3","sha256-/jPptYJm3HSW2pFGBgnIaaqzQsqbvDKtAXlfhTK96YM=",1708118147,[],{"desc":"Web Streams, based on the WHATWG spec reference implementation","license":"MIT"}],
+  "web-streams-polyfill@4": ["4.0.0","npm:web-streams-polyfill@4.0.0","sha256-yFOkZel/RnAgfHRx38xuiXAmDyPrY9HU82YaxWjfNSI=",1709157184,[],{"desc":"Web Streams, based on the WHATWG spec reference implementation","license":"MIT","pkg":"web-streams-polyfill"}],
+  "web-vitals": ["6.2.3","npm:web-vitals@6.2.3","sha256-z3HPLiud5D9Dnm1yI8BY4L2OMoE0OCSvzENhfZG/2Rs=",1791194620,[],{"desc":"Easily measure performance metrics in JavaScript","license":"Apache-2.0"}],
+  "web-vitals@6": ["6.2.1","npm:web-vitals@6.2.1","sha256-iiwS8BPj687m/Zri8E9RdoDjkERjVgycxxVI5WzX6T8=",1787771326,[],{"desc":"Easily measure performance metrics in JavaScript","license":"Apache-2.0","pkg":"web-vitals"}],
+  "web-worker": ["1.5.0","npm:web-worker@1.5.0","sha256-XBlfEuCQLfnUG6HHgzHioptypScDl0kvj7aj7QqlxyA=",1738346976,[],{"desc":"Consistent Web Workers in browser and Node.","license":"Apache-2.0"}]
+}

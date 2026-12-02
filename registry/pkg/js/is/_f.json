@@ -1,0 +1,10 @@
+{
+  "is-file-esm": ["1.0.0","npm:is-file-esm@1.0.0","sha256-8tZX2W+ZXUUbv0quDWoEeAkCq9tIWlmZnfrJE+bOJVs=",1601666402,[["read-pkg-up@7","read-pkg-up"]],{"desc":"Determines whether a Node file is a Module (`import`) or a Script (`require`)","license":"MIT"}],
+  "is-finalizationregistry": ["1.1.1","npm:is-finalizationregistry@1.1.1","sha256-UYT0r8+MvZdgbux0O/1Y1l7ug3B2RoQwrtNtSGZP7QE=",1734413839,["call-bound"],{"desc":"Is this value a JS FinalizationRegistry? This module works cross-realm/iframe, and despite ES6 @@toStringTag.","license":"MIT"}],
+  "is-finite": ["1.1.0","npm:is-finite@1.1.0","sha256-nHCgU7Mk6xUAf9uIvmPGspvcbybjphWlOXwDXLlldpk=",1581060978,[],{"desc":"ES2015 Number.isFinite() ponyfill","license":"MIT"}],
+  "is-fullwidth-code-point": ["5.1.0","npm:is-fullwidth-code-point@5.1.0","sha256-Cr8lTMXqE+XoxsktX8TFpRqoEP1GzchqEcT5Uldo3mY=",1756625824,["get-east-asian-width"],{"desc":"Check if the character represented by a given Unicode code point is fullwidth","license":"MIT"}],
+  "is-fullwidth-code-point@1": ["1.0.0","npm:is-fullwidth-code-point@1.0.0","sha256-VK8G+qZPtA3KnNnSnB4I3vPvtL9Dv5G2TorA4UAYQOI=",1437084018,["number-is-nan"],{"desc":"Check if the character represented by a given Unicode code point is fullwidth","license":"MIT","pkg":"is-fullwidth-code-point"}],
+  "is-fullwidth-code-point@2": ["2.0.0","npm:is-fullwidth-code-point@2.0.0","sha256-rkWwf0HWxcw6AGZUBwSopUb9qWOm3pi4RExEGISgLb8=",1474526569,[],{"desc":"Check if the character represented by a given Unicode code point is fullwidth","license":"MIT","pkg":"is-fullwidth-code-point"}],
+  "is-fullwidth-code-point@3": ["3.0.0","npm:is-fullwidth-code-point@3.0.0","sha256-FAwh/1ODBHIw/Tm2EQLvleV6Xkb1qy7AKy6kBEi9ei8=",1552896545,[],{"desc":"Check if the character represented by a given Unicode code point is fullwidth","license":"MIT","pkg":"is-fullwidth-code-point"}],
+  "is-function": ["1.0.2","npm:is-function@1.0.2","sha256-X8j4XV2bGsN2FHw64/Q/edvOMuF5HN03ZneyehDPKGM=",1587579854,[],{"desc":"is that thing a function? Use this module to find out","license":"MIT"}]
+}

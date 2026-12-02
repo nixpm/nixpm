@@ -1,0 +1,3 @@
+{
+  "elliptic": ["6.6.1","npm:elliptic@6.6.1","sha256-8hNXTJj66OcTpr/9wA9GwXWzDpZcjqXFffFc4OvuNhg=",1731469190,[["bn.js@4","bn.js"],"brorand","hash.js","hmac-drbg","inherits","minimalistic-assert","minimalistic-crypto-utils"],{"desc":"EC cryptography","license":"MIT"}]
+}

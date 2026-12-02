@@ -1,0 +1,4 @@
+{
+  "brotli": ["2.1.0","npm:brotli@2.1.0","sha256-Jf5DxnWOYPA/qfGZJPpRHhP7+ovrLhNf9M9okwtR76A=",1791656096,["base64-js"],{"desc":"A port of the Brotli compression algorithm as used in WOFF2","license":"MIT"}],
+  "brotli-size": ["4.0.0","npm:brotli-size@4.0.0","sha256-aMF3Gn4R+Sh19Ll/0V3xh2/yGdaxXF7l8t3ExhzGg8o=",1565304051,[["duplexer@0.1","duplexer"]],{"desc":"Get the brotli compressed size of a string or buffer","license":"MIT"}]
+}

@@ -1,0 +1,7 @@
+{
+  "@vue/cli-overlay": ["5.0.9","npm:@vue/cli-overlay@5.0.9","sha256-lBUfbbEHjVRbes1wkTtRppOXFaJg2mcmWyc/KYYyt+A=",1755773822,[],{"desc":"error overlay & dev server middleware for vue-cli","license":"MIT"}],
+  "@vue/cli-plugin-eslint": ["5.0.9","npm:@vue/cli-plugin-eslint@5.0.9","sha256-g2V2xcfIjg79hKlM0bSs+XP/MqjYpoHrHAK8UkI7mAs=",1755773824,["@vue/cli-shared-utils","eslint-webpack-plugin",["globby@11","globby"],"webpack","yorkie"],{"desc":"eslint plugin for vue-cli","license":"MIT"}],
+  "@vue/cli-plugin-router": ["5.0.9","npm:@vue/cli-plugin-router@5.0.9","sha256-dWmuCG/xfceJMdh/52T/FCgSobLWe0SsWj+FMTQaZq8=",1755773824,["@vue/cli-shared-utils"],{"desc":"router plugin for vue-cli","license":"MIT"}],
+  "@vue/cli-plugin-vuex": ["5.0.9","npm:@vue/cli-plugin-vuex@5.0.9","sha256-DasZLB2Uyx25FuYqdKy/NmUALBXCKm0MpdG1TOAZoxQ=",1755773822,[],{"desc":"Vuex plugin for vue-cli","license":"MIT"}],
+  "@vue/cli-shared-utils": ["5.0.9","npm:@vue/cli-shared-utils@5.0.9","sha256-OFjcMpdHccaGpUVRsDodSns5A030qP/SLzaA0gNUzq4=",1755773822,["@achrinza/node-ipc",["chalk@4","chalk"],["execa@1","execa"],["joi@17","joi"],"launch-editor",["lru-cache@6","lru-cache"],["node-fetch@2","node-fetch"],["open@8","open"],["ora@5","ora"],["read-pkg@5","read-pkg"],"semver",["strip-ansi@6","strip-ansi"]],{"desc":"shared utilities for vue-cli packages","license":"MIT"}]
+}

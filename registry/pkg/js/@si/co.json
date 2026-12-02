@@ -1,0 +1,5 @@
+{
+  "@sigstore/core": ["4.0.2","npm:@sigstore/core@4.0.2","sha256-wbnmPXmaWiKYyok1DkzGWUKAyTY07D6g6CdQQxkccWY=",1795559271,[],{"desc":"Base library for Sigstore","license":"Apache-2.0"}],
+  "@sinonjs/commons": ["3.0.1","npm:@sinonjs/commons@3.0.1","sha256-st+yFRGdCs1lbl9f7gMtZLf8wA1C4TQEBfl6ismXQIo=",1705761729,["type-detect"],{"desc":"Simple functions shared among the sinon end user libraries","license":"BSD-3-Clause"}],
+  "@sinonjs/commons@1": ["1.8.6","npm:@sinonjs/commons@1.8.6","sha256-cSJJCrwsq4uEoqmFr+0QdgleirCu5Xfcm5ueoR1uOFQ=",1669657056,["type-detect"],{"desc":"Simple functions shared among the sinon end user libraries","license":"BSD-3-Clause","pkg":"@sinonjs/commons"}]
+}

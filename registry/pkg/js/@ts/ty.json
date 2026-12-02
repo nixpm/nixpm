@@ -1,0 +1,3 @@
+{
+  "@tsd/typescript": ["5.9.3","npm:@tsd/typescript@5.9.3","sha256-bSkCKaBWMBbaZDnYIqwIoKJ7Yp6M6tO3gMRa/yaDlSA=",1759283321,[],{"desc":"TypeScript with some extras for type-checking.","license":"MIT"}]
+}

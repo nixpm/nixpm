@@ -1,0 +1,3 @@
+{
+  "@xtuc/long": ["4.2.2","npm:@xtuc/long@4.2.2","sha256-vHExajnTeupP2HOcy4djS3gGA+9wJg6McK8dad3Y//8=",1550478026,[],{"desc":"A Long class for representing a 64-bit two's-complement integer value.","license":"Apache-2.0"}]
+}

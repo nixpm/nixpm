@@ -1,0 +1,5 @@
+{
+  "p-try": ["3.0.0","npm:p-try@3.0.0","sha256-7ulWO+n+lRHH3Kbcf9QbjMnx8H5DGLyJd38+EBnFFPE=",1633364383,[],{"desc":"`Start a promise chain","license":"MIT"}],
+  "p-try@1": ["1.0.0","npm:p-try@1.0.0","sha256-dIcJ2sBHuoTxTGbWB2TO3bcjVDRZJFOLrd52W0M8vVI=",1477030603,[],{"desc":"`Promise#try()` ponyfill - Starts a promise chain","license":"MIT","pkg":"p-try"}],
+  "p-try@2": ["2.2.0","npm:p-try@2.2.0","sha256-qGxjcs9tIM3yrGOljhpcGxq08MuQAPaXo7Hape2dmyw=",1554035675,[],{"desc":"`Start a promise chain","license":"MIT","pkg":"p-try"}]
+}

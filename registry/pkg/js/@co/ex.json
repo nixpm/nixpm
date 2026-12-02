@@ -1,0 +1,3 @@
+{
+  "@commitlint/execute-rule": ["21.0.1","npm:@commitlint/execute-rule@21.0.1","sha256-5dbCu2l69gDumR8V1VK3k9YnQhVLtFPAJ0ovBvFysNg=",1778595997,[],{"desc":"Lint your commit messages","license":"MIT"}]
+}

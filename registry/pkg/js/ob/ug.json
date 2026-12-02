@@ -1,0 +1,4 @@
+{
+  "obug": ["3.0.0","npm:obug@3.0.0","sha256-ffHW+fP/2GWaAEAm/AGEd0Z+sSdrlbjSpDNX+uPCiv0=",1788934430,[],{"desc":"A lightweight JavaScript debugging utility, forked from debug, featuring TypeScript and ESM support.","license":"MIT"}],
+  "obug@2": ["2.2.1","npm:obug@2.2.1","sha256-HCzipEgtDdPi+tLGiTv+d/GYTa5Zv0TzcYIHqSUfD8Q=",1788933170,[],{"desc":"A lightweight JavaScript debugging utility, forked from debug, featuring TypeScript and ESM support.","license":"MIT","pkg":"obug"}]
+}

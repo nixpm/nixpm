@@ -1,4 +1,10 @@
 {
+  "call": ["5.0.3","npm:call@5.0.3","sha256-zU3wwTKZUb/4tpkdXFcaEey00vCGlN0FfZM6jyTiZB8=",1541204335,[["boom@7","boom"],["hoek@6","hoek"]],{"desc":"HTTP Router","license":"BSD-3-Clause"}],
+  "call-bind": ["1.0.9","npm:call-bind@1.0.9","sha256-V5035Wuty4hgFeCrw6lck7KhpcI5fOa2+HxURTvSo3E=",1775749088,["call-bind-apply-helpers","es-define-property","get-intrinsic","set-function-length"],{"desc":"Robustly `.call.bind()` a function","license":"MIT"}],
   "call-bind-apply-helpers": ["1.0.2","npm:call-bind-apply-helpers@1.0.2","sha256-0liY9CXIa+xJY9Sji9GCtQQ29QJbV7rUYP62JeOpUpM=",1739388296,["es-errors","function-bind"],{"desc":"Helper functions around Function call/apply/bind, for use in `call-bind`","license":"MIT"}],
-  "call-bound": ["1.0.4","npm:call-bound@1.0.4","sha256-TdC8ZxD9pl89mNP7sLeHluaIC8lQePLzHMg0a99Mt+M=",1741024203,["call-bind-apply-helpers","get-intrinsic"],{"desc":"Robust call-bound JavaScript intrinsics, using `call-bind` and `get-intrinsic`.","license":"MIT"}]
+  "call-bound": ["1.0.4","npm:call-bound@1.0.4","sha256-TdC8ZxD9pl89mNP7sLeHluaIC8lQePLzHMg0a99Mt+M=",1741024203,["call-bind-apply-helpers","get-intrinsic"],{"desc":"Robust call-bound JavaScript intrinsics, using `call-bind` and `get-intrinsic`.","license":"MIT"}],
+  "call-me-maybe": ["1.0.2","npm:call-me-maybe@1.0.2","sha256-tZy2JWLzj0tMMd+lWMiaxcyqKQvpKo3yf+qVGh3s+B0=",1667186952,[],{"desc":"Let your JS API users either give you a callback or receive a promise","license":"MIT"}],
+  "call-signature": ["0.0.2","npm:call-signature@0.0.2","sha256-K7B42HOQYbl6200WzuWTXkes4Q0OAM7+ZCdGU36UhsI=",1448300801,[],{"desc":"Parse / Generate Method Signatures","license":"MIT"}],
+  "callsites": ["4.2.0","npm:callsites@4.2.0","sha256-xQ+Zs21BFQXIQPvc/GwTpDqzkrpktIHo2YmW7OhnNBo=",1719668784,[],{"desc":"Get callsites from the V8 stack trace API","license":"MIT"}],
+  "callsites@3": ["3.1.0","npm:callsites@3.1.0","sha256-1p0bBJdAZstGAys+wy86rAwOMZr6w8gyM4+dFOe62Ao=",1554551850,[],{"desc":"Get callsites from the V8 stack trace API","license":"MIT","pkg":"callsites"}]
 }

@@ -1,0 +1,7 @@
+{
+  "@tanstack/react-query": ["5.108.4","npm:@tanstack/react-query@5.108.4","sha256-S9qYd7fNWEN7q+GSPAsHESsTOf4VpvdPXjku7GM4xag=",1795440010,["@tanstack/query-core"],{"desc":"Hooks for managing, caching and syncing asynchronous and remote data in React","license":"MIT"}],
+  "@tanstack/react-router": ["1.170.46","npm:@tanstack/react-router@1.170.46","sha256-LkIwDQ9NeTakjpx8QuLI2KfGrwBXwXwCYwNkaS2tH+0=",1792699814,["@tanstack/history","@tanstack/react-store","@tanstack/router-core","isbot"],{"desc":"Modern and scalable routing for React applications","license":"MIT"}],
+  "@tanstack/react-store": ["0.11.4","npm:@tanstack/react-store@0.11.4","sha256-Et5QE0hcs52QwhaYrbkGEq8sadfuVMQheFmNCTlw09w=",1795366849,["@tanstack/store","use-sync-external-store"],{"desc":"Framework agnostic type-safe store w/ reactive framework adapters","license":"MIT"}],
+  "@tanstack/react-table": ["9.3.1","npm:@tanstack/react-table@9.3.1","sha256-YAdOAcT2GzWtxO7Lazjp4xgYtKsTSyRkwTHtloclNnI=",1791823844,["@tanstack/react-store","@tanstack/table-core"],{"desc":"Headless UI for building powerful tables & datagrids for React.","license":"MIT"}],
+  "@tanstack/react-virtual": ["3.14.28","npm:@tanstack/react-virtual@3.14.28","sha256-Efw76Q+rgRn38G7QTb4KmG6PyGRvOMSIsEN4q4AADZc=",1795370289,["@tanstack/virtual-core"],{"desc":"Headless UI for virtualizing scrollable elements in React","license":"MIT"}]
+}

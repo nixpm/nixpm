@@ -1,0 +1,3 @@
+{
+  "@rc-component/slider": ["1.2.2","npm:@rc-component/slider@1.2.2","sha256-c3IfgeKO+kvlH6jylIZrI/hhepO3jx8iosfob02BoZ4=",1795508735,["@rc-component/util","clsx"],{"desc":"Slider UI component for React","license":"MIT"}]
+}

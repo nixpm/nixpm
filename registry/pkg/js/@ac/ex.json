@@ -1,0 +1,3 @@
+{
+  "@actions/exec": ["3.0.0","npm:@actions/exec@3.0.0","sha256-UBnk1HppWfmi1ueaI6z6lRlctmMGwUzvBUHjrXK5hAc=",1769634276,["@actions/io"],{"desc":"Actions exec lib","license":"MIT"}]
+}

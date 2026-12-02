@@ -1,0 +1,3 @@
+{
+  "@types/katex": ["0.16.8","npm:@types/katex@0.16.8","sha256-pvCX6uIg1l2qwU5EAGSjCjNm7h7gvyNaC6LjjS3oBEw=",1768006037,[],{"desc":"TypeScript definitions for katex","license":"MIT"}]
+}

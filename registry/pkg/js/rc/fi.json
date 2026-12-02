@@ -1,0 +1,3 @@
+{
+  "rcfinder": ["0.1.9","npm:rcfinder@0.1.9","sha256-lcy+yaXFzwy5xsXZvoj6BqeAMMfQMWJ5h5wDZh95ttY=",1462823695,["lodash.clonedeep"],{"desc":"Find a config file (like .jshintrc) by walking up from a specific directory.","license":"MIT"}]
+}

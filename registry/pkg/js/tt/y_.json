@@ -1,0 +1,4 @@
+{
+  "tty-browserify": ["0.0.1","npm:tty-browserify@0.0.1","sha256-YbW0KVweZ8mvhCOtKu5sGY1J4B0lojHQvQrLCUo4QMs=",1517066742,[],{"desc":"the tty module from node core for browsers","license":"MIT"}],
+  "tty-browserify@0.0": ["0.0.0","npm:tty-browserify@0.0.0","sha256-NiBSOtysae7P2FW4YEWXtoiJF0VQmLf9DCKzyCdCgek=",1386101935,[],{"desc":"the tty module from node core for browsers","license":"MIT","pkg":"tty-browserify"}]
+}

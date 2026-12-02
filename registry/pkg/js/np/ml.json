@@ -1,0 +1,4 @@
+{
+  "npmlog": ["7.0.1","npm:npmlog@7.0.1","sha256-MOtFx6fSJTK9rrbH6bFNHDeazIJnVEkOTFB2mcjWUnk=",1666159177,["are-we-there-yet","console-control-strings","gauge","set-blocking"],{"desc":"logger for npm","license":"ISC"}],
+  "npmlog@5": ["5.0.1","npm:npmlog@5.0.1","sha256-WST5UHlZbrBld71u4PiBKKSRulYrzuWW9J2SriX1NTI=",1630593189,[["are-we-there-yet@2","are-we-there-yet"],"console-control-strings",["gauge@3","gauge"],"set-blocking"],{"desc":"logger for npm","license":"ISC","pkg":"npmlog"}]
+}

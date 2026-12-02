@@ -1,0 +1,3 @@
+{
+  "@csstools/generate-idents": ["1.0.0","npm:@csstools/generate-idents@1.0.0","sha256-X9NegvZ2QO9arC/MWR+B3GeV3Kt9+uWmtubBrTHBars=",1794918124,[],{"desc":"Generate collision free CSS identifiers","license":"MIT-0"}]
+}

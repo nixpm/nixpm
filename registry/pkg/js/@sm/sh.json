@@ -1,0 +1,3 @@
+{
+  "@smithy/shared-ini-file-loader": ["4.7.2","npm:@smithy/shared-ini-file-loader@4.7.2","sha256-j2KX0jcr70Z7rGv+p4l9O3irJ6fwxEXh+pMn5L5klCQ=",1786814710,["@smithy/core","tslib"],{"license":"Apache-2.0"}]
+}

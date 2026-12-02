@@ -1,0 +1,3 @@
+{
+  "@js-sdsl/ordered-map": ["4.4.2","npm:@js-sdsl/ordered-map@4.4.2","sha256-uduwR8Q3Hl7TKO67da1rT1ieXhbwfTwxZuUYHjC1d98=",1689946270,[],{"desc":"javascript standard data structure library which benchmark against C++ STL","license":"MIT"}]
+}

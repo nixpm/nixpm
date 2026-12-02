@@ -1,0 +1,3 @@
+{
+  "v8-to-istanbul": ["9.3.0","npm:v8-to-istanbul@9.3.0","sha256-tdy8IKdDHzi/frZqYC5Oa6UCTRP1j/40DXk8iLfZqXA=",1719044030,["@jridgewell/trace-mapping","@types/istanbul-lib-coverage","convert-source-map"],{"desc":"convert from v8 coverage format to istanbul's format","license":"ISC"}]
+}

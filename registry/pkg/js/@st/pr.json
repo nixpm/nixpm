@@ -1,0 +1,4 @@
+{
+  "@storybook/preset-scss": ["1.0.3","npm:@storybook/preset-scss@1.0.3","sha256-rM09N3CMXppnuw3ZTjkdPKDdUZaB5FSX/Wvj+LS817o=",1602771286,[],{"desc":"SCSS preset for Storybook","license":"MIT"}],
+  "@storybook/preview-api": ["7.6.24","npm:@storybook/preview-api@7.6.24","sha256-UxCfL4/an3mYiApgU60sGLInanJMPtO2lfFx/qjrwKY=",1772795446,["@storybook/channels","@storybook/client-logger","@storybook/core-events","@storybook/csf","@storybook/global","@storybook/types","@types/qs","dequal","lodash","memoizerific","qs","synchronous-promise","ts-dedent","util-deprecate"],{"license":"MIT"}]
+}

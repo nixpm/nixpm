@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/region-config-resolver": ["3.972.64","npm:@aws-sdk/region-config-resolver@3.972.64","sha256-wP7t7EtzhnKfAoet8rgBoQvDSIBD6A49paFpFUwIh00=",1795549523,["@aws-sdk/core","tslib"],{"license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@ember-data/debug": ["5.9.1","npm:@ember-data/debug@5.9.1","sha256-VzfsnM62XVzOEWoivhy5U2avo/d4SKq0Sq9dvTnyYLs=",1788592675,["@ember/edition-utils","@embroider/macros","@warp-drive/core","@warp-drive/utilities"],{"desc":"Provides support for the ember-inspector for apps built with Ember and EmberData","license":"MIT"}]
+}

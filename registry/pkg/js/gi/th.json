@@ -1,0 +1,6 @@
+{
+  "github-from-package": ["0.0.0","npm:github-from-package@0.0.0","sha256-B7yy5lP1swSzKAGZA4qd/3hug1BJCvdxZmfbRcEx7tw=",1356779572,[],{"desc":"return the github url from a package.json file","license":"MIT"}],
+  "github-slugger": ["2.0.0","npm:github-slugger@2.0.0","sha256-pYFvgrCdJwK0cDSvTfOdiFCsaVHcg2g+S0RCxe+KD4E=",1666889246,[],{"desc":"Generate a slug just like GitHub does for markdown headings.","license":"ISC"}],
+  "github-slugger@1": ["1.5.0","npm:github-slugger@1.5.0","sha256-5YmK8YEEsYJ5kuo3TwC3pXuELtakdZq4x2jHjmVYGNQ=",1666719666,[],{"desc":"Generate a slug just like GitHub does for markdown headings.","license":"ISC","pkg":"github-slugger"}],
+  "github-url-from-git": ["1.5.0","npm:github-url-from-git@1.5.0","sha256-SjeDLjDXyiRKgH3if9ysjPMYrjstse42pPGdzepJ+Ug=",1480211863,[],{"desc":"Parse a github git url and return the github repo url","license":"MIT"}]
+}

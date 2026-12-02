@@ -1,0 +1,6 @@
+{
+  "xdg-app-paths": ["5.1.0","npm:xdg-app-paths@5.1.0","sha256-zt/ihhOS0/R0+Io19qE5cbjVogl3yKgU99bG+RNrL0o=",1566160312,["xdg-portable"],{"desc":"Generate portable (and XDG-compatible) paths for storing cache, config, data, etc","license":"MIT"}],
+  "xdg-basedir": ["5.1.0","npm:xdg-basedir@5.1.0","sha256-wRN63TWzwlBLMl9xUXZuuhhNKbLbWVtz+RBSbt0uK4Q=",1628184636,[],{"desc":"Get XDG Base Directory paths","license":"MIT"}],
+  "xdg-basedir@3": ["3.0.0","npm:xdg-basedir@3.0.0","sha256-+/1GcA8Zh7fvB7uUBDo+mNs0oHq+CYT8qJtliKBToDA=",1486978344,[],{"desc":"Get XDG Base Directory paths","license":"MIT","pkg":"xdg-basedir"}],
+  "xdg-portable": ["7.3.0","npm:xdg-portable@7.3.0","sha256-e3Ox1rDNtekUlliYiJNio+Zc0xsKZdZOK7FXLSMxJPA=",1608094500,["os-paths"],{"desc":"Generate portable XDG Base Directory paths","license":"MIT"}]
+}

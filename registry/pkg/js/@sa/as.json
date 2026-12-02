@@ -1,0 +1,3 @@
+{
+  "@sapphire/async-queue": ["1.5.5","npm:@sapphire/async-queue@1.5.5","sha256-Gz/rvfGLhmdxZ9WWlybi9BDgFg4XVVMh/be7LJ0Bn/k=",1731152304,[],{"desc":"Sequential asynchronous lock-based queue for promises","license":"MIT"}]
+}

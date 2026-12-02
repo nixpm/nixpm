@@ -1,0 +1,13 @@
+{
+  "make-array": ["0.1.2","npm:make-array@0.1.2","sha256-Ninohs93wpLnxfvCU3qKR8UM9cvORMjIa1X7amI2Ne0=",1406030003,[],{"desc":"Creates a real Array from almost anything.","license":"MIT"}],
+  "make-asynchronous": ["1.1.0","npm:make-asynchronous@1.1.0","sha256-xaHJb9wMVRlH2xY6axDhriA9x3VmgZwjgljfjZkCGiA=",1771946974,["p-event",["type-fest@4","type-fest"],"web-worker"],{"desc":"Make a synchronous function asynchronous by running it in a worker","license":"MIT"}],
+  "make-dir": ["5.1.0","npm:make-dir@5.1.0","sha256-z6TRMdYC6SNwtDa4sllc9Ine7ygwGBAmW+iIBWBp2BA=",1757528675,[],{"desc":"Make a directory and its parents if needed - Think `mkdir -p`","license":"MIT"}],
+  "make-dir@1": ["1.3.0","npm:make-dir@1.3.0","sha256-Y6NZMjDF6eVlnVCy9bDk5B/RWblkYsJtma9qojsxYxQ=",1525960375,[["pify@3","pify"]],{"desc":"Make a directory and its parents if needed - Think `mkdir -p`","license":"MIT","pkg":"make-dir"}],
+  "make-dir@2": ["2.1.0","npm:make-dir@2.1.0","sha256-VpMQaNPSO18Y7q971kfUOr/HmxCiIU6yhllsGyDOlD0=",1551642020,[["pify@4","pify"],["semver@5","semver"]],{"desc":"Make a directory and its parents if needed - Think `mkdir -p`","license":"MIT","pkg":"make-dir"}],
+  "make-dir@3": ["3.1.0","npm:make-dir@3.1.0","sha256-dUB70vIpdmwQzuUKc2swXy2Bk8jj8Ehyg2doWs/Dveg=",1587567554,[["semver@6","semver"]],{"desc":"Make a directory and its parents if needed - Think `mkdir -p`","license":"MIT","pkg":"make-dir"}],
+  "make-dir@4": ["4.0.0","npm:make-dir@4.0.0","sha256-p8raAskPict5seIcGjckKVl8jAgKzVWy5pYNtHN5TKk=",1687521248,["semver"],{"desc":"Make a directory and its parents if needed - Think `mkdir -p`","license":"MIT","pkg":"make-dir"}],
+  "make-error": ["1.3.6","npm:make-error@1.3.6","sha256-3l3HyYAFy+3j/13XP+YBaRi7+YRK4RQvptpv6vojlgo=",1582104876,[],{"desc":"Make your own error types!","license":"ISC"}],
+  "make-error-cause": ["1.2.2","npm:make-error-cause@1.2.2","sha256-anKzqjd2MWMZueL2FJgfkxBr8jGSXX532LC01LqMoE4=",1476822475,["make-error"],{"desc":"Make your own nested error types!","license":"Apache-2.0"}],
+  "make-fetch-happen": ["16.0.2","npm:make-fetch-happen@16.0.2","sha256-xQ9jGNYifVTdq17rWWXm/5UdYDsdqBje23UvrURZNCQ=",1795474608,["@gar/promise-retry","@npmcli/agent","@npmcli/redact","cacache","http-cache-semantics","minipass","minipass-fetch","minipass-flush","minipass-pipeline","negotiator","proc-log","ssri"],{"desc":"Opinionated, caching, retrying fetch client","license":"ISC"}],
+  "makeerror": ["1.0.12","npm:makeerror@1.0.12","sha256-Y6/jU8bj28DLOj5Uf0QjLIP0dguPlxkh3GnrVL+1w40=",1634997639,["tmpl"],{"desc":"A library to make errors.","license":"BSD-3-Clause"}]
+}

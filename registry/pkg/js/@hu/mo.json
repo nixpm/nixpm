@@ -1,3 +1,4 @@
 {
-  "@humanwhocodes/module-importer": ["1.0.1","npm:@humanwhocodes/module-importer@1.0.1","sha256-Nb94n00/pTJV4WS5mfDfrZZ8nM1AISYpZdus3DdqhCk=",1660845351]
+  "@humanwhocodes/module-importer": ["1.0.1","npm:@humanwhocodes/module-importer@1.0.1","sha256-Nb94n00/pTJV4WS5mfDfrZZ8nM1AISYpZdus3DdqhCk=",1660845351],
+  "@humanwhocodes/momoa": ["3.3.13","npm:@humanwhocodes/momoa@3.3.13","sha256-S0mulmX+hIy9ht3QVzkRDACg21l66q6sdcIyyoEqAYA=",1788371346,[],{"desc":"JSON AST parser, tokenizer, printer, traverser.","license":"Apache-2.0"}]
 }

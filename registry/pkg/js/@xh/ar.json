@@ -1,0 +1,3 @@
+{
+  "@xhmikosr/archive-type": ["8.1.0","npm:@xhmikosr/archive-type@8.1.0","sha256-F9lEI6svXQCfnOzpJI6ihkksCfwmNdT00A5EzmgJssE=",1781100263,[["file-type@21","file-type"]],{"desc":"Detect the archive type of a Buffer/Uint8Array","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@jsonjoy.com/base64": ["17.67.0","npm:@jsonjoy.com/base64@17.67.0","sha256-1RI43DRhlsozLOwJNWLexI6dQmiRCVS1GdFOwNUg3wk=",1770378921,[],{"desc":"High-performance Base64 encoder and decoder","license":"Apache-2.0"}],
+  "@jsonjoy.com/base64@1": ["1.1.2","npm:@jsonjoy.com/base64@1.1.2","sha256-1ylMXVi8fPsnJ0XZh2EP5ty5pUkbGHgqbkDdqwSwTY8=",1715158825,[],{"desc":"High-performance Base64 encoder and decoder","license":"Apache-2.0","pkg":"@jsonjoy.com/base64"}]
+}

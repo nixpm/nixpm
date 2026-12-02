@@ -1,0 +1,3 @@
+{
+  "sigstore": ["5.0.1","npm:sigstore@5.0.1","sha256-A3aLlvsC0DSiOIJCT08P0sof/r7T+NSFPh30yOlHVAc=",1793838042,["@sigstore/bundle","@sigstore/core","@sigstore/protobuf-specs","@sigstore/sign","@sigstore/tuf","@sigstore/verify"],{"desc":"code-signing for npm packages","license":"Apache-2.0"}]
+}

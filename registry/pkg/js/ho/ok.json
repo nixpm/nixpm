@@ -1,4 +1,7 @@
 {
+  "hookable": ["6.1.2","npm:hookable@6.1.2","sha256-/IWjYEzEnIitfQrdKydHI2y8n3s+V8SWwT+XNv+DkXw=",1789653350,[],{"desc":"Awaitable hook system","license":"MIT"}],
+  "hookable@5": ["5.5.3","npm:hookable@5.5.3","sha256-8jPvnBTjmdcDHebIodySQvhoG8n1a56l20K07bGYNvQ=",1680183227,[],{"desc":"Awaitable hook system","license":"MIT","pkg":"hookable"}],
+  "hooker": ["0.2.3","npm:hooker@0.2.3","sha256-kL7tLdHXpayYlCvlV6hOKBFQ/DQeGfxTIaksW6cWn/E=",1328029927,[],{"desc":"Monkey-patch (hook) functions for debugging and stuff."}],
   "hookified": ["2.2.0","npm:hookified@2.2.0","sha256-jlW2nWxQGsrjNfOsaAVHtYGSx96C+Ar21ix9akJsUfc=",1777241122],
   "hookified@1": ["1.15.1","npm:hookified@1.15.1","sha256-d2hOftrxmk27o8ox6r0XvPAItLWizaa+0zp1vjyGyCw=",1769890784,[],{"pkg":"hookified"}]
 }

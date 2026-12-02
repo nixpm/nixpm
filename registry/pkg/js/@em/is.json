@@ -1,0 +1,4 @@
+{
+  "@emotion/is-prop-valid": ["1.4.0","npm:@emotion/is-prop-valid@1.4.0","sha256-gFgf+ptYKUb78+xF89qYc24glRhdHBxfGpb97TGzqn8=",1757014574,["@emotion/memoize"],{"desc":"A function to check whether a prop is valid for HTML and SVG elements","license":"MIT"}],
+  "@emotion/is-prop-valid@0.8": ["0.8.8","npm:@emotion/is-prop-valid@0.8.8","sha256-ZOfqcqlJn6ucEkdIPBTwdFKM5CcZqeOd5qrcdbgkKBY=",1583792534,[["@emotion/memoize@0.7","@emotion/memoize"]],{"desc":"A function to check whether a prop is valid for HTML and SVG elements","license":"MIT","pkg":"@emotion/is-prop-valid"}]
+}

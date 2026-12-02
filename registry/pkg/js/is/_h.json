@@ -1,0 +1,5 @@
+{
+  "is-hex-prefixed": ["1.0.0","npm:is-hex-prefixed@1.0.0","sha256-uTPG8jZNSWL942t53lF6bw9Ekz7ZE+T7fI1vpLP8Fr8=",1481059100,[],{"desc":"A simple method to check if a string is hex prefixed.","license":"MIT"}],
+  "is-hexadecimal": ["2.0.1","npm:is-hexadecimal@2.0.1","sha256-TscDjujBrCb/oeAul/uYd7A/X5JtrJ6GmMD6wTQbbhI=",1636010227,[],{"desc":"Check if a character is hexadecimal","license":"MIT"}],
+  "is-hexadecimal@1": ["1.0.4","npm:is-hexadecimal@1.0.4","sha256-5pII6yhGlnl2DMSv7lsVXZPfvBgwo/z2gdKQEBEB354=",1579950526,[],{"desc":"Check if a character is hexadecimal","license":"MIT","pkg":"is-hexadecimal"}]
+}

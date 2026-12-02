@@ -1,0 +1,4 @@
+{
+  "os-tmpdir": ["2.0.0","npm:os-tmpdir@2.0.0","sha256-Q+bJtfXj2SNbTwQ93HvOTJHNilf2ndSjUEb3epzVOtM=",1541675655,[],{"desc":"Node.js os.tmpdir() ponyfill","license":"MIT"}],
+  "os-tmpdir@1": ["1.0.2","npm:os-tmpdir@1.0.2","sha256-uOMQ+yhy6hg4O4mGn5xCyWKih6pKON9cGET8F4ifB/4=",1475211274,[],{"desc":"Node.js os.tmpdir() ponyfill","license":"MIT","pkg":"os-tmpdir"}]
+}

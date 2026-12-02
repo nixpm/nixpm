@@ -1,0 +1,3 @@
+{
+  "@protobufjs/eventemitter": ["1.1.1","npm:@protobufjs/eventemitter@1.1.1","sha256-RVrwsGqwcfRN5X6ZwE5hggoG4pzEUoz8EHuyeuxrDnA=",1779417183,[],{"desc":"A minimal event emitter.","license":"BSD-3-Clause"}]
+}

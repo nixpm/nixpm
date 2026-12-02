@@ -1,0 +1,3 @@
+{
+  "@cloudflare/unenv-preset": ["2.16.2","npm:@cloudflare/unenv-preset@2.16.2","sha256-YScpaLRuMuPEr3cMr1wx+UH583Z0mJJbP7yuaQXl5Z0=",1790009576,[],{"desc":"cloudflare preset for unenv","license":"MIT OR Apache-2.0"}]
+}

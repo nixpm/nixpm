@@ -1,0 +1,5 @@
+{
+  "mobx": ["7.1.8","npm:mobx@7.1.8","sha256-ssosez5JakmHW6/QUdGw25AVpGb0VzZ5lYFmUnnrdqQ=",1795723493,[],{"desc":"Simple, scalable state management.","license":"MIT"}],
+  "mobx-react": ["10.0.4","npm:mobx-react@10.0.4","sha256-slytDn+vUY+OnuPLMoGLZqXkUhp4EqGl9nGiDUhGRQQ=",1794574028,["mobx-react-lite"],{"desc":"React bindings for MobX. Create fully reactive components.","license":"MIT"}],
+  "mobx-react-lite": ["5.1.4","npm:mobx-react-lite@5.1.4","sha256-7iERmtxmJz7tQ8SrmtcZqLqQwOdZCsbb5rzyCbOHjJg=",1795275692,[],{"desc":"Lightweight React bindings for MobX based on function components and Hooks","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "prismjs": ["1.30.0","npm:prismjs@1.30.0","sha256-OxyKnAcys6TGR/g4oohgUSrbTxMVx25Sb+PIgJ+kwt8=",1741629380,[],{"desc":"Lightweight, robust, elegant syntax highlighting. A spin-off project from Dabblet.","license":"MIT"}],
+  "prismjs@1": ["1.17.1","npm:prismjs@1.17.1","sha256-Ffh3zjml1i7jarH0esT/9Ikqnup3f/HDa/AJmLCwvsw=",1563761317,["clipboard"],{"desc":"Lightweight, robust, elegant syntax highlighting. A spin-off project from Dabblet.","license":"MIT","pkg":"prismjs"}]
+}

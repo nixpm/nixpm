@@ -1,0 +1,3 @@
+{
+  "@supabase/auth-js": ["2.119.2","npm:@supabase/auth-js@2.119.2","sha256-xbTunF91q++mfOtPIZGYbxO0nTLW5dgXLbWIQrkCxTI=",1795085141,[["tslib@2","tslib"]],{"desc":"Official SDK for Supabase Auth","license":"MIT"}]
+}

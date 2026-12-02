@@ -1,0 +1,3 @@
+{
+  "@jest/diff-sequences": ["30.5.0","npm:@jest/diff-sequences@30.5.0","sha256-7ndnCa2DIMxclV5xX4x0wd17aPjxLcWx2toYo7kDKEg=",1787905714,[],{"desc":"Compare items in two sequences to find a longest common subsequence","license":"MIT"}]
+}

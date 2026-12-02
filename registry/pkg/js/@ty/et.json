@@ -1,0 +1,3 @@
+{
+  "@typechain/ethers-v5": ["11.1.2","npm:@typechain/ethers-v5@11.1.2","sha256-6XdanUWZaC9EbMlBJS3KsvKGSSqja4lhieODezqGJJQ=",1697351397,["lodash","ts-essentials"],{"desc":"🔌 TypeChain target for ethers-v5","license":"MIT"}]
+}

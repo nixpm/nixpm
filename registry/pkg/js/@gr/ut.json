@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/utils": ["13.2.3","npm:@graphql-tools/utils@13.2.3","sha256-sPNxxk0UecqT58WM06EECjSyXrFgAG+g11Bs9uTrRsY=",1795615164,["@graphql-typed-document-node/core","@whatwg-node/promise-helpers","tslib"],{"desc":"Common package containing utils and types for GraphQL tools","license":"MIT"}]
+}

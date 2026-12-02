@@ -1,0 +1,4 @@
+{
+  "espurify": ["3.2.0","npm:espurify@3.2.0","sha256-aW8PaJis1mvgA80kSHfvgzNcygYrNF/eq5J9R4VvkyE=",1734901213,[],{"desc":"Clone AST without extra properties","license":"MIT"}],
+  "espurify@1": ["1.8.1","npm:espurify@1.8.1","sha256-lJg/pyr9uGw9VjnH4ZTnQ5ZduiXH61elAysrcWcuIlA=",1531211915,[["core-js@2","core-js"]],{"desc":"Clone new AST without extra properties","license":"MIT","pkg":"espurify"}]
+}

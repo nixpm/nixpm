@@ -1,0 +1,4 @@
+{
+  "reflect-metadata": ["0.2.2","npm:reflect-metadata@0.2.2","sha256-UWRuG7Nz6KGhXmb0UrYlRfe7BcnBCGiddIZZHLovdBo=",1711676326,[],{"desc":"Polyfill for Metadata Reflection API","license":"Apache-2.0"}],
+  "reflect-metadata@0.1": ["0.1.14","npm:reflect-metadata@0.1.14","sha256-ExNYXoiJhZTtQvB5cPXbI8kL9ueDexXCc773scdvdys=",1701987248,[],{"desc":"Polyfill for Metadata Reflection API","license":"Apache-2.0","pkg":"reflect-metadata"}]
+}

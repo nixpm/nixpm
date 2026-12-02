@@ -1,0 +1,3 @@
+{
+  "@webcontainer/env": ["1.1.1","npm:@webcontainer/env@1.1.1","sha256-BdB49MBW+9wW9JWg1J/Qic/P6bfsbOYcEAbocsWZG28=",1711615025,[],{"desc":"Set of environment utilities for WebContainers","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "nopt": ["10.0.1","npm:nopt@10.0.1","sha256-7223yQvEP7aURAw9YVFsxUnLshACuWQqYbHxuezYWOo=",1780583733,["abbrev"],{"bin":{"nopt":"bin/nopt.js"},"desc":"Option parsing for Node, supporting types, shorthands, etc. Used by npm.","license":"ISC"}],
+  "nopt@1": ["1.0.10","npm:nopt@1.0.10","sha256-vGlWMZGFhk+JE3DyO2+2FMsn77/731/knH8SsXMFqNw=",1317851225,[["abbrev@1","abbrev"]],{"bin":{"nopt":"bin/nopt.js"},"desc":"Option parsing for Node, supporting types, shorthands, etc. Used by npm.","pkg":"nopt"}],
+  "nopt@3": ["3.0.6","npm:nopt@3.0.6","sha256-1u+j77zYdLOFX/wgzI/+94aRXVldyPLEHBZJ4GxeY3Y=",1447365506,[["abbrev@1","abbrev"]],{"bin":{"nopt":"bin/nopt.js"},"desc":"Option parsing for Node, supporting types, shorthands, etc. Used by npm.","license":"ISC","pkg":"nopt"}],
+  "nopt@7": ["7.2.1","npm:nopt@7.2.1","sha256-xbpCtyTjA9o1G266J6SMbtSjdYvU+z4bS+lDAEnmNDg=",1714785037,[["abbrev@2","abbrev"]],{"bin":{"nopt":"bin/nopt.js"},"desc":"Option parsing for Node, supporting types, shorthands, etc. Used by npm.","license":"ISC","pkg":"nopt"}]
+}

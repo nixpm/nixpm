@@ -1,0 +1,3 @@
+{
+  "@eggjs/rds": ["1.5.0","npm:@eggjs/rds@1.5.0","sha256-RSReji67H4MG/knI6lGvPdF5vzDw7h8omFsalFq5w8w=",1765259875,["mysql2","onelogger",["sqlstring@2","sqlstring"]],{"desc":"My RDS Client","license":"MIT"}]
+}

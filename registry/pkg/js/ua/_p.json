@@ -1,0 +1,5 @@
+{
+  "ua-parser-js": ["2.0.10","npm:ua-parser-js@2.0.10","sha256-JweTnAdcibZ3MeJnP0gYsdH68dMYx7vmEQjDA+21FLM=",1779345139,["detect-europe-js","is-standalone-pwa","ua-is-frozen"],{"bin":{"ua-parser-js":"script/cli.js"},"desc":"Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent & Client Hints data. Supports browser & node.js environment","license":"AGPL-3.0-or-later"}],
+  "ua-parser-js@0.7": ["0.7.41","npm:ua-parser-js@0.7.41","sha256-9a948hXx0uUVK4QNG374QN0R+583DeU3LvAGOAnHV90=",1755607498,[],{"bin":{"ua-parser-js":"script/cli.js"},"desc":"Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data. Supports browser & node.js environment","license":"MIT","pkg":"ua-parser-js"}],
+  "ua-parser-js@1": ["1.0.41","npm:ua-parser-js@1.0.41","sha256-xNmY9jxRYSj53WTS6vqe35SKnEKIk7rx0CLQubHT3JI=",1755607530,[],{"bin":{"ua-parser-js":"script/cli.js"},"desc":"Detect Browser, Engine, OS, CPU, and Device type/model from User-Agent data. Supports browser & node.js environment","license":"MIT","pkg":"ua-parser-js"}]
+}

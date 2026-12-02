@@ -1,0 +1,3 @@
+{
+  "@leichtgewicht/ip-codec": ["2.0.5","npm:@leichtgewicht/ip-codec@2.0.5","sha256-FLZYO3Llk8OWc2Ei5Jk4Txrdd9ToBbYmmzgYpfHezhk=",1711514534,[],{"desc":"Small package to encode or decode IP addresses from buffers to strings.","license":"MIT"}]
+}

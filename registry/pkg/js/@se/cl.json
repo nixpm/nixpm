@@ -1,0 +1,3 @@
+{
+  "@sentry/cli": ["3.8.2","npm:@sentry/cli@3.8.2","sha256-EOBnyY0PGZ/+xLu+PqNDqmlXCGfAN5lWs+bZOsERIeA=",1792666982,["progress",["proxy-from-env@1","proxy-from-env"],["undici@6","undici"],"which"],{"bin":{"sentry-cli":"bin/sentry-cli"},"desc":"A command line utility to work with Sentry. https://docs.sentry.io/hosted/learn/cli/","license":"FSL-1.1-MIT"}]
+}

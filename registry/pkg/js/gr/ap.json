@@ -1,0 +1,9 @@
+{
+  "grapheme-splitter": ["1.0.4","npm:grapheme-splitter@1.0.4","sha256-CE2xHQXW+86NSKVLtjRH1sqnBbV3lYlI2mlLCVOxgzs=",1536697543,[],{"desc":"A JavaScript library that breaks strings into their individual user-perceived characters. It supports emojis!","license":"MIT"}],
+  "graphemer": ["1.4.0","npm:graphemer@1.4.0","sha256-DZyl/8fBRXZUVwvxbPufo9mhgQw5epZJaC2RI+BjdgA=",1663582774,[],{"desc":"A JavaScript library that breaks strings into their individual user-perceived characters (including emojis!)","license":"MIT"}],
+  "graphmatch": ["1.1.1","npm:graphmatch@1.1.1","sha256-m6CF4L/v/KfrRS9n+QCTLzEbFbIkAPvkfKZf5SV9nnY=",1771084746,[],{"desc":"A low-level utility for matching a string against a directed acyclic graph of regexes.","license":"MIT"}],
+  "graphql": ["17.1.0","npm:graphql@17.1.0","sha256-031wfyDdGP3dHGvfpW12EqTKIcfwui8pP106npfkNWw=",1793823613,[],{"desc":"A Query Language and Runtime which can target any service.","license":"MIT"}],
+  "graphql-request": ["7.4.0","npm:graphql-request@7.4.0","sha256-tRjqumnmZgeoiXmwRSioygqzk/qdcR8c/tmFATwJOMs=",1765554592,["@graphql-typed-document-node/core"],{"license":"MIT"}],
+  "graphql-tag": ["2.12.7","npm:graphql-tag@2.12.7","sha256-5JjogkPICzbE1WFXvWAd/61IeUJTL3v4rMg57yaVuvk=",1781729597,["tslib"],{"desc":"A JavaScript template literal tag that parses GraphQL queries","license":"MIT"}],
+  "graphql@16": ["16.15.0","npm:graphql@16.15.0","sha256-ZD2R/kVWjA/+/m4pbxszormqw30V+RhqdXofr4hkLDw=",1793823475,[],{"desc":"A Query Language and Runtime which can target any service.","license":"MIT","pkg":"graphql"}]
+}

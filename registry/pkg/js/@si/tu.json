@@ -1,0 +1,3 @@
+{
+  "@sigstore/tuf": ["5.0.1","npm:@sigstore/tuf@5.0.1","sha256-H/u+reXZKULXcYnd2gRsob1LbwXlUhRdEowuWz5E8dU=",1793837952,["@sigstore/protobuf-specs","tuf-js"],{"desc":"Client for the Sigstore TUF repository","license":"Apache-2.0"}]
+}

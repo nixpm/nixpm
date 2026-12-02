@@ -1,0 +1,3 @@
+{
+  "@ungap/structured-clone": ["1.4.0","npm:@ungap/structured-clone@1.4.0","sha256-JTndz+Nhj1nKhc2zFDPZm8j69j5A6AoIS79fLmztLLc=",1787820372,[],{"desc":"A structuredClone polyfill","license":"ISC"}]
+}

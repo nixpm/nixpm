@@ -1,0 +1,4 @@
+{
+  "abab": ["2.0.6","npm:abab@2.0.6","sha256-Mk1JUzGHX62inUREA7tJ9/s0sLB8SSD8XRob/wGtq54=",1650166602,[],{"desc":"WHATWG spec-compliant implementations of window.atob and window.btoa.","license":"BSD-3-Clause"}],
+  "abab@1": ["1.0.4","npm:abab@1.0.4","sha256-x8jtQ735DzA04YhPt62CEdFjyGptx+DauIwBLPv3xgU=",1505957653,[],{"desc":"WHATWG spec-compliant implementations of window.atob and window.btoa.","license":"ISC","pkg":"abab"}]
+}

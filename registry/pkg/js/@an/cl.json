@@ -1,0 +1,4 @@
+{
+  "@angular/cli": ["22.3.0","npm:@angular/cli@22.3.0","sha256-mwcG9tLSGxN8cJZvat39PgWSy9wf/I+BMdvnz6eCh24=",1795048850,["@angular-devkit/architect","@angular-devkit/core","@angular-devkit/schematics",["@inquirer/prompts@8","@inquirer/prompts"],"@listr2/prompt-adapter-inquirer","@modelcontextprotocol/server","@schematics/angular","jsonc-parser","listr2","npm-package-arg","parse5-html-rewriting-stream","semver","yargs","zod"],{"bin":{"ng":"bin/ng.js"},"desc":"CLI tool for Angular","license":"MIT"}],
+  "@anthropic-ai/claude-agent-sdk": ["0.3.332","npm:@anthropic-ai/claude-agent-sdk@0.3.332","sha256-APBrPrxcBiGkldRURFB5nnE3eu/RbwvWFmDSp+7+5WQ=",1795558146,[],{"desc":"SDK for building AI agents with Claude Code's capabilities. Programmatically interact with Claude to build autonomous agents that can understand codebases, edit","license":"SEE LICENSE IN README.md"}]
+}

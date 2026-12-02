@@ -1,0 +1,3 @@
+{
+  "dompurify": ["3.5.0","npm:dompurify@3.5.0","sha256-iVY23iqhm9SJoUWvdFKnCbFzYeGgU9dpLUAbj+56C5M=",1795357924,["@types/trusted-types"],{"desc":"DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It runs as JavaScript and works in all modern browsers, as well as in","license":"(MPL-2.0 OR Apache-2.0)"}]
+}

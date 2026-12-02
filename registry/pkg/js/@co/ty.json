@@ -1,0 +1,3 @@
+{
+  "@commitlint/types": ["21.2.3","npm:@commitlint/types@21.2.3","sha256-urRPxYPn/059PXSufcJJx9RyeqnnTMkpUL/iV0uCOrc=",1789836668,["conventional-commits-parser","picocolors"],{"desc":"Shared types for commitlint packages","license":"MIT"}]
+}

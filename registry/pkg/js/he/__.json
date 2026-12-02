@@ -1,0 +1,4 @@
+{
+  "he": ["2.0.0","npm:he@2.0.0","sha256-paj7BH5fVAZl4MkMPu93ASwXGYjOCjTZ3l5r3JwWC8I=",1791112790,[],{"bin":{"he":"bin/he.mjs"},"desc":"A robust HTML entities encoder/decoder with full Unicode support.","license":"MIT"}],
+  "he@1": ["1.2.0","npm:he@1.2.0","sha256-wBzE/RjUsqZK7a11zL7mAFGGJlSGUgZE+7J++mWYVN4=",1537723102,[],{"bin":{"he":"bin/he"},"desc":"A robust HTML entities encoder/decoder with full Unicode support.","license":"MIT","pkg":"he"}]
+}

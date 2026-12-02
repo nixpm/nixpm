@@ -1,0 +1,6 @@
+{
+  "plugin-error": ["1.0.1","npm:plugin-error@1.0.1","sha256-7kFHnYAq1Q3sGrm/i+3UuDRDBzZ2DJ8cQ6GstcJoFRQ=",1516749839,["ansi-colors","arr-diff","arr-union","extend-shallow"],{"desc":"Error handling for Vinyl plugins.","license":"MIT"}],
+  "plugin-error@0.1": ["0.1.2","npm:plugin-error@0.1.2","sha256-nCZiADc1ZiQUafarKYlLQP7EStO2V04KcLJkz6I2WNQ=",1433150126,["ansi-cyan","ansi-red",["arr-diff@1","arr-diff"],["arr-union@2","arr-union"],["extend-shallow@1","extend-shallow"]],{"desc":"Error handling for vinyl plugins. Just an abstraction of what's in gulp-util with minor changes.","license":"MIT","pkg":"plugin-error"}],
+  "plugin-error@2": ["2.0.1","npm:plugin-error@2.0.1","sha256-fMQNUuU87Poj9tkFZfAu29c8+LPA5JUwpcSnzp3Xywo=",1670354994,["ansi-colors"],{"desc":"Error handling for Vinyl plugins.","license":"MIT","pkg":"plugin-error"}],
+  "plugin-log": ["0.1.0","npm:plugin-log@0.1.0","sha256-CQaR7dhCxmDeDH8I/LZ4gpA4AVP/HrDBZzx4yuryJaY=",1442942809,[["chalk@1","chalk"],["dateformat@1","dateformat"]],{"desc":"Legacy logging for gulp plugins - gulp-util.log"}]
+}

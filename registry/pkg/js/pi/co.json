@@ -1,5 +1,6 @@
 {
   "picocolors": ["1.1.1","npm:picocolors@1.1.1","sha256-rtRAUPawx8nY0GyspP/GmVhcNEitt6eO/dJ5hTe/5rw=",1729102803,[],{"desc":"The tiniest and the fastest library for terminal output formatting with ANSI colors","license":"ISC"}],
+  "picocolors@0.2": ["0.2.1","npm:picocolors@0.2.1","sha256-CGklJsRRN2+rXgJ6MeAuv9GVZupQb2MCO3jYsrARv2I=",1633362735,[],{"desc":"The tiniest and the fastest coloring library ever","license":"ISC","pkg":"picocolors"}],
   "picomatch": ["4.0.7","npm:picomatch@4.0.7","sha256-XWFIh/5Z11PLLPOFA2zOKmKZUE/9KUetxplEXMAHcJk=",1787582183,[],{"desc":"Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including brac","license":"MIT"}],
   "picomatch@2": ["2.3.2","npm:picomatch@2.3.2","sha256-r1thwkYyeJiXRdAAPDgXJkQD5wcSldyRLZiGcSOu/qQ=",1774298348,[],{"desc":"Blazing fast and accurate glob matcher written in JavaScript, with no dependencies and full support for standard and extended Bash glob features, including brac","license":"MIT","pkg":"picomatch"}]
 }

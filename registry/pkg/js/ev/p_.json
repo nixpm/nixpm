@@ -1,0 +1,3 @@
+{
+  "evp_bytestokey": ["1.0.3","npm:evp_bytestokey@1.0.3","sha256-ggoLo4JaaA49LO8SSEGBWSqfkNcuYadNIp1oITt520E=",1504606836,["md5.js","safe-buffer"],{"desc":"The insecure key derivation algorithm from OpenSSL","license":"MIT"}]
+}

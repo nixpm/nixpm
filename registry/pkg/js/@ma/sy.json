@@ -1,0 +1,3 @@
+{
+  "@material-ui/system": ["4.12.2","npm:@material-ui/system@4.12.2","sha256-fJoBw1WM7Y5bCQPdQMeeylIX5gAhr3cCLAHcOs34d38=",1648996657,[["@babel/runtime@7","@babel/runtime"],"@material-ui/utils",["csstype@2","csstype"],"prop-types"],{"desc":"Material-UI System - Design system for Material-UI.","license":"MIT"}]
+}

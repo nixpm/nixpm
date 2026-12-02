@@ -1,0 +1,3 @@
+{
+  "earcut": ["3.2.4","npm:earcut@3.2.4","sha256-dNiKGaeQw6kRTlW9KBHae/BG8+qDFwsw69jN2hin+2w=",1790588302,[],{"desc":"The fastest and smallest JavaScript polygon triangulation library for your WebGL apps","license":"ISC"}]
+}

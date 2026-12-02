@@ -1,0 +1,3 @@
+{
+  "is64bit": ["2.0.0","npm:is64bit@2.0.0","sha256-REokw5XMJPLJ+qMYWYR/FwRk7vwJvHu/x1fHU/kikPk=",1698047937,["system-architecture"],{"desc":"Check whether operating system CPU architecture is 64-bit or 32-bit (Supports browsers)","license":"MIT"}]
+}

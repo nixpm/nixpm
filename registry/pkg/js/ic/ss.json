@@ -1,0 +1,5 @@
+{
+  "icss-replace-symbols": ["1.1.0","npm:icss-replace-symbols@1.1.0","sha256-LEtTuA106KdyocB6TG+kvIiggVwWMA3+QzhLwYFe1wE=",1495407456,[],{"desc":"Replacing symbols during the linking phase of ICSS","license":"ISC"}],
+  "icss-utils": ["5.1.0","npm:icss-utils@5.1.0","sha256-Q/kOvK6P0QzAszT55YpTDlsOyPNqQrYsC4BZPP7U4WA=",1605802991,[],{"desc":"ICSS utils for postcss ast","license":"ISC"}],
+  "icss-utils@4": ["4.1.1","npm:icss-utils@4.1.1","sha256-Tukt9s06abEApwggqSsKLJwfKkNoiUHjcXJzhqPVjfw=",1559142355,[["postcss@7","postcss"]],{"desc":"ICSS utils for postcss ast","license":"ISC","pkg":"icss-utils"}]
+}

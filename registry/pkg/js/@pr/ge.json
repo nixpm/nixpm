@@ -1,0 +1,4 @@
+{
+  "@prisma/get-platform": ["7.10.1","npm:@prisma/get-platform@7.10.1","sha256-Iwl6Daduyp0xneW1SnLQ4iz7dzEsNxdKEyNSb9n2Ys0=",1792091492,["@prisma/debug"],{"desc":"This package is intended for Prisma's internal use","license":"Apache-2.0"}],
+  "@prisma/get-platform@7": ["7.2.0","npm:@prisma/get-platform@7.2.0","sha256-rv0ECbSGrAwGHs5q4aK3e2a2TAcyzD+gaLil8WRCHiI=",1765983279,[["@prisma/debug@7","@prisma/debug"]],{"desc":"This package is intended for Prisma's internal use","license":"Apache-2.0","pkg":"@prisma/get-platform"}]
+}

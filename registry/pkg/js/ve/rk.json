@@ -1,0 +1,4 @@
+{
+  "verkit": ["0.5.0","npm:verkit@0.5.0","sha256-sKvpzxdleCXispnYb89yX0K4dBMUtrYoEVMSP5AcNs4=",1789753949,[],{"desc":"Fast, zero-dependency SemVer for ESM and TypeScript, with functional, tree-shakeable APIs.","license":"MIT"}],
+  "verkit@0.4": ["0.4.1","npm:verkit@0.4.1","sha256-bS+3CF/5hiNfpU/8ii11JBwTt4SU3XeKCBVzZtJjtqM=",1789753816,[],{"desc":"Fast, zero-dependency SemVer for ESM and TypeScript, with functional, tree-shakeable APIs.","license":"MIT","pkg":"verkit"}]
+}

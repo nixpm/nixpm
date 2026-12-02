@@ -1,0 +1,3 @@
+{
+  "des.js": ["1.1.0","npm:des.js@1.1.0","sha256-PEs+FDrFJTsCWLxx1gEuKnRsEBQDkmI/3ZGoNfTNpH8=",1685370818,["inherits","minimalistic-assert"],{"desc":"DES implementation","license":"MIT"}]
+}

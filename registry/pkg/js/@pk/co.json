@@ -1,0 +1,4 @@
+{
+  "@pkgr/core": ["0.3.6","npm:@pkgr/core@0.3.6","sha256-4anCfYLV9wK+LznpRLot6u5O69jl9cR/DkFoxyNnnA4=",1779952586,[],{"desc":"Shared core module for `@pkgr` packages or any package else","license":"MIT"}],
+  "@pkgr/core@0.2": ["0.2.10","npm:@pkgr/core@0.2.10","sha256-RbesyAJKr+mHHFdgRFfESi7wW04ryFGg0YThov7iB6g=",1779958624,[],{"desc":"Shared core module for `@pkgr` packages or any package else","license":"MIT","pkg":"@pkgr/core"}]
+}

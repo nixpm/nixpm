@@ -1,0 +1,7 @@
+{
+  "perf-regexes": ["1.0.1","npm:perf-regexes@1.0.1","sha256-HwVCXjTJwVkBC8psTCSs2s3/k4YhDZykJb5CvDw35Q0=",1545657132,[],{"desc":"Optimized and powerful regexes for JavaScript","license":"MIT"}],
+  "perfect-debounce": ["2.1.0","npm:perfect-debounce@2.1.0","sha256-ITg4epTkRvlXnqkoZpxFdiZOHH8d8TiT9FrVYSt/tZA=",1769039253,[],{"license":"MIT"}],
+  "perfect-debounce@1": ["1.0.0","npm:perfect-debounce@1.0.0","sha256-z8p8AsNss/kkZEx5rMmLE1UM564bERd1TmKEN35p55M=",1683155832,[],{"license":"MIT","pkg":"perfect-debounce"}],
+  "performance-ms": ["1.1.0","npm:performance-ms@1.1.0","sha256-sBTAnuAd42d1wDMIHyiQ0PcLiBsVHGbcBHt3E7CvILI=",1718519271,[],{"desc":"performance timer in ms","license":"MIT"}],
+  "performance-now": ["2.1.0","npm:performance-now@2.1.0","sha256-tICVOSCZgz6ifmkxNX7iBjq4srdbO3fYlCEedF5yvCc=",1487514529,[],{"desc":"Implements performance.now (based on process.hrtime).","license":"MIT"}]
+}

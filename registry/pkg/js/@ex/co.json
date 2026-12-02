@@ -1,0 +1,3 @@
+{
+  "@expo/config-types": ["58.0.3","npm:@expo/config-types@58.0.3","sha256-phMjBNVWmDCoyJllTAqPGRm8ZOvMQu5TK1NDSOBLacg=",1791882171,[],{"desc":"Types for the Expo config object app.config.ts","license":"MIT"}]
+}

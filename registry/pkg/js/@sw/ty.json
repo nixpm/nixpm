@@ -1,0 +1,3 @@
+{
+  "@swc/types": ["0.1.28","npm:@swc/types@0.1.28","sha256-z1GsX+549OVqDPdXCjFx2m8cLspr+Phrz3Q9G5pbpP8=",1785464513,["@swc/counter"],{"desc":"Typings for the swc project.","license":"Apache-2.0"}]
+}

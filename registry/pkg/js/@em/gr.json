@@ -1,0 +1,3 @@
+{
+  "@ember-data/graph": ["5.9.1","npm:@ember-data/graph@5.9.1","sha256-uRf0IXtj+vsbYxEqZPd6tqmqIBI/MqMk6YwIrsDLX6E=",1788592684,["@embroider/macros","@warp-drive/core"],{"desc":"(Internal) Normalized graph for managing relationships between WarpDrive resources","license":"MIT"}]
+}

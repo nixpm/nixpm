@@ -1,0 +1,3 @@
+{
+  "@types/accepts": ["1.3.7","npm:@types/accepts@1.3.7","sha256-8CsTsyLVaTylirJAQeZKxn0CyXWkSsejXimc+LDxXkE=",1699310586,["@types/node"],{"desc":"TypeScript definitions for accepts","license":"MIT"}]
+}

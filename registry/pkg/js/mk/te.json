@@ -1,0 +1,3 @@
+{
+  "mktemp": ["2.0.4","npm:mktemp@2.0.4","sha256-KIi91sWdKk2ZfoJQJJcaB9mjOKMeWPMHhUHs7l9isk8=",1787536885,[],{"desc":"create temporary files and directories","license":"MIT"}]
+}

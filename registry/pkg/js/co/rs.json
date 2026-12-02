@@ -1,3 +1,4 @@
 {
-  "cors": ["2.8.6","npm:cors@2.8.6","sha256-RUJY34jvFraCtNtdVSiVbbJPk68LHH8mzfVi19NSjZM=",1769092890,["object-assign","vary"],{"desc":"Node.js CORS middleware","license":"MIT"}]
+  "cors": ["2.8.6","npm:cors@2.8.6","sha256-RUJY34jvFraCtNtdVSiVbbJPk68LHH8mzfVi19NSjZM=",1769092890,["object-assign","vary"],{"desc":"Node.js CORS middleware","license":"MIT"}],
+  "corser": ["2.0.1","npm:corser@2.0.1","sha256-O+03q3erysamKD9INOREoG1p3JBHxPu9Z1umKg5Gbn4=",1471374002,[],{"desc":"A highly configurable, middleware compatible implementation of CORS.","license":"MIT"}]
 }

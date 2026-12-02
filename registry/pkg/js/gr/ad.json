@@ -1,0 +1,3 @@
+{
+  "gradient-string": ["2.0.2","npm:gradient-string@2.0.2","sha256-8bwHlFsTGToQv24IZaoRhnJhAAB7+AZ29U+9j1jA4Oo=",1662457138,[["chalk@4","chalk"],"tinygradient"],{"desc":"Beautiful color gradients in terminal output","license":"MIT"}]
+}

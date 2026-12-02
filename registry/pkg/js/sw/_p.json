@@ -1,0 +1,4 @@
+{
+  "sw-precache": ["5.2.1","npm:sw-precache@5.2.1","sha256-LGVMJNeo8+cwvo1asHa/ZgxWo5Ma9M8Oms/6fSY05Sw=",1516815981,["dom-urls","es6-promise",["glob@7","glob"],"lodash.defaults",["lodash.template@4","lodash.template"],["meow@3","meow"],["mkdirp@0.5","mkdirp"],["pretty-bytes@4","pretty-bytes"],"sw-toolbox",["update-notifier@2","update-notifier"]],{"bin":{"sw-precache":"cli.js"},"desc":"Generates a service worker to cache your local App Shell resources.","license":"Apache-2.0"}],
+  "sw-precache-webpack-plugin": ["1.0.0","npm:sw-precache-webpack-plugin@1.0.0","sha256-+yWNNzkiqpqxOpTMWExkc0qpEJSpI5ouGokcouBZmFM=",1579960230,[["del@3","del"],["lodash.template@4","lodash.template"],"sw-precache","uglify-es"],{"desc":"Webpack plugin for using service workers","license":"MIT"}]
+}

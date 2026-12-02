@@ -1,0 +1,8 @@
+{
+  "wide-align": ["1.1.5","npm:wide-align@1.1.5","sha256-uHa8iuh3X8Zzmok/1A4ml8nER3SqYaiDysZU2tmzyWY=",1634307421,[["string-width@4","string-width"]],{"desc":"A wide-character aware text alignment function for use on the console or with fixed width fonts.","license":"ISC"}],
+  "widest-line": ["6.0.0","npm:widest-line@6.0.0","sha256-6tSh/sgb+IJZXKsB/cEQ9akjczysexGz2S9CcPZj+UA=",1769225103,[["string-width@8","string-width"]],{"desc":"Get the visual width of the widest line in a string - the number of columns required to display it","license":"MIT"}],
+  "widest-line@2": ["2.0.1","npm:widest-line@2.0.1","sha256-rr72XF7MIpIK6/UqCixESfn7OyECn07Ys9m+U76yexI=",1539713572,[["string-width@2","string-width"]],{"desc":"Get the visual width of the widest line in a string - the number of columns required to display it","license":"MIT","pkg":"widest-line"}],
+  "widest-line@3": ["3.1.0","npm:widest-line@3.1.0","sha256-FqsYUW94k2gE6a4TwEBgkQ92f1esSnEmNNSyFMIunLQ=",1554034536,[["string-width@4","string-width"]],{"desc":"Get the visual width of the widest line in a string - the number of columns required to display it","license":"MIT","pkg":"widest-line"}],
+  "widest-line@4": ["4.0.1","npm:widest-line@4.0.1","sha256-PMMx+aS4bRTwUQ2eqtWSs2IhtaKWUXqin3UJdB2S4qE=",1634023777,[["string-width@5","string-width"]],{"desc":"Get the visual width of the widest line in a string - the number of columns required to display it","license":"MIT","pkg":"widest-line"}],
+  "widest-line@5": ["5.0.0","npm:widest-line@5.0.0","sha256-Hfnoq5vFQUlukJPvjxOA7FEiKodAN0ncAWf93WrlCJw=",1698513592,[["string-width@7","string-width"]],{"desc":"Get the visual width of the widest line in a string - the number of columns required to display it","license":"MIT","pkg":"widest-line"}]
+}

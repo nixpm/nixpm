@@ -1,0 +1,4 @@
+{
+  "bail": ["2.0.2","npm:bail@2.0.2","sha256-5KjcGU0aOVcyGwx27OVPbaEBOrqvs/8wrsGvyiuV+ZE=",1636274363,[],{"desc":"Throw a given error","license":"MIT"}],
+  "bail@1": ["1.0.5","npm:bail@1.0.5","sha256-HiqjPrlFQBwDFrm/9Cp7kLwiDtNbsWM6Io6HKlZKDZg=",1579947505,[],{"desc":"Throw a given error","license":"MIT","pkg":"bail"}]
+}

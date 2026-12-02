@@ -1,0 +1,6 @@
+{
+  "append-buffer": ["1.0.2","npm:append-buffer@1.0.2","sha256-XEqd5RXEBjqCALiXeBN5V+nH3i6d0HxPqjVWeElgFa0=",1501606218,["buffer-equal"],{"desc":"Append a buffer to another buffer ensuring to preserve line ending characters.","license":"MIT"}],
+  "append-field": ["1.0.0","npm:append-field@1.0.0","sha256-3s5MIJUpIuXr2TCGCBNOGBnsIzPtJol1uvlEg7DlQFo=",1455461276,[],{"license":"MIT"}],
+  "append-transform": ["2.0.0","npm:append-transform@2.0.0","sha256-yZ6MqxQ8UtGp0zyU+eEpqe7kiSeAjNjoHq2scOQ6fXM=",1568134657,["default-require-extensions"],{"desc":"Install a transform to `require.extensions` that always runs last, even if additional extensions are added later.","license":"MIT"}],
+  "append-transform@1": ["1.0.0","npm:append-transform@1.0.0","sha256-3jCO+bgkvb3hon8XQNTM13+2PqG7jHtb0diDCQzO4kM=",1511989130,[["default-require-extensions@2","default-require-extensions"]],{"desc":"Install a transform to `require.extensions` that always runs last, even if additional extensions are added later.","license":"MIT","pkg":"append-transform"}]
+}

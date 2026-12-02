@@ -1,0 +1,6 @@
+{
+  "xmlbuilder": ["15.1.1","npm:xmlbuilder@15.1.1","sha256-5pDgZDKCaFLr5t2TUWHr/1ZwBeQ+37m0symV2pupzeg=",1586386023,[],{"desc":"An XML builder for node.js","license":"MIT"}],
+  "xmlbuilder@11": ["11.0.1","npm:xmlbuilder@11.0.1","sha256-7SgAQR7fqJQN1OcQ/aLrdPlsMU3allGqyLjY2YMnISY=",1553287553,[],{"desc":"An XML builder for node.js","license":"MIT","pkg":"xmlbuilder"}],
+  "xmlbuilder@3": ["3.1.0","npm:xmlbuilder@3.1.0","sha256-g/36S6JCH2GBkFEgYlVr7cbngD0l6f15gZEaZ2Y4GM8=",1442647490,[["lodash@3","lodash"]],{"desc":"An XML builder for node.js","license":"MIT","pkg":"xmlbuilder"}],
+  "xmlbuilder@9": ["9.0.7","npm:xmlbuilder@9.0.7","sha256-hYo27j+kXy+kd36gOvdloIcy1KM8hm1PcKbru1PiAgI=",1518169512,[],{"desc":"An XML builder for node.js","license":"MIT","pkg":"xmlbuilder"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@jest/console": ["30.5.2","npm:@jest/console@30.5.2","sha256-BX2O9dUnltawZahC+x4tZQ/CcpxeerZOTJmHbQhNzTU=",1789739890,["@jest/types","@types/node",["chalk@4","chalk"],"jest-message-util","jest-util",["slash@3","slash"]],{"license":"MIT"}],
+  "@jest/console@26": ["26.6.2","npm:@jest/console@26.6.2","sha256-NtRgsgSwjQ2Xjo3Hmw12w6X/QDQg70AN8zpIyKIldlI=",1604321504,[["@jest/types@26","@jest/types"],"@types/node",["chalk@4","chalk"],["jest-message-util@26","jest-message-util"],["jest-util@26","jest-util"],["slash@3","slash"]],{"license":"MIT","pkg":"@jest/console"}]
+}

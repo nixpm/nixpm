@@ -1,0 +1,4 @@
+{
+  "@sentry-internal/feedback": ["10.57.0","npm:@sentry-internal/feedback@10.57.0","sha256-6NTSUL6SOOOG4O0w1RYVjRaHfRY6mYwcWz2LdB5zV+Y=",1780998277,[["@sentry/core@10","@sentry/core"]],{"desc":"Sentry SDK integration for user feedback","license":"MIT"}],
+  "@sentry/feedback": ["11.19.0","npm:@sentry/feedback@11.19.0","sha256-f+aSJvH3ureFS5FCgSl2Ot7tlk7R8KeEXwk6mIDBOkY=",1795699826,["@sentry/core"],{"desc":"Sentry SDK integration for user feedback","license":"MIT"}]
+}

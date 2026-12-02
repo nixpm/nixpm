@@ -1,0 +1,3 @@
+{
+  "@eggjs/metadata": ["4.1.0","npm:@eggjs/metadata@4.1.0","sha256-2GsGdVqYwvBWNFuJzXdWVB4E60Ny/V3YvGNfYBaWVcI=",1791361668,["@eggjs/core-decorator","@eggjs/errors","@eggjs/lifecycle","@eggjs/tegg-common-util","@eggjs/tegg-types"],{"desc":"tegg metadata","license":"MIT"}]
+}

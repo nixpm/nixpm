@@ -1,3 +1,8 @@
 {
-  "agent-base": ["6.0.2","npm:agent-base@6.0.2","sha256-AQld7XJmKIUaV57uNtAsbtxHDp/V8psPWC/xn8srfhE=",1603481595,["debug"],{"desc":"Turn a function into an `http.Agent` instance","license":"MIT"}]
+  "agent-base": ["6.0.2","npm:agent-base@6.0.2","sha256-AQld7XJmKIUaV57uNtAsbtxHDp/V8psPWC/xn8srfhE=",1603481595,["debug"],{"desc":"Turn a function into an `http.Agent` instance","license":"MIT"}],
+  "agent-base@2": ["2.1.1","npm:agent-base@2.1.1","sha256-8ZVRgB89zacu/ETFGjFYnANRuACPKzrxfZyEPL2kTRc=",1496182121,["extend",["semver@5","semver"]],{"desc":"Turn a function into an `http.Agent` instance","license":"MIT","pkg":"agent-base"}],
+  "agent-base@4": ["4.3.0","npm:agent-base@4.3.0","sha256-Z/yNvYtym8eD44KKPaTzutmFPQVOQj5PjzYcPFUOMOY=",1559765836,["es6-promisify"],{"desc":"Turn a function into an `http.Agent` instance","license":"MIT","pkg":"agent-base"}],
+  "agent-base@7": ["7.1.4","npm:agent-base@7.1.4","sha256-kOiiQvQ0kZc0JVQ9BHf7CEXlR84n8pZho1D8oh9CpyU=",1751910241,[],{"desc":"Turn a function into an `http.Agent` instance","license":"MIT","pkg":"agent-base"}],
+  "agent-base@9": ["9.0.0","npm:agent-base@9.0.0","sha256-Rvl6J0AOcUVo/mMh+FyAKDcRmhVFzeXUDEKO2segKDs=",1775026654,[],{"desc":"Turn a function into an `http.Agent` instance","license":"MIT","pkg":"agent-base"}],
+  "agentkeepalive": ["4.6.0","npm:agentkeepalive@4.6.0","sha256-IrlKC6pmlA+n5Dq7HXc0Ci8IFEn3f7xeZxrKbwZ17Jc=",1735441031,["humanize-ms"],{"desc":"Missing keepalive http.Agent","license":"MIT"}]
 }

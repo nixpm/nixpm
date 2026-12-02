@@ -1,0 +1,4 @@
+{
+  "@solana/instruction-plans": ["8.6.0","npm:@solana/instruction-plans@8.6.0","sha256-FLHGPYXvF/uBoT4Suv/ZplmIRlneL8VBaOwrYu6WhJU=",1793217455,["@solana/errors","@solana/instructions","@solana/keys","@solana/promises","@solana/transaction-messages","@solana/transactions"],{"desc":"Construct, plan and execute transactions from multiple instructions.","license":"MIT"}],
+  "@solana/instructions": ["8.6.0","npm:@solana/instructions@8.6.0","sha256-H8jdzuOuf0I9KIr5sFnU3H+6j/aGupGpTQt430qvvmI=",1793217292,["@solana/codecs-core","@solana/errors"],{"desc":"Helpers for creating transaction instructions","license":"MIT"}]
+}

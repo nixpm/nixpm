@@ -1,0 +1,3 @@
+{
+  "end-of-stream": ["1.4.5","npm:end-of-stream@1.4.5","sha256-fqFqv8FqSCpaXwLWsLXO63FGomlMgeB9k3hg6/4D5F8=",1750080540,["once"],{"desc":"Call a callback when a readable/writable/duplex stream has completed or failed.","license":"MIT"}]
+}

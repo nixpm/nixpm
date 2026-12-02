@@ -1,0 +1,4 @@
+{
+  "zone.js": ["0.16.3","npm:zone.js@0.16.3","sha256-YChqGwQVcSbO58tipzWvZnkfEOtGsrSsim9qsg+Sf7s=",1788384307,[],{"desc":"Zones for JavaScript","license":"MIT"}],
+  "zone.js@0.10": ["0.10.3","npm:zone.js@0.10.3","sha256-mCQTGEl0QVazgD7+NK7Ms6gC/L8u9xuHm7bPrn365o0=",1584461788,[],{"desc":"Zones for JavaScript","license":"MIT","pkg":"zone.js"}]
+}

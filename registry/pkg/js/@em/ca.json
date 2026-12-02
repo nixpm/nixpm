@@ -1,0 +1,4 @@
+{
+  "@emotion/cache": ["11.14.0","npm:@emotion/cache@11.14.0","sha256-pOnGE3q2wclcTIpBxIucV0hzvDsckyAWitO0f9KnLfg=",1733733808,["@emotion/memoize","@emotion/sheet","@emotion/utils","@emotion/weak-memoize",["stylis@4","stylis"]],{"desc":"emotion's cache","license":"MIT"}],
+  "@emotion/cache@10": ["10.0.29","npm:@emotion/cache@10.0.29","sha256-CGDUWx5dlDhw2aaVMjKBPNmpYIkjHBJSKohDpccjaFQ=",1583144154,[["@emotion/sheet@0.9","@emotion/sheet"],"@emotion/stylis",["@emotion/utils@0.11","@emotion/utils"],["@emotion/weak-memoize@0.2","@emotion/weak-memoize"]],{"desc":"emotion's cache","license":"MIT","pkg":"@emotion/cache"}]
+}

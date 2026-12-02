@@ -1,0 +1,9 @@
+{
+  "@firebase/app": ["0.16.7","npm:@firebase/app@0.16.7","sha256-lowQGvjf/jl7kKt/tWVLJxVIMwuvFvjYSGSZLSBJsiI=",1794863329,["@firebase/component","@firebase/logger","@firebase/util",["idb@7","idb"],"tslib"],{"desc":"The primary entrypoint to the Firebase JS SDK","license":"Apache-2.0"}],
+  "@firebase/app-check": ["0.13.2","npm:@firebase/app-check@0.13.2","sha256-DHtOwP5hoPY4eVIx1aXoMEzu3bnNFhasTpFdnoJpIaE=",1794863408,["@firebase/component","@firebase/logger","@firebase/util","tslib"],{"desc":"The App Check component of the Firebase JS SDK","license":"Apache-2.0"}],
+  "@firebase/app-check-compat": ["0.4.8","npm:@firebase/app-check-compat@0.4.8","sha256-5yBjusA0+QxhLX+GidUdIc6VvIyYwuBOmGlc5qUIuKs=",1794863353,["@firebase/app-check","@firebase/app-check-types","@firebase/component","@firebase/logger","@firebase/util","tslib"],{"desc":"A compat App Check package for new firebase packages","license":"Apache-2.0"}],
+  "@firebase/app-check-interop-types": ["0.3.5","npm:@firebase/app-check-interop-types@0.3.5","sha256-E+KWbhzsB1Qg8ffryMhBiYg2JbDnI00rEqs+on7T4Bo=",1787170638,[],{"desc":"@firebase/app-check-interop-types Types","license":"Apache-2.0"}],
+  "@firebase/app-check-types": ["0.5.5","npm:@firebase/app-check-types@0.5.5","sha256-boX9+XBhQaKmeycue32XPzd3llMS8ZINmry7Cy6cejA=",1787170825,[],{"desc":"@firebase/app-check Types","license":"Apache-2.0"}],
+  "@firebase/app-compat": ["0.5.23","npm:@firebase/app-compat@0.5.23","sha256-OozdEybqiiPAn10KTXrYxvjARVeCrV0Z9qQB7GRPbUo=",1794863283,["@firebase/app","@firebase/component","@firebase/logger","@firebase/util","tslib"],{"desc":"The primary entrypoint to the Firebase JS SDK","license":"Apache-2.0"}],
+  "@firebase/app-types": ["0.9.6","npm:@firebase/app-types@0.9.6","sha256-U054EXjUIbxn0Mc9BoUU9OAhZMQua5dlGJ/4uUrFOXk=",1787170725,["@firebase/logger"],{"desc":"@firebase/app Types","license":"Apache-2.0"}]
+}

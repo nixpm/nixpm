@@ -1,0 +1,6 @@
+{
+  "domhandler": ["6.0.1","npm:domhandler@6.0.1","sha256-asGCWMoB4JLfj7KsuddFINwx3SeEgJuQpxMERk+74kc=",1773764690,["domelementtype"],{"desc":"Handler for htmlparser2 that turns pages into a dom","license":"BSD-2-Clause"}],
+  "domhandler@2": ["2.3.0","npm:domhandler@2.3.0","sha256-Qx13XRsgHyDcRNgcxkIq0dxD0zdtVHYeWIrfT8bdFEY=",1415127975,[["domelementtype@1","domelementtype"]],{"desc":"handler for htmlparser2 that turns pages into a dom","pkg":"domhandler"}],
+  "domhandler@4": ["4.3.1","npm:domhandler@4.3.1","sha256-gz/84Y1P/O1HwpV22wu+9UCPw31rBC6kWCBfnCIGNLA=",1647692552,[["domelementtype@2","domelementtype"]],{"desc":"Handler for htmlparser2 that turns pages into a dom","license":"BSD-2-Clause","pkg":"domhandler"}],
+  "domhandler@5": ["5.0.3","npm:domhandler@5.0.3","sha256-/ae2Jw+WRHKfr9tF42mTgcyoeFX8dCyYhY3Jk7YQyww=",1651316414,[["domelementtype@2","domelementtype"]],{"desc":"Handler for htmlparser2 that turns pages into a dom","license":"BSD-2-Clause","pkg":"domhandler"}]
+}

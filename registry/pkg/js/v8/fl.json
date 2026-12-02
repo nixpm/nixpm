@@ -1,0 +1,3 @@
+{
+  "v8flags": ["4.0.1","npm:v8flags@4.0.1","sha256-ssWt1uKUoGHzDvFeFV+x1KdNJQvNm/I8o5ampuswm6c=",1693781637,[],{"desc":"Get available v8 and Node.js flags.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "bind-obj-methods": ["2.0.2","npm:bind-obj-methods@2.0.2","sha256-JlbZgSNLhHhxIVq8umWHTSdVjFxmoTX5wvlmLq6P1I4=",1616708135,[],{"desc":"Bind methods to an object from that object or some other source. Optionally specify a set of methods to skip over.","license":"ISC"}],
+  "bindings": ["1.5.0","npm:bindings@1.5.0","sha256-kx8ia5rQyyOKxwkHk8+vpWMYslwaXItbkKRteae5D4A=",1551308084,[["file-uri-to-path@1","file-uri-to-path"]],{"desc":"Helper module for loading your native module's .node file","license":"MIT"}]
+}

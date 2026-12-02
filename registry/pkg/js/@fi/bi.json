@@ -1,0 +1,3 @@
+{
+  "@fimbul/bifrost": ["0.21.0","npm:@fimbul/bifrost@0.21.0","sha256-L4y81IYSljfZ1t7Fc1yeFw4MSwnlZsZWu1e5yfrt/oA=",1559850903,["@fimbul/ymir","get-caller-file",["tslib@1","tslib"],"tsutils"],{"desc":"Compatibility layer for TSLint rules","license":"Apache-2.0"}]
+}

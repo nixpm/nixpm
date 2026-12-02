@@ -1,0 +1,3 @@
+{
+  "somever": ["2.0.0","npm:somever@2.0.0","sha256-je8fjt1L4d2mEmwdbWn8sJLaC8dlrPoLzsJiuSZXeLM=",1541457167,["bounce",["hoek@6","hoek"]],{"desc":"Semantic versioning rules parser","license":"BSD-3-Clause"}]
+}

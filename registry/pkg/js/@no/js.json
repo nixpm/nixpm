@@ -1,0 +1,3 @@
+{
+  "@node-ipc/js-queue": ["2.0.3","npm:@node-ipc/js-queue@2.0.3","sha256-fbqiwcQDxSUMqwQrGtbEKxnXZUWeTnyk/lyvBZUyK4Q=",1647769111,["easy-stack"],{"desc":"Simple JS queue with auto run for node and browsers","license":"MIT"}]
+}

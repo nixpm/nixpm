@@ -1,0 +1,4 @@
+{
+  "@isaacs/cliui": ["9.0.0","npm:@isaacs/cliui@9.0.0","sha256-nzYXmqq4vam/MUoHwqfnE0VtBcePfyiyvEsBTO1xoMc=",1770316856,[],{"desc":"easily create complex multi-column command-line-interfaces","license":"BlueOak-1.0.0"}],
+  "@isaacs/cliui@8": ["8.0.2","npm:@isaacs/cliui@8.0.2","sha256-PPsI3mdU/gp7fZXiltgwwFpnZDrM52GeD8UecBGop9Y=",1682997868,[["string-width@4","string-width-cjs"],["string-width@5","string-width"],"strip-ansi",["strip-ansi@6","strip-ansi-cjs"],["wrap-ansi@7","wrap-ansi-cjs"],["wrap-ansi@8","wrap-ansi"]],{"desc":"easily create complex multi-column command-line-interfaces","license":"ISC","pkg":"@isaacs/cliui"}]
+}

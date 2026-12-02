@@ -1,0 +1,3 @@
+{
+  "@hapi/address": ["5.1.1","npm:@hapi/address@5.1.1","sha256-KLga8ssVYmitAixeZEhWYH7owUmHkB56ql6Q5M1wOeM=",1678531850,["@hapi/hoek"],{"desc":"Email address and domain validation","license":"BSD-3-Clause"}]
+}

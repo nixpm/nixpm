@@ -1,0 +1,3 @@
+{
+  "@istanbuljs/schema": ["0.1.6","npm:@istanbuljs/schema@0.1.6","sha256-n11i8qrCWPkea0eTNOc6edc1q0rQOGls0Iakf2qJF8g=",1776077873,[],{"desc":"Schemas describing various structures used by nyc and istanbuljs","license":"MIT"}]
+}

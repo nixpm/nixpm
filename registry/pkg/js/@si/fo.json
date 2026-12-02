@@ -1,0 +1,3 @@
+{
+  "@sideway/formula": ["3.0.1","npm:@sideway/formula@3.0.1","sha256-MCT+XWEesUNMFkmSz8cRXYTFkgrdtmn4KnSk/Rm7BMs=",1671201323,[],{"desc":"Math and string formula parser.","license":"BSD-3-Clause"}]
+}

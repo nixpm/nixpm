@@ -1,0 +1,3 @@
+{
+  "@smithy/uuid": ["1.4.2","npm:@smithy/uuid@1.4.2","sha256-vTUXd1vFeCf7l/sp6fA7PFSKmtFeScN501CvYn4qhUw=",1786814719,["@smithy/core","tslib"],{"desc":"Polyfill for generating UUID v4","license":"Apache-2.0"}]
+}

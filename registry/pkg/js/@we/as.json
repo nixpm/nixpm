@@ -1,0 +1,3 @@
+{
+  "@webassemblyjs/ast": ["1.14.1","npm:@webassemblyjs/ast@1.14.1","sha256-a3+uEVWjkJiiscHru4JBaHp+pzRI/BJGVTRkiHkq/YY=",1730930016,["@webassemblyjs/helper-numbers","@webassemblyjs/helper-wasm-bytecode"],{"desc":"AST utils for webassemblyjs","license":"MIT"}]
+}

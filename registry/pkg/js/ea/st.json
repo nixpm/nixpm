@@ -1,0 +1,4 @@
+{
+  "eastasianwidth": ["0.3.0","npm:eastasianwidth@0.3.0","sha256-stQYUbUIfitM8IH8KrF+J+cDX8zrFN5UXINvtsJpjJA=",1713677157,[],{"desc":"Get East Asian Width from a character.","license":"MIT"}],
+  "eastasianwidth@0.2": ["0.2.0","npm:eastasianwidth@0.2.0","sha256-K8RhT0DtdMLA9mogEkPPCsbmgp4ge3vui9UWWrjY32Q=",1514798767,[],{"desc":"Get East Asian Width from a character.","license":"MIT","pkg":"eastasianwidth"}]
+}

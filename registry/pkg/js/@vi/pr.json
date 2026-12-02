@@ -1,0 +1,6 @@
+{
+  "@vitest/pretty-format": ["5.1.2","npm:@vitest/pretty-format@5.1.2","sha256-+UB7daV63awDFrHhQXhggN2YVgx1lPlA9tsN6GVgwl0=",1795607513,["tinyrainbow"],{"desc":"Fork of pretty-format with support for ESM","license":"MIT"}],
+  "@vitest/pretty-format@2": ["2.1.9","npm:@vitest/pretty-format@2.1.9","sha256-TlNDIMBg2FYBzk0SoU7MiTei0IDnGtVSxHJaDMvsitA=",1738590244,[["tinyrainbow@1","tinyrainbow"]],{"desc":"Fork of pretty-format with support for ESM","license":"MIT","pkg":"@vitest/pretty-format"}],
+  "@vitest/pretty-format@3": ["3.2.4","npm:@vitest/pretty-format@3.2.4","sha256-yq/MqIQ9ORE8Kz3hG4cwKcOiPmxnG479GOR1h6GmJfU=",1750182832,[["tinyrainbow@2","tinyrainbow"]],{"desc":"Fork of pretty-format with support for ESM","license":"MIT","pkg":"@vitest/pretty-format"}],
+  "@vitest/pretty-format@4": ["4.1.12","npm:@vitest/pretty-format@4.1.12","sha256-jBu7Abwb+rOR2k8jVnnw2PDGXDGQMe7/xuHKw9j7ZgM=",1792075325,["tinyrainbow"],{"desc":"Fork of pretty-format with support for ESM","license":"MIT","pkg":"@vitest/pretty-format"}]
+}

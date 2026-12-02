@@ -1,0 +1,3 @@
+{
+  "@electron/get": ["5.1.0","npm:@electron/get@5.1.0","sha256-q5C1vss4MyUe3ZR1cz5AIH/T2gnNd87vGfjevGycF6w=",1785129056,["debug",["env-paths@3","env-paths"],"graceful-fs","progress","semver","sumchecker"],{"desc":"Utility for downloading artifacts from different versions of Electron","license":"MIT"}]
+}

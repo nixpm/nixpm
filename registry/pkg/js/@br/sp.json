@@ -1,0 +1,3 @@
+{
+  "@bramus/specificity": ["2.4.5","npm:@bramus/specificity@2.4.5","sha256-8W1J3mtihFSVGGEXk0A0QmpdSvGEV8PCYc+NBF/s6xI=",1795683066,["css-tree"],{"bin":{"specificity":"bin/cli.js"},"desc":"Calculate specificity of a CSS Selector","license":"MIT"}]
+}

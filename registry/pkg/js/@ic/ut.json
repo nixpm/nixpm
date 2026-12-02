@@ -1,0 +1,3 @@
+{
+  "@iconify/utils": ["3.1.7","npm:@iconify/utils@3.1.7","sha256-tmGXQPsEwnAOtrtdQeTn94ctNCYCzpquw4HfuP4Tscg=",1788708947,["@antfu/install-pkg","@iconify/types","import-meta-resolve"],{"desc":"Common functions for working with Iconify icon sets used by various packages.","license":"MIT"}]
+}

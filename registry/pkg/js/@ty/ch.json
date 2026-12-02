@@ -1,0 +1,8 @@
+{
+  "@types/chai": ["5.2.3","npm:@types/chai@5.2.3","sha256-xaD3ZZpvz/596flsGhxfqq6UWIXNtzhPphG6RYiMZoU=",1761003163,["@types/deep-eql","assertion-error"],{"desc":"TypeScript definitions for chai","license":"MIT"}],
+  "@types/chai-as-promised": ["8.0.2","npm:@types/chai-as-promised@8.0.2","sha256-GD/cxN506vlBr16VJ6heI9Tdq63fQ1bjjBP3X4oDzNw=",1741201333,["@types/chai"],{"desc":"TypeScript definitions for chai-as-promised","license":"MIT"}],
+  "@types/chai@4": ["4.3.20","npm:@types/chai@4.3.20","sha256-s/rXFombeEeQi2t1J5mqdsNCibuEaPqZWL1w6mfWLuI=",1727204950,[],{"desc":"TypeScript definitions for chai","license":"MIT","pkg":"@types/chai"}],
+  "@types/chalk": ["2.2.4","npm:@types/chalk@2.2.4","sha256-4YGNJ+dL44Ftraeb831W76s2IpVhyATPRaUZeUNbXNg=",1729651251,["chalk"],{"desc":"Stub TypeScript definitions entry for chalk, which provides its own types definitions","license":"MIT"}],
+  "@types/chalk-animation": ["1.6.3","npm:@types/chalk-animation@1.6.3","sha256-onEhIKH+8c8/Db6LkuwaWw6byynI9Fa0sp3CdF5Htcw=",1699316954,[],{"desc":"TypeScript definitions for chalk-animation","license":"MIT"}],
+  "@types/cheerio": ["0.22.35","npm:@types/cheerio@0.22.35","sha256-zPDlMmYwoMV8kgUWk74vTEqKyG5hpM5T1zuSf2TbFX0=",1700524217,["@types/node"],{"desc":"TypeScript definitions for cheerio","license":"MIT"}]
+}

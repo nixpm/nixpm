@@ -1,0 +1,3 @@
+{
+  "broker-factory": ["3.1.16","npm:broker-factory@3.1.16","sha256-NUVsldb9PDPYTYVLWQRzwd/Am9Iy3jGuWBjVdfb/zM0=",1795689175,[["@babel/runtime@7","@babel/runtime"],"fast-unique-numbers","tslib","worker-factory"],{"desc":"A little factory function to create a broker for a JSON-RPC based Web Worker.","license":"MIT"}]
+}

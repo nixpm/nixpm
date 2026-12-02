@@ -1,0 +1,6 @@
+{
+  "d3-time": ["3.1.1","npm:d3-time@3.1.1","sha256-P6MzuhF9yFfsIqK6rjzTboKKr3YeLf7xHgaVSnEXcjk=",1793687047,["d3-array"],{"desc":"A calculator for humanity’s peculiar conventions of time.","license":"ISC"}],
+  "d3-time-format": ["4.1.1","npm:d3-time-format@4.1.1","sha256-b8elY1Bkjv/pTrydzoxQNyuML5m2IgDpymrfelQynyw=",1793687342,["d3-time"],{"desc":"A JavaScript time formatter and parser inspired by strftime and strptime.","license":"ISC"}],
+  "d3-timer": ["3.0.2","npm:d3-timer@3.0.2","sha256-LTI+jPa9x1FZ1Hx3DqfPQ68ZdFa7IdYqnF2p8Kxs34Y=",1793680587,[],{"desc":"An efficient queue capable of managing thousands of concurrent animations.","license":"ISC"}],
+  "d3-transition": ["3.0.2","npm:d3-transition@3.0.2","sha256-gL8/blKZTwdG8OBc5fzN/tlqeS2kK2wUwSEm3mSp9p0=",1793690692,["d3-color","d3-dispatch","d3-ease","d3-interpolate","d3-timer"],{"desc":"Animated transitions for D3 selections.","license":"ISC"}]
+}

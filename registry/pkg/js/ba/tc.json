@@ -1,0 +1,3 @@
+{
+  "batch": ["0.6.1","npm:batch@0.6.1","sha256-nHBEl9IENXTwTDNOQ2mFZz1/+1MHcGZVCeg4K8axJEw=",1494969109,[],{"desc":"Simple async batch with concurrency control and progress reporting.","license":"MIT"}]
+}

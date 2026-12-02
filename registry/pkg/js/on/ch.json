@@ -1,0 +1,3 @@
+{
+  "onchange": ["7.1.0","npm:onchange@7.1.0","sha256-RMuMqzmBg8AZeTd9FvF1B6lzAxcMP5c1Mj16imR9AH0=",1603328056,["@blakeembrey/deque","@blakeembrey/template",["arg@4","arg"],["chokidar@3","chokidar"],"cross-spawn","ignore","tree-kill"],{"bin":{"onchange":"dist/bin.js"},"desc":"Use glob patterns to watch file sets and run a command when anything is added, changed or deleted.","license":"MIT"}]
+}

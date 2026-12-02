@@ -1,0 +1,3 @@
+{
+  "@changesets/assemble-release-plan": ["7.0.0","npm:@changesets/assemble-release-plan@7.0.0","sha256-k33yYZRBUgIMIWQWnMnPkRFnsYjzbN50ozAgEHpl56w=",1786450160,["@changesets/errors","@changesets/get-dependents-graph","@changesets/should-skip-package","@changesets/types","semver"],{"desc":"Reads changesets and adds information on dependents that need bumping","license":"MIT"}]
+}

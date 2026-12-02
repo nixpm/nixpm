@@ -1,0 +1,6 @@
+{
+  "shallow-clone": ["3.0.1","npm:shallow-clone@3.0.1","sha256-UHOitLNAsmBqfK0W2ShdWv8S9cgBb4TWGiEOSFwmz6U=",1555373202,["kind-of"],{"desc":"Creates a shallow clone of any JavaScript value.","license":"MIT"}],
+  "shallow-element-equals": ["1.0.1","npm:shallow-element-equals@1.0.1","sha256-98RLjmLldKvZDP5HgwP3LoF+jKt83Ozo/j/3PFP+FuA=",1476656298,["style-equal"],{"desc":"Efficient shallow equality algorithm that also allows checks for react element equality of children props","license":"MIT"}],
+  "shallow-equal": ["1.2.1","npm:shallow-equal@1.2.1","sha256-80ZzAIwCRyAT4L08cTb8VHnNZSt4PeDLMdDVCHuBZx0=",1575626580,[],{"desc":"Minimalistic shallow equality check for arrays/objects","license":"MIT"}],
+  "shallowequal": ["1.1.0","npm:shallowequal@1.1.0","sha256-7ONy95ueNkCqwCZiPKlk+6dYhj748vdB701RUGBi6NU=",1529793213,[],{"desc":"Like lodash isEqualWith but for shallow equal.","license":"MIT"}]
+}

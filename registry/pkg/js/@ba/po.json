@@ -1,0 +1,3 @@
+{
+  "@babel/polyfill": ["7.12.1","npm:@babel/polyfill@7.12.1","sha256-KJtTLpy76gC9ovgqzRNvIPRCE4TlxDQTRBnrySjVIaQ=",1602801635,[["core-js@2","core-js"],["regenerator-runtime@0.13","regenerator-runtime"]],{"desc":"Provides polyfills necessary for a full ES2015+ environment","license":"MIT"}]
+}

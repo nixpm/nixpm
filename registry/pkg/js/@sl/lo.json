@@ -1,0 +1,3 @@
+{
+  "@slack/logger": ["5.0.0","npm:@slack/logger@5.0.0","sha256-dNYCCbFV+SNKCLfKsVw/KuJdZ0kaxIRAbsBB08phGFo=",1784051603,["@types/node"],{"desc":"Logging utility used by Node Slack SDK","license":"MIT"}]
+}

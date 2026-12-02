@@ -1,0 +1,4 @@
+{
+  "@jest/environment": ["30.5.2","npm:@jest/environment@30.5.2","sha256-4eYmglxvxw772CZIOyQJLDgIXtR6F9UljTTOTPR+M0k=",1789739816,["@jest/fake-timers","@jest/types","@types/node","jest-mock"],{"license":"MIT"}],
+  "@jest/environment-jsdom-abstract": ["30.5.2","npm:@jest/environment-jsdom-abstract@30.5.2","sha256-qYvqZwtF0BhAjCUTqCn5mC4AR8Et1kWJIRl9bGysjoQ=",1789739799,["@jest/environment","@jest/fake-timers","@jest/types","@types/node","jest-mock","jest-util"],{"license":"MIT"}]
+}

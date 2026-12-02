@@ -1,0 +1,5 @@
+{
+  "@types/fs-extra": ["11.0.4","npm:@types/fs-extra@11.0.4","sha256-ca8EHspyx0GhaW9wLDLaV1sFupAfD2dvyDC5uKvKbP4=",1699388159,["@types/jsonfile","@types/node"],{"desc":"TypeScript definitions for fs-extra","license":"MIT"}],
+  "@types/fs-extra@5": ["5.0.4","npm:@types/fs-extra@5.0.4","sha256-Ij3dfoCOEzm/KTKKCjTX40ZiHXWqFpfTIu8FH12hLXk=",1530914263,["@types/node"],{"desc":"TypeScript definitions for fs-extra","license":"MIT","pkg":"@types/fs-extra"}],
+  "@types/fs-extra@8": ["8.1.5","npm:@types/fs-extra@8.1.5","sha256-0gx7+7ubVj/0i7gx1KvFIY6hHMHVKBn5HZIrEoiF3nQ=",1699388186,["@types/node"],{"desc":"TypeScript definitions for fs-extra","license":"MIT","pkg":"@types/fs-extra"}]
+}

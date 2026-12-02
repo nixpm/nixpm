@@ -1,0 +1,5 @@
+{
+  "@solana/program-client-core": ["8.6.0","npm:@solana/program-client-core@8.6.0","sha256-iIp/I2iX68owg68bu+eWUMLnkCINl2waIG6x8ROk97A=",1793217822,["@solana/accounts","@solana/addresses","@solana/codecs-core","@solana/errors","@solana/instruction-plans","@solana/instructions","@solana/plugin-interfaces","@solana/rpc-api","@solana/signers"],{"desc":"Core utilities for building Solana program clients","license":"MIT"}],
+  "@solana/programs": ["8.6.0","npm:@solana/programs@8.6.0","sha256-9zONv7nOhQJO2sZb4eVbMt1KVbaiJx3H3go4hhetDes=",1793217544,["@solana/addresses","@solana/errors"],{"desc":"Helpers for defining programs and resolving program errors","license":"MIT"}],
+  "@solana/promises": ["8.6.0","npm:@solana/promises@8.6.0","sha256-BZSIVXj15x6EVQkYS1DWM4GK0u8YVziMkywQPd0jNWg=",1793216952,[],{"desc":"Helpers for using JavaScript promises","license":"MIT"}]
+}

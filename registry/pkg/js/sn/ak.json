@@ -1,0 +1,5 @@
+{
+  "snake-case": ["4.0.0","npm:snake-case@4.0.0","sha256-ojkCXyCuIU+alcUtLVBuN5MBRG8pp2EeIDLiSXTQ/Po=",1696037575,["no-case"],{"desc":"Transform into a lower case string with underscores between words","license":"MIT"}],
+  "snake-case@2": ["2.1.0","npm:snake-case@2.1.0","sha256-aoauiz45vZ98crLaxsOlKQsfHqO/XaaEHYyNizHjZfM=",1465691902,[["no-case@2","no-case"]],{"desc":"Snake case a string","license":"MIT","pkg":"snake-case"}],
+  "snake-case@3": ["3.0.4","npm:snake-case@3.0.4","sha256-zQdU41cxjg0Ih0FMuNW6R4X4OQ9/DZOyDeSdMpTLdj0=",1606869124,[["dot-case@3","dot-case"],"tslib"],{"desc":"Transform into a lower case string with underscores between words","license":"MIT","pkg":"snake-case"}]
+}

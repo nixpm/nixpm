@@ -1,0 +1,3 @@
+{
+  "@better-auth/core": ["1.7.28","npm:@better-auth/core@1.7.28","sha256-m6SAwx4JakoVZxnLuo8+B9RMcRuhFlJfWaqkahO9EP0=",1795533339,["@standard-schema/spec","zod"],{"desc":"The most comprehensive authentication framework for TypeScript.","license":"MIT"}]
+}

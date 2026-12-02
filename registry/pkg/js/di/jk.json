@@ -1,0 +1,3 @@
+{
+  "dijkstrajs": ["1.0.3","npm:dijkstrajs@1.0.3","sha256-jfGtMTyXIbtmlVClgE4OU35mE9/yoLsLl+TanK2OYCQ=",1681587862,[],{"desc":"A simple JavaScript implementation of Dijkstra's single-source shortest-paths algorithm.","license":"MIT"}]
+}

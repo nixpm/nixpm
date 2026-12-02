@@ -1,0 +1,5 @@
+{
+  "@inquirer/expand": ["5.2.1","npm:@inquirer/expand@5.2.1","sha256-sFrKbzUkxZeRN/pmYpugt6cmyyDszdUJEJaR2Cyqmq8=",1795305852,["@inquirer/core","@inquirer/type"],{"desc":"Inquirer checkbox prompt","license":"MIT"}],
+  "@inquirer/external-editor": ["3.1.1","npm:@inquirer/external-editor@3.1.1","sha256-wLMNFtBwsMxKTKiv8O4/RP1K42noIqvsVvZdDJpzIYA=",1795305871,["chardet","iconv-lite"],{"desc":"Edit a string with the users preferred text editor using $VISUAL or $ENVIRONMENT","license":"MIT"}],
+  "@inquirer/external-editor@1": ["1.0.3","npm:@inquirer/external-editor@1.0.3","sha256-5uY1LVb5iZMDRIGSPamP/+WsNwOYIKORV4NPynN4aNA=",1762631133,["chardet","iconv-lite"],{"desc":"Edit a string with the users preferred text editor using $VISUAL or $ENVIRONMENT","license":"MIT","pkg":"@inquirer/external-editor"}]
+}

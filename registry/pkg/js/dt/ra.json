@@ -1,0 +1,3 @@
+{
+  "dtrace-provider": ["0.8.5","npm:dtrace-provider@0.8.5","sha256-9IQKxS8HgBLYjnn1oAaV11rzORz3vUAm9EAIX9mdGqw=",1501861565,["nan"],{"desc":"Native DTrace providers for node.js applications","license":"BSD-2-Clause"}]
+}

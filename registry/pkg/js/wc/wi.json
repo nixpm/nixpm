@@ -1,0 +1,3 @@
+{
+  "wcwidth": ["1.0.1","npm:wcwidth@1.0.1","sha256-DOhXTLlCkGwCsxYTRR7Ka9X/dlmPAt1ni3xGfULAyKI=",1464580617,[["defaults@1","defaults"]],{"desc":"Port of C's wcwidth() and wcswidth()","license":"MIT"}]
+}

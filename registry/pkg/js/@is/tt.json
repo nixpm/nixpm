@@ -1,0 +1,4 @@
+{
+  "@isaacs/ttlcache": ["2.1.5","npm:@isaacs/ttlcache@2.1.5","sha256-QuYQWbbCZMn+b4VtDw7B1YAKrkD0FbvbRhrC+0Z1aPQ=",1779385074,[],{"desc":"The time-based use-recency-unaware cousin of [`lru-cache`](http://npm.im/lru-cache)","license":"BlueOak-1.0.0"}],
+  "@isaacs/ttlcache@1": ["1.4.1","npm:@isaacs/ttlcache@1.4.1","sha256-t59fgrGLWq+ER9dNS/WpIIEnsaSsGVTQmpI+CXY8AYg=",1688232435,[],{"desc":"The time-based use-recency-unaware cousin of [`lru-cache`](http://npm.im/lru-cache)","license":"ISC","pkg":"@isaacs/ttlcache"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@simple-libs/stream-utils": ["2.0.0","npm:@simple-libs/stream-utils@2.0.0","sha256-UttSN9ep/jNeu4/Y9Cn5uI44yOo+zYDTAiV9ulOJz74=",1782386615,[],{"desc":"A small set of utilities for streams.","license":"MIT"}],
+  "@simple-libs/stream-utils@1": ["1.2.0","npm:@simple-libs/stream-utils@1.2.0","sha256-tXdaztMwmdikHuXLiXjCcv7P0JbucR2tjjiFcLXOKpw=",1772390223,[],{"desc":"A small set of utilities for streams.","license":"MIT","pkg":"@simple-libs/stream-utils"}]
+}

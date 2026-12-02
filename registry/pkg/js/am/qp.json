@@ -1,0 +1,3 @@
+{
+  "amqplib": ["2.4.2","npm:amqplib@2.4.2","sha256-g1fNyZreA3f3eLV8hyb4c0NQtLjnQuZUhh6Z6k0zPDU=",1795615927,[],{"desc":"An AMQP 0-9-1 (e.g., RabbitMQ) library and client.","license":"MIT"}]
+}

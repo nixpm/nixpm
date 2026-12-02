@@ -1,0 +1,3 @@
+{
+  "@algolia/monitoring": ["1.65.0","npm:@algolia/monitoring@1.65.0","sha256-QwbDjN/DvKFFbn4Eo1Y0CXmHFVgd2VZ+lLWP6pI7dzw=",1794923483,["@algolia/client-common","@algolia/requester-browser-xhr","@algolia/requester-fetch","@algolia/requester-node-http"],{"desc":"JavaScript client for monitoring","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "kefir": ["3.8.8","npm:kefir@3.8.8","sha256-F3wujdebgMwgN7ydIt99U1wlB37QirH4QfLE0qTiICA=",1606605699,[],{"desc":"Reactive Programming library for JavaScript inspired by Bacon.js and RxJS with focus on high performance and low memory usage","license":"MIT"}]
+}

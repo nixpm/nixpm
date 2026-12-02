@@ -1,0 +1,3 @@
+{
+  "rettime": ["0.11.13","npm:rettime@0.11.13","sha256-EVLSR77A0SjJCkqPtnpARgZ3gJ17P4WmoViT8eAZzAI=",1795429954,[],{"desc":"A type-safe marriage of `EventTarget` and `EventEmitter`.","license":"MIT"}]
+}

@@ -1,0 +1,7 @@
+{
+  "@smithy/middleware-content-length": ["4.5.2","npm:@smithy/middleware-content-length@4.5.2","sha256-0t7pvjlZCtKeCzRWqrEvt5GJNsbr99q4nOq+gu/0Vbo=",1786814701,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/middleware-endpoint": ["4.7.2","npm:@smithy/middleware-endpoint@4.7.2","sha256-WYsU7bu17TnnTr5P8ZcjA43VnwCFARJjg4aSqosE5QI=",1786814702,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/middleware-retry": ["4.8.2","npm:@smithy/middleware-retry@4.8.2","sha256-jCjeID4CK+vhffSq0t+Y+88Y0DY79jo69ylFwIQOW78=",1786814705,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/middleware-serde": ["4.5.2","npm:@smithy/middleware-serde@4.5.2","sha256-7h9BCiOijL9xgks1FSga6mprbI4hn8D/MyTEh4s8hHc=",1786814948,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/middleware-stack": ["4.5.2","npm:@smithy/middleware-stack@4.5.2","sha256-OZFoVTpmecrn7LwDVUJ5HRpltdV0uW4PGE3CF4HVw3U=",1786814767,["@smithy/core","tslib"],{"desc":"Provides a means for composing multiple middleware functions into a single handler","license":"Apache-2.0"}]
+}

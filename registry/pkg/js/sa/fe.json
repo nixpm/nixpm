@@ -1,6 +1,16 @@
 {
+  "safe-array-concat": ["1.1.4","npm:safe-array-concat@1.1.4","sha256-SADj/Oq7Qe+uNvlSN9RE/gR1Ud4XRQ4yAq0IgeFINB4=",1776665546,["call-bind","call-bound","get-intrinsic","has-symbols","isarray"],{"desc":"`Array.prototype.concat`, but made safe by ignoring Symbol.isConcatSpreadable","license":"MIT"}],
   "safe-buffer": ["5.2.1","npm:safe-buffer@5.2.1","sha256-wXBrp88QpZPUzawZ33OaWsjCtWTVMsflFJRBg2/U4y8=",1589128650,[],{"desc":"Safer Node.js Buffer API","license":"MIT"}],
+  "safe-buffer@5": ["5.1.2","npm:safe-buffer@5.1.2","sha256-iK8v+7aYHwzIkCwPku95juIQq9K7Mm81P7iZPA+FJj4=",1524687024,[],{"desc":"Safer Node.js Buffer API","license":"MIT","pkg":"safe-buffer"}],
+  "safe-identifier": ["0.4.2","npm:safe-identifier@0.4.2","sha256-GBzdArjlJteq9jaxzf2FiChZO7uZ4s6QcKoXryStkUw=",1596957815,[],{"desc":"Sanitize strings for use as JavaScript identifiers & property names","license":"ISC"}],
+  "safe-json-parse": ["1.0.1","npm:safe-json-parse@1.0.1","sha256-MvZ61JueowAJ3RvggyOaMzmbbcx7Aa+RBTpOews57QE=",1385529992,[],{"desc":"Parse JSON safely without throwing"}],
+  "safe-json-stringify": ["1.2.0","npm:safe-json-stringify@1.2.0","sha256-vGU4OvpwDGE0bY4mwlLXGNIECj01cGXUZNnIomU3U+k=",1527158220,[],{"desc":"Prevent defined property getters from throwing errors","license":"MIT"}],
+  "safe-push-apply": ["1.0.0","npm:safe-push-apply@1.0.0","sha256-rdok32K4cFKQJ0yhB3eXEKCzTQfF+JMY5QAtVDvVVXk=",1735444318,["es-errors","isarray"],{"desc":"Push an array of items into an array, while being robust against prototype modification","license":"MIT"}],
+  "safe-regex": ["2.1.1","npm:safe-regex@2.1.1","sha256-Mmu7yqCktgAI86kbdL3Zqe4S3iecmwj+dk+6HHJ3xqM=",1571687101,["regexp-tree"],{"desc":"detect possibly catastrophic, exponential-time regular expressions","license":"MIT"}],
+  "safe-regex-test": ["1.1.0","npm:safe-regex-test@1.1.0","sha256-ZNn0nMwdDlT5V+IhIfN7MplKj9lZ2QaVc19KXiVeuCU=",1734029347,["call-bound","es-errors","is-regex"],{"desc":"Give a regex, get a robust predicate function that tests it against a string.","license":"MIT"}],
   "safe-regex2": ["5.1.2","npm:safe-regex2@5.1.2","sha256-0yh4NjHH8ZXJyL6OTLAImXmtI7pjf+cAffDmrzaT/m8=",1791628365,["ret"],{"bin":{"safe-regex2":"bin/safe-regex2.js"},"desc":"detect possibly catastrophic, exponential-time regular expressions","license":"MIT"}],
+  "safe-regex@1": ["1.1.0","npm:safe-regex@1.1.0","sha256-nt7Bqq7UDmOKUA5IGmt7QlFKDCQ9CBc28wvtx8CNMTM=",1426725021,[["ret@0.1","ret"]],{"desc":"detect possibly catastrophic, exponential-time regular expressions","license":"MIT","pkg":"safe-regex"}],
   "safe-stable-stringify": ["2.5.0","npm:safe-stable-stringify@2.5.0","sha256-AdlhpMgg8oQB03PB4j53duACk87jxFnR59JS1psHNu4=",1724535077,[],{"desc":"Deterministic and safely JSON.stringify to quickly serialize JavaScript objects","license":"MIT"}],
+  "safe-timers": ["1.1.0","npm:safe-timers@1.1.0","sha256-0KZgE23FIxsnk56B4F96CRK6idFcIkCBt7ak/DImTFA=",1508815324,[],{"desc":"Timers with near-infinite duration support","license":"MIT"}],
   "safer-buffer": ["2.1.2","npm:safer-buffer@2.1.2","sha256-3h6PTqFTKFv3m2ETKDUSOB1rI9KcqogKnSfrV1qnJc0=",1523184162,[],{"desc":"Modern Buffer API polyfill without footguns","license":"MIT"}]
 }

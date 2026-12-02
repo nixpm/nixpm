@@ -1,0 +1,5 @@
+{
+  "@fortawesome/fontawesome-common-types": ["7.3.1","npm:@fortawesome/fontawesome-common-types@7.3.1","sha256-plZr31ovTYaDGFzEjAk30ntADrR5thp4PB/+vsST3k8=",1784139014,[],{"desc":"The iconic font, CSS, and SVG framework","license":"MIT"}],
+  "@fortawesome/fontawesome-free": ["7.3.1","npm:@fortawesome/fontawesome-free@7.3.1","sha256-b6vaffcHuCXmG5q5cAWRgeMho/E8hAbRXlqatns76EE=",1784138796,[],{"desc":"The iconic font, CSS, and SVG framework","license":"(CC-BY-4.0 AND OFL-1.1 AND MIT)"}],
+  "@fortawesome/fontawesome-svg-core": ["7.3.1","npm:@fortawesome/fontawesome-svg-core@7.3.1","sha256-NQtaOICq7DakTJd/m/h0V5J0bw8H2YQDSigDWY1/9Pg=",1784138770,["@fortawesome/fontawesome-common-types"],{"desc":"The iconic font, CSS, and SVG framework","license":"MIT"}]
+}

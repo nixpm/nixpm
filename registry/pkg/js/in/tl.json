@@ -1,0 +1,3 @@
+{
+  "intl-messageformat": ["12.2.1","npm:intl-messageformat@12.2.1","sha256-3BtL+LtVxAcUzg3wLAzCH8Z4gATe3Ux2HuDDasioZYg=",1795409800,["@formatjs/fast-memoize","@formatjs/icu-messageformat-parser"],{"desc":"Formats ICU Message strings with number, date, plural, and select placeholders to create localized messages.","license":"BSD-3-Clause"}]
+}

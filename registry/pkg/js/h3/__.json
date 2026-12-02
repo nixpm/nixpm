@@ -1,0 +1,4 @@
+{
+  "h3": ["2.0.8","npm:h3@2.0.8","sha256-kndzOLFns5uZm6z4teHECLmwazFgQ/J41D/kPYhT7nY=",1792648516,["rou3","srvx"],{"bin":{"h3":"bin/h3.mjs"},"desc":"Minimal H(TTP) framework built for high performance and portability.","license":"MIT"}],
+  "h3@1": ["1.15.11","npm:h3@1.15.11","sha256-7pcU2aa9/IaZBqyKz4rGwktw8LoMW7LZtxMXp5XCM/E=",1775063169,[["cookie-es@1","cookie-es"],["crossws@0.3","crossws"],"defu","destr","iron-webcrypto","node-mock-http","radix3","ufo","uncrypto"],{"desc":"Minimal H(TTP) framework built for high performance and portability.","license":"MIT","pkg":"h3"}]
+}

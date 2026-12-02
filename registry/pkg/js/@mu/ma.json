@@ -1,0 +1,3 @@
+{
+  "@mui/material": ["9.6.0","npm:@mui/material@9.6.0","sha256-WxVY17xovWpXdXeA+o8qv0k+0+qfByrjVM3e3k85KFo=",1795424047,["@babel/runtime","@mui/core-downloads-tracker","@mui/system","@mui/types","@mui/utils","@popperjs/core","@types/react-transition-group","clsx","csstype","prop-types","react-is","react-transition-group"],{"desc":"Material UI is an open-source React component library that implements Google's Material Design. It's comprehensive and can be used in production out of the box.","license":"MIT"}]
+}

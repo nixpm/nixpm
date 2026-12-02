@@ -1,0 +1,5 @@
+{
+  "@angular/platform-browser": ["22.3.0","npm:@angular/platform-browser@22.3.0","sha256-OmOdGPu8H+5NAw8JMcX6S9lSmYIirUYDYtPB3NrFaYs=",1795030167,["tslib"],{"desc":"Angular - library for using Angular in a web browser","license":"MIT"}],
+  "@angular/platform-browser-dynamic": ["22.3.0","npm:@angular/platform-browser-dynamic@22.3.0","sha256-8WmqjUlCRaVA3obj+AgEqUWFSEneomHXOJrahE5gsu8=",1795030171,["tslib"],{"desc":"Angular - library for using Angular in a web browser with JIT compilation","license":"MIT"}],
+  "@angular/platform-server": ["22.3.0","npm:@angular/platform-server@22.3.0","sha256-8JxjbhawHaf9BgqPR/2pb++xwFisTS0R6iR0uEayUZs=",1795030390,["tslib","xhr2"],{"desc":"Angular - library for using Angular in Node.js","license":"MIT"}]
+}

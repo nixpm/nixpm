@@ -1,0 +1,5 @@
+{
+  "boom": ["2.10.1","npm:boom@2.10.1","sha256-FDBe1BriDSSvdWf7y8VrMdc85XiulpcmW1xQ3rH/ej8=",1446232592,["hoek"],{"desc":"HTTP-friendly error objects","license":"BSD-3-Clause"}],
+  "boom@5": ["5.3.3","npm:boom@5.3.3","sha256-M4V8o2sswaEj4fa3+BeXjbje8HU+6PDGPslMiq3EsfY=",1703762626,[["hoek@4","hoek"]],{"desc":"HTTP-friendly error objects","license":"SEE LICENSE IN LICENSE.md","pkg":"boom"}],
+  "boom@7": ["7.3.0","npm:boom@7.3.0","sha256-WAWZ8GKXfcLuuouWpVNh8VNGDZewAO/gXUQg1R4KsPU=",1543437178,[["hoek@6","hoek"]],{"desc":"HTTP-friendly error objects","license":"BSD-3-Clause","pkg":"boom"}]
+}

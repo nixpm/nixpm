@@ -1,0 +1,3 @@
+{
+  "@solana/signers": ["8.6.0","npm:@solana/signers@8.6.0","sha256-sJZ2x3G3LYOzbE4S68eOJbbdiAj3xZ3pOxf8RDNYJ7U=",1793217610,["@solana/addresses","@solana/codecs-core","@solana/errors","@solana/instruction-plans","@solana/instructions","@solana/keys","@solana/nominal-types","@solana/offchain-messages","@solana/transaction-messages","@solana/transactions"],{"desc":"An abstraction layer over signing messages and transactions in Solana","license":"MIT"}]
+}

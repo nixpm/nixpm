@@ -1,0 +1,5 @@
+{
+  "collapse-white-space": ["2.1.0","npm:collapse-white-space@2.1.0","sha256-OpaGEMLzcLvh61gHrqNFToMynIZENO820Sdy990+n9g=",1635328023,[],{"desc":"Collapse white space","license":"MIT"}],
+  "collect-v8-coverage": ["1.0.3","npm:collect-v8-coverage@1.0.3","sha256-pUAC5d8ODio26jItadIXwDjLO7oDZYrAw4tuRuEKQV8=",1760563162,[],{"license":"MIT"}],
+  "collection-visit": ["1.0.0","npm:collection-visit@1.0.0","sha256-lts9ghF+G1mrxID1EGdsf9Co8JX3o6//fwyE2liy5Qc=",1491775231,["map-visit","object-visit"],{"desc":"Visit a method over the items in an object, or map visit over the objects in an array.","license":"MIT"}]
+}

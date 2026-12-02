@@ -1,0 +1,5 @@
+{
+  "@npmcli/node-gyp": ["6.0.0","npm:@npmcli/node-gyp@6.0.0","sha256-E40HW/59EbbzmBfbp4tQIh2BU42V/e15ncA2gYi9oG0=",1778265637,[],{"desc":"Tools for dealing with node-gyp packages","license":"ISC"}],
+  "@npmcli/node-gyp@3": ["3.0.0","npm:@npmcli/node-gyp@3.0.0","sha256-w/2ZPwHvk7EOVn247G73CY4UknnlYv6FvVoQgA3j1ME=",1665724985,[],{"desc":"Tools for dealing with node-gyp packages","license":"ISC","pkg":"@npmcli/node-gyp"}],
+  "@npmcli/node-gyp@5": ["5.0.0","npm:@npmcli/node-gyp@5.0.0","sha256-EaiqEwAlouR7ctIUppfry/aBidOofwraJDloY0kj9Qs=",1761147046,[],{"desc":"Tools for dealing with node-gyp packages","license":"ISC","pkg":"@npmcli/node-gyp"}]
+}

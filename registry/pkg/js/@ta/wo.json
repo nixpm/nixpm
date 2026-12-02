@@ -1,0 +1,3 @@
+{
+  "@tapjs/worker": ["4.3.13","npm:@tapjs/worker@4.3.13","sha256-gWXtZm3I0k/m49ZmIDBFTy/mNfu3JKTcF3gNNPu1mbI=",1793744156,[],{"desc":"a built-in tap extension for t.worker()","license":"BlueOak-1.0.0"}]
+}

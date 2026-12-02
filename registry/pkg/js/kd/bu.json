@@ -1,0 +1,3 @@
+{
+  "kdbush": ["4.1.0","npm:kdbush@4.1.0","sha256-Lh+vKlQ1EmChB0fOowM2s/NI35+83XQfRr2ykF0uLpk=",1779207102,[],{"desc":"A very fast static 2D index for points based on kd-tree.","license":"ISC"}]
+}

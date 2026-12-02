@@ -1,0 +1,3 @@
+{
+  "@e18e/eslint-plugin": ["0.8.1","npm:@e18e/eslint-plugin@0.8.1","sha256-pIuwzbDeJMG7kL68JLTDa6LS3icWlkj0/Z2kGAvs1VE=",1789652563,["empathic","module-replacements",["verkit@0.4","verkit"]],{"desc":"The official e18e ESLint plugin for modernizing code and improving performance.","license":"MIT"}]
+}

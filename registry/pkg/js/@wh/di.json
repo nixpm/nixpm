@@ -1,0 +1,3 @@
+{
+  "@whatwg-node/disposablestack": ["0.1.0","npm:@whatwg-node/disposablestack@0.1.0","sha256-YOwkHRpTMCRfUR9UoHWN27O4Fhm80gU0y3W1HsO6D2E=",1790006836,["@whatwg-node/promise-helpers","tslib"],{"desc":"Cross Platform Smart DisposableStack API Ponyfill","license":"MIT"}]
+}

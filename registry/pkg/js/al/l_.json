@@ -1,0 +1,3 @@
+{
+  "all-contributors-cli": ["7.0.4","npm:all-contributors-cli@7.0.4","sha256-KUBVVQqDHj0iUB5MGbbHFgloXK2PHVPu8a6vBVSTVNE=",1795643078,["eta","inquirer","json-fixer","yargs","yoctocolors"],{"bin":{"all-contributors":"dist/cli.js"},"desc":"Tool to easily add recognition for new contributors","license":"MIT"}]
+}

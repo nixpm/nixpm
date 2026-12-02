@@ -1,0 +1,4 @@
+{
+  "issue-parser": ["7.0.2","npm:issue-parser@7.0.2","sha256-7O+ybE+QP+/adqOBOsJlqG5vWOYkCaYABYFzcwC9DX0=",1777664527,["lodash.capitalize","lodash.escaperegexp","lodash.isplainobject","lodash.isstring","lodash.uniqby"],{"desc":"Parser for Github, GitLab and Bitbucket issues actions, references and mentions","license":"MIT"}],
+  "issue-regex": ["4.3.0","npm:issue-regex@4.3.0","sha256-xAklgH4uhvK93Sc3fgAQI00zuuJd/9pfPOCsvGgVEe8=",1727287720,[],{"desc":"Regular expression for matching issue references","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@types/body-parser": ["2.2.0","npm:@types/body-parser@2.2.0","sha256-/dOvZ0G6GCCzr3E5ClUYlHyQXRhjHsJnqwz9lto4WWo=",1795601236,["@types/connect","@types/node"],{"desc":"TypeScript definitions for body-parser","license":"MIT"}],
+  "@types/bonjour": ["3.5.13","npm:@types/bonjour@3.5.13","sha256-9inekuMW52Xr+bTUTQegD4WW+2knP1Z8K5Eqni86Taw=",1699315220,["@types/node"],{"desc":"TypeScript definitions for bonjour","license":"MIT"}]
+}

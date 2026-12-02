@@ -1,0 +1,3 @@
+{
+  "fwd-stream": ["1.0.4","npm:fwd-stream@1.0.4","sha256-rBs9yfLn0lsUYumWqvczNbkVc+4/SrOb6r2ErE14sAQ=",1397317355,[["readable-stream@1","readable-stream"]],{"desc":"Forward a readable stream to another readable stream or a writable stream to another writable stream"}]
+}

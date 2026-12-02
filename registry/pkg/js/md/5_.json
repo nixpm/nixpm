@@ -1,0 +1,6 @@
+{
+  "md5": ["2.3.0","npm:md5@2.3.0","sha256-yUp/oE7jR7D6KfeItvLyepkB7dj2BiUZUoxgJulSQnY=",1596364173,["charenc","crypt",["is-buffer@1","is-buffer"]],{"desc":"js function for hashing messages with MD5","license":"BSD-3-Clause"}],
+  "md5-hex": ["2.0.0","npm:md5-hex@2.0.0","sha256-wqGOmMm2KEXKuG9D6XGfNFYRY1Snwj2YskxZiYiAhvM=",1484310584,["md5-o-matic"],{"desc":"Create a MD5 hash with hex encoding","license":"MIT"}],
+  "md5-o-matic": ["0.1.1","npm:md5-o-matic@0.1.1","sha256-UZw0BZh75oS9E0kYmNtOhRJ34s8Zxs/YgYhKd3f7Wfo=",1415471191,[],{"desc":"Fast and simple MD5 hashing utility with zero module dependencies. View MD5 Shootout results, http://jsperf.com/md5-shootout/39"}],
+  "md5.js": ["1.3.5","npm:md5.js@1.3.5","sha256-vi6UhlmEuUjsr2BEMSOTjXcv/3/tMaZ0NFSW0Vk7vQM=",1538487356,["hash-base","inherits","safe-buffer"],{"desc":"node style md5 on pure JavaScript","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@babel/template": ["8.1.2","npm:@babel/template@8.1.2","sha256-NGBD3FTUxfJOHp1Ljgf2lbAzCgXn7vOGY85Tf6rmz/Q=",1794426898,["@babel/code-frame","@babel/parser","@babel/types"],{"desc":"Generate an AST from a string template.","license":"MIT"}],
+  "@babel/template@7": ["7.29.7","npm:@babel/template@7.29.7","sha256-Vpmpde+NYWxRPwDpZPDw0RL/fvVrWTPhoN+IYLrh5PU=",1779707785,[["@babel/code-frame@7","@babel/code-frame"],["@babel/parser@7","@babel/parser"],["@babel/types@7","@babel/types"]],{"desc":"Generate an AST from a string template.","license":"MIT","pkg":"@babel/template"}]
+}

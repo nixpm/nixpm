@@ -1,0 +1,3 @@
+{
+  "zrender": ["6.0.0","npm:zrender@6.0.0","sha256-OqOvzlArY1IsDpMGdQCs0VLm52cghanUk0EIUpr6ppc=",1753251733,[["tslib@2","tslib"]],{"desc":"A lightweight graphic library providing 2d draw for Apache ECharts","license":"BSD-3-Clause"}]
+}

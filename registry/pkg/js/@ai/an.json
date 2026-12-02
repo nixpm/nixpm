@@ -1,0 +1,3 @@
+{
+  "@ai-sdk/anthropic": ["4.0.110","npm:@ai-sdk/anthropic@4.0.110","sha256-HKlqk8MSyt7SemAd3UrTJLIzj+JXBRqNSLJGCVvDda8=",1795667604,["@ai-sdk/provider","@ai-sdk/provider-utils"],{"license":"Apache-2.0"}]
+}

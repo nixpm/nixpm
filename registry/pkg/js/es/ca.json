@@ -1,5 +1,9 @@
 {
   "escalade": ["3.2.0","npm:escalade@3.2.0","sha256-ZFXJ0w3Wkmf3aQ6tx5Tm33PJJ0phWBaWTgAMS/J5Zcc=",1724972376,[],{"desc":"A tiny (183B to 210B) and fast utility to ascend parent directories","license":"MIT"}],
+  "escape-goat": ["4.0.0","npm:escape-goat@4.0.0","sha256-YTEI2OzoO9opnrKfQr9fQ0mDZWFcRXYbxNWi70jqtcU=",1618550178,[],{"desc":"Escape a string for use in HTML or the inverse","license":"MIT"}],
   "escape-html": ["1.0.3","npm:escape-html@1.0.3","sha256-h0WKjF5ABwvnw+KGRci/9ptQ3nIk9mztPt/8Equ+BkE=",1441082842,[],{"desc":"Escape string for use in HTML","license":"MIT"}],
-  "escape-string-regexp": ["4.0.0","npm:escape-string-regexp@4.0.0","sha256-d7WCjjMj36VTWLhrU8YwNOQ0ed2OBaAQBxvuLKvsONc=",1587627085]
+  "escape-string-regexp": ["4.0.0","npm:escape-string-regexp@4.0.0","sha256-d7WCjjMj36VTWLhrU8YwNOQ0ed2OBaAQBxvuLKvsONc=",1587627085],
+  "escape-string-regexp@1": ["1.0.5","npm:escape-string-regexp@1.0.5","sha256-jI2WTcziWydQXDepnqeq9ZLmmJeODhVO2w1qLvZc90Q=",1456059317,[],{"desc":"Escape RegExp special characters","license":"MIT","pkg":"escape-string-regexp"}],
+  "escape-string-regexp@2": ["2.0.0","npm:escape-string-regexp@2.0.0","sha256-vkujQT11FXPYPLbtNceSPBwfuFa1FdumSszFaQE48ZA=",1555487349,[],{"desc":"Escape RegExp special characters","license":"MIT","pkg":"escape-string-regexp"}],
+  "escape-string-regexp@5": ["5.0.0","npm:escape-string-regexp@5.0.0","sha256-xzzlpQuOkm2zURrzzeXxR/GYWEPS5veyXzS6sOzK3gw=",1618674350,[],{"desc":"Escape RegExp special characters","license":"MIT","pkg":"escape-string-regexp"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@mongodb-js/saslprep": ["1.6.3","npm:@mongodb-js/saslprep@1.6.3","sha256-7mOutCYtOsx/IEnxxwNKUJfFy2nXi7dca13D+v7A+no=",1794247255,["sparse-bitfield"],{"desc":"SASLprep: Stringprep Profile for User Names and Passwords, rfc4013","license":"MIT"}]
+}

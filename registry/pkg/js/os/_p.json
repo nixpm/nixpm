@@ -1,0 +1,3 @@
+{
+  "os-paths": ["4.4.0","npm:os-paths@4.4.0","sha256-KMfNch6Wh1nfGDpMU1nWoo0LxQLfK4gecFJqCKm0lNc=",1608094777,[],{"desc":"Generate portable common OS paths (home, temp, ...)","license":"MIT"}]
+}

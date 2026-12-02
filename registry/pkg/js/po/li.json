@@ -1,0 +1,4 @@
+{
+  "polished": ["4.3.1","npm:polished@4.3.1","sha256-0OKEPJFK2S6dP0lZsXYOU575IJVwq6ty9Xll6onRqRM=",1706829298,[["@babel/runtime@7","@babel/runtime"]],{"desc":"A lightweight toolset for writing styles in Javascript.","license":"MIT"}],
+  "polished@3": ["3.7.2","npm:polished@3.7.2","sha256-1P0LnxNE2psOj/qa598yqyXWiIWehl4gaM+cM8MXaTg=",1622423474,[["@babel/runtime@7","@babel/runtime"]],{"desc":"A lightweight toolset for writing styles in Javascript.","license":"MIT","pkg":"polished"}]
+}

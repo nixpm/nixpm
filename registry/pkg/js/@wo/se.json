@@ -1,0 +1,3 @@
+{
+  "@workflow/serde": ["4.1.0","npm:@workflow/serde@4.1.0","sha256-pgZvhL9EUamhWuPurZDo04G+LrSBARFjWh+S6hJYoAk=",1775606081,[],{"desc":"Serialization symbols for custom class serialization in Workflow SDK","license":"Apache-2.0"}]
+}

@@ -1,3 +1,5 @@
 {
-  "sonic-boom": ["4.2.1","npm:sonic-boom@4.2.1","sha256-0VRjy3D8BirwrHQIQUOn+kB5rJxW6jR+Uj8OIjYvPko=",1770731969,["atomic-sleep"],{"desc":"Extremely fast utf8 only stream implementation","license":"MIT"}]
+  "sonic-boom": ["4.2.1","npm:sonic-boom@4.2.1","sha256-0VRjy3D8BirwrHQIQUOn+kB5rJxW6jR+Uj8OIjYvPko=",1770731969,["atomic-sleep"],{"desc":"Extremely fast utf8 only stream implementation","license":"MIT"}],
+  "sonic-boom@2": ["2.8.0","npm:sonic-boom@2.8.0","sha256-FQvjbYEdBDmx5ILoua8wD/cEhryMzne6GeqyMKkyhLA=",1651094517,["atomic-sleep"],{"desc":"Extremely fast utf8 only stream implementation","license":"MIT","pkg":"sonic-boom"}],
+  "sonic-boom@5": ["5.0.2","npm:sonic-boom@5.0.2","sha256-L96CdIFCs8vU4WNaz6J6lM30AUR64Y5OisBe1Shc8/0=",1791378056,["atomic-sleep"],{"desc":"Extremely fast utf8 only stream implementation","license":"MIT","pkg":"sonic-boom"}]
 }

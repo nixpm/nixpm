@@ -1,0 +1,5 @@
+{
+  "engine.io": ["6.6.13","npm:engine.io@6.6.13","sha256-tAHN2pMbjsvY49+0GLSJtkYoOyPQ2JHelegVzIg9xck=",1795434895,["@types/cors","@types/node","@types/ws",["accepts@1","accepts"],["cookie@0.7","cookie"],"cors","debug","engine.io-parser","ws"],{"desc":"The realtime engine behind Socket.IO. Provides the foundation of a bidirectional connection between client and server","license":"MIT"}],
+  "engine.io-client": ["6.6.8","npm:engine.io-client@6.6.8","sha256-+8ih87VJjlD2Fg5peiESK8end0H1DI67+QPqGnNxvGo=",1794306997,["@socket.io/component-emitter","debug","engine.io-parser",["ws@8","ws"],"xmlhttprequest-ssl"],{"desc":"Client for the realtime Engine","license":"MIT"}],
+  "engine.io-parser": ["5.2.3","npm:engine.io-parser@5.2.3","sha256-t4T3z+I3XO2u7Kim1AXUlNLUm6OUPeJnkynuVVAsaXw=",1720699163,[],{"desc":"Parser for the client for the realtime Engine","license":"MIT"}]
+}

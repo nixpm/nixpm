@@ -1,0 +1,3 @@
+{
+  "org-regex": ["1.0.0","npm:org-regex@1.0.0","sha256-w/ZcHrgEmRjinlbodqBNegytHWO0PbeoxLjmaxwVAG0=",1561896740,[],{"desc":"Regular expression for matching npm organization names","license":"MIT"}]
+}

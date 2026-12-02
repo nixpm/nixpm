@@ -1,0 +1,3 @@
+{
+  "@mswjs/interceptors": ["0.45.13","npm:@mswjs/interceptors@0.45.13","sha256-yaM5rTn0/9XgLoTCiV5h3m2RVHMt2QrYKpBBXVd8iqg=",1795668449,["@open-draft/until","@types/debug","debug","is-node-process","outvariant","rettime"],{"desc":"Low-level network interception library for Node.js.","license":"MIT"}]
+}

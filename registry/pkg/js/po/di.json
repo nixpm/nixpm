@@ -1,0 +1,3 @@
+{
+  "podium": ["3.2.0","npm:podium@3.2.0","sha256-WZDbJ8Aw3nztqVJMIugSleqUOWevs31vt8hRhdd1iHo=",1541912515,[["hoek@6","hoek"],["joi@14","joi"]],{"desc":"Node compatible event emitter with extra features","license":"BSD-3-Clause"}]
+}

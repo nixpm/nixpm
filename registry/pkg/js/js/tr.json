@@ -1,0 +1,4 @@
+{
+  "jstransformer": ["1.0.0","npm:jstransformer@1.0.0","sha256-tTY6DZbPjG2zKGZiIN7asvBouzgVR6hmjt55L3fRvgw=",1465175589,[["is-promise@2","is-promise"],["promise@7","promise"]],{"desc":"Normalize the API of any jstransformer","license":"MIT"}],
+  "jstransformer@0.0": ["0.0.2","npm:jstransformer@0.0.2","sha256-AYiU5JqJJPZkJGXhPVJNpF5jjgCr1QPMjkqkh5mw2x0=",1428807432,[["is-promise@2","is-promise"],["promise@6","promise"]],{"desc":"Normalize the API of any jstransformer","license":"MIT","pkg":"jstransformer"}]
+}

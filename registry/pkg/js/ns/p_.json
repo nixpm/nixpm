@@ -1,0 +1,3 @@
+{
+  "nsp": ["3.2.1","npm:nsp@3.2.1","sha256-t6luGtyy8n5Ter2gPDbvPJRBmOzytaqTN4pkxHsgiCE=",1518730458,[["chalk@2","chalk"],"cli-table2","cvss",["https-proxy-agent@2","https-proxy-agent"],["inquirer@3","inquirer"],"nodesecurity-npm-utils",["semver@5","semver"],"wreck",["yargs@9","yargs"]],{"bin":{"nsp":"bin/nsp"},"desc":"The Node Security (nodesecurity.io) command line interface","license":"Apache-2.0"}]
+}

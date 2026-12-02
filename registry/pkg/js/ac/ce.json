@@ -1,4 +1,5 @@
 {
+  "accept": ["3.1.3","npm:accept@3.1.3","sha256-urwDkmfsupGVQtSAO7Yrn1gWghI1XtuHXHi7UgQ0BMY=",1541203897,[["boom@7","boom"],["hoek@6","hoek"]],{"desc":"HTTP Accept-* headers parsing","license":"BSD-3-Clause"}],
   "accepts": ["2.0.0","npm:accepts@2.0.0","sha256-LcEiadrdwF2NpeSSlqpBI44FBN+7x07NW0CHKNjVmZ0=",1725119405,["mime-types","negotiator"],{"desc":"Higher-level content negotiation","license":"MIT"}],
   "accepts@1": ["1.3.8","npm:accepts@1.3.8","sha256-DUavEYc6p6Sk8li5fXtDp8mnI8/MA9R4Z/QAqtH/RC0=",1643845928,[["mime-types@2","mime-types"],["negotiator@0.6","negotiator"]],{"desc":"Higher-level content negotiation","license":"MIT","pkg":"accepts"}]
 }

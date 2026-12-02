@@ -1,0 +1,3 @@
+{
+  "@opentelemetry/sql-common": ["0.43.1","npm:@opentelemetry/sql-common@0.43.1","sha256-++3WQ9ltKosA+9pu69LaXjFUTQiR3ANun23FN6eWtTQ=",1793914671,["@opentelemetry/core"],{"desc":"Utilities for SQL instrumentations","license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@sigstore/protobuf-specs": ["0.5.2","npm:@sigstore/protobuf-specs@0.5.2","sha256-D7JsHy8rMgPHdNtGTaYQweJnPouLQPw4wDfKtZudvBA=",1787342974,[],{"desc":"code-signing for npm packages","license":"Apache-2.0"}],
+  "@size-limit/preset-small-lib": ["14.3.0","npm:@size-limit/preset-small-lib@14.3.0","sha256-sQ/D1fJAIasdz8wlMI9QU8LNgjzyHa+31vpgmcwwGtM=",1792696437,["@size-limit/file","@size-limit/rolldown","size-limit"],{"desc":"Size Limit preset for small open source libraries","license":"MIT"}]
+}

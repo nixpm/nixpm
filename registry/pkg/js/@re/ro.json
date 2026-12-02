@@ -1,0 +1,5 @@
+{
+  "@reach/router": ["1.3.4","npm:@reach/router@1.3.4","sha256-QSZaNYjn/z4HY+J70V+6QbV9CWBtDE1r8FL397VpdV0=",1593102342,["create-react-context","invariant","prop-types","react-lifecycles-compat"],{"desc":"Next generation Routing for React.","license":"MIT"}],
+  "@remix-run/route-pattern": ["0.22.1","npm:@remix-run/route-pattern@0.22.1","sha256-/6cdm6m3jLKfgpbCKay/Ng1Wk8YBC5Wpke9BdYGSRUw=",1780683915,[],{"desc":"Match and generate URLs with strong typing","license":"MIT"}],
+  "@remix-run/router": ["1.23.4","npm:@remix-run/router@1.23.4","sha256-MEbkROPsfSpv1Asl/bxAv9JTfcXD+XobD4/cRZFLVpE=",1787065003,[],{"desc":"Nested/Data-driven/Framework-agnostic Routing","license":"MIT"}]
+}

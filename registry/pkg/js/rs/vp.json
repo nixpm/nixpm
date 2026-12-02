@@ -1,0 +1,5 @@
+{
+  "rsvp": ["3.6.2","npm:rsvp@3.6.2","sha256-gLSpLvgaNT7aA/GD0HDfgWReZ/ugFIUgsiuDafOOYhE=",1500348550,[],{"desc":"A lightweight library that provides tools for organizing asynchronous code","license":"MIT"}],
+  "rsvp@3": ["3.2.1","npm:rsvp@3.2.1","sha256-poPMhSbgf6ZQBjhSIMGowkLgHxopuOM5J/qIvaMrxYk=",1455130769,[],{"desc":"A lightweight library that provides tools for organizing asynchronous code","license":"MIT","pkg":"rsvp"}],
+  "rsvp@4": ["4.8.5","npm:rsvp@4.8.5","sha256-N50gJVwo3xSAai4n3qyyVu+M7vvkWT18tHyuifoh9Iw=",1559843747,[],{"desc":"A lightweight library that provides tools for organizing asynchronous code","license":"MIT","pkg":"rsvp"}]
+}

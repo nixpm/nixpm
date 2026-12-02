@@ -1,0 +1,3 @@
+{
+  "@hapi/pinpoint": ["2.0.1","npm:@hapi/pinpoint@2.0.1","sha256-EiIQpxOjpHNcBRxKoeifAfJVpHJVfKf/iD2k+4Ggm1g=",1676803187,[],{"desc":"Return the filename and line number of the calling function","license":"BSD-3-Clause"}]
+}

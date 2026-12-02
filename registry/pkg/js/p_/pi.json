@@ -1,0 +1,4 @@
+{
+  "p-pipe": ["4.0.0","npm:p-pipe@4.0.0","sha256-+aRsFK7Yws7SM+gGQDg227dZvat/qXhRV/Ydnry3hiQ=",1617890424,[],{"desc":"Compose promise-returning & async functions into a reusable pipeline","license":"MIT"}],
+  "p-pipe@3": ["3.1.0","npm:p-pipe@3.1.0","sha256-MTS/2W2R08GLm8qn9yHEo5wNUdT21gw4lsi5CN6uRGo=",1589622769,[],{"desc":"Compose promise-returning & async functions into a reusable pipeline","license":"MIT","pkg":"p-pipe"}]
+}

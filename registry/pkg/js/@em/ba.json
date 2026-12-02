@@ -1,0 +1,3 @@
+{
+  "@emotion/babel-plugin": ["11.13.5","npm:@emotion/babel-plugin@11.13.5","sha256-7gf6Jrp3iU38j9EocjSDHJ8HQIG2Z2p9+EmhcAL02so=",1732089508,["@babel/helper-module-imports",["@babel/runtime@7","@babel/runtime"],"@emotion/hash","@emotion/memoize","@emotion/serialize","babel-plugin-macros",["convert-source-map@1","convert-source-map"],"escape-string-regexp","find-root",["source-map@0.5","source-map"],["stylis@4","stylis"]],{"desc":"A recommended babel preprocessing plugin for emotion, The Next Generation of CSS-in-JS.","license":"MIT"}]
+}

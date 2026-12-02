@@ -1,4 +1,6 @@
 {
   "shebang-command": ["2.0.0","npm:shebang-command@2.0.0","sha256-hQ8ZmBxEUTBeAoFsrXtJSMXkxZPNJhOEvKatEpvbpaE=",1567781605,["shebang-regex"]],
-  "shebang-regex": ["3.0.0","npm:shebang-regex@3.0.0","sha256-20gU7k4uzL2AgOQ9iw2L1KH8sC6GaQCZtjyUBY5ayQ0=",1556361979]
+  "shebang-command@1": ["1.2.0","npm:shebang-command@1.2.0","sha256-fAUuWYNBpJ4/lr0AyGLCCNkcFbBcNpBgMHZ6aty9xJA=",1474530106,[["shebang-regex@1","shebang-regex"]],{"desc":"Get the command from a shebang","license":"MIT","pkg":"shebang-command"}],
+  "shebang-regex": ["3.0.0","npm:shebang-regex@3.0.0","sha256-20gU7k4uzL2AgOQ9iw2L1KH8sC6GaQCZtjyUBY5ayQ0=",1556361979],
+  "shebang-regex@1": ["1.0.0","npm:shebang-regex@1.0.0","sha256-6gRPvFDwPSfpQ2wtUfS21cCYupUunsrd8JwTQs2QyXU=",1424150698,[],{"desc":"Regular expression for matching a shebang","license":"MIT","pkg":"shebang-regex"}]
 }

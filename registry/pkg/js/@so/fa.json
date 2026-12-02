@@ -1,0 +1,3 @@
+{
+  "@solana/fast-stable-stringify": ["8.6.0","npm:@solana/fast-stable-stringify@8.6.0","sha256-2fIZYDRDT7llJTRhWQb10kUWFj9oLywD2Gwkq1r4HyY=",1793217145,[],{"desc":"Deterministic stringification for when performance and bundle size matters","license":"MIT"}]
+}

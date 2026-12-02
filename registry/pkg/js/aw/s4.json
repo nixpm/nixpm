@@ -1,0 +1,3 @@
+{
+  "aws4": ["1.13.2","npm:aws4@1.13.2","sha256-Ajbw0+vaEiVok6RzHy/jxGtESx1MFxvrB08BWrDuSNg=",1724831030,[],{"desc":"Signs and prepares requests using AWS Signature Version 4","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "pg-int8": ["1.0.1","npm:pg-int8@1.0.1","sha256-JkmXkauXZqrSJbSm3CgW8t+0RkQxGS3TaoUCg0Pza34=",1510699189,[],{"desc":"64-bit big-endian signed integer-to-string conversion","license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@solana-program/stake": ["0.9.0","npm:@solana-program/stake@0.9.0","sha256-+MzuGmxrC8lgrtkoBrIfHseK61lodY3H7yjqKsXNgSQ=",1787325661,[],{"desc":"JavaScript client for the Stake program","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@nightwatch/nightwatch-inspector": ["1.0.1","npm:@nightwatch/nightwatch-inspector@1.0.1","sha256-ZGvuo2RUlEWgup18WD1w6hRmhOg//9I83hhp4MvPyag=",1678271847,[["archiver@5","archiver"]],{"desc":"Nightwatch Inspector that allows you to tests command directly from the browser","license":"MIT"}]
+}

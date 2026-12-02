@@ -1,0 +1,3 @@
+{
+  "@storybook/manager-api": ["7.6.24","npm:@storybook/manager-api@7.6.24","sha256-WpPBvBjihaG7BKuIrW+jL/n5tv8vC1KWBLq8qOvtjeM=",1772795440,["@storybook/channels","@storybook/client-logger","@storybook/core-events","@storybook/csf","@storybook/global","@storybook/router","@storybook/theming","@storybook/types","dequal","lodash","memoizerific","store2","telejson","ts-dedent"],{"desc":"Core Storybook Manager API & Context","license":"MIT"}]
+}

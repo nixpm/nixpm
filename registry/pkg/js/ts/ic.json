@@ -1,0 +1,3 @@
+{
+  "tsickle": ["0.46.3","npm:tsickle@0.46.3","sha256-NJYUtFXc8HmawaLVXpTxw7Qm2WfqnDRVrOm7DfD0o/0=",1657200023,["@types/minimist"],{"desc":"Transpile TypeScript code to JavaScript with Closure annotations.","license":"MIT"}]
+}

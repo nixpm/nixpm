@@ -1,0 +1,4 @@
+{
+  "@fastify/busboy": ["3.2.6","npm:@fastify/busboy@3.2.6","sha256-S1Mwbo1vQBWIYbkYm9P6Ym1G1Z+TIzuNMBrVG+Tf3+s=",1794821869,[],{"desc":"A streaming parser for HTML form data for node.js","license":"MIT"}],
+  "@fastify/busboy@2": ["2.1.1","npm:@fastify/busboy@2.1.1","sha256-p5+NVn+UW07VNixry9OKyfxWAqDJEmSPYatmN0IxZUs=",1709140794,[],{"desc":"A streaming parser for HTML form data for node.js","license":"MIT","pkg":"@fastify/busboy"}]
+}

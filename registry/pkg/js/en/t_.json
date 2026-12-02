@@ -1,0 +1,3 @@
+{
+  "ent": ["2.2.2","npm:ent@2.2.2","sha256-eai1FdHd5YPS2epY2chTbcDqO38Z0d7omQ2CoVB9Z7o=",1734389329,["call-bound","es-errors",["punycode@1","punycode"],"safe-regex-test"],{"desc":"Encode and decode HTML entities","license":"MIT"}]
+}

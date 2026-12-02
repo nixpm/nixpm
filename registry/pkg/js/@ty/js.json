@@ -1,3 +1,11 @@
 {
-  "@types/json-schema": ["7.0.15","npm:@types/json-schema@7.0.15","sha256-xnde+FyYq7iLdQVZHIRy+oZWafPSYAJkXEJXn60JYyc=",1699346963]
+  "@types/js-cookie": ["3.0.6","npm:@types/js-cookie@3.0.6","sha256-wANRY11E59g+OZj4pIJUMtaYAQOfP+a3VJQBC29U+CI=",1699346476,[],{"desc":"TypeScript definitions for js-cookie","license":"MIT"}],
+  "@types/js-yaml": ["4.0.9","npm:@types/js-yaml@4.0.9","sha256-WjKB36BuF4eiOSaHjVjAz0a9kxBQCKyCuJZakpVYtaI=",1699388413,[],{"desc":"TypeScript definitions for js-yaml","license":"MIT"}],
+  "@types/jsdom": ["30.0.0","npm:@types/jsdom@30.0.0","sha256-rQUxaXvEeQhnpMMeC9kPKT4y4wXubOrE1pUGofOYztE=",1786124874,["@types/node","@types/tough-cookie","parse5","undici-types"],{"desc":"TypeScript definitions for jsdom","license":"MIT"}],
+  "@types/jsdom@21": ["21.1.7","npm:@types/jsdom@21.1.7","sha256-kH6e9A6HH1kRrBx6rJ5z4Iymi/t1CyKOZ0OdJ5/XMPI=",1717088817,["@types/node","@types/tough-cookie",["parse5@7","parse5"]],{"desc":"TypeScript definitions for jsdom","license":"MIT","pkg":"@types/jsdom"}],
+  "@types/jsesc": ["3.0.3","npm:@types/jsesc@3.0.3","sha256-bbPnrEDRHYQlTpDP7fALyxRD7Z+naDGXPLTHvPx/3Kc=",1699346720,[],{"desc":"TypeScript definitions for jsesc","license":"MIT"}],
+  "@types/json-schema": ["7.0.15","npm:@types/json-schema@7.0.15","sha256-xnde+FyYq7iLdQVZHIRy+oZWafPSYAJkXEJXn60JYyc=",1699346963],
+  "@types/json5": ["2.2.0","npm:@types/json5@2.2.0","sha256-Mcf3VnRelsidqybzv1mniRPQ8KFVSSt3XPOD7IOaPo4=",1612209641,["json5"],{"desc":"Stub TypeScript definitions entry for json5, which provides its own types definitions","license":"MIT"}],
+  "@types/jsonfile": ["6.1.4","npm:@types/jsonfile@6.1.4","sha256-ItVA0wFkQBt5Jg11dtTFnCJWabCb0dvSkPCViJS/QAw=",1699347241,["@types/node"],{"desc":"TypeScript definitions for jsonfile","license":"MIT"}],
+  "@types/jsonwebtoken": ["9.0.10","npm:@types/jsonwebtoken@9.0.10","sha256-sxJPvvoR+gSZmZ16wZYPYzxTb85DxdAwubPdNChZx1s=",1750059360,["@types/ms","@types/node"],{"desc":"TypeScript definitions for jsonwebtoken","license":"MIT"}]
 }

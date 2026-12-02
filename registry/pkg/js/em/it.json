@@ -1,0 +1,3 @@
+{
+  "emittery": ["0.13.1","npm:emittery@0.13.1","sha256-d68vhC4wKZVcSFA8JgzkNYFzSFZE12DYKZCIX+uVveU=",1661419940,[],{"desc":"Simple and modern async event emitter","license":"MIT"}]
+}

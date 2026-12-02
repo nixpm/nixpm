@@ -1,0 +1,7 @@
+{
+  "flow-bin": ["0.125.0","npm:flow-bin@0.125.0","sha256-EZgT/JLMY/4chFEN9i/xc67V3EQjz9g96VCvXxvIWvs=",1589561121,[],{"bin":{"flow":"cli.js"},"desc":"Binary wrapper for Flow - A static type checker for JavaScript","license":"MIT"}],
+  "flow-copy-source": ["2.0.9","npm:flow-copy-source@2.0.9","sha256-x2oFMvLutb0emw/mYkGrq7oy3vfUhwrlVrl9OTZ75jQ=",1574121772,[["chokidar@3","chokidar"],["fs-extra@8","fs-extra"],["glob@7","glob"],"kefir",["yargs@15","yargs"]],{"bin":{"flow-copy-source":"bin/flow-copy-source.js"},"desc":"Script to copy javascript files and append \".flow\" to the filename.","license":"MIT"}],
+  "flow-enums-runtime": ["0.0.6","npm:flow-enums-runtime@0.0.6","sha256-iNn1M9hC5lEyIquTbWlAA/jgYrVvEM7vyIASZ2arjq4=",1631554098,[],{"desc":"Runtime to be use with the Flow Enums transform.","license":"MIT"}],
+  "flow-estree": ["0.343.0","npm:flow-estree@0.343.0","sha256-iVBQo3KNfnV9UbktK4NjL1bKnlye9yK2KWnf+npNsUQ=",1795709881,[],{"desc":"Flow types for the Flow-ESTree spec produced by the Flow Rust parser, forked from hermes-estree.","license":"MIT"}],
+  "flow-parser": ["0.343.0","npm:flow-parser@0.343.0","sha256-Y+CMdkpMxBN/XDX0IwCSH21jEMf6qnQv2fIOdoDpELE=",1795709914,["flow-estree"],{"desc":"JavaScript parser written in OCaml. Produces ESTree AST","license":"MIT"}]
+}

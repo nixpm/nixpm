@@ -1,0 +1,3 @@
+{
+  "swr": ["2.5.1","npm:swr@2.5.1","sha256-//y1tWo2UjfA+U1lZqMlPy3zLLfZt61HnDz525vm418=",1786542787,["dequal","use-sync-external-store"],{"desc":"React Hooks library for remote data fetching","license":"MIT"}]
+}

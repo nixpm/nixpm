@@ -1,0 +1,3 @@
+{
+  "d3-zoom": ["3.0.1","npm:d3-zoom@3.0.1","sha256-K5rqrLC3OC9Z+SKvsjt9kIG5AN3wQIk9+QkT0+02kfk=",1793691767,["d3-dispatch","d3-drag","d3-interpolate","d3-selection","d3-transition"],{"desc":"Pan and zoom SVG, HTML or Canvas using mouse or touch input.","license":"ISC"}]
+}

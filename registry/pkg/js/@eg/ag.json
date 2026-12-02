@@ -1,0 +1,3 @@
+{
+  "@eggjs/agent-runtime": ["4.1.0","npm:@eggjs/agent-runtime@4.1.0","sha256-qewmNWOv2i1Vvez5AGsbG0Yo6TchPVkaN4MQl+RDDi4=",1791361255,["@eggjs/tegg-types","egg-logger","oss-client"],{"desc":"Agent runtime with store abstraction for Egg.js tegg","license":"MIT"}]
+}

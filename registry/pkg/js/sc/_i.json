@@ -1,0 +1,3 @@
+{
+  "sc-istanbul": ["0.4.6","npm:sc-istanbul@0.4.6","sha256-pF4ui/rchUzOznkapzvfPd1CBVHGOeSCyyLYI7O5bQA=",1615739900,[["abbrev@1","abbrev"],["async@1","async"],["escodegen@1","escodegen"],["esprima@2","esprima"],["glob@5","glob"],"handlebars",["js-yaml@3","js-yaml"],["mkdirp@0.5","mkdirp"],["nopt@3","nopt"],"once",["resolve@1","resolve"],["supports-color@3","supports-color"],["which@1","which"],"wordwrap"],{"bin":{"istanbul":"lib/cli.js"},"desc":"Istanbul V0 used by solidity-coverage for its report-api","license":"BSD-3-Clause"}]
+}

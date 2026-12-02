@@ -1,0 +1,3 @@
+{
+  "@dabh/diagnostics": ["2.0.9","npm:@dabh/diagnostics@2.0.9","sha256-DRGUKfmp41jqLWd4PgpiO+RI9IDKtC04gvtq6nlz8z8=",1788753318,["@so-ric/colorspace","enabled","kuler"],{"desc":"Tools for debugging your node.js modules and event loop","license":"MIT"}]
+}

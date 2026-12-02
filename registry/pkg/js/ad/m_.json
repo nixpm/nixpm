@@ -1,0 +1,4 @@
+{
+  "adm-zip": ["0.6.1","npm:adm-zip@0.6.1","sha256-RWYcSGIyKyohEw7n8OE+9P7u1XP0VHjwxVhpIz+4p80=",1789122262,[],{"desc":"Javascript implementation of zip for nodejs with support for electron original-fs. Allows user to create or extract zip files both in memory or to/from disk","license":"MIT"}],
+  "adm-zip@0.5": ["0.5.18","npm:adm-zip@0.5.18","sha256-LvPBeZABO3PDwrWApRjIyxoYiavcnovT7tlGGdD7gG0=",1782724112,[],{"desc":"Javascript implementation of zip for nodejs with support for electron original-fs. Allows user to create or extract zip files both in memory or to/from disk","license":"MIT","pkg":"adm-zip"}]
+}

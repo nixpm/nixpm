@@ -1,0 +1,6 @@
+{
+  "js-base64": ["3.9.7","npm:js-base64@3.9.7","sha256-95umqY1OxZV5unHwqxthfL2ME2B2Rgb6155ZbyoCawo=",1794990323,[],{"desc":"Yet another Base64 transcoder in pure-JS","license":"BSD-3-Clause"}],
+  "js-base64@2": ["2.6.4","npm:js-base64@2.6.4","sha256-bta2bU4vWTYS2Td45kddlOKyHzM9UyfVrPJC60sv3SI=",1596433578,[],{"desc":"Yet another Base64 transcoder in pure-JS","license":"BSD-3-Clause","pkg":"js-base64"}],
+  "js-beautify": ["2.0.3","npm:js-beautify@2.0.3","sha256-kwmpG98nWYPRLyZv0S9uUNTnp3FviFu/BG11ulkb26Q=",1782834084,["config-chain","editorconfig",["glob@13","glob"],"js-cookie","nopt"],{"bin":{"css-beautify":"js/bin/css-beautify.js","html-beautify":"js/bin/html-beautify.js","js-beautify":"js/bin/js-beautify.js"},"desc":"beautifier.io for node","license":"MIT"}],
+  "js-beautify@1": ["1.15.4","npm:js-beautify@1.15.4","sha256-UltA7+gxAkt0pZ3lVFfmbRT/IJDI/shTohgT+66knWs=",1740678840,["config-chain",["editorconfig@1","editorconfig"],["glob@10","glob"],"js-cookie",["nopt@7","nopt"]],{"bin":{"css-beautify":"js/bin/css-beautify.js","html-beautify":"js/bin/html-beautify.js","js-beautify":"js/bin/js-beautify.js"},"desc":"beautifier.io for node","license":"MIT","pkg":"js-beautify"}]
+}

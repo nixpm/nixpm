@@ -1,0 +1,3 @@
+{
+  "circular-json-for-egg": ["1.0.0","npm:circular-json-for-egg@1.0.0","sha256-PFabPEJam4+cE/IwSFoqb7x6g5pDnRO3PuYQACr00Fg=",1542607479,[],{"desc":"JSON does not handle circular references. This version does","license":"MIT"}]
+}

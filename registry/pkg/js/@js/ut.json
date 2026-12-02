@@ -1,0 +1,4 @@
+{
+  "@jsonjoy.com/util": ["17.67.0","npm:@jsonjoy.com/util@17.67.0","sha256-B3s2lnWyQwh66TDMomcnuzpvhqPysH0r/mkmAn7GnVc=",1770378954,["@jsonjoy.com/buffers","@jsonjoy.com/codegen"],{"desc":"Various helper utilities","license":"Apache-2.0"}],
+  "@jsonjoy.com/util@1": ["1.9.0","npm:@jsonjoy.com/util@1.9.0","sha256-F4PPv1tAPg4X0Ipga+UxZCzTozOYGVPu1CS4r8JVknE=",1754177472,[["@jsonjoy.com/buffers@1","@jsonjoy.com/buffers"],["@jsonjoy.com/codegen@1","@jsonjoy.com/codegen"]],{"desc":"Various helper utilities","license":"Apache-2.0","pkg":"@jsonjoy.com/util"}]
+}

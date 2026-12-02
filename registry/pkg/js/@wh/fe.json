@@ -1,0 +1,3 @@
+{
+  "@whatwg-node/fetch": ["0.12.1","npm:@whatwg-node/fetch@0.12.1","sha256-NB5a4W4xGUE5TPRb+j4gwNcf51YosRqRDt9YxysTFmU=",1790804980,["@whatwg-node/node-fetch","urlpattern-polyfill"],{"desc":"Cross Platform Smart Fetch Ponyfill","license":"MIT"}]
+}

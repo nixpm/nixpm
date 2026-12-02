@@ -1,0 +1,3 @@
+{
+  "@vitest/runner": ["4.1.12","npm:@vitest/runner@4.1.12","sha256-O7lxwPSB2VJI4jmI8uML7QkKIZDlbfTI8hesCwtL78g=",1792075203,[["@vitest/utils@4","@vitest/utils"],"pathe"],{"desc":"Vitest test runner","license":"MIT"}]
+}

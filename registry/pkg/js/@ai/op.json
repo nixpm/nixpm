@@ -1,0 +1,3 @@
+{
+  "@ai-sdk/openai": ["4.0.125","npm:@ai-sdk/openai@4.0.125","sha256-J1c3GU395h7uWbu58wuwvneR/n53RKFwu0x+/ODL5dg=",1795667687,["@ai-sdk/provider","@ai-sdk/provider-utils"],{"license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@tapjs/before": ["4.3.13","npm:@tapjs/before@4.3.13","sha256-zr5jZCqr9QQbjxJnuJev2nqzAvQT+Q6UdCfHUk26tQ8=",1793744198,["is-actual-promise"],{"desc":"a built-in tap extension for t.before()","license":"BlueOak-1.0.0"}],
+  "@tapjs/before-each": ["4.3.13","npm:@tapjs/before-each@4.3.13","sha256-uA2hYWjZUX39fPgr29IIKToHPl01/mzcOo1WyvovB94=",1793744217,["function-loop"],{"desc":"a built-in tap extension for t.beforeEach()","license":"BlueOak-1.0.0"}]
+}

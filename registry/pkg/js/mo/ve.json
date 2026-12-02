@@ -1,0 +1,3 @@
+{
+  "move-concurrently": ["1.0.1","npm:move-concurrently@1.0.1","sha256-PuuBG/zfgGvso7v/Hx5WiLrsjAC/Od3bx1Sylgbt63c=",1489706669,[["aproba@1","aproba"],"copy-concurrently","fs-write-stream-atomic",["mkdirp@0.5","mkdirp"],["rimraf@2","rimraf"],"run-queue"],{"desc":"Promises of moves of files or directories with rename, falling back to recursive rename/copy on EXDEV errors, with configurable concurrency and win32 junction s","license":"ISC"}]
+}

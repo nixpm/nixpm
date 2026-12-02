@@ -1,0 +1,4 @@
+{
+  "coveralls": ["3.1.1","npm:coveralls@3.1.1","sha256-4h3ivX4VMYYPKCxEV8r5mVz07eaHS9joMu61k95bTRQ=",1624928188,[["js-yaml@3","js-yaml"],"lcov-parse","log-driver","minimist","request"],{"bin":{"coveralls":"bin/coveralls.js"},"desc":"takes json-cov output into stdin and POSTs to coveralls.io","license":"BSD-2-Clause"}],
+  "coveralls@2": ["2.13.3","npm:coveralls@2.13.3","sha256-ttVLN6EsHOKzQWe+M6uShHJrXO2zlsvSinFws5GK4zk=",1506612455,[["js-yaml@3","js-yaml"],["lcov-parse@0.0","lcov-parse"],["log-driver@1","log-driver"],["minimist@1","minimist"],["request@2","request"]],{"bin":{"coveralls":"bin/coveralls.js"},"desc":"takes json-cov output into stdin and POSTs to coveralls.io","license":"BSD-2-Clause","pkg":"coveralls"}]
+}

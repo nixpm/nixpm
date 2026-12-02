@@ -1,0 +1,4 @@
+{
+  "@sideway/pinpoint": ["2.0.0","npm:@sideway/pinpoint@2.0.0","sha256-Cb6/hd/eLVS1UJVImxf3UyHA7p3TmD/+JolvssO/pGw=",1603522419,[],{"desc":"Return the filename and line number of the calling function","license":"BSD-3-Clause"}],
+  "@simonwep/pickr": ["1.8.2","npm:@simonwep/pickr@1.8.2","sha256-Q+dukc0TEJvn7Mt9YfPssOukVJi+T69v68o/JMzSBfM=",1631637005,["core-js","nanopop"],{"desc":"Flat, Simple, Hackable Color-Picker.","license":"MIT"}]
+}

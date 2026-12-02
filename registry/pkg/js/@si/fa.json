@@ -1,0 +1,3 @@
+{
+  "@sinonjs/fake-timers": ["15.5.0","npm:@sinonjs/fake-timers@15.5.0","sha256-vzw/qHT3CXELIjhlIKURizd9jLcjUva4hCYGaxNMec0=",1794781706,["@sinonjs/commons"],{"desc":"Fake JavaScript timers","license":"BSD-3-Clause"}]
+}

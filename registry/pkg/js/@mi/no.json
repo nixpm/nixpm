@@ -1,0 +1,3 @@
+{
+  "@microsoft/node-core-library": ["3.11.0","npm:@microsoft/node-core-library@3.11.0","sha256-eJAfymozhILABYMcsF8wAN+uQow3rJNMA+/Gw4qWQ1Y=",1550510116,[["@types/fs-extra@5","@types/fs-extra"],"@types/jju",["@types/node@8","@types/node"],"@types/z-schema",["colors@1","colors"],["fs-extra@7","fs-extra"],"jju","z-schema"],{"desc":"Core libraries that every NodeJS toolchain project should use","license":"MIT"}]
+}

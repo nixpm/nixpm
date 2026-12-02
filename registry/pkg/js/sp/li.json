@@ -1,3 +1,10 @@
 {
-  "split2": ["4.2.0","npm:split2@4.2.0","sha256-SxJrEm8K5Dt7M1b1KTjgdoGTRR9MjRguAHXDF3y78Aw=",1679819582,[],{"desc":"split a Text Stream into a Line Stream, using Stream 3","license":"ISC"}]
+  "split": ["1.0.1","npm:split@1.0.1","sha256-imdbT9/I9ADjWDHnOCxzS2bN2VUc0Ol7/O8Kg7ggiR0=",1501747438,["through"],{"desc":"split a Text Stream into a Line Stream","license":"MIT"}],
+  "split-on-first": ["4.0.0","npm:split-on-first@4.0.0","sha256-1SP0l5n1qoZBSs22qMeAx8Tj5w96UV3VvCpDC9OvEc8=",1755681131,[],{"desc":"Split a string on the first occurance of a given separator","license":"MIT"}],
+  "split-string": ["3.1.0","npm:split-string@3.1.0","sha256-xL67GqCh5RFfudE5SQQPrAApqLTTrz55BxjxO7weoa4=",1511106895,["extend-shallow"],{"desc":"Split a string on a character except when the character is escaped.","license":"MIT"}],
+  "split2": ["4.2.0","npm:split2@4.2.0","sha256-SxJrEm8K5Dt7M1b1KTjgdoGTRR9MjRguAHXDF3y78Aw=",1679819582,[],{"desc":"split a Text Stream into a Line Stream, using Stream 3","license":"ISC"}],
+  "split2@3": ["3.2.2","npm:split2@3.2.2","sha256-NcMoER+/youe/qmih6x+Ug//mVzdqkvaG7JRNFxnGnA=",1598086057,[["readable-stream@3","readable-stream"]],{"desc":"split a Text Stream into a Line Stream, using Stream 3","license":"ISC","pkg":"split2"}],
+  "split@0.2": ["0.2.10","npm:split@0.2.10","sha256-6dOpnLYTKi3V+Gj0nKaApkul+MV85DK20T9RiqT2FQk=",1375865313,["through"],{"desc":"split a Text Stream into a Line Stream","pkg":"split"}],
+  "split@0.3": ["0.3.3","npm:split@0.3.3","sha256-Q31pe3UFRLy9xkWIl59Cf6fEXeDEPjyj5lYWSq9Sxxg=",1422871713,["through"],{"desc":"split a Text Stream into a Line Stream","license":"MIT","pkg":"split"}],
+  "split@1": ["1.0.0","npm:split@1.0.0","sha256-hfgs40eE4nVagQStflaY5KJCROq0lRSiDSoIjFrXWPs=",1432487239,["through"],{"desc":"split a Text Stream into a Line Stream","license":"MIT","pkg":"split"}]
 }

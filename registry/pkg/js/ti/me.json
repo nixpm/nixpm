@@ -1,0 +1,10 @@
+{
+  "time-grunt": ["2.0.0","npm:time-grunt@2.0.0","sha256-8yTjI5EHs4LkYeuqaVYbrDbcacx3RJ5ypw4fEgvH7gs=",1541067105,[["chalk@1","chalk"],"date-time",["figures@1","figures"],"hooker","number-is-nan",["pretty-ms@2","pretty-ms"],"text-table"],{"desc":"Display the elapsed execution time of grunt tasks","license":"MIT"}],
+  "time-span": ["5.1.0","npm:time-span@5.1.0","sha256-4vdlscIPaO1pYnVt2ZaGH3ajZ1x5epl+brWfQQyE4tg=",1656252199,["convert-hrtime"],{"desc":"Simplified high resolution timing","license":"MIT"}],
+  "time-stamp": ["1.1.0","npm:time-stamp@1.1.0","sha256-TwN9raqQ5Nt9bzH5kZKF3RjOL4h/wkbADwbV/ghEpbI=",1494809611,[],{"desc":"Get a formatted timestamp.","license":"MIT"}],
+  "time-zone": ["0.1.0","npm:time-zone@0.1.0","sha256-KiBtM54dwNBMRKui4hWA/lAS+ylbdkA3ymVgrKYXGQw=",1469012624,[],{"desc":"Pretty time zone: `+2` or `-9:30`","license":"MIT"}],
+  "timed-out": ["4.0.1","npm:timed-out@4.0.1","sha256-6HmqUshRpemVdi/9eru6NSoJW8znrkgHhyNBLxrSqLY=",1484575091,[],{"desc":"Emit `ETIMEDOUT` or `ESOCKETTIMEDOUT` when ClientRequest is hanged","license":"MIT"}],
+  "timeout-signal": ["2.0.0","npm:timeout-signal@2.0.0","sha256-/+EuEdSyzLwUXPSIsc97+BmfMvZliRIXDMHfi0RvcDM=",1668220147,[],{"desc":"Create an AbortSignal that aborts after a delay","license":"MIT"}],
+  "timers-browserify": ["1.4.2","npm:timers-browserify@1.4.2","sha256-ABTKwL4F42QsB0P3wT2vMVT9QQeTlyBj5mvczE3hzdk=",1449574838,["process"],{"desc":"timers module for browserify"}],
+  "timers-browserify@2": ["2.0.12","npm:timers-browserify@2.0.12","sha256-BFgBAI0ERnNOORtKJFncVNkqrPAEaVfKGxKgAJHtF20=",1603795461,["setimmediate"],{"desc":"timers module for browserify","license":"MIT","pkg":"timers-browserify"}]
+}

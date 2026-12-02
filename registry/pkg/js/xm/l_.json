@@ -1,0 +1,8 @@
+{
+  "xml": ["1.0.1","npm:xml@1.0.1","sha256-ez5qf7t0C5FwY0jYhVKw015gSYUXhTPIhVIxhgkK0Jc=",1454204000,[],{"desc":"Fast and simple xml generator. Supports attributes, CDATA, etc. Includes tests and examples.","license":"MIT"}],
+  "xml-char-classes": ["1.0.0","npm:xml-char-classes@1.0.0","sha256-emL81VS2ui1S6ytEE6zedVIa3ZmJ86rM+VUGNdWIz4M=",1407950153,[],{"desc":"Regular expressions for matching against the XML Character Classes","license":"MIT"}],
+  "xml-name-validator": ["5.0.0","npm:xml-name-validator@5.0.0","sha256-YrTY+nlZw+LNeuNMbR2/4MpMBDn8AfSwh6bxQ22Vh98=",1699767489,[],{"desc":"Validates whether a string matches the production for an XML name or qualified name","license":"Apache-2.0"}],
+  "xml-name-validator@2": ["2.0.1","npm:xml-name-validator@2.0.1","sha256-7MM8byx3KxXOvtTjh9neqqwCJvj/bShTnP06n4cOeHs=",1424801399,[],{"desc":"Validates whether a string matches the production for an XML name or qualified name","license":"WTFPL","pkg":"xml-name-validator"}],
+  "xml-naming": ["0.3.1","npm:xml-naming@0.3.1","sha256-FvZss+mCkZ6ojoN5FhST65enZOeUF2eYaJK4zQ6tCOY=",1795757478,[],{"desc":"Validates XML name productions — Name, NCName, QName, NMToken, NMTokens — for XML 1.0 and 1.1","license":"MIT"}],
+  "xml-parse-from-string": ["1.0.1","npm:xml-parse-from-string@1.0.1","sha256-Hl1FTEKkE++PjBA5Ujcba9A0DRSf46Z8cLciWlE8ztA=",1495115124,[],{"desc":"DOMParser.parseFromString for XML with IE8 fallback","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "bmp-ts": ["1.2.0","npm:bmp-ts@1.2.0","sha256-1He6ywf3bQF0pbs8lO0sLFRPIZ6ZtjDf+iXtBXZzD/g=",1795474681,[],{"desc":"A pure typescript BMP encoder and decoder","license":"MIT"}]
+}

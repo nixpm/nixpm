@@ -1,0 +1,3 @@
+{
+  "tuf-js": ["6.0.3","npm:tuf-js@6.0.3","sha256-1YqeJ/j3jZS4t7O7s2AXNpk2InomRqCSYynrkNQQ09g=",1795126916,["@gar/promise-retry","@tufjs/models","debug"],{"desc":"JavaScript implementation of The Update Framework (TUF)","license":"MIT"}]
+}

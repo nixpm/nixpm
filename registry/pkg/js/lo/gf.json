@@ -1,3 +1,4 @@
 {
-  "logfmt": ["1.1.0","local:js/logfmt","",0,["ansi-colors"],{"desc":"Structured logfmt formatter and parser using ansi-colors v1","license":"MIT","types":"index.d.ts"}]
+  "logfmt": ["1.1.0","local:js/logfmt","",0,["ansi-colors"],{"desc":"Structured logfmt formatter and parser using ansi-colors v1","license":"MIT","types":"index.d.ts"}],
+  "logform": ["2.7.0","npm:logform@2.7.0","sha256-H6XypZs1U1tFOPRC/TIn+ffHkAj+9n+IAn3bZeViVF0=",1731203756,[["@colors/colors@1","@colors/colors"],"@types/triple-beam","fecha","ms","safe-stable-stringify","triple-beam"],{"desc":"An mutable object-based log format designed for chaining & objectMode streams.","license":"MIT"}]
 }

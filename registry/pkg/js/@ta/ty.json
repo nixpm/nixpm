@@ -1,0 +1,4 @@
+{
+  "@tailwindcss/typography": ["0.5.20","npm:@tailwindcss/typography@0.5.20","sha256-4JGkhoSNOVns/ofncgDQM46RdmpN5XtyKYlu+5b0sOo=",1780914881,[["postcss-selector-parser@6","postcss-selector-parser"]],{"desc":"A Tailwind CSS plugin for automatically styling plain HTML content with beautiful typographic defaults.","license":"MIT"}],
+  "@tapjs/typescript": ["3.5.13","npm:@tapjs/typescript@3.5.13","sha256-YA7O0FvUPejD7brMO7VtRL1S1W9M0S+CQW897L79HL0=",1793744240,["@isaacs/ts-node-temp-fork-for-pr-2009"],{"desc":"a built-in tap extension that adds typescript support","license":"BlueOak-1.0.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@dotenvx/dotenvx": ["2.38.2","npm:@dotenvx/dotenvx@2.38.2","sha256-lKB/6m1Uu7goeB03LSdTJYIF28FeXjRnKohMBgVXkw4=",1792537674,["@dotenvx/primitives","@dotenvx/providers","@dotenvx/tooling",["undici@6","undici"],["write-file-atomic@5","write-file-atomic"],"yocto-spinner"],{"bin":{"dotenvx":"src/cli/dotenvx.js","dx":"src/cli/dotenvx.js"},"desc":"a secure dotenv–from the creator of `dotenv`","license":"BSD-3-Clause"}]
+}

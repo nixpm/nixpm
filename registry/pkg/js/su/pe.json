@@ -1,3 +1,9 @@
 {
-  "superstruct": ["2.0.2","npm:superstruct@2.0.2","sha256-Cxuuq265yOjCNDyAyO8AndYRoz2RvWrh3aUb4SkPJF0=",1720264284,[],{"desc":"A simple and composable way to validate data in JavaScript (and TypeScript).","license":"MIT"}]
+  "super-regex": ["1.1.0","npm:super-regex@1.1.0","sha256-Y0PYz/ujQb55kEbsT4u+48qdkCcQz7LYuZP1ao7UDu4=",1762248612,["function-timeout","make-asynchronous","time-span"],{"desc":"Make a regular expression time out if it takes too long to execute","license":"MIT"}],
+  "superagent": ["10.4.2","npm:superagent@10.4.2","sha256-3Rh1FGFMOPy2YHUEVFhq0XGmMFhIIhXPCn0k0fjSEhE=",1794042557,[["component-emitter@1","component-emitter"],"cookiejar","debug","fast-safe-stringify","form-data","formidable",["methods@1","methods"],["mime@2","mime"],"qs"],{"desc":"elegant & feature rich browser / node HTTP with a fluent API","license":"MIT"}],
+  "superagent@8": ["8.1.2","npm:superagent@8.1.2","sha256-8zXjftBk++bzQBjyWLE/P0e67ZEEEv3Fwo1CsLCNRxw=",1692138863,[["component-emitter@1","component-emitter"],"cookiejar","debug","fast-safe-stringify","form-data",["formidable@2","formidable"],["methods@1","methods"],["mime@2","mime"],"qs","semver"],{"desc":"elegant & feature rich browser / node HTTP with a fluent API","license":"MIT","pkg":"superagent"}],
+  "superjson": ["2.2.7","npm:superjson@2.2.7","sha256-NjnmHDj3G0P5Z52c1pioB4+uiAWcgkpihivLkQPY6Po=",1795255477,["copy-anything"],{"license":"MIT"}],
+  "superstruct": ["2.0.2","npm:superstruct@2.0.2","sha256-Cxuuq265yOjCNDyAyO8AndYRoz2RvWrh3aUb4SkPJF0=",1720264284,[],{"desc":"A simple and composable way to validate data in JavaScript (and TypeScript).","license":"MIT"}],
+  "supertest": ["7.3.2","npm:supertest@7.3.2","sha256-midJRwKjkuRQ4I4HA3qWWxRvV71L5sIZEoUCzYlNssQ=",1794042480,["cookie-signature",["methods@1","methods"],"superagent"],{"desc":"SuperAgent driven library for testing HTTP servers","license":"MIT"}],
+  "supertest@6": ["6.3.4","npm:supertest@6.3.4","sha256-jGnaOCvSXdse/2sevCCRYIUV9+iPpIx1yTWlmtNPgS4=",1705250510,[["methods@1","methods"],["superagent@8","superagent"]],{"desc":"SuperAgent driven library for testing HTTP servers","license":"MIT","pkg":"supertest"}]
 }

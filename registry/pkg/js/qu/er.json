@@ -1,0 +1,9 @@
+{
+  "query-selector-shadow-dom": ["1.0.1","npm:query-selector-shadow-dom@1.0.1","sha256-yDZsLLgCJrjrzX81KmHgItsWP8zppan9h7XwAQjuDJA=",1668709909,[],{"desc":"use querySelector syntax to search for nodes inside of (nested) shadow roots","license":"MIT"}],
+  "query-string": ["10.0.0","npm:query-string@10.0.0","sha256-8blTx2C7WQhrPuVVaJWEoreRjQ9r54fTDj63aj3IcRI=",1792585529,["filter-obj","split-on-first"],{"desc":"Parse and stringify URL query strings","license":"MIT"}],
+  "query-string@4": ["4.3.4","npm:query-string@4.3.4","sha256-I0xhMFtbcUZqbHkOPgQlf/zxtLqz9xZWR77aJv/sEqo=",1492605771,["object-assign",["strict-uri-encode@1","strict-uri-encode"]],{"desc":"Parse and stringify URL query strings","license":"MIT","pkg":"query-string"}],
+  "query-string@5": ["5.1.1","npm:query-string@5.1.1","sha256-CSghAEFb9kC6x9KFaPowuZRBUh8SzdhiXyZZANJjOXQ=",1521003107,[["decode-uri-component@0.2","decode-uri-component"],"object-assign",["strict-uri-encode@1","strict-uri-encode"]],{"desc":"Parse and stringify URL query strings","license":"MIT","pkg":"query-string"}],
+  "querystring": ["0.2.0","npm:querystring@0.2.0","sha256-eL8wTfA9jfNWdX5XEVGulRGVQEeD0am8U/ReAxhIPLM=",1362521623,[],{"desc":"Node's querystring module for all engines."}],
+  "querystring-es3": ["0.2.1","npm:querystring-es3@0.2.1","sha256-j2oRBVQ64hxOA8knO/nAi/22nJyy/Y8TlOHpluFohbc=",1413227168,[],{"desc":"Node's querystring module for all engines. (ES3 compat fork)"}],
+  "querystringify": ["2.2.0","npm:querystringify@2.2.0","sha256-FOFiS5svk1ABYbCg9ef0OzGbqk/ratBJfli2JENLlc8=",1597688326,[],{"desc":"Querystringify - Small, simple but powerful query string parser.","license":"MIT"}]
+}

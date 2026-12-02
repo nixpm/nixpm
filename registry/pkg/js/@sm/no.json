@@ -1,0 +1,4 @@
+{
+  "@smithy/node-config-provider": ["4.6.2","npm:@smithy/node-config-provider@4.6.2","sha256-qN54sfF+foqUgrn5TKycx0ZbSQFsaiCdeAPq/Yq6Kj4=",1786814706,["@smithy/core","tslib"],{"desc":"Load config default values from ini config files and environmental variable","license":"Apache-2.0"}],
+  "@smithy/node-http-handler": ["4.14.2","npm:@smithy/node-http-handler@4.14.2","sha256-0gZEo9DAY/UaptWqCCw+E6+4JgBd7XMICPpE+Te1+5k=",1793827549,["@smithy/core","@smithy/types","tslib"],{"desc":"Provides a way to make requests","license":"Apache-2.0"}]
+}

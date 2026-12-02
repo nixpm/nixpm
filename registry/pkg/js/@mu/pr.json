@@ -1,0 +1,3 @@
+{
+  "@mui/private-theming": ["9.6.0","npm:@mui/private-theming@9.6.0","sha256-L097NLMfqgLR7Pj01PihyiD8HRRu2pZtTcf4+mhLBWQ=",1795423911,["@babel/runtime","@mui/utils","prop-types"],{"desc":"Private - The React theme context to be shared between `@mui/styles` and `@mui/material`.","license":"MIT"}]
+}

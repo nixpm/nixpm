@@ -1,0 +1,3 @@
+{
+  "@types/crypto-js": ["4.2.2","npm:@types/crypto-js@4.2.2","sha256-JH3PokwTlu9UaQf5kiQH401si6s6ZwdfBx3uV+EbDiI=",1705905432,[],{"desc":"TypeScript definitions for crypto-js","license":"MIT"}]
+}

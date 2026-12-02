@@ -1,0 +1,5 @@
+{
+  "@tailwindcss/vite": ["4.3.5","npm:@tailwindcss/vite@4.3.5","sha256-B0qzS4BnB2ZuI072VOx3pW2LpgA1yVFQjiY7ki6AcWk=",1793978187,["@tailwindcss/node","@tailwindcss/oxide","tailwindcss"],{"desc":"A utility-first CSS framework for rapidly building custom user interfaces.","license":"MIT"}],
+  "@tanstack/virtual-core": ["3.19.13","npm:@tanstack/virtual-core@3.19.13","sha256-G+AQcX6kcqUSarQgj9Uu1AN5ndhVV8ykeDAMpfF2mH0=",1795370239,[],{"desc":"Headless UI for virtualizing scrollable elements in TS/JS + Frameworks","license":"MIT"}],
+  "@tanstack/virtual-file-routes": ["1.162.0","npm:@tanstack/virtual-file-routes@1.162.0","sha256-LEd0o2l0rKQjJKTt/OIKsyWBQq0xHqMuSnBjzYunpTU=",1778873286,[],{"desc":"Modern and scalable routing for React applications","license":"MIT"}]
+}

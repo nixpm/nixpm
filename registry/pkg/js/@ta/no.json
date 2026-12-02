@@ -1,0 +1,4 @@
+{
+  "@tailwindcss/node": ["4.3.5","npm:@tailwindcss/node@4.3.5","sha256-fZl3Nd+YRyug28Tw/ziG0PS9dS0xMyirKxekn9r4Rro=",1793978168,["@jridgewell/remapping","enhanced-resolve","jiti","lightningcss","magic-string","source-map-js","tailwindcss"],{"desc":"A utility-first CSS framework for rapidly building custom user interfaces.","license":"MIT"}],
+  "@tapjs/node-serialize": ["4.3.13","npm:@tapjs/node-serialize@4.3.13","sha256-fw4eMbDIfErOqJdaKkqoc4HRd6LbX8AXcvSimYVJjIM=",1793744268,["@tapjs/error-serdes","@tapjs/stack","tap-parser"],{"desc":"Stream TAP test data as a serialized node:test stream","license":"BlueOak-1.0.0"}]
+}

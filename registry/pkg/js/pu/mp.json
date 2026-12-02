@@ -1,0 +1,5 @@
+{
+  "pump": ["3.0.4","npm:pump@3.0.4","sha256-ZbAaH50JLTKPKo1W/T0G2MLluaE7XUrhsRTZ4+wT/zU=",1772285465,["end-of-stream","once"],{"desc":"pipe streams together and close all of them if one of them closes","license":"MIT"}],
+  "pump@2": ["2.0.1","npm:pump@2.0.1","sha256-I8SikiQF42euIlMp8R1+E4zaFKHZXTgE7RzDYETWsWU=",1516638147,["end-of-stream","once"],{"desc":"pipe streams together and close all of them if one of them closes","license":"MIT","pkg":"pump"}],
+  "pumpify": ["1.5.1","npm:pumpify@1.5.1","sha256-hFxrrfKG6a6ApDBH9NCMd0/z1kIWf7Jv+wb1zKn/lL8=",1526480433,[["duplexify@3","duplexify"],"inherits",["pump@2","pump"]],{"desc":"Combine an array of streams into a single duplex stream using pump and duplexify","license":"MIT"}]
+}

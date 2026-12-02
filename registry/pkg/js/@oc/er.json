@@ -1,0 +1,4 @@
+{
+  "@oclif/errors": ["1.3.6","npm:@oclif/errors@1.3.6","sha256-0pXjMoWNsKtdMFC4sDzDDBsIl5WbIUGU58buijCKuek=",1664269085,[["clean-stack@3","clean-stack"],["fs-extra@8","fs-extra"],["indent-string@4","indent-string"],["strip-ansi@6","strip-ansi"],["wrap-ansi@7","wrap-ansi"]],{"desc":"display friendly CLI errors and log to error log","license":"MIT"}],
+  "@oclif/errors@1": ["1.3.5","npm:@oclif/errors@1.3.5","sha256-0pcNbTW+cC09Ze541DgKVeW49ySUDzxTkg4eLyJyHe4=",1625688880,[["clean-stack@3","clean-stack"],["fs-extra@8","fs-extra"],["indent-string@4","indent-string"],["strip-ansi@6","strip-ansi"],["wrap-ansi@7","wrap-ansi"]],{"desc":"display friendly CLI errors and log to error log","license":"MIT","pkg":"@oclif/errors"}]
+}

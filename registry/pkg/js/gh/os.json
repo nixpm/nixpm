@@ -1,0 +1,3 @@
+{
+  "ghost-testrpc": ["0.0.2","npm:ghost-testrpc@0.0.2","sha256-tH43pGYh5Gf4yu4V6hZwCn0vfE8h06EG0K1ZuMQSfWc=",1568865709,[["chalk@2","chalk"],["node-emoji@1","node-emoji"]],{"bin":{"testrpc-sc":"index.js"},"desc":"A testrpc-sc stub for solidity-coverage >= 0.7.0 (which errors when launched.)","license":"ISC"}]
+}

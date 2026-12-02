@@ -1,0 +1,3 @@
+{
+  "unstorage": ["1.17.6","npm:unstorage@1.17.6","sha256-knMWolXEQono6D8dLja29iw5WsMEvTK68Vkdt1qz2fU=",1791988300,["anymatch",["chokidar@5","chokidar"],"destr",["h3@1","h3"],"lru-cache","node-fetch-native","ofetch","ufo"],{"desc":"Universal Storage Layer","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@eggjs/cluster": ["4.1.0","npm:@eggjs/cluster@4.1.0","sha256-RanxmYCvDn/BsHDenwVvM4snZsydTTG2qCI6o2LaZc4=",1791361119,[["@eggjs/utils@5","@eggjs/utils"],"@fengmk2/ps-tree","cfork","cluster-reload","detect-port","egg-logger","get-ready","graceful-process","sendmessage","terminal-link","utility"],{"desc":"cluster manager for egg","license":"MIT"}]
+}

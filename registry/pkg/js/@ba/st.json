@@ -1,0 +1,3 @@
+{
+  "@babel/standalone": ["7.29.15","npm:@babel/standalone@7.29.15","sha256-ZJqk3vmbzMuf52+rmOHAHEv/gomyy+x+5tmHu0Jk960=",1795195640,[],{"desc":"Standalone build of Babel for use in non-Node.js environments.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "gaze": ["1.1.3","npm:gaze@1.1.3","sha256-5lfrfV0LU29srIfiKgoWvFlfhRVNz3V1DRgzt+6AFoc=",1526930001,["globule"],{"desc":"A globbing fs.watch wrapper built from the best parts of other fine watch libs.","license":"MIT"}]
+}

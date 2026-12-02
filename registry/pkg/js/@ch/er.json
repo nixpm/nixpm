@@ -1,0 +1,3 @@
+{
+  "@changesets/errors": ["1.0.0","npm:@changesets/errors@1.0.0","sha256-LPDJu9QsEqb02Z9YcBko/jW+JGm0419nFhaz+LEeqFk=",1786450088,[],{"desc":"Error classes for @changesets","license":"MIT"}]
+}

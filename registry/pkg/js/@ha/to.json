@@ -1,0 +1,4 @@
+{
+  "@hapi/topo": ["6.0.2","npm:@hapi/topo@6.0.2","sha256-ltOY72gpqBXOVbK1ydiOa5QJLfxbm42x8hVQ+O+6lcs=",1678532840,["@hapi/hoek"],{"desc":"Topological sorting with grouping support","license":"BSD-3-Clause"}],
+  "@hapi/topo@5": ["5.1.0","npm:@hapi/topo@5.1.0","sha256-lKqUXuDWqUhLHWizsUb/IWmxqmYh15Es40+DE0cjQb8=",1624917206,[["@hapi/hoek@9","@hapi/hoek"]],{"desc":"Topological sorting with grouping support","license":"BSD-3-Clause","pkg":"@hapi/topo"}]
+}

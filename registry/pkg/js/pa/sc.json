@@ -1,0 +1,6 @@
+{
+  "pascal-case": ["4.0.0","npm:pascal-case@4.0.0","sha256-f7emnWdZCq7KNX8K7kAD6zo5UQsCykppBmPf5bzceFw=",1696037540,["no-case"],{"desc":"Transform into a string of capitalized words without separators","license":"MIT"}],
+  "pascal-case@2": ["2.0.1","npm:pascal-case@2.0.1","sha256-6YX6f/I9/sGsz4/pBy9hrA+vz7b/mrEugsBWY8RNmck=",1489798987,[["camel-case@3","camel-case"],"upper-case-first"],{"desc":"Pascal case a string","license":"MIT","pkg":"pascal-case"}],
+  "pascal-case@3": ["3.1.2","npm:pascal-case@3.1.2","sha256-IA15kwaItCGHTM9g4m+I9WIWM6/URPQEIbxobwndIuY=",1606869116,[["no-case@3","no-case"],"tslib"],{"desc":"Transform into a string of capitalized words without separators","license":"MIT","pkg":"pascal-case"}],
+  "pascalcase": ["0.1.1","npm:pascalcase@0.1.1","sha256-xiAg1FPkRdimwBbHZymSSXEIphyAuQ1VrYlB0jxGhR4=",1449267152,[],{"desc":"Convert a string to pascal-case.","license":"MIT"}]
+}

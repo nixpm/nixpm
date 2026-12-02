@@ -1,0 +1,3 @@
+{
+  "@definitelytyped/utils": ["0.2.0","npm:@definitelytyped/utils@0.2.0","sha256-AY8ZGs0i3YjF99uNqjfYaYnwk+ThdK967hDCPARjJ38=",1794424126,["@types/node","libnpmpublish","npm-registry-fetch","semver","tar","tar-stream",["which@7","which"]],{"desc":"Shared utilities for DefinitelyTyped tools","license":"MIT"}]
+}

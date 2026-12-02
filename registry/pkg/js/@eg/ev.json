@@ -1,0 +1,5 @@
+{
+  "@eggjs/eventbus-decorator": ["4.1.0","npm:@eggjs/eventbus-decorator@4.1.0","sha256-jSBcGW32fp+v6+1D3MjXlKqifa1iTZc8siloeZ4fPhY=",1791361346,["@eggjs/core-decorator","@eggjs/tegg-common-util","@eggjs/tegg-types"],{"desc":"tegg eventbus decorator","license":"MIT"}],
+  "@eggjs/eventbus-plugin": ["4.1.0","npm:@eggjs/eventbus-plugin@4.1.0","sha256-R4r0SLr7SHIGsQt8WNjBxWcLIqhk2zZCpUwA6djQTr8=",1791361466,["@eggjs/core-decorator","@eggjs/eventbus-decorator","@eggjs/eventbus-runtime","@eggjs/lifecycle","@eggjs/metadata","@eggjs/module-common","@eggjs/tegg-runtime"],{"desc":"tegg event plugin"}],
+  "@eggjs/eventbus-runtime": ["4.1.0","npm:@eggjs/eventbus-runtime@4.1.0","sha256-HKWVlisTob86p7T96ogeF9D3jL/dUXxz/xEs8nLbdT0=",1791361330,["@eggjs/core-decorator","@eggjs/eventbus-decorator","@eggjs/tegg-common-util","@eggjs/tegg-runtime","@eggjs/tegg-types","await-event","await-first"],{"desc":"tegg eventbus runtime","license":"MIT"}]
+}

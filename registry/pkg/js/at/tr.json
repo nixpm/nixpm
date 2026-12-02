@@ -1,0 +1,3 @@
+{
+  "attr-accept": ["4.0.1","npm:attr-accept@4.0.1","sha256-vfPaXhwacZQlCS+92/q+yPniXbOLtZ7DfN84ngCsnao=",1791606172,[],{"desc":"JavaScript implementation of the \"accept\" attribute for HTML5 <input type=\"file\">","license":"MIT"}]
+}

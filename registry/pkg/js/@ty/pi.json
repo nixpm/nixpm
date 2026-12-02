@@ -1,0 +1,3 @@
+{
+  "@types/picomatch": ["4.0.3","npm:@types/picomatch@4.0.3","sha256-74yFsO6Ec/cSa5E0jq85uKD8JgEF2/R3d5oZLCF3iqs=",1775175225,[],{"desc":"TypeScript definitions for picomatch","license":"MIT"}]
+}

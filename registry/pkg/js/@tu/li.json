@@ -1,0 +1,3 @@
+{
+  "@turbo/linux-64": ["2.11.11","npm:@turbo/linux-64@2.11.11","sha256-iqZybC0+HpcLIplo+irPgIkOM2/T2BWfmV/8PlhDCSM=",1794421818,[],{"desc":"The linux-x64 binary for turbo, a monorepo build system.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "cssesc": ["3.0.0","npm:cssesc@3.0.0","sha256-oNYp7WDgDmKyjj+R4wvwENq7fqYH648SiYKDCCVtZvw=",1549298060,[],{"bin":{"cssesc":"bin/cssesc"},"desc":"A JavaScript library for escaping CSS strings and identifiers while generating the shortest possible ASCII-only output.","license":"MIT"}],
+  "cssesc@2": ["2.0.0","npm:cssesc@2.0.0","sha256-TFSP06DUUAFnf6dcYZoTkZzTdq0y4GQaThGF8fdbvoM=",1524644637,[],{"bin":{"cssesc":"bin/cssesc"},"desc":"A JavaScript library for escaping CSS strings and identifiers while generating the shortest possible ASCII-only output.","license":"MIT","pkg":"cssesc"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@sqltools/formatter": ["1.2.5","npm:@sqltools/formatter@1.2.5","sha256-QPXbyFNQYnzeELd3raA1DKAdu5ahY0GdzEb9Vl0kJcU=",1665936643,[],{"desc":"Formats SQL queries. Part of SQLTools","license":"MIT"}]
+}

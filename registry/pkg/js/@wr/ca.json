@@ -1,0 +1,3 @@
+{
+  "@wry/caches": ["1.0.1","npm:@wry/caches@1.0.1","sha256-eCOpoRt+gnerL0xS4yBd9uK0vlhNjcT9FMe/XiIEV1A=",1701205596,["tslib"],{"desc":"Various cache implementations","license":"MIT"}]
+}

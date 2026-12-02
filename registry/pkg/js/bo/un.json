@@ -1,0 +1,4 @@
+{
+  "bounce": ["1.2.3","npm:bounce@1.2.3","sha256-pxcaQAV9vuGY5xNVFgq01GGmXJWiwBNf0hvsfQh3Hyk=",1541902155,[["boom@7","boom"],["hoek@6","hoek"]],{"desc":"Selective error catching and rewrite rules","license":"BSD-3-Clause"}],
+  "boundary": ["2.0.0","npm:boundary@2.0.0","sha256-7kdT/XvUYQt4nMBXHDVX/VfeR8HW6BncIzBqOYUlKrc=",1673098098,[],{"desc":"Provides boundary functions, (upper-bound and lower-bound).","license":"BSD-2-Clause"}]
+}

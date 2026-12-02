@@ -1,3 +1,6 @@
 {
-  "balanced-match": ["4.0.4","npm:balanced-match@4.0.4","sha256-e98kVWzHArREK26sQe/+yjTix+FuKcapAeEtc3E6I1Y=",1771760305]
+  "balanced-match": ["4.0.4","npm:balanced-match@4.0.4","sha256-e98kVWzHArREK26sQe/+yjTix+FuKcapAeEtc3E6I1Y=",1771760305],
+  "balanced-match@0.1": ["0.1.0","npm:balanced-match@0.1.0","sha256-3ZV2Hur8QzFiXuFcBLXq7mX/z5Xw8eU31++WZODIagA=",1398343498,[],{"desc":"Match balanced character pairs, like \"{\" and \"}\"","license":"MIT","pkg":"balanced-match"}],
+  "balanced-match@0.4": ["0.4.2","npm:balanced-match@0.4.2","sha256-hDMEAc/ugaRWA1y/8GSjgicItB9NyAaV+xQn3DgvcCk=",1468834992,[],{"desc":"Match balanced character pairs, like \"{\" and \"}\"","license":"MIT","pkg":"balanced-match"}],
+  "balanced-match@1": ["1.0.2","npm:balanced-match@1.0.2","sha256-YH1+osaAiJvWUUR4VCe/Hh4eHhXS0gN3Lnr+Xd3cCzg=",1617713469,[],{"desc":"Match balanced character pairs, like \"{\" and \"}\"","license":"MIT","pkg":"balanced-match"}]
 }

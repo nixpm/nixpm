@@ -1,0 +1,13 @@
+{
+  "is-redirect": ["1.0.0","npm:is-redirect@1.0.0","sha256-KZ3umv/l12iT+/T5wI/wviVyYppbv6d2tt9khdHVMsQ=",1433692659,[],{"desc":"Check if a number is a redirect HTTP status code","license":"MIT"}],
+  "is-reference": ["3.0.3","npm:is-reference@3.0.3","sha256-EHJzXqOSbDvsH57HHreUbILNCobpeIrlndCgZlqKAFI=",1731423104,["@types/estree"],{"desc":"Determine whether an AST node is a reference","license":"MIT"}],
+  "is-reference@1": ["1.2.1","npm:is-reference@1.2.1","sha256-fOuUkved1TR1elsn+8mGhlPUWkyRR66Eg7tmQR3Y/MY=",1593205355,["@types/estree"],{"desc":"Determine whether an AST node is a reference","license":"MIT","pkg":"is-reference"}],
+  "is-regex": ["1.2.1","npm:is-regex@1.2.1","sha256-WVxPfFYN9epDP/1YG6rxLYIMAU3Hfu0jIS96FIZrWK4=",1733982247,["call-bound","gopd","has-tostringtag","hasown"],{"desc":"Is this value a JS regex? Works cross-realm/iframe, and despite ES6 @@toStringTag","license":"MIT"}],
+  "is-regexp": ["3.1.0","npm:is-regexp@3.1.0","sha256-3p1he2iE/zn41CBoTU5nuem4YjfMWPp9l0RLfGq1kSk=",1635658657,[],{"desc":"Check if a value is a regular expression","license":"MIT"}],
+  "is-regexp@1": ["1.0.0","npm:is-regexp@1.0.0","sha256-Q9NfDlRzBrQRb2BuCAUhRMHLV3oBq2LGuKXnABasJMw=",1402477947,[],{"desc":"Check whether a variable is a regular expression","license":"MIT","pkg":"is-regexp"}],
+  "is-relative": ["1.0.0","npm:is-relative@1.0.0","sha256-iAfjEoDpChGgLzbWSs1EGUCc/bTo1OLt+lMDOxitIBc=",1499932845,["is-unc-path"],{"desc":"Returns `true` if the path appears to be relative.","license":"MIT"}],
+  "is-relative@0.2": ["0.2.1","npm:is-relative@0.2.1","sha256-QxRA3i8DIv7hMfs6sj2dOVcUbBU7sPze0IwCuBtgGag=",1436642849,[["is-unc-path@0.1","is-unc-path"]],{"desc":"Returns `true` if the path appears to be relative.","license":"MIT","pkg":"is-relative"}],
+  "is-retry-allowed": ["3.0.0","npm:is-retry-allowed@3.0.0","sha256-IGAt/aXYUE/y2um6sajMmgzR6ZaMjJ119cQhnqroOjA=",1618645659,[],{"desc":"Check whether a request can be retried based on the `error.code`","license":"MIT"}],
+  "is-retry-allowed@1": ["1.2.0","npm:is-retry-allowed@1.2.0","sha256-8yEiDVb970v70/f/unozLAWHrHFpuFdz4U4ma5Z4jJg=",1567930051,[],{"desc":"Is retry allowed for Error?","license":"MIT","pkg":"is-retry-allowed"}],
+  "is-root": ["2.1.0","npm:is-root@2.1.0","sha256-Fz/xIldevu3c+nWxO/hm3gpLv1ZStW+v9jqx9asMK0M=",1555681882,[],{"desc":"Check if the process is running as root user, for example, one started with `sudo`","license":"MIT"}]
+}

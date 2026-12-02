@@ -1,0 +1,5 @@
+{
+  "abbrev": ["5.0.0","npm:abbrev@5.0.0","sha256-Jk7TLGIa7l77X95RFDTUdm00IHdIKxSCzVnAfYtzAtE=",1778265546,[],{"desc":"Like ruby's abbrev module, but in js","license":"ISC"}],
+  "abbrev@1": ["1.0.9","npm:abbrev@1.0.9","sha256-X5JwtQ3bmXpX3JLZgieTJRhjRFW1DXMICAy/ma08RTw=",1466016061,[],{"desc":"Like ruby's abbrev module, but in js","license":"ISC","pkg":"abbrev"}],
+  "abbrev@2": ["2.0.0","npm:abbrev@2.0.0","sha256-XplRDZaPsAV4NIko5AjIO4ILnIYE75GGQSeXFj0Wlkc=",1667320785,[],{"desc":"Like ruby's abbrev module, but in js","license":"ISC","pkg":"abbrev"}]
+}

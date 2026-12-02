@@ -1,0 +1,5 @@
+{
+  "mongodb": ["7.9.1","npm:mongodb@7.9.1","sha256-ImXeaIPiP0CPJ7fCh1bNygcNXR0FBV4CL3FsE/gb8+o=",1795106823,["@mongodb-js/saslprep","bson","mongodb-connection-string-url"],{"desc":"The official MongoDB driver for Node.js","license":"Apache-2.0"}],
+  "mongodb-connection-string-url": ["7.0.3","npm:mongodb-connection-string-url@7.0.3","sha256-Asw/AYif4g6STDJrzD8AWgvswELfAqNrIh8WZWRw7V4=",1794847985,["@types/whatwg-url",["whatwg-url@15","whatwg-url"]],{"desc":"MongoDB connection strings, based on the WhatWG URL API","license":"Apache-2.0"}],
+  "mongoose": ["9.13.1","npm:mongoose@9.13.1","sha256-S7rDcAe+04BOWu559d1E5M4hfEG7GKWc/bylMfGyA9k=",1795552350,["@standard-schema/spec","kareem","mongodb","mpath","mquery","ms","sift"],{"desc":"Mongoose MongoDB ODM","license":"MIT"}]
+}

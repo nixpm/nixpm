@@ -1,3 +1,4 @@
 {
-  "finalhandler": ["2.1.1","npm:finalhandler@2.1.1","sha256-Qpm51Okz/bjGeGnW/84SLr7/uHyEdrQxRJwpCbzTB1o=",1764605102,["debug","encodeurl","escape-html","on-finished","parseurl","statuses"],{"desc":"Node.js final http responder","license":"MIT"}]
+  "finalhandler": ["2.1.1","npm:finalhandler@2.1.1","sha256-Qpm51Okz/bjGeGnW/84SLr7/uHyEdrQxRJwpCbzTB1o=",1764605102,["debug","encodeurl","escape-html","on-finished","parseurl","statuses"],{"desc":"Node.js final http responder","license":"MIT"}],
+  "finalhandler@1": ["1.1.2","npm:finalhandler@1.1.2","sha256-XMBWrjz3+NDjlBzN3XuSw4sqefJEnD/JjgGMDaZBN/I=",1557453893,[["debug@2","debug"],["encodeurl@1","encodeurl"],"escape-html",["on-finished@2","on-finished"],"parseurl",["statuses@1","statuses"],"unpipe"],{"desc":"Node.js final http responder","license":"MIT","pkg":"finalhandler"}]
 }

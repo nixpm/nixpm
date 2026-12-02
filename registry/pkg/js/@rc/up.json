@@ -1,0 +1,3 @@
+{
+  "@rc-component/upload": ["1.1.1","npm:@rc-component/upload@1.1.1","sha256-pcWYJKvnsxVSuf53xQ53Y/KWF1G4HUuS6vH3WfP2fms=",1779780998,["@rc-component/util","clsx"],{"desc":"upload ui component for react","license":"MIT"}]
+}

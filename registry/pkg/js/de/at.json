@@ -1,0 +1,3 @@
+{
+  "death": ["1.1.0","npm:death@1.1.0","sha256-+tURPQz7+d1xU8WYqXWkvr5dI4QFEz7ZLHXaWUo0KUc=",1484762379,[],{"desc":"Gracefully cleanup when termination signals are sent to your process."}]
+}

@@ -1,0 +1,4 @@
+{
+  "muggle-string": ["1.0.5","npm:muggle-string@1.0.5","sha256-uWUDbmMgk+qPj+Yl99hxdv3w+SpkcB877qX8ameQ0Q8=",1794964157,[],{"desc":"Ranked, conflict-free rewrites of a source text, rendered as format-neutral pieces","license":"MIT"}],
+  "muggle-string@0.4": ["0.4.1","npm:muggle-string@0.4.1","sha256-dHtNmj5U1WhEK6hky2vmWheVh7OzpE5GqOoI4bX/JCk=",1701833354,[],{"license":"MIT","pkg":"muggle-string"}]
+}

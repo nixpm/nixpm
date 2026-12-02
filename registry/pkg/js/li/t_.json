@@ -1,0 +1,5 @@
+{
+  "lit": ["3.3.3","npm:lit@3.3.3","sha256-A6Gb30EqbXLkd+aahIDegQ9cF112Q0WhBNL3qs780Nc=",1778730958,["@lit/reactive-element","lit-element","lit-html"],{"desc":"A library for building fast, lightweight web components","license":"BSD-3-Clause"}],
+  "lit-element": ["4.2.2","npm:lit-element@4.2.2","sha256-CN95zn137TiuUf5Wu96Gu/QA0GgqUY0afgK/ldu4D0Q=",1766527410,["@lit-labs/ssr-dom-shim","@lit/reactive-element","lit-html"],{"desc":"A simple base class for creating fast, lightweight web components","license":"BSD-3-Clause"}],
+  "lit-html": ["3.3.3","npm:lit-html@3.3.3","sha256-XZqWJCNC4B/MUxAQAre7u4yZVGaOUrQ1/h7SmeVFsVk=",1778730959,["@types/trusted-types"],{"desc":"HTML templates literals in JavaScript","license":"BSD-3-Clause"}]
+}

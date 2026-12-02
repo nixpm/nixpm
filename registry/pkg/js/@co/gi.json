@@ -1,0 +1,4 @@
+{
+  "@conventional-changelog/git-client": ["3.2.0","npm:@conventional-changelog/git-client@3.2.0","sha256-jsO/bfZaHSe0j/o7KSXLZPPaFtxc3EsDcYogF4MGt7A=",1791223988,["@simple-libs/child-process-utils","@simple-libs/stream-utils","verkit"],{"desc":"Simple git client for conventional changelog packages.","license":"MIT"}],
+  "@conventional-changelog/git-client@2": ["2.7.0","npm:@conventional-changelog/git-client@2.7.0","sha256-gXlmK7tf27DW8UDDWoMZs3nk7C8TzHGOlvprGxAj2YQ=",1775594471,[["@simple-libs/child-process-utils@1","@simple-libs/child-process-utils"],["@simple-libs/stream-utils@1","@simple-libs/stream-utils"],"semver"],{"desc":"Simple git client for conventional changelog packages.","license":"MIT","pkg":"@conventional-changelog/git-client"}]
+}

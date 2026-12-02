@@ -1,0 +1,4 @@
+{
+  "jshint": ["2.13.6","npm:jshint@2.13.6","sha256-QqX+SHkWx/j86yBf7VGgql+HF8yrcArkDebB5Z74wxY=",1668193723,["cli",["console-browserify@1","console-browserify"],"exit",["htmlparser2@3","htmlparser2"],["lodash@4","lodash"],["minimatch@3","minimatch"],["strip-json-comments@1","strip-json-comments"]],{"bin":{"jshint":"bin/jshint"},"desc":"Static analysis tool for JavaScript","license":"MIT"}],
+  "jshint-stylish": ["2.2.1","npm:jshint-stylish@2.2.1","sha256-6UB1OKxSMzxa7Iyizh/b+oFk8au6xXXfIeIBQjvoHiM=",1471047976,["beeper",["chalk@1","chalk"],["log-symbols@1","log-symbols"],["plur@2","plur"],"string-length","text-table"],{"desc":"Stylish reporter for JSHint","license":"MIT"}]
+}

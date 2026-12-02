@@ -1,0 +1,3 @@
+{
+  "@vue/server-renderer": ["3.5.46","npm:@vue/server-renderer@3.5.46","sha256-IwG3rE9CpW+AoJM8/HSvEloV5GvinpgQyebV86/5mz8=",1795162803,["@vue/compiler-ssr","@vue/runtime-dom","@vue/shared"],{"desc":"@vue/server-renderer","license":"MIT"}]
+}

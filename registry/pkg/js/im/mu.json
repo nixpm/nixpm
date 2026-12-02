@@ -1,0 +1,4 @@
+{
+  "immutable": ["5.2.1","npm:immutable@5.2.1","sha256-pThD9Cfti1rbDLlkfu6JiRwFFZDpLock98Wu6K50b0c=",1794529068,[],{"desc":"Immutable Data Collections","license":"MIT"}],
+  "immutable@3": ["3.8.4","npm:immutable@3.8.4","sha256-4/QI6tavLE53oKLW8ktkeHm74xU/nvlgC5msXtpJx4I=",1786744712,[],{"desc":"Immutable Data Collections","license":"MIT","pkg":"immutable"}]
+}

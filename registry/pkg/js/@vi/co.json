@@ -1,0 +1,4 @@
+{
+  "@vitest/coverage-c8": ["0.33.0","npm:@vitest/coverage-c8@0.33.0","sha256-xRDsp6lLKtdp8yZ1hQoN76awe2wNs9O0Ajwi8Dto2zc=",1688652739,["@ampproject/remapping",["c8@7","c8"],["magic-string@0.30","magic-string"],"picocolors",["std-env@3","std-env"]],{"desc":"C8 coverage provider for Vitest","license":"MIT"}],
+  "@vitest/coverage-v8": ["5.1.2","npm:@vitest/coverage-v8@5.1.2","sha256-JJyegFY9FeqzZJqkFnyoKC5Hdy5bdtWGoPKlvpTvi68=",1795607454,["@bcoe/v8-coverage","@vitest/istanbul-lib-coverage","@vitest/istanbul-lib-report","ast-v8-to-istanbul","magicast","obug","std-env","tinyrainbow"],{"desc":"V8 coverage provider for Vitest","license":"MIT"}]
+}

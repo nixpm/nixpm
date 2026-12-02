@@ -1,0 +1,3 @@
+{
+  "@pnpm/deps.graph-sequencer": ["1100.0.1","npm:@pnpm/deps.graph-sequencer@1100.0.1","sha256-MZC6LMtKgk+vkUWHZOi3xNhl3Vln+SbXZ1GR2BYpkg4=",1784821266,[],{"desc":"Sort items in a graph using a topological sort","license":"MIT"}]
+}

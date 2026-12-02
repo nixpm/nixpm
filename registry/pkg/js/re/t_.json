@@ -1,3 +1,4 @@
 {
-  "ret": ["0.5.1","npm:ret@0.5.1","sha256-N8wx6tfz/f/sHQu6Yvk7Gh6F7Mr8TxkVK5MSdFKibcU=",1792272731,[],{"desc":"Tokenizes a string that represents a regular expression.","license":"MIT"}]
+  "ret": ["0.5.1","npm:ret@0.5.1","sha256-N8wx6tfz/f/sHQu6Yvk7Gh6F7Mr8TxkVK5MSdFKibcU=",1792272731,[],{"desc":"Tokenizes a string that represents a regular expression.","license":"MIT"}],
+  "ret@0.1": ["0.1.15","npm:ret@0.1.15","sha256-oST3RGiIW/0q5TRS2IZ+AT+WmGiaGYaxL2SaRlUKy8k=",1502337232,[],{"desc":"Tokenizes a string that represents a regular expression.","license":"MIT","pkg":"ret"}]
 }

@@ -1,0 +1,8 @@
+{
+  "@jimp/js-bmp": ["2.2.0","npm:@jimp/js-bmp@2.2.0","sha256-58gsB4Auc3xoAEeZ2td7rJu7NdK2DQ+lONB1Gx52Zso=",1795629356,["@jimp/core","@jimp/types","@jimp/utils","bmp-ts","image-q"],{"license":"MIT"}],
+  "@jimp/js-gif": ["2.2.0","npm:@jimp/js-gif@2.2.0","sha256-D14tOQBsXvxBG2DY3VMXKYBFrFZZz7ZQsZyX/hAheGc=",1795629264,["@jimp/core","@jimp/types","buffer"],{"license":"MIT"}],
+  "@jimp/js-ico": ["2.2.0","npm:@jimp/js-ico@2.2.0","sha256-jwCY9uV8JaxFKMNFsczrSyB9W1jQRj5m6dFr5Xiy3Nc=",1795629188,["@jimp/js-png","@jimp/plugin-resize","@jimp/types","bmp-ts","buffer"],{"license":"MIT"}],
+  "@jimp/js-jpeg": ["2.2.0","npm:@jimp/js-jpeg@2.2.0","sha256-LG6VsJBS2FKzRrDeDkQJMqXRqvQ2HwR/L7eCR6Lzib8=",1795629417,["@jimp/core","@jimp/jpeg-js","@jimp/types"],{"license":"MIT"}],
+  "@jimp/js-png": ["2.2.0","npm:@jimp/js-png@2.2.0","sha256-ySOk9QfRi8+eDkhkjDgy4wbQiQZkcgp3KssgE+/Yjoc=",1795629475,["@jimp/core","@jimp/pngjs","@jimp/types"],{"license":"MIT"}],
+  "@jimp/js-tiff": ["2.2.0","npm:@jimp/js-tiff@2.2.0","sha256-1EPVG4ugpijdRPnB/5Gh3doTiqLq+f18tGC0Nver/+8=",1795629233,["@jimp/core","@jimp/types","buffer","utif2"],{"license":"MIT"}]
+}

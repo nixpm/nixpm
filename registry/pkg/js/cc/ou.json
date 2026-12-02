@@ -1,0 +1,4 @@
+{
+  "ccount": ["2.0.1","npm:ccount@2.0.1","sha256-Oc2cfDUEXrPNWag23ih+2yA7mtS2NtFDZRMpFpjANFk=",1635413893,[],{"desc":"Count how often a character (or substring) is used in a string","license":"MIT"}],
+  "ccount@1": ["1.1.0","npm:ccount@1.1.0","sha256-iKhMWGm9pfW/1N2fyKZ5qjiAk5iYGaCxoMfAnqa+t8g=",1603876700,[],{"desc":"Count characters","license":"MIT","pkg":"ccount"}]
+}

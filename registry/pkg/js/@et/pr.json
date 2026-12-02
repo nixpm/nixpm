@@ -1,0 +1,4 @@
+{
+  "@ethersproject/properties": ["5.8.0","npm:@ethersproject/properties@5.8.0","sha256-+1y1ThTht/dez81Xi5zi0Ntf61Q7/9t+m/z2WJyhZMU=",1740607305,["@ethersproject/logger"],{"desc":"Properties utility functions for ethers.","license":"MIT"}],
+  "@ethersproject/providers": ["5.8.0","npm:@ethersproject/providers@5.8.0","sha256-crT+CVg2hzf7dH+nq59gcY4E1ja/1+AA4FLDiW0T+WM=",1740607545,["@ethersproject/abstract-provider","@ethersproject/abstract-signer","@ethersproject/address","@ethersproject/base64","@ethersproject/basex","@ethersproject/bignumber","@ethersproject/bytes","@ethersproject/constants","@ethersproject/hash","@ethersproject/logger","@ethersproject/networks","@ethersproject/properties","@ethersproject/random","@ethersproject/rlp","@ethersproject/sha2","@ethersproject/strings","@ethersproject/transactions","@ethersproject/web","bech32",["ws@8","ws"]],{"desc":"Ethereum Providers for ethers.","license":"MIT"}]
+}

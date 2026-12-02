@@ -1,0 +1,4 @@
+{
+  "scroll-into-view-if-needed": ["3.2.1","npm:scroll-into-view-if-needed@3.2.1","sha256-m0SgIQ0Ke/v1+lfOyuSx8AGPnSJCNPUF0RN66E65Mgk=",1794487197,[["compute-scroll-into-view@3","compute-scroll-into-view"]],{"desc":"Ponyfill for upcoming Element.scrollIntoView() APIs like scrollMode: if-needed, behavior: smooth and block: center","license":"MIT"}],
+  "scroll-into-view-if-needed@2": ["2.2.31","npm:scroll-into-view-if-needed@2.2.31","sha256-P8WbVOxZlQEprv4zALeLO8JjwU9ZgvQG1uCST45fWs8=",1669717951,[["compute-scroll-into-view@1","compute-scroll-into-view"]],{"desc":"Ponyfill for upcoming Element.scrollIntoView() APIs like scrollMode: if-needed, behavior: smooth and block: center","license":"MIT","pkg":"scroll-into-view-if-needed"}]
+}

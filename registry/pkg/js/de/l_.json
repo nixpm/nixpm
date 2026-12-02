@@ -1,0 +1,8 @@
+{
+  "del": ["9.0.1","npm:del@9.0.1","sha256-rwyIqReuMjOgK3r5Q3q+sM6JqSXaSt+tAtFIT1H7z1Q=",1791481009,["globby","is-glob","is-path-cwd","is-path-inside","p-map","presentable-error","slash"],{"desc":"Delete files and directories","license":"MIT"}],
+  "del-cli": ["8.0.1","npm:del-cli@8.0.1","sha256-6EaxWiETzmdApTbQhH+dUB7A/9951BpnR2Yzw9WEMaQ=",1791518431,["del","meow","presentable-error"],{"bin":{"del":"del.js","del-cli":"cli.js"},"desc":"Delete files and directories - Cross-platform","license":"MIT"}],
+  "del@2": ["2.2.2","npm:del@2.2.2","sha256-3MoaHb4TqdKaEb+6Fopq0Vst4OaRybO3rUkHG8xuLLI=",1471046737,[["globby@5","globby"],["is-path-cwd@1","is-path-cwd"],["is-path-in-cwd@1","is-path-in-cwd"],"object-assign",["pify@2","pify"],"pinkie-promise",["rimraf@2","rimraf"]],{"desc":"Delete files and folders","license":"MIT","pkg":"del"}],
+  "del@3": ["3.0.0","npm:del@3.0.0","sha256-Tlfkie6LN0o0hxgFH8jI2D8goETPE69RanLkLABWRsg=",1497019192,[["globby@6","globby"],["is-path-cwd@1","is-path-cwd"],["is-path-in-cwd@1","is-path-in-cwd"],["p-map@1","p-map"],["pify@3","pify"],["rimraf@2","rimraf"]],{"desc":"Delete files and folders","license":"MIT","pkg":"del"}],
+  "del@4": ["4.1.1","npm:del@4.1.1","sha256-yJ3Mta0N5pCcvhFeHRr2p5fj82b/gR+45TWLumUI7Wo=",1556461301,["@types/glob",["globby@6","globby"],["is-path-cwd@2","is-path-cwd"],"is-path-in-cwd",["p-map@2","p-map"],["pify@4","pify"],["rimraf@2","rimraf"]],{"desc":"Delete files and folders","license":"MIT","pkg":"del"}],
+  "del@8": ["8.0.1","npm:del@8.0.1","sha256-E5ibik5TQJNamqkk8Mjqrlob4C0KNaG4zf2FEL62Me4=",1758206828,[["globby@14","globby"],"is-glob",["is-path-cwd@3","is-path-cwd"],"is-path-inside","p-map","presentable-error","slash"],{"desc":"Delete files and directories","license":"MIT","pkg":"del"}]
+}

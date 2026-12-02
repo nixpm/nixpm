@@ -1,0 +1,3 @@
+{
+  "@commitlint/cli": ["21.2.4","npm:@commitlint/cli@21.2.4","sha256-+wwycU9OfdbYp0riHrzkRf88JVAYAaoE4+uxkgFFsD4=",1792327924,["@commitlint/config-conventional","@commitlint/format","@commitlint/lint","@commitlint/load","@commitlint/read","@commitlint/types","tinyexec","yargs"],{"bin":{"commitlint":"cli.js"},"desc":"Lint your commit messages","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "tsyringe": ["4.10.0","npm:tsyringe@4.10.0","sha256-KEQWYJUKfR0Ob2Di3sCt+juGZEaDjIGGhmobGmDmyVo=",1744771634,[["tslib@1","tslib"]],{"desc":"Lightweight dependency injection container for JavaScript/TypeScript","license":"MIT"}]
+}

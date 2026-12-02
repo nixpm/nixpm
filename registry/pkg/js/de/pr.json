@@ -1,0 +1,3 @@
+{
+  "deprecation": ["2.3.1","npm:deprecation@2.3.1","sha256-ePCI+2A+28tjJ2Y5xAQCvWyOJ6oAx9yvaI+CbDAbCq8=",1560447959,[],{"desc":"Log a deprecation message with stack","license":"ISC"}]
+}

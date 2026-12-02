@@ -1,0 +1,10 @@
+{
+  "regjsgen": ["0.8.0","npm:regjsgen@0.8.0","sha256-PZehai15xflNNfNhv3OUclisuJfJJ7OzUV8NxBIERD8=",1686069841,[],{"desc":"Generate regular expressions from regjsparser’s AST.","license":"MIT"}],
+  "regjsgen@0.2": ["0.2.0","npm:regjsgen@0.2.0","sha256-EYQbb1uigp8YzT4m21I8mv6mPw7wwh1QVS+fEMTybRo=",1409632332,[],{"desc":"Generate `RegExp`s from RegJSParser’s AST","license":"MIT","pkg":"regjsgen"}],
+  "regjsgen@0.5": ["0.5.2","npm:regjsgen@0.5.2","sha256-hfEA0Q7QIXFg8iZkxO2/LrOOLDlKT3DyHm2lCMuxSWg=",1590334070,[],{"desc":"Generate regular expressions from regjsparser’s AST.","license":"MIT","pkg":"regjsgen"}],
+  "regjsparser": ["1.0.1","npm:regjsparser@1.0.1","sha256-lCtyLqVktELDnxGkoMGuHByOph2xng+i5G0HCJjBm+0=",1795185318,["jsesc"],{"bin":{"regjsparser":"bin/parser"},"license":"BSD-2-Clause"}],
+  "regjsparser@0.1": ["0.1.5","npm:regjsparser@0.1.5","sha256-9ZK7L8KYBafDybEe4nyE0bxeAN3Sn6qMPHLs/hPbNsE=",1439758508,[["jsesc@0.5","jsesc"]],{"bin":{"regjsparser":"bin/parser"},"license":"BSD","pkg":"regjsparser"}],
+  "regjsparser@0.13": ["0.13.4","npm:regjsparser@0.13.4","sha256-vx/uD1BWn0gF4HhvMPmksNk/njbcvY0fBNC0EOocAco=",1791287531,["jsesc"],{"bin":{"regjsparser":"bin/parser"},"license":"BSD-2-Clause","pkg":"regjsparser"}],
+  "regjsparser@0.14": ["0.14.1","npm:regjsparser@0.14.1","sha256-N1glG4SAMaMbt8vWuNPQjNROGfz2hEB9QwMN17ei+5Y=",1793554467,["jsesc"],{"bin":{"regjsparser":"bin/parser"},"license":"BSD-2-Clause","pkg":"regjsparser"}],
+  "regjsparser@0.7": ["0.7.0","npm:regjsparser@0.7.0","sha256-eSS5u8k4hoZiHkeL+kGK4wjoimbKISoLh7bt4zmo0t4=",1630946762,[["jsesc@0.5","jsesc"]],{"bin":{"regjsparser":"bin/parser"},"license":"BSD-2-Clause","pkg":"regjsparser"}]
+}

@@ -1,0 +1,10 @@
+{
+  "default-browser": ["5.5.1","npm:default-browser@5.5.1","sha256-hfN1nh53vtZlz3yI7O6Kcvgbmf3gBn5B/Koq9eHTEzo=",1786909749,["bundle-name","default-browser-id"],{"desc":"Get the default browser","license":"MIT"}],
+  "default-browser-id": ["5.0.1","npm:default-browser-id@5.0.1","sha256-IhUdb2Xa1++Ug/Mac4YKYDK8rfv7MsA5j50Hl0B/RuY=",1763104297,[],{"desc":"Get the bundle identifier of the default browser (macOS). Example: com.apple.Safari","license":"MIT"}],
+  "default-gateway": ["6.0.3","npm:default-gateway@6.0.3","sha256-psiZOG52pI7XyYm4AiSQ0Itt7uwHO0LILjM8Yjd9ODI=",1610367633,[["execa@5","execa"]],{"desc":"Get the default network gateway, cross-platform.","license":"BSD-2-Clause"}],
+  "default-require-extensions": ["3.0.1","npm:default-require-extensions@3.0.1","sha256-39j87oBi/8pay/VLP5Q0plgUNv56Lb7OGtUE9TY+Cjw=",1665139835,[["strip-bom@4","strip-bom"]],{"desc":"Node's default require extensions as a separate module","license":"MIT"}],
+  "default-require-extensions@2": ["2.0.0","npm:default-require-extensions@2.0.0","sha256-Q31Q2+qAc3WAaitT+bdj4QpiwD3yfVsBfO0e0F/iZ0A=",1490519551,[["strip-bom@3","strip-bom"]],{"desc":"Node's default require extensions as a separate module","license":"MIT","pkg":"default-require-extensions"}],
+  "default-user-agent": ["1.0.0","npm:default-user-agent@1.0.0","sha256-q7bJu6psOQf2tZiMQvcbll3HggntGYqieh7Gfe/OjyQ=",1438820141,[["os-name@1","os-name"]],{"desc":"Default user agent string for nodejs http request","license":"MIT"}],
+  "defaults": ["3.0.0","npm:defaults@3.0.0","sha256-oDghvGP2Rk0nGdnLOQ3q5n34GYOQt1gdyMRs41xBfSQ=",1697623944,[],{"desc":"Easily handle defaults for your options","license":"MIT"}],
+  "defaults@1": ["1.0.4","npm:defaults@1.0.4","sha256-IA3dnncB9umkqcaZ2AmgInzG5Y+dPtqd3Z/gHM0tf/g=",1665382556,[["clone@1","clone"]],{"desc":"merge single level defaults over a config object","license":"MIT","pkg":"defaults"}]
+}

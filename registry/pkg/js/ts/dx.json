@@ -1,0 +1,3 @@
+{
+  "tsdx": ["2.0.0","npm:tsdx@2.0.0","sha256-saH3OD7v2oVJQStJZEkdaSU4Uj0Fitqy2UmFeCYVB3Q=",1766981692,[["commander@13","commander"],"enquirer",["execa@9","execa"],"fs-extra",["ora@8","ora"],"picocolors"],{"bin":{"tsdx":"dist/index.js"},"desc":"Zero-config TypeScript package development","license":"MIT"}]
+}

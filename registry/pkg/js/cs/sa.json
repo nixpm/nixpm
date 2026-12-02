@@ -1,0 +1,3 @@
+{
+  "cssauron": ["1.4.0","npm:cssauron@1.4.0","sha256-SjILiSGHnS3rzJVytM+zgrB9t9eieOjPf+1d8khifQQ=",1462652366,["through"],{"desc":"create matching selectors from css for your very own nested object hierarchy","license":"MIT"}]
+}

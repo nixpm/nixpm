@@ -1,0 +1,3 @@
+{
+  "@internationalized/date": ["3.12.4","npm:@internationalized/date@3.12.4","sha256-x6wb8phmHpdU0FkoTLLg9mhrGbZwC9xWdKOd33W4704=",1788272843,["@swc/helpers"],{"desc":"Internationalized calendar, date, and time manipulation utilities","license":"Apache-2.0"}]
+}

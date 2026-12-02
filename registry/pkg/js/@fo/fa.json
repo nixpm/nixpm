@@ -1,0 +1,4 @@
+{
+  "@formatjs/fast-memoize": ["3.1.8","npm:@formatjs/fast-memoize@3.1.8","sha256-xWveRL/PG1qDZI4j7WKy0NnYbVdMZgjxIRcC4++l9e4=",1795409449,[],{"desc":"fork of fast-memoize and support esm","license":"MIT"}],
+  "@formatjs/fast-memoize@3": ["3.1.1","npm:@formatjs/fast-memoize@3.1.1","sha256-PUF9F1GKgOjS9slzkIK2eKW/Pnz9l9DWC4g00g1ZiL8=",1773630191,[],{"desc":"fork of fast-memoize and support esm","license":"MIT","pkg":"@formatjs/fast-memoize"}]
+}

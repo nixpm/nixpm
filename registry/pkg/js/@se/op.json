@@ -1,0 +1,4 @@
+{
+  "@sentry/opentelemetry": ["11.19.0","npm:@sentry/opentelemetry@11.19.0","sha256-KX1D9hPQiPwsKRGqHijE2jWynzFYFPYQ5ouT+1s2t1w=",1795699824,["@sentry/conventions","@sentry/core"],{"desc":"Official Sentry utilities for OpenTelemetry","license":"MIT"}],
+  "@sentry/opentelemetry@10": ["10.78.0","npm:@sentry/opentelemetry@10.78.0","sha256-DEqa51Y6slCEseCSqEMvPTfm9NkYzqxHaD2TIH5/ALk=",1793206687,[["@sentry/conventions@0.16","@sentry/conventions"],["@sentry/core@10","@sentry/core"]],{"desc":"Official Sentry utilities for OpenTelemetry","license":"MIT","pkg":"@sentry/opentelemetry"}]
+}

@@ -1,0 +1,3 @@
+{
+  "cfork": ["2.0.0","npm:cfork@2.0.0","sha256-0WgpOVlh/oS/0/fmelo/+SOSYz91Rt+ZZhCcK0ki2ek=",1734261314,["utility"],{"desc":"cluster fork and restart easy way","license":"MIT"}]
+}

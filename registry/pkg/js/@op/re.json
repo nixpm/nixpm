@@ -1,0 +1,5 @@
+{
+  "@opentelemetry/redis-common": ["0.39.0","npm:@opentelemetry/redis-common@0.39.0","sha256-eTp49SxRGGfWVHobEdyeCZNnc/0MHdQwnHATtUBTErg=",1792530872,[],{"desc":"Redis utilities for redis instrumentations","license":"Apache-2.0"}],
+  "@opentelemetry/resources": ["3.1.1","npm:@opentelemetry/resources@3.1.1","sha256-rHexn1u18+AoiB25zbnSbpkUKeZzvN3OWmpiKmS75Og=",1794243525,["@opentelemetry/core","@opentelemetry/semantic-conventions"],{"desc":"OpenTelemetry SDK resources","license":"Apache-2.0"}],
+  "@opentelemetry/resources@2": ["2.12.1","npm:@opentelemetry/resources@2.12.1","sha256-9X+qtsjXGJmZ40nd9tF3apJUQy10HtdNy8hlFTWWU3I=",1794244088,[["@opentelemetry/core@2","@opentelemetry/core"],"@opentelemetry/semantic-conventions"],{"desc":"OpenTelemetry SDK resources","license":"Apache-2.0","pkg":"@opentelemetry/resources"}]
+}

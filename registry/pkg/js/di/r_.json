@@ -1,0 +1,3 @@
+{
+  "dir-glob": ["3.0.1","npm:dir-glob@3.0.1","sha256-VBtlDAN9t0rKKmCQqhsZEe7+FBMkKgQ+qSMH+0UgQuk=",1561825326,[["path-type@4","path-type"]],{"desc":"Convert directories to glob compatible strings","license":"MIT"}]
+}

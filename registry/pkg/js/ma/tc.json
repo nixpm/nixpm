@@ -1,0 +1,7 @@
+{
+  "matcher": ["7.0.0","npm:matcher@7.0.0","sha256-GG49mrzYqMTcXWox9dsELmEsY0g+ueHmSkqoGjql8f4=",1790457801,[],{"desc":"Simple wildcard matching","license":"MIT"}],
+  "matcher-collection": ["1.1.2","npm:matcher-collection@1.1.2","sha256-VstaqOxdz/zEZqHuZQQvY2OghRE7Jf83kKU7kqR+eek=",1549243184,[["minimatch@3","minimatch"]],{"license":"ISC"}],
+  "matcher-collection@2": ["2.0.1","npm:matcher-collection@2.0.1","sha256-Ux7cJopQSYfxJEGsY9lJ+bHe1s5QDr0FeAK0G0G7BQc=",1572297691,[["@types/minimatch@3","@types/minimatch"],["minimatch@3","minimatch"]],{"license":"ISC","pkg":"matcher-collection"}],
+  "matcher@3": ["3.0.0","npm:matcher@3.0.0","sha256-qdjtGoHxCk59MFAfMuCJfo7cXD0uf0F+DU3fcV2fW5c=",1587917565,["escape-string-regexp"],{"desc":"Simple wildcard matching","license":"MIT","pkg":"matcher"}],
+  "matcher@4": ["4.0.0","npm:matcher@4.0.0","sha256-OHTCbKQ74ZACgME9SmUUxF+kv0y3/qjyoKZq9vw1ULo=",1614509946,["escape-string-regexp"],{"desc":"Simple wildcard matching","license":"MIT","pkg":"matcher"}]
+}

@@ -1,0 +1,6 @@
+{
+  "test-exclude": ["8.0.0","npm:test-exclude@8.0.0","sha256-hhDZJTu/Kgv/GHaJ2ltbaKtJtL1YOUMM8/8/KcymDFU=",1771780234,["@istanbuljs/schema",["glob@13","glob"],["minimatch@10","minimatch"]],{"desc":"test for inclusion or exclusion of paths using globs","license":"ISC"}],
+  "test-exclude@5": ["5.2.3","npm:test-exclude@5.2.3","sha256-f3ZOu9nHxAztNHriccc32boIXFfKs+FwSu9hhifrZrk=",1556138683,[["glob@7","glob"],["minimatch@3","minimatch"],["read-pkg-up@4","read-pkg-up"],"require-main-filename"],{"desc":"test for inclusion or exclusion of paths using pkg-conf and globs","license":"ISC","pkg":"test-exclude"}],
+  "test-exclude@6": ["6.0.0","npm:test-exclude@6.0.0","sha256-mAzD4R1N5GQhajG4/vQ7vBHOw61M4xwoDp6Rp2ckqGA=",1576874557,["@istanbuljs/schema",["glob@7","glob"],["minimatch@3","minimatch"]],{"desc":"test for inclusion or exclusion of paths using globs","license":"ISC","pkg":"test-exclude"}],
+  "test-exclude@7": ["7.0.2","npm:test-exclude@7.0.2","sha256-vpe6/Xn2sCjgNxE8eOkCTI0l3AhKSVdh7dY1bvvHbVQ=",1771775527,["@istanbuljs/schema",["glob@10","glob"],["minimatch@10","minimatch"]],{"desc":"test for inclusion or exclusion of paths using globs","license":"ISC","pkg":"test-exclude"}]
+}

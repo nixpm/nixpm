@@ -1,0 +1,3 @@
+{
+  "unenv": ["1.10.0","npm:unenv@1.10.0","sha256-yMN46Vl5AHGPM7md+XUrmuV6Jr3qk+FKsAnKgN6CV0U=",1721152693,["consola","defu",["mime@3","mime"],"node-fetch-native",["pathe@1","pathe"]],{"license":"MIT"}]
+}

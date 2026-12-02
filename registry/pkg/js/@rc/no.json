@@ -1,0 +1,3 @@
+{
+  "@rc-component/notification": ["2.1.1","npm:@rc-component/notification@2.1.1","sha256-SVmQnorV724s0pfYArfO3vXxV+GKWcsu9OIvRnLSSGc=",1790761959,["@rc-component/motion","@rc-component/util","clsx"],{"desc":"notification ui component for react","license":"MIT"}]
+}

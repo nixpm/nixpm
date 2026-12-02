@@ -1,0 +1,12 @@
+{
+  "uniq": ["1.0.1","npm:uniq@1.0.1","sha256-7N8C7vaxkpIfo+wDmASkKpvNr6AaGmf8PLUXijA/MRI=",1401052556,[],{"desc":"Removes duplicates from a sorted array in place","license":"MIT"}],
+  "unique-filename": ["6.0.0","npm:unique-filename@6.0.0","sha256-k39WxDqgzcal2zYjZCSXsCzXOXi3QxtvwNL3MjF1tbU=",1778870921,["unique-slug"],{"desc":"Generate a unique filename for use in temporary directories or caches.","license":"ISC"}],
+  "unique-filename@1": ["1.1.1","npm:unique-filename@1.1.1","sha256-gWqYPcPboDMP4GKNzj1RUBGN32KD1yWrcdP8mh0gl9g=",1537461734,[["unique-slug@2","unique-slug"]],{"desc":"Generate a unique filename for use in temporary directories or caches.","license":"ISC","pkg":"unique-filename"}],
+  "unique-filename@5": ["5.0.0","npm:unique-filename@5.0.0","sha256-AheOXtCG1d0+N3Q3PoxgQi3iozaOL1+36HYXbi987CY=",1761165223,[["unique-slug@6","unique-slug"]],{"desc":"Generate a unique filename for use in temporary directories or caches.","license":"ISC","pkg":"unique-filename"}],
+  "unique-slug": ["7.0.0","npm:unique-slug@7.0.0","sha256-DBdtHCyn4A6I9zanJZJ2X6JFAazkVnnLirNH1FAagQI=",1778265083,["imurmurhash"],{"desc":"Generate a unique character string suitible for use in files and URLs.","license":"ISC"}],
+  "unique-slug@2": ["2.0.2","npm:unique-slug@2.0.2","sha256-62VcWr2HHzj7Z3BXIvqsDE6c+BH5G4dJPvisKKysH8w=",1560276854,["imurmurhash"],{"desc":"Generate a unique character string suitible for use in files and URLs.","license":"ISC","pkg":"unique-slug"}],
+  "unique-slug@6": ["6.0.0","npm:unique-slug@6.0.0","sha256-d/Sn8806TKGSWn0fRrWHZJQenHDWf6pUp4AG8oqJT1Q=",1761146821,["imurmurhash"],{"desc":"Generate a unique character string suitible for use in files and URLs.","license":"ISC","pkg":"unique-slug"}],
+  "unique-stream": ["2.4.0","npm:unique-stream@2.4.0","sha256-mUvgR0koluitposB9AKXk2YOO9SLDYTccuq0qDQQg+Y=",1760365584,["json-stable-stringify-without-jsonify","through2-filter"],{"desc":"node.js through stream that emits a unique stream of objects based on criteria","license":"MIT"}],
+  "unique-string": ["3.0.0","npm:unique-string@3.0.0","sha256-vPxnAx7cJPY2CJLTBFLJ6k307pKgojGjkTPh3T6KuhA=",1617610851,["crypto-random-string"],{"desc":"Generate a unique random string","license":"MIT"}],
+  "unique-string@1": ["1.0.0","npm:unique-string@1.0.0","sha256-VQVDE66IB7ruKV1a7RD+Uh8CFYvGq72mNdFkIZk9qNY=",1479097656,[["crypto-random-string@1","crypto-random-string"]],{"desc":"Generate a unique random string","license":"MIT","pkg":"unique-string"}]
+}

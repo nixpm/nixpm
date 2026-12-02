@@ -1,0 +1,3 @@
+{
+  "@eggjs/background-task": ["4.1.0","npm:@eggjs/background-task@4.1.0","sha256-X7PvwXILY2QHYEW+D/YL9kq1xpgPMkb1TY+YEjRTIkM=",1791361281,["@eggjs/core-decorator","@eggjs/tegg-runtime","@eggjs/tegg-types"],{"desc":"background task util for tegg","license":"MIT"}]
+}

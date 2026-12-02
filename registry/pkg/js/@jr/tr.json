@@ -1,0 +1,4 @@
+{
+  "@jridgewell/trace-mapping": ["0.3.31","npm:@jridgewell/trace-mapping@0.3.31","sha256-+/EoEsjk8WMHW37IwRoHUj2hFKAD2G4tWRmsppH9ocw=",1757535169,["@jridgewell/resolve-uri","@jridgewell/sourcemap-codec"],{"desc":"Trace the original position through a source map","license":"MIT"}],
+  "@jridgewell/trace-mapping@0.3": ["0.3.9","npm:@jridgewell/trace-mapping@0.3.9","sha256-fNO36+Q5AqieLNkn0k7thbS1fL1J0SWAxReoKYx8S8k=",1650490959,["@jridgewell/resolve-uri","@jridgewell/sourcemap-codec"],{"desc":"Trace the original position through a source map","license":"MIT","pkg":"@jridgewell/trace-mapping"}]
+}

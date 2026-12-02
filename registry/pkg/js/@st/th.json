@@ -1,0 +1,4 @@
+{
+  "@storybook/theming": ["7.6.24","npm:@storybook/theming@7.6.24","sha256-xiXu4zii+dgwRvM2StCqFZYkaOX63KoFv0KqSJmfck0=",1772795455,["@emotion/use-insertion-effect-with-fallbacks","@storybook/client-logger","@storybook/global","memoizerific"],{"desc":"Core Storybook Components","license":"MIT"}],
+  "@storybook/theming@5": ["5.3.21","npm:@storybook/theming@5.3.21","sha256-7w5j1uQQ72no/Cc15QBDZxb6LRqk2KUxo2bJCi4zKt0=",1598573431,["@emotion/core",["@emotion/styled@10","@emotion/styled"],["@storybook/client-logger@5","@storybook/client-logger"],"core-js","deep-object-diff","emotion-theming","global","memoizerific",["polished@3","polished"],"prop-types","resolve-from",["ts-dedent@1","ts-dedent"]],{"desc":"Core Storybook Components","license":"MIT","pkg":"@storybook/theming"}]
+}

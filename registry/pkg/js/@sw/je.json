@@ -1,0 +1,3 @@
+{
+  "@swc/jest": ["0.2.39","npm:@swc/jest@0.2.39","sha256-2oZswrnAVmugbGI3YkxmmB+sowXSNlZbydJn8jHsdy4=",1752039798,["@jest/create-cache-key-function","@swc/counter","jsonc-parser"],{"desc":"swc integration for jest","license":"MIT"}]
+}

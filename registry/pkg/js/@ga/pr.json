@@ -1,0 +1,3 @@
+{
+  "@gar/promise-retry": ["1.0.3","npm:@gar/promise-retry@1.0.3","sha256-GhCeYJtm3IflCGEEyxec1l0K4F5b9nll+g7LY9l+vWI=",1773864908,[],{"desc":"Retries a function that returns a promise, leveraging the power of the retry module.","license":"MIT"}]
+}

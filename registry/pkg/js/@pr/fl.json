@@ -1,0 +1,3 @@
+{
+  "@protobufjs/float": ["1.0.2","npm:@protobufjs/float@1.0.2","sha256-p4s85EZ+HYk9bk9OQeJeh7WAmIWymz+yTfKYfQLjd14=",1491129942,[],{"desc":"Reads / writes floats / doubles from / to buffers in both modern and ancient browsers.","license":"BSD-3-Clause"}]
+}

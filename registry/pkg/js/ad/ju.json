@@ -1,0 +1,3 @@
+{
+  "adjust-sourcemap-loader": ["4.0.0","npm:adjust-sourcemap-loader@4.0.0","sha256-7lkF+b+3npZ0QbZaYLW7u76U5IWbbv4J4hUCR66rT3k=",1603700387,[["loader-utils@2","loader-utils"],"regex-parser"],{"desc":"Webpack loader that adjusts source maps","license":"MIT"}]
+}

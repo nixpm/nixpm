@@ -1,0 +1,3 @@
+{
+  "@ethersproject/sha2": ["5.8.0","npm:@ethersproject/sha2@5.8.0","sha256-Ic33ZEqtuIhMQfrmnmRF0NPtZ8hlDuP7rViFRIpJ3ow=",1740607363,["@ethersproject/bytes","@ethersproject/logger","hash.js"],{"desc":"The SHA2 family hash functions and HMAC functions for ethers.","license":"MIT"}]
+}

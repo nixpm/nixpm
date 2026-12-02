@@ -1,0 +1,3 @@
+{
+  "dns-packet": ["5.6.1","npm:dns-packet@5.6.1","sha256-5eFP5qTJEEF12C318SYs8x/YHeX/5ZaSh5THOJCefV0=",1692961206,["@leichtgewicht/ip-codec"],{"desc":"An abstract-encoding compliant module for encoding / decoding DNS packets","license":"MIT"}]
+}

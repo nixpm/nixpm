@@ -1,0 +1,4 @@
+{
+  "jsbn": ["1.1.0","npm:jsbn@1.1.0","sha256-/geuvHAMO4WDsnplU9hxRW85UT16CNGEQcWl7HjPKpo=",1487006096,[],{"desc":"The jsbn library is a fast, portable implementation of large-number math in pure JavaScript, enabling public-key crypto and other applications on desktop and mo","license":"MIT"}],
+  "jsbn@0.1": ["0.1.1","npm:jsbn@0.1.1","sha256-SoL6c6hU9AE+fa4FKsfpLyeoPPyj4nOtSMeBla0U/1c=",1486886596,[],{"desc":"The jsbn library is a fast, portable implementation of large-number math in pure JavaScript, enabling public-key crypto and other applications on desktop and mo","license":"MIT","pkg":"jsbn"}]
+}

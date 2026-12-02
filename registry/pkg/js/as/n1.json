@@ -1,0 +1,7 @@
+{
+  "asn1": ["0.2.6","npm:asn1@0.2.6","sha256-8O0T1vq4nGwocitSzc98ORFs5yzOevccj38BybdCiXY=",1635986788,["safer-buffer"],{"desc":"Contains parsers and serializers for ASN.1 (currently BER only)","license":"MIT"}],
+  "asn1.js": ["5.4.1","npm:asn1.js@5.4.1","sha256-Q6gie3KwGsQZ580spwUjYxzx6jXq6bXswgH/jhwXQQ4=",1592496711,[["bn.js@4","bn.js"],"inherits","minimalistic-assert","safer-buffer"],{"desc":"ASN.1 encoder and decoder","license":"MIT"}],
+  "asn1.js@4": ["4.10.1","npm:asn1.js@4.10.1","sha256-KYIGrGJ78EU987Ef2pkf4XtOR8xNx42Ny/mfNWsjQjw=",1518564494,[["bn.js@4","bn.js"],"inherits","minimalistic-assert"],{"desc":"ASN.1 encoder and decoder","license":"MIT","pkg":"asn1.js"}],
+  "asn1js": ["4.1.0","npm:asn1js@4.1.0","sha256-qaFsrDfBr109Pd5mI0wgvqBwmAV7pJ2QSudFUrBr5xQ=",1795115429,["@peculiar/utils"],{"desc":"Pure JavaScript ASN.1 BER/DER encoder and decoder with schema validation, for browsers and Node.js. ASN.1 is the basis of X.509 certificates and many other prot","license":"BSD-3-Clause"}],
+  "asn1js@3": ["3.1.0","npm:asn1js@3.1.0","sha256-DxujkEh8Yhatgr9UMGFTAimml/dlLIpClSk2Mc3fG7c=",1792161392,["pvtsutils",["pvutils@1","pvutils"],"tslib"],{"desc":"asn1js is a pure JavaScript library implementing this standard. ASN.1 is the basis of all X.509 related data structures and numerous other protocols used on the","license":"BSD-3-Clause","pkg":"asn1js"}]
+}

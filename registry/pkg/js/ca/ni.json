@@ -1,0 +1,6 @@
+{
+  "caniuse-api": ["4.0.0","npm:caniuse-api@4.0.0","sha256-qa/H9Gae2lOiSWDcWR90WINLEjgK8bBwveDze6INcOo=",1780428173,["browserslist","caniuse-lite"],{"desc":"request the caniuse data to check browsers compatibilities","license":"MIT"}],
+  "caniuse-api@2": ["2.0.0","npm:caniuse-api@2.0.0","sha256-D4WeYtI952E1Pfphcy2qL37MroFC8yS4/wpQJQua3iU=",1493802721,[["browserslist@2","browserslist"],"caniuse-lite","lodash.memoize","lodash.uniq"],{"desc":"request the caniuse data to check browsers compatibilities","license":"MIT","pkg":"caniuse-api"}],
+  "caniuse-api@3": ["3.0.0","npm:caniuse-api@3.0.0","sha256-LN+PfZp79QbjMZAFYsUZaVygaG1GrUn98HxjXBWT0Ko=",1531236253,["browserslist","caniuse-lite","lodash.memoize","lodash.uniq"],{"desc":"request the caniuse data to check browsers compatibilities","license":"MIT","pkg":"caniuse-api"}],
+  "caniuse-lite": ["1.0.30001828","npm:caniuse-lite@1.0.30001828","sha256-PAq9AS9dVzicK2PN9rr1Wq8mKDSqnNazp51OYb5sCh0=",1795525083,[],{"desc":"A smaller version of caniuse-db, with only the essentials!","license":"CC-BY-4.0"}]
+}

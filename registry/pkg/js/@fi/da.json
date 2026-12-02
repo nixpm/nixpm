@@ -1,0 +1,6 @@
+{
+  "@firebase/data-connect": ["0.7.4","npm:@firebase/data-connect@0.7.4","sha256-tA3+wlbvkhdoE0THGuuxc1QBfDmD46ekMJ8Z95tMK5U=",1787170749,["@firebase/auth-interop-types","@firebase/component","@firebase/logger","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/database": ["1.1.6","npm:@firebase/database@1.1.6","sha256-Fmai/tW+NVXa4oDypXtWkdLY5q16vomJqVAtZjTnJfw=",1794428981,["@firebase/app-check-interop-types","@firebase/auth-interop-types","@firebase/component","@firebase/logger","@firebase/util",["faye-websocket@0.11","faye-websocket"],"tslib"],{"license":"Apache-2.0"}],
+  "@firebase/database-compat": ["2.1.8","npm:@firebase/database-compat@2.1.8","sha256-+/JeNTXttx2lQ/nhHXkxfEuogVl9qPdvJgXa9fZNswo=",1794428987,["@firebase/component","@firebase/database","@firebase/database-types","@firebase/logger","@firebase/util","tslib"],{"desc":"The Realtime Database component of the Firebase JS SDK.","license":"Apache-2.0"}],
+  "@firebase/database-types": ["1.0.22","npm:@firebase/database-types@1.0.22","sha256-GXg3xxwzhU6gSdStzT9AgxfynbEo0Cfnler/htKvcdE=",1787170760,["@firebase/app-types","@firebase/util"],{"desc":"@firebase/database Types","license":"Apache-2.0"}]
+}

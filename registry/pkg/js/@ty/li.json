@@ -1,0 +1,3 @@
+{
+  "@types/linkify-it": ["5.0.0","npm:@types/linkify-it@5.0.0","sha256-lt37t75NhbUh3CFOyOWbvrbs4LPWMLjb7H9+G+RRuKA=",1714586866,[],{"desc":"TypeScript definitions for linkify-it","license":"MIT"}]
+}

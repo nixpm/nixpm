@@ -1,0 +1,3 @@
+{
+  "@eggjs/watcher": ["5.1.0","npm:@eggjs/watcher@5.1.0","sha256-XxNU8m+9ja+hKKJYzYD5QdT/dzAh3O8gPTYicbBvHd0=",1791361267,[["@eggjs/utils@5","@eggjs/utils"],["camelcase@9","camelcase"],"sdk-base"],{"desc":"file watcher plugin for egg","license":"MIT"}]
+}

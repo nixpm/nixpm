@@ -1,3 +1,13 @@
 {
-  "estraverse": ["5.3.0","npm:estraverse@5.3.0","sha256-Vb6OEwicNHaYjRSLyES24y4OJtyPPb/7ecZpH6ZOGFg=",1635164297]
+  "estraverse": ["5.3.0","npm:estraverse@5.3.0","sha256-Vb6OEwicNHaYjRSLyES24y4OJtyPPb/7ecZpH6ZOGFg=",1635164297],
+  "estraverse@1": ["1.9.3","npm:estraverse@1.9.3","sha256-tr8/Orgbg/MSgXQjcJvJXE4qZBa0amYHU2k3DEurW3A=",1425570842,[],{"desc":"ECMAScript JS AST traversal functions","pkg":"estraverse"}],
+  "estraverse@4": ["4.3.0","npm:estraverse@4.3.0","sha256-ekB0YUgzdakntluHF3FoHv9+GZr7QJEua1FF32TYBaQ=",1565734136,[],{"desc":"ECMAScript JS AST traversal functions","license":"BSD-2-Clause","pkg":"estraverse"}],
+  "estree-util-is-identifier-name": ["3.0.0","npm:estree-util-is-identifier-name@3.0.0","sha256-0R7FLdYyXYSScZpFVPi9UnUS9GqsSiFJzP+im8g1n+s=",1689762402,[],{"desc":"Check if something can be an ecmascript (javascript) identifier name","license":"MIT"}],
+  "estree-util-visit": ["2.0.0","npm:estree-util-visit@2.0.0","sha256-9LDAYe835TnKYjxTGxPiW0u3/iUG98S4yzKmBQMwj70=",1689770115,["@types/estree-jsx","@types/unist"],{"desc":"esast (and estree) utility to visit nodes","license":"MIT"}],
+  "estree-walker": ["3.0.3","npm:estree-walker@3.0.3","sha256-p+WRNa42ZBLhwYWGLsuPdynJNITZuUfEqd/2pL2LrTo=",1674181632,["@types/estree"],{"desc":"Traverse an ESTree-compliant AST","license":"MIT"}],
+  "estree-walker@0.5": ["0.5.2","npm:estree-walker@0.5.2","sha256-xWXu1hA9vnBF1WBVTjBX22Xs6DIYCXSX5pCaPlyO8AM=",1525470900,[],{"desc":"Traverse an ESTree-compliant AST","license":"MIT","pkg":"estree-walker"}],
+  "estree-walker@0.6": ["0.6.1","npm:estree-walker@0.6.1","sha256-ivVDdGvZhEjiO+T+vDy/OxY0xTe1UbbkrO/SijtGK9k=",1558981254,[],{"desc":"Traverse an ESTree-compliant AST","license":"MIT","pkg":"estree-walker"}],
+  "estree-walker@0.9": ["0.9.0","npm:estree-walker@0.9.0","sha256-//g3EcuRh8BZL6Qqydq3ierJHMkM6fg3EHb8rKA+buk=",1572190435,[],{"desc":"Traverse an ESTree-compliant AST","license":"MIT","pkg":"estree-walker"}],
+  "estree-walker@1": ["1.0.1","npm:estree-walker@1.0.1","sha256-8Wtdf/l4wmml2HcFW61LU/zkDjVPnvpR8U8OgSJTZwg=",1578335662,[],{"desc":"Traverse an ESTree-compliant AST","license":"MIT","pkg":"estree-walker"}],
+  "estree-walker@2": ["2.0.2","npm:estree-walker@2.0.2","sha256-VWAjCLb125r8rYf6XVjVDWibZtnEDisgYEkcU7uZMlc=",1607447262,[],{"desc":"Traverse an ESTree-compliant AST","license":"MIT","pkg":"estree-walker"}]
 }

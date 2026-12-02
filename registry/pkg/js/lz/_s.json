@@ -1,0 +1,3 @@
+{
+  "lz-string": ["1.5.0","npm:lz-string@1.5.0","sha256-r7icjOfzyMOl+UaGnnG4u8m3NusFxZ33Cwbvt+eJ19U=",1677918299,[],{"bin":{"lz-string":"bin/bin.js"},"desc":"LZ-based compression algorithm","license":"MIT"}]
+}

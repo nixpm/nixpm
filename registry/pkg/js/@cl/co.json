@@ -1,0 +1,3 @@
+{
+  "@clack/core": ["1.6.0","npm:@clack/core@1.6.0","sha256-l4WJ+8GCzH7jH/o7dvn/awkZQK70+j6gkvG7VaiCQbA=",1794229696,["fast-string-width","fast-wrap-ansi","sisteransi"],{"license":"MIT"}]
+}

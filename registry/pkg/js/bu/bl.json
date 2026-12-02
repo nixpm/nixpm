@@ -1,0 +1,4 @@
+{
+  "buble": ["0.19.8","npm:buble@0.19.8","sha256-UGWe0/AZGq7M3TAf/j/dFEjT0OimHMAEkMD4lHHNd7I=",1562144371,["acorn-dynamic-import","acorn-jsx",["acorn@6","acorn"],["chalk@2","chalk"],["magic-string@0.25","magic-string"],"minimist","os-homedir",["regexpu-core@4","regexpu-core"]],{"bin":{"buble":"bin/buble"},"desc":"The blazing fast, batteries-included ES2015 compiler","license":"MIT"}],
+  "buble@0.20": ["0.20.0","npm:buble@0.20.0","sha256-zGaBA7/zzYwrfaNN/y819saIgTLIMZ18+zg6wWOtq0k=",1585237749,["acorn-dynamic-import","acorn-jsx",["acorn@6","acorn"],["chalk@2","chalk"],["magic-string@0.25","magic-string"],"minimist",["regexpu-core@4","regexpu-core"]],{"bin":{"buble":"bin/buble"},"desc":"The blazing fast, batteries-included ES2015 compiler","license":"MIT","pkg":"buble"}]
+}

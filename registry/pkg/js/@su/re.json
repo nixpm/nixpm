@@ -1,0 +1,3 @@
+{
+  "@supabase/realtime-js": ["2.119.2","npm:@supabase/realtime-js@2.119.2","sha256-pY22HPjQRL0Jk+7AoiNLuEoeC+0dIMQ3jyKt6Mqe5fs=",1795085041,["@supabase/phoenix",["tslib@2","tslib"]],{"desc":"Listen to realtime updates to your PostgreSQL database","license":"MIT"}]
+}

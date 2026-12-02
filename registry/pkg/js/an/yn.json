@@ -1,0 +1,3 @@
+{
+  "anynum": ["1.0.1","npm:anynum@1.0.1","sha256-MdFws9GY6edbv0YUFE2OjcmSnsU98eNXXflY2Vtju3s=",1781776814,[],{"desc":"Normalize all Unicode decimal digits (Devanagari, Arabic, Thai, etc.) to ASCII numerals. Zero dependencies, performance-first.","license":"MIT"}]
+}

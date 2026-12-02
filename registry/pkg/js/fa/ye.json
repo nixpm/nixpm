@@ -1,0 +1,5 @@
+{
+  "faye-websocket": ["0.12.0","npm:faye-websocket@0.12.0","sha256-ozKFU5P0GMjAmy6AKUbma0XiRz87uG/XbTGbLJDGbVE=",1794871972,["websocket-driver"],{"desc":"Standards-compliant WebSocket server and client","license":"Apache-2.0"}],
+  "faye-websocket@0.10": ["0.10.0","npm:faye-websocket@0.10.0","sha256-1No2AKqFdBjk35F8vo3rw0oK5JpKgDWu299IPRnYa9Y=",1436386738,["websocket-driver"],{"desc":"Standards-compliant WebSocket server and client","license":"MIT","pkg":"faye-websocket"}],
+  "faye-websocket@0.11": ["0.11.4","npm:faye-websocket@0.11.4","sha256-W4dSAHZKFJJvsZmnJhkbPC0SJcR10mZZ0TIUyWIulFI=",1621894297,["websocket-driver"],{"desc":"Standards-compliant WebSocket server and client","license":"Apache-2.0","pkg":"faye-websocket"}]
+}

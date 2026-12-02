@@ -1,0 +1,8 @@
+{
+  "binary-extensions": ["3.2.0","npm:binary-extensions@3.2.0","sha256-F3qwrILvfhdEOSbWO58uNNXZSJ6ZYeOAJ878RnLCIZ0=",1788962764,[],{"desc":"List of binary file extensions","license":"MIT"}],
+  "binary-extensions@2": ["2.3.0","npm:binary-extensions@2.3.0","sha256-TeebWI/vjWak+G94OnZt5FL5ZfnHQfQZEhJgEiHHT+Y=",1710439839,[],{"desc":"List of binary file extensions","license":"MIT","pkg":"binary-extensions"}],
+  "binary-version": ["7.1.0","npm:binary-version@7.1.0","sha256-J3WI7ddvUbXo3HKNYqva653PFH0HcaN9wEWRVdKtGPY=",1712132802,[["execa@8","execa"],["find-versions@6","find-versions"]],{"desc":"Get the version of a binary in semver format","license":"MIT"}],
+  "binary-version-check": ["6.1.0","npm:binary-version-check@6.1.0","sha256-1LujCyWzeq5ePZ/kuTUQBme2+lYmZ7xSnTaWn4nQn1Y=",1712134329,["binary-version","semver",["semver-truncate@3","semver-truncate"]],{"desc":"Check whether a binary version satisfies a semver range","license":"MIT"}],
+  "binaryextensions": ["6.11.0","npm:binaryextensions@6.11.0","sha256-QBq+rESdXNYK1Qfe82qWUl5jmYlOVT2K5A1OrCaPOag=",1703835543,["editions"],{"desc":"A package that contains an array of every single file extension there is for binary files","license":"Artistic-2.0"}],
+  "binaryextensions@2": ["2.3.0","npm:binaryextensions@2.3.0","sha256-jTs1XLYfHZyl8ICvBU/uVUt2mJQy6kmr+A3Ocf1b5dw=",1590050158,[],{"desc":"A package that contains an array of every single file extension there is for binary files","license":"MIT","pkg":"binaryextensions"}]
+}

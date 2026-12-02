@@ -1,0 +1,3 @@
+{
+  "install": ["0.13.0","npm:install@0.13.0","sha256-POXxe0Dy0mnNABssHbRm4gR9BsuIqgI6Y9jJiWPoHok=",1562169080,[],{"desc":"Minimal JavaScript module loader","license":"MIT"}]
+}

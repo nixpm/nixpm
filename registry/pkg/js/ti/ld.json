@@ -1,0 +1,4 @@
+{
+  "tildify": ["2.0.0","npm:tildify@2.0.0","sha256-7Ea6VGnyr7yFh7ujZwIFH9sgKr+iISymnxeXy54AKac=",1556509117,[],{"desc":"Convert an absolute path to a tilde path: `/Users/sindresorhus/dev` → `~/dev`","license":"MIT"}],
+  "tildify@3": ["3.0.0","npm:tildify@3.0.0","sha256-4MaAl4BiaBn56rLTIhTtoV3QMf8HPKj9cHi0zJ0MJcw=",1628772813,[],{"desc":"Convert an absolute path to a tilde path: `/Users/sindresorhus/dev` → `~/dev`","license":"MIT","pkg":"tildify"}]
+}

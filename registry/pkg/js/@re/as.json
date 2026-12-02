@@ -1,0 +1,4 @@
+{
+  "@react-dnd/asap": ["5.0.2","npm:@react-dnd/asap@5.0.2","sha256-EEgb/dZ1v90eghCUNsFZSv6OAfXDoo77a+mWuNDGV7E=",1650400265,[],{"desc":"High-priority task queue for Node.js and browsers","license":"MIT"}],
+  "@react-native/asset-utils": ["0.88.1","npm:@react-native/asset-utils@0.88.1","sha256-nuDfI/MByQiQ7NWZmBbXdzMOHBr40QD9UyqMrLGfGZg=",1793103091,[],{"desc":"Asset path utilities for React Native.","license":"MIT"}]
+}

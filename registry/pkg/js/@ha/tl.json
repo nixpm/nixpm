@@ -1,0 +1,3 @@
+{
+  "@hapi/tlds": ["1.1.7","npm:@hapi/tlds@1.1.7","sha256-Ljyf46VRLkl+/1ulmMpvlapg3HYNvij8i6znD5UYCLs=",1781087401,[],{"desc":"TLDS list for domain validation","license":"BSD-3-Clause"}]
+}

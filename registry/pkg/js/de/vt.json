@@ -1,0 +1,4 @@
+{
+  "devtools-protocol": ["0.0.1756183","npm:devtools-protocol@0.0.1756183","sha256-bMIXX4B5GDEbP2BiHBDhzV5CSFgK5uZJMZf/7UJ/qZ4=",1795753940,[],{"desc":"The Chrome DevTools Protocol JSON","license":"BSD-3-Clause"}],
+  "devtools-protocol@0.0": ["0.0.1182435","npm:devtools-protocol@0.0.1182435","sha256-/mCib7LISKrSnIeytoQh8e4qqPSKLptN85PJE5/h5h0=",1691727981,[],{"desc":"The Chrome DevTools Protocol JSON","license":"BSD-3-Clause","pkg":"devtools-protocol"}]
+}

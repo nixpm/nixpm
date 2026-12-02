@@ -1,0 +1,3 @@
+{
+  "@types/classnames": ["2.3.4","npm:@types/classnames@2.3.4","sha256-DeBLC6xlz49NSuWmy+Q3o5XpumrAhackLticDqrvWXA=",1729648011,["classnames"],{"desc":"Stub TypeScript definitions entry for classnames, which provides its own types definitions","license":"MIT"}]
+}

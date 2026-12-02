@@ -1,0 +1,3 @@
+{
+  "@google-cloud/storage": ["9.0.0","npm:@google-cloud/storage@9.0.0","sha256-u9j5jUz6M2XTDzjNrtpz0ioqN8rhjM41UaePnUmPo1Y=",1794495926,["@google-cloud/paginator","@google-cloud/promisify","async-retry","duplexify","fast-xml-parser","gaxios","google-auth-library",["mime@3","mime"],"p-limit"],{"desc":"Cloud Storage Client Library for Node.js","license":"Apache-2.0"}]
+}

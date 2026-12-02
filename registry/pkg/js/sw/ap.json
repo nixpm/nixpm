@@ -1,0 +1,4 @@
+{
+  "swap-case": ["3.0.3","npm:swap-case@3.0.3","sha256-JuDmC86ZosTSUvYfysHFQBbMLNH8KXxPE5S9Tu2e3jg=",1705261539,[],{"desc":"Transform a string by swapping every character from upper to lower case, or lower to upper case","license":"MIT"}],
+  "swap-case@1": ["1.1.2","npm:swap-case@1.1.2","sha256-iYv2fTl70NUZ0S1YXDIhFpg/boAdpdWOixqxPVnm+b8=",1450224628,[["lower-case@1","lower-case"],["upper-case@1","upper-case"]],{"desc":"Swap the case of a string","license":"MIT","pkg":"swap-case"}]
+}

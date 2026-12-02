@@ -1,0 +1,5 @@
+{
+  "w3c-keyname": ["2.2.8","npm:w3c-keyname@2.2.8","sha256-hKkjfiPrEGJuidiAYJuRdS2BGC7VhNq8zceWT0aU+fs=",1686123688,[],{"desc":"Get a KeyboardEvent.key-style string from an event","license":"MIT"}],
+  "w3c-xmlserializer": ["6.0.0","npm:w3c-xmlserializer@6.0.0","sha256-NW25PPtG4UdwS9178wmzn+9en0tSj8/k1P3qqO20BnI=",1789980108,["xml-name-validator"],{"desc":"A per-spec XML serializer implementation","license":"MIT"}],
+  "w3c-xmlserializer@5": ["5.0.0","npm:w3c-xmlserializer@5.0.0","sha256-JkLJIMcU00EBLyDYzoNqLywh7TC7ciwc2qE6ge5sqRk=",1699775966,["xml-name-validator"],{"desc":"A per-spec XML serializer implementation","license":"MIT","pkg":"w3c-xmlserializer"}]
+}

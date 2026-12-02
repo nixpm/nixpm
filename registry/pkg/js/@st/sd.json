@@ -1,0 +1,3 @@
+{
+  "@stackblitz/sdk": ["1.11.1","npm:@stackblitz/sdk@1.11.1","sha256-fWHPQj7e1QGM3aUd5YM75aFy3eXEQuN1kf1sV4N03EM=",1782977200,[],{"desc":"SDK for generating and embedding StackBlitz projects.","license":"MIT"}]
+}

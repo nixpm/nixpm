@@ -1,0 +1,6 @@
+{
+  "@scure/bip32": ["1.4.0","npm:@scure/bip32@1.4.0","sha256-KAgk4Jd6+vBNpgI6KCk337vt6dx5e5RoBNtxH8H/AGE=",1710945396,[["@noble/curves@1","@noble/curves"],["@noble/hashes@1","@noble/hashes"],"@scure/base"],{"desc":"Secure, audited & minimal implementation of BIP32 hierarchical deterministic (HD) wallets over secp256k1","license":"MIT"}],
+  "@scure/bip32@1": ["1.7.0","npm:@scure/bip32@1.7.0","sha256-p01EKes/Ido+/k47XdSlHfvjduCKV9RfJakn1BXotU4=",1745508801,[["@noble/curves@1","@noble/curves"],["@noble/hashes@1","@noble/hashes"],["@scure/base@1","@scure/base"]],{"desc":"Secure, audited & minimal implementation of BIP32 hierarchical deterministic (HD) wallets over secp256k1","license":"MIT","pkg":"@scure/bip32"}],
+  "@scure/bip39": ["1.3.0","npm:@scure/bip39@1.3.0","sha256-+EQ6921juzRUr7RgWgAEwHwbMuCgXKqRHjiVf151jPQ=",1711280256,[["@noble/hashes@1","@noble/hashes"],"@scure/base"],{"desc":"Secure, audited & minimal implementation of BIP39 mnemonic phrases","license":"MIT"}],
+  "@scure/bip39@1": ["1.6.0","npm:@scure/bip39@1.6.0","sha256-RtCAq+FsEwwIMTWUrrCBzsXeNjAmlHUDI4i6auddHGc=",1745508895,[["@noble/hashes@1","@noble/hashes"],["@scure/base@1","@scure/base"]],{"desc":"Secure, audited & minimal implementation of BIP39 mnemonic phrases","license":"MIT","pkg":"@scure/bip39"}]
+}

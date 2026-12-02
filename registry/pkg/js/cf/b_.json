@@ -1,0 +1,3 @@
+{
+  "cfb": ["1.2.2","npm:cfb@1.2.2","sha256-XRHYaS91yLxH0LxL7YDRG6s/5UgvPCQ30+RLELJHQ6I=",1649228373,["adler-32","crc-32"],{"desc":"Compound File Binary File Format extractor","license":"Apache-2.0"}]
+}

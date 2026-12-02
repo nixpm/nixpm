@@ -1,0 +1,4 @@
+{
+  "@jest/schemas": ["30.5.0","npm:@jest/schemas@30.5.0","sha256-wiLTon8DWGWz7cOMBzzeXcVL6ZWFhHMpDdszIMR7Xws=",1787905714,["@sinclair/typebox"],{"license":"MIT"}],
+  "@jest/schemas@29": ["29.6.3","npm:@jest/schemas@29.6.3","sha256-WGna6EP9rrVXR6MJy4ADX3d7WIg6876hA4POz6uK4kk=",1692621537,[["@sinclair/typebox@0.27","@sinclair/typebox"]],{"license":"MIT","pkg":"@jest/schemas"}]
+}

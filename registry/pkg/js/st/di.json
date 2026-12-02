@@ -1,3 +1,4 @@
 {
-  "stdin-discarder": ["0.3.2","npm:stdin-discarder@0.3.2","sha256-SiyH/lJnmG4k/LXVWf8jCCUf4IQMYx5jZ/3SsxpuV2c=",1776152135,[],{"desc":"Discard stdin input except for Ctrl+C","license":"MIT"}]
+  "stdin-discarder": ["0.3.2","npm:stdin-discarder@0.3.2","sha256-SiyH/lJnmG4k/LXVWf8jCCUf4IQMYx5jZ/3SsxpuV2c=",1776152135,[],{"desc":"Discard stdin input except for Ctrl+C","license":"MIT"}],
+  "stdin-discarder@0.2": ["0.2.2","npm:stdin-discarder@0.2.2","sha256-zANfcQx5KFnq7uPqP09AyqYc2jtLI8Jp+jJRvtKUp4s=",1704532897,[],{"desc":"Discard stdin input except for Ctrl+C","license":"MIT","pkg":"stdin-discarder"}]
 }

@@ -1,0 +1,4 @@
+{
+  "@eggjs/loader-fs": ["1.1.0","npm:@eggjs/loader-fs@1.1.0","sha256-rAlISlM6HtbG1qJACyVQ+UVjU/rmYBznM75+ZPg/4hk=",1791361140,[["@eggjs/utils@5","@eggjs/utils"],["globby@11","globby"],["multimatch@7","multimatch"],"utility"],{"desc":"Loader-facing filesystem abstraction for Egg","license":"MIT"}],
+  "@eggjs/logrotator": ["5.1.0","npm:@eggjs/logrotator@5.1.0","sha256-peSTRKTwDNUcQ/vTN6+I4vgz6UlHT7DwzqvT9FuOxp4=",1791361640,["moment","utility"],{"desc":"logrotator for egg","license":"MIT"}]
+}

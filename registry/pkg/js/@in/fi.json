@@ -1,0 +1,3 @@
+{
+  "@inquirer/figures": ["2.1.1","npm:@inquirer/figures@2.1.1","sha256-CxwDPcQgS+6zg1rGCzEHyIl619ewdY1nYrMCEmcoVOE=",1795305869,[],{"desc":"Vendored version of figures, for CJS compatibility","license":"MIT"}]
+}

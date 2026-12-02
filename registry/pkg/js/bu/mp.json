@@ -1,0 +1,4 @@
+{
+  "bump-regex": ["4.1.0","npm:bump-regex@4.1.0","sha256-LRRb0ccMwzR40UQoxTU94FpxzASWCrUizfQMpXbUFLk=",1593033529,[["semver@5","semver"]],{"desc":"bump RegEx with semver","license":"MIT"}],
+  "bumpp": ["12.3.0","npm:bumpp@12.3.0","sha256-QpN+Hdxi204ZN3Yg12jk9BOtEQFvO0AHP2M4EAMvLLU=",1788420070,["args-tokenizer","cac","jsonc-parser","package-manager-detector","tinyexec","tinyglobby","unconfig",["verkit@0.4","verkit"],"yaml"],{"bin":{"bumpp":"bin/bumpp.mjs"},"desc":"Bump version, commit changes, tag, and push to Git","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "canvg": ["4.0.3","npm:canvg@4.0.3","sha256-rMwToGph6FVYEICB3TPhsipsEw2o8gx9LYZTjkS8jXM=",1741820642,["@types/raf","raf","rgbcolor",["stackblur-canvas@2","stackblur-canvas"],["svg-pathdata@6","svg-pathdata"]],{"desc":"JavaScript SVG parser and renderer on Canvas.","license":"MIT"}]
+}

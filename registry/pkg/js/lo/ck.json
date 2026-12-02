@@ -1,0 +1,3 @@
+{
+  "lockfile": ["1.0.4","npm:lockfile@1.0.4","sha256-/+zcL6IN+IpeH5ZgcjhlBDIL7ByAAL1wPLvi45aCHHs=",1523925372,[["signal-exit@3","signal-exit"]],{"desc":"A very polite lock file utility, which endeavors to not litter, and to wait patiently for others.","license":"ISC"}]
+}

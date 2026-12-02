@@ -1,0 +1,4 @@
+{
+  "istextorbinary": ["3.3.0","npm:istextorbinary@3.3.0","sha256-CFd58+FdfOK7y1t2I36XDhos2LrwziplokSUa7dhz2U=",1575883983,[["binaryextensions@2","binaryextensions"],["textextensions@3","textextensions"]],{"desc":"Determine if a filename and/or buffer is text or binary. Smarter detection than the other solutions.","license":"MIT"}],
+  "istextorbinary@2": ["2.1.0","npm:istextorbinary@2.1.0","sha256-AjHjHtRcuIIX32PICbips0xA21BaJhR8hm1QLvsZYw4=",1462855300,[["binaryextensions@2","binaryextensions"],["editions@1","editions"],["textextensions@2","textextensions"]],{"desc":"Determines if a buffer is comprised of text or binary","license":"MIT","pkg":"istextorbinary"}]
+}

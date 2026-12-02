@@ -1,0 +1,4 @@
+{
+  "strnum": ["2.5.1","npm:strnum@2.5.1","sha256-l/6LuP+2OjeoH1dL2NvGB42zTymBaWGrChwDHJVrvZA=",1791632705,["anynum"],{"desc":"Parse String to Number based on configuration","license":"MIT"}],
+  "strnum@1": ["1.1.2","npm:strnum@1.1.2","sha256-CpRLI08j3G2sgBlfvTk9t6HfK/VVDweI/qYfgl0f02I=",1740611810,[],{"desc":"Parse String to Number based on configuration","license":"MIT","pkg":"strnum"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@better-auth/prisma-adapter": ["1.7.28","npm:@better-auth/prisma-adapter@1.7.28","sha256-EtSIefAkTOaaSfsag3BY1FIBnZj38/8NaEvD/4FPFxQ=",1795533162,[],{"desc":"Prisma adapter for Better Auth","license":"MIT"}]
+}

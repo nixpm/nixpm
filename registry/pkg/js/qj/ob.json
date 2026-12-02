@@ -1,0 +1,3 @@
+{
+  "qjobs": ["1.2.0","npm:qjobs@1.2.0","sha256-qWPtxHNi67nyYeH/4BLyvybQtcE590N9p2K4AJv6FHQ=",1519052746,[],{"desc":"qjobs is a simple and stupid queue job manager for nodejs","license":"MIT"}]
+}

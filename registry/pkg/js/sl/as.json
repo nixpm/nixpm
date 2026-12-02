@@ -1,0 +1,5 @@
+{
+  "slash": ["5.1.0","npm:slash@5.1.0","sha256-tLE7z/vNP+PTMRsTz5eNvH4B53UGlF97sEC2OB8tlpI=",1683652023,[],{"desc":"Convert Windows backslash paths to slash paths","license":"MIT"}],
+  "slash@3": ["3.0.0","npm:slash@3.0.0","sha256-tZzgTJwTD+eFikcawSO8plEa7YR2/RULHUs98d+5EC4=",1556425560,[],{"desc":"Convert Windows backslash paths to slash paths","license":"MIT","pkg":"slash"}],
+  "slash@4": ["4.0.0","npm:slash@4.0.0","sha256-RiU5GFsHMUTKUwsfH9DcPpqZwVPuSdJIQVEqyt2+CKY=",1618384066,[],{"desc":"Convert Windows backslash paths to slash paths","license":"MIT","pkg":"slash"}]
+}

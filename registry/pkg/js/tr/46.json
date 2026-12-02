@@ -1,0 +1,6 @@
+{
+  "tr46": ["7.0.0","npm:tr46@7.0.0","sha256-zkHsx92fsDpW17V8z+OTDYfs2iwT0GytDyla08f56nw=",1791102801,["punycode"],{"desc":"An implementation of the Unicode UTS #46: Unicode IDNA Compatibility Processing","license":"MIT"}],
+  "tr46@0.0": ["0.0.3","npm:tr46@0.0.3","sha256-qY+tBl/8yq2nhwcQ84qyeuzY37EXL2RYQ8W3nIqNIZA=",1453255734,[],{"desc":"An implementation of the Unicode TR46 spec","license":"MIT","pkg":"tr46"}],
+  "tr46@5": ["5.1.1","npm:tr46@5.1.1","sha256-7zU/Vk+OgzBcmDMxqPFyI9bvdTcswop4Zlgj8mtYV3c=",1744850858,["punycode"],{"desc":"An implementation of the Unicode UTS #46: Unicode IDNA Compatibility Processing","license":"MIT","pkg":"tr46"}],
+  "tr46@6": ["6.0.0","npm:tr46@6.0.0","sha256-F/JXbu7SRogTS5egsm7XIfH8iWMSJSR9Gp+gZW6f6l8=",1758156151,["punycode"],{"desc":"An implementation of the Unicode UTS #46: Unicode IDNA Compatibility Processing","license":"MIT","pkg":"tr46"}]
+}

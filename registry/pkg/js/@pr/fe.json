@@ -1,0 +1,3 @@
+{
+  "@protobufjs/fetch": ["1.1.1","npm:@protobufjs/fetch@1.1.1","sha256-bR1jqC2P+dnEPybaEVMp4uFn9kuhkf8VE+9A4ljl7M8=",1779021662,["@protobufjs/aspromise"],{"desc":"Fetches the contents of a file accross node and browsers.","license":"BSD-3-Clause"}]
+}

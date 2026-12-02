@@ -1,0 +1,4 @@
+{
+  "@npmcli/fs": ["6.0.0","npm:@npmcli/fs@6.0.0","sha256-2ge03WhiEa1ySMQ4Cn7iTtncUaXNqmlEIAaN8FcccbQ=",1778870660,["semver"],{"desc":"filesystem utilities for the npm cli","license":"ISC"}],
+  "@npmcli/fs@5": ["5.0.0","npm:@npmcli/fs@5.0.0","sha256-wNk50OmdFzYvoktWTUvHzK9sADcoJLEWer10g/N6zhI=",1761240210,["semver"],{"desc":"filesystem utilities for the npm cli","license":"ISC","pkg":"@npmcli/fs"}]
+}

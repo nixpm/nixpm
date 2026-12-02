@@ -1,0 +1,5 @@
+{
+  "joi": ["18.3.2","npm:joi@18.3.2","sha256-UMu8UACaR5E8W/I1EHD/qF3VV1NizZVcFO6bUlCQGgg=",1793804700,["@hapi/address","@hapi/formula","@hapi/hoek","@hapi/pinpoint","@hapi/tlds","@hapi/topo","@standard-schema/spec"],{"desc":"Object schema validation","license":"BSD-3-Clause"}],
+  "joi@14": ["14.3.1","npm:joi@14.3.1","sha256-wh5N37Q5suLYXMeVrh3d+f4i2jdHYLaJiOzIbr02oR0=",1545987541,[["hoek@6","hoek"],"isemail","topo"],{"desc":"Object schema validation","license":"BSD-3-Clause","pkg":"joi"}],
+  "joi@17": ["17.13.9","npm:joi@17.13.9","sha256-7geNzwKXQz0DGhKFwGybyiOpLquugYCP7RNOW2EhniU=",1793181866,[["@hapi/hoek@9","@hapi/hoek"],["@hapi/topo@5","@hapi/topo"],"@sideway/address","@sideway/formula","@sideway/pinpoint"],{"desc":"Object schema validation","license":"BSD-3-Clause","pkg":"joi"}]
+}

@@ -1,0 +1,4 @@
+{
+  "napi-build-utils": ["2.0.0","npm:napi-build-utils@2.0.0","sha256-sHU9i/vzhYr7K2mO/zvCvPeOVHw4cnWMY4uC/yhRmMY=",1737083221,[],{"desc":"A set of utilities to assist developers of tools that build N-API native add-ons","license":"MIT"}],
+  "napi-postinstall": ["0.3.8","npm:napi-postinstall@0.3.8","sha256-sOOiRSlnRiGu63kbksH5T1t83airKPEP8blxjnw43TE=",1793669161,[],{"bin":{"napi-patch":"lib/patch.js","napi-postinstall":"lib/cli.js"},"desc":"The `postinstall` script helper for handling native bindings in legacy `npm` versions","license":"MIT"}]
+}

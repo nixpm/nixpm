@@ -1,0 +1,3 @@
+{
+  "bs-logger": ["0.2.6","npm:bs-logger@0.2.6","sha256-DmoWQiB1hd3t2sg7SzT5fsGSAoO+eKQjD0tGQ930Lfc=",1541831407,["fast-json-stable-stringify"],{"desc":"Bare simple logger for NodeJS","license":"MIT"}]
+}

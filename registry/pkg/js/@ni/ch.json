@@ -1,0 +1,3 @@
+{
+  "@nightwatch/chai": ["5.0.3","npm:@nightwatch/chai@5.0.3","sha256-6ygh/VxKpb1QWE9btRdoVGMdf58zEo9Sgw6l/pPixyQ=",1704904755,[["assertion-error@1","assertion-error"],["check-error@1","check-error"],["deep-eql@4","deep-eql"],["loupe@2","loupe"],["pathval@1","pathval"],"type-detect"],{"desc":"A forked of Chai 5 which adds Promise support in order to work with Nightwatch commands.","license":"MIT"}]
+}

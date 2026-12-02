@@ -1,0 +1,3 @@
+{
+  "solc": ["0.8.39","npm:solc@0.8.39","sha256-dQZ0Ar7dYQZwAJR+OjlsO+t5zzSAquwZzgZCPSrxaWM=",1795092592,["command-exists",["commander@8","commander"],"follow-redirects","js-sha3","memorystream",["semver@5","semver"],["tmp@0.2","tmp"]],{"bin":{"solcjs":"solc.js"},"desc":"Solidity compiler","license":"MIT"}]
+}

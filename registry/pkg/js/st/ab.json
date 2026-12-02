@@ -1,0 +1,6 @@
+{
+  "stable": ["0.1.8","npm:stable@0.1.8","sha256-qcs9uSN9ld8Q9wx+SjDw8j3vAFKpzDzN4EDiOUlPA3M=",1524667299,[],{"desc":"A stable array sort for JavaScript","license":"MIT"}],
+  "stable-hash": ["0.0.6","npm:stable-hash@0.0.6","sha256-B1qQst55mmD4Bl0G/yv2xLJluhXzydlJF9+NvzrzR58=",1748869728,[],{"desc":"Stable JS value hash.","license":"MIT"}],
+  "stable-hash-x": ["0.2.0","npm:stable-hash-x@0.2.0","sha256-G3UdR3CZu8wNPyRcxa1Of1PQHAmuhwH9M1urr0ejlPY=",1750863800,[],{"desc":"Stable JS value hash.","license":"MIT"}],
+  "stable-hash@0.0": ["0.0.5","npm:stable-hash@0.0.5","sha256-ESAs6UH7VaWzK6b7P/2yGBRjF2rP5gmtIlV1RlTRBns=",1741852309,[],{"desc":"Stable JS value hash.","license":"MIT","pkg":"stable-hash"}]
+}

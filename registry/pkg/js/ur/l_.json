@@ -1,0 +1,15 @@
+{
+  "url": ["0.11.4","npm:url@0.11.4","sha256-IeP1y0YHSduuqiluAcY4w8OTdI87swtT5mSNPU0+kXk=",1722023661,[["punycode@1","punycode"],"qs"],{"desc":"The core `url` packaged standalone for use with Browserify.","license":"MIT"}],
+  "url-extras": ["0.1.0","npm:url-extras@0.1.0","sha256-BdVQjcqhunmzuUhmD0hvi5H6pMwcO0mXHpXuGZPz1Hc=",1762201327,[],{"desc":"Browser-compatible implementations of some of Node.js' URL utilities","license":"MIT"}],
+  "url-join": ["6.0.0","npm:url-join@6.0.0","sha256-gnIpgYXSKqzM6jGRJ3M5gohLe8KN3vTtwfhmz73FPxo=",1792854960,[],{"desc":"Join urls and normalize as in path.join.","license":"MIT"}],
+  "url-join@4": ["4.0.1","npm:url-join@4.0.1","sha256-m8os0Q9A8yZIcVRA5Zjx0t7htZxad+9rg419EKaZmHI=",1562337932,[],{"desc":"Join urls and normalize as in path.join.","license":"MIT","pkg":"url-join"}],
+  "url-join@5": ["5.2.0","npm:url-join@5.2.0","sha256-OEwwJrE6iJ7zECdLzFFa6na/ZS1/R1v+Q9mX8DAvPjI=",1792854846,[],{"desc":"Join urls and normalize as in path.join.","license":"MIT","pkg":"url-join"}],
+  "url-loader": ["4.1.1","npm:url-loader@4.1.1","sha256-uc5A8Ih2kuQj5zJXsrCd9YkaD3+UBZe8p/XN9ePAmyY=",1602252577,[["loader-utils@2","loader-utils"],["mime-types@2","mime-types"],["schema-utils@3","schema-utils"]],{"desc":"A loader for webpack which transforms files into base64 URIs","license":"MIT"}],
+  "url-parse": ["1.5.10","npm:url-parse@1.5.10","sha256-dPK6V1ZULfNhpdCQxgHGzTM0rHXz+wz2dkC59KVOESw=",1645544943,["querystringify","requires-port"],{"desc":"Small footprint URL parser that works seamlessly across Node.js and browser environments","license":"MIT"}],
+  "url-parse-lax": ["3.0.0","npm:url-parse-lax@3.0.0","sha256-h3tHkO0DebwsbghtFDLuwh2Q7nr0AN3dFRVlG9suTks=",1509741338,["prepend-http"],{"desc":"Lax url.parse() with support for protocol-less URLs & IPs","license":"MIT"}],
+  "url-parse-lax@1": ["1.0.0","npm:url-parse-lax@1.0.0","sha256-u/EejVh/u0XlvQwH8twGOJrgV0s4H3MMvF28jsJ9pCc=",1436786495,[["prepend-http@1","prepend-http"]],{"desc":"url.parse() with support for protocol-less URLs & IPs","license":"MIT","pkg":"url-parse-lax"}],
+  "url-template": ["3.1.1","npm:url-template@3.1.1","sha256-5rxhzp6yFjTfTLMalqUb1OW5YBnLgG7BbUU0fFOmyb4=",1702489086,[],{"desc":"A URI template implementation (RFC 6570 compliant)","license":"BSD-3-Clause"}],
+  "url-template@2": ["2.0.8","npm:url-template@2.0.8","sha256-lVcq3dTaCXBM9gkBit4/fUmgry8oTnhRi/rsjWPIoMk=",1467899499,[],{"license":"BSD","pkg":"url-template"}],
+  "url-to-options": ["1.0.1","npm:url-to-options@1.0.1","sha256-dp8MVPcH3Ak8XFkruc/IMoTW5wTP2pNC1ZLkKLJoH4o=",1496714214,[],{"desc":"Convert a WHATWG URL to an http(s).request options object.","license":"MIT"}],
+  "url@0.10": ["0.10.3","npm:url@0.10.3","sha256-DcaWJK6NkOZ0Dky9uqSBn7yPYEMuZs5yrzFexrSxsM4=",1425062241,[["punycode@1","punycode"],"querystring"],{"desc":"The core `url` packaged standalone for use with Browserify.","license":"MIT","pkg":"url"}]
+}

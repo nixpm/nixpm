@@ -1,0 +1,4 @@
+{
+  "pkginfo": ["0.4.1","npm:pkginfo@0.4.1","sha256-zHLRlpLXNTsxHC3zLDMbvVwqHqyPTVyoqyfsTvLz0Io=",1503460522,[],{"desc":"An easy way to expose properties on a module from a package.json","license":"MIT"}],
+  "pkginfo@0.3": ["0.3.1","npm:pkginfo@0.3.1","sha256-A3xVm4nNMgeAQrc6qHE+Ang+IK9CnyTUl1TL4RAsGQ8=",1445352868,[],{"desc":"An easy way to expose properties on a module from a package.json","license":"MIT","pkg":"pkginfo"}]
+}

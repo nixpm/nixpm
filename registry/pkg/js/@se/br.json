@@ -1,0 +1,5 @@
+{
+  "@sentry-internal/browser-utils": ["10.57.0","npm:@sentry-internal/browser-utils@10.57.0","sha256-aOg8KWAZLW8+6tnggOg7qn/Jcm5CxpX3U93X+M9cOtM=",1780998270,[["@sentry/core@10","@sentry/core"]],{"desc":"Browser Utilities for all Sentry JavaScript SDKs","license":"MIT"}],
+  "@sentry/browser": ["11.19.0","npm:@sentry/browser@11.19.0","sha256-WwuB79dGTNi3aL8arR23bAQS2Uik7NJaDCr6cR4Xqpg=",1795699944,["@sentry/browser-utils","@sentry/conventions","@sentry/core","@sentry/feedback","@sentry/replay","@sentry/replay-canvas"],{"desc":"Official Sentry SDK for browsers","license":"MIT"}],
+  "@sentry/browser-utils": ["11.19.0","npm:@sentry/browser-utils@11.19.0","sha256-u2SkYXgjQYyrflek8ttOhFXM72etZaW3jmXVgDAC218=",1795699818,["@sentry/conventions","@sentry/core","web-vitals"],{"desc":"Browser Utilities for all Sentry JavaScript SDKs","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "jws": ["4.0.1","npm:jws@4.0.1","sha256-v9ZYUI+Jp8uMytP7dOLN8Ic0hmG2TmK1HwA2G0Lm1uA=",1764838349,["jwa","safe-buffer"],{"desc":"Implementation of JSON Web Signatures","license":"MIT"}]
+}

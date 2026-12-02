@@ -1,0 +1,3 @@
+{
+  "@google/genai": ["3.6.1","npm:@google/genai@3.6.1","sha256-RIPyABrzI2QJY0Nwc0ZnCXtG1OqWxGD3UOTAzzFisO0=",1795040652,[["google-auth-library@10","google-auth-library"],["p-retry@4","p-retry"],["protobufjs@7","protobufjs"],"ws"],{"license":"Apache-2.0"}]
+}

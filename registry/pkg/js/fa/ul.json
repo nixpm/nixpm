@@ -1,0 +1,4 @@
+{
+  "fault": ["2.0.1","npm:fault@2.0.1","sha256-4wxcR3hPD5MlJlFPefQ0Pz315pCfIjivxqUApVAbUbI=",1636281635,["format"],{"desc":"Functional errors with formatted output","license":"MIT"}],
+  "fault@1": ["1.0.4","npm:fault@1.0.4","sha256-tHMPfuLOEuJSwy5e20Wd2yT0z1dXcirD59N0D+c6aKE=",1579862482,["format"],{"desc":"Functional errors with formatted output","license":"MIT","pkg":"fault"}]
+}

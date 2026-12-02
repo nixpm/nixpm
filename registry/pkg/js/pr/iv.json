@@ -1,0 +1,3 @@
+{
+  "private": ["0.1.8","npm:private@0.1.8","sha256-+ExrbBfn+cXvvWFW7/TcVi10p4uuq0oeI/k/1VMvKNU=",1507855680,[],{"desc":"Utility for associating truly private state with any JavaScript object","license":"MIT"}]
+}

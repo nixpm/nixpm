@@ -1,3 +1,5 @@
 {
-  "tailwind-merge": ["3.7.1","npm:tailwind-merge@3.7.1","sha256-8S5+Fqr0aK5Lc5ljailqU+ULcscWk8qXxk8+cciE7M8=",1795129725,[],{"desc":"Merge Tailwind CSS classes without style conflicts","license":"MIT"}]
+  "tailwind-merge": ["3.7.1","npm:tailwind-merge@3.7.1","sha256-8S5+Fqr0aK5Lc5ljailqU+ULcscWk8qXxk8+cciE7M8=",1795129725,[],{"desc":"Merge Tailwind CSS classes without style conflicts","license":"MIT"}],
+  "tailwindcss": ["4.3.5","npm:tailwindcss@4.3.5","sha256-5GA302rcbVzZoanP1WlBWQsiodMSdEc7FkRHyUmolVQ=",1793978162,[],{"desc":"A utility-first CSS framework for rapidly building custom user interfaces.","license":"MIT"}],
+  "tailwindcss-animate": ["1.0.7","npm:tailwindcss-animate@1.0.7","sha256-RMk2jnNM96bSqZqSa5Ux/U5C9r1F8zNntctdLnthbSY=",1693253966,[],{"desc":"A Tailwind CSS plugin for creating beautiful animations.","license":"MIT"}]
 }

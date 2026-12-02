@@ -1,0 +1,3 @@
+{
+  "in-publish": ["2.0.1","npm:in-publish@2.0.1","sha256-gGFtpaLNCfQtWwz3QfLkjHX4No5EtxmZvrbOagX4reU=",1584388205,[],{"bin":{"in-install":"in-install.js","in-publish":"in-publish.js","not-in-install":"not-in-install.js","not-in-publish":"not-in-publish.js"},"desc":"Detect if we were run as a result of `npm publish`","license":"ISC"}]
+}

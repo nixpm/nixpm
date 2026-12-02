@@ -1,0 +1,3 @@
+{
+  "@ember-data/model": ["5.9.1","npm:@ember-data/model@5.9.1","sha256-GbzF2qrE77drxBHXAB6su+LJ2kiofVyEiewz6hhSlAw=",1788592818,["@embroider/macros","@warp-drive/core","@warp-drive/legacy","@warp-drive/utilities","warp-drive"],{"desc":"(Legacy) Ember implementation of a resource presentation layer for use with @ember-data/store","license":"MIT"}]
+}

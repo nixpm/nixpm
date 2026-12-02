@@ -1,3 +1,4 @@
 {
-  "kleur": ["4.1.5","npm:kleur@4.1.5","sha256-GfBnO6v505JHnsIcZv5iA+DxVSVnUHYAk/fX/eKR6u8=",1656269412,[],{"desc":"The fastest Node.js library for formatting terminal text with ANSI colors~!","license":"MIT"}]
+  "kleur": ["4.1.5","npm:kleur@4.1.5","sha256-GfBnO6v505JHnsIcZv5iA+DxVSVnUHYAk/fX/eKR6u8=",1656269412,[],{"desc":"The fastest Node.js library for formatting terminal text with ANSI colors~!","license":"MIT"}],
+  "kleur@3": ["3.0.3","npm:kleur@3.0.3","sha256-331h8iP1Kf/G4bGdKQ1BteYEr9bGbLjpTi7bB0kG0ks=",1554674521,[],{"desc":"The fastest Node.js library for formatting terminal text with ANSI colors~!","license":"MIT","pkg":"kleur"}]
 }

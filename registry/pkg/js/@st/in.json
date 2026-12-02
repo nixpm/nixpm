@@ -1,0 +1,3 @@
+{
+  "@storybook/instrumenter": ["8.6.19","npm:@storybook/instrumenter@8.6.19","sha256-tOfabU67Xzc/WJX8cZ+i9WMs6eXorNvWI6N4D9YKvUk=",1791832026,["@storybook/global",["@vitest/utils@2","@vitest/utils"]],{"license":"MIT"}]
+}

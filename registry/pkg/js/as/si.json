@@ -1,0 +1,3 @@
+{
+  "assign-symbols": ["1.0.0","npm:assign-symbols@1.0.0","sha256-0HPW1l/lvJDzFILSnCHmqHN0rr0znGgX0nD4HXdy7KE=",1513723534,[],{"desc":"Assign the enumerable es6 Symbol properties from an object (or objects) to the first object passed on the arguments. Can be used as a supplement to other extend","license":"MIT"}]
+}

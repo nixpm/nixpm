@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/nested-clients": ["3.998.5","npm:@aws-sdk/nested-clients@3.998.5","sha256-oOq0mm2XrBBvmue8lDJRrE9pUUjx51CtEuKrc/F9HBs=",1795549453,["@aws-sdk/core","@aws-sdk/signature-v4-multi-region","@aws-sdk/types","@smithy/core","@smithy/fetch-http-handler","@smithy/node-http-handler","@smithy/types","tslib"],{"desc":"Nested clients for AWS SDK packages.","license":"Apache-2.0"}]
+}

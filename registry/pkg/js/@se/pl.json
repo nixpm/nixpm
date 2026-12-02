@@ -1,0 +1,3 @@
+{
+  "@selderee/plugin-htmlparser2": ["0.12.0","npm:@selderee/plugin-htmlparser2@0.12.0","sha256-UwEXzV1xkf/iS4PAqInWKa4ieczG3fcV0oxhuxT13EI=",1774023878,[["domelementtype@2","domelementtype"],["domhandler@5","domhandler"]],{"desc":"selderee plugin - selectors decision tree builder for htmlparser2 DOM.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "empower": ["1.3.1","npm:empower@1.3.1","sha256-c7LHD8TOYb/agpIcruYIIg6foxduYpScbUP9KKDwtoA=",1536397762,[["core-js@2","core-js"],"empower-core"],{"desc":"Power Assert feature enhancer for assert function/object","license":"MIT"}],
+  "empower-core": ["1.2.0","npm:empower-core@1.2.0","sha256-okE0RU8V9dZb3KNhmOKtyUmYRyueRRJ6Vp1eJm53vwo=",1528787588,["call-signature",["core-js@2","core-js"]],{"desc":"Power Assert feature enhancer for assert function/object","license":"MIT"}]
+}

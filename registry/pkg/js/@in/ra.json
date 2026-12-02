@@ -1,0 +1,3 @@
+{
+  "@inquirer/rawlist": ["5.4.1","npm:@inquirer/rawlist@5.4.1","sha256-7qvDSBr9L8qzqp3VOAEt7vw4Q9jyERv9T4tCxN/ILL4=",1795305842,["@inquirer/core","@inquirer/type"],{"desc":"Inquirer rawlist prompt","license":"MIT"}]
+}

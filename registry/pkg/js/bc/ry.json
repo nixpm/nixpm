@@ -1,3 +1,4 @@
 {
+  "bcrypt-pbkdf": ["1.0.2","npm:bcrypt-pbkdf@1.0.2","sha256-2iL91DfbvnCacv5Tpp32aUmAxCxvx30lZdnCX17mySw=",1530232439,[["tweetnacl@0.14","tweetnacl"]],{"desc":"Port of the OpenBSD bcrypt_pbkdf function to pure JS","license":"BSD-3-Clause"}],
   "bcryptjs": ["3.0.3","npm:bcryptjs@3.0.3","sha256-+QwZR/TJ+xW+sJpGBO/bg6KnK5eK6M9FHAmYOiTmzQs=",1762121383,[],{"bin":{"bcrypt":"bin/bcrypt"},"desc":"Optimized bcrypt in plain JavaScript with zero dependencies, with TypeScript support. Compatible to 'bcrypt'.","license":"BSD-3-Clause"}]
 }

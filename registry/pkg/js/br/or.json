@@ -1,0 +1,3 @@
+{
+  "brorand": ["1.1.0","npm:brorand@1.1.0","sha256-57rPXQslcpYCO1Qe6sfPi1r0rqdsiBupd5WB6iueeIQ=",1487799562,[],{"desc":"Random number generator for browsers and node.js","license":"MIT"}]
+}

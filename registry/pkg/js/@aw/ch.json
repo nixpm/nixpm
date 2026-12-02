@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/checksums": ["3.1002.7","npm:@aws-sdk/checksums@3.1002.7","sha256-IJcKhkah3MIReW+tdAvpeCf/XqzcGWzvBFL38NdVuIg=",1795549453,["@aws-sdk/core","@aws-sdk/types","@smithy/core","@smithy/types","tslib"],{"desc":"Checksum algorithms and flexible checksums middleware for the AWS SDK","license":"Apache-2.0"}]
+}

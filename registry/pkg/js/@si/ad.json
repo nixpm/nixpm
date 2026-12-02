@@ -1,0 +1,3 @@
+{
+  "@sideway/address": ["4.1.5","npm:@sideway/address@4.1.5","sha256-McgXQQIQ3IV43p9bYoPkHxS546IhUiWUpxKJDdZeYHE=",1706531952,[["@hapi/hoek@9","@hapi/hoek"]],{"desc":"Email address and domain validation","license":"BSD-3-Clause"}]
+}

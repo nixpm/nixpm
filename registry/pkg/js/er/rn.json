@@ -1,0 +1,3 @@
+{
+  "errno": ["0.1.8","npm:errno@0.1.8","sha256-P15vQe64tAzfEFiu7yGLVIJHZID/JdSx+zYGvwyw0m4=",1608122763,["prr"],{"bin":{"errno":"cli.js"},"desc":"libuv errno details exposed","license":"MIT"}]
+}

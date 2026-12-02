@@ -1,0 +1,4 @@
+{
+  "@opentelemetry/propagator-b3": ["3.1.1","npm:@opentelemetry/propagator-b3@3.1.1","sha256-qMmw3Kyto5z+rjCoeNRk6hQ4fDobI7g4tZx72Aoyl+w=",1794243520,["@opentelemetry/core"],{"desc":"OpenTelemetry B3 propagator provides context propagation for systems that are using the B3 header format","license":"Apache-2.0"}],
+  "@opentelemetry/propagator-jaeger": ["2.12.1","npm:@opentelemetry/propagator-jaeger@2.12.1","sha256-mNxNfRV4Ruh7Z3EiIRG3zcDRo4H8SNOC+bzP9w2kFp0=",1794244083,[["@opentelemetry/core@2","@opentelemetry/core"]],{"desc":"OpenTelemetry Jaeger propagator provides HTTP header propagation for systems that are using Jaeger HTTP header format.","license":"Apache-2.0"}]
+}

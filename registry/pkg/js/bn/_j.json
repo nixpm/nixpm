@@ -1,0 +1,4 @@
+{
+  "bn.js": ["5.2.5","npm:bn.js@5.2.5","sha256-Wdo9NalbxGL0gPTOL74HGf40jm2eukgqB9Ydkmn2UDo=",1783571721,[],{"desc":"Big number implementation in pure javascript","license":"MIT"}],
+  "bn.js@4": ["4.12.5","npm:bn.js@4.12.5","sha256-LsLYSR78L1FFNJd1R5aaqxv/HrKSE+LRM1tTJcK1fpE=",1783571676,[],{"desc":"Big number implementation in pure javascript","license":"MIT","pkg":"bn.js"}]
+}

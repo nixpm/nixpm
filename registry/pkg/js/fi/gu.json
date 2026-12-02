@@ -1,3 +1,6 @@
 {
-  "figures": ["6.1.0","npm:figures@6.1.0","sha256-UBZnz9VgLVWTapkhscBibvgwoTkI+AHe3iqUHIsZpf8=",1709579764,["is-unicode-supported"],{"desc":"Unicode symbols with fallbacks for older terminals","license":"MIT"}]
+  "figures": ["6.1.0","npm:figures@6.1.0","sha256-UBZnz9VgLVWTapkhscBibvgwoTkI+AHe3iqUHIsZpf8=",1709579764,["is-unicode-supported"],{"desc":"Unicode symbols with fallbacks for older terminals","license":"MIT"}],
+  "figures@1": ["1.7.0","npm:figures@1.7.0","sha256-YdN8opzrNtQXhHaf+6MRNdflNf57Ostbb3JN/i8PFVw=",1463504380,[["escape-string-regexp@1","escape-string-regexp"],"object-assign"],{"desc":"Unicode symbols with Windows CMD fallbacks","license":"MIT","pkg":"figures"}],
+  "figures@2": ["2.0.0","npm:figures@2.0.0","sha256-f4rXZORdXGt73jUk62JH29bTGBB7ARx8YeksfJGbTqg=",1476763140,[["escape-string-regexp@1","escape-string-regexp"]],{"desc":"Unicode symbols with Windows CMD fallbacks","license":"MIT","pkg":"figures"}],
+  "figures@3": ["3.2.0","npm:figures@3.2.0","sha256-mkuUo5brahda8bAdS+Wk+hYhh6Ba1grkKoHuOLF6IWE=",1581864952,[["escape-string-regexp@1","escape-string-regexp"]],{"desc":"Unicode symbols with Windows CMD fallbacks","license":"MIT","pkg":"figures"}]
 }

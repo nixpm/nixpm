@@ -1,0 +1,3 @@
+{
+  "@discordjs/util": ["1.2.0","npm:@discordjs/util@1.2.0","sha256-1RMXqx/k9/54MSW2ZP5jpNve4sALK+3DiBHqIyXQsG4=",1763447564,["discord-api-types"],{"desc":"Utilities shared across Discord.js packages","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "isbot": ["5.2.4","npm:isbot@5.2.4","sha256-iFuOH9O8OxbQzVeadZLosgdfFXk97A+ZnPT77EFJRSw=",1795528855,[],{"desc":"🤖/👨‍🦰 Recognise bots/crawlers/spiders using the user agent string.","license":"Unlicense"}]
+}

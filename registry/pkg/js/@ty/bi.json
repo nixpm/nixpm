@@ -1,0 +1,3 @@
+{
+  "@types/big.js": ["7.0.0","npm:@types/big.js@7.0.0","sha256-+aap3t7npGQgTKdlm4jU77vfROFACDlxMKJAeKYzNL8=",1779405809,[],{"desc":"TypeScript definitions for big.js","license":"MIT"}]
+}

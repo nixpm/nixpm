@@ -1,0 +1,3 @@
+{
+  "@alifd/validate": ["2.0.3","npm:@alifd/validate@2.0.3","sha256-ZwQKjDpApI9CTyFRoqTRIlIiljZXml9uOBFGCeeiOTM=",1708517447,["tslib"],{"desc":"Validation to be used with @alifd/field","license":"MIT"}]
+}

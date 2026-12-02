@@ -1,0 +1,3 @@
+{
+  "@types/gulp": ["4.0.18","npm:@types/gulp@4.0.18","sha256-j1b1W5FMIm0LobK4t+Spn6M6RoAP/XYFylexv1byw18=",1761280573,["@types/node","@types/undertaker","@types/vinyl-fs",["chokidar@3","chokidar"]],{"desc":"TypeScript definitions for gulp","license":"MIT"}]
+}

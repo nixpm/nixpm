@@ -1,0 +1,4 @@
+{
+  "@better-auth/utils": ["0.5.1","npm:@better-auth/utils@0.5.1","sha256-tLf1VyM/vghTu/VV82F/Drw7vi3IBL0b3dgmyzcq/mI=",1792857119,["@noble/hashes"],{"desc":"A collection of utilities for better-auth","license":"MIT"}],
+  "@better-auth/utils@0.4": ["0.4.3","npm:@better-auth/utils@0.4.3","sha256-nlYARjuKJeEzXxBKjJiI3pYFU8rT70STkhkD4/pHZ6Q=",1784959808,["@noble/hashes"],{"desc":"A collection of utilities for better-auth","license":"MIT","pkg":"@better-auth/utils"}]
+}

@@ -1,0 +1,3 @@
+{
+  "maxmin": ["3.0.0","npm:maxmin@3.0.0","sha256-nm5n87fy8tT8MVw1DQniYTB10aoKCW+ZwW91d+HeGUU=",1593797104,[["chalk@4","chalk"],["figures@3","figures"],["gzip-size@5","gzip-size"],["pretty-bytes@5","pretty-bytes"]],{"desc":"Get a pretty output of the original, minified, gzipped size of a string or buffer: 130 B → 91 B → 53 B (gzip)","license":"MIT"}]
+}

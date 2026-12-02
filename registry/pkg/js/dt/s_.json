@@ -1,0 +1,3 @@
+{
+  "dts-critic": ["3.3.11","npm:dts-critic@3.3.11","sha256-oI9+mIA6iYCxToCEimeF5ISiY+TPY/coMwAwUf7KmtI=",1637263355,["@definitelytyped/header-parser","command-exists",["rimraf@3","rimraf"],["semver@6","semver"],"tmp",["yargs@15","yargs"]],{"desc":"Checks a new .d.ts against the Javascript source and tells you what problems it has","license":"MIT"}]
+}

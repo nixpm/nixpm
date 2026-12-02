@@ -1,0 +1,5 @@
+{
+  "@aws-crypto/sha1-browser": ["5.2.0","npm:@aws-crypto/sha1-browser@5.2.0","sha256-O4z7sUe8pjiTOncfgPDuZZRtxzuUZ9JTCZvUTUyX5Ds=",1697485487,["@aws-crypto/supports-web-crypto","@aws-crypto/util","@aws-sdk/types","@aws-sdk/util-locate-window",["@smithy/util-utf8@2","@smithy/util-utf8"],"tslib"],{"license":"Apache-2.0"}],
+  "@aws-crypto/sha256-browser": ["5.2.0","npm:@aws-crypto/sha256-browser@5.2.0","sha256-9ztw7uE4eEmrgKA36QYMT+Egr0U39u03lxAEHa4eMgU=",1697485489,["@aws-crypto/sha256-js","@aws-crypto/supports-web-crypto","@aws-crypto/util","@aws-sdk/types","@aws-sdk/util-locate-window",["@smithy/util-utf8@2","@smithy/util-utf8"],"tslib"],{"license":"Apache-2.0"}],
+  "@aws-crypto/sha256-js": ["5.2.0","npm:@aws-crypto/sha256-js@5.2.0","sha256-jF7JEzK+zOvFSwKjXus+BM+T+8sFazh2p+GTR3TtLhU=",1697485486,["@aws-crypto/util","@aws-sdk/types","tslib"],{"license":"Apache-2.0"}]
+}

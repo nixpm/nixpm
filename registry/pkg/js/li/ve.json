@@ -1,0 +1,5 @@
+{
+  "livereload": ["0.9.3","npm:livereload@0.9.3","sha256-6LWJWgHlrWf5IdqeSXj9spJYaa6QxTHAHDrC101oi6Q=",1616102587,[["chokidar@3","chokidar"],["livereload-js@3","livereload-js"],"opts",["ws@7","ws"]],{"bin":{"livereload":"bin/livereload.js"},"desc":"LiveReload server","license":"MIT"}],
+  "livereload-js": ["2.4.0","npm:livereload-js@2.4.0","sha256-CLBaOJlyeH2Ln7mLr2DHvmUWzcaSthq8oZ0SP2TJAiI=",1541181268,[],{"desc":"LiveReload JS client - auto reload browser on changes","license":"MIT"}],
+  "livereload-js@3": ["3.4.1","npm:livereload-js@3.4.1","sha256-eeRD4rSm8rtO352NBYoAyTyKgJjO1qBD7JUG7udpKgA=",1658388281,[],{"desc":"LiveReload JS client - auto reload browser on changes","license":"MIT","pkg":"livereload-js"}]
+}

@@ -1,0 +1,3 @@
+{
+  "enquirer": ["2.4.1","npm:enquirer@2.4.1","sha256-beTKB8/v2jOhvO+Xb7kza+F4j6axlBrl8cr2Kl5edmU=",1690547190,[["ansi-colors@4","ansi-colors"],["strip-ansi@6","strip-ansi"]],{"desc":"Stylish, intuitive and user-friendly prompt system. Fast and lightweight enough for small projects, powerful and extensible enough for the most advanced use cas","license":"MIT"}]
+}

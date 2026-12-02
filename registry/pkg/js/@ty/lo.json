@@ -1,0 +1,5 @@
+{
+  "@types/lodash": ["4.17.27","npm:@types/lodash@4.17.27","sha256-wIHxudiJYxw77lCk+mUL1Ml8wplmZcYs3nnLS19ZSgw=",1792597278,[],{"desc":"TypeScript definitions for lodash","license":"MIT"}],
+  "@types/lodash-es": ["4.17.12","npm:@types/lodash-es@4.17.12","sha256-NGHlFkE1UlGtxN5zvaz2PK4osfb9aMggxvF46yiLPwU=",1700582858,["@types/lodash"],{"desc":"TypeScript definitions for lodash-es","license":"MIT"}],
+  "@types/long": ["5.0.0","npm:@types/long@5.0.0","sha256-MZ4pT8mFuxoP2LR1xJRHrfp2GbmkS031S8P/lAIDYpI=",1660165357,["long"],{"desc":"Stub TypeScript definitions entry for long, which provides its own types definitions","license":"MIT"}]
+}

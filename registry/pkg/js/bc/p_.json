@@ -1,0 +1,4 @@
+{
+  "bcp-47": ["2.1.2","npm:bcp-47@2.1.2","sha256-Jg4ELDexbZFegDAR7aO/ORtCWCnq5NN80GPJNsdALu0=",1792590862,["is-alphabetical","is-alphanumerical","is-decimal"],{"desc":"Parse and stringify BCP 47 language tags","license":"MIT"}],
+  "bcp-47-match": ["2.0.3","npm:bcp-47-match@2.0.3","sha256-4RLkZd9AicytuRoZVhOT9BR+oL3bkYXPlVDiY0PfTuQ=",1668512683,[],{"desc":"Match BCP 47 language tags with language ranges per RFC 4647","license":"MIT"}]
+}

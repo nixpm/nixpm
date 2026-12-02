@@ -1,0 +1,3 @@
+{
+  "recursive-readdir": ["2.2.3","npm:recursive-readdir@2.2.3","sha256-WlfZhNwY2fzGThzaOxvD30HPFAr1iR56CNGvFhgzSrw=",1666716874,[["minimatch@3","minimatch"]],{"desc":"Get an array of all files in a directory and subdirectories.","license":"MIT"}]
+}

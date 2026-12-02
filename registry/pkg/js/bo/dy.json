@@ -1,3 +1,5 @@
 {
-  "body-parser": ["2.4.0","npm:body-parser@2.4.0","sha256-zCDlJ0o4WciEF7Kttqlfi0uPwgqxVewY26oF4m7i3Kw=",1792669178,["bytes","content-type","debug","http-errors","iconv-lite","on-finished","qs",["raw-body@3","raw-body"],["type-is@2","type-is"]],{"desc":"Node.js body parsing middleware","license":"MIT"}]
+  "body": ["5.1.0","npm:body@5.1.0","sha256-sU6vEB7ktzjoJqbDDOZh6PxeGB4ybKoXffMahxTLUAg=",1434774690,["continuable-cache","error",["raw-body@1","raw-body"],"safe-json-parse"],{"desc":"Body parsing"}],
+  "body-parser": ["2.4.0","npm:body-parser@2.4.0","sha256-zCDlJ0o4WciEF7Kttqlfi0uPwgqxVewY26oF4m7i3Kw=",1792669178,["bytes","content-type","debug","http-errors","iconv-lite","on-finished","qs",["raw-body@3","raw-body"],["type-is@2","type-is"]],{"desc":"Node.js body parsing middleware","license":"MIT"}],
+  "body-parser@1": ["1.20.9","npm:body-parser@1.20.9","sha256-goRGUUyDjr4OElhVKmgSinDZp4ZJq26BplO3piW6qU4=",1792669107,["bytes",["content-type@1","content-type"],["debug@2","debug"],"depd","destroy","http-errors",["iconv-lite@0.4","iconv-lite"],"on-finished",["qs@6","qs"],["raw-body@2","raw-body"],["type-is@1","type-is"],"unpipe"],{"desc":"Node.js body parsing middleware","license":"MIT","pkg":"body-parser"}]
 }

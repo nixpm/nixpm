@@ -1,0 +1,7 @@
+{
+  "use": ["3.1.1","npm:use@3.1.1","sha256-N59fQbEuS6wC+5mbTJPouDhn1vScChHR/xsFHOcNDyo=",1531415621,[],{"desc":"Easily add plugin support to your node.js application.","license":"MIT"}],
+  "use-callback-ref": ["1.3.3","npm:use-callback-ref@1.3.3","sha256-kfzKTSrLUAvbDLKZsVjxutvXeowcUx1qCmHVuhoQReo=",1734433678,["tslib"],{"desc":"The same useRef, but with callback","license":"MIT"}],
+  "use-isomorphic-layout-effect": ["1.2.1","npm:use-isomorphic-layout-effect@1.2.1","sha256-C/wbdM+S5zfdaoBPQbb68B64ykSx/BjZuQ0PNpVsMS4=",1747432694,[],{"desc":"A React helper hook for scheduling a layout effect with a fallback to a regular effect for environments where layout effects should not be used (such as server-","license":"MIT"}],
+  "use-sidecar": ["1.1.3","npm:use-sidecar@1.1.3","sha256-UGY8p7/GZ5f7NPS4LwgfhC1XISN02i+gQkYoKoifjHQ=",1734227359,["detect-node-es","tslib"],{"desc":"Sidecar code splitting utils","license":"MIT"}],
+  "use-sync-external-store": ["1.7.0","npm:use-sync-external-store@1.7.0","sha256-MCax7gHbY4Fcgx+LucZicM5ovmcMFkAJwdX7RBArspk=",1788974347,[],{"desc":"Backwards compatible shim for React's useSyncExternalStore. Works with any React that supports hooks.","license":"MIT"}]
+}

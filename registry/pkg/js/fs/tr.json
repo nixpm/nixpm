@@ -1,0 +1,3 @@
+{
+  "fstream": ["1.0.12","npm:fstream@1.0.12","sha256-mdvcD768i4+MZafHxoTTvScfW6JriMVyn/NTDQS0zeg=",1557880698,["graceful-fs","inherits",["mkdirp@0.5","mkdirp"],["rimraf@2","rimraf"]],{"desc":"Advanced file system stream things","license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "cwebp-bin": ["7.0.1","npm:cwebp-bin@7.0.1","sha256-x7dThbpPClOrcs0q4ctfTFUNv8UojLl39GTIysWoK/8=",1636523124,["bin-build","bin-wrapper"],{"bin":{"cwebp":"cli.js"},"desc":"cwebp wrapper that makes it seamlessly available as a local dependency","license":"MIT"}]
+}

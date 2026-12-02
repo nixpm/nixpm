@@ -1,0 +1,10 @@
+{
+  "oxc-parser": ["0.160.0","npm:oxc-parser@0.160.0","sha256-8zSzNPIb6imqYaBaAERwJzle65HmwOM6a63HTsl+2Pc=",1795441196,["@oxc-project/types"],{"desc":"Oxc Parser Node API","license":"MIT"}],
+  "oxc-parser@0.130": ["0.130.0","npm:oxc-parser@0.130.0","sha256-o2Q9TlHkQiQQ+THvg60MHtbtQzy3hJ5XITczT6CWjO8=",1778514600,[["@oxc-project/types@0.130","@oxc-project/types"]],{"desc":"Oxc Parser Node API","license":"MIT","pkg":"oxc-parser"}],
+  "oxc-parser@0.152": ["0.152.0","npm:oxc-parser@0.152.0","sha256-gI1rD2nlh1jG3WHgJurZeVbASSIowkpJaejiuWp6h9M=",1790669092,[["@oxc-project/types@0.152","@oxc-project/types"]],{"desc":"Oxc Parser Node API","license":"MIT","pkg":"oxc-parser"}],
+  "oxc-parser@0.156": ["0.156.0","npm:oxc-parser@0.156.0","sha256-nGOR/mfqOPgEjTVhIw7uX2P1JBGL9nHV6ZMf/OUDPX4=",1793072320,[["@oxc-project/types@0.156","@oxc-project/types"]],{"desc":"Oxc Parser Node API","license":"MIT","pkg":"oxc-parser"}],
+  "oxc-parser@0.158": ["0.158.0","npm:oxc-parser@0.158.0","sha256-IvJazamRHqmmup8QyIHOk4ed0hkKaH5dxwipjp0iSr4=",1794223882,[["@oxc-project/types@0.158","@oxc-project/types"]],{"desc":"Oxc Parser Node API","license":"MIT","pkg":"oxc-parser"}],
+  "oxc-resolver": ["11.24.2","npm:oxc-resolver@11.24.2","sha256-GIHUpj1SVcccGZTLc95JT1tN1fJiPIxLeOnLwoHq2s8=",1783873852,[],{"desc":"Oxc Resolver Node API","license":"MIT"}],
+  "oxc-resolver@5": ["5.3.0","npm:oxc-resolver@5.3.0","sha256-PagACLKLtc1X1i/UuIEmvSJn8avBW7IZpqCVprxhTL4=",1745036433,[],{"desc":"Oxc Resolver Node API","license":"MIT","pkg":"oxc-resolver"}],
+  "oxc-walker": ["1.1.1","npm:oxc-walker@1.1.1","sha256-Vxd/6+wWZjcgzbGqqJ1KmurAiVq3eJDWiJvyEN2Knls=",1785501338,[],{"license":"MIT"}]
+}

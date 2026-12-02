@@ -1,0 +1,3 @@
+{
+  "catharsis": ["0.9.0","npm:catharsis@0.9.0","sha256-qWVHRZwAgs72jHHeHpwWA2wFdJ9SY6nnt2Wy6I3KQWs=",1592153763,["lodash"],{"desc":"A JavaScript parser for Google Closure Compiler and JSDoc type expressions.","license":"MIT"}]
+}

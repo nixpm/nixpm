@@ -1,0 +1,3 @@
+{
+  "@yarnpkg/lockfile": ["1.1.0","npm:@yarnpkg/lockfile@1.1.0","sha256-JM6rzHvlqJoP+LA3jplrQNNxzILZm/ToygDRYarJYsw=",1536586678,[],{"desc":"The parser/stringifier for Yarn lockfiles.","license":"BSD-2-Clause"}]
+}

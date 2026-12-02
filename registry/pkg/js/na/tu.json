@@ -1,3 +1,6 @@
 {
-  "natural-compare": ["1.4.0","npm:natural-compare@1.4.0","sha256-wx+m763bR0Auq7WpVJREb2xXTIHcZMYL9T/G+Y0FQlY=",1469220492]
+  "natural-compare": ["1.4.0","npm:natural-compare@1.4.0","sha256-wx+m763bR0Auq7WpVJREb2xXTIHcZMYL9T/G+Y0FQlY=",1469220492],
+  "natural-compare@1": ["1.2.2","npm:natural-compare@1.2.2","sha256-ZhXQT/DmBoGh62xZwHTGtFLXgBbJvL54aCcP6AocSNo=",1416272667,[],{"desc":"Compare strings containing a mix of letters and numbers in the way a human being would in sort order.","license":"MIT","pkg":"natural-compare"}],
+  "natural-orderby": ["2.0.3","npm:natural-orderby@2.0.3","sha256-pq5I9br5739neyHTcF8fcjAbFyRdfoh2CFT+1HZo2f4=",1554842232,[],{"desc":"Lightweight and performant natural sorting of arrays and collections by differentiating between unicode characters, numbers, dates, etc.","license":"MIT"}],
+  "natural-orderby@5": ["5.0.0","npm:natural-orderby@5.0.0","sha256-JA1Fv0+DLn4ckeHTKx3qu4sx1u1M6WZyYWn3Uzfj1I0=",1731933405,[],{"desc":"Lightweight and performant natural sorting of arrays and collections by differentiating between unicode characters, numbers, dates, etc.","license":"MIT","pkg":"natural-orderby"}]
 }

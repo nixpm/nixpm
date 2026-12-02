@@ -1,0 +1,8 @@
+{
+  "foreach": ["2.0.6","npm:foreach@2.0.6","sha256-y2q7nLp+j6lMkrLU7PBseRj+lzRkgXOzJdfb+Iv0Kpk=",1652275679,[],{"desc":"foreach component + npm package","license":"MIT"}],
+  "foreground-child": ["4.0.3","npm:foreground-child@4.0.3","sha256-nQ999qJ1Yol8v8fU75MH51amiZxLZkm5YKSltrlHVs8=",1770400871,["signal-exit"],{"desc":"Run a child as if it's the foreground process. Give it stdio. Exit when it exits.","license":"BlueOak-1.0.0"}],
+  "foreground-child@1": ["1.5.6","npm:foreground-child@1.5.6","sha256-9YHCsu4ZWhdWcgJB/aUxvtXZ7aon3Q0UU7PfLXgtvGo=",1481871969,[["cross-spawn@4","cross-spawn"],["signal-exit@3","signal-exit"]],{"desc":"Run a child as if it's the foreground process. Give it stdio. Exit when it exits.","license":"ISC","pkg":"foreground-child"}],
+  "foreground-child@2": ["2.0.0","npm:foreground-child@2.0.0","sha256-wLB+5/bDaisgvvVmxbwlIy0Lg7udMMLQRaTmfw14aDQ=",1567786389,["cross-spawn",["signal-exit@3","signal-exit"]],{"desc":"Run a child as if it's the foreground process. Give it stdio. Exit when it exits.","license":"ISC","pkg":"foreground-child"}],
+  "foreground-child@3": ["3.3.1","npm:foreground-child@3.3.1","sha256-80WCCxG13wIZcUStVN/1IleebXvRNcMnJzi494zqzm4=",1740415672,["cross-spawn","signal-exit"],{"desc":"Run a child as if it's the foreground process. Give it stdio. Exit when it exits.","license":"ISC","pkg":"foreground-child"}],
+  "forever-agent": ["0.6.1","npm:forever-agent@0.6.1","sha256-40O7yb39mqzcsHaLjpGI08sLSut7RJnJejFJBYpkL6Y=",1428426229,[],{"desc":"HTTP Agent that keeps socket connections alive between keep-alive requests. Formerly part of mikeal/request, now a standalone module.","license":"Apache-2.0"}]
+}

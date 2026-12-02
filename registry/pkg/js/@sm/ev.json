@@ -1,0 +1,7 @@
+{
+  "@smithy/eventstream-codec": ["4.5.2","npm:@smithy/eventstream-codec@4.5.2","sha256-KuJEOM/Uajzrzz+Q9RgUv5f9yIhKxW8lWrmfvk9zIXs=",1786814697,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/eventstream-serde-browser": ["4.5.2","npm:@smithy/eventstream-serde-browser@4.5.2","sha256-smNYuZR7yJ13lFIs+MuDoTB6Fxmc23XLcF410d4enFc=",1786814698,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/eventstream-serde-config-resolver": ["4.6.2","npm:@smithy/eventstream-serde-config-resolver@4.6.2","sha256-KsbFucaCeKtYD6G8cYGhbi7zhLC797WlZhcUqmuCPBo=",1786814699,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/eventstream-serde-node": ["4.5.2","npm:@smithy/eventstream-serde-node@4.5.2","sha256-15MiSBrIONlcW0xSGdW47uik48hDWA2N9m/PvmAU9TM=",1786814696,["@smithy/core","tslib"],{"license":"Apache-2.0"}],
+  "@smithy/eventstream-serde-universal": ["4.5.2","npm:@smithy/eventstream-serde-universal@4.5.2","sha256-td3eda7e2b7TXU3slv+T2BdX3C4s+5vXAe4w70YUJh4=",1786814696,["@smithy/core","tslib"],{"license":"Apache-2.0"}]
+}

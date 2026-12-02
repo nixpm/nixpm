@@ -1,0 +1,3 @@
+{
+  "mz": ["2.7.0","npm:mz@2.7.0","sha256-xtRKoVYhGvpEIPwaiiD2Dtiz0JYmS+Q4GRsl0cUOB0I=",1505325456,["any-promise","object-assign","thenify-all"],{"desc":"modernize node.js to current ECMAScript standards","license":"MIT"}]
+}

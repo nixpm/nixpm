@@ -1,0 +1,3 @@
+{
+  "anchor-markdown-header": ["0.8.4","npm:anchor-markdown-header@0.8.4","sha256-p3xjWVLpyR5o/vCi7rH0wZlm4w+ToVz6mXp3284B2WE=",1777167893,["emoji-regex","remove-markdown"],{"desc":"Generates an anchor for a markdown header.","license":"MIT"}]
+}

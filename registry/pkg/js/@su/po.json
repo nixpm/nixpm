@@ -1,0 +1,3 @@
+{
+  "@supabase/postgrest-js": ["2.119.2","npm:@supabase/postgrest-js@2.119.2","sha256-MKjlxCILZUsY7JQXA1bCUTVsOkVwOCH9cjCDaUFh21g=",1795084961,[["tslib@2","tslib"]],{"desc":"Isomorphic PostgREST client","license":"MIT"}]
+}

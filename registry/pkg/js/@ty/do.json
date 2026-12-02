@@ -1,0 +1,4 @@
+{
+  "@types/doctrine": ["0.0.9","npm:@types/doctrine@0.0.9","sha256-ZBmeoHswPtLt2IsCVHXfgSC/s5UjCfZRkRfdXLOvrLA=",1699321914,[],{"desc":"TypeScript definitions for doctrine","license":"MIT"}],
+  "@types/dotenv": ["8.2.3","npm:@types/dotenv@8.2.3","sha256-XDHCSoyJI1RVUSzVN6veLzu7H60HKqvrOc3nQ+wggDA=",1729648250,["dotenv"],{"desc":"Stub TypeScript definitions entry for dotenv, which provides its own types definitions","license":"MIT"}]
+}

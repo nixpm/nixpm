@@ -1,0 +1,4 @@
+{
+  "sinon": ["22.1.0","npm:sinon@22.1.0","sha256-/6BxjrRuL1GcZ0eqR/SSPF6b7m7pCGkK9LFD0fznhIc=",1784570368,["@sinonjs/commons","@sinonjs/fake-timers","@sinonjs/samsam","diff"],{"desc":"JavaScript test spies, stubs and mocks.","license":"BSD-3-Clause"}],
+  "sinon-chai": ["4.0.1","npm:sinon-chai@4.0.1","sha256-k2FUXobMqbdwV3lXS6tgDusjkSb5MuTjT2saNwyPLv8=",1755860539,[],{"desc":"Extends Chai with assertions for the Sinon.JS mocking framework.","license":"(BSD-2-Clause OR WTFPL)"}]
+}

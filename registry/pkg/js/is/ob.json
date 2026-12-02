@@ -1,0 +1,5 @@
+{
+  "isobject": ["3.0.1","npm:isobject@3.0.1","sha256-9BvmvB6upW/lzT2RVapZS1bMdEKFO4stN29WY0wIX2g=",1498846770,[],{"desc":"Returns true if the value is an object and not an array or null.","license":"MIT"}],
+  "isobject@2": ["2.1.0","npm:isobject@2.1.0","sha256-FcJ6shT4owGFSFlyhBUtxcLgbvlaovz2JSWSLf0+vG8=",1461618427,[["isarray@1","isarray"]],{"desc":"Returns true if the value is an object and not an array or null.","license":"MIT","pkg":"isobject"}],
+  "isobject@4": ["4.1.1","npm:isobject@4.1.1","sha256-bJSczpSqGQiSdMIbFbXenVTBgMtBZH60wdx6Ks8LxTo=",1787304993,[],{"desc":"Returns true if the value is an object and not an array or null.","license":"MIT","pkg":"isobject"}]
+}

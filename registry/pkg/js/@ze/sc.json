@@ -1,0 +1,3 @@
+{
+  "@zeit/schemas": ["2.36.0","npm:@zeit/schemas@2.36.0","sha256-Mkgg29CzlTxHwKLbPNnRUEX4jffWFcju002VRJTArt8=",1714059733,[],{"desc":"All schemas used for validation that are shared between our projects","license":"MIT"}]
+}

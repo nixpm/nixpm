@@ -1,3 +1,4 @@
 {
-  "rxjs": ["7.8.2","npm:rxjs@7.8.2","sha256-UGVROyiIJrN/sLqXlEocTfZQMxtvSD8Gvl2X96Q7XFg=",1740193242,["tslib"],{"desc":"Reactive Extensions for modern JavaScript","license":"Apache-2.0"}]
+  "rxjs": ["7.8.2","npm:rxjs@7.8.2","sha256-UGVROyiIJrN/sLqXlEocTfZQMxtvSD8Gvl2X96Q7XFg=",1740193242,["tslib"],{"desc":"Reactive Extensions for modern JavaScript","license":"Apache-2.0"}],
+  "rxjs@6": ["6.6.7","npm:rxjs@6.6.7","sha256-VDIcgb9jyGuaBRimtt1JX3qEy/VCPtiqLxq/1cSxgHM=",1616973224,[["tslib@1","tslib"]],{"desc":"Reactive Extensions for modern JavaScript","license":"Apache-2.0","pkg":"rxjs"}]
 }

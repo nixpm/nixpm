@@ -1,0 +1,3 @@
+{
+  "@formatjs/bigdecimal": ["0.2.0","npm:@formatjs/bigdecimal@0.2.0","sha256-r7Mp7k+UqlEhknIF0VdXx0qN0IYB8fHMtweBtj0AoQY=",1773884891,[],{"desc":"BigInt-backed decimal arithmetic for ECMA-402 polyfills","license":"MIT"}]
+}

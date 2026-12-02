@@ -1,0 +1,3 @@
+{
+  "xo": ["5.0.1","npm:xo@5.0.1","sha256-O6ZCDp7kSAU0dHWeSi+MI6D4E7KO5C8u7vE52s1Ktok=",1789733391,["@sindresorhus/tsconfig","arrify","cosmiconfig","define-lazy-prop","eslint","eslint-config-xo","eslint-formatter-pretty","find-cache-directory","get-stdin","get-tsconfig","globby","jiti","meow","micromatch","open-editor",["path-exists@5","path-exists"],"prettier",["type-fest@5","type-fest"],"typescript"],{"bin":{"xo":"dist/cli.js"},"desc":"JavaScript/TypeScript linter (ESLint wrapper) with great defaults","license":"MIT"}]
+}

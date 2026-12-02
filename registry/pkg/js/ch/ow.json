@@ -1,0 +1,4 @@
+{
+  "chownr": ["3.0.0","npm:chownr@3.0.0","sha256-csGd+NFhqp7NQlkQZ/uw6NA0ywYZhVM1x3IAsiRUitM=",1712439150,[],{"desc":"like `chown -R`","license":"BlueOak-1.0.0"}],
+  "chownr@1": ["1.1.4","npm:chownr@1.1.4","sha256-7cJm4tR33zu9lN9x3hx+3kta8rpy1/hg3Sr4ldXRwyA=",1581474654,[],{"desc":"like `chown -R`","license":"ISC","pkg":"chownr"}]
+}

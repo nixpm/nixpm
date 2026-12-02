@@ -1,3 +1,5 @@
 {
-  "y18n": ["5.0.8","npm:y18n@5.0.8","sha256-iFm2pYwriQ4ikd/5Pw604ag5yU2D3/51Sl4UQ+0nleE=",1617821853,[],{"desc":"the bare-bones internationalization library used by yargs","license":"ISC"}]
+  "y18n": ["5.0.8","npm:y18n@5.0.8","sha256-iFm2pYwriQ4ikd/5Pw604ag5yU2D3/51Sl4UQ+0nleE=",1617821853,[],{"desc":"the bare-bones internationalization library used by yargs","license":"ISC"}],
+  "y18n@3": ["3.2.2","npm:y18n@3.2.2","sha256-gAcVIPL2FbjHFfkCqOUECEPPngxUULED7TLlHNNMGdI=",1609800476,[],{"desc":"the bare-bones internationalization library used by yargs","license":"ISC","pkg":"y18n"}],
+  "y18n@4": ["4.0.3","npm:y18n@4.0.3","sha256-YIqmjc6LOFdMUwaTSZf9R+CiD7XTszc+yC/fuYHkOHY=",1617818724,[],{"desc":"the bare-bones internationalization library used by yargs","license":"ISC","pkg":"y18n"}]
 }

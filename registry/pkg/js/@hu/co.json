@@ -1,3 +1,4 @@
 {
-  "@humanfs/core": ["0.19.2","npm:@humanfs/core@0.19.2","sha256-7/Zx7AejIqL46dFMYIwawRITbFyVqxGir1UG3oi2esQ=",1776459071,["@humanfs/types"]]
+  "@humanfs/core": ["0.19.2","npm:@humanfs/core@0.19.2","sha256-7/Zx7AejIqL46dFMYIwawRITbFyVqxGir1UG3oi2esQ=",1776459071,["@humanfs/types"]],
+  "@humanwhocodes/config-array": ["0.13.0","npm:@humanwhocodes/config-array@0.13.0","sha256-90ZGSY1JksajwiQk5gzs0qHFXWXUS/GRfy6zBQvADgU=",1713378212,["@humanwhocodes/object-schema","debug",["minimatch@3","minimatch"]],{"desc":"Glob-based configuration matching.","license":"Apache-2.0"}]
 }

@@ -1,0 +1,5 @@
+{
+  "redis": ["6.4.0","npm:redis@6.4.0","sha256-TcFHDwd1I8i5Hocnwh2RAriiSmAfepnMLu7FIAdcoq4=",1795439643,["@redis/bloom","@redis/client","@redis/json","@redis/search","@redis/time-series"],{"desc":"A modern, high performance Redis client","license":"MIT"}],
+  "redis-errors": ["1.2.0","npm:redis-errors@1.2.0","sha256-T+U87bmhmQfJuAe5PE0ohLy6W/3ZNqpzC5BjmFo7tlU=",1496276569,[],{"desc":"Error classes used in node_redis","license":"MIT"}],
+  "redis-parser": ["3.0.0","npm:redis-parser@3.0.0","sha256-zR0Flvv3RVBnp68SrCLIfMFvk6fMwtDzpQ8rqr6EzTo=",1495738348,["redis-errors"],{"desc":"Javascript Redis protocol (RESP) parser","license":"MIT"}]
+}

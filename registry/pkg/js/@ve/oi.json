@@ -1,0 +1,4 @@
+{
+  "@vercel/oidc": ["5.0.0","npm:@vercel/oidc@5.0.0","sha256-vXchZf4detSq9nrh79gM1/vAektpaqaoJlZ0BW0NItM=",1795639747,["@vercel/cli-config","@vercel/cli-exec"],{"desc":"Runtime OIDC helpers intended for use with Vercel Functions","license":"Apache-2.0"}],
+  "@vercel/oidc@3": ["3.2.0","npm:@vercel/oidc@3.2.0","sha256-upao17VgsYUfpmZyWp6v6J7CnjQriZIDBhApY3zobKE=",1770775217,[],{"desc":"Runtime OIDC helpers intended for use with Vercel Functions","license":"Apache-2.0","pkg":"@vercel/oidc"}]
+}

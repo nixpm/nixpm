@@ -1,0 +1,3 @@
+{
+  "@eggjs/development": ["5.1.0","npm:@eggjs/development@5.1.0","sha256-i6ayIdCQ9RSwRld1QkF2KewT9YItGQtv5F4MgnE9c9k=",1791361195,[["debounce@3","debounce"],["multimatch@7","multimatch"],"utility"],{"desc":"development tool for egg","license":"MIT"}]
+}

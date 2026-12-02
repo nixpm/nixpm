@@ -1,0 +1,4 @@
+{
+  "devalue": ["6.0.4","npm:devalue@6.0.4","sha256-O08bNZMDZKRyVN3U+cSLG9dEV8QkrHa/z5xyS7dErvU=",1795486760,[],{"desc":"Gets the job done when JSON.stringify can't","license":"MIT"}],
+  "devalue@5": ["5.9.4","npm:devalue@5.9.4","sha256-sR7nJVqSLsJ4Ys/Esgsn2ZP9KRBn1dPzhDW14kvsOH0=",1789758310,[],{"desc":"Gets the job done when JSON.stringify can't","license":"MIT","pkg":"devalue"}]
+}

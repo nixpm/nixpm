@@ -1,0 +1,3 @@
+{
+  "figlet": ["1.13.0","npm:figlet@1.13.0","sha256-do4uUgxGsRpqcEGuiqHPDCgUfKd3GYSVk9llj9lK7Xo=",1795280699,[["commander@14","commander"]],{"bin":{"figlet":"bin/index.js"},"desc":"Creates ASCII Art from text. A full implementation of the FIGfont spec.","license":"MIT"}]
+}

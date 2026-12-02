@@ -1,0 +1,3 @@
+{
+  "@simple-libs/normalize-package-data": ["1.0.0","npm:@simple-libs/normalize-package-data@1.0.0","sha256-tY0NkJwreBjOzj/MFR0DlGAmLdwz5F4XzyYelIdBl8I=",1782386621,["@simple-libs/hosted-git-info","semver"],{"desc":"A small library to normalize package data.","license":"MIT"}]
+}

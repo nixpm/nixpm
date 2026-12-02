@@ -1,0 +1,3 @@
+{
+  "@quansync/fs": ["1.1.0","npm:@quansync/fs@1.1.0","sha256-5A4EvleFS/eFy5B3gjg1Lbw91lQaGwtjj8Lhix9mEWU=",1789574475,["quansync"],{"desc":"Filesystem utilities for Quansync","license":"MIT"}]
+}

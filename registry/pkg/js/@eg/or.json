@@ -1,0 +1,4 @@
+{
+  "@eggjs/orm-decorator": ["4.1.0","npm:@eggjs/orm-decorator@4.1.0","sha256-wL3X6OsYO4tL9uuC+AySTEEl3wD5QpDHG7j4dgNZeqQ=",1791361400,["@eggjs/core-decorator","@eggjs/tegg-types","lodash","pluralize"],{"desc":"tegg orm decorator","license":"MIT"}],
+  "@eggjs/orm-plugin": ["4.1.0","npm:@eggjs/orm-plugin@4.1.0","sha256-OM1E+/MMNK5Ko9hc0ZuXXTKf2+yAQmgRXstOVLvaTh0=",1791361533,["@eggjs/core-decorator","@eggjs/lifecycle","@eggjs/metadata","@eggjs/module-common","@eggjs/orm-decorator","@eggjs/tegg-runtime","@eggjs/tegg-types","leoric","sdk-base"],{"desc":"orm decorator for egg"}]
+}

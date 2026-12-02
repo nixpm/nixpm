@@ -1,0 +1,3 @@
+{
+  "@asamuzakjp/dom-selector": ["10.0.7","npm:@asamuzakjp/dom-selector@10.0.7","sha256-ac5k22CAZoj1KOtMezQ180eoypUOmgJvkjZJGaDVERk=",1795269693,["bidi-js","css-tree","is-potential-custom-element-name","lru-cache"],{"desc":"A CSS selector engine.","license":"MIT"}]
+}

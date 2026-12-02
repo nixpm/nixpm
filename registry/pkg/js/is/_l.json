@@ -1,0 +1,3 @@
+{
+  "is-lower-case": ["1.1.3","npm:is-lower-case@1.1.3","sha256-31tni6luJFVVBbfBP929VZN1Hte4NgYJt3c6zeb0SHU=",1450224513,[["lower-case@1","lower-case"]],{"desc":"Check if a string is lower cased","license":"MIT"}]
+}

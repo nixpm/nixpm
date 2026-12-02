@@ -1,0 +1,6 @@
+{
+  "aria-hidden": ["1.2.6","npm:aria-hidden@1.2.6","sha256-FoWt3jTW9jQFRk1da35GYNq55KuBiVAiCT4jog++N8I=",1747613030,["tslib"],{"desc":"Cast aria-hidden to everything, except...","license":"MIT"}],
+  "aria-query": ["5.3.2","npm:aria-query@5.3.2","sha256-kELAqk9GtouR9ZO5OYnf4herExXgutCHqCrGi2zICgI=",1726862068,[],{"desc":"Programmatic access to the ARIA specification","license":"Apache-2.0"}],
+  "aria-query@3": ["3.0.0","npm:aria-query@3.0.0","sha256-Nj4JZhWs315Cx7mwKvFELfg7RTvjlRMVh9LYjw1b9+8=",1529884473,[["ast-types-flow@0.0","ast-types-flow"],["commander@2","commander"]],{"desc":"Programmatic access to the ARIA specification","license":"Apache-2.0","pkg":"aria-query"}],
+  "aria-query@5": ["5.3.0","npm:aria-query@5.3.0","sha256-TkGqLMLh6DwC+zg7RUaNyf6b3SgK+0ylZy4v3n0tgAQ=",1687639735,["dequal"],{"desc":"Programmatic access to the ARIA specification","license":"Apache-2.0","pkg":"aria-query"}]
+}

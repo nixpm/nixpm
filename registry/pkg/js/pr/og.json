@@ -1,0 +1,6 @@
+{
+  "progress": ["2.0.3","npm:progress@2.0.3","sha256-AtFLPjyC2TcSpxjkvY2WPEOcqocgn4byo4cb2TZsZ+w=",1544029078,[],{"desc":"Flexible ascii progress bar","license":"MIT"}],
+  "progress-bar-webpack-plugin": ["2.1.0","npm:progress-bar-webpack-plugin@2.1.0","sha256-2ZQuYA/7ittOJr7ybYOqi++Du9KdxA3QFZf72nKH1F8=",1579002104,[["chalk@3","chalk"],"progress"],{"desc":"A progress bar for Webpack.","license":"MIT"}],
+  "progress-webpack-plugin": ["1.0.16","npm:progress-webpack-plugin@1.0.16","sha256-ge49EXfmPlARCL/J6k/R485ZBYfBuALB4qWpk2kIf8Y=",1649035515,[["chalk@2","chalk"],["figures@2","figures"],["log-update@2","log-update"]],{"desc":"progress webpack plugin","license":"MIT"}],
+  "progress@1": ["1.1.8","npm:progress@1.1.8","sha256-vKrtxebt1I9lBTnp/e4+NDTgtUeW7S+5BROb2RUpbbE=",1407643576,[],{"desc":"Flexible ascii progress bar","pkg":"progress"}]
+}

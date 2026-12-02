@@ -1,0 +1,3 @@
+{
+  "shasum-object": ["1.0.1","npm:shasum-object@1.0.1","sha256-If/TaKTZ7S+Zq18ylfKoXYY4RGp80fqRQgo6/vcWmjg=",1757588123,["fast-safe-stringify"],{"bin":{"shasum-object":"bin.js"},"desc":"get the shasum of a buffer or object","license":"Apache-2.0"}]
+}

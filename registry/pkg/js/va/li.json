@@ -1,4 +1,12 @@
 {
   "valibot": ["1.5.0","npm:valibot@1.5.0","sha256-vvrCG/2Vrjrh0jOeppR09POsY9fu22KGXk2zTdeDRyE=",1788958703,[],{"desc":"The modular and type safe schema library for validating structural data","license":"MIT"}],
-  "validate": ["1.3.0","local:js/validate","",0,[],{"desc":"Lightweight runtime TypeScript schema validator (@nixpm/validate)","license":"MIT","pkg":"@nixpm/validate","ts":true}]
+  "valibot@1": ["1.4.2","npm:valibot@1.4.2","sha256-x5wCEYnfcQ3k4WgLxlgHcyh8485mRDXK3LC+DPz/s58=",1782659813,[],{"desc":"The modular and type safe schema library for validating structural data","license":"MIT","pkg":"valibot"}],
+  "validate": ["1.3.0","local:js/validate","",0,[],{"desc":"Lightweight runtime TypeScript schema validator (@nixpm/validate)","license":"MIT","pkg":"@nixpm/validate","ts":true}],
+  "validate-commit-msg": ["2.14.0","npm:validate-commit-msg@2.14.0","sha256-bm9yyzXEOrpNkHv9WmOMSKlG+9WKosr+HmWwPlbPE+0=",1501337812,["conventional-commit-types","find-parent-dir","findup","semver-regex"],{"bin":{"validate-commit-msg":"lib/cli.js"},"desc":"Script to validate a commit message follows the conventional changelog standard","license":"MIT"}],
+  "validate-npm-package-license": ["3.0.4","npm:validate-npm-package-license@3.0.4","sha256-CNe0POqcC+Wvyftds8P4h4leM1+PYJxbHWYS6Baqecg=",1533488343,["spdx-correct","spdx-expression-parse"],{"desc":"Give me a string and I'll tell you if it's a valid npm package license string","license":"Apache-2.0"}],
+  "validate-npm-package-name": ["8.0.0","npm:validate-npm-package-name@8.0.0","sha256-u8Mzk4uDd39rq2xiri1QNEby+KdGbGUEomkzAqq7sqA=",1778265068,[],{"desc":"Give me a string and I'll tell you if it's a valid npm package name","license":"ISC"}],
+  "validate-npm-package-name@5": ["5.0.1","npm:validate-npm-package-name@5.0.1","sha256-wcKnR20Nks4FK59Sk9a/Aw4ABZNWAp2B6gQ69eHhyB0=",1715016201,[],{"desc":"Give me a string and I'll tell you if it's a valid npm package name","license":"ISC","pkg":"validate-npm-package-name"}],
+  "validate-npm-package-name@7": ["7.0.2","npm:validate-npm-package-name@7.0.2","sha256-v15ZmliqrafNRMziID6IwiKzWNmluBFefbZ3UOtBiEw=",1767729747,[],{"desc":"Give me a string and I'll tell you if it's a valid npm package name","license":"ISC","pkg":"validate-npm-package-name"}],
+  "validator": ["13.15.35","npm:validator@13.15.35","sha256-q1ZYJgumiwmuG+NRlsHuhgKtfr+/J1MVe8olNmScz5Q=",1775159130,[],{"desc":"String validation and sanitization","license":"MIT"}],
+  "validator@8": ["8.2.0","npm:validator@8.2.0","sha256-XJ/3y8GSIbg0n6egi2/BCdwPCOhESbF5M1vpo1nyMHY=",1504936144,[],{"desc":"String validation and sanitization","license":"MIT","pkg":"validator"}]
 }

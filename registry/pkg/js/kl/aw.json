@@ -1,0 +1,4 @@
+{
+  "klaw": ["3.0.0","npm:klaw@3.0.0","sha256-8f5nFJgqOV2knotEQ4JxN8i0he+Z6NGIXZxqvOTBSs0=",1533136077,["graceful-fs"],{"desc":"File system walker with Readable stream interface.","license":"MIT"}],
+  "klaw@1": ["1.3.1","npm:klaw@1.3.1","sha256-8fkXil7y2Apa+pqxA+MMTHTxgPEGLx4UCcQsAVAMl90=",1477411631,["graceful-fs"],{"desc":"File system walker with Readable stream interface.","license":"MIT","pkg":"klaw"}]
+}

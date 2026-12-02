@@ -1,0 +1,3 @@
+{
+  "cp-cli": ["2.0.0","npm:cp-cli@2.0.0","sha256-bubZxtV40nvqRE9LyjAUFhIC39KucOeOuFBWYyGZx/U=",1550346261,[["fs-extra@7","fs-extra"],["yargs@12","yargs"]],{"bin":{"cp-cli":"dist/src/cp-cli.js"},"desc":"A 'cp' CLI util for Node.js","license":"MIT"}]
+}

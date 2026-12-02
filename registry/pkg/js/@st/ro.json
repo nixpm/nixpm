@@ -1,0 +1,4 @@
+{
+  "@storybook/router": ["7.6.24","npm:@storybook/router@7.6.24","sha256-T6XnEgnJnhpLtK9cFFEFw4iZ7H/7hVK04jhecO32dw0=",1772795448,["@storybook/client-logger","memoizerific","qs"],{"desc":"Core Storybook Router","license":"MIT"}],
+  "@storybook/router@5": ["5.3.21","npm:@storybook/router@5.3.21","sha256-r21kIDDZOR/OybVDwh77u7SonedzsNTQMh8MdQxBODg=",1598573415,["@reach/router",["@storybook/csf@0.0","@storybook/csf"],"@types/reach__router","core-js","global","lodash","memoizerific","qs","util-deprecate"],{"desc":"Core Storybook Router","license":"MIT","pkg":"@storybook/router"}]
+}

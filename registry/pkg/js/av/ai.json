@@ -1,0 +1,3 @@
+{
+  "available-typed-arrays": ["1.0.7","npm:available-typed-arrays@1.0.7","sha256-y16nIgi7pvmP/8xQUK/9aoB/tCrvv4rlQzqfcXyj4WA=",1708386870,["possible-typed-array-names"],{"desc":"Returns an array of Typed Array names that are available in the current environment","license":"MIT"}]
+}

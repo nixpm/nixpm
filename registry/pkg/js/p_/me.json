@@ -1,0 +1,3 @@
+{
+  "p-memoize": ["8.0.0","npm:p-memoize@8.0.0","sha256-aQwOSieoQCzSzammVvTWdrBzBsDjHuOxMOMazTez8j0=",1755181896,["mimic-function",["type-fest@4","type-fest"]],{"desc":"Memoize promise-returning & async functions","license":"MIT"}]
+}

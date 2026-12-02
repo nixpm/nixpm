@@ -1,0 +1,5 @@
+{
+  "envinfo": ["7.21.0","npm:envinfo@7.21.0","sha256-MVFwIDNO9bdOAwzD/jXAZ+zLWvOBkGa9ZSGO2rL6Y/4=",1764205290,[],{"bin":{"envinfo":"dist/cli.js"},"desc":"Info about your dev environment for debugging purposes","license":"MIT"}],
+  "envinfo@7": ["7.11.0","npm:envinfo@7.11.0","sha256-D+3kmf/G0N8ICuYEkcORy4sOvTfeYPZTtM5+lOFTO5c=",1698807912,[],{"bin":{"envinfo":"dist/cli.js"},"desc":"Info about your dev environment for debugging purposes","license":"MIT","pkg":"envinfo"}],
+  "environment": ["1.1.0","npm:environment@1.1.0","sha256-h8IspjDlJ1/KvIVOmTZcu34G1cQzkyuZZpSNDV6Sgf4=",1715670140,[],{"desc":"Check which JavaScript environment your code is running in at runtime: browser, Node.js, Bun, etc","license":"MIT"}]
+}

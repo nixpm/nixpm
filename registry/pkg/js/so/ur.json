@@ -1,3 +1,20 @@
 {
-  "source-map": ["0.6.1","npm:source-map@0.6.1","sha256-kOXyuKVrD3Fzez65GwPnNC615Ju17D00wsIgKcCWTJk=",1506696150,[],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause"}]
+  "source-list-map": ["2.0.1","npm:source-list-map@2.0.1","sha256-iCTbo9rIHnsA4ciIWujyrwtFUS3CnB4VMEcH/Eklx1Y=",1539168488,[],{"desc":"Fast line to line SourceMap generator.","license":"MIT"}],
+  "source-map": ["0.6.1","npm:source-map@0.6.1","sha256-kOXyuKVrD3Fzez65GwPnNC615Ju17D00wsIgKcCWTJk=",1506696150,[],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause"}],
+  "source-map-js": ["1.2.4","npm:source-map-js@1.2.4","sha256-WQlT+RDGswD7zELI5AUe/JnsQ80MekeHqBk/qye+lJs=",1795090313,[],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause"}],
+  "source-map-loader": ["5.0.0","npm:source-map-loader@5.0.0","sha256-2MhTFe8A+zF3xMhm0E1crsXWt7sTdnNRWbOIMiz+ffA=",1705339988,[["iconv-lite@0.6","iconv-lite"],"source-map-js"],{"desc":"extracts inlined source map and offers it to webpack","license":"MIT"}],
+  "source-map-resolve": ["0.6.0","npm:source-map-resolve@0.6.0","sha256-CPmhOD2xsi8hovgRbsgLyZm9lTL9wmPsTiSNFzdWugg=",1584829444,["atob",["decode-uri-component@0.2","decode-uri-component"]],{"desc":"Resolve the source map and/or sources for a generated file.","license":"MIT"}],
+  "source-map-resolve@0.5": ["0.5.3","npm:source-map-resolve@0.5.3","sha256-GLKC5T82TX6zLZefQPy5ygeDbpBdhzpKEIEWKkX4KXc=",1577561795,["atob",["decode-uri-component@0.2","decode-uri-component"],"resolve-url","source-map-url","urix"],{"desc":"Resolve the source map and/or sources for a generated file.","license":"MIT","pkg":"source-map-resolve"}],
+  "source-map-support": ["0.5.21","npm:source-map-support@0.5.21","sha256-jq9veAxl7soqheG69ft6ac42qP61CrHG9kGOfaPGzmg=",1637319777,["buffer-from","source-map"],{"desc":"Fixes stack traces for files with source maps","license":"MIT"}],
+  "source-map-support@0.4": ["0.4.18","npm:source-map-support@0.4.18","sha256-Lg28qccWMfYo//ZyeC5Yu62NFXgvxr6wgG2Czg615fU=",1505036648,[["source-map@0.5","source-map"]],{"desc":"Fixes stack traces for files with source maps","license":"MIT","pkg":"source-map-support"}],
+  "source-map-url": ["0.4.1","npm:source-map-url@0.4.1","sha256-ywOkZ1jlfttkWOXsB6SDfuhki+9q2Uwjd9+zvxx948o=",1612210494,[],{"desc":"Tools for working with sourceMappingURL comments.","license":"MIT"}],
+  "source-map-url@0.3": ["0.3.0","npm:source-map-url@0.3.0","sha256-NviiFDEtDT+DC9S5DSoZSyrPEZMRM/mOiCuEdqDBVCM=",1408196065,[],{"desc":"Tools for working with sourceMappingURL comments.","license":"MIT","pkg":"source-map-url"}],
+  "source-map@0.1": ["0.1.43","npm:source-map@0.1.43","sha256-r7WQdYaaeEDwyEIuVC+oZ/H47cpsMLHp8txEK/wPuvo=",1420741506,["amdefine"],{"desc":"Generates and consumes source maps","pkg":"source-map"}],
+  "source-map@0.2": ["0.2.0","npm:source-map@0.2.0","sha256-aTE+VVTQ+bIJgAMFgo5Vk3xJnF3Hkc6OEvv7ybeuFM4=",1422313798,["amdefine"],{"desc":"Generates and consumes source maps","pkg":"source-map"}],
+  "source-map@0.4": ["0.4.4","npm:source-map@0.4.4","sha256-y8h5QhnV1WBR7PQ2rGIoFuCggB/n8lkQPgWZt30yv+c=",1436814464,["amdefine"],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause","pkg":"source-map"}],
+  "source-map@0.5": ["0.5.7","npm:source-map@0.5.7","sha256-TfLkcoel84umresRhkiSAJkWIZ9bCfn9ZA9cZk8qGRU=",1503333015,[],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause","pkg":"source-map"}],
+  "source-map@0.7": ["0.7.6","npm:source-map@0.7.6","sha256-ALrAX+78LYM83B7B5bHo2ePACwGiowThVD6+lvXABYo=",1753333971,[],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause","pkg":"source-map"}],
+  "source-map@0.8": ["0.8.0","npm:source-map@0.8.0","sha256-2+ZfrknaJvfKG14O2eMMs+DJ2HF41fd4y1bX+05vGd8=",1784526325,[],{"desc":"Generates and consumes source maps","license":"BSD-3-Clause","pkg":"source-map"}],
+  "sourcemap-codec": ["1.4.8","npm:sourcemap-codec@1.4.8","sha256-h4MU0roZ/UTdTO0HNwwS836V10/FmiMv/A7nejyO4vc=",1579200826,[],{"desc":"Encode/decode sourcemap mappings","license":"MIT"}],
+  "sourcemap-validator": ["1.1.1","npm:sourcemap-validator@1.1.1","sha256-J9/ItFhKZLumT5b9s4nIkjwIE9OdpWqEN1c9Wc7Q7Jk=",1562864300,[["jsesc@0.3","jsesc"],"lodash.foreach",["lodash.template@4","lodash.template"],["source-map@0.1","source-map"]],{"desc":"Map all the things, check all the maps"}]
 }

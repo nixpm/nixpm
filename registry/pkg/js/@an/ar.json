@@ -1,0 +1,4 @@
+{
+  "@angular-devkit/architect": ["0.2203.0","npm:@angular-devkit/architect@0.2203.0","sha256-GIv2SvM3o3eFMwqrwEcoSLYpaLUbq3Sk+XZiQuNAGVI=",1795048894,["@angular-devkit/core","rxjs"],{"bin":{"architect":"bin/cli.js"},"desc":"Angular Build Facade","license":"MIT"}],
+  "@angular-devkit/architect@0.1002": ["0.1002.4","npm:@angular-devkit/architect@0.1002.4","sha256-D4rVOHYszuyamwrDuWjeafIx38E6fA2WFCcZMmVH5iM=",1639615314,[["@angular-devkit/core@10","@angular-devkit/core"],["rxjs@6","rxjs"]],{"desc":"Angular Build Facade","license":"MIT","pkg":"@angular-devkit/architect"}]
+}

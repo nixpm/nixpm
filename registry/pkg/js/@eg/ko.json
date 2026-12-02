@@ -1,0 +1,4 @@
+{
+  "@eggjs/koa": ["3.2.0","npm:@eggjs/koa@3.2.0","sha256-23BMiApHzYKxi1QqfTnnyvyY1BfkBdaRZEu9WvcqQxE=",1791361057,["@eggjs/cookies","@types/content-disposition",["accepts@1","accepts"],"cache-content-type","content-disposition",["content-type@1","content-type"],"destroy","encodeurl","escape-html","fresh","gals","http-errors","is-type-of","koa-compose","on-finished","parseurl","statuses",["type-is@2","type-is"],"vary"],{"desc":"Koa web app framework for https://eggjs.org","license":"MIT"}],
+  "@eggjs/koa-static-cache": ["7.1.0","npm:@eggjs/koa-static-cache@7.1.0","sha256-zloVqd1LRwMMIATu6Eth6Rk+J6BAOfhK7fJ+et7FfZA=",1791361108,["@eggjs/compressible","fs-readdir-recursive","mime-types","utility"],{"desc":"Static cache middleware for koa","license":"MIT"}]
+}

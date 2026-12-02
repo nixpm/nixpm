@@ -1,0 +1,4 @@
+{
+  "@ethersproject/base64": ["5.8.0","npm:@ethersproject/base64@5.8.0","sha256-C+oWXtbq3uTJt/iBOnNzrkt1zqlKG3WFRWVgcZO652w=",1740607164,["@ethersproject/bytes"],{"desc":"Base64 coder.","license":"MIT"}],
+  "@ethersproject/basex": ["5.8.0","npm:@ethersproject/basex@5.8.0","sha256-FMI8Am6N+5rIGnyBcuVWNOEunZcVdn7Wse/nWBgE5nc=",1740607315,["@ethersproject/bytes","@ethersproject/properties"],{"desc":"Base-X without Buffer.","license":"MIT"}]
+}

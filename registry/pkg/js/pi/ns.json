@@ -1,0 +1,3 @@
+{
+  "pinst": ["3.0.0","npm:pinst@3.0.0","sha256-s6XOjb0CgRkgUV8maqR9/SC06hbKqbkDxJPPIGaFUqc=",1645403358,[],{"bin":{"pinst":"bin.js"},"desc":"Enable or disable npm postinstall hook","license":"MIT"}]
+}

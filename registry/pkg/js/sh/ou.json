@@ -1,0 +1,9 @@
+{
+  "should": ["13.2.3","npm:should@13.2.3","sha256-XXQQmhZ9VfHf63MsLjRrYeM1So7O76gK3kS9m4ibn5M=",1532959051,["should-equal","should-format","should-type","should-type-adaptors","should-util"],{"desc":"test framework agnostic BDD-style assertions","license":"MIT"}],
+  "should-equal": ["2.0.0","npm:should-equal@2.0.0","sha256-8qfOCzx55EfI1kXmZHmMGdBJyKbtDtafq0YbLqj9uDc=",1503909645,["should-type"],{"desc":"Deep comparison of 2 instances for should.js","license":"MIT"}],
+  "should-format": ["3.0.3","npm:should-format@3.0.3","sha256-7AdOB2Eh1HL5ZUlnCb52O/1ZIfL+NeE9F/zw1G8hyn8=",1486384436,["should-type","should-type-adaptors"],{"desc":"Formatting of objects for should.js","license":"MIT"}],
+  "should-send-same-site-none": ["2.0.5","npm:should-send-same-site-none@2.0.5","sha256-Bff+IZqCQatw+eIAX+xHRVdxD+JCifFddd0jlTgBcVI=",1588163851,[],{"desc":"A simple utility to detect incompatible user agents for `SameSite=None` cookie attribute","license":"MIT"}],
+  "should-type": ["1.4.0","npm:should-type@1.4.0","sha256-Z/KKvEbn5KlsJtRqPDeLt5YzrPeoTTV6ngCUbN1QZIE=",1471167478,[],{"desc":"Simple module to get instance type. Like a bit more advanced version of typeof","license":"MIT"}],
+  "should-type-adaptors": ["1.1.0","npm:should-type-adaptors@1.1.0","sha256-4RvGTYsWB6pWg7XNdTHPOndebQnkGuMqW9iohor0gQo=",1514392948,["should-type","should-util"],{"desc":"Small utility functions to use the same traversing etc code on different types","license":"MIT"}],
+  "should-util": ["1.0.1","npm:should-util@1.0.1","sha256-qUr/i4rO5Le7+XYLaOi3deJIoPPeyHeFDqrUJFxDXV4=",1561373474,[],{"desc":"Utility functions","license":"MIT"}]
+}

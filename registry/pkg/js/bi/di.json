@@ -1,0 +1,3 @@
+{
+  "bidi-js": ["1.1.0","npm:bidi-js@1.1.0","sha256-nVm9sFpB62kARiOlVsltMtSwsRmfr798IVQf3ZeTvR0=",1788724323,["require-from-string"],{"desc":"A JavaScript implementation of the Unicode Bidirectional Algorithm","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "retry": ["0.13.1","npm:retry@0.13.1","sha256-+lJQTI6Q2kntvnFRadt8Ef4gweWtMSfZazdikacPe3U=",1624261532,[],{"desc":"Abstraction for exponential and custom retry strategies for failed operations.","license":"MIT"}],
+  "retry-as-promised": ["7.1.1","npm:retry-as-promised@7.1.1","sha256-VHl+PFe+pSsXS1taDXI58p+vJHHT8Y0MRv07Wa5wcO8=",1740645556,[],{"desc":"Retry a failed promise","license":"MIT"}],
+  "retry-request": ["9.1.0","npm:retry-request@9.1.0","sha256-SRHyN40N3CK5bgjTZeTkZ3uNppn3cTwiTiOI1tCOOaY=",1791843224,["extend"],{"desc":"Retry a request.","license":"MIT"}],
+  "retry@0.12": ["0.12.0","npm:retry@0.12.0","sha256-dSPaNLog9TaWiPokeHcz2ZUdkQfvLb0IZC6r92b6VfQ=",1523266527,[],{"desc":"Abstraction for exponential and custom retry strategies for failed operations.","license":"MIT","pkg":"retry"}]
+}

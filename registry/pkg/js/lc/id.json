@@ -1,0 +1,4 @@
+{
+  "lcid": ["1.0.0","npm:lcid@1.0.0","sha256-EE9GURj+6dOr6Zk8qvZ/RkldFJWfizfhatujacZojRw=",1426489487,["invert-kv"],{"desc":"Mapping between standard locale identifiers and Windows locale identifiers (LCID)","license":"MIT"}],
+  "lcid@2": ["2.0.0","npm:lcid@2.0.0","sha256-kc2itJxzxYM27b4GW2xuBPGD6JKAN6zLy493b5j1Fbg=",1533575422,[["invert-kv@2","invert-kv"]],{"desc":"Mapping between standard locale identifiers and Windows locale identifiers (LCID)","license":"MIT","pkg":"lcid"}]
+}

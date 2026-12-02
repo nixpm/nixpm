@@ -1,0 +1,3 @@
+{
+  "@ethersproject/signing-key": ["5.8.0","npm:@ethersproject/signing-key@5.8.0","sha256-d/UckA1DypzYZ/zsvnH7AJxDQSqrtRroCYkyRZVz59o=",1740607405,["@ethersproject/bytes","@ethersproject/logger","@ethersproject/properties","bn.js","elliptic","hash.js"],{"desc":"Elliptic curve library functions for the secp256k1 curve.","license":"MIT"}]
+}

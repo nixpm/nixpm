@@ -1,0 +1,4 @@
+{
+  "@emotion/weak-memoize": ["0.4.0","npm:@emotion/weak-memoize@0.4.0","sha256-w5BEZtAPu4Zp1Phy/XvUyfp01/KCpP23pTU7FNO+/lw=",1721371919,[],{"desc":"A memoization function that uses a WeakMap","license":"MIT"}],
+  "@emotion/weak-memoize@0.2": ["0.2.5","npm:@emotion/weak-memoize@0.2.5","sha256-uDrAQZ0/zWPGKmk1ABJw8ZffTxsXuskYWnDhA1UKmpw=",1577056285,[],{"desc":"A memoization function that uses a WeakMap","license":"MIT","pkg":"@emotion/weak-memoize"}]
+}

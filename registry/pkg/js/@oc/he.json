@@ -1,0 +1,3 @@
+{
+  "@oclif/help": ["1.0.15","npm:@oclif/help@1.0.15","sha256-M5QKtKJCwGfI103+eCml4VqhTfAZnZst754j0vCzPS0=",1691213106,[["@oclif/config@1","@oclif/config"],"@oclif/errors",["chalk@4","chalk"],["indent-string@4","indent-string"],"lodash",["string-width@4","string-width"],["strip-ansi@6","strip-ansi"],["widest-line@3","widest-line"],["wrap-ansi@6","wrap-ansi"]],{"desc":"standard help for oclif","license":"MIT"}]
+}

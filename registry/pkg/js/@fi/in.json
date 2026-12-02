@@ -1,0 +1,3 @@
+{
+  "@firebase/installations": ["0.6.24","npm:@firebase/installations@0.6.24","sha256-ul8/BqWThTrGl33YIk+//Gw68ijJIEfmF2JTckP6zG8=",1787170816,["@firebase/component","@firebase/util",["idb@7","idb"],"tslib"],{"license":"Apache-2.0"}]
+}

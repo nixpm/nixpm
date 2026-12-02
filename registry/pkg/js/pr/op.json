@@ -1,0 +1,8 @@
+{
+  "prop-types": ["15.8.1","npm:prop-types@15.8.1","sha256-LfGJAVpvlP48OlCxprPHi3B88Wczi+luuJ9wEQmtqWs=",1641341313,["loose-envify","object-assign",["react-is@16","react-is"]],{"desc":"Runtime type checking for React props and similar objects.","license":"MIT"}],
+  "prop-types-extra": ["1.1.1","npm:prop-types-extra@1.1.1","sha256-dzWW0aAQSKj1JI6zJaoAziw/XSWrMI1+FoHPgRBUB1A=",1579194947,[["react-is@16","react-is"],"warning"],{"desc":"React PropType Utilities","license":"MIT"}],
+  "proper-lockfile": ["4.1.2","npm:proper-lockfile@4.1.2","sha256-lSF9mW4Xfbc26MY3KIzQ5kqWBJ4OJuAJ7iKqhq3+ewU=",1611600918,["graceful-fs",["retry@0.12","retry"],["signal-exit@3","signal-exit"]],{"desc":"A inter-process and inter-machine lockfile utility that works on a local or network file system","license":"MIT"}],
+  "property-expr": ["2.0.6","npm:property-expr@2.0.6","sha256-HDTFVXEnuD2r+kRfRyoCncWdfcYrZKNUSxP/DZKHwHc=",1697207255,[],{"desc":"tiny util for getting and setting deep object props safely","license":"MIT"}],
+  "property-information": ["7.2.0","npm:property-information@7.2.0","sha256-cXv8jnTFPigvmYve7i2t3K+BcZkrFcHUXKIsIonWmkY=",1780335358,[],{"desc":"Info on the properties and attributes of the web platform","license":"MIT"}],
+  "property-information@5": ["5.6.0","npm:property-information@5.6.0","sha256-Dpo8+a9QU+i7zXE6UxW/P8zsP8TZgzbO+kuHr2igdbs=",1602576968,["xtend"],{"desc":"Information for HTML properties","license":"MIT","pkg":"property-information"}]
+}

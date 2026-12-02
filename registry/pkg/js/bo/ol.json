@@ -1,0 +1,5 @@
+{
+  "boolbase": ["2.0.0","npm:boolbase@2.0.0","sha256-4SlcLuT6e4A+0S/zcsHaCzv8gVXHkcSPEcp34kuJI2w=",1773753204,[],{"desc":"two functions: One that returns true, one that returns false","license":"ISC"}],
+  "boolbase@1": ["1.0.0","npm:boolbase@1.0.0","sha256-Fw7KEQ+O5IF2cVzXqwb3KSYoIUe1vEfYOJaslj4Cboo=",1392475490,[],{"desc":"two functions: One that returns true, one that returns false","license":"ISC","pkg":"boolbase"}],
+  "boolean": ["3.2.0","npm:boolean@3.2.0","sha256-7JYJVEjEyY9sFsV3xQZXyjAL3R+a4MkGwYIhrSRkioE=",1645005384,[],{"desc":"boolean converts lots of things to boolean.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@react-native/gradle-plugin": ["0.88.1","npm:@react-native/gradle-plugin@0.88.1","sha256-S0Xfw7Ww0M8rKpi0WIeefddDSrmrgB4+U9/mOScui9E=",1793103253,[],{"desc":"Gradle Plugin for React Native","license":"MIT"}]
+}

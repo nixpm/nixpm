@@ -1,0 +1,4 @@
+{
+  "growl": ["1.10.5","npm:growl@1.10.5","sha256-JdYkk3DU87VSj7CRWlZmA5/yiEsCUjJ2fEf/ZosFreM=",1522856683,[],{"desc":"Growl unobtrusive notifications","license":"MIT"}],
+  "growly": ["1.3.0","npm:growly@1.3.0","sha256-ojADwxeT2QWxYb/zOwGZzTrZcsSXBKzM/QLVBYNMxQU=",1459012221,[],{"desc":"Simple zero-dependency Growl notifications using GNTP.","license":"MIT"}]
+}

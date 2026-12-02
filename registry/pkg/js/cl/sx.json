@@ -1,3 +1,4 @@
 {
-  "clsx": ["2.1.1","npm:clsx@2.1.1","sha256-T9IM89pcLuoWX/3ksI8AG8wqxxxOBSij9bewZ18UP3Y=",1713849964,[],{"desc":"A tiny (239B) utility for constructing className strings conditionally.","license":"MIT"}]
+  "clsx": ["2.1.1","npm:clsx@2.1.1","sha256-T9IM89pcLuoWX/3ksI8AG8wqxxxOBSij9bewZ18UP3Y=",1713849964,[],{"desc":"A tiny (239B) utility for constructing className strings conditionally.","license":"MIT"}],
+  "clsx@1": ["1.2.1","npm:clsx@1.2.1","sha256-WEAV9N4OVLHG5OXzZxDVM67DaLVxmuau4NW7rFTI20A=",1657066006,[],{"desc":"A tiny (228B) utility for constructing className strings conditionally.","license":"MIT","pkg":"clsx"}]
 }

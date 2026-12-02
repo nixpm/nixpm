@@ -1,4 +1,8 @@
 {
   "proxy-addr": ["2.0.8","npm:proxy-addr@2.0.8","sha256-fGXelBlJGXB6uMNtd2Vv8lLP+19f8Clh0llBABLXeUA=",1789452765,["forwarded","ipaddr.js"],{"desc":"Determine address of proxied request","license":"MIT"}],
-  "proxy-from-env": ["2.1.0","npm:proxy-from-env@2.1.0","sha256-L20brRcF39KsxqbsGyEhKC1FXAyjtcYb6awS7EC/PMk=",1773513167,[],{"desc":"Offers getProxyForUrl to get the proxy URL for a URL, respecting the *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables.","license":"MIT"}]
+  "proxy-agent": ["8.0.3","npm:proxy-agent@8.0.3","sha256-9Ql+V1ES0zHGnz2/gXQrtagAl8t5zNG192dJTCJ97YY=",1794854145,[["agent-base@9","agent-base"],"debug","http-proxy-agent",["https-proxy-agent@9","https-proxy-agent"],["lru-cache@7","lru-cache"],"pac-proxy-agent","proxy-from-env","socks-proxy-agent"],{"desc":"Maps proxy protocols to `http.Agent` implementations","license":"MIT"}],
+  "proxy-agent-negotiate": ["1.1.0","npm:proxy-agent-negotiate@1.1.0","sha256-lvDuRh8+duU3/gPz+h9ibwT0SgH6oYdm0HNIWrx6X2Y=",1780937233,[],{"desc":"Negotiate/SPNEGO proxy authentication for proxy-agents","license":"MIT"}],
+  "proxy-from-env": ["2.1.0","npm:proxy-from-env@2.1.0","sha256-L20brRcF39KsxqbsGyEhKC1FXAyjtcYb6awS7EC/PMk=",1773513167,[],{"desc":"Offers getProxyForUrl to get the proxy URL for a URL, respecting the *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables.","license":"MIT"}],
+  "proxy-from-env@1": ["1.1.0","npm:proxy-from-env@1.1.0","sha256-hWI48SYmBlNnhQgUK/v05p6WiZDu2+UaemuGKrb16g8=",1583292919,[],{"desc":"Offers getProxyForUrl to get the proxy URL for a URL, respecting the *_PROXY (e.g. HTTP_PROXY) and NO_PROXY environment variables.","license":"MIT","pkg":"proxy-from-env"}],
+  "proxyquire": ["2.1.3","npm:proxyquire@2.1.3","sha256-iSpfqlDLXspIQVOVU259ORoBQFMi44qslMuJmIsyAu8=",1565618086,["fill-keys","module-not-found-error","resolve"],{"desc":"Proxies nodejs require in order to allow overriding dependencies during testing.","license":"MIT"}]
 }

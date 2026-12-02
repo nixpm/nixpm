@@ -1,0 +1,3 @@
+{
+  "@smithy/signature-v4": ["5.7.5","npm:@smithy/signature-v4@5.7.5","sha256-HsHRHOXOYgyBzFZfs7Vqb9bO+1O7UxVonJWIJwnBgZg=",1793288952,["@smithy/core","@smithy/types","tslib"],{"desc":"A standalone implementation of the AWS Signature V4 request signing algorithm","license":"Apache-2.0"}]
+}

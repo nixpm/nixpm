@@ -1,0 +1,3 @@
+{
+  "aggregate-error": ["5.1.0","npm:aggregate-error@5.1.0","sha256-5HjM+GzNKgFEdAY6VgHn8u5bCJH3fSrKjja+GOO4dt0=",1791995754,[["clean-stack@5","clean-stack"],["indent-string@5","indent-string"]],{"desc":"Create an error from multiple errors","license":"MIT"}]
+}

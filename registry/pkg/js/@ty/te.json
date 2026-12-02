@@ -1,0 +1,3 @@
+{
+  "@types/testing-library__jest-dom": ["6.0.0","npm:@types/testing-library__jest-dom@6.0.0","sha256-dsmaznuhuhGTyUxgkPX5okM90t0wLrd/LxX6wESEHcI=",1692124377,["@testing-library/jest-dom"],{"desc":"Stub TypeScript definitions entry for @testing-library/jest-dom, which provides its own types definitions","license":"MIT"}]
+}

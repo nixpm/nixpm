@@ -1,0 +1,3 @@
+{
+  "pirates": ["4.0.7","npm:pirates@4.0.7","sha256-xshth/rqOcwwqQfhPVG7Ceg1AOmlDd85tymhWGyDYpI=",1743074518,[],{"desc":"Properly hijack require, i.e., properly define require hooks and customizations","license":"MIT"}]
+}

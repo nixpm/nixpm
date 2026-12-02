@@ -1,0 +1,4 @@
+{
+  "teeny-request": ["11.1.1","npm:teeny-request@11.1.1","sha256-/iHYklQkaXhguQzJRoaB8JTuutEepeWbvz5QamxQXsw=",1792101493,[["http-proxy-agent@7","http-proxy-agent"],["https-proxy-agent@7","https-proxy-agent"],"node-fetch","stream-events"],{"desc":"Like request, but smaller.","license":"Apache-2.0"}],
+  "teeny-request@7": ["7.1.1","npm:teeny-request@7.1.1","sha256-RI53kVLcU4iNko38VihBVflJkCY8pYZ6ScI4VVwHcoM=",1625071880,[["http-proxy-agent@4","http-proxy-agent"],"https-proxy-agent",["node-fetch@2","node-fetch"],"stream-events",["uuid@8","uuid"]],{"desc":"Like request, but smaller.","license":"Apache-2.0","pkg":"teeny-request"}]
+}

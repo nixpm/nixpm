@@ -1,0 +1,4 @@
+{
+  "@ant-design/cssinjs": ["2.1.2","npm:@ant-design/cssinjs@2.1.2","sha256-xMMZzejAnJz8E+OkHHdWApC8V/4KkmM9EcH+aSvMK1M=",1772640057,[["@babel/runtime@7","@babel/runtime"],["@emotion/hash@0.8","@emotion/hash"],["@emotion/unitless@0.7","@emotion/unitless"],"@rc-component/util","clsx","csstype","stylis"],{"desc":"Component level cssinjs resolution for antd","license":"MIT"}],
+  "@ant-design/cssinjs-utils": ["2.1.2","npm:@ant-design/cssinjs-utils@2.1.2","sha256-Apvvdj2d5J6g0Qa1s/DxQ8me2O0Nj74c4wryilUE5fA=",1772641419,["@ant-design/cssinjs",["@babel/runtime@7","@babel/runtime"],"@rc-component/util"],{"desc":"A cssinjs util library to support Ant Design (antd) and its ecosystem libraries.","license":"MIT"}]
+}

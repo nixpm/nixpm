@@ -1,0 +1,3 @@
+{
+  "@jest/pattern": ["30.5.0","npm:@jest/pattern@30.5.0","sha256-n9YuSMwZhkf7H9C7Wept+mK+Jga3tl1Dx2pxz4zSkKY=",1787905715,["@types/node","jest-regex-util"],{"license":"MIT"}]
+}

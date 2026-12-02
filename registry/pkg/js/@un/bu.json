@@ -1,0 +1,3 @@
+{
+  "@unhead/bundler": ["3.5.3","npm:@unhead/bundler@3.5.3","sha256-QOLe3sBCmN/QBP77jtZ9LLNhD9TI366y/NiC+JNtrgA=",1795674927,["magic-string","oxc-walker","unplugin"],{"desc":"Unhead build-time optimizations for Vite and Webpack.","license":"MIT"}]
+}

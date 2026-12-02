@@ -1,0 +1,8 @@
+{
+  "@tsconfig/node10": ["1.0.14","npm:@tsconfig/node10@1.0.14","sha256-rseWCzIci/jOkYx6hCYidY7COp14xMLBBMWpgZEPCOY=",1794437560,[],{"desc":"A base TSConfig for working with Node 10.","license":"MIT"}],
+  "@tsconfig/node12": ["1.0.11","npm:@tsconfig/node12@1.0.11","sha256-KdfioqDAcrobvJ5mrjNDDRP1rxEsG18PSzBpBRyULAE=",1655353661,[],{"desc":"A base TSConfig for working with Node 12.","license":"MIT"}],
+  "@tsconfig/node14": ["1.0.3","npm:@tsconfig/node14@1.0.3","sha256-HBIEqGjrcHeVH/BJ1lxFXj/sfmyuOkNMj76VPI7JQK4=",1655353625,[],{"desc":"A base TSConfig for working with Node 14.","license":"MIT"}],
+  "@tsconfig/node16": ["1.0.4","npm:@tsconfig/node16@1.0.4","sha256-mmSYDDmKhdLv7Ms97wd1x0PNrOBN/AMfGqqmMslzBxs=",1683864694,[],{"desc":"A base TSConfig for working with Node 16.","license":"MIT"}],
+  "@tsconfig/node18": ["18.2.8","npm:@tsconfig/node18@18.2.8","sha256-4y/oyvHnkJtBtPku5R8IqOLWXrqm+N6V5kKVBHwxv5s=",1794437600,[],{"desc":"A base TSConfig for working with Node 18.","license":"MIT"}],
+  "@tsconfig/node20": ["20.1.11","npm:@tsconfig/node20@20.1.11","sha256-cEqJse3G6jPT2C/mgsDl9KwdAwpztK4I8rbRISYTEjY=",1794437528,[],{"desc":"A base TSConfig for working with Node 20.","license":"MIT"}]
+}

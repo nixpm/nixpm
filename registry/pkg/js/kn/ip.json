@@ -1,0 +1,3 @@
+{
+  "knip": ["6.48.0","npm:knip@6.48.0","sha256-tBJMsrNrOymIHpGBVhjwHu05GQ+PAuiP9wUxK4VNaDE=",1795377334,["formatly","get-tsconfig","jiti",["oxc-parser@0.156","oxc-parser"],"oxc-resolver","picomatch","smol-toml",["strip-json-comments@5","strip-json-comments"],"tinyglobby","unbash","yaml"],{"bin":{"knip":"bin/knip.js","knip-bun":"bin/knip-bun.js"},"desc":"Find and fix unused dependencies, exports and files in your TypeScript and JavaScript projects","license":"ISC"}]
+}

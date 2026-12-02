@@ -1,0 +1,4 @@
+{
+  "ylru": ["2.0.0","npm:ylru@2.0.0","sha256-zbGOmFxcQ8GCBcThj+kbNSS/KFvcGc7eKt3vy+kbUjk=",1719069964,[],{"desc":"Extends LRU base on hashlru","license":"MIT"}],
+  "ylru@1": ["1.4.0","npm:ylru@1.4.0","sha256-cyw2BgGCkmQ0TO1LDbtkmYpnxKgfspUwtRS7JBHSOxQ=",1711597475,[],{"desc":"Extends LRU base on hashlru","license":"MIT","pkg":"ylru"}]
+}

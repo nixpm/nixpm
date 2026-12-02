@@ -1,0 +1,8 @@
+{
+  "d3-sankey": ["0.12.3","npm:d3-sankey@0.12.3","sha256-XKBgZdu31C3HXgaER7Wg8gO8BYV7a13hTCjgJ4R5MPk=",1567384433,[["d3-array@2","d3-array"],["d3-shape@1","d3-shape"]],{"desc":"Visualize flow between nodes in a directed acyclic network.","license":"BSD-3-Clause"}],
+  "d3-scale": ["4.0.3","npm:d3-scale@4.0.3","sha256-ac6cSeTM3/vS2GKI1gXQBt1cSNcxxapYff1c/pnB3Jo=",1793688778,["d3-array","d3-format","d3-interpolate","d3-time","d3-time-format"],{"desc":"Encodings that map abstract data to visual representation.","license":"ISC"}],
+  "d3-scale-chromatic": ["3.1.1","npm:d3-scale-chromatic@3.1.1","sha256-mT0Tips/c9aP+q34x4XNkvdpisLWXxPgnnAZfS2j1Ao=",1793688309,["d3-color","d3-interpolate","d3-scale"],{"desc":"Sequential, diverging and categorical color schemes.","license":"ISC"}],
+  "d3-selection": ["3.0.1","npm:d3-selection@3.0.1","sha256-qqu1WhLIkjxPQVl0uJsdjkkftmPUJXVF6jiaiccSclQ=",1793689776,[],{"desc":"Data-driven DOM manipulation: select elements and join them to data.","license":"ISC"}],
+  "d3-shape": ["3.2.1","npm:d3-shape@3.2.1","sha256-KTip6XYP+sc64myTb+1K3HjW1ais24BMQ0mS1HUs2J4=",1793680185,["d3-path"],{"desc":"Graphical primitives for visualization, such as lines and areas.","license":"ISC"}],
+  "d3-shape@1": ["1.3.7","npm:d3-shape@1.3.7","sha256-9IW2w90hCeIkgPsB5Vg9El4SSN6MxNkFonol22ospew=",1573941166,[["d3-path@1","d3-path"]],{"desc":"Graphical primitives for visualization, such as lines and areas.","license":"BSD-3-Clause","pkg":"d3-shape"}]
+}

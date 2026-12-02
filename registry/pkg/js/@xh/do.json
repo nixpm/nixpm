@@ -1,0 +1,3 @@
+{
+  "@xhmikosr/downloader": ["16.3.1","npm:@xhmikosr/downloader@16.3.1","sha256-2h6V9yqHJRVde0FMBV5nXPXr0tvrZMjoa6UkTEEP9a8=",1785943472,["@xhmikosr/archive-type","@xhmikosr/decompress",["content-disposition@2","content-disposition"],"ext-name",["file-type@21","file-type"],["filenamify@7","filenamify"],["got@14","got"]],{"desc":"Download and extract files","license":"MIT"}]
+}

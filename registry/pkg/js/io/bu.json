@@ -1,0 +1,3 @@
+{
+  "iobuffer": ["5.4.0","npm:iobuffer@5.4.0","sha256-5geXUzFtxQcO4mfeQx5Q8YkxmT2204RIdzZ33Fe4NvU=",1741104757,[],{"desc":"Read and write binary data on ArrayBuffers","license":"MIT"}]
+}

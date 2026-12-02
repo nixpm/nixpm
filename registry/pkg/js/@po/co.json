@@ -1,0 +1,5 @@
+{
+  "@popperjs/core": ["2.11.8","npm:@popperjs/core@2.11.8","sha256-jS4xEBxSW+1dOEArwszzst82cxfP/bM/EZyj+WaeNfk=",1685122045,[],{"desc":"Tooltip and Popover Positioning Engine","license":"MIT"}],
+  "@poppinss/colors": ["4.1.6","npm:@poppinss/colors@4.1.6","sha256-fj6efSnVG0Fk3Cp6y1EPNFK2faCbagJ2jdLmUzH2nes=",1765524788,["kleur"],{"desc":"A wrapper on top of kleur with ability to write test against the color functions","license":"MIT"}],
+  "@posthog/core": ["1.69.2","npm:@posthog/core@1.69.2","sha256-nJefgEJA7tZMvFYmHJxfEN8hau46rv6+3+37IQVnxjY=",1795091402,["@posthog/types"],{"license":"MIT"}]
+}

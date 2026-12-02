@@ -1,0 +1,3 @@
+{
+  "@tinymce/tinymce-react": ["4.3.2","npm:@tinymce/tinymce-react@4.3.2","sha256-rX538nruFb+qS/K0SJKBV8mMAJQ4NzIkm4F41utjw8M=",1700528834,["prop-types","tinymce"],{"desc":"Official TinyMCE React Component","license":"MIT"}]
+}

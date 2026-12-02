@@ -1,0 +1,7 @@
+{
+  "@types/babel__code-frame": ["7.27.0","npm:@types/babel__code-frame@7.27.0","sha256-VfuKqwPPCQqpu5edNB8RH7IMZoKpQYUCOjnn09lOA90=",1768034355,[],{"desc":"TypeScript definitions for @babel/code-frame","license":"MIT"}],
+  "@types/babel__core": ["7.20.5","npm:@types/babel__core@7.20.5","sha256-+3t9wrn5xYC3dIpdivMRtHVX4vIAtkuYHrYsDJ8ZQC8=",1700523850,[["@babel/parser@7","@babel/parser"],["@babel/types@7","@babel/types"],"@types/babel__generator","@types/babel__template","@types/babel__traverse"],{"desc":"TypeScript definitions for @babel/core","license":"MIT"}],
+  "@types/babel__generator": ["7.27.0","npm:@types/babel__generator@7.27.0","sha256-LsC6iL8Ovb2xIB1BhAHas/2Db5g2KwYu59Vv8iiVt/Y=",1743696162,[["@babel/types@7","@babel/types"]],{"desc":"TypeScript definitions for @babel/generator","license":"MIT"}],
+  "@types/babel__template": ["7.4.4","npm:@types/babel__template@7.4.4","sha256-Diu7lhZCYIx6ammyuQEfVWlcf6C/aYw3kZV7WcSXeXY=",1699314008,[["@babel/parser@7","@babel/parser"],["@babel/types@7","@babel/types"]],{"desc":"TypeScript definitions for @babel/template","license":"MIT"}],
+  "@types/babel__traverse": ["7.28.0","npm:@types/babel__traverse@7.28.0","sha256-gbt9gYpxGAQNOC1PtNKjxLO1KHCncnpd8L/AVCzUugM=",1753995751,[["@babel/types@7","@babel/types"]],{"desc":"TypeScript definitions for @babel/traverse","license":"MIT"}]
+}

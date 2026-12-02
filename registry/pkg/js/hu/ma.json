@@ -1,3 +1,9 @@
 {
-  "human-signals": ["8.0.1","npm:human-signals@8.0.1","sha256-GLDCMvyIs0rcMtUGF55tbgCqYVcVfQhlEKjFYb4DTuM=",1743216226,[],{"desc":"Human-friendly process signals","license":"Apache-2.0"}]
+  "human-id": ["4.2.2","npm:human-id@4.2.2","sha256-aOoZVGT1jWiHCtj0+znP99zdovYxhlbdsENKC8gfYuI=",1791125286,[],{"bin":{"human-id":"dist/cli.js"},"desc":"Returns from a pool of 15m human-readable IDs","license":"MIT"}],
+  "human-signals": ["8.0.1","npm:human-signals@8.0.1","sha256-GLDCMvyIs0rcMtUGF55tbgCqYVcVfQhlEKjFYb4DTuM=",1743216226,[],{"desc":"Human-friendly process signals","license":"Apache-2.0"}],
+  "human-signals@1": ["1.1.1","npm:human-signals@1.1.1","sha256-KCDPT1XvD3eMS6QdvNyZodnMRLfaeDVZZbqo/9rvQVs=",1571220802,[],{"desc":"Human-friendly process signals","license":"Apache-2.0","pkg":"human-signals"}],
+  "human-signals@2": ["2.1.0","npm:human-signals@2.1.0","sha256-KRp+zRfFzMRydLkYqjMF4hAY131GmpbWfJB3Lgxiia4=",1584198637,[],{"desc":"Human-friendly process signals","license":"Apache-2.0","pkg":"human-signals"}],
+  "human-signals@5": ["5.0.0","npm:human-signals@5.0.0","sha256-Cx1vfMo/iIkr09DgSog63QyTD0QWIBSy6n2r0K/L86Y=",1684021792,[],{"desc":"Human-friendly process signals","license":"Apache-2.0","pkg":"human-signals"}],
+  "humanize-ms": ["1.2.1","npm:humanize-ms@1.2.1","sha256-x7vcChv+U2bEhLUbKzIjqWvIo639OXoEu0KdELFrvCI=",1495168289,["ms"],{"desc":"transform humanize time to ms","license":"MIT"}],
+  "humanize-ms@2": ["2.0.0","npm:humanize-ms@2.0.0","sha256-ZUCcUQVk9NKiGQiv34wk+y4NAhcj6fpJf8qtGN49jHQ=",1733996083,["ms"],{"desc":"transform humanize time to ms","license":"MIT","pkg":"humanize-ms"}]
 }

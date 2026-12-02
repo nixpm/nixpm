@@ -1,0 +1,3 @@
+{
+  "@ember-data/json-api": ["5.9.1","npm:@ember-data/json-api@5.9.1","sha256-XYcXCuZ2LwuxkHwkxI7Xz+aKyABMQYUuS/M1aTYUKtA=",1788592697,["@embroider/macros","@warp-drive/core","@warp-drive/json-api","@warp-drive/utilities"],{"desc":"(Legacy) JSON:API document and resource cache implementation for EmberData","license":"MIT"}]
+}

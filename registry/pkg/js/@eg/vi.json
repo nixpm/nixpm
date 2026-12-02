@@ -1,0 +1,3 @@
+{
+  "@eggjs/view": ["4.1.0","npm:@eggjs/view@4.1.0","sha256-t99ypen/qOpie/tFT3HYbhKVnwXLBEs97pbjsxXK95I=",1791361215,["is-type-of","utility"],{"desc":"Base view plugin for egg","license":"MIT"}]
+}

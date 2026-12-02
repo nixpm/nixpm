@@ -1,0 +1,4 @@
+{
+  "@types/enzyme": ["3.10.19","npm:@types/enzyme@3.10.19","sha256-+lmPJQCyZIW/jewiANj/Wt9fFcHPdAEOT8N7njXmFBc=",1746473565,["@types/cheerio",["@types/react@16","@types/react"]],{"desc":"TypeScript definitions for enzyme","license":"MIT"}],
+  "@types/enzyme-adapter-react-16": ["1.0.9","npm:@types/enzyme-adapter-react-16@1.0.9","sha256-9hmrcUJ6/Tf0JR/re64+s7cv7nPMtNu933GwvDjRaQw=",1699323466,["@types/enzyme"],{"desc":"TypeScript definitions for enzyme-adapter-react-16","license":"MIT"}]
+}

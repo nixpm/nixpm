@@ -1,0 +1,3 @@
+{
+  "mv": ["2.1.1","npm:mv@2.1.1","sha256-dQK7k6xHCC4DQ7a/Hgu2RubCOFTHDfFN6KeeZwP7f2o=",1435010813,[["mkdirp@0.5","mkdirp"],"ncp",["rimraf@2","rimraf"]],{"desc":"fs.rename but works across devices. same as the unix utility 'mv'","license":"MIT"}]
+}

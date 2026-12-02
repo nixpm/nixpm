@@ -1,0 +1,3 @@
+{
+  "@jest/fake-timers": ["30.5.2","npm:@jest/fake-timers@30.5.2","sha256-BqDq2yf4EH5+yq1kLjxfB/+hDeHxkTuISJQmKAMRmHY=",1789739813,["@jest/types","@sinonjs/fake-timers","@types/node","jest-message-util","jest-mock","jest-util"],{"license":"MIT"}]
+}

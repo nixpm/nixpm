@@ -1,0 +1,4 @@
+{
+  "hyperdyperid": ["1.2.0","npm:hyperdyperid@1.2.0","sha256-zaBij10piZvuFeZaIhUEQaJm8R/hYnjAAZd1Wi5kK1Q=",1650733828,[],{"license":"MIT"}],
+  "hyperlinker": ["1.0.0","npm:hyperlinker@1.0.0","sha256-/k8l5/cM1akfHvjVkSkWYskx0AXJB4acib/PylP54wY=",1511839984,[],{"desc":"Write hyperlinks in the terminal.","license":"MIT"}]
+}

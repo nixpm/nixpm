@@ -1,0 +1,4 @@
+{
+  "@storybook/client-logger": ["7.6.24","npm:@storybook/client-logger@7.6.24","sha256-t1urKAec5iLwB8AOA9t50RmIZALNJ9CZWDVqKW3AdZk=",1772795425,["@storybook/global"],{"license":"MIT"}],
+  "@storybook/client-logger@5": ["5.3.21","npm:@storybook/client-logger@5.3.21","sha256-wqxCwJM3KxKmVCkb48L/g1nhYye/KlXrMnxMhHwE+lI=",1598573391,["core-js"],{"license":"MIT","pkg":"@storybook/client-logger"}]
+}

@@ -1,0 +1,3 @@
+{
+  "outpipe": ["1.1.1","npm:outpipe@1.1.1","sha256-1mUGDykI3qiU4Q8q7paaNS4QypITx9b1gzusouxPgZc=",1428119780,["shell-quote"],{"desc":"write output to a file through shell commands","license":"MIT"}]
+}

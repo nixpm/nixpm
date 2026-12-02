@@ -1,0 +1,3 @@
+{
+  "ware": ["1.3.0","npm:ware@1.3.0","sha256-75qw3vk7kquiyEvfOiUV3GAPjuCzmG7rmjhDDtHgmRo=",1430445805,["wrap-fn"],{"desc":"Easily create your own middleware layer.","license":"MIT"}]
+}

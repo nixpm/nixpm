@@ -1,0 +1,3 @@
+{
+  "@ant-design/react-slick": ["2.0.0","npm:@ant-design/react-slick@2.0.0","sha256-EIJnaVycX5xA9LPQkq49lAsrjfANFvM1DWkKRm/UTBQ=",1764863171,[["@babel/runtime@7","@babel/runtime"],"clsx","json2mq","throttle-debounce"],{"desc":"React port of slick carousel","license":"MIT"}]
+}

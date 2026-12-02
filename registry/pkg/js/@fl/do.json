@@ -1,0 +1,3 @@
+{
+  "@floating-ui/dom": ["1.8.0","npm:@floating-ui/dom@1.8.0","sha256-63pgyrmccOETZNo7iJOdDO/A/p6E0uviSqhPkscirAY=",1783759292,["@floating-ui/core","@floating-ui/utils"],{"desc":"Floating UI for the web","license":"MIT"}]
+}

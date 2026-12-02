@@ -1,0 +1,3 @@
+{
+  "is-jpg": ["2.0.0","npm:is-jpg@2.0.0","sha256-x3MofTlbcgbR3GqkHAZGPN6DxZm0HZoSmBB99XdmcJY=",1521733969,[],{"desc":"Check if a Buffer/Uint8Array is a JPEG image","license":"MIT"}]
+}

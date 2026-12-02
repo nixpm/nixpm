@@ -1,0 +1,5 @@
+{
+  "@formatjs/intl": ["6.2.1","npm:@formatjs/intl@6.2.1","sha256-yU7U0eIjdhMaBMivZ7YSKygdRf7kh4duh2bcsAwS4Wo=",1795409904,["@formatjs/fast-memoize","@formatjs/icu-messageformat-parser","intl-messageformat"],{"desc":"Internationalize JS apps. This library provides an API to format dates, numbers, and strings, including pluralization and handling translations.","license":"MIT"}],
+  "@formatjs/intl-localematcher": ["0.10.3","npm:@formatjs/intl-localematcher@0.10.3","sha256-x9gX3kNjP1XWHbqMvt2kkcaE3D6JeqPpdzeU/ctu1Cs=",1795660262,["@formatjs/fast-memoize"],{"desc":"Intl.LocaleMatcher ponyfill","license":"MIT"}],
+  "@formatjs/intl-localematcher@0.8": ["0.8.2","npm:@formatjs/intl-localematcher@0.8.2","sha256-ae69IgtmCbJdj8oP9gPRsNzL8JtjgjmEK+nZl0d3Gd4=",1773630197,[["@formatjs/fast-memoize@3","@formatjs/fast-memoize"]],{"desc":"Intl.LocaleMatcher ponyfill","license":"MIT","pkg":"@formatjs/intl-localematcher"}]
+}

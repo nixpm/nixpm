@@ -1,0 +1,3 @@
+{
+  "electron-to-chromium": ["1.5.495","npm:electron-to-chromium@1.5.495","sha256-kCgWsmaMtM1BnwHBgiy08ph0yH/32eeZ4t1MXTWxcEk=",1795734233,[],{"desc":"Provides a list of electron-to-chromium version mappings","license":"ISC"}]
+}

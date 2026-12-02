@@ -1,0 +1,3 @@
+{
+  "@algolia/ingestion": ["1.65.0","npm:@algolia/ingestion@1.65.0","sha256-BbqJ9W8f396/+FlaqJFkkX5tl0qqzhflQYrSFBkU7Qs=",1794923576,["@algolia/client-common","@algolia/requester-browser-xhr","@algolia/requester-fetch","@algolia/requester-node-http"],{"desc":"JavaScript client for ingestion","license":"MIT"}]
+}

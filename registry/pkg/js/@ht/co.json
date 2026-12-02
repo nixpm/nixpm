@@ -1,0 +1,4 @@
+{
+  "@html-eslint/core": ["0.66.1","npm:@html-eslint/core@0.66.1","sha256-2ERAMGLkqK8tDwdOlmRDYVqZVv5seOAAwAKW1R/goqE=",1789572209,["@html-eslint/types","html-standard"],{"desc":"Core HTML validation logic for html-eslint","license":"MIT"}],
+  "@html-eslint/core@0.64": ["0.64.0","npm:@html-eslint/core@0.64.0","sha256-LPQ9QGV3WexOXYat6zT3+yGgwBqyE7SeIU+wEfpy43g=",1783673078,[["@html-eslint/types@0.64","@html-eslint/types"],"html-standard"],{"desc":"Core HTML validation logic for html-eslint","license":"MIT","pkg":"@html-eslint/core"}]
+}

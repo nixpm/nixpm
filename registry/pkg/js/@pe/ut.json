@@ -1,0 +1,4 @@
+{
+  "@peculiar/utils": ["4.1.1","npm:@peculiar/utils@4.1.1","sha256-sYm34JtfMMOcEyrL+jG56f+tGwaQy6UPGhG+CKI2mvw=",1794825586,[],{"desc":"Modern byte, encoding, integer, converter registry, and PEM utilities for TypeScript projects.","license":"MIT"}],
+  "@peculiar/utils@2": ["2.0.3","npm:@peculiar/utils@2.0.3","sha256-BSG3K4ZDfK/shyFvRjutoz36ow1lrKQ7Zjr2zEhDVwE=",1777662319,["tslib"],{"desc":"Modern byte, encoding, converter registry, and PEM utilities for TypeScript projects.","license":"MIT","pkg":"@peculiar/utils"}]
+}

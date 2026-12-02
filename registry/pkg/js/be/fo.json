@@ -1,0 +1,3 @@
+{
+  "before-after-hook": ["4.0.0","npm:before-after-hook@4.0.0","sha256-WtaaywEaDNiYO9rB7ZN0uIywmEtygxxZoDR8jndwm5g=",1747089453,[],{"desc":"asynchronous before/error/after hooks for internal functionality","license":"Apache-2.0"}]
+}

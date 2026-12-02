@@ -1,0 +1,3 @@
+{
+  "@open-draft/deferred-promise": ["3.0.0","npm:@open-draft/deferred-promise@3.0.0","sha256-WaFlW9T5XPrrICp8+wEk2nlffBvnL6Nh4bEgxUCm2a0=",1774371179,[],{"desc":"A Promise-compatible abstraction that defers resolving/rejecting promises to another closure.","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "p-filter": ["4.1.0","npm:p-filter@4.1.0","sha256-C1mVPNrK3MzWb2z8nJVHe2540ACpmE6oGYv1KEAS0Lc=",1703692976,["p-map"],{"desc":"Filter promises concurrently","license":"MIT"}],
+  "p-finally": ["3.0.0","npm:p-finally@3.0.0","sha256-1O0NttRJuUGIWqQ/hN0D/X/bzVmQylLZ5QMKX+5pciE=",1617946959,[],{"desc":"`Promise#finally()` ponyfill - Invoked when the promise is settled regardless of outcome","license":"MIT"}],
+  "p-finally@1": ["1.0.0","npm:p-finally@1.0.0","sha256-D02zpl/m5lkO94Yc1X+Z4dCFDrS2MqX8FzaGdPx5Z/8=",1477029729,[],{"desc":"`Promise#finally()` ponyfill - Invoked when the promise is settled regardless of outcome","license":"MIT","pkg":"p-finally"}]
+}

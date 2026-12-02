@@ -1,0 +1,3 @@
+{
+  "xcode": ["4.0.0","npm:xcode@4.0.0","sha256-BiWkf/EGv9tgP5pPxHM+ulsNakJvV644lmUQOY6MmAU=",1792488884,["simple-plist"],{"desc":"parser for xcodeproj/project.pbxproj files","license":"Apache-2.0"}]
+}

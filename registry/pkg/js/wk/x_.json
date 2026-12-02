@@ -1,0 +1,3 @@
+{
+  "wkx": ["0.5.0","npm:wkx@0.5.0","sha256-oZbZOBQCt+9mIdahO+YGm+i6i7CYyXMbRPbRS43EgME=",1585243727,["@types/node"],{"desc":"A WKT/WKB/EWKT/EWKB/TWKB/GeoJSON parser and serializer","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "pkce-challenge": ["6.0.1","npm:pkce-challenge@6.0.1","sha256-MUSLbW2iSY5QhzhFkHwa6Pbr5VDDR1FKFS4WYOi5bvU=",1794891880,[],{"desc":"Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair","license":"MIT"}],
+  "pkce-challenge@5": ["5.0.2","npm:pkce-challenge@5.0.2","sha256-B9hy4ShzS4LJEO+0mIg4vu9nByOPqlTj0okM4E83NNw=",1795289922,[],{"desc":"Generate or verify a Proof Key for Code Exchange (PKCE) challenge pair","license":"MIT","pkg":"pkce-challenge"}]
+}

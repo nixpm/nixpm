@@ -1,0 +1,7 @@
+{
+  "chai": ["6.3.0","npm:chai@6.3.0","sha256-6/1m6cMUfcThA9wHZVGsUepZK4UvmzGm9AWPHXQOGSo=",1790795884,[],{"desc":"BDD/TDD assertion library for node.js and the browser. Test framework agnostic.","license":"MIT"}],
+  "chai-as-promised": ["8.0.2","npm:chai-as-promised@8.0.2","sha256-12zfqR6VgNlaH3R+459vsE+QXbSnjBGNqvnIDbBWdbA=",1755883650,["check-error"],{"desc":"Extends Chai with assertions about promises.","license":"MIT"}],
+  "chai-nightwatch": ["0.5.3","npm:chai-nightwatch@0.5.3","sha256-6okpJMQrk4AHbCsjBrmruNj8ytI5yRylx6wq6nM96YU=",1643922952,[["assertion-error@1","assertion-error"]],{"license":"MIT"}],
+  "chai-spies": ["1.1.0","npm:chai-spies@1.1.0","sha256-zkz2fur+9ElK+ec63cp19rTBhxn37/7vSVbvsC44h30=",1698754280,[],{"desc":"Spies for the Chai assertion library.","license":"MIT"}],
+  "chai@5": ["5.3.3","npm:chai@5.3.3","sha256-iXIGx619UnqagR/ip0h9kG7jRyKLSYtmE1CBHl6S1sQ=",1755883461,["assertion-error","check-error","deep-eql","loupe","pathval"],{"desc":"BDD/TDD assertion library for node.js and the browser. Test framework agnostic.","license":"MIT","pkg":"chai"}]
+}

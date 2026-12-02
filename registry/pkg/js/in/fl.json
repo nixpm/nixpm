@@ -1,0 +1,6 @@
+{
+  "inflation": ["2.1.0","npm:inflation@2.1.0","sha256-asFjIE7uEaVeT15AHM6WHnKsOCKpngthzt1HZ5ahJMY=",1697259417,[],{"desc":"Easily unzip an HTTP stream","license":"MIT"}],
+  "inflection": ["1.13.4","npm:inflection@1.13.4","sha256-vmGHwNoRnhuD2ypUQcnEWV01cbO1vFPZlzb5xQK1tNk=",1663483802,[],{"desc":"A port of inflection-js to node.js module","license":"MIT"}],
+  "inflection@3": ["3.0.2","npm:inflection@3.0.2","sha256-0tiVbCxLhfvtaQM07hKMuwSxNrhhmU0TyjLmVY562a8=",1736280262,[],{"desc":"A port of inflection-js to node.js module","license":"MIT","pkg":"inflection"}],
+  "inflight": ["1.0.6","npm:inflight@1.0.6","sha256-QYcVNxVNod45ft7XJVhWJCKuVPN95a8FwfAefYWKqhg=",1476330809,["once","wrappy"],{"desc":"Add callbacks to requests in flight to avoid async duplication","license":"ISC"}]
+}

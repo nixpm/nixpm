@@ -1,0 +1,5 @@
+{
+  "es-module-lexer": ["3.0.5","npm:es-module-lexer@3.0.5","sha256-WPB/l7HV8WnURpruX1UpBS2tdkS060OZmqMyEqyYTOc=",1794814202,[],{"desc":"Lexes ES modules returning their import/export metadata","license":"MIT"}],
+  "es-module-lexer@1": ["1.7.0","npm:es-module-lexer@1.7.0","sha256-kYXb9SRv61zBJDQzH47o4arh/ojFRhYYmZZsQxufCIc=",1745360527,[],{"desc":"Lexes ES modules returning their import/export metadata","license":"MIT","pkg":"es-module-lexer"}],
+  "es-module-lexer@2": ["2.3.2","npm:es-module-lexer@2.3.2","sha256-W6a9T5ti9ZfvEL3cSu6NYe2rK/q929O/MgQh6ZlUTzo=",1786931856,[],{"desc":"Lexes ES modules returning their import/export metadata","license":"MIT","pkg":"es-module-lexer"}]
+}

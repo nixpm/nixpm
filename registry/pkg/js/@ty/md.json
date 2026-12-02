@@ -1,0 +1,6 @@
+{
+  "@types/mdast": ["4.0.4","npm:@types/mdast@4.0.4","sha256-4LtlAR7ZCjQavwYJrm+nEoqMpToTAcqzznieWM9oAqE=",1715672137,["@types/unist"],{"desc":"TypeScript definitions for mdast","license":"MIT"}],
+  "@types/mdast@3": ["3.0.15","npm:@types/mdast@3.0.15","sha256-XCi9mTmLhmbuda5mfZKitBeqpivm3siWo7c0io48I6w=",1699388736,[["@types/unist@2","@types/unist"]],{"desc":"TypeScript definitions for mdast","license":"MIT","pkg":"@types/mdast"}],
+  "@types/mdurl": ["2.0.0","npm:@types/mdurl@2.0.0","sha256-ja7rALMEpn/Q2jXkclOrjpj4tk8uCPyG1V6qYB2HkbU=",1714586890,[],{"desc":"TypeScript definitions for mdurl","license":"MIT"}],
+  "@types/mdx": ["2.0.14","npm:@types/mdx@2.0.14","sha256-wO9xIuLBU2ONJCI1fxBH0lAb1XVOxnMdMJ50I+A6n2Y=",1780717510,[],{"desc":"TypeScript definitions for mdx","license":"MIT"}]
+}

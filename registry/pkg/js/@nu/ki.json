@@ -1,0 +1,3 @@
+{
+  "@nuxt/kit": ["4.7.0","npm:@nuxt/kit@4.7.0","sha256-7KHYXj7lqRM/08QCQ8A+mNxOuu/qhwfnDcAYywI4JyU=",1795476108,["consola","defu","destr","errx","exsolve",["ignore@7","ignore"],"klona","microdiff","nostics","package-manager-detector","pathe","rc9","rou3","scule","std-env","tinyexec","tinyglobby","unctx","verkit"],{"desc":"Toolkit for authoring modules and interacting with Nuxt","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@jimp/jpeg-js": ["2.2.0","npm:@jimp/jpeg-js@2.2.0","sha256-UVhfbEt1Hw1FhL41VkbRvpmthMX4wjWQpxnLyl2/60s=",1795629462,[],{"desc":"JPEG encoder and decoder in pure JavaScript, for Node.js and browsers. A maintained fork of jpeg-js.","license":"BSD-3-Clause AND Apache-2.0 AND IJG"}]
+}

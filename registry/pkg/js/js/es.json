@@ -1,0 +1,7 @@
+{
+  "jsesc": ["3.1.0","npm:jsesc@3.1.0","sha256-BllVFjJr98NzSOrwJnI2K39BxLfz6iNWujcC+zPgEd8=",1733905474,[],{"bin":{"jsesc":"bin/jsesc"},"desc":"Given some data, jsesc returns the shortest possible stringified & ASCII-safe representation of that data.","license":"MIT"}],
+  "jsesc@0.3": ["0.3.0","npm:jsesc@0.3.0","sha256-FP+MG4CNf3goyjXPXsLB3Fou33ijY0GsYR7JxeS7wVc=",1374915831,[],{"bin":{"jsesc":"bin/jsesc"},"desc":"A JavaScript library for escaping JavaScript strings while generating the shortest possible valid output.","pkg":"jsesc"}],
+  "jsesc@0.5": ["0.5.0","npm:jsesc@0.5.0","sha256-bN1ULR4jepGtAsuG0yYWBf840QoDfw7ua+2uo4Oi57g=",1408357953,[],{"bin":{"jsesc":"bin/jsesc"},"desc":"A JavaScript library for escaping JavaScript strings while generating the shortest possible valid output.","pkg":"jsesc"}],
+  "jsesc@1": ["1.3.0","npm:jsesc@1.3.0","sha256-Db1JP3eNtwCN5KK7m5GtktBd0NUKd5Ux2tWagfXl6Is=",1464619780,[],{"bin":{"jsesc":"bin/jsesc"},"desc":"A JavaScript library for escaping JavaScript strings while generating the shortest possible valid output.","license":"MIT","pkg":"jsesc"}],
+  "jsesc@2": ["2.5.2","npm:jsesc@2.5.2","sha256-VzeXB9PvqZY9dcodPxeMGHJ9YldUc7jTJQQ8RMZH17A=",1541713841,[],{"bin":{"jsesc":"bin/jsesc"},"desc":"Given some data, jsesc returns the shortest possible stringified & ASCII-safe representation of that data.","license":"MIT","pkg":"jsesc"}]
+}

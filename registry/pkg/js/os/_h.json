@@ -1,0 +1,4 @@
+{
+  "os-homedir": ["2.0.0","npm:os-homedir@2.0.0","sha256-Z8eP2zz17iKO0NXGQt4/Mimky3kBuFfoGarIDO3d/yg=",1541675918,[],{"desc":"Node.js 4 `os.homedir()` ponyfill","license":"MIT"}],
+  "os-homedir@1": ["1.0.2","npm:os-homedir@1.0.2","sha256-ZK69mc+uajV9YduyJzQVAur8h8FvvCxpxFv+AQSQCeM=",1475211521,[],{"desc":"Node.js 4 `os.homedir()` ponyfill","license":"MIT","pkg":"os-homedir"}]
+}

@@ -1,0 +1,3 @@
+{
+  "recompose": ["0.30.0","npm:recompose@0.30.0","sha256-o/3CL+t8TpBDcd1KB5XCm+HirChcDOMqu37TLdFT6hk=",1535622866,[["@babel/runtime@7","@babel/runtime"],"change-emitter",["fbjs@0.8","fbjs"],["hoist-non-react-statics@2","hoist-non-react-statics"],"react-lifecycles-compat",["symbol-observable@1","symbol-observable"]],{"desc":"A React utility belt for function components and higher-order components","license":"MIT"}]
+}

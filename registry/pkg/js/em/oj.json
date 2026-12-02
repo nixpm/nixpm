@@ -1,3 +1,10 @@
 {
-  "emoji-regex": ["10.6.0","npm:emoji-regex@10.6.0","sha256-F73S+qiRd72XvOXVIhs8+GJhDowV34eg+4teGgGwcfY=",1760343231,[],{"desc":"A regular expression to match all Emoji-only symbols as per the Unicode Standard.","license":"MIT"}]
+  "emoji-regex": ["10.6.0","npm:emoji-regex@10.6.0","sha256-F73S+qiRd72XvOXVIhs8+GJhDowV34eg+4teGgGwcfY=",1760343231,[],{"desc":"A regular expression to match all Emoji-only symbols as per the Unicode Standard.","license":"MIT"}],
+  "emoji-regex-xs": ["2.0.1","npm:emoji-regex-xs@2.0.1","sha256-6sVxpXArbqIfYRyAro47eJFAdve4eoYJ5d6GWEbGXgI=",1745326069,[],{"desc":"A regular expression to match all emoji-only symbols","license":"MIT"}],
+  "emoji-regex-xs@1": ["1.0.0","npm:emoji-regex-xs@1.0.0","sha256-Sun36U4eJL7CD5h8WIBx+LGs+55wxhW76RPMEkcQfJ4=",1719591748,[],{"desc":"A regular expression to match all emoji-only symbols","license":"MIT","pkg":"emoji-regex-xs"}],
+  "emoji-regex@7": ["7.0.3","npm:emoji-regex@7.0.3","sha256-VwcNgz/UbV/rDpYLbPL34EpEHdIhrATQaez1gZxA9dg=",1545388005,[],{"desc":"A regular expression to match all Emoji-only symbols as per the Unicode Standard.","license":"MIT","pkg":"emoji-regex"}],
+  "emoji-regex@8": ["8.0.0","npm:emoji-regex@8.0.0","sha256-WRW3MHslwJkKGL+xt09TThHNLeRiKIcUGIk1j+ewTpc=",1551812303,[],{"desc":"A regular expression to match all Emoji-only symbols as per the Unicode Standard.","license":"MIT","pkg":"emoji-regex"}],
+  "emoji-regex@9": ["9.2.2","npm:emoji-regex@9.2.2","sha256-xe6KVH2H1EXdHa5Y6sUeVZkWIZ4UESKkgS8f+/ZRNB4=",1614682689,[],{"desc":"A regular expression to match all Emoji-only symbols as per the Unicode Standard.","license":"MIT","pkg":"emoji-regex"}],
+  "emojilib": ["2.4.0","npm:emojilib@2.4.0","sha256-Vs8GcCkLuLOR968QOT7D1T8VBXdm8DOPLTwcxpMW0es=",1542756846,[],{"desc":"Emoji keyword library.","license":"MIT"}],
+  "emojis-list": ["3.0.0","npm:emojis-list@3.0.0","sha256-DxuzGeJnRf7QiDVviBdn7nbbKCGdZQPkn21k7UzfE9Y=",1557658385,[],{"desc":"Complete list of standard emojis.","license":"MIT"}]
 }

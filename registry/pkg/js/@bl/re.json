@@ -1,0 +1,3 @@
+{
+  "@bloomberg/record-tuple-polyfill": ["0.0.4","npm:@bloomberg/record-tuple-polyfill@0.0.4","sha256-67XDxizH9CygwejCnlECR9Yi/i2GumAcheXxEhTsEwg=",1635277260,[],{"desc":"A polyfill for the Record and Tuple Stage 2 ECMAScript proposal.","license":"Apache-2.0"}]
+}

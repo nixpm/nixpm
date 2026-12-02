@@ -1,0 +1,4 @@
+{
+  "touch": ["3.1.1","npm:touch@3.1.1","sha256-hBFf2wy/hBK7c7dG3kqgO8hL8UNCSh8SIQiAdjEPvLA=",1715700171,[],{"bin":{"nodetouch":"bin/nodetouch.js"},"desc":"like touch(1) in node","license":"ISC"}],
+  "touch@1": ["1.0.0","npm:touch@1.0.0","sha256-tDT2GVlOvmTL46dNYM6ULT6Vso9TUdWSIsvppSvWH+E=",1437093520,[["nopt@1","nopt"]],{"bin":{"touch":"bin/touch.js"},"desc":"like touch(1) in node","license":"ISC","pkg":"touch"}]
+}

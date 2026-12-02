@@ -1,0 +1,4 @@
+{
+  "empathic": ["2.1.0","npm:empathic@2.1.0","sha256-Zp227/ktMxYlvTAtEnwj3mmWhEO8fE3Q5bDjz7+uyOk=",1789771269,[],{"desc":"A set of small and fast Node.js utilities to understand your pathing needs.","license":"MIT"}],
+  "empathic@2": ["2.0.0","npm:empathic@2.0.0","sha256-3S9NFGTIqstWzDNmJSLyjQXdNimMXCQaVAsQZCEkBMw=",1750433966,[],{"desc":"A set of small and fast Node.js utilities to understand your pathing needs.","license":"MIT","pkg":"empathic"}]
+}

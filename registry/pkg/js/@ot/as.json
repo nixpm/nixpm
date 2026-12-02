@@ -1,0 +1,3 @@
+{
+  "@ota-meshi/ast-token-store": ["0.3.0","npm:@ota-meshi/ast-token-store@0.3.0","sha256-58fv29JfLix8c6ZXdaC8AkAQyaXGFmgamd6jPfIJcwc=",1771804221,[],{"desc":"A class library that provides an API similar to ESLint's token store","license":"MIT"}]
+}

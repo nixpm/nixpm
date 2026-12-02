@@ -1,0 +1,4 @@
+{
+  "trough": ["2.2.0","npm:trough@2.2.0","sha256-dUK1WjDRmKHKKHh8xkGCfesMgAxZmrs1bM1106m+SkA=",1707146829,[],{"desc":"`trough` is middleware","license":"MIT"}],
+  "trough@1": ["1.0.5","npm:trough@1.0.5","sha256-22JhyI+RX6xEOpbexeBEWviQNE4C2VbVjQH5CPbGwa4=",1579945204,[],{"desc":"Middleware: a channel used to convey a liquid","license":"MIT","pkg":"trough"}]
+}

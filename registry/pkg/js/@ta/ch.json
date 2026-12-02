@@ -1,0 +1,3 @@
+{
+  "@tapjs/chdir": ["3.3.13","npm:@tapjs/chdir@3.3.13","sha256-21m7Ix+G2nOsqe+PsU30FARY+9rvbjO2joDV5HQbJeM=",1793744326,[],{"desc":"a built-in tap extension for t.chdir()","license":"BlueOak-1.0.0"}]
+}

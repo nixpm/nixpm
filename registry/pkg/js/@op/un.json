@@ -1,0 +1,3 @@
+{
+  "@open-draft/until": ["3.0.1","npm:@open-draft/until@3.0.1","sha256-cbVpmsZv4ffs6tBZMgQA1/BWXkxzrTy1DfIuh3juUcc=",1758364533,[],{"desc":"Gracefully handle a Promise using async/await.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@tokenizer/token": ["0.3.0","npm:@tokenizer/token@0.3.0","sha256-RlIpkCI6ut0exCwOGPh94B4gb4K6shvxKPCxZ1bbBH8=",1626116207,[],{"desc":"TypeScript definition for strtok3 token","license":"MIT"}]
+}

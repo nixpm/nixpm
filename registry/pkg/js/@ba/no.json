@@ -1,0 +1,3 @@
+{
+  "@babel/node": ["8.1.2","npm:@babel/node@8.1.2","sha256-8qamuKJoMRbYqrQVCOzHBP6TS1Nw9eCdtKfsv5F3u0s=",1794426951,["@babel/register",["commander@14","commander"],"core-js","v8flags"],{"bin":{"babel-node":"bin/babel-node.js"},"desc":"Babel command line","license":"MIT"}]
+}

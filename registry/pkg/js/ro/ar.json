@@ -1,0 +1,3 @@
+{
+  "roarr": ["2.15.4","npm:roarr@2.15.4","sha256-0vFObbf2oI6LmxokAf09j+ueoot4qimqMpuzX2aElxA=",1600096319,["boolean","detect-node","globalthis","json-stringify-safe","semver-compare","sprintf-js"],{"desc":"JSON logger for Node.js and browser.","license":"BSD-3-Clause"}]
+}

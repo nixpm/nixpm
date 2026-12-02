@@ -1,0 +1,3 @@
+{
+  "condense-newlines": ["0.2.1","npm:condense-newlines@0.2.1","sha256-C3xuAtwf/v569jbh2a/Z3Yfk+hlPUE53SwleS6eRXJg=",1461449717,[["extend-shallow@2","extend-shallow"],"is-whitespace",["kind-of@3","kind-of"]],{"desc":"Replace extraneous newlines with a single newline, or pass a specified number of newlines to use.","license":"MIT"}]
+}

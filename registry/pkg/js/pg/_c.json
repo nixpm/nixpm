@@ -1,0 +1,5 @@
+{
+  "pg-cloudflare": ["1.4.1","npm:pg-cloudflare@1.4.1","sha256-LnSYghulg9xa3Xxpq+9gUD3E94TOzsm2a8wU11KJmrk=",1790782726,[],{"desc":"A socket implementation that can run on Cloudflare Workers using native TCP connections.","license":"MIT"}],
+  "pg-connection-string": ["2.14.1","npm:pg-connection-string@2.14.1","sha256-4Hu2nEK45Wg3d4obC2IS6J3PI2i8P0eU+1cNmL5KbYo=",1790782745,[],{"desc":"Functions for dealing with a PostgreSQL connection string","license":"MIT"}],
+  "pg-connection-string@2": ["2.6.2","npm:pg-connection-string@2.6.2","sha256-2Jb0mt7ciVw+bj6mPqFUj3vn4qtdSi7fyJshq0MGZzQ=",1690861044,[],{"desc":"Functions for dealing with a PostgresSQL connection string","license":"MIT","pkg":"pg-connection-string"}]
+}

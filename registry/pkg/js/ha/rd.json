@@ -1,0 +1,3 @@
+{
+  "hard-rejection": ["2.1.0","npm:hard-rejection@2.1.0","sha256-Sh5fxwSL2lCDmxp6aKtCdzg2rpe5tFKDNdFLONhlSr4=",1554173126,[],{"desc":"Make unhandled promise rejections fail hard right away instead of the default silent fail","license":"MIT"}]
+}

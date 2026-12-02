@@ -1,0 +1,3 @@
+{
+  "bootstrap": ["5.3.9","npm:bootstrap@5.3.9","sha256-4hvCxT38mAMeirlJTD1L60fmJ2m66Q9s+MaVem+xuPw=",1794420401,[],{"desc":"The most popular front-end framework for developing responsive, mobile first projects on the web.","license":"MIT"}]
+}

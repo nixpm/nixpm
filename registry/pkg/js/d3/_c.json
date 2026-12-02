@@ -1,0 +1,5 @@
+{
+  "d3-chord": ["3.0.2","npm:d3-chord@3.0.2","sha256-i2FTZoPJWLh2UxmUFp5zQJgSJ5vdDtzu6uATOpeTHKI=",1793694143,["d3-path"],{"desc":"Visualize relationships or network flow with an aesthetically-pleasing circular layout.","license":"ISC"}],
+  "d3-color": ["3.1.1","npm:d3-color@3.1.1","sha256-Kn7WBKObP/JyXtfcnU9qvKZsxXNzaangL1AdXrttdEY=",1793682068,[],{"desc":"Color spaces! RGB, HSL, Cubehelix, Lab and HCL (Lch).","license":"ISC"}],
+  "d3-contour": ["4.0.3","npm:d3-contour@4.0.3","sha256-PWlumn4wknnSV77tB9qawU0G6fs2oc9kZ4QzDLs+T9U=",1793683154,["d3-array"],{"desc":"Compute contour polygons using marching squares.","license":"ISC"}]
+}

@@ -1,0 +1,10 @@
+{
+  "duplexer": ["0.1.2","npm:duplexer@0.1.2","sha256-PQZbW7oPvpHa9yXNSwWemotO23UwUd7s98eL2odyNCM=",1597220839,[],{"desc":"Creates a duplex stream","license":"MIT"}],
+  "duplexer2": ["0.1.4","npm:duplexer2@0.1.4","sha256-Oc6m3hS7bOSesKEKxHPgSnOAbgPi7+/yMC8K3Q39AxQ=",1446970059,[["readable-stream@2","readable-stream"]],{"desc":"Like duplexer but using streams3","license":"BSD-3-Clause"}],
+  "duplexer2@0.0": ["0.0.2","npm:duplexer2@0.0.2","sha256-FqEQlQhZa0SlSgORsxdIGe0/7yypYZc7LheCg1c0X1g=",1398042611,[["readable-stream@1","readable-stream"]],{"desc":"Like duplexer (http://npm.im/duplexer) but using streams2","license":"BSD","pkg":"duplexer2"}],
+  "duplexer3": ["0.1.5","npm:duplexer3@0.1.5","sha256-0vQYtoYF7W2bS7Lj+gtBepa7/D7oVTPdtTiac1J/TrA=",1657198043,[],{"desc":"Like duplexer but using streams3","license":"BSD-3-Clause"}],
+  "duplexer3@1": ["1.0.0","npm:duplexer3@1.0.0","sha256-q/8c6czGZc2k2sjObqvR0rpqR2QGB6tbbqJmg4E0YMM=",1657199943,[],{"desc":"Modern version of `duplexer2`","license":"BSD-3-Clause","pkg":"duplexer3"}],
+  "duplexer@0.1": ["0.1.1","npm:duplexer@0.1.1","sha256-wu4sLAVvw0KGRXSqILWwB0wjGhj5tZdDmMkCFReexmw=",1366997971,[],{"desc":"Creates a duplex stream","pkg":"duplexer"}],
+  "duplexify": ["4.1.3","npm:duplexify@4.1.3","sha256-2N8YQxLNN+f454DV+lGKa8aFGWOBtotuJpBdiWV0NIk=",1709760538,["end-of-stream","inherits",["readable-stream@3","readable-stream"],"stream-shift"],{"desc":"Turn a writable and readable stream into a streams2 duplex stream with support for async initialization and streams1/streams2 input","license":"MIT"}],
+  "duplexify@3": ["3.7.1","npm:duplexify@3.7.1","sha256-7ISy01PrOR6v5FlYA0iFyDBvPW1+nqtWA8zxkQOFjzA=",1549298243,["end-of-stream","inherits",["readable-stream@2","readable-stream"],"stream-shift"],{"desc":"Turn a writable and readable stream into a streams2 duplex stream with support for async initialization and streams1/streams2 input","license":"MIT","pkg":"duplexify"}]
+}

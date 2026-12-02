@@ -1,0 +1,4 @@
+{
+  "@discordjs/collection": ["1.5.3","npm:@discordjs/collection@1.5.3","sha256-SOJwF3gNr8g2gkUcl2k6KfAMVZEUIPvAQk50bTOzHo4=",1692300936,[],{"desc":"Utility data structure used in discord.js","license":"Apache-2.0"}],
+  "@discordjs/collection@2": ["2.1.1","npm:@discordjs/collection@2.1.1","sha256-6abeqtWDOBr7/It9fHFMHa4OTjgEZEYGAD3MgTOmgFA=",1725305388,[],{"desc":"Utility data structure used in discord.js","license":"Apache-2.0","pkg":"@discordjs/collection"}]
+}

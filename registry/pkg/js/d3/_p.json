@@ -1,0 +1,5 @@
+{
+  "d3-path": ["3.1.1","npm:d3-path@3.1.1","sha256-I574VJZcx773Dz4kEKrQ+r4DhCEZjsn+PXCD51NDNR8=",1793677476,[],{"desc":"Serialize Canvas path commands to SVG.","license":"ISC"}],
+  "d3-path@1": ["1.0.9","npm:d3-path@1.0.9","sha256-fzeRHy3cgbUX0YzOSfK39oac8+t4x5QtqQKvCKcZmQY=",1573930463,[],{"desc":"Serialize Canvas path commands to SVG.","license":"BSD-3-Clause","pkg":"d3-path"}],
+  "d3-polygon": ["3.0.2","npm:d3-polygon@3.0.2","sha256-/dvA2BKj8fPL/Diq23IuddyLdyHA4JxPSwLv9dYnZWw=",1793676820,[],{"desc":"Operations for two-dimensional polygons.","license":"ISC"}]
+}

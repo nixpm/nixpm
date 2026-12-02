@@ -1,0 +1,5 @@
+{
+  "vow": ["0.4.20","npm:vow@0.4.20","sha256-Xfpps20/xrt2IsxwRrhQbCLP2LG67dJSEfT+ABqWLho=",1562153807,[],{"desc":"DOM Promise and Promises/A+ implementation for Node.js and browsers","license":"MIT"}],
+  "vow-fs": ["0.3.6","npm:vow-fs@0.3.6","sha256-ec91RkrpKoK0ESC9wDZKtKAKTnEPDGsYRabQa+LkNR0=",1470390668,[["glob@7","glob"],["uuid@2","uuid"],"vow","vow-queue"],{"desc":"File I/O by Vow","license":"MIT"}],
+  "vow-queue": ["0.4.3","npm:vow-queue@0.4.3","sha256-8TRdBbMEqO2g2tmzynaIJKUGdZZPbMg1dJ2oULXn0VU=",1507125946,["vow"],{"desc":"Vow-based task queue","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "co-body": ["6.2.0","npm:co-body@6.2.0","sha256-sGlwii+SdAH5w7HxSh/aoIQCf/U7c/qsdXiQh7QuT1g=",1717574399,["@hapi/bourne","inflation","qs",["raw-body@2","raw-body"],["type-is@1","type-is"]],{"desc":"request body parsing for co","license":"MIT"}],
+  "co-busboy": ["2.0.2","npm:co-busboy@2.0.2","sha256-YpPlJJE8onPri2tfLEDTNsyk9eWU4uapK1SxFMkdx3g=",1740068939,["black-hole-stream","busboy","chan","inflation"],{"desc":"Busboy multipart parser as a yieldable","license":"MIT"}]
+}

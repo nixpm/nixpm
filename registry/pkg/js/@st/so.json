@@ -1,0 +1,3 @@
+{
+  "@storybook/source-loader": ["8.6.19","npm:@storybook/source-loader@8.6.19","sha256-LfYGZnVPLiMzQEEtIqVnN2Bvkg6R8eTWIGEcR4RFLn4=",1791832050,["es-toolkit","estraverse","prettier"],{"desc":"Source loader","license":"MIT"}]
+}

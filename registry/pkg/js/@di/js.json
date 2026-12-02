@@ -1,0 +1,5 @@
+{
+  "@discoveryjs/json-ext": ["1.1.0","npm:@discoveryjs/json-ext@1.1.0","sha256-3mOUtBx23Si64UfTx9u4mCTm2v3cWFKTS1/0HBHugbU=",1777846633,[],{"desc":"A set of efficient utilities that extend the use of JSON (streaming, estimate size, NDJSON/JSONL, etc.)","license":"MIT"}],
+  "@discoveryjs/json-ext@0.5": ["0.5.7","npm:@discoveryjs/json-ext@0.5.7","sha256-V8q5rDMIUB/pOvo69IGPUVQ9TSfTKaunNkVl62bIhIg=",1646846920,[],{"desc":"A set of utilities that extend the use of JSON","license":"MIT","pkg":"@discoveryjs/json-ext"}],
+  "@discoveryjs/json-ext@0.6": ["0.6.3","npm:@discoveryjs/json-ext@0.6.3","sha256-Szsiak6YnqGfTv/T9KgVtthxOni9MnA++XN4ADrCDOQ=",1729805002,[],{"desc":"A set of utilities that extend the use of JSON","license":"MIT","pkg":"@discoveryjs/json-ext"}]
+}

@@ -1,0 +1,4 @@
+{
+  "gtoken": ["8.0.0","npm:gtoken@8.0.0","sha256-tp2R779z4Nv1vI1KfsKrJMYwGyqvvg5RKWW4/Aag4VE=",1749587340,[["gaxios@7","gaxios"],"jws"],{"desc":"Node.js Google Authentication Service Account Tokens","license":"MIT"}],
+  "gtoken@5": ["5.3.2","npm:gtoken@5.3.2","sha256-gHzRYcC/1nIxg4POc8DJIu3zLM3IW4JxNSrV4OY0AEQ=",1644273894,[["gaxios@4","gaxios"],"google-p12-pem","jws"],{"desc":"Node.js Google Authentication Service Account Tokens","license":"MIT","pkg":"gtoken"}]
+}

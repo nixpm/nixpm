@@ -1,0 +1,4 @@
+{
+  "crc32-stream": ["7.0.1","npm:crc32-stream@7.0.1","sha256-CufiKCJSQPLf1siohZkQnbcEacGz4NI11CB+5asbLx8=",1728865194,["crc-32","readable-stream"],{"desc":"a streaming CRC32 checksumer","license":"MIT"}],
+  "crc32-stream@4": ["4.0.3","npm:crc32-stream@4.0.3","sha256-fJWE5TJzdWeoVfzoCq4t/8JXvqDPdfmmVQtohKdt5k8=",1693692886,["crc-32",["readable-stream@3","readable-stream"]],{"desc":"a streaming CRC32 checksumer","license":"MIT","pkg":"crc32-stream"}]
+}

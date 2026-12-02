@@ -1,0 +1,3 @@
+{
+  "osx-release": ["1.1.0","npm:osx-release@1.1.0","sha256-aS6sv3nVA4+IFPOEdPbOvpilhRiEGdQX/udDv8TobjU=",1433804887,["minimist"],{"bin":{"osx-release":"cli.js"},"desc":"Get the name and version of a OS X release from the Darwin version. Example: 13.2.0 → {name: 'Mavericks', version: '10.9'}","license":"MIT"}]
+}

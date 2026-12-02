@@ -1,0 +1,4 @@
+{
+  "rrweb-cssom": ["0.8.0","npm:rrweb-cssom@0.8.0","sha256-cBTD8B3tDnz5X2q9btuzIc1cxMsweaOqx6KlWWAyJVw=",1728920434,[],{"desc":"CSS Object Model implementation and CSS parser","license":"MIT"}],
+  "rrweb-cssom@0.7": ["0.7.1","npm:rrweb-cssom@0.7.1","sha256-rRSr9KJNUfsJ5Va2n1TF4XZAZasLf+zWqtXUbT3nVWU=",1718094023,[],{"desc":"CSS Object Model implementation and CSS parser","license":"MIT","pkg":"rrweb-cssom"}]
+}

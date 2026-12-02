@@ -1,0 +1,4 @@
+{
+  "co": ["4.6.0","npm:co@4.6.0","sha256-V7nTU9Dn18RVsbO0BXeDsr1xuhsaPR466RYnvWF71jY=",1436481044,[],{"desc":"generator async control flow goodness","license":"MIT"}],
+  "co@3": ["3.1.0","npm:co@3.1.0","sha256-kpjQRQYhEAlAflDF/2x31MRwhAfmRQsnnmHuoceVOt0=",1406487797,[],{"desc":"generator async flow control goodness","license":"MIT","pkg":"co"}]
+}

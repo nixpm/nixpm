@@ -1,0 +1,7 @@
+{
+  "unplugin": ["3.7.0","npm:unplugin@3.7.0","sha256-yiDHYBSG9ncYb/XnQAAcP92kwR1+FhM4/SLAbrmOH0M=",1793154288,["@jridgewell/remapping","@rolldown/pluginutils","picomatch","webpack-virtual-modules"],{"desc":"Unified plugin system for build tools","license":"MIT"}],
+  "unplugin-utils": ["0.2.5","npm:unplugin-utils@0.2.5","sha256-TbAQAaMowBpZhSQvT5RReYf/1YXTsg/WKMwbp44vIuI=",1754458095,["pathe","picomatch"],{"desc":"A set of utility functions commonly used by unplugins.","license":"MIT"}],
+  "unplugin-utils@0.3": ["0.3.2","npm:unplugin-utils@0.3.2","sha256-rOZQWkONFTI0Me4K2Ww2Vm2ducznoVJKlkcItw6wClQ=",1782758695,["pathe","picomatch"],{"desc":"A set of utility functions commonly used by unplugins.","license":"MIT","pkg":"unplugin-utils"}],
+  "unplugin@1": ["1.16.1","npm:unplugin@1.16.1","sha256-1IO6msvktZTO8Y+Cb0P04JilvWzN89JDc9L663glUAE=",1736313460,["acorn","webpack-virtual-modules"],{"desc":"Unified plugin system for build tools","license":"MIT","pkg":"unplugin"}],
+  "unplugin@2": ["2.3.11","npm:unplugin@2.3.11","sha256-rJOg6jAOVU3tUyu4q4amYMaP8WTr+b9I7TQ3ePbHP9w=",1763787884,["@jridgewell/remapping","acorn","picomatch","webpack-virtual-modules"],{"desc":"Unified plugin system for build tools","license":"MIT","pkg":"unplugin"}]
+}

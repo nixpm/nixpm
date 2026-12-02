@@ -1,0 +1,3 @@
+{
+  "@ethersproject/transactions": ["5.8.0","npm:@ethersproject/transactions@5.8.0","sha256-xVwoxWYzelKbrw0GospdJso/dvjhTs5EBSP7dpdc/BU=",1740607475,["@ethersproject/address","@ethersproject/bignumber","@ethersproject/bytes","@ethersproject/constants","@ethersproject/keccak256","@ethersproject/logger","@ethersproject/properties","@ethersproject/rlp","@ethersproject/signing-key"],{"desc":"Utilities for decoding and encoding Ethereum transaction for ethers.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@alifd/next": ["1.27.34","npm:@alifd/next@1.27.34","sha256-NmPHmHmA0Nzp4C31XqKI3fir+fiR9XdWzYmkFqmYMTE=",1774956634,["@alifd/field","@alifd/overlay","@alifd/validate","@types/react-transition-group","babel-runtime",["big.js@6","big.js"],"classnames","dayjs","hoist-non-react-statics","lodash.clonedeep","prop-types","react-lifecycles-compat",["react-transition-group@2","react-transition-group"],"resize-observer-polyfill","shallow-element-equals","tslib"],{"desc":"A configurable component library for web built on React.","license":"MIT"}]
+}

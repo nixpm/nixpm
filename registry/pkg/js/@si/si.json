@@ -1,0 +1,3 @@
+{
+  "@sigstore/sign": ["5.1.0","npm:@sigstore/sign@5.1.0","sha256-1ZUjv6PbDKGNmStCXhOUjbsudZALSbT7+kny6k0GyA8=",1793837936,["@gar/promise-retry","@sigstore/bundle","@sigstore/core","@sigstore/protobuf-specs","make-fetch-happen","proc-log"],{"desc":"Sigstore signing library","license":"Apache-2.0"}]
+}

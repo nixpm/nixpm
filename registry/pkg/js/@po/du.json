@@ -1,0 +1,3 @@
+{
+  "@poppinss/dumper": ["0.7.0","npm:@poppinss/dumper@0.7.0","sha256-veFq9f+n5xCwV/s8EJmL6fXIWyrdV1NXJ+T9s6gTXzw=",1764325787,["@poppinss/colors",["@sindresorhus/is@7","@sindresorhus/is"],["supports-color@10","supports-color"]],{"desc":"Pretty print JavaScript data types in the terminal and the browser","license":"MIT"}]
+}

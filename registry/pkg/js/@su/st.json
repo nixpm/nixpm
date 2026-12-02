@@ -1,0 +1,3 @@
+{
+  "@supabase/storage-js": ["2.119.2","npm:@supabase/storage-js@2.119.2","sha256-stj5JwGbXscr0Z4FWAwU/VL8g1fSgktdcYQuEodlI/w=",1795085046,["iceberg-js",["tslib@2","tslib"]],{"desc":"Isomorphic storage client for Supabase.","license":"MIT"}]
+}

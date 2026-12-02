@@ -1,0 +1,5 @@
+{
+  "tcomb": ["3.2.29","npm:tcomb@3.2.29","sha256-gOSNqtg7A6xMQqtpxCh0ko+zr7XKo7zi3X0v+pD3x3s=",1542283133,[],{"desc":"Type checking and DDD for JavaScript","license":"MIT"}],
+  "tcomb-validation": ["3.4.1","npm:tcomb-validation@3.4.1","sha256-UiaJU1+7WOYpPfNv8/h6k37eWBZKIfepTp3mXLF3c+A=",1502863769,["tcomb"],{"desc":"General purpose validation library for JavaScript","license":"MIT"}],
+  "tcompare": ["9.3.2","npm:tcompare@9.3.2","sha256-rfQLfWHG9suRUHj2e3PKrJg0QNsWxStlB9TOP3SGBf8=",1777656985,[["diff@8","diff"],"react-element-to-jsx-string"],{"desc":"A comprehensive comparison library, for use in test frameworks","license":"BlueOak-1.0.0"}]
+}

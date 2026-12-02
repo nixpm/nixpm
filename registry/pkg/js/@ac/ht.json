@@ -1,0 +1,3 @@
+{
+  "@actions/http-client": ["4.0.1","npm:@actions/http-client@4.0.1","sha256-gTGSxPGbneOokCAOLn6Dp+KCesaAgtrggiEAb0dDT6M=",1776807746,["tunnel",["undici@6","undici"]],{"desc":"Actions Http Client","license":"MIT"}]
+}

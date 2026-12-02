@@ -1,0 +1,3 @@
+{
+  "miller-rabin": ["4.0.1","npm:miller-rabin@4.0.1","sha256-sVH/fk6Q1G0Gh6flB6kk2PEgyRwL0TkLC1kmqlUWGF4=",1506550160,[["bn.js@4","bn.js"],"brorand"],{"bin":{"miller-rabin":"bin/miller-rabin"},"desc":"Miller Rabin algorithm for primality test","license":"MIT"}]
+}

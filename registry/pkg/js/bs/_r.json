@@ -1,0 +1,3 @@
+{
+  "bs-recipes": ["1.3.4","npm:bs-recipes@1.3.4","sha256-TZSlLq9wCgXewjqkqBKaRRMVeHY7clR6qFFr3LMgXtg=",1483691990,[],{"desc":"Fully working project examples showing how to use BrowserSync in various ways","license":"ISC"}]
+}

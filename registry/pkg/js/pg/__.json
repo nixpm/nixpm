@@ -1,0 +1,3 @@
+{
+  "pg": ["8.23.1","npm:pg@8.23.1","sha256-4+U/CtSv4l0OEjj7ApTGTaW8euq5DSo48EZyoYxdGDE=",1790782798,["pg-cloudflare","pg-connection-string","pg-pool","pg-protocol",["pg-types@2","pg-types"],"pgpass"],{"desc":"PostgreSQL client - pure javascript & libpq with the same API","license":"MIT"}]
+}

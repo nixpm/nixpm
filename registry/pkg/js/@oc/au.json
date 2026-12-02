@@ -1,0 +1,3 @@
+{
+  "@octokit/auth-token": ["6.0.0","npm:@octokit/auth-token@6.0.0","sha256-4vBODB9DmrlI2xL0Ob0ehIKUBoqi2f7yqOKQYXx98Ic=",1747722324,[],{"desc":"GitHub API token authentication for browsers and Node.js","license":"MIT"}]
+}

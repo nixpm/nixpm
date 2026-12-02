@@ -1,0 +1,3 @@
+{
+  "@lit-labs/ssr-dom-shim": ["1.6.0","npm:@lit-labs/ssr-dom-shim@1.6.0","sha256-LAIywtncIcBTrL4u9AMoNbGUprfD52ZNE5UV4fyy+Yc=",1778730957,[],{"desc":"DOM shim for Lit Server Side Rendering (SSR)","license":"BSD-3-Clause"}]
+}

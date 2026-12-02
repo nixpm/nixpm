@@ -1,0 +1,3 @@
+{
+  "@commitlint/load": ["21.2.4","npm:@commitlint/load@21.2.4","sha256-5mcTAEvi+en68ou6QvHNTIBgmjrhqGBzLj9zAcG63mc=",1792327872,["@commitlint/config-validator","@commitlint/execute-rule","@commitlint/resolve-extends","@commitlint/types",["cosmiconfig@9","cosmiconfig"],"es-toolkit","is-plain-obj","jiti","picocolors"],{"desc":"Load shared commitlint configuration","license":"MIT"}]
+}

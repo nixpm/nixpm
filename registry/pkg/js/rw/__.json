@@ -1,0 +1,3 @@
+{
+  "rw": ["1.3.3","npm:rw@1.3.3","sha256-BrX0OuyEXA2Ck5TMSOOwLKTtu6LPQKVfjmisYlnauWg=",1484932387,[],{"desc":"Now stdin and stdout are files.","license":"BSD-3-Clause"}]
+}

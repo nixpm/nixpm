@@ -1,0 +1,3 @@
+{
+  "@swc/cli": ["0.8.2","npm:@swc/cli@0.8.2","sha256-V/JYyWVoJi54xapcNQa96JPjE0xZxCsXxcyoqEOTsrU=",1793183206,["@swc/counter","@xhmikosr/bin-wrapper",["commander@8","commander"],["minimatch@9","minimatch"],"piscina","semver",["slash@3","slash"],["source-map@0.7","source-map"],"tinyglobby",["write-file-atomic@7","write-file-atomic"]],{"bin":{"spack":"bin/spack.js","swc":"bin/swc.js","swcx":"bin/swcx.js"},"desc":"CLI for the swc project","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@csstools/cascade-layer-name-parser": ["3.0.3","npm:@csstools/cascade-layer-name-parser@3.0.3","sha256-f2yQgw4IroUH/fMcpVtyVrnyxab4kS8P0wEzRUjSFgw=",1794919920,[],{"desc":"Parse CSS Cascade Layer names.","license":"MIT"}]
+}

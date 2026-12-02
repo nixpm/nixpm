@@ -1,0 +1,5 @@
+{
+  "@tanstack/store": ["0.11.3","npm:@tanstack/store@0.11.3","sha256-8lshT+JVJVXmzeJMsKaYoUdJlsL9ovgQ0tPZ6c/5Eu4=",1795366875,[],{"desc":"Framework agnostic type-safe store w/ reactive framework adapters","license":"MIT"}],
+  "@tapjs/stack": ["4.3.3","npm:@tapjs/stack@4.3.3","sha256-BQ2Zmcn/6ntsFOSuaG9IdAZFaiHyLazwqdoi93JL8ME=",1777656992,[],{"desc":"Utility for working with stack traces","license":"BlueOak-1.0.0"}],
+  "@tapjs/stdin": ["4.3.13","npm:@tapjs/stdin@4.3.13","sha256-rccAtiDUMmI2YJJyoi9EYDTWlv72NGB4i3DiIRvegBA=",1793744149,[],{"desc":"a built-in tap extension for t.stdin()","license":"BlueOak-1.0.0"}]
+}

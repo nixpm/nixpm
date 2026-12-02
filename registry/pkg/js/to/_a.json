@@ -1,0 +1,5 @@
+{
+  "to-absolute-glob": ["2.0.2","npm:to-absolute-glob@2.0.2","sha256-4apte797MMg3ZtQGnYaCprCDcAze79U4J+Has6H5TPE=",1513724859,["is-absolute","is-negated-glob"],{"desc":"Make a glob pattern absolute, ensuring that negative globs and patterns with trailing slashes are correctly handled.","license":"MIT"}],
+  "to-absolute-glob@3": ["3.0.0","npm:to-absolute-glob@3.0.0","sha256-aWJPXiiZb+EA7bv1FwkAvvMhEG4VdnOSBQouaAckKFI=",1668732611,["is-absolute","is-negated-glob"],{"desc":"Make a glob pattern absolute, ensuring that negative globs and patterns with trailing slashes are correctly handled.","license":"MIT","pkg":"to-absolute-glob"}],
+  "to-arraybuffer": ["1.0.1","npm:to-arraybuffer@1.0.1","sha256-138LTYaX8n/b1I2DNUwFukxRw0sa+v3Au4DDCM+E0eM=",1452659730,[],{"desc":"Get an ArrayBuffer from a Buffer as fast as possible","license":"MIT"}]
+}

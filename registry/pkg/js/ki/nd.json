@@ -1,0 +1,6 @@
+{
+  "kind-of": ["6.0.3","npm:kind-of@6.0.3","sha256-iGmWxJ3d49FAmFRRCxUfWJJx8voPZf5bL/ay2km/eQU=",1579193959,[],{"desc":"Get the native type of a value.","license":"MIT"}],
+  "kind-of@1": ["1.1.0","npm:kind-of@1.1.0","sha256-OhHxOfCARaGvM+01e5/e5KswV2pTfOce86D35ofPs8A=",1423476583,[],{"desc":"Get the native type of a value.","pkg":"kind-of"}],
+  "kind-of@3": ["3.2.2","npm:kind-of@3.2.2","sha256-yRM6JP99sU65SxeGWSohqywnfd2ZJjSHapTtKr2FNJ8=",1494958901,[["is-buffer@1","is-buffer"]],{"desc":"Get the native type of a value.","license":"MIT","pkg":"kind-of"}],
+  "kind-of@4": ["4.0.0","npm:kind-of@4.0.0","sha256-blSi0We+UGAZSJ23+MWX8l6O7jOHzcTda+WgVpt1VXo=",1495218192,[["is-buffer@1","is-buffer"]],{"desc":"Get the native type of a value.","license":"MIT","pkg":"kind-of"}]
+}

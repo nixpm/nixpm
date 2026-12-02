@@ -1,0 +1,3 @@
+{
+  "@sapphire/snowflake": ["3.5.5","npm:@sapphire/snowflake@3.5.5","sha256-v+zgWeR0eF2bxN/wIP0V+z9rX11eHNyKQTJilZjKmzo=",1731155065,[],{"desc":"Deconstructs and generates snowflake IDs using BigInts","license":"MIT"}]
+}

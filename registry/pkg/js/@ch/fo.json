@@ -1,0 +1,3 @@
+{
+  "@changesets/format": ["0.1.3","npm:@changesets/format@0.1.3","sha256-+aIMFpIDoNggwc1kGLoYAs/3f5pSxlZJ/0L9vV6np5o=",1792740902,["package-manager-detector","tinyexec"],{"desc":"Detect and format files","license":"MIT"}]
+}

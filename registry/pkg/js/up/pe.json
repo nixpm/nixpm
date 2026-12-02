@@ -1,0 +1,8 @@
+{
+  "upper-case": ["3.0.0","npm:upper-case@3.0.0","sha256-MOsfVGrRCO+cINcjKs3gZYVCDh6yk3j4iuBDMc/fyRE=",1696037619,[],{"desc":"Transforms the string to upper case","license":"MIT"}],
+  "upper-case-first": ["1.1.2","npm:upper-case-first@1.1.2","sha256-ZlTw+6veyzSV2ngtGVyFeNtLFnMksvoWUPqGpzZK+DE=",1450224474,[["upper-case@1","upper-case"]],{"desc":"Upper case the first character of a string","license":"MIT"}],
+  "upper-case-first@2": ["2.0.2","npm:upper-case-first@2.0.2","sha256-UsVseZ0Vkv9abvCAyPMqZgGTa0oF9owvUhJlu2U+aSo=",1606869107,["tslib"],{"desc":"Transforms the string with the first character in upper cased","license":"MIT","pkg":"upper-case-first"}],
+  "upper-case@1": ["1.1.3","npm:upper-case@1.1.3","sha256-NnAzwCeElg5hIbCs9xQWVpQyYoU5XH0SRFtJsJX2Wf8=",1450225567,[],{"desc":"Upper case a string","license":"MIT","pkg":"upper-case"}],
+  "upper-case@2": ["2.0.2","npm:upper-case@2.0.2","sha256-Clw/4CIews/v81+706vnNXu+aICdzRxO/J14FMvLFL4=",1606859774,["tslib"],{"desc":"Transforms the string to upper case","license":"MIT","pkg":"upper-case"}],
+  "uppercamelcase": ["3.0.0","npm:uppercamelcase@3.0.0","sha256-Piaz05Ju15ZcjfJRrrqi4IpRz3V6fLoySqof5Sc4Au8=",1493016799,[["camelcase@4","camelcase"]],{"desc":"Convert a dash/dot/underscore/space separated string to UpperCamelCase","license":"MIT"}]
+}

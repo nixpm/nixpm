@@ -1,3 +1,4 @@
 {
-  "media-typer": ["1.1.1","npm:media-typer@1.1.1","sha256-kdqWOsh+u22lf9Zu8d+G9t+0PToKwuMZHhnjtmfRUaI=",1784838025,[],{"desc":"Simple RFC 6838 media type parser and formatter","license":"MIT"}]
+  "media-typer": ["1.1.1","npm:media-typer@1.1.1","sha256-kdqWOsh+u22lf9Zu8d+G9t+0PToKwuMZHhnjtmfRUaI=",1784838025,[],{"desc":"Simple RFC 6838 media type parser and formatter","license":"MIT"}],
+  "media-typer@0.3": ["0.3.0","npm:media-typer@0.3.0","sha256-8veVaJwD2iMdFmkCEYODr0FHkxxl/Y21yWB+V4KkfyM=",1410150744,[],{"desc":"Simple RFC 6838 media type parser and formatter","license":"MIT","pkg":"media-typer"}]
 }

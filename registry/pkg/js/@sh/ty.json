@@ -1,0 +1,5 @@
+{
+  "@shikijs/types": ["4.6.0","npm:@shikijs/types@4.6.0","sha256-4Du4wnQ7ZdfeNMF8ul0pScwYnTHdzTg6q+kbf3BHur0=",1793594006,["@shikijs/vscode-textmate","@types/hast"],{"desc":"Type definitions for Shiki","license":"MIT"}],
+  "@shikijs/types@2": ["2.5.0","npm:@shikijs/types@2.5.0","sha256-Khtlg4/Tow60T2G235Wp6AE+fCu0rKZyvdx233vxjVs=",1739869760,["@shikijs/vscode-textmate","@types/hast"],{"desc":"Type definitions for Shiki","license":"MIT","pkg":"@shikijs/types"}],
+  "@shikijs/types@3": ["3.23.0","npm:@shikijs/types@3.23.0","sha256-0uSBqFOXsiJCHWVwS1ZP4hdlAb9lgfuYAeRxZjsd2Hs=",1771998020,["@shikijs/vscode-textmate","@types/hast"],{"desc":"Type definitions for Shiki","license":"MIT","pkg":"@shikijs/types"}]
+}

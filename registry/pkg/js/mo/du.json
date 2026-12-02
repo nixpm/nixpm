@@ -1,0 +1,7 @@
+{
+  "module-alias": ["2.3.5","npm:module-alias@2.3.5","sha256-IJ/gKNHZ5AXc1A5Yol987EpPzWvWsU5YsxrEIEpgt10=",1793557234,[],{"desc":"Create aliases of directories and register custom module paths","license":"MIT"}],
+  "module-deps": ["6.2.3","npm:module-deps@6.2.3","sha256-2lOZOOGWSEfPya2JEpkjGfprvDGMqA1SvdnOWZg4cU8=",1596451836,["JSONStream","browser-resolve","cached-path-relative",["concat-stream@1","concat-stream"],"defined","detective","duplexer2","inherits","parents",["readable-stream@2","readable-stream"],"resolve","stream-combiner2","subarg",["through2@2","through2"],"xtend"],{"bin":{"module-deps":"bin/cmd.js"},"desc":"walk the dependency graph to generate json output that can be fed into browser-pack","license":"MIT"}],
+  "module-details-from-path": ["1.0.4","npm:module-details-from-path@1.0.4","sha256-KfPY1QXS4VPIsuAL+rJCnO17Bscc5vIptZAXnwnLQ8Q=",1745945993,[],{"desc":"Resolve npm package details, like name and base path, given an absolute path to a file inside a package","license":"MIT"}],
+  "module-not-found-error": ["1.0.1","npm:module-not-found-error@1.0.1","sha256-006I12b2YwM9BDmFdNoz04AQXBqg4GRINzAjjNqMgec=",1435927242,[],{"desc":"Create a module not found error","license":"MIT"}],
+  "module-replacements": ["3.4.0","npm:module-replacements@3.4.0","sha256-7kRHK1PEZGFPj4fYmhhhRwtMwOpuebwVzICmEf6RcHw=",1789937610,[],{"desc":"This package provides a set of manifests which each define a mapping of JS modules to their suggested replacements.","license":"MIT"}]
+}

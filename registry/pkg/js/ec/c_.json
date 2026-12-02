@@ -1,0 +1,3 @@
+{
+  "ecc-jsbn": ["0.1.2","npm:ecc-jsbn@0.1.2","sha256-tERK3P68I7pcZUCvls+Yuf5swwWYbkYLJhq1wetMMQY=",1532879660,[["jsbn@0.1","jsbn"],"safer-buffer"],{"desc":"ECC JS code based on JSBN","license":"MIT"}]
+}

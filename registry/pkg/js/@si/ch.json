@@ -1,0 +1,4 @@
+{
+  "@simple-libs/child-process-utils": ["2.0.0","npm:@simple-libs/child-process-utils@2.0.0","sha256-HPVLtC5iUGYNJoc6M0tJ0SDrUd1XoFJwmFSFUf7J6eI=",1782386618,["@simple-libs/stream-utils"],{"desc":"A small set of utilities for child process.","license":"MIT"}],
+  "@simple-libs/child-process-utils@1": ["1.0.2","npm:@simple-libs/child-process-utils@1.0.2","sha256-g697d1RMOeaN6LdZmtWwHoCxMNe/o2uEGODDMdk5+V8=",1772390227,[["@simple-libs/stream-utils@1","@simple-libs/stream-utils"]],{"desc":"A small set of utilities for child process.","license":"MIT","pkg":"@simple-libs/child-process-utils"}]
+}

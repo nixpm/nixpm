@@ -1,0 +1,3 @@
+{
+  "infer-owner": ["1.0.4","npm:infer-owner@1.0.4","sha256-qsfARJ/KS56KNVx4b3t7tG4OOv1WJRGJArO6lhzlWtM=",1563577987,[],{"desc":"Infer the owner of a path based on the owner of its nearest existing parent","license":"ISC"}]
+}

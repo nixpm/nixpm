@@ -1,0 +1,4 @@
+{
+  "wsl-utils": ["1.0.1","npm:wsl-utils@1.0.1","sha256-ibFdVfJpgVE/uh8MRQwKdlJgbubNkgntfMTs+xKcEjE=",1790743108,["is-wsl","powershell-utils"],{"desc":"Utilities for working with Windows Subsystem for Linux (WSL)","license":"MIT"}],
+  "wsl-utils@0.4": ["0.4.0","npm:wsl-utils@0.4.0","sha256-6bFKGkadShSF4J7AOnGL2hSX/ddJL0fo2G2Wcv0jj5Q=",1769323865,["is-wsl",["powershell-utils@0.1","powershell-utils"]],{"desc":"Utilities for working with Windows Subsystem for Linux (WSL)","license":"MIT","pkg":"wsl-utils"}]
+}

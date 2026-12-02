@@ -1,0 +1,4 @@
+{
+  "urllib": ["4.9.2","npm:urllib@4.9.2","sha256-UkozJVgkY8u9nrlG2/Hw05FacJGSx6dTCStt7XY6mT4=",1794906801,["form-data","formstream",["mime-types@2","mime-types"],"qs",["type-fest@4","type-fest"],["undici@7","undici"],"ylru"],{"desc":"Help in opening URLs (mostly HTTP) in a complex world, basic and digest authentication, redirections, timeout and more. Base undici API.","license":"MIT"}],
+  "urllib@3": ["3.27.3","npm:urllib@3.27.3","sha256-CoyybUHkV1akbTfbX9VJlwksKD1MM1EE6wYrFq4HmhA=",1753195525,["default-user-agent","digest-header","form-data-encoder","formdata-node","formstream",["mime-types@2","mime-types"],"pump","qs",["type-fest@4","type-fest"],["undici@5","undici"],["ylru@1","ylru"]],{"desc":"Help in opening URLs (mostly HTTP) in a complex world — basic and digest authentication, redirections, timeout and more. Base undici API.","license":"MIT","pkg":"urllib"}]
+}

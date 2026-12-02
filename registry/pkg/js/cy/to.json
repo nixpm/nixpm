@@ -1,0 +1,5 @@
+{
+  "cytoscape": ["3.35.0","npm:cytoscape@3.35.0","sha256-PsiH0rFS3qFCqfzC2lA2nQCwOrc5YbwG/dJM4SNEj6Q=",1794326497,[],{"desc":"Graph theory (a.k.a. network) library for analysis and visualisation","license":"MIT"}],
+  "cytoscape-cose-bilkent": ["4.1.0","npm:cytoscape-cose-bilkent@4.1.0","sha256-bDmyB0bZ7rulhiyMXd7NdWKQu5hK0B76xO5mRYzhb+M=",1568025652,[["cose-base@1","cose-base"]],{"desc":"The CoSE layout for Cytoscape.js by Bilkent with enhanced compound node placement","license":"MIT"}],
+  "cytoscape-fcose": ["2.2.0","npm:cytoscape-fcose@2.2.0","sha256-Jz1hwZiApJIKD40bKDQHvH1Er9mzpnzGNX8RTvjFxPM=",1673963594,["cose-base"],{"desc":"The fCoSE layout for Cytoscape.js by Bilkent with fast compound node placement","license":"MIT"}]
+}

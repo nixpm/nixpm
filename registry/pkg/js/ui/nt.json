@@ -1,0 +1,3 @@
+{
+  "uint8array-extras": ["1.6.0","npm:uint8array-extras@1.6.0","sha256-hRgY5YV0DDg2BxEv1JUXJ86L9rboTuA9JVhbu/2Fo8M=",1790442870,[],{"desc":"Useful utilities for working with Uint8Array (and Buffer)","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "isurl": ["1.0.0","npm:isurl@1.0.0","sha256-zRdM5L7OiSNG/gczKc9U21o4BntnytSUAoi6X3vISUc=",1498762271,["has-to-string-tag-x","is-object"],{"desc":"Checks whether a value is a WHATWG URL.","license":"MIT"}]
+}

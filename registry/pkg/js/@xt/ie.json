@@ -1,0 +1,3 @@
+{
+  "@xtuc/ieee754": ["1.2.0","npm:@xtuc/ieee754@1.2.0","sha256-Yt8ZF8eXBXzygW9YljgZ+PMQqxW5S4qIUwrSPj5MZjU=",1532016645,[],{"desc":"Read/write IEEE754 floating point numbers from/to a Buffer or array-like object","license":"BSD-3-Clause"}]
+}

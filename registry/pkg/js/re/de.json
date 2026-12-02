@@ -1,0 +1,6 @@
+{
+  "redent": ["4.0.0","npm:redent@4.0.0","sha256-rQ+AjCdzHRrNosCTWB0Hidj3CbofWc/bH+X7Ry3Cuhk=",1620069664,[["indent-string@5","indent-string"],"strip-indent"],{"desc":"Strip redundant indentation and indent the string","license":"MIT"}],
+  "redent@1": ["1.0.0","npm:redent@1.0.0","sha256-c4VG+zMloaKUc51rf/vVrWY+AkyUyEj9qD2swCTEE7A=",1443524087,[["indent-string@2","indent-string"],["strip-indent@1","strip-indent"]],{"desc":"Strip redundant indentation and indent the string","license":"MIT","pkg":"redent"}],
+  "redent@3": ["3.0.0","npm:redent@3.0.0","sha256-vWOJfmO7XSzc+eVQp7a8WZxHmjcA+Z3OzhS7ykWMDvM=",1556260705,[["indent-string@4","indent-string"],["strip-indent@3","strip-indent"]],{"desc":"Strip redundant indentation and indent the string","license":"MIT","pkg":"redent"}],
+  "redeyed": ["2.1.1","npm:redeyed@2.1.1","sha256-6l0eiv7Tgr8UFQaD8bmPA1AmybwY5eQzpoji9oQtF+E=",1527013931,["esprima"],{"desc":"Takes JavaScript code, along with a config and returns the original code with tokens wrapped as configured.","license":"MIT"}]
+}

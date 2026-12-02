@@ -1,0 +1,6 @@
+{
+  "@vue/shared": ["3.5.46","npm:@vue/shared@3.5.46","sha256-f4o5a4KDqKXY3I8+qAQkK+xd9fMptToK/++NcJvQD18=",1795162787,[],{"desc":"internal utils shared across @vue packages","license":"MIT"}],
+  "@vueuse/shared": ["15.1.0","npm:@vueuse/shared@15.1.0","sha256-Hq4c96/6qeCjn4ZgPtHIbtn6292uoYV2jx2O5ht0U9k=",1795438309,[],{"license":"MIT"}],
+  "@vueuse/shared@12": ["12.8.2","npm:@vueuse/shared@12.8.2","sha256-u7vxXO3d+tj3EOuUuSOA1CHyLVHyKe4oe5S+r9FvM9o=",1741174762,["vue"],{"license":"MIT","pkg":"@vueuse/shared"}],
+  "@vueuse/shared@15": ["15.0.0","npm:@vueuse/shared@15.0.0","sha256-eW+p4xd2xeE7BJizR4xuOEW6/Q2fEyA5IrPcZMdDxxo=",1789557767,[],{"license":"MIT","pkg":"@vueuse/shared"}]
+}

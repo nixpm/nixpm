@@ -1,0 +1,4 @@
+{
+  "@vercel/cli-config": ["0.4.0","npm:@vercel/cli-config@0.4.0","sha256-/NA6mZAoUt64CKj1QPl9F00D5wc8wXnIgIKslcfefJ4=",1794499203,["xdg-app-paths","zod"],{"desc":"Shared core utilities for Vercel global configuration","license":"Apache-2.0"}],
+  "@vercel/cli-exec": ["1.0.1","npm:@vercel/cli-exec@1.0.1","sha256-icOUmH72O9WEGECPgKyAMDjfzL4NvbrWolJpQWuxoh4=",1785795861,[["execa@5","execa"]],{"desc":"Helpers for locating and executing the Vercel CLI","license":"Apache-2.0"}]
+}

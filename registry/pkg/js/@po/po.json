@@ -1,0 +1,3 @@
+{
+  "@polymer/polymer": ["3.5.2","npm:@polymer/polymer@3.5.2","sha256-E+N6XlM0ve9XMvFDF9nGgf1qobjg6iVx7jK8zeBtrw4=",1728336844,["@webcomponents/shadycss"],{"desc":"The Polymer library makes it easy to create your own web components. Give your element some markup and properties, and then use it on a site. Polymer provides f","license":"BSD-3-Clause"}]
+}

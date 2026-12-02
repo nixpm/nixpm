@@ -1,0 +1,4 @@
+{
+  "@rc-component/table": ["1.12.0","npm:@rc-component/table@1.12.0","sha256-WafcXwUbSt76wiV3JOglvoaJnYuVlrGf0y56eBn/vZg=",1787020053,["@rc-component/context","@rc-component/resize-observer","@rc-component/util","@rc-component/virtual-list","clsx"],{"desc":"📋 Data table component for React","license":"MIT"}],
+  "@rc-component/tabs": ["2.0.0","npm:@rc-component/tabs@2.0.0","sha256-L2f78yLfBaGXV+IfnR55FDOxZjah0RnHFhCJ0fWSMXY=",1788925712,["@rc-component/dropdown","@rc-component/menu","@rc-component/motion","@rc-component/resize-observer","@rc-component/util","clsx"],{"desc":"Tabs UI component for React","license":"MIT"}]
+}

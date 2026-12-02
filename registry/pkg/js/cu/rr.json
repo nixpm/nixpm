@@ -1,0 +1,4 @@
+{
+  "current-module-paths": ["1.1.3","npm:current-module-paths@1.1.3","sha256-VP4iHQek4UZ5jZI9TTcTjGmBQmyOGomdHTVb7Y18nlo=",1762707041,[],{"desc":"Access to __filename and __dirname within ECMAScript modules","license":"MIT"}],
+  "currently-unhandled": ["0.4.1","npm:currently-unhandled@0.4.1","sha256-0aSWKrhjf7QvQE1NY/0XcFva4gaMgTBqDP8xRnVidnU=",1464866115,["array-find-index"],{"desc":"Track the list of currently unhandled promise rejections.","license":"MIT"}]
+}

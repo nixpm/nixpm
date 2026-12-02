@@ -1,0 +1,3 @@
+{
+  "lab": ["18.0.2","npm:lab@18.0.2","sha256-uE0pivN3Bo6A10zZmvitrskhOUl/12s2Zt8+JICOWcA=",1549933529,["bossy",["diff@4","diff"],"eslint-config-hapi","eslint-plugin-hapi",["eslint@5","eslint"],["espree@5","espree"],"find-rc","handlebars",["hoek@6","hoek"],"json-stable-stringify","json-stringify-safe",["mkdirp@0.5","mkdirp"],["seedrandom@2","seedrandom"],"source-map-support",["source-map@0.7","source-map"],["supports-color@6","supports-color"],"will-call"],{"bin":{"lab":"bin/lab"},"desc":"Test utility","license":"BSD-3-Clause"}]
+}

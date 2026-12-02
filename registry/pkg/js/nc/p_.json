@@ -1,0 +1,4 @@
+{
+  "ncp": ["2.0.0","npm:ncp@2.0.0","sha256-TcChOuvtJa6JbtKvKFAAgLMhTvSTPRLOCeeXPeWjsFo=",1424638526,[],{"bin":{"ncp":"bin/ncp"},"desc":"Asynchronous recursive file copy utility.","license":"MIT"}],
+  "ncp@0.4": ["0.4.2","npm:ncp@0.4.2","sha256-6cDN9ag58W6s8392fLhRAm+81C+pe4I1ZHpkifDXNMQ=",1363107800,[],{"bin":{"ncp":"bin/ncp"},"desc":"Asynchronous recursive file copy utility.","license":"MIT","pkg":"ncp"}]
+}

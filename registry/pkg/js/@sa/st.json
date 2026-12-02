@@ -1,0 +1,3 @@
+{
+  "@samverschueren/stream-to-observable": ["0.3.1","npm:@samverschueren/stream-to-observable@0.3.1","sha256-gKZAVPqlKz/0RrUoM9hCTGXHrkkcJ17sATqfxwp08F4=",1596971178,["any-observable"],{"desc":"Convert Node Streams into ECMAScript-Observables","license":"MIT"}]
+}

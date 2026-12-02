@@ -1,0 +1,4 @@
+{
+  "urlgrey": ["1.0.0","npm:urlgrey@1.0.0","sha256-2Nxb7MoMRBQT8MIomiNPMF6y2wjOlPZMXEWvJVAJ9w4=",1623357057,["fast-url-parser"],{"desc":"urlgrey is a library for url querying and manipulation","license":"BSD-2-Clause"}],
+  "urlgrey@0.4": ["0.4.0","npm:urlgrey@0.4.0","sha256-KcfYgp5sDUvOMpqii3xmvz5TXOQ9kZ/6ZMMKkVDwuCk=",1400986321,["tape"],{"desc":"urlgrey is a library for url querying and manipulation","license":"BSD-2-Clause","pkg":"urlgrey"}]
+}

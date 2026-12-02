@@ -1,5 +1,11 @@
 {
   "ajv": ["6.15.0","npm:ajv@6.15.0","sha256-p9s/NiSya+Uwj0CVRFRqDDU4HV9nJeRaxfigL6mpC5s=",1776956364,["fast-deep-equal","fast-json-stable-stringify","json-schema-traverse","uri-js"]],
+  "ajv-draft-04": ["1.0.0","npm:ajv-draft-04@1.0.0","sha256-bItvp09aLvDTdXbJUE0pBDCdFhpoHqd80qG4ZICXBzE=",1621784898,[],{"desc":"Ajv class for JSON Schema draft-04","license":"MIT"}],
+  "ajv-errors": ["1.0.1","npm:ajv-errors@1.0.1","sha256-5fsRsz5TGABvjco+W0TM9TB0gD1IbATf0sSB+DfR5lQ=",1544388263,[],{"desc":"Custom error messages in JSON-Schema for Ajv validator","license":"MIT"}],
   "ajv-formats": ["3.0.1","npm:ajv-formats@3.0.1","sha256-3a25m/KjZkgSZZ1CpF9yzj7DpMvqTjR38MbFiiNJjcY=",1711798226,[["ajv@8","ajv"]],{"desc":"Format validation for Ajv v7+","license":"MIT"}],
+  "ajv-keywords": ["5.1.0","npm:ajv-keywords@5.1.0","sha256-ptyVtnbk9aAmO4xQlJbOzJZxBoLyAsqb1DbLJV/0TYI=",1637523741,["fast-deep-equal"],{"desc":"Additional JSON-Schema keywords for Ajv JSON validator","license":"MIT"}],
+  "ajv-keywords@3": ["3.5.2","npm:ajv-keywords@3.5.2","sha256-ZO+DRbAK9Ji2muXlfGLzBYidi9tf85m8CJnUJ0yjCtU=",1595859243,[],{"desc":"Custom JSON-Schema keywords for Ajv validator","license":"MIT","pkg":"ajv-keywords"}],
+  "ajv@5": ["5.5.2","npm:ajv@5.5.2","sha256-ZWv/TGhKK/gTeBJLBfcHD2My2tPTQpXIiydymsjgdDY=",1513456518,["co",["fast-deep-equal@1","fast-deep-equal"],"fast-json-stable-stringify",["json-schema-traverse@0.3","json-schema-traverse"]],{"desc":"Another JSON Schema Validator","license":"MIT","pkg":"ajv"}],
+  "ajv@6": ["6.12.6","npm:ajv@6.12.6","sha256-J73Yar5PwP9cRfKNYKEbHIVHuvfSEfLuSmkdbF8WeYI=",1602349300,["fast-deep-equal","fast-json-stable-stringify","json-schema-traverse","uri-js"],{"desc":"Another JSON Schema Validator","license":"MIT","pkg":"ajv"}],
   "ajv@8": ["8.20.0","npm:ajv@8.20.0","sha256-Ow5I0BClcuLnZgVgoPJQ/ut3RoopAj5xdxQ01ni/Ywo=",1777044136,["fast-deep-equal","fast-uri",["json-schema-traverse@1","json-schema-traverse"],"require-from-string"],{"desc":"Another JSON Schema Validator","license":"MIT","pkg":"ajv"}]
 }

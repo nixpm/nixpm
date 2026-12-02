@@ -1,0 +1,4 @@
+{
+  "seedrandom": ["3.0.5","npm:seedrandom@3.0.5","sha256-Wjed4yuZUIrWsW64fpMn+8mUqCQu9jC7zi4DJfpTQnw=",1568716648,[],{"desc":"Seeded random number generator for Javascript.","license":"MIT"}],
+  "seedrandom@2": ["2.4.4","npm:seedrandom@2.4.4","sha256-Bh9goL/4V73unm/1uF9PQP3QYGFeoOI3S63RaMaH9Mk=",1534243894,[],{"desc":"Seeded random number generator for Javascript.","license":"MIT","pkg":"seedrandom"}]
+}

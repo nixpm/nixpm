@@ -1,0 +1,8 @@
+{
+  "p-cancelable": ["5.0.0","npm:p-cancelable@5.0.0","sha256-C0xDKmTUygDp1EYa8N7PqadP30AQChYsab5NZaZFEp8=",1793649824,[],{"desc":"Create a promise that can be canceled","license":"MIT"}],
+  "p-cancelable@0.3": ["0.3.0","npm:p-cancelable@0.3.0","sha256-7U6s0gw4aZVS0qURzC/Ewbi0co/Qzew+2/LPFrhpKaE=",1498837735,[],{"desc":"Create a promise that can be canceled","license":"MIT","pkg":"p-cancelable"}],
+  "p-cancelable@0.4": ["0.4.1","npm:p-cancelable@0.4.1","sha256-6VKW8+SFrHv8Jnv6lp8Uwu6rZ67bFdqCV6gGhiuRxts=",1522581779,[],{"desc":"Create a promise that can be canceled","license":"MIT","pkg":"p-cancelable"}],
+  "p-cancelable@1": ["1.1.0","npm:p-cancelable@1.1.0","sha256-q57UtqasJJyN34z/5sLcDUcBLK360UhDFyUBsi/GO7E=",1552034587,[],{"desc":"Create a promise that can be canceled","license":"MIT","pkg":"p-cancelable"}],
+  "p-cancelable@2": ["2.1.1","npm:p-cancelable@2.1.1","sha256-lK+XUGdlKaJO4BrCy95yCaVBt5CKF59NTAsFFOdNoJs=",1619950872,[],{"desc":"Create a promise that can be canceled","license":"MIT","pkg":"p-cancelable"}],
+  "p-cancelable@4": ["4.0.1","npm:p-cancelable@4.0.1","sha256-mRnHgXTauqTAla9L/Yq4/Z3l4CJcEb0aOBiU/qJ1oIM=",1658239413,[],{"desc":"Create a promise that can be canceled","license":"MIT","pkg":"p-cancelable"}]
+}

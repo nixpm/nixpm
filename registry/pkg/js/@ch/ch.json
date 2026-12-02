@@ -1,0 +1,3 @@
+{
+  "@changesets/changelog-git": ["1.0.0","npm:@changesets/changelog-git@1.0.0","sha256-Z8qLD/PZbq8iGIWeznrpdro+ftjTNKwqNTT/BmNnWwU=",1786450154,["@changesets/types"],{"desc":"A changelog entry generator for git that writes hashes","license":"MIT"}]
+}

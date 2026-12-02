@@ -1,0 +1,3 @@
+{
+  "@redocly/openapi-core": ["2.84.0","npm:@redocly/openapi-core@2.84.0","sha256-dPIBnr/tQay07NPkFpkAHPlEJUv+OIiHuPf/tQCz94w=",1795701841,["@redocly/ajv",["@redocly/ajv","ajv"],"@redocly/config","ajv-formats","colorette","fastest-levenshtein",["graphql@16","graphql"],"js-yaml","json-schema-to-ts","jsonpath-rfc9535","picomatch","pluralize","yaml-ast-parser"],{"license":"MIT"}]
+}

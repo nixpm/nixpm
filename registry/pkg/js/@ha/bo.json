@@ -1,0 +1,3 @@
+{
+  "@hapi/bourne": ["3.0.0","npm:@hapi/bourne@3.0.0","sha256-jypS1a6bO1vADdRUdUH8EnA45a+zTr+i6mICV9RMKRw=",1651538334,[],{"desc":"JSON parse with prototype poisoning protection","license":"BSD-3-Clause"}]
+}

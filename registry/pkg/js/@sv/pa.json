@@ -1,0 +1,3 @@
+{
+  "@sveltejs/package": ["3.0.3","npm:@sveltejs/package@3.0.3","sha256-NhsuRG6YnFTkjRR23ZesEIaMwqrePW0bfmhjeKgLsTw=",1794923801,["@sveltejs/load-config","chokidar","svelte2tsx"],{"bin":{"svelte-package":"svelte-package.js"},"desc":"The fastest way to build Svelte packages","license":"MIT"}]
+}

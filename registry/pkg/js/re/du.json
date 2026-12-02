@@ -1,0 +1,11 @@
+{
+  "reduce-css-calc": ["1.3.0","npm:reduce-css-calc@1.3.0","sha256-i3iMJ+jCxNF/wSS6ei1HWcOcNPoV8bKfWztFkvdN6Q0=",1472209421,[["balanced-match@0.4","balanced-match"],"math-expression-evaluator","reduce-function-call"],{"desc":"Reduce CSS calc() function to the maximum","license":"MIT"}],
+  "reduce-css-calc@2": ["2.1.8","npm:reduce-css-calc@2.1.8","sha256-kMSRxzkJThER3joDq68H++0FIEafFYMVzx5+J3sAGbI=",1610100136,["css-unit-converter",["postcss-value-parser@3","postcss-value-parser"]],{"desc":"Reduce CSS calc() function to the maximum","license":"MIT","pkg":"reduce-css-calc"}],
+  "reduce-flatten": ["2.0.0","npm:reduce-flatten@2.0.0","sha256-DHnrkaWQZzAWTS0am0Iz4X6vBgNi0TlgfEOQRo4UQR0=",1528142609,[],{"desc":"Flatten an array into the supplied array.","license":"MIT"}],
+  "reduce-function-call": ["1.0.3","npm:reduce-function-call@1.0.3","sha256-l5UKB+EJoh4Di4XTWvzMLgY7UdI3z+CTXrMMbMoAxlU=",1568266524,[["balanced-match@1","balanced-match"]],{"desc":"Reduce function calls in a string, using a callback","license":"MIT"}],
+  "redux": ["5.0.1","npm:redux@5.0.1","sha256-ijX4ZVatCg3AD9MZfrKrsYQTYS9+LLCUyNv3K7Abuvc=",1703350048,[],{"desc":"Predictable state container for JavaScript apps","license":"MIT"}],
+  "redux-logger": ["4.0.0","npm:redux-logger@4.0.0","sha256-pKon8BRlmzfn399tAMGrTCmglxLXgNuTCGjxmZkHfpI=",1553890169,["deep-diff"],{"desc":"Logger for Redux","license":"MIT"}],
+  "redux-saga": ["1.6.0","npm:redux-saga@1.6.0","sha256-NcevMNA1AVlA9UgxRAfweUDR3XW9ViBO5SHFFwCwKsQ=",1794558854,[["@babel/runtime@7","@babel/runtime"],"@redux-saga/core"],{"desc":"Saga middleware for Redux to handle Side Effects","license":"MIT"}],
+  "redux-thunk": ["3.1.0","npm:redux-thunk@3.1.0","sha256-dlGivSwA8nxGeUp93qVjvXaNPkCM3/xLlv2datEVayM=",1701697837,[],{"desc":"Thunk middleware for Redux.","license":"MIT"}],
+  "redux@4": ["4.2.1","npm:redux@4.2.1","sha256-Tp8vWnNl7qlVjbRmvEwQtSAGh01vPSEIyqikwuI6CuM=",1674942918,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Predictable state container for JavaScript apps","license":"MIT","pkg":"redux"}]
+}

@@ -1,0 +1,3 @@
+{
+  "pbf": ["5.2.0","npm:pbf@5.2.0","sha256-Ls0uEwVlAJa4QEaxpi3Dpwu31v+QzW4r7OsN4AP+BrI=",1795005220,["protocol-buffers-schema"],{"bin":{"pbf":"bin/pbf"},"desc":"a low-level, lightweight protocol buffers implementation in JavaScript","license":"BSD-3-Clause"}]
+}

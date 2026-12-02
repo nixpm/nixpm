@@ -1,0 +1,5 @@
+{
+  "@ember-data/request": ["5.9.1","npm:@ember-data/request@5.9.1","sha256-MWQacP8tGHBAB+85uan8AvhiXMeReVj8O90ZpsvrJiQ=",1788592735,["@embroider/macros","@warp-drive/core"],{"desc":"(Legacy) A simple, small and fast framework-agnostic library to make `fetch` happen","license":"MIT"}],
+  "@ember-data/request-utils": ["5.9.1","npm:@ember-data/request-utils@5.9.1","sha256-KEvkQUUBncMs/Amz7OlncW2Y1oarPobiWZzUKiaqO7k=",1788592751,["@embroider/macros","@warp-drive/core","@warp-drive/utilities"],{"desc":"(Legacy) Request Building Utilities for use with EmberData","license":"MIT"}],
+  "@emotion/react": ["11.14.0","npm:@emotion/react@11.14.0","sha256-/4WlzpdbIDlBLxrxxMeuieyiwFVLGh9jyQbiZpRP47E=",1733733807,[["@babel/runtime@7","@babel/runtime"],"@emotion/babel-plugin","@emotion/cache","@emotion/serialize","@emotion/use-insertion-effect-with-fallbacks","@emotion/utils","@emotion/weak-memoize","hoist-non-react-statics"],{"license":"MIT"}]
+}

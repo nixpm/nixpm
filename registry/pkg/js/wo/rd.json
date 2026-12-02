@@ -1,4 +1,8 @@
 {
+  "word": ["0.3.0","npm:word@0.3.0","sha256-bNe3tg48Fihzg75GZghkDOoITtQGqvEp0lormgLdUU0=",1593325560,[],{"desc":"Word Processing Document library","license":"Apache-2.0"}],
   "word-wrap": ["1.2.5","npm:word-wrap@1.2.5","sha256-Hfd+yq/GTYPFAVVjTdUeQSBQhRvj3VZQUpWtcu2eNdg=",1690036658],
-  "wordwrap": ["1.0.0","npm:wordwrap@1.0.0","sha256-WaWNUrhwYZHhwDowUV9OJb9MqQbULTfGBYeyUtBNDO8=",1431018445,[],{"desc":"Wrap those words. Show them at what columns to start and stop.","license":"MIT"}]
+  "wordwrap": ["1.0.0","npm:wordwrap@1.0.0","sha256-WaWNUrhwYZHhwDowUV9OJb9MqQbULTfGBYeyUtBNDO8=",1431018445,[],{"desc":"Wrap those words. Show them at what columns to start and stop.","license":"MIT"}],
+  "wordwrap@0.0": ["0.0.3","npm:wordwrap@0.0.3","sha256-/B6Jh2Mg8PprbgeClidvH8BJIkHAgrwlmaMcNeZrhYw=",1431018298,[],{"desc":"Wrap those words. Show them at what columns to start and stop.","license":"MIT","pkg":"wordwrap"}],
+  "wordwrapjs": ["5.1.1","npm:wordwrapjs@5.1.1","sha256-5WdDRan5l4Y3pmTNp/PPRHT2t6bkNT4FPk4sdZV6lxY=",1760043394,[],{"desc":"Word-wrapping for javascript.","license":"MIT"}],
+  "wordwrapjs@4": ["4.0.1","npm:wordwrapjs@4.0.1","sha256-GSp6XcxJlOe70W/qEnHbCn/+DsrcaImX2IiZrsX7J6A=",1615670985,["reduce-flatten",["typical@5","typical"]],{"desc":"Word-wrapping for javascript.","license":"MIT","pkg":"wordwrapjs"}]
 }

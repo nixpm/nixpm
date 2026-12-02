@@ -1,0 +1,4 @@
+{
+  "z-schema": ["3.18.4","npm:z-schema@3.18.4","sha256-mHl7+GqZDqpSNuP5SzEonx414MHnUUz5LuHjY6fvvJA=",1505696172,[["commander@2","commander"],"lodash.get","lodash.isequal",["validator@8","validator"]],{"bin":{"z-schema":"bin/z-schema"},"desc":"JSON schema validator","license":"MIT"}],
+  "z-schema@5": ["5.0.6","npm:z-schema@5.0.6","sha256-HRiZxzRi0Fw1jakPYcx0bX0oVcoKSm0Thm8QCdHz78M=",1681291900,[["commander@10","commander"],"lodash.get","lodash.isequal","validator"],{"bin":{"z-schema":"bin/z-schema"},"desc":"JSON schema validator","license":"MIT","pkg":"z-schema"}]
+}

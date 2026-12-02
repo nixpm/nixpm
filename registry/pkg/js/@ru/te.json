@@ -1,0 +1,3 @@
+{
+  "@rushstack/terminal": ["0.11.0","npm:@rushstack/terminal@0.11.0","sha256-BPDUJtaylmGUnlibvef2oFQ49AE7+RJiZYsefzCsQwg=",1715816783,["@rushstack/node-core-library",["supports-color@8","supports-color"]],{"desc":"User interface primitives for console applications","license":"MIT"}]
+}

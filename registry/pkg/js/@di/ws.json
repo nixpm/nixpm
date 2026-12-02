@@ -1,0 +1,3 @@
+{
+  "@discordjs/ws": ["1.2.3","npm:@discordjs/ws@1.2.3","sha256-iMSRuFR8B/cMNOSrE6bKtlV2+z8MQwNbq5iE1KuC/QE=",1750076925,[["@discordjs/collection@2","@discordjs/collection"],"@discordjs/rest","@discordjs/util","@sapphire/async-queue","@types/ws","@vladfrangu/async_event_emitter","discord-api-types","tslib","ws"],{"desc":"Wrapper around Discord's gateway","license":"Apache-2.0"}]
+}

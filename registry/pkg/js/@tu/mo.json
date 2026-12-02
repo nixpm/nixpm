@@ -1,0 +1,3 @@
+{
+  "@tufjs/models": ["5.0.3","npm:@tufjs/models@5.0.3","sha256-EWT813ng9faQt7v4trhYNPX1YAMlXt20/yafP+s6pYg=",1795126893,["@tufjs/canonical-json","minimatch"],{"desc":"TUF metadata models","license":"MIT"}]
+}

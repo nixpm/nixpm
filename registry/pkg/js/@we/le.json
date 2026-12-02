@@ -1,0 +1,3 @@
+{
+  "@webassemblyjs/leb128": ["1.13.2","npm:@webassemblyjs/leb128@1.13.2","sha256-1LKUYKqxkTm8oY9YOpdgrSjK3mA2SwcLAC/hM4uW0v4=",1730929429,["@xtuc/long"],{"desc":"LEB128 decoder and encoder","license":"Apache-2.0"}]
+}

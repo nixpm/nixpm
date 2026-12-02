@@ -1,0 +1,4 @@
+{
+  "dargs": ["7.0.0","npm:dargs@7.0.0","sha256-HFtKOsBF1ZniUhHf31ExRYfRylCv9OOmEEeAkxr+3Rk=",1561208354,[],{"desc":"Reverse minimist. Convert an object of options into an array of command-line arguments.","license":"MIT"}],
+  "dargs@8": ["8.1.0","npm:dargs@8.1.0","sha256-oAWw6yPHqbWnmyRNlXbg832shdYw35+Xi+vCrh7HPG0=",1625033335,[],{"desc":"Reverse minimist. Convert an object of options into an array of command-line arguments.","license":"MIT","pkg":"dargs"}]
+}

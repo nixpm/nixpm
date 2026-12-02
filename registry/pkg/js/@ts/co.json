@@ -1,0 +1,3 @@
+{
+  "@ts-morph/common": ["0.29.1","npm:@ts-morph/common@0.29.1","sha256-y5gUarq7qqa2318oEnGlxgPL3ZstGGVrb150caZH+r0=",1794862112,["minimatch","path-browserify","tinyglobby"],{"desc":"Common functionality for ts-morph packages.","license":"MIT"}]
+}

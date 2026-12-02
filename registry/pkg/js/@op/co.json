@@ -1,0 +1,9 @@
+{
+  "@openai/codex": ["0.172.0","npm:@openai/codex@0.172.0","sha256-i0TQ0pv0aRCMjgP5GriXKEd2fdPgR/HLh0m2X22LyK0=",1795478979,[],{"bin":{"codex":"bin/codex.js"},"desc":"Codex CLI is a coding agent from OpenAI that runs locally on your computer.","license":"Apache-2.0"}],
+  "@opentelemetry/configuration": ["0.301.2","npm:@opentelemetry/configuration@0.301.2","sha256-XfGN2/WigV/zqMdZ7SyDrFSf8TKT1yRwqcjbJoA9ZZ8=",1794502926,["@opentelemetry/core","yaml"],{"desc":"OpenTelemetry Configuration","license":"Apache-2.0"}],
+  "@opentelemetry/context-async-hooks": ["3.1.1","npm:@opentelemetry/context-async-hooks@3.1.1","sha256-ERKRNJBeNfIv4jsiguFr/x42CJuKI8OMELTYIehkoRQ=",1794243752,[],{"desc":"OpenTelemetry AsyncLocalStorage-based Context Manager","license":"Apache-2.0"}],
+  "@opentelemetry/context-async-hooks@2": ["2.12.1","npm:@opentelemetry/context-async-hooks@2.12.1","sha256-bIG2PfxFfPrNNo5HjikwRQrmJKsRO0ULsBS2lRBcHkw=",1794244148,[],{"desc":"OpenTelemetry AsyncLocalStorage-based Context Manager","license":"Apache-2.0","pkg":"@opentelemetry/context-async-hooks"}],
+  "@opentelemetry/core": ["3.1.1","npm:@opentelemetry/core@3.1.1","sha256-z1QolHZ5v5OgKd3f+sTqRsqighfro5mNY3Ty+Un/iTc=",1794243760,["@opentelemetry/semantic-conventions"],{"desc":"OpenTelemetry Core provides constants and utilities shared by all OpenTelemetry SDK packages.","license":"Apache-2.0"}],
+  "@opentelemetry/core@2": ["2.12.1","npm:@opentelemetry/core@2.12.1","sha256-GjVMh1/DGrfIp0oN4OI/vfRN2tHCv1Mo9QYALIsP3SI=",1794244043,["@opentelemetry/semantic-conventions"],{"desc":"OpenTelemetry Core provides constants and utilities shared by all OpenTelemetry SDK packages.","license":"Apache-2.0","pkg":"@opentelemetry/core"}],
+  "@openzeppelin/contracts": ["5.7.0","npm:@openzeppelin/contracts@5.7.0","sha256-D+0b8tWg02A25iLOE1JS+KMzoAFvn4HuhHbVHfyG6BI=",1785343388,[],{"desc":"Secure Smart Contract library for Solidity","license":"MIT"}]
+}

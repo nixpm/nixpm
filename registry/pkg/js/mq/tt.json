@@ -1,0 +1,4 @@
+{
+  "mqtt": ["5.16.1","npm:mqtt@5.16.1","sha256-cj8C9AG5Iy55DFjdlqLD5oGQgl24eGj/5DjqdKf0bts=",1791984399,["@types/readable-stream","@types/ws","commist","concat-stream","debug","help-me",["lru-cache@10","lru-cache"],"minimist","mqtt-packet","readable-stream","rfdc","socks","split2","worker-timers","ws"],{"bin":{"mqtt":"build/bin/mqtt.js","mqtt_pub":"build/bin/pub.js","mqtt_sub":"build/bin/sub.js"},"desc":"A library for the MQTT protocol","license":"MIT"}],
+  "mqtt-packet": ["9.0.2","npm:mqtt-packet@9.0.2","sha256-gapG6oc+KV1qe5kp9zRm4v2Mixxz4wFlQDWGV1ki/nI=",1741084189,[["bl@6","bl"],"debug","process-nextick-args"],{"desc":"Parse and generate MQTT packets like a breeze","license":"MIT"}]
+}

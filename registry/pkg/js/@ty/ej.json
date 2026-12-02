@@ -1,0 +1,3 @@
+{
+  "@types/ejs": ["3.1.5","npm:@types/ejs@3.1.5","sha256-aoTq8iXbBhlLae5K3IYjYM1AXiqgIbLeCJXw0o36L40=",1699322958,[],{"desc":"TypeScript definitions for ejs","license":"MIT"}]
+}

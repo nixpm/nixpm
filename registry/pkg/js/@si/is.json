@@ -1,0 +1,8 @@
+{
+  "@sindresorhus/is": ["8.1.0","npm:@sindresorhus/is@8.1.0","sha256-9sk3RpU/3L1Jq4zEeGagTmS1zoefirTk98MYTz5im8o=",1778498556,[],{"desc":"Type check values","license":"MIT"}],
+  "@sindresorhus/is@0.14": ["0.14.0","npm:@sindresorhus/is@0.14.0","sha256-PIVC639sir61flej7o+rCojMLP+cntCdXdLfJ6+NIbU=",1544716808,[],{"desc":"Type check values: `is.string('🦄') //=> true`","license":"MIT","pkg":"@sindresorhus/is"}],
+  "@sindresorhus/is@0.7": ["0.7.0","npm:@sindresorhus/is@0.7.0","sha256-BRH+Gu9JTyZb3U8+tfeYxfXu/ZvnKXQG/fPd8JV5VCA=",1513024822,[],{"desc":"Type check values: `is.string('🦄') //=> true`","license":"MIT","pkg":"@sindresorhus/is"}],
+  "@sindresorhus/is@4": ["4.6.0","npm:@sindresorhus/is@4.6.0","sha256-CFu55vbgAcrDN3PtO/lizSOF/fdSOSGMLZsXQkQosiI=",1645952779,[],{"desc":"Type check values","license":"MIT","pkg":"@sindresorhus/is"}],
+  "@sindresorhus/is@6": ["6.3.1","npm:@sindresorhus/is@6.3.1","sha256-/q7KRtvUdWNTkpXZ4BbaZuROc57Cd0qecJOFssS+ehc=",1715847337,[],{"desc":"Type check values","license":"MIT","pkg":"@sindresorhus/is"}],
+  "@sindresorhus/is@7": ["7.2.0","npm:@sindresorhus/is@7.2.0","sha256-Hj4Ei6u5PuB7+dfe9VIgh4+ggsgtRMCvD7xX5FBU0do=",1766832254,[],{"desc":"Type check values","license":"MIT","pkg":"@sindresorhus/is"}]
+}

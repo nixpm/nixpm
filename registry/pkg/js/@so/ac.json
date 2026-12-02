@@ -1,0 +1,3 @@
+{
+  "@solana/accounts": ["8.6.0","npm:@solana/accounts@8.6.0","sha256-7Y7wbu2Vch086PM0wHNaiNldD+ZY8TNJVSTUe7HBLwI=",1793217331,["@solana/addresses","@solana/codecs-core","@solana/codecs-strings","@solana/errors","@solana/rpc-spec","@solana/rpc-types"],{"desc":"Helpers for representing, fetching and decoding Solana accounts","license":"MIT"}]
+}

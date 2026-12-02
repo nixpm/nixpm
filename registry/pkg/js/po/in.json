@@ -1,0 +1,5 @@
+{
+  "points-on-curve": ["1.0.1","npm:points-on-curve@1.0.1","sha256-EjpJm5fytq6NJkhhQolacDvunzHyMB8Bgnvm3BupQ7A=",1695500550,[],{"desc":"Estimate points on a bezier curve or a set of connexted bezier curves","license":"MIT"}],
+  "points-on-curve@0.2": ["0.2.0","npm:points-on-curve@0.2.0","sha256-m2k/ZypbB3U4PdSp1n5VcwO/x7clNJHUB/EZW2R25bk=",1586903432,[],{"desc":"Estimate points on a bezier curve or a set of connexted bezier curves","license":"MIT","pkg":"points-on-curve"}],
+  "points-on-path": ["0.2.1","npm:points-on-path@0.2.1","sha256-RJAQlh3VTcof+jbnGaRHQA6ER47npNpBVGo5wvBP9as=",1588306560,["path-data-parser",["points-on-curve@0.2","points-on-curve"]],{"desc":"Estimate points on a SVG path","license":"MIT"}]
+}

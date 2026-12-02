@@ -1,0 +1,3 @@
+{
+  "@react-email/render": ["2.3.1","npm:@react-email/render@2.3.1","sha256-VavPSrv44xSLzXIDonIYFiBXCMsoNPpQMeRQyFxV7h8=",1794323493,[["entities@4","entities"],"html-to-text","html5parser","prettier"],{"desc":"Transform React components into HTML email templates","license":"MIT"}]
+}

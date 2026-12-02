@@ -1,0 +1,6 @@
+{
+  "tmp": ["0.2.7","npm:tmp@0.2.7","sha256-wmjls4ycxwGslIXidb71JDa3ZaWkDz59QtxjiRJ5usg=",1779896838,[],{"desc":"Temporary file and directory creator","license":"MIT"}],
+  "tmp@0.0": ["0.0.33","npm:tmp@0.0.33","sha256-Sn8rD3dlRdY3zM/1HTvWmlm6k/F1Gt5EiNrdA61V0lg=",1502530219,[["os-tmpdir@1","os-tmpdir"]],{"desc":"Temporary file and directory creator","license":"MIT","pkg":"tmp"}],
+  "tmp@0.1": ["0.1.0","npm:tmp@0.1.0","sha256-TCs+95alxAuKR39BozMd3ZEAN9L+21O4TnfGxmWg3Yk=",1553535560,[["rimraf@2","rimraf"]],{"desc":"Temporary file and directory creator","license":"MIT","pkg":"tmp"}],
+  "tmp@0.2": ["0.2.6","npm:tmp@0.2.6","sha256-eexhg6Scpvb1tTmb7Ee6xIb3Tm+GqSU1x/pCUSJN1YQ=",1779823994,[],{"desc":"Temporary file and directory creator","license":"MIT","pkg":"tmp"}]
+}

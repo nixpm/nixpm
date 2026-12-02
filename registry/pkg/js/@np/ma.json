@@ -1,0 +1,5 @@
+{
+  "@npmcli/map-workspaces": ["6.0.1","npm:@npmcli/map-workspaces@6.0.1","sha256-9B+YEGz5Id3w8ONnCJelQruq50zRDHWD5qEZGkLiAm0=",1794958069,["@npmcli/name-from-folder","@npmcli/package-json","glob","minimatch"],{"desc":"Retrieves a name:pathname Map for a given workspaces config","license":"ISC"}],
+  "@npmcli/map-workspaces@3": ["3.0.6","npm:@npmcli/map-workspaces@3.0.6","sha256-Dfo4Fsc48bfk7NL1BhnYh/mZ8qLgw8lMtNe/Zd1333A=",1712773202,[["@npmcli/name-from-folder@2","@npmcli/name-from-folder"],["glob@10","glob"],["minimatch@9","minimatch"],"read-package-json-fast"],{"desc":"Retrieves a name:pathname Map for a given workspaces config","license":"ISC","pkg":"@npmcli/map-workspaces"}],
+  "@npmcli/map-workspaces@5": ["5.0.3","npm:@npmcli/map-workspaces@5.0.3","sha256-IJ/cuelO6SbCkiozooS3/zgAeFJnhcjO/yVr2xGOsA0=",1763743256,[["@npmcli/name-from-folder@4","@npmcli/name-from-folder"],["@npmcli/package-json@7","@npmcli/package-json"],["glob@13","glob"],["minimatch@10","minimatch"]],{"desc":"Retrieves a name:pathname Map for a given workspaces config","license":"ISC","pkg":"@npmcli/map-workspaces"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@types/argparse": ["1.0.33","npm:@types/argparse@1.0.33","sha256-S1ZbVo6djQ+zs4cr1yGq8WUouFvGZbQWq+g0stjR/Fg=",1505769891,[],{"desc":"TypeScript definitions for argparse","license":"MIT"}],
+  "@types/argparse@1": ["1.0.38","npm:@types/argparse@1.0.38","sha256-dMFl9hz6NjkPOulryU/wRFo0QNV+18LjtokBrLWaUN8=",1577836565,[],{"desc":"TypeScript definitions for argparse","license":"MIT","pkg":"@types/argparse"}],
+  "@types/aria-query": ["5.0.4","npm:@types/aria-query@5.0.4","sha256-VDnzVemZ99cfNSMzwwez1W7rxzn3QpoM6a4WG4a0szE=",1699312887,[],{"desc":"TypeScript definitions for aria-query","license":"MIT"}]
+}

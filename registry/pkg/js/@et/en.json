@@ -1,0 +1,3 @@
+{
+  "@ethereum-waffle/ens": ["4.0.3","npm:@ethereum-waffle/ens@4.0.3","sha256-ZJheKMfVs03v1W+GTAOGgj+vTb7edx+iKxyrRQ9Y18Q=",1674740429,[],{"desc":"A mock ens implementation for testing.","license":"MIT"}]
+}

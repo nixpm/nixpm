@@ -1,0 +1,4 @@
+{
+  "space-separated-tokens": ["2.0.2","npm:space-separated-tokens@2.0.2","sha256-uV5C4+PNg790ZOnQ67vLmBy0PW49fnHm6KOD7OryeCk=",1668416054,[],{"desc":"Parse and stringify space separated tokens","license":"MIT"}],
+  "space-separated-tokens@1": ["1.1.5","npm:space-separated-tokens@1.1.5","sha256-Mx8ObHBfXBazm0tf3xHNuODTIvoK0QGK7GkQWSERPz0=",1579819338,[],{"desc":"Parse and stringify space-separated tokens","license":"MIT","pkg":"space-separated-tokens"}]
+}

@@ -1,0 +1,3 @@
+{
+  "ioredis": ["6.1.0","npm:ioredis@6.1.0","sha256-bAMcb5tg8uhD+Eb3qF2WLtVXXZAzgmFubT904gtk2bo=",1795425090,["@ioredis/commands","debug","denque","redis-errors","standard-as-callback"],{"desc":"A robust, performance-focused and full-featured Redis client for Node.js.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "quote-js-string": ["0.1.0","npm:quote-js-string@0.1.0","sha256-Fl7gFNeQjTF0Dz9Rh76PKUS2cXRnAgXAJ2Bu8+sJz4s=",1782999730,[],{"desc":"Escape a string and wrap it in quotes to produce a safe JavaScript string literal","license":"MIT"}],
+  "quote-stream": ["1.0.2","npm:quote-stream@1.0.2","sha256-V0A7BoBbOrf0z9jiJopff0fARocMZNOAR+gvqC3/exw=",1440619502,[["buffer-equal@0.0","buffer-equal"],"minimist",["through2@2","through2"]],{"bin":{"quote-stream":"bin/cmd.js"},"desc":"transform a stream into a quoted string","license":"MIT"}]
+}

@@ -1,0 +1,10 @@
+{
+  "data-uri-to-buffer": ["4.0.1","npm:data-uri-to-buffer@4.0.1","sha256-/8KQX40LI2Dv0v8JpBC6q3ZPYiutt6szINJ3jgTq/ks=",1673570832,[],{"desc":"Generate a Buffer instance from a Data URI string","license":"MIT"}],
+  "data-uri-to-buffer@8": ["8.0.0","npm:data-uri-to-buffer@8.0.0","sha256-X8uNumGEbPbDZ1DQUY2Q8xNFqgXuV+t1yYhWe6Hvdp8=",1775026657,[],{"desc":"Create an ArrayBuffer instance from a Data URI string","license":"MIT","pkg":"data-uri-to-buffer"}],
+  "data-urls": ["8.0.0","npm:data-urls@8.0.0","sha256-GdiY0fXuasIo/A7FxAhAA9lK8ZqYbZ8wKnKcU98ggvk=",1791099615,["whatwg-mimetype","whatwg-url"],{"desc":"Parses data: URLs","license":"MIT"}],
+  "data-urls@5": ["5.0.0","npm:data-urls@5.0.0","sha256-l9KFqsC/1YnPkk9Fb56rRX5NJ12BHrRENvn4q3jfX4U=",1699691218,[["whatwg-mimetype@4","whatwg-mimetype"],["whatwg-url@14","whatwg-url"]],{"desc":"Parses data: URLs","license":"MIT","pkg":"data-urls"}],
+  "data-view-buffer": ["1.0.2","npm:data-view-buffer@1.0.2","sha256-PjMWgUN07oCeUt7XXBTFzNcQKzH6oWq3Vv6zPPH5xD8=",1734670393,["call-bound","es-errors","is-data-view"],{"desc":"Get the ArrayBuffer out of a DataView, robustly.","license":"MIT"}],
+  "data-view-byte-length": ["1.0.2","npm:data-view-byte-length@1.0.2","sha256-HZ+U8GDG1m1q2kmkvXy5XGDy+14RYPRu5DvV4M8eBKw=",1734670655,["call-bound","es-errors","is-data-view"],{"desc":"Get the byteLength out of a DataView, robustly.","license":"MIT"}],
+  "data-view-byte-offset": ["1.0.1","npm:data-view-byte-offset@1.0.1","sha256-Q3uwnDkc2KI5ju7cUHxsbFZCVJA38KJvDqmAk41HAko=",1734587960,["call-bound","es-errors","is-data-view"],{"desc":"Get the byteOffset out of a DataView, robustly.","license":"MIT"}],
+  "dataloader": ["2.2.3","npm:dataloader@2.2.3","sha256-PjstOxP9y1MRQvWCbsSzcP9lZHZ3+eOiTa1fIX7W2ro=",1733250492,[],{"desc":"A data loading utility to reduce requests to a backend via batching and caching.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@volar/source-map": ["2.4.31","npm:@volar/source-map@2.4.31","sha256-oOa2Dz6NT+6gDGwl7gJEuE1mtfyIPeFy9Sgmi3lNnQk=",1793999125,[],{"license":"MIT"}],
+  "@volar/source-map@2": ["2.4.30","npm:@volar/source-map@2.4.30","sha256-1EsyZ9dDi7Oqtx5cQWP+GCh3HDNx66rNUUIBBzcQHTU=",1792690675,[],{"license":"MIT","pkg":"@volar/source-map"}]
+}

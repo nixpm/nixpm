@@ -1,0 +1,3 @@
+{
+  "pnp-webpack-plugin": ["1.7.0","npm:pnp-webpack-plugin@1.7.0","sha256-ukLAoJjtH1c2XsNrqXnIueZAREWLyZBLsqnmef9tCVo=",1626888194,["ts-pnp"],{"desc":"plug'n'play resolver for Webpack","license":"MIT"}]
+}

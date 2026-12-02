@@ -1,0 +1,5 @@
+{
+  "cssstyle": ["6.2.0","npm:cssstyle@6.2.0","sha256-rkY+oSZX6TX3x2oQTy8gaUR1hO1643kCNckR19xWJDQ=",1772429912,[["@asamuzakjp/css-color@5","@asamuzakjp/css-color"],"@csstools/css-syntax-patches-for-csstree","css-tree","lru-cache"],{"desc":"An implementation of the CSSStyleDeclaration class from the CSS Object Model specification","license":"MIT"}],
+  "cssstyle@0.2": ["0.2.37","npm:cssstyle@0.2.37","sha256-M6pud+S3Xgq/au5yh5qtU9HCbdTyXlWqvMOsbHQ8quM=",1471063626,[["cssom@0.3","cssom"]],{"desc":"CSSStyleDeclaration Object Model implementation","license":"MIT","pkg":"cssstyle"}],
+  "cssstyle@4": ["4.6.0","npm:cssstyle@4.6.0","sha256-MBBpveaVKo3yuUsAfw1igd5clJfBzgRKEavr7M2KWIs=",1750815571,[["@asamuzakjp/css-color@3","@asamuzakjp/css-color"],"rrweb-cssom"],{"desc":"CSSStyleDeclaration Object Model implementation","license":"MIT","pkg":"cssstyle"}]
+}

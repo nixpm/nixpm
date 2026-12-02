@@ -1,0 +1,3 @@
+{
+  "@csstools/sass-import-resolve": ["1.0.0","npm:@csstools/sass-import-resolve@1.0.0","sha256-xkwDbPyXuDUm2Rq+Vjv8vCxSAKqaCMCEeVFqzb7ai0M=",1512577346,[],{"desc":"An algorithm for resolving imports in Sass","license":"CC0-1.0"}]
+}

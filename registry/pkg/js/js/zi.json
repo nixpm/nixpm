@@ -1,0 +1,3 @@
+{
+  "jszip": ["3.10.2","npm:jszip@3.10.2","sha256-7YnbW/UIrM+Be5UB2DcSVuTizprvTCFZrFFk3Df+l8Y=",1788906676,["lie",["pako@1","pako"],["readable-stream@2","readable-stream"],"setimmediate"],{"desc":"Create, read and edit .zip files with JavaScript http://stuartk.com/jszip","license":"(MIT OR GPL-3.0-or-later)"}]
+}

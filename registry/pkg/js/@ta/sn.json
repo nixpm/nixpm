@@ -1,0 +1,3 @@
+{
+  "@tapjs/snapshot": ["4.3.13","npm:@tapjs/snapshot@4.3.13","sha256-y3COVrPOHqfhLzHgoOqMmetXCn+Q+HhfMhtw3jUTYgI=",1793744225,["is-actual-promise","tcompare","trivial-deferred"],{"license":"BlueOak-1.0.0"}]
+}

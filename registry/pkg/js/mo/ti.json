@@ -1,0 +1,5 @@
+{
+  "motion": ["14.14.0","npm:motion@14.14.0","sha256-c1EhBuX2qqewz9F1MthYnetLyDfAWGGaoJhS1Xq5t74=",1794581355,["framer-motion","tslib"],{"desc":"An animation library for JavaScript and React.","license":"MIT"}],
+  "motion-dom": ["14.14.0","npm:motion-dom@14.14.0","sha256-LqYBVAVGu80sBmCyRM8a9xudrVOgjyo4s20+HruyJ2k=",1794581255,["motion-utils"],{"license":"MIT"}],
+  "motion-utils": ["14.7.0","npm:motion-utils@14.7.0","sha256-OFn9TnVyK4p6pD8hQU1uvfNNGHRTKO2BFn6SqmTIjxs=",1793094832,[],{"license":"MIT"}]
+}

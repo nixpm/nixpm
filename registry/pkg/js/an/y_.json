@@ -1,0 +1,5 @@
+{
+  "any-base": ["1.1.0","npm:any-base@1.1.0","sha256-pwqJ1gXSBTcDdB7ZTnm3u6nqJ8s62JpV+Lyn46EWBp4=",1507551125,[],{"desc":"Converter from any base to other any base","license":"MIT"}],
+  "any-observable": ["0.3.0","npm:any-observable@0.3.0","sha256-l+k1BYYJMu7/NVI8WYLDSB2cPUNeMdQqBMJ881ItnK0=",1524165204,[],{"desc":"Support any Observable library and polyfill","license":"MIT"}],
+  "any-promise": ["1.3.0","npm:any-promise@1.3.0","sha256-8J0LtdQu4uXN/8jgvSBlEr8RWnJ+VbtTRHpG3M1Ccag=",1462709706,[],{"desc":"Resolve any installed ES6 compatible promise","license":"MIT"}]
+}

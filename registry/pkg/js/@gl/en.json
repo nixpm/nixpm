@@ -1,0 +1,3 @@
+{
+  "@glimmer/env": ["0.1.7","npm:@glimmer/env@0.1.7","sha256-/QtmL/Hjjf46l2lP6/BBYgn95c//EcfFyt6LpXV+zcY=",1493320300,[],{"desc":"Glimmer application environment variables stub","license":"MIT"}]
+}

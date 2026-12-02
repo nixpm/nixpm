@@ -1,0 +1,4 @@
+{
+  "quill": ["2.0.3","npm:quill@2.0.3","sha256-RLegXUsAJRHl53PrOa5wcmEuim5U7t0pHfYBXmrjKX8=",1732969179,["eventemitter3","lodash-es","parchment","quill-delta"],{"desc":"Your powerful, rich text editor","license":"BSD-3-Clause"}],
+  "quill-delta": ["5.1.0","npm:quill-delta@5.1.0","sha256-0iqKq1iXFx5Pv3a3y+l/gbQVpqOsoZw5enUc6L8RkN0=",1684725161,["fast-diff","lodash.clonedeep","lodash.isequal"],{"desc":"Format for representing rich text documents and changes.","license":"MIT"}]
+}

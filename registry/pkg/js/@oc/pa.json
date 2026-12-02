@@ -1,0 +1,3 @@
+{
+  "@oclif/parser": ["3.8.17","npm:@oclif/parser@3.8.17","sha256-XiMn+808C5RnKkTazKDMDtvBrBqrPfhwbcGaIaw/q9Q=",1692422685,["@oclif/errors","@oclif/linewrap",["chalk@4","chalk"],"tslib"],{"desc":"arg and flag parser for oclif","license":"MIT"}]
+}

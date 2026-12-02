@@ -1,0 +1,3 @@
+{
+  "@eggjs/onerror": ["4.1.0","npm:@eggjs/onerror@4.1.0","sha256-KtHRk4wNpVHWaXNjEZPMNgpNexvOFWn8KvHWKMz+lWE=",1791361203,[["cookie@1","cookie"],"mustache",["stack-trace@0.0","stack-trace"]],{"desc":"error handler for egg","license":"MIT"}]
+}

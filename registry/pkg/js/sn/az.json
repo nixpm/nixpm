@@ -1,0 +1,3 @@
+{
+  "snazzy": ["9.0.0","npm:snazzy@9.0.0","sha256-sUtPzVOQ//UdkrkW1AO9zGs/KpvjC/Od3+KVzVtgBEA=",1603833494,[["chalk@4","chalk"],"inherits","minimist",["readable-stream@3","readable-stream"],"standard-json",["strip-ansi@6","strip-ansi"],"text-table"],{"bin":{"snazzy":"bin/cmd.js"},"desc":"Format JavaScript Standard Style as Stylish (i.e. snazzy) output","license":"MIT"}]
+}

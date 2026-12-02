@@ -1,0 +1,3 @@
+{
+  "@supabase/phoenix": ["0.4.5","npm:@supabase/phoenix@0.4.5","sha256-tIcJw6b/ilZ+9J5/vB4huS6vM1X/49fbUj2Ql6M9Vnc=",1784159186,[],{"desc":"The official JavaScript client for the Phoenix web framework.","license":"MIT"}]
+}

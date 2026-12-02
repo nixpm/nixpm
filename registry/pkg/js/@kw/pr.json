@@ -1,0 +1,3 @@
+{
+  "@kwsites/promise-deferred": ["1.1.1","npm:@kwsites/promise-deferred@1.1.1","sha256-LLA+PHt6f1/p20aglDM0cZaswLY6o+YKSeoBaXUYaVw=",1593586656,[],{"desc":"Minimalist creation of promise wrappers, exposing the ability to resolve or reject the inner promise","license":"MIT"}]
+}

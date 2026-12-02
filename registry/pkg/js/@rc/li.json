@@ -1,0 +1,3 @@
+{
+  "@rc-component/listy": ["1.4.0","npm:@rc-component/listy@1.4.0","sha256-KLDHQ3zHAZUMnopi+QujsSfQqlEUeqtLQgSJh71tVUE=",1789963164,["@rc-component/motion","@rc-component/portal","@rc-component/resize-observer","@rc-component/util","@rc-component/virtual-list","clsx"],{"desc":"📜 Virtualized React list component with grouping and sticky header support.","license":"MIT"}]
+}

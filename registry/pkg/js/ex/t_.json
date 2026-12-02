@@ -1,0 +1,4 @@
+{
+  "ext-list": ["2.2.2","npm:ext-list@2.2.2","sha256-MjK2L6aRoigtcYCtmu5QR/8cUyZziSn5dUQlNHwKcjA=",1496309328,["mime-db"],{"desc":"List of known file extensions and their MIME types","license":"MIT"}],
+  "ext-name": ["5.0.0","npm:ext-name@5.0.0","sha256-rJmq4PT3a8+CwAhJR76yGSZWPZrLgXVbj516h3dkW1c=",1496851887,["ext-list","sort-keys-length"],{"desc":"Get the file extension and MIME type from a file","license":"MIT"}]
+}

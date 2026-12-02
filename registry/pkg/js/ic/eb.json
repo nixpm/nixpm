@@ -1,0 +1,3 @@
+{
+  "iceberg-js": ["0.8.1","npm:iceberg-js@0.8.1","sha256-ap+WI0ib/8n7PXe2jeUtcGyqzsJ1H/zMoDDaX+YNge4=",1764935049,[],{"desc":"A small, framework-agnostic JavaScript/TypeScript client for the Apache Iceberg REST Catalog","license":"MIT"}]
+}

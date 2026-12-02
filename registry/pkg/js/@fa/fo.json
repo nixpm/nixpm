@@ -1,3 +1,5 @@
 {
+  "@fast-csv/format": ["5.0.8","npm:@fast-csv/format@5.0.8","sha256-ruoqaVDJAFiEsDanBoeEUwoZt8SbU+38rRHOUP4JNqA=",1791214866,[],{"desc":"fast-csv formatting module","license":"MIT"}],
+  "@fast-csv/format@4": ["4.3.5","npm:@fast-csv/format@4.3.5","sha256-mB4bHa83oLjvxdg+Hv2DUmj8H7EMJ+ASwVscQ37rkwE=",1604377201,[["@types/node@14","@types/node"],"lodash.escaperegexp","lodash.isboolean","lodash.isequal","lodash.isfunction","lodash.isnil"],{"desc":"fast-csv formatting module","license":"MIT","pkg":"@fast-csv/format"}],
   "@fastify/forwarded": ["3.1.2","npm:@fastify/forwarded@3.1.2","sha256-H1Dq9LMZ3tBIAMHd9UxyHsTP40duupnk9yh1T0Gix0o=",1792582643,[],{"desc":"Parse HTTP X-Forwarded-For header","license":"MIT"}]
 }

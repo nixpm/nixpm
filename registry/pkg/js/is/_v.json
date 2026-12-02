@@ -1,0 +1,3 @@
+{
+  "is-valid-glob": ["1.0.0","npm:is-valid-glob@1.0.0","sha256-7nnGCj4SEsdFd5D+39BAqMKUVfguiCZ/cvWn/pbSxkg=",1498159937,[],{"desc":"Return true if a value is a valid glob pattern or patterns.","license":"MIT"}]
+}

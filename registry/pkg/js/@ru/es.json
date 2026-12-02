@@ -1,0 +1,3 @@
+{
+  "@rushstack/eslint-patch": ["1.16.1","npm:@rushstack/eslint-patch@1.16.1","sha256-KLJ9HQAAN1eXmYocj0i2eoRilruzCVTVW5hjVR4er+s=",1771546616,[],{"desc":"Enhance ESLint with better support for large scale monorepos","license":"MIT"}]
+}

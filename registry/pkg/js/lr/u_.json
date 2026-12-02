@@ -1,3 +1,10 @@
 {
-  "lru-cache": ["11.5.3","npm:lru-cache@11.5.3","sha256-Nhijl+wEjEWuMEHW5OcqcSjxUg0uesrxKB5JsQCPwPo=",1789775193,[],{"desc":"A cache object that deletes the least-recently-used items.","license":"BlueOak-1.0.0"}]
+  "lru-cache": ["11.5.3","npm:lru-cache@11.5.3","sha256-Nhijl+wEjEWuMEHW5OcqcSjxUg0uesrxKB5JsQCPwPo=",1789775193,[],{"desc":"A cache object that deletes the least-recently-used items.","license":"BlueOak-1.0.0"}],
+  "lru-cache@10": ["10.4.3","npm:lru-cache@10.4.3","sha256-Ef4J2Dq4SnQI/P5mMhWMOPKQSZksrF43wma+tD31Fhc=",1720545652,[],{"desc":"A cache object that deletes the least-recently-used items.","license":"ISC","pkg":"lru-cache"}],
+  "lru-cache@4": ["4.1.5","npm:lru-cache@4.1.5","sha256-GY33LMmubqMdsDjNpT4GHf8mNUq4b5ZLH9/nCjXRnOo=",1543513774,["pseudomap",["yallist@2","yallist"]],{"desc":"A cache object that deletes the least-recently-used items.","license":"ISC","pkg":"lru-cache"}],
+  "lru-cache@5": ["5.1.1","npm:lru-cache@5.1.1","sha256-bHn+nBFPDrWPf+09HR7NWzfyCzHRm27iyvShXAmfLMk=",1542764685,[["yallist@3","yallist"]],{"desc":"A cache object that deletes the least-recently-used items.","license":"ISC","pkg":"lru-cache"}],
+  "lru-cache@6": ["6.0.0","npm:lru-cache@6.0.0","sha256-lBc6340YZYAh1Numj5iz418ChtGb3UUtRZLOYj/WJXg=",1594429147,[["yallist@4","yallist"]],{"desc":"A cache object that deletes the least-recently-used items.","license":"ISC","pkg":"lru-cache"}],
+  "lru-cache@7": ["7.18.3","npm:lru-cache@7.18.3","sha256-jYTghgbO9IvPgjbSPe3qR5RBZ4NdqBBgGmnpR948fk8=",1678039466,[],{"desc":"A cache object that deletes the least-recently-used items.","license":"ISC","pkg":"lru-cache"}],
+  "lru-memoizer": ["3.0.0","npm:lru-memoizer@3.0.0","sha256-xoDUOrkTp3VOncGB1Qwaf+dqzbJ/xQ64rPxHe7qUncY=",1728914135,["lodash.clonedeep","lru-cache"],{"desc":"Memoize functions results using an lru-cache.","license":"MIT"}],
+  "lru.min": ["1.1.5","npm:lru.min@1.1.5","sha256-StUjBGA13GqU7fF1ZKaVRsKeYh+VgMs/gRalpl0iPPk=",1788279632,[],{"desc":"🔥 An extremely fast and efficient LRU cache for JavaScript with high compatibility (including Browsers).","license":"MIT"}]
 }

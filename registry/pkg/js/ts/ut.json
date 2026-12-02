@@ -1,0 +1,4 @@
+{
+  "tsutils": ["3.21.0","npm:tsutils@3.21.0","sha256-OUV40+OFV28hA6hIVpzd7GRsroYSTvjoVLhJyxpcMLg=",1615137992,[["tslib@1","tslib"]],{"desc":"utilities for working with typescript's AST","license":"MIT"}],
+  "tsutils@2": ["2.29.0","npm:tsutils@2.29.0","sha256-GrmjP9SSVVTa4XSVIzX7SHufyD5LD6xl+Qx2s0GH8hI=",1532452285,[["tslib@1","tslib"]],{"desc":"utilities for working with typescript's AST","license":"MIT","pkg":"tsutils"}]
+}

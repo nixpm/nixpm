@@ -1,0 +1,6 @@
+{
+  "unconfig": ["7.5.0","npm:unconfig@7.5.0","sha256-t5et5A2d19izzJ4wPI3673X+dBNraXEap2nQquTeyl0=",1771035199,["@quansync/fs","defu","jiti","quansync","unconfig-core"],{"desc":"A universal solution for loading configurations.","license":"MIT"}],
+  "unconfig-core": ["7.5.0","npm:unconfig-core@7.5.0","sha256-Bt+jVnXS4xxGJjCLAU4KeXyeaO1ABKDFUtYG/stadlY=",1771035196,["@quansync/fs","quansync"],{"desc":"A universal solution for loading configurations.","license":"MIT"}],
+  "uncontrollable": ["8.0.4","npm:uncontrollable@8.0.4","sha256-Rxu3oSEn5qJznKQrU3bWO/XeSwcc+vvJsM2xCjdF2Wc=",1690566737,[],{"desc":"Wrap a controlled react component, to allow specific prop/handler pairs to be uncontrolled","license":"MIT"}],
+  "uncontrollable@7": ["7.2.1","npm:uncontrollable@7.2.1","sha256-BM6LpOyTLd2S2WSOO8JjJMXUxCW9Vt8qDYzG8JpjJEc=",1611697763,[["@babel/runtime@7","@babel/runtime"],"@types/react","invariant","react-lifecycles-compat"],{"desc":"Wrap a controlled react component, to allow specific prop/handler pairs to be uncontrolled","license":"MIT","pkg":"uncontrollable"}]
+}

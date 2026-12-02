@@ -1,0 +1,3 @@
+{
+  "zeptomatch": ["2.1.0","npm:zeptomatch@2.1.0","sha256-OZA0oyBJWrtsTcUwwo6bS0wdcvafQsdQq9umrWI18CY=",1760902246,["grammex","graphmatch"],{"desc":"An absurdly small glob matcher that packs a punch.","license":"MIT"}]
+}

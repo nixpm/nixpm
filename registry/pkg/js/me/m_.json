@@ -1,0 +1,5 @@
+{
+  "mem": ["1.1.0","npm:mem@1.1.0","sha256-oCsXp/b9vPnx77nUUvdnB8kc1SoeiIsdh2tMFL0E7wA=",1476900326,[["mimic-fn@1","mimic-fn"]],{"desc":"Memoize functions - An optimization used to speed up consecutive function calls by caching the result of calls with identical input","license":"MIT"}],
+  "mem-fs-editor": ["12.1.0","npm:mem-fs-editor@12.1.0","sha256-hjD9wuDFq3HVY7aSPasRZhgreGVR9+mlrGPsKjBj5es=",1791056134,["@types/ejs","@types/picomatch","binaryextensions","commondir","debug","deep-extend",["ejs@6","ejs"],["isbinaryfile@5","isbinaryfile"],["minimatch@10","minimatch"],"multimatch","normalize-path","textextensions","tinyglobby",["vinyl@3","vinyl"]],{"desc":"File edition helpers working on top of mem-fs","license":"MIT"}],
+  "mem@4": ["4.3.0","npm:mem@4.3.0","sha256-I8IgBfRptpLrvJH+xrgOo+aVF28bx0CxJtIc9FFxtzg=",1554059343,["map-age-cleaner",["mimic-fn@2","mimic-fn"],["p-is-promise@2","p-is-promise"]],{"desc":"Memoize functions - An optimization used to speed up consecutive function calls by caching the result of calls with identical input","license":"MIT","pkg":"mem"}]
+}

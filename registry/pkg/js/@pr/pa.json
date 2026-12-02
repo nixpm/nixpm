@@ -1,0 +1,3 @@
+{
+  "@protobufjs/path": ["1.1.2","npm:@protobufjs/path@1.1.2","sha256-rHImxEkFwyZp8c3VPSfqplm6oJawB1SdPHpALEYwWKE=",1487868858,[],{"desc":"A minimal path module to resolve Unix, Windows and URL paths alike.","license":"BSD-3-Clause"}]
+}

@@ -1,0 +1,3 @@
+{
+  "resize-observer-polyfill": ["1.5.1","npm:resize-observer-polyfill@1.5.1","sha256-BU26j7KjfP9KDXZ5pVGixiXIROpPHvE/w2i6nvla+AY=",1544370082,[],{"desc":"A polyfill for the Resize Observer API","license":"MIT"}]
+}

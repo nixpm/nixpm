@@ -1,0 +1,5 @@
+{
+  "snapdragon": ["0.8.2","npm:snapdragon@0.8.2","sha256-g2gz7NO4ulmtz8LfFombvjvGjlFAj1rOhIUkF3n2hfU=",1520776598,["base",["debug@2","debug"],["define-property@0.2","define-property"],["extend-shallow@2","extend-shallow"],"map-cache",["source-map-resolve@0.5","source-map-resolve"],["source-map@0.5","source-map"],"use"],{"desc":"Fast, pluggable and easy-to-use parser-renderer factory.","license":"MIT"}],
+  "snapdragon-node": ["2.1.1","npm:snapdragon-node@2.1.1","sha256-GnORY9fjpjIdmBCShGCmvSgXXTbUAAopDa8yzMhS4Hg=",1498392257,[["define-property@1","define-property"],"isobject","snapdragon-util"],{"desc":"Snapdragon utility for creating a new AST node in custom code, such as plugins.","license":"MIT"}],
+  "snapdragon-util": ["3.0.1","npm:snapdragon-util@3.0.1","sha256-o1KGS2sO7mQjZOzaUZ24TNUG+NzQLH9kAVBR8qNfcL4=",1498384000,[["kind-of@3","kind-of"]],{"desc":"Utilities for the snapdragon parser/compiler.","license":"MIT"}]
+}

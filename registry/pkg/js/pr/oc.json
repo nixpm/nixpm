@@ -1,3 +1,12 @@
 {
-  "process-warning": ["5.1.1","npm:process-warning@5.1.1","sha256-N6x0Rg27QSXo7ISf/1LzZbyIlaJLK/L+Sj9Zeegys5o=",1791628462,[],{"desc":"A small utility for creating warnings and emitting them.","license":"MIT"}]
+  "proc-log": ["7.0.0","npm:proc-log@7.0.0","sha256-c+7D+NLUeRosARYqnvT5PFcGU5kEV5UJWndpaLOe5fA=",1778265209,[],{"desc":"just emit 'log' events on the process object","license":"ISC"}],
+  "proc-log@3": ["3.0.0","npm:proc-log@3.0.0","sha256-nwflclHxUNnCIgTKLplQ6vSZSiPRsbLddajMrVddWrM=",1665724986,[],{"desc":"just emit 'log' events on the process object","license":"ISC","pkg":"proc-log"}],
+  "proc-log@4": ["4.2.0","npm:proc-log@4.2.0","sha256-Gfp6SBx3iiUzblfncp/aaE6bSUbXvc6F7CEHybvBR4w=",1713300593,[],{"desc":"just emit 'log' events on the process object","license":"ISC","pkg":"proc-log"}],
+  "proc-log@6": ["6.1.0","npm:proc-log@6.1.0","sha256-QhyG4HzNkl2xUU+6uTjivPvhxpQtZ2R4+NTvZpEpq8I=",1764090819,[],{"desc":"just emit 'log' events on the process object","license":"ISC","pkg":"proc-log"}],
+  "process": ["0.11.10","npm:process@0.11.10","sha256-Zt36D9EjEQfTXeh4cE9rsxbOchhG4/cxr3esiYSpmtY=",1493210067,[],{"desc":"process information for node.js and browsers","license":"MIT"}],
+  "process-es6": ["0.11.6","npm:process-es6@0.11.6","sha256-N5ObW0goLWW1sD7iRshzIIOeom3wSqvAexEiLZ5x7Mc=",1479487139,[],{"desc":"process information for node.js and browsers, but in es6","license":"MIT"}],
+  "process-nextick-args": ["2.0.1","npm:process-nextick-args@2.0.1","sha256-tdgnOHpD9kWKSASfV9Srgis+KyJFq4AlBLVEW+LAn5M=",1560976479,[],{"desc":"process.nextTick but always with args","license":"MIT"}],
+  "process-on-spawn": ["1.1.0","npm:process-on-spawn@1.1.0","sha256-Fd5pWRSmxx8tXVrgAmTkC6hoFys18GA6yXb3KpdF93w=",1731509893,["fromentries"],{"desc":"Execute callbacks when child processes are spawned","license":"MIT"}],
+  "process-warning": ["5.1.1","npm:process-warning@5.1.1","sha256-N6x0Rg27QSXo7ISf/1LzZbyIlaJLK/L+Sj9Zeegys5o=",1791628462,[],{"desc":"A small utility for creating warnings and emitting them.","license":"MIT"}],
+  "process-warning@1": ["1.0.0","npm:process-warning@1.0.0","sha256-JikaZvwU2qebvN3mO+8xC3VzyjDgy3kHGlUUsUcZYSk=",1640700011,[],{"desc":"A small utility for creating warnings and emitting them.","license":"MIT","pkg":"process-warning"}]
 }

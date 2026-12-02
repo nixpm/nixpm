@@ -1,0 +1,3 @@
+{
+  "@ampproject/remapping": ["2.3.0","npm:@ampproject/remapping@2.3.0","sha256-Pdc2V4OjqGnNJYptJkzxX9muTXBlVKDYb8c7F+faj5Y=",1709284239,["@jridgewell/gen-mapping","@jridgewell/trace-mapping"],{"desc":"Remap sequential sourcemaps through transformations to point at the original source code","license":"Apache-2.0"}]
+}

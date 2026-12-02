@@ -1,0 +1,3 @@
+{
+  "@ethersproject/logger": ["5.8.0","npm:@ethersproject/logger@5.8.0","sha256-c7XMv3bTpdRnarK/GHmtWSZT2jgInO/85gZdG19A9NE=",1740607080,[],{"desc":"Logger utility functions for ethers.","license":"MIT"}]
+}

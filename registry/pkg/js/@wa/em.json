@@ -1,0 +1,3 @@
+{
+  "@warp-drive/ember": ["5.9.1","npm:@warp-drive/ember@5.9.1","sha256-aLHof/1Nk6kkWEbsZekGECY3uKVB2TfDO3vL6sN7kUA=",1788592862,["@embroider/macros","@warp-drive/core"],{"desc":"Data bindings and utilities for Ember applications using WarpDrive","license":"MIT"}]
+}

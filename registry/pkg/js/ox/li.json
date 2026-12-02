@@ -1,0 +1,4 @@
+{
+  "oxlint": ["1.95.0","npm:oxlint@1.95.0","sha256-oV25CRgRVGorTGBGT2xXHHAxbWwPJ/KbgXQdRSFV55w=",1795450150,[],{"bin":{"oxlint":"bin/oxlint"},"desc":"Linter for the JavaScript Oxidation Compiler","license":"MIT"}],
+  "oxlint-tsgolint": ["7.0.2009","npm:oxlint-tsgolint@7.0.2009","sha256-AO1pBQlidvfENc+hFVIbm4n1rEq7Ev9wALSx2bZLy7g=",1795700794,[],{"bin":{"tsgolint":"bin/tsgolint.js"},"desc":"High-performance type-aware TypeScript linter powered by typescript-go, for use with oxlint.","license":"MIT"}]
+}

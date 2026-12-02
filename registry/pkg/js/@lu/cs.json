@@ -1,0 +1,3 @@
+{
+  "@lukeed/csprng": ["1.1.0","npm:@lukeed/csprng@1.1.0","sha256-rBpRi1jhHUsjbyFAkQXaSGGjm8BNuZgOjYDfjp5UGGo=",1680292450,[],{"desc":"An alias package for `crypto.randomBytes` in Node.js and/or browsers","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "caw": ["2.0.1","npm:caw@2.0.1","sha256-kfNlNYoTL1TJWJBvBFddcAks77YteQWFuFK9luYbwnk=",1500552845,["get-proxy","isurl","tunnel-agent","url-to-options"],{"desc":"Construct HTTP/HTTPS agents for tunneling proxies","license":"MIT"}]
+}

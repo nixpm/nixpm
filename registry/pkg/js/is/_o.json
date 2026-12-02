@@ -1,0 +1,8 @@
+{
+  "is-obj": ["3.0.0","npm:is-obj@3.0.0","sha256-gKFc/h2hTYUSqeTEey/+QPyj0dAItq14mcFzB6IZwpo=",1618599938,[],{"desc":"Check if a value is an object","license":"MIT"}],
+  "is-obj@1": ["1.0.1","npm:is-obj@1.0.1","sha256-unL3hsYzL3RLcEB7DU+J7SocYiiYqexMFPSlnLa//Sc=",1458641652,[],{"desc":"Check if a value is an object","license":"MIT","pkg":"is-obj"}],
+  "is-obj@2": ["2.0.0","npm:is-obj@2.0.0","sha256-Fzud19rWGFNM9viSh467sFQnR/L487/F21UZ5oqexIE=",1555688257,[],{"desc":"Check if a value is an object","license":"MIT","pkg":"is-obj"}],
+  "is-object": ["1.0.2","npm:is-object@1.0.2","sha256-NgDn8gUMDPgvPFEa/IW5FRs3rqwAgUPylsfF/eEwVv8=",1606929380,[],{"desc":"Checks whether a value is an object","license":"MIT"}],
+  "is-object@0.1": ["0.1.2","npm:is-object@0.1.2","sha256-KqOSSsASiqHHTy0wNwWQeCCy//Zh5PSeKhNqTk9dtXE=",1363138234,[],{"desc":"Checks whether a value is an object","pkg":"is-object"}],
+  "is-observable": ["1.1.0","npm:is-observable@1.1.0","sha256-sdqMCeXo9qffi+tKQRKxrEkWpJmkhsKKMyuFRzFIipY=",1512681835,[["symbol-observable@1","symbol-observable"]],{"desc":"Check if a value is an Observable","license":"MIT"}]
+}

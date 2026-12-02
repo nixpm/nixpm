@@ -1,0 +1,3 @@
+{
+  "@solana/web3.js": ["3.2.1","npm:@solana/web3.js@3.2.1","sha256-17DCo0CoEP6DIAikKELikRpBDXAIj+O80meML84bNHE=",1794345614,[["@noble/curves@1","@noble/curves"],["@noble/hashes@1","@noble/hashes"],"@solana-program/address-lookup-table","@solana-program/compute-budget","@solana-program/loader-v3","@solana-program/stake","@solana-program/system","@solana/assertions","@solana/fast-stable-stringify","@solana/kit","@solana/rpc-spec-types","@solana/signers"],{"desc":"Solana Javascript API","license":"MIT"}]
+}

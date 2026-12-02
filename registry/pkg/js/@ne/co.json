@@ -1,0 +1,4 @@
+{
+  "@nestjs/common": ["12.6.3","npm:@nestjs/common@12.6.3","sha256-sm+ZTzUQnm4JkJ/hWDmTdHPwTI8zHhv0NCrGJIcU8ug=",1795691254,["@standard-schema/spec","file-type","iterare","load-esm","tslib","uid"],{"desc":"Decorators, pipes, exceptions and utilities for NestJS applications: @Controller(), @Injectable(), @Body(), ValidationPipe, HttpException and more.","license":"MIT"}],
+  "@nestjs/core": ["12.6.3","npm:@nestjs/core@12.6.3","sha256-goqZo3s/clpfbTMcN8+naX6LS/edAH6pGDnK01Bq+YE=",1795691226,["fast-safe-stringify","iterare",["path-to-regexp@8","path-to-regexp"],"tslib","uid"],{"desc":"The core of NestJS, a TypeScript framework for Node.js backends: modules, dependency injection and the request pipeline, on Express, Fastify or node:http.","license":"MIT"}]
+}

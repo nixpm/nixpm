@@ -1,0 +1,3 @@
+{
+  "pegjs": ["0.10.0","npm:pegjs@0.10.0","sha256-olo65wDiMPiN3MiFnJPVpeTo2GBEw2wSgMjdoSmlmJQ=",1471590994,[],{"bin":{"pegjs":"bin/pegjs"},"desc":"Parser generator for JavaScript","license":"MIT"}]
+}

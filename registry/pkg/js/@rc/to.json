@@ -1,0 +1,4 @@
+{
+  "@rc-component/tooltip": ["1.5.2","npm:@rc-component/tooltip@1.5.2","sha256-eVrxnJLDQapauNED3SuXjLWkOPtXuR+BiMkuFItMj+I=",1787812386,["@rc-component/trigger","@rc-component/util","clsx"],{"desc":"Tooltip UI component for React","license":"MIT"}],
+  "@rc-component/tour": ["2.4.1","npm:@rc-component/tour@2.4.1","sha256-6uYCpyh/Wp8HHS5R+N0/3RqsfL12z2q4cLV1nbW5TH0=",1795406061,["@rc-component/portal","@rc-component/trigger","@rc-component/util","clsx"],{"desc":"Tour UI component for React","license":"MIT"}]
+}

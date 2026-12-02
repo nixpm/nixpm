@@ -1,3 +1,4 @@
 {
-  "levn": ["0.4.1","npm:levn@0.4.1","sha256-azArXDTc0Dj7aDEBLsNQ4XOUQ/Vo86h4oHfl4AtwvAQ=",1585965931,["prelude-ls","type-check"]]
+  "levn": ["0.4.1","npm:levn@0.4.1","sha256-azArXDTc0Dj7aDEBLsNQ4XOUQ/Vo86h4oHfl4AtwvAQ=",1585965931,["prelude-ls","type-check"]],
+  "levn@0.3": ["0.3.0","npm:levn@0.3.0","sha256-iMX+ZSlxJcFBWJVcIPnkzvtpiuuq8IhvnVzzh4OQloE=",1451368623,[["prelude-ls@1","prelude-ls"],["type-check@0.3","type-check"]],{"desc":"Light ECMAScript (JavaScript) Value Notation - human written, concise, typed, flexible","license":"MIT","pkg":"levn"}]
 }

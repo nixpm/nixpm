@@ -1,0 +1,3 @@
+{
+  "es-abstract-get": ["1.0.0","npm:es-abstract-get@1.0.0","sha256-uECd/8NM2S7v4EuR+/OqjG3CPn5NMIFlFKmLh+/nnmg=",1781571099,["es-errors","es-object-atoms","is-callable","object-inspect"],{"desc":"ECMAScript Abstract Operations for \"getting properties\" (Get, GetV, GetMethod)","license":"MIT"}]
+}

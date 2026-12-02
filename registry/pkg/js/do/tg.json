@@ -1,0 +1,3 @@
+{
+  "dotgitignore": ["2.1.0","npm:dotgitignore@2.1.0","sha256-vf26scVdgA5y7Gt0J6J+or2n8QAZBuvvC0X0X5yiXPI=",1552761994,[["find-up@3","find-up"],["minimatch@3","minimatch"]],{"desc":"find the closest .gitignore file, parse it, and apply ignore rules","license":"ISC"}]
+}

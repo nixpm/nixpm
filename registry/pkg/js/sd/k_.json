@@ -1,0 +1,5 @@
+{
+  "sdk-base": ["5.0.1","npm:sdk-base@5.0.1","sha256-j71AH+c+0jpmlxGe31JuvSx4DvzOzUrrROOx512KT1Y=",1734837692,["gals","get-ready","is-type-of","utility"],{"desc":"a base class for sdk with default error handler","license":"MIT"}],
+  "sdk-base@3": ["3.6.0","npm:sdk-base@3.6.0","sha256-rtypRmqFqY3NOy8CsIE08COw2uB0hDI979jyMJ8euFg=",1556083256,["await-event","await-first","co",["is-type-of@1","is-type-of"]],{"desc":"a base class for sdk with default error handler","license":"MIT","pkg":"sdk-base"}],
+  "sdk-base@4": ["4.2.1","npm:sdk-base@4.2.1","sha256-U9G0a6PpvYlLMyKt2lsOt+94ZWlFISXjEjIUoyUePS0=",1671293186,["await-event","await-first","co",["p-timeout@4","p-timeout"]],{"desc":"a base class for sdk with default error handler","license":"MIT","pkg":"sdk-base"}]
+}

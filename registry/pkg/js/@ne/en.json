@@ -1,0 +1,4 @@
+{
+  "@next/env": ["16.4.6","npm:@next/env@16.4.6","sha256-83hc+BxfSFrlDSr5S4zP/c4dlcbpTTYJhLYscVlTN4Q=",1794255749,[],{"desc":"Next.js dotenv file loading","license":"MIT"}],
+  "@next/env@13": ["13.5.3","npm:@next/env@13.5.3","sha256-rpgReC7Ciw8V7KCdE52UQxOOmPyopng/0wU6/Auttic=",1695652469,[],{"desc":"Next.js dotenv file loading","license":"MIT","pkg":"@next/env"}]
+}

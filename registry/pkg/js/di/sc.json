@@ -1,0 +1,4 @@
+{
+  "discord-api-types": ["0.38.60","npm:discord-api-types@0.38.60","sha256-ZuEAN43uCkqhvxI1aD92lXva4aI1eow8GdpyxQ66yYQ=",1795182138,[],{"desc":"Discord API typings that are kept up to date for use in bot library creation.","license":"MIT"}],
+  "discord.js": ["14.28.1","npm:discord.js@14.28.1","sha256-y6MJyIMO/7SQWKVRAyu1y4tA7NsnHVgYMGsmWUzmYGs=",1793747443,["@discordjs/builders","@discordjs/collection","@discordjs/formatters","@discordjs/rest","@discordjs/util","@discordjs/ws","@sapphire/snowflake","discord-api-types","fast-deep-equal","lodash.snakecase","magic-bytes.js","tslib",["undici@6","undici"]],{"desc":"A powerful library for interacting with the Discord API","license":"Apache-2.0"}]
+}

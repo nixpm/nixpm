@@ -1,3 +1,4 @@
 {
+  "secure-compare": ["3.0.1","npm:secure-compare@3.0.1","sha256-pnUWGBFB8oQwTVT7xHtPxHq6/BDvrJ8KAqvStMssnGs=",1427753432,[],{"desc":"Securely compare two strings, copied from cryptiles","license":"MIT"}],
   "secure-json-parse": ["4.1.1","npm:secure-json-parse@4.1.1","sha256-dGsxv88LvTnWjxDw6RMHUIrkJsHErVWIcXwOFZRoxZ4=",1791628281,[],{"desc":"JSON parse with prototype poisoning protection","license":"BSD-3-Clause"}]
 }

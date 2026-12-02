@@ -1,0 +1,3 @@
+{
+  "isstream": ["0.1.2","npm:isstream@0.1.2","sha256-PtZMVwH6u+fw6jYejz34Lh1B2W2XyAMi1tLEs2otaso=",1425687315,[],{"desc":"Determine if an object is a Stream","license":"MIT"}]
+}

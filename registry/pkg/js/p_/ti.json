@@ -1,0 +1,8 @@
+{
+  "p-timeout": ["8.1.0","npm:p-timeout@8.1.0","sha256-vraq8wR5o4JpTTlMavQXRtTiIfCl5slUjBnI2K/pt7Q=",1793651183,[],{"desc":"Timeout a promise after a specified amount of time","license":"MIT"}],
+  "p-timeout@1": ["1.2.1","npm:p-timeout@1.2.1","sha256-09APbcfJG+HPf/er1FwKYBkg6yReVdKLT6HB3rmH2yE=",1511083910,[["p-finally@1","p-finally"]],{"desc":"Timeout a promise after a specified amount of time","license":"MIT","pkg":"p-timeout"}],
+  "p-timeout@2": ["2.0.1","npm:p-timeout@2.0.1","sha256-6It0dp2GGtz+/yPD8lUTvEbCbodLj3sACVeAkLWm4vE=",1511899602,[["p-finally@1","p-finally"]],{"desc":"Timeout a promise after a specified amount of time","license":"MIT","pkg":"p-timeout"}],
+  "p-timeout@3": ["3.2.0","npm:p-timeout@3.2.0","sha256-y+zCSRXh9vk6WHqlNK/bsOR+iIIzo65QxarqkTXy32Y=",1568733047,[["p-finally@1","p-finally"]],{"desc":"Timeout a promise after a specified amount of time","license":"MIT","pkg":"p-timeout"}],
+  "p-timeout@4": ["4.1.0","npm:p-timeout@4.1.0","sha256-awtQl+9E+6wggWfEg6vY4tHlXzZ8nGX+Oxbqp1AWPMA=",1608985099,[],{"desc":"Timeout a promise after a specified amount of time","license":"MIT","pkg":"p-timeout"}],
+  "p-timeout@6": ["6.1.4","npm:p-timeout@6.1.4","sha256-qrObpJ7rDfAY23YvR8ElTanAq6unQZQsk5HfBazmtZk=",1735736825,[],{"desc":"Timeout a promise after a specified amount of time","license":"MIT","pkg":"p-timeout"}]
+}

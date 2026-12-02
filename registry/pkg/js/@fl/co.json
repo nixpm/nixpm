@@ -1,0 +1,3 @@
+{
+  "@floating-ui/core": ["1.8.0","npm:@floating-ui/core@1.8.0","sha256-qCpe8bvWKuk+JfSEqVTqAV5fLSeYhWLJNo0+QlPCkSI=",1783759292,["@floating-ui/utils"],{"desc":"Positioning library for floating elements: tooltips, popovers, dropdowns, and more","license":"MIT"}]
+}

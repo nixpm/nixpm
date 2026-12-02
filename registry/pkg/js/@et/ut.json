@@ -1,0 +1,3 @@
+{
+  "@ethereumjs/util": ["8.1.0","npm:@ethereumjs/util@8.1.0","sha256-HBjtUymsv3g/IvtIYumHZaPWbmH4zmG5GUZIlCEgPcg=",1687258370,["@ethereumjs/rlp","ethereum-cryptography","micro-ftch"],{"desc":"A collection of utility functions for Ethereum","license":"MPL-2.0"}]
+}

@@ -1,0 +1,10 @@
+{
+  "dot-case": ["4.0.0","npm:dot-case@4.0.0","sha256-mdGZR4+J3qBm8DsQ08HpIGuASRERynYCcrQ0W5jLNA0=",1696037426,["no-case"],{"desc":"Transform into a lower case string with a period between words","license":"MIT"}],
+  "dot-case@2": ["2.1.1","npm:dot-case@2.1.1","sha256-ksMFbY/K0mQFao1mXYygcjOHTIQkSQnc9jbX13UvwgU=",1489798800,[["no-case@2","no-case"]],{"desc":"Dot case a string","license":"MIT","pkg":"dot-case"}],
+  "dot-case@3": ["3.0.4","npm:dot-case@3.0.4","sha256-xJ1TJ4TgwtrKIDtKmKCnO1jxCY3Qw0hpuuL+C9WXLa4=",1606869116,[["no-case@3","no-case"],"tslib"],{"desc":"Transform into a lower case string with a period between words","license":"MIT","pkg":"dot-case"}],
+  "dot-prop": ["10.2.0","npm:dot-prop@10.2.0","sha256-EaMoeCAnfAjr2RhQUo3HyR7bwKtH47FQeU4hyA4XqeY=",1784636377,[["type-fest@5","type-fest"]],{"desc":"Get, set, or delete a property from a nested object using a dot path","license":"MIT"}],
+  "dot-prop@4": ["4.2.1","npm:dot-prop@4.2.1","sha256-cD23Ef7w9NMxZciLWGh5WZ6ShDfczYP7ILF+YeoVJVc=",1597576383,[["is-obj@1","is-obj"]],{"desc":"Get, set, or delete a property from a nested object using a dot path","license":"MIT","pkg":"dot-prop"}],
+  "dot-prop@5": ["5.3.0","npm:dot-prop@5.3.0","sha256-dHvUU0QULJ01ciqz37FDPRU1OYlko+hFrC0QENV78rM=",1599401690,[["is-obj@2","is-obj"]],{"desc":"Get, set, or delete a property from a nested object using a dot path","license":"MIT","pkg":"dot-prop"}],
+  "dot-prop@8": ["8.0.2","npm:dot-prop@8.0.2","sha256-nqb3eB1TXfW+AIUlkbJi38YkddXtLHOtXD5k+RQmVuU=",1689686943,[["type-fest@3","type-fest"]],{"desc":"Get, set, or delete a property from a nested object using a dot path","license":"MIT","pkg":"dot-prop"}],
+  "dot-prop@9": ["9.0.0","npm:dot-prop@9.0.0","sha256-sUmirZj+YsHm2W7V/NDpTq2RgvUoHyJZkR7677GSVV8=",1715286694,[["type-fest@4","type-fest"]],{"desc":"Get, set, or delete a property from a nested object using a dot path","license":"MIT","pkg":"dot-prop"}]
+}

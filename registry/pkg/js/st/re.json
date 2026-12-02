@@ -1,0 +1,22 @@
+{
+  "stream-browserify": ["3.0.0","npm:stream-browserify@3.0.0","sha256-3witARvFq9Vjr7OYBXtf3oVQRuxxpr+NFgEFhCyGMbw=",1587041454,["inherits",["readable-stream@3","readable-stream"]],{"desc":"the stream module from node core for browsers","license":"MIT"}],
+  "stream-browserify@2": ["2.0.2","npm:stream-browserify@2.0.2","sha256-n1HFIwBFGxIVIRITtb3IJhmVPM6p7RFMC6YUXhFVPD4=",1548169399,["inherits",["readable-stream@2","readable-stream"]],{"desc":"the stream module from node core for browsers","license":"MIT","pkg":"stream-browserify"}],
+  "stream-buffers": ["3.0.3","npm:stream-buffers@3.0.3","sha256-YkJ5FGwppKKFF53Lp6vhw3vJLVrJK4C7tCBl0ieWcTs=",1718604996,[],{"desc":"Buffer-backed Streams for reading and writing.","license":"Unlicense"}],
+  "stream-buffers@2": ["2.2.0","npm:stream-buffers@2.2.0","sha256-roWo5Bhgbj97vs43KOkoVDa0AqlNw2pE8ev4RKQ9l2k=",1435724186,[],{"desc":"Buffer-backed Streams for reading and writing.","license":"Unlicense","pkg":"stream-buffers"}],
+  "stream-combiner": ["0.2.2","npm:stream-combiner@0.2.2","sha256-K/e9K2ZFiz7NoOiOZKutw58WQE1sqFWzjIud8z6Ub0o=",1433494144,["duplexer","through"],{"license":"MIT"}],
+  "stream-combiner2": ["1.1.1","npm:stream-combiner2@1.1.1","sha256-SY9D+8d53bwyzl2hKnGaJLBOJ2GIro486Vrz2MIFprA=",1445036638,["duplexer2",["readable-stream@2","readable-stream"]],{"license":"MIT"}],
+  "stream-combiner@0.0": ["0.0.4","npm:stream-combiner@0.0.4","sha256-S0TKrxEZnHG58uDbfp4LnWMGoE2joDqZSJex9p8szLE=",1386781281,["duplexer"],{"license":"MIT","pkg":"stream-combiner"}],
+  "stream-each": ["1.2.3","npm:stream-each@1.2.3","sha256-t+TDGmkpKkhOVT87BC9uxxgq9Czwea7eZb9tLDaiA3Y=",1532973544,["end-of-stream","stream-shift"],{"desc":"Iterate all the data in a stream","license":"MIT"}],
+  "stream-events": ["1.0.5","npm:stream-events@1.0.5","sha256-Gjr0g/lgRlt1Shpf+jGznNCR6Vc8n1GqkL2hxSAr/7s=",1540573884,["stubs"],{"desc":"Get an event when you're being sent data or asked for it.","license":"MIT"}],
+  "stream-exhaust": ["1.0.2","npm:stream-exhaust@1.0.2","sha256-DBD117k+nZKbcXYEg2BOD+3xXyHy8K+5iN1PKkGn7T0=",1504073634,[],{"desc":"Ensure that a stream is flowing data without mutating it","license":"MIT"}],
+  "stream-http": ["3.2.0","npm:stream-http@3.2.0","sha256-xHcsy+JVnbB2GNSeIa+E8slqHzUmUv/vFyR2y3MtdHw=",1618430752,["builtin-status-codes","inherits",["readable-stream@3","readable-stream"],"xtend"],{"desc":"Streaming http in the browser","license":"MIT"}],
+  "stream-http@2": ["2.8.3","npm:stream-http@2.8.3","sha256-ZESuzQaT7Tk6s/ybRbDqIOnMwkCqvk8JZWqUF6F+btg=",1527902276,["builtin-status-codes","inherits",["readable-stream@2","readable-stream"],"to-arraybuffer","xtend"],{"desc":"Streaming http in the browser","license":"MIT","pkg":"stream-http"}],
+  "stream-shift": ["1.0.3","npm:stream-shift@1.0.3","sha256-IqVyvnsQnW5rNw9ZXErTo1mzzaTW69I5TMwGC2ybnW8=",1705518913,[],{"desc":"Returns the next buffer/object in a stream's readable queue","license":"MIT"}],
+  "stream-slice": ["0.1.2","npm:stream-slice@0.1.2","sha256-G37AWSXTs97fKuerhgwB5m/TLn/kI3iGcKwSSl0iJk0=",1405492254,[],{"desc":"slice stream like buffer/string","license":"MIT"}],
+  "stream-splicer": ["2.0.1","npm:stream-splicer@2.0.1","sha256-gNpaEP8Q4rghKe4kuO5GxGYZjBQy/e8HCdbe/Yibmf4=",1558694007,["inherits",["readable-stream@2","readable-stream"]],{"desc":"streaming pipeline with a mutable configuration","license":"MIT"}],
+  "stream-throttle": ["0.1.3","npm:stream-throttle@0.1.3","sha256-aNM9IUcis8fX5xHUaZBQ2CBGUjbVUQ7xu9RskakQo4k=",1396918137,[["commander@2","commander"],["limiter@1","limiter"]],{"bin":{"throttleproxy":"bin/throttleproxy.js"},"desc":"A rate limiter for Node.js streams.","license":"BSD-3-Clause"}],
+  "stream-wormhole": ["2.0.1","npm:stream-wormhole@2.0.1","sha256-2bgXl4gICAwSPB7rsix/gjz3dCbYvSpr69qInebcruU=",1694926970,[],{"desc":"Pipe ReadStream to a wormhole","license":"MIT"}],
+  "streamroller": ["3.1.5","npm:streamroller@3.1.5","sha256-rJB4CZYGawdR+cwESuW4v3js99KzkCVrbEDPof+XnBg=",1676478406,["date-format","debug",["fs-extra@8","fs-extra"]],{"desc":"file streams that roll over when size limits, or dates are reached","license":"MIT"}],
+  "streamsearch": ["1.1.0","npm:streamsearch@1.1.0","sha256-79vktBOYiUIv4NTm8wdH6icmGjNB4Znf9d6zJLXFuHs=",1639941140,[],{"desc":"Streaming Boyer-Moore-Horspool searching for node.js"}],
+  "streamx": ["2.28.1","npm:streamx@2.28.1","sha256-0K9MMTbZd7ZKjjvCTGNBT55LwWxCWloTVmepsFoPAdM=",1787689290,["events-universal","fast-fifo","text-decoder"],{"desc":"An iteration of the Node.js core streams with a series of improvements","license":"MIT"}]
+}

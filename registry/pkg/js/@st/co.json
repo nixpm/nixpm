@@ -1,0 +1,9 @@
+{
+  "@stencil/core": ["4.45.6","npm:@stencil/core@4.45.6","sha256-CQWrGP+IPiMDCLUUtlYNI6yXLW1SO4d60uwIoFq1YFE=",1795776898,[],{"bin":{"stencil":"bin/stencil"},"desc":"A Compiler for Web Components and Progressive Web Apps","license":"MIT"}],
+  "@storybook/components": ["5.3.21","npm:@storybook/components@5.3.21","sha256-8o2L44srSX7yqi/HbFDXjm32SgNQWqQy2LZ8Ze7bciw=",1598573460,[["@storybook/client-logger@5","@storybook/client-logger"],["@storybook/theming@5","@storybook/theming"],"@types/react-syntax-highlighter","@types/react-textarea-autosize","core-js","global","lodash","markdown-to-jsx","memoizerific",["polished@3","polished"],"popper.js","prop-types",["react-dom@16","react-dom"],"react-focus-lock","react-helmet-async","react-popper-tooltip","react-syntax-highlighter","react-textarea-autosize",["react@16","react"],"simplebar-react",["ts-dedent@1","ts-dedent"]],{"desc":"Core Storybook Components","license":"MIT"}],
+  "@storybook/core-events": ["7.6.24","npm:@storybook/core-events@7.6.24","sha256-ac5zjm79ekihizN4hR7toKX4wfh5jGNymucdPCIkiso=",1772795430,["ts-dedent"],{"desc":"Event names used in storybook core","license":"MIT"}],
+  "@storybook/core-events@5": ["5.3.21","npm:@storybook/core-events@5.3.21","sha256-PoUqwjSUZ+nS4LgboZzkm36MS2wF2k2wQ0FKMOSBczo=",1598573398,["core-js"],{"desc":"Event names used in storybook core","license":"MIT","pkg":"@storybook/core-events"}],
+  "@storybook/core-webpack": ["10.6.9","npm:@storybook/core-webpack@10.6.9","sha256-j2vvm0lJ+NHv+mKD4ytGmyxeTok2LcF7z84E/R5+6x8=",1795592646,["ts-dedent"],{"desc":"Storybook framework-agnostic API","license":"MIT"}],
+  "@styled-system/color": ["5.1.2","npm:@styled-system/color@5.1.2","sha256-I7JqJreGkVTRIADqEGyfoo2oG+R/I8gqd+4tT0OELhY=",1568222052,["@styled-system/core"],{"license":"MIT"}],
+  "@styled-system/core": ["5.1.2","npm:@styled-system/core@5.1.2","sha256-zHDlrgRl5RCIbdN8nfXxHLUKNkcjO2y2R/ALeD2Bnh8=",1568222045,["object-assign"],{"license":"MIT"}]
+}

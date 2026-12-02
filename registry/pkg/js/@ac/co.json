@@ -1,0 +1,3 @@
+{
+  "@actions/core": ["3.0.1","npm:@actions/core@3.0.1","sha256-QSKWp+PL3o4ZWAJ+QPo0lFvemYaYjKPIpEri5+IO/1I=",1776802207,["@actions/exec","@actions/http-client"],{"desc":"Actions core lib","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "domutils": ["4.0.2","npm:domutils@4.0.2","sha256-cF2QYCIDYGnY4YMzEKAUDD2pc4FOM9/6zwa2M35TsLE=",1773852220,["dom-serializer","domelementtype","domhandler"],{"desc":"Utilities for working with htmlparser2's dom","license":"BSD-2-Clause"}],
+  "domutils@1": ["1.5.1","npm:domutils@1.5.1","sha256-iD4m1Uh0A9dbEuQYE8flr765rgumcDdYZFT6lmYacfI=",1422807121,[["dom-serializer@0.2","dom-serializer"],["domelementtype@1","domelementtype"]],{"desc":"utilities for working with htmlparser2's dom","pkg":"domutils"}],
+  "domutils@2": ["2.8.0","npm:domutils@2.8.0","sha256-fS5qHjcbc6UT+WTKHmGHegCCWclFsTUDOFT4xSDpARU=",1630106511,[["dom-serializer@1","dom-serializer"],["domelementtype@2","domelementtype"],["domhandler@4","domhandler"]],{"desc":"Utilities for working with htmlparser2's dom","license":"BSD-2-Clause","pkg":"domutils"}],
+  "domutils@3": ["3.2.2","npm:domutils@3.2.2","sha256-HOSVoDo0D8OwCaz1TGKzCKTvPxYBTuJHbe0lmnr5Dqc=",1736193927,[["dom-serializer@2","dom-serializer"],["domelementtype@2","domelementtype"],["domhandler@5","domhandler"]],{"desc":"Utilities for working with htmlparser2's dom","license":"BSD-2-Clause","pkg":"domutils"}]
+}

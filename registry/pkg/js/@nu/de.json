@@ -1,0 +1,4 @@
+{
+  "@nuxt/devalue": ["2.0.2","npm:@nuxt/devalue@2.0.2","sha256-67AIA/f0kvIZLI0C9yrPM6TOooyLUhG+Hq1lDcAQs/Y=",1683057864,[],{"desc":"Gets the job done when JSON.stringify can't","license":"MIT"}],
+  "@nuxt/devtools-onboard": ["4.2.2","npm:@nuxt/devtools-onboard@4.2.2","sha256-1bdl+RGN1LYF2ZXn9eReBnVHhU+q4XfMzv+CDAPb2o0=",1795701003,["@devframes/hub-ui-onboard","pkg-types"],{"desc":"The entry point of Nuxt DevTools: loads it when installed, otherwise offers to install it from a floating button.","license":"MIT"}]
+}

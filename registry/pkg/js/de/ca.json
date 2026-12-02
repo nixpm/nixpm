@@ -1,0 +1,7 @@
+{
+  "decamelize": ["7.0.0","npm:decamelize@7.0.0","sha256-GnVexJQnl1y+xir//PaOD4LhHwvzEti0Q/u7fT2Jx7M=",1791918823,[],{"desc":"Convert a camelized string into a lowercased one with a custom separator: unicornRainbow → unicorn_rainbow","license":"MIT"}],
+  "decamelize-keys": ["1.1.1","npm:decamelize-keys@1.1.1","sha256-EH1v0sws9h8tofQdcvDWs1Jh1nDY21zKF1LWW+si4l8=",1667126209,[["decamelize@1","decamelize"],["map-obj@1","map-obj"]],{"desc":"Convert object keys from camelCase to lowercase with a custom separator","license":"MIT"}],
+  "decamelize@1": ["1.2.0","npm:decamelize@1.2.0","sha256-G8OX5wV0xknHqDgEaZaTWrtgh6GZ7kMs/ZjFdPgOB5k=",1457167750,[],{"desc":"Convert a camelized string into a lowercased one with a custom separator: unicornRainbow → unicorn_rainbow","license":"MIT","pkg":"decamelize"}],
+  "decamelize@4": ["4.0.0","npm:decamelize@4.0.0","sha256-BN+w0EfrQqGY9/uLZc5eAtxdIKj2/BZxTCUWi491lyI=",1580007823,[],{"desc":"Convert a camelized string into a lowercased one with a custom separator: unicornRainbow → unicorn_rainbow","license":"MIT","pkg":"decamelize"}],
+  "decamelize@5": ["5.0.1","npm:decamelize@5.0.1","sha256-dIButJ/km+xr2UYJUIoilB3wnh6uw7k4UG6j0MaJNLc=",1632911206,[],{"desc":"Convert a camelized string into a lowercased one with a custom separator: unicornRainbow → unicorn_rainbow","license":"MIT","pkg":"decamelize"}]
+}

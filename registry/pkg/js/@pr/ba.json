@@ -1,0 +1,3 @@
+{
+  "@protobufjs/base64": ["1.1.2","npm:@protobufjs/base64@1.1.2","sha256-+VFd2vbUdLYdvVN301Hsa5hbulqJUopZw4FO3OObRnA=",1497000722,[],{"desc":"A minimal base64 implementation for number arrays.","license":"BSD-3-Clause"}]
+}

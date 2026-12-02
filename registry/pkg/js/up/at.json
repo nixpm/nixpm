@@ -1,0 +1,4 @@
+{
+  "upath": ["3.0.8","npm:upath@3.0.8","sha256-+QLDCGoIyBo+tlCXwQirGJiQ+W5kp5tPJTK4oXSkwqA=",1783286731,[],{"desc":"A drop-in replacement / proxy to Node.js path, replacing \\\\ with / for all results & adding file extension functions.","license":"MIT"}],
+  "upath@1": ["1.2.0","npm:upath@1.2.0","sha256-EOmUcE2WwQY2jmbd+9GKXXkhWqY/P/T8Z9dmTEZ/cmM=",1567456944,[],{"desc":"A proxy to `path`, replacing `\\` with `/` for all results & new methods to normalize & join keeping leading `./` and add, change, default, trim file extensions.","license":"MIT","pkg":"upath"}]
+}

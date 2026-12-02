@@ -1,0 +1,3 @@
+{
+  "@ethersproject/solidity": ["5.8.0","npm:@ethersproject/solidity@5.8.0","sha256-ioepK4pObOmEurXrWOSEt2I82a8jqhuvnu+pqMsobZo=",1740607467,["@ethersproject/bignumber","@ethersproject/bytes","@ethersproject/keccak256","@ethersproject/logger","@ethersproject/sha2","@ethersproject/strings"],{"desc":"Solidity coder for non-standard (tight) packing.","license":"MIT"}]
+}

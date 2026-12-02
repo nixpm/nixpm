@@ -1,0 +1,3 @@
+{
+  "@types/bn.js": ["5.2.0","npm:@types/bn.js@5.2.0","sha256-4hwpdvaRlV8Cj2GnhvQKTYQGfAsN1CUZT8xzUYGdfLE=",1749154643,["@types/node"],{"desc":"TypeScript definitions for bn.js","license":"MIT"}]
+}

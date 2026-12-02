@@ -1,0 +1,7 @@
+{
+  "hapi": ["18.1.0","npm:hapi@18.1.0","sha256-zxz1f3ml7NoTCeb2lcSe1jO3JfeJAwAlg0//DoGcIn0=",1549317166,["accept","ammo",["boom@7","boom"],"bounce","call","catbox","catbox-memory","heavy",["hoek@6","hoek"],["joi@14","joi"],"mimos","podium","shot","somever","statehood","subtext","teamwork","topo"],{"desc":"HTTP Server framework","license":"BSD-3-Clause"}],
+  "hapi-capitalize-modules": ["1.1.6","npm:hapi-capitalize-modules@1.1.6","sha256-q/V/Uc0NC6FHCaEm+HI0ddiBnshJo02p+CXB8MO38io=",1463521833,[],{"desc":"ESLint rule to enforce the capitalization of imported module variables","license":"MIT"}],
+  "hapi-for-you": ["1.0.0","npm:hapi-for-you@1.0.0","sha256-5wSy/mxzylKJsfmyHk4vc++pCVF3Ej3ORgNulB9z15c=",1447297109,[],{"desc":"hapi style guide ESLint rule dealing with for loops","license":"MIT"}],
+  "hapi-no-var": ["1.0.1","npm:hapi-no-var@1.0.1","sha256-RDjfKoZgs04Ub/4k0Je+aGBISOeBw8Yex5mTl8PWTEM=",1508889591,[],{"desc":"ESLint rule to enforce the usage of var declarations only in try-catch scope","license":"BSD-3-Clause"}],
+  "hapi-scope-start": ["2.1.1","npm:hapi-scope-start@2.1.1","sha256-UfH+04B4DIryKfGu9WB6KU4Xz2g9nPOFOKPEqA5WS9A=",1446256483,[],{"desc":"ESLint rule to enforce new line at the beginning of function scope","license":"MIT"}]
+}

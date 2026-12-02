@@ -1,0 +1,4 @@
+{
+  "@types/three": ["0.187.0","npm:@types/three@0.187.0","sha256-xHR6alOvKlxxQu5QN0IfFASkR5M/jwa9imFNROnEwPU=",1793383526,[["@dimforge/rapier3d-compat@0.12","@dimforge/rapier3d-compat"],["@tweenjs/tween.js@23","@tweenjs/tween.js"],"@types/stats.js","@types/webxr","fflate",["meshoptimizer@1","meshoptimizer"]],{"desc":"TypeScript definitions for three","license":"MIT"}],
+  "@types/through2": ["2.0.41","npm:@types/through2@2.0.41","sha256-+m5VyhvkRivUc+eg0sI3zESKOWxl0uXHbL9aRmtiDio=",1699390077,["@types/node"],{"desc":"TypeScript definitions for through2","license":"MIT"}]
+}

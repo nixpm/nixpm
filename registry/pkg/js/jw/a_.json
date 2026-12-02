@@ -1,0 +1,3 @@
+{
+  "jwa": ["2.0.1","npm:jwa@2.0.1","sha256-gfCiSZICt9H/J+ZuKHDzsqN34zLhIsZn0l3z6C4B/cA=",1746618170,["buffer-equal-constant-time","ecdsa-sig-formatter","safe-buffer"],{"desc":"JWA implementation (supports all JWS algorithms)","license":"MIT"}]
+}

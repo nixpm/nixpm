@@ -1,3 +1,4 @@
 {
-  "remeda": ["2.62.4","npm:remeda@2.62.4","sha256-XggRDdl4jetu9qURtRh1kGBZAlLlC27wD77x/hDIJVE=",1795541796,[],{"desc":"A utility library for JavaScript and Typescript.","license":"MIT"}]
+  "remeda": ["2.62.4","npm:remeda@2.62.4","sha256-XggRDdl4jetu9qURtRh1kGBZAlLlC27wD77x/hDIJVE=",1795541796,[],{"desc":"A utility library for JavaScript and Typescript.","license":"MIT"}],
+  "remeda@2": ["2.33.4","npm:remeda@2.33.4","sha256-TMhIL44nc47e4MTzsNz1ADjVuZhEbGXNNacwY39au5E=",1768504785,[],{"desc":"A utility library for JavaScript and Typescript.","license":"MIT","pkg":"remeda"}]
 }

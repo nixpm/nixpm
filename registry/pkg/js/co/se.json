@@ -1,0 +1,4 @@
+{
+  "cose-base": ["2.2.0","npm:cose-base@2.2.0","sha256-D8lZoHNG9UnwXasWczHYBwL0nrtaSglfy98xi+2N6EM=",1673960634,["layout-base"],{"desc":"Core module for compound spring embedder based layout styles","license":"MIT"}],
+  "cose-base@1": ["1.0.3","npm:cose-base@1.0.3","sha256-HUTWW3nM8EAHOdBeXrkkb342fJy/UXXgcOaG/bgAtVo=",1589899373,[["layout-base@1","layout-base"]],{"desc":"Core module for compound spring embedder based layout styles","license":"MIT","pkg":"cose-base"}]
+}

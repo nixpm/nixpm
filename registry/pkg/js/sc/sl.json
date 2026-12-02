@@ -1,0 +1,3 @@
+{
+  "scslre": ["0.3.0","npm:scslre@0.3.0","sha256-MVU+mYXxr/UMfVX9W/mip3WeMULLVUfmpjWOpJwi8sY=",1693927160,["@eslint-community/regexpp","refa","regexp-ast-analysis"],{"desc":"A library to find JS RegExp with super-linear worst-case time complexity for attack strings that repeat a single character.","license":"MIT"}]
+}

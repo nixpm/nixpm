@@ -1,0 +1,4 @@
+{
+  "emotion": ["11.0.0","npm:emotion@11.0.0","sha256-WsqSFfOg0PeK7JrxnXnOk2uyhe5iZoHLGcwYJVL9JyE=",1605141935,[],{"desc":"The Next Generation of CSS-in-JS.","license":"MIT"}],
+  "emotion-theming": ["10.3.0","npm:emotion-theming@10.3.0","sha256-u7X7vYVRIpvB8nDHZBtAohdu7zwuTwzXITH2BlvulLw=",1637922820,[["@babel/runtime@7","@babel/runtime"],["@emotion/weak-memoize@0.2","@emotion/weak-memoize"],"hoist-non-react-statics"],{"desc":"A CSS-in-JS theming solution, inspired by styled-components","license":"MIT"}]
+}

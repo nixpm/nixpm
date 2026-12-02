@@ -1,0 +1,3 @@
+{
+  "unbox-primitive": ["1.1.0","npm:unbox-primitive@1.1.0","sha256-ssI8R4Xl/kYDuy0+2a5ZZ8iiequO8deAk9qBbAABT5k=",1734331503,["call-bound","has-bigints","has-symbols","which-boxed-primitive"],{"desc":"Unbox a boxed JS primitive value.","license":"MIT"}]
+}

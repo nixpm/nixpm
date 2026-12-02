@@ -1,0 +1,10 @@
+{
+  "@so-ric/colorspace": ["1.1.6","npm:@so-ric/colorspace@1.1.6","sha256-x3yjLaaY4eO887cwAFLgqbgbO4RN7AsAhEIcjPJRKtM=",1759237999,["color","text-hex"],{"desc":"Generate HEX colors for a given namespace using color v5","license":"MIT"}],
+  "@socket.io/component-emitter": ["3.1.2","npm:@socket.io/component-emitter@3.1.2","sha256-++6DDToZ7A5Nify8pAW/+5UrQyMTKPL9FMdMXe2qSg0=",1714109537,[],{"desc":"Event emitter","license":"MIT"}],
+  "@solana-program/compute-budget": ["0.20.0","npm:@solana-program/compute-budget@0.20.0","sha256-UXWThxVfnsHwwqLzCP24+FYyYUSf87TJW9XsGoo11Ak=",1792148348,[],{"desc":"JavaScript client for the Compute Budget program","license":"Apache-2.0"}],
+  "@solana/codecs": ["8.6.0","npm:@solana/codecs@8.6.0","sha256-UYSDF5RE8wHYz9qBsQtm7Q5vGq7xsI1GYcHxD/b/boM=",1793217339,["@solana/codecs-core","@solana/codecs-data-structures","@solana/codecs-numbers","@solana/codecs-strings","@solana/fixed-points","@solana/options"],{"desc":"A library for encoding and decoding any data structure","license":"MIT"}],
+  "@solana/codecs-core": ["8.6.0","npm:@solana/codecs-core@8.6.0","sha256-HJc1VQVx9MxPExuNNuX2oPVzLE0XJpERu/5OmCjGB3Q=",1793216989,["@solana/errors"],{"desc":"Core types and helpers for encoding and decoding byte arrays on Solana","license":"MIT"}],
+  "@solana/codecs-data-structures": ["8.6.0","npm:@solana/codecs-data-structures@8.6.0","sha256-c6ajVU6VSsF00G4pYm8OFZzatCCDIj4/gldV9XC5iIs=",1793217247,["@solana/codecs-core","@solana/codecs-numbers","@solana/errors"],{"desc":"Codecs for various data structures","license":"MIT"}],
+  "@solana/codecs-numbers": ["8.6.0","npm:@solana/codecs-numbers@8.6.0","sha256-KhQqQjrtedRpwhXI3amWSAP+jCr4NbaFwHl+fjGxe0Q=",1793217066,["@solana/codecs-core","@solana/errors"],{"desc":"Codecs for numbers of different sizes and endianness","license":"MIT"}],
+  "@solana/codecs-strings": ["8.6.0","npm:@solana/codecs-strings@8.6.0","sha256-h5fbw5mzzrQg0tzQvbFK/3SqLTmoHvSqfw9GiJOi1+g=",1793217128,["@solana/codecs-core","@solana/codecs-numbers","@solana/errors"],{"desc":"Codecs for strings of different sizes and encodings","license":"MIT"}]
+}

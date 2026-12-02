@@ -1,0 +1,3 @@
+{
+  "@tapjs/spawn": ["4.3.13","npm:@tapjs/spawn@4.3.13","sha256-3ieWXdBgf3vnyUhJPpqkPeNpGEUkCNHQxdT37XiRaXM=",1793744151,[],{"desc":"a built-in tap extension for t.spawn()","license":"BlueOak-1.0.0"}]
+}

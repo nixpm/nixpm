@@ -1,3 +1,4 @@
 {
+  "combine-source-map": ["0.8.0","npm:combine-source-map@0.8.0","sha256-AbgYXBAvIu24AezjVVcNRP2TGG7j4lJdXyrggUxk/S4=",1490008575,[["convert-source-map@1","convert-source-map"],"inline-source-map",["lodash.memoize@3","lodash.memoize"],["source-map@0.5","source-map"]],{"desc":"Add source maps of multiple files, offset them and then combine them into one source map","license":"MIT"}],
   "combined-stream": ["1.0.8","npm:combined-stream@1.0.8","sha256-+RCvzsa/ScK8HQNe6L6WRdxOuiJuqU1cRvV7qUfEbks=",1557683385,["delayed-stream"],{"desc":"A stream that emits multiple other streams one after another.","license":"MIT"}]
 }

@@ -1,3 +1,5 @@
 {
-  "immer": ["11.2.10","npm:immer@11.2.10","sha256-oUf9QD3xFGY35bwvE0gzUb6Mp8E/tCcCcqmD0cuYiPQ=",1794321848,[],{"desc":"Create your next immutable state by mutating the current one","license":"MIT"}]
+  "immediate": ["3.0.6","npm:immediate@3.0.6","sha256-cYu8MfmmhyqEkR6BPr+VCYdj2VWioCV9VE5R8W8kNPU=",1469708721,[],{"desc":"A cross browser microtask library","license":"MIT"}],
+  "immer": ["11.2.10","npm:immer@11.2.10","sha256-oUf9QD3xFGY35bwvE0gzUb6Mp8E/tCcCcqmD0cuYiPQ=",1794321848,[],{"desc":"Create your next immutable state by mutating the current one","license":"MIT"}],
+  "immer@9": ["9.0.21","npm:immer@9.0.21","sha256-IwQugqdVIPXOuRtwImgR8acRz0T7z045zMJe/JZfTD4=",1679593309,[],{"desc":"Create your next immutable state by mutating the current one","license":"MIT","pkg":"immer"}]
 }

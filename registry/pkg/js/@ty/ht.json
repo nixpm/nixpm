@@ -1,0 +1,7 @@
+{
+  "@types/html-minifier-terser": ["6.1.0","npm:@types/html-minifier-terser@6.1.0","sha256-9LUC9ei8sbKF0bWurhtN2+M4kSBFyOwNYu0FLnUWJDA=",1637701293,[],{"desc":"TypeScript definitions for html-minifier-terser","license":"MIT"}],
+  "@types/http-assert": ["1.5.6","npm:@types/http-assert@1.5.6","sha256-WJh9s5PtCDEW6fH381QMiM4lowr+qduOHCSCbylNcLw=",1729780539,[],{"desc":"TypeScript definitions for http-assert","license":"MIT"}],
+  "@types/http-cache-semantics": ["4.2.0","npm:@types/http-cache-semantics@4.2.0","sha256-Ne2gZg/0S8bOGFLbwE7Cl2CYeSP9RFjnMeK0MTj4xgs=",1769504777,[],{"desc":"TypeScript definitions for http-cache-semantics","license":"MIT"}],
+  "@types/http-errors": ["2.0.5","npm:@types/http-errors@2.0.5","sha256-0DfW3Cn6h93D6zE1BiZ37mMuoHfSusiB29o7ImFzTb8=",1749262653,[],{"desc":"TypeScript definitions for http-errors","license":"MIT"}],
+  "@types/http-proxy": ["1.17.17","npm:@types/http-proxy@1.17.17","sha256-qAfy8r3zRpeT91dyM0c5tXaSqE/3Kd0KJozYnrApCak=",1761279289,["@types/node"],{"desc":"TypeScript definitions for http-proxy","license":"MIT"}]
+}

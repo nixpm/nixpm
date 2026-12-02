@@ -1,0 +1,4 @@
+{
+  "os-locale": ["2.1.0","npm:os-locale@2.1.0","sha256-vqHOEWBuwvvIwU1nd2UkHLxU8wxofBS7thQE1XDSadQ=",1500667150,[["execa@0.7","execa"],"lcid","mem"],{"desc":"Get the system locale","license":"MIT"}],
+  "os-locale@3": ["3.1.0","npm:os-locale@3.1.0","sha256-Y03Owuflp/e5sLc9rDRy9s/e/MpuyOvYZZfAb3ltKKc=",1545854172,[["execa@1","execa"],["lcid@2","lcid"],["mem@4","mem"]],{"desc":"Get the system locale","license":"MIT","pkg":"os-locale"}]
+}

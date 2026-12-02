@@ -1,0 +1,3 @@
+{
+  "heavy": ["6.1.2","npm:heavy@6.1.2","sha256-iR9Jj+PmgYkNqkIVV9irs9lcHc7CtNen4ZeobNh+ckY=",1541204861,[["boom@7","boom"],["hoek@6","hoek"],["joi@14","joi"]],{"desc":"Measure process load","license":"BSD-3-Clause"}]
+}

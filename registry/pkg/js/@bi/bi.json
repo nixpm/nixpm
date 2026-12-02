@@ -1,0 +1,3 @@
+{
+  "@biomejs/biome": ["2.6.9","npm:@biomejs/biome@2.6.9","sha256-iuHKYQsI8tG5ooIDnmeNsrxVVN6lwPXlGyvy6utjKYU=",1795533224,[],{"bin":{"biome":"bin/biome"},"desc":"Biome is a toolchain for the web: formatter, linter and more","license":"MIT OR Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "recast": ["0.24.3","npm:recast@0.24.3","sha256-5oqcQ2UbQU8ZbN1OwffxqQ02Zfvu9H9V6GVlMA3p+qo=",1794184328,["ast-types","esprima","source-map","tiny-invariant","tslib"],{"desc":"JavaScript syntax tree transformer, nondestructive pretty-printer, and automatic source map generator","license":"MIT"}],
+  "recast@0.11": ["0.11.23","npm:recast@0.11.23","sha256-T5uxnOUgW0AW5rozRS5ksmJTN2iRx+obn3humVoDLwU=",1489336676,[["ast-types@0.9","ast-types"],["esprima@3","esprima"],"private",["source-map@0.5","source-map"]],{"desc":"JavaScript syntax tree transformer, nondestructive pretty-printer, and automatic source map generator","license":"MIT","pkg":"recast"}]
+}

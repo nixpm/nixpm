@@ -1,0 +1,4 @@
+{
+  "strtok3": ["10.8.0","npm:strtok3@10.8.0","sha256-YQti00G3JdJaSxyBMHH7reQ0aoMv3LJpUhTe1vtMIsY=",1794583536,["@tokenizer/token"],{"desc":"A promise based streaming tokenizer","license":"MIT"}],
+  "strtok3@9": ["9.1.1","npm:strtok3@9.1.1","sha256-qyoQCj0vwp39rOHSp8pZu/w8/peNRHcHuJke/nO5CGk=",1732654526,["@tokenizer/token","peek-readable"],{"desc":"A promise based streaming tokenizer","license":"MIT","pkg":"strtok3"}]
+}

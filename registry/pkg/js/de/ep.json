@@ -1,4 +1,16 @@
 {
+  "deep-diff": ["0.3.8","npm:deep-diff@0.3.8","sha256-9I7xL7zEyx5qDITltdg9Pesokkq+et2d6lYC2HbumJE=",1493823079,[],{"desc":"Javascript utility for calculating deep difference, capturing changes, and applying changes across objects; for nodejs and the browser.","license":"MIT"}],
+  "deep-eql": ["5.0.2","npm:deep-eql@5.0.2","sha256-l1dccnq4CtuwxMiL+FpNZd8ue2THgBYJ8vYB67Mm/bk=",1717401796,[],{"desc":"Improved deep equality testing for Node.js and the browser.","license":"MIT"}],
+  "deep-eql@4": ["4.0.1","npm:deep-eql@4.0.1","sha256-+gclfUh/Y2zXl8nsYtgUoyFCHbcAGYLLg9+0WFgE5h0=",1646040873,["type-detect"],{"desc":"Improved deep equality testing for Node.js and the browser.","license":"MIT","pkg":"deep-eql"}],
   "deep-equal": ["1.0.1","npm:deep-equal@1.0.1","sha256-XjkqgEMCe3mNauGYlhkTzeWjAFDudEAWKeHTcP3UGTw=",1440882148,[],{"desc":"node's assert.deepEqual algorithm","license":"MIT"}],
-  "deep-is": ["0.1.4","npm:deep-is@0.1.4","sha256-lCUSf2gkAHrLYjZ2TnOMaZM+uviLCB/UwkWf/dAZ5BE=",1630774520]
+  "deep-equal@0.1": ["0.1.2","npm:deep-equal@0.1.2","sha256-Wzfr6conuseljCEWI4BK6N5B6Dv7RRrk187aRwv+qSQ=",1387595103,[],{"desc":"node's assert.deepEqual algorithm","license":"MIT","pkg":"deep-equal"}],
+  "deep-equal@1": ["1.1.2","npm:deep-equal@1.1.2","sha256-NN3QDDU1zHGA8QYMaB8T1nGSk3tRMr6qXSva6HrjOng=",1699489483,["is-arguments","is-date-object","is-regex","object-is","object-keys","regexp.prototype.flags"],{"desc":"node's assert.deepEqual algorithm","license":"MIT","pkg":"deep-equal"}],
+  "deep-equal@2": ["2.2.3","npm:deep-equal@2.2.3","sha256-E5L2moLtn5mNVmt4b+UMTcpbT7/4My3oqeFLvJYywdM=",1699489605,["array-buffer-byte-length","call-bind","es-get-iterator","get-intrinsic","is-arguments","is-array-buffer","is-date-object","is-regex","is-shared-array-buffer","isarray","object-is","object-keys","object.assign","regexp.prototype.flags","side-channel","which-boxed-primitive","which-collection","which-typed-array"],{"desc":"node's assert.deepEqual algorithm","license":"MIT","pkg":"deep-equal"}],
+  "deep-extend": ["0.6.0","npm:deep-extend@0.6.0","sha256-7ELaZLoNz6avpFjK9nX3LnXyijf1RqZFsIRMuPK24TQ=",1527012797,[],{"desc":"Recursive object extending","license":"MIT"}],
+  "deep-is": ["0.1.4","npm:deep-is@0.1.4","sha256-lCUSf2gkAHrLYjZ2TnOMaZM+uviLCB/UwkWf/dAZ5BE=",1630774520],
+  "deep-object-diff": ["1.1.9","npm:deep-object-diff@1.1.9","sha256-LI/K3g6AHf9as3oirCRIbVvzILh4ahX404hTZMz2GoA=",1668259766,[],{"desc":"Deep diffs two objects, including nested structures of arrays and objects, and return the difference.","license":"MIT"}],
+  "deepmerge": ["4.3.1","npm:deepmerge@4.3.1","sha256-xYwYkDQJ+zfusrsu+l0Hen+3UmhwkU+RpNDHcjzJEmg=",1679007536,[],{"desc":"A library for deep (recursive) merging of Javascript objects","license":"MIT"}],
+  "deepmerge-ts": ["8.0.2","npm:deepmerge-ts@8.0.2","sha256-xY2CVSgakic3GhmTMUnkzEdGo2b3FxO6V2pFT1D9N10=",1787313067,[],{"desc":"Deeply merge 2 or more objects respecting type information.","license":"BSD-3-Clause"}],
+  "deepmerge@1": ["1.5.2","npm:deepmerge@1.5.2","sha256-lNZOEvV0hZ+G9G1HwmMoU7b82yAo3fX4KfuGGyuK4mg=",1506004388,[],{"desc":"A library for deep (recursive) merging of Javascript objects","license":"MIT","pkg":"deepmerge"}],
+  "deepmerge@2": ["2.2.1","npm:deepmerge@2.2.1","sha256-ncWY5m4oFq5mMxvYkDeP5kquwqqBexs+LH/rImN5eGA=",1538589501,[],{"desc":"A library for deep (recursive) merging of Javascript objects","license":"MIT","pkg":"deepmerge"}]
 }

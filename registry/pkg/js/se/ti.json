@@ -1,0 +1,3 @@
+{
+  "setimmediate": ["1.0.5","npm:setimmediate@1.0.5","sha256-u4lt2CLBKZglDRKdtMPGdoby75gHMoJRmKSb3GlA2cY=",1473641996,[],{"desc":"A shim for the setImmediate efficient script yielding API","license":"MIT"}]
+}

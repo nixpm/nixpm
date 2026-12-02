@@ -1,0 +1,3 @@
+{
+  "shx": ["0.4.0","npm:shx@0.4.0","sha256-eYI/d9xxCBEQYBlBSLAgG6Aigh6hRjQZFkssV+Z8yyg=",1742174332,["minimist",["shelljs@0.9","shelljs"]],{"bin":{"shx":"lib/cli.js"},"desc":"Portable Shell Commands for Node","license":"MIT"}]
+}

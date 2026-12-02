@@ -1,0 +1,3 @@
+{
+  "@inquirer/editor": ["5.5.0","npm:@inquirer/editor@5.5.0","sha256-PmlXU/cTgvN5Wc57KWI2Z17xln6lv/8rkmONZv1hA6A=",1795305854,["@inquirer/core","@inquirer/external-editor","@inquirer/type"],{"desc":"Inquirer multiline editor prompt","license":"MIT"}]
+}

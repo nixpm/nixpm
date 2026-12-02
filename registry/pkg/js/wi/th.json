@@ -1,0 +1,4 @@
+{
+  "with": ["7.0.2","npm:with@7.0.2","sha256-fod7rrWue5hYJ+D6Kz0DyU9+KON6Nj3JjFrA+rqyPPg=",1590749618,[["@babel/parser@7","@babel/parser"],["@babel/types@7","@babel/types"],"assert-never","babel-walk"],{"desc":"Compile time `with` for strict mode JavaScript","license":"MIT"}],
+  "with@4": ["4.0.3","npm:with@4.0.3","sha256-2kQJsTMhpbv99wfNngCaMVmiFRLpV8TCPBdWGiTy0cw=",1428355067,[["acorn-globals@1","acorn-globals"],["acorn@1","acorn"]],{"desc":"Compile time `with` for strict mode JavaScript","license":"MIT","pkg":"with"}]
+}

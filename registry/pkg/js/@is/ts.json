@@ -1,0 +1,3 @@
+{
+  "@isaacs/ts-node-temp-fork-for-pr-2009": ["10.9.7","npm:@isaacs/ts-node-temp-fork-for-pr-2009@10.9.7","sha256-D3bivho08vw5qXV0tNDo1dKHhYKClnEu0wxcvaxNqQo=",1716577627,["@cspotcode/source-map-support","@tsconfig/node14","@tsconfig/node16","@tsconfig/node18","@tsconfig/node20","acorn","acorn-walk",["arg@4","arg"],["diff@4","diff"],"make-error","v8-compile-cache-lib"],{"bin":{"ts-node":"dist/bin.js","ts-node-cwd":"dist/bin-cwd.js","ts-node-esm":"dist/bin-esm.js","ts-node-script":"dist/bin-script.js","ts-node-transpile-only":"dist/bin-transpile.js"},"desc":"TypeScript execution environment and REPL for node.js, with source map support","license":"MIT"}]
+}

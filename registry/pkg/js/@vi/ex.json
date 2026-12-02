@@ -1,0 +1,5 @@
+{
+  "@vitest/expect": ["5.1.2","npm:@vitest/expect@5.1.2","sha256-jldkmhzfPjNAKVOeCI+zsqQ+A/s68YmuvQfq/7pVLBo=",1795607511,["@standard-schema/spec","@types/chai","@vitest/spy","@vitest/utils","chai","tinyrainbow"],{"desc":"Jest's expect matchers as a Chai plugin","license":"MIT"}],
+  "@vitest/expect@2": ["2.0.5","npm:@vitest/expect@2.0.5","sha256-dGI3nNOosP15LJQKEir4ulSG1ME2hlcXCiD6HeIYfrQ=",1722422407,[["@vitest/spy@2","@vitest/spy"],["@vitest/utils@2","@vitest/utils"],["chai@5","chai"],["tinyrainbow@1","tinyrainbow"]],{"desc":"Jest's expect matchers as a Chai plugin","license":"MIT","pkg":"@vitest/expect"}],
+  "@vitest/expect@3": ["3.2.4","npm:@vitest/expect@3.2.4","sha256-9mGZKezz2EfiZIC6wGY+UvUB4rqCrSPGUmbG1gInAsI=",1750182854,["@types/chai",["@vitest/spy@3","@vitest/spy"],["@vitest/utils@3","@vitest/utils"],["chai@5","chai"],["tinyrainbow@2","tinyrainbow"]],{"desc":"Jest's expect matchers as a Chai plugin","license":"MIT","pkg":"@vitest/expect"}]
+}

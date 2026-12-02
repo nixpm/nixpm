@@ -1,0 +1,4 @@
+{
+  "pvutils": ["2.0.0","npm:pvutils@2.0.0","sha256-gXeFnjGLj7sw4Uw8BwVbzBEGpMFVctTfqq8mOMh/uNw=",1792073297,[],{"desc":"Common utilities for products from Peculiar Ventures","license":"MIT"}],
+  "pvutils@1": ["1.2.0","npm:pvutils@1.2.0","sha256-t9WHPxvra384NftqfhvNBQsBEZ+LNmKNLvnj2lGZ2W8=",1785926471,[],{"desc":"Common utilities for products from Peculiar Ventures","license":"MIT","pkg":"pvutils"}]
+}

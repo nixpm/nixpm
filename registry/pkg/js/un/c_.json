@@ -1,0 +1,3 @@
+{
+  "unc-path-regex": ["0.1.2","npm:unc-path-regex@0.1.2","sha256-eyvf6VmqyuDjmSGrHsQx5jBDKRQzQ3GXZzIxOWinNCE=",1460256704,[],{"desc":"Regular expression for testing if a file path is a windows UNC file path. Can also be used as a component of another regexp via the `.source` property.","license":"MIT"}]
+}

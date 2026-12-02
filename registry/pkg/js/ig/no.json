@@ -1,3 +1,9 @@
 {
-  "ignore": ["5.3.2","npm:ignore@5.3.2","sha256-EFqBFi96bowSPfuKQMRA7fkzXQ2ZBpe2MMC5nTIkXgo=",1723452660]
+  "ignore": ["5.3.2","npm:ignore@5.3.2","sha256-EFqBFi96bowSPfuKQMRA7fkzXQ2ZBpe2MMC5nTIkXgo=",1723452660],
+  "ignore-by-default": ["1.0.1","npm:ignore-by-default@1.0.1","sha256-t3+YMhKIyFnz7hm+bMQC5Ob72vuhn+N2h/4Z7ftgBQk=",1456498127,[],{"desc":"A list of directories you should ignore by default","license":"ISC"}],
+  "ignore-walk": ["9.0.1","npm:ignore-walk@9.0.1","sha256-9FaVtsof7eobPazlYfB2Wy+DaGJupPNZl3InEPcivo4=",1794951346,["minimatch"],{"desc":"Nested/recursive `.gitignore`/`.npmignore` parsing and filtering.","license":"ISC"}],
+  "ignore-walk@3": ["3.0.4","npm:ignore-walk@3.0.4","sha256-wEn7JwLubB56cWl34JIXxZzM1s/kGt/GIyxrxMGdn6g=",1620339785,[["minimatch@3","minimatch"]],{"desc":"Nested/recursive `.gitignore`/`.npmignore` parsing and filtering.","license":"ISC","pkg":"ignore-walk"}],
+  "ignore-walk@8": ["8.0.0","npm:ignore-walk@8.0.0","sha256-LP4B4p2UvjAbASOv43MGYSgRCWJj1gvSX7PI2LFFEyI=",1753371444,[["minimatch@10","minimatch"]],{"desc":"Nested/recursive `.gitignore`/`.npmignore` parsing and filtering.","license":"ISC","pkg":"ignore-walk"}],
+  "ignore@4": ["4.0.6","npm:ignore@4.0.6","sha256-C/HSzZg4hu+NAZ8sUp/dJkQN3/FqhGopPBntgVcryy0=",1534048762,[],{"desc":"Ignore is a manager and filter for .gitignore rules.","license":"MIT","pkg":"ignore"}],
+  "ignore@7": ["7.0.17","npm:ignore@7.0.17","sha256-WAmKtkYWhppsvE00gPoJI+zwE1tksY2ezfKzuA4kVac=",1795602610,[],{"desc":"Ignore is a manager and filter for .gitignore rules, the one used by eslint, gitbook and many others.","license":"MIT","pkg":"ignore"}]
 }

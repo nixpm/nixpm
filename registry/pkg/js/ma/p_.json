@@ -1,0 +1,13 @@
+{
+  "map-age-cleaner": ["0.1.3","npm:map-age-cleaner@0.1.3","sha256-j1VYwXq1bW2NNuzzOiw4CIn0hvmCncSLywZBlRiJF/g=",1542128600,["p-defer"],{"desc":"Automatically cleanup expired items in a Map","license":"MIT"}],
+  "map-cache": ["0.2.2","npm:map-cache@0.2.2","sha256-FaQFxQVI2Tw5FHpMfJ9pwYCkLD72lr/SftrYW+uM1/g=",1462877476,[],{"desc":"Basic cache object for storing key-value pairs.","license":"MIT"}],
+  "map-obj": ["7.0.0","npm:map-obj@7.0.0","sha256-35DdBhStv2CrTQhkHc77aJOy+xtnxpkBCQa+1GL/8bk=",1791876279,[],{"desc":"Map object keys and values into a new object","license":"MIT"}],
+  "map-obj@1": ["1.0.1","npm:map-obj@1.0.1","sha256-O2EZLoLXX7ygjbmBzQLBAGflzJ8x8jWs6Ke/t9J5rqI=",1430589766,[],{"desc":"Map object keys and values into a new object","license":"MIT","pkg":"map-obj"}],
+  "map-obj@4": ["4.3.0","npm:map-obj@4.3.0","sha256-JTgcggRgTFJcbKR65Cx7XGtmT9lpg4laj3JOzOWATPQ=",1632046473,[],{"desc":"Map object keys and values into a new object","license":"MIT","pkg":"map-obj"}],
+  "map-obj@6": ["6.0.0","npm:map-obj@6.0.0","sha256-tcfXqBH24iR4CfnwopZzS8ifjwOZE7W6BJ38Z4GxrLg=",1758439307,[],{"desc":"Map object keys and values into a new object","license":"MIT","pkg":"map-obj"}],
+  "map-or-similar": ["1.5.0","npm:map-or-similar@1.5.0","sha256-TOb5Bkn7GvcNXEf+V1ftIBO5rDGwEpj1RTh78qcsJjk=",1484904828,[],{"desc":"A JavaScript (JS) Map or Similar object polyfill if Map is not available.","license":"MIT"}],
+  "map-stream": ["0.0.7","npm:map-stream@0.0.7","sha256-RlcWee2pX2zgPNn9yNSkFIDNxTLtT7j74LYqf0jUfwo=",1489957263,[],{"desc":"construct pipes of streams of events","license":"MIT"}],
+  "map-stream@0.0": ["0.0.4","npm:map-stream@0.0.4","sha256-AR6RcsbkSnS65Q0xNrSFks+hMrB7BsBMmiKNqvNQ844=",1386381906,[],{"desc":"construct pipes of streams of events","pkg":"map-stream"}],
+  "map-stream@0.1": ["0.1.0","npm:map-stream@0.1.0","sha256-kaUicyhGrXaOX9SUo4zH6pthIa9YrkvI1JrCNUAYJfY=",1389251735,[],{"desc":"construct pipes of streams of events","pkg":"map-stream"}],
+  "map-visit": ["1.0.0","npm:map-visit@1.0.0","sha256-8FSzdSjpWnDSHNNj+yxKo+X4oJWneMTPpsc1pOUlmgM=",1491774215,["object-visit"],{"desc":"Map `visit` over an array of objects.","license":"MIT"}]
+}

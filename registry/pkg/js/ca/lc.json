@@ -1,0 +1,3 @@
+{
+  "calculate-cache-key-for-tree": ["2.0.0","npm:calculate-cache-key-for-tree@2.0.0","sha256-nrS2eadhR/brtnyIfDPG+4UpxtQ6nlNTuIXzft4JvOA=",1554145279,["json-stable-stringify"],{"desc":"ember-cli addon tree cache key builder","license":"MIT"}]
+}

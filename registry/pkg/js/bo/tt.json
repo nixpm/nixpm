@@ -1,0 +1,3 @@
+{
+  "bottleneck": ["2.19.5","npm:bottleneck@2.19.5","sha256-3fXaJ6bvTZQhyPIpCoIzC8FdYLD4u4coqhlA+x1cMr8=",1564852479,[],{"desc":"Distributed task scheduler and rate limiter","license":"MIT"}]
+}

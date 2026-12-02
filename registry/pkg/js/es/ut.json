@@ -1,3 +1,4 @@
 {
-  "esutils": ["2.0.3","npm:esutils@2.0.3","sha256-5ELIsVusYd9/R/gTN89JTtg9quxfu170hXVKuwceIdg=",1564535454]
+  "esutils": ["2.0.3","npm:esutils@2.0.3","sha256-5ELIsVusYd9/R/gTN89JTtg9quxfu170hXVKuwceIdg=",1564535454],
+  "esutils@1": ["1.1.6","npm:esutils@1.1.6","sha256-HwrMH5ISWTOc/PbH0Xr48OK3+TR76xnURugJvRMcIhM=",1416665152,[],{"desc":"utility box for ECMAScript language tools","pkg":"esutils"}]
 }

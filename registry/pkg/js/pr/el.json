@@ -1,3 +1,4 @@
 {
-  "prelude-ls": ["1.2.1","npm:prelude-ls@1.2.1","sha256-jC9FXbfy9euuL95bO+VZT03+rR3CqpwVKxBmj5hSYls=",1585868020]
+  "prelude-ls": ["1.2.1","npm:prelude-ls@1.2.1","sha256-jC9FXbfy9euuL95bO+VZT03+rR3CqpwVKxBmj5hSYls=",1585868020],
+  "prelude-ls@1": ["1.1.2","npm:prelude-ls@1.1.2","sha256-gMNYDzse9LGVfvNvpTLIqU/4IGG3nt8/i7jVyl4u+mc=",1431657754,[],{"desc":"prelude.ls is a functionally oriented utility library. It is powerful and flexible. Almost all of its functions are curried. It is written in, and is the recomm","pkg":"prelude-ls"}]
 }

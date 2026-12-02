@@ -1,0 +1,4 @@
+{
+  "wreck": ["12.6.2","npm:wreck@12.6.2","sha256-12+Hw7+XEPs91WtMn5nELIUpkKBuwEWE24seFTFoorg=",1704115163,[["boom@5","boom"],["hoek@4","hoek"]],{"desc":"HTTP Client Utilities","license":"SEE LICENSE IN LICENSE.md"}],
+  "wreck@14": ["14.2.0","npm:wreck@14.2.0","sha256-f7Me9z7r5zUdt8YXAMDGZSn24RjbNzUm5dI1md+U9kY=",1551825407,[["boom@7","boom"],"bourne",["hoek@6","hoek"]],{"desc":"HTTP Client Utilities","license":"BSD-3-Clause","pkg":"wreck"}]
+}
