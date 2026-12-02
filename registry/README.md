@@ -2,7 +2,7 @@
 
 The shared Git repository of language packages (JavaScript/TypeScript, Go, Rust, ...) built hermetically with Nix and distributed via a shared binary cache — designed to scale to **1,000,000+ packages** without inode or AST explosion.
 
-Used by [`nixpm`](https://github.com/nixpm/nixpm):
+Used by [`nixpm`](https://github.com/nixpm/nixpm) (**12,260+** hermetically verified packages across **8,497** JS/TS, **2,230** Go, and **1,533** Rust packages):
 
 ```bash
 # Search the registry directly from GitHub (pure-eval, zero builds)
@@ -10,6 +10,29 @@ nixpm search --registry github:nixpm/registry
 
 # Build every pre-compiled package in the registry
 nix build github:nixpm/registry#all
+```
+
+## Public Binary Cache (`https://cache.nixpm.org`)
+
+Pre-compiled `zstd`-compressed binary artifacts for **`x86_64-linux`** and **`aarch64-darwin`** are published automatically to our Cloudflare R2 + CDN public Nix binary cache (`Priority: 41`, deduplicated against `cache.nixos.org`):
+
+- **Substituter URL**: `https://cache.nixpm.org`
+- **Public Signing Key**: `cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=`
+
+`nixpm` enables `https://cache.nixpm.org` automatically by default (opt out via `NIXPM_NO_PUBLIC_CACHE=1` or `[cache] use_public_cache = false` in `nixpm.toml`). On multi-user Nix installs, run `nixpm cache setup` or configure Nix directly:
+
+```nix
+# NixOS (configuration.nix / flake module)
+nix.settings = {
+  extra-substituters = [ "https://cache.nixpm.org" ];
+  extra-trusted-public-keys = [ "cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=" ];
+};
+```
+
+```ini
+# Linux / macOS (/etc/nix/nix.custom.conf or /etc/nix/nix.conf)
+extra-substituters = https://cache.nixpm.org
+extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=
 ```
 
 ## Ultra-Compact v3 Two-Level Sharded Format + Lazy Index

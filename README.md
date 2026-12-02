@@ -53,11 +53,33 @@ nix build .#nixpm
 ./result/bin/nixpm --version
 ```
 
-### 2. Explore the Universal Shared Registry (instant pure-eval)
+### 2. Enable the Public Binary Cache (`https://cache.nixpm.org`) & Explore the Registry
+`nixpm` uses the public Cloudflare R2 + CDN Nix binary cache at **`https://cache.nixpm.org`** by default (`x86_64-linux` and `aarch64-darwin`, `zstd`-compressed, serving **12,260+** hermetically verified JS/TS, Go, and Rust packages).
+
+On multi-user Nix installations (NixOS, Determinate Nix, macOS daemon), trust the public cache once so `nix-daemon` downloads pre-compiled packages instead of building locally:
 ```bash
-# Query the live shared registry on GitHub (or local ./registry)
+# Inspect your Nix daemon config and print the exact snippet for your OS
+./result/bin/nixpm cache setup
+```
+Or add directly to your Nix configuration:
+```nix
+# NixOS (configuration.nix / flake module)
+nix.settings = {
+  extra-substituters = [ "https://cache.nixpm.org" ];
+  extra-trusted-public-keys = [ "cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=" ];
+};
+```
+```ini
+# Linux / macOS (/etc/nix/nix.custom.conf or /etc/nix/nix.conf)
+extra-substituters = https://cache.nixpm.org
+extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=
+```
+*(Air-gapped or private-cache-only environments can opt out anytime via `NIXPM_NO_PUBLIC_CACHE=1` or `[cache] use_public_cache = false` in `nixpm.toml`.)*
+
+```bash
+# Query the live shared registry on GitHub (12,260+ packages across JS/TS, Go, and Rust; pure-eval)
 ./result/bin/nixpm search --registry github:nixpm/registry
-./result/bin/nixpm info --registry github:nixpm/registry rust/derive-greet
+./result/bin/nixpm info --registry github:nixpm/registry rust/tokio
 ```
 
 ### 3. Run the Example Projects (JS/TS, Go, Rust, and Polyglot)
@@ -215,3 +237,4 @@ bash tests/e2e_test.sh
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Deep architectural spec, Universal Package ABI v1, Toolchain-Coupled Binary Caching
 - [docs/REGISTRY_PROTOCOL.md](docs/REGISTRY_PROTOCOL.md) — Shared Git registry (`by-name` sharding), author PR publishing workflow, CI cache pipeline, security model
 - [docs/ECOSYSTEM_SHIMS.md](docs/ECOSYSTEM_SHIMS.md) — Technical specification of JS/TS, Go, and Rust shims + guide to adding new ecosystems
+- [infra/r2-cache/README.md](infra/r2-cache/README.md) — Public Cloudflare R2 Nix binary cache (`https://cache.nixpm.org`) IaC, cache rules, and CI publishing runbook
