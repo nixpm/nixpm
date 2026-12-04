@@ -14,9 +14,23 @@ on:
         options:
           - affected
           - all
+  workflow_call:
+    inputs:
+      mode:
+        description: "Build scope: affected or all"
+        type: string
+        default: affected
+      base_sha:
+        description: "Base commit SHA for affected diff"
+        type: string
+        default: ""
+      head_sha:
+        description: "Head commit SHA to check out and build"
+        type: string
+        default: ""
 
 concurrency:
-  group: publish-cache-${{ github.ref }}
+  group: publish-cache-${{ inputs.head_sha || github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -38,6 +52,7 @@ jobs:
       - name: Checkout nixpm/registry
         uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.head_sha || github.sha }}
           fetch-depth: 0
 
       - name: Install Nix (Determinate Nix Installer)
@@ -53,14 +68,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          MODE="${{ github.event.inputs.mode || 'affected' }}"
+          MODE="${{ inputs.mode || github.event.inputs.mode || 'affected' }}"
+          BASE_SHA="${{ inputs.base_sha || github.event.before }}"
+          HEAD_SHA="${{ inputs.head_sha || github.sha }}"
           SYSTEM="${{ matrix.system }}"
-          if [ "$MODE" = "all" ] || [ "${{ github.event_name }}" != "push" ] || [ "${{ github.event.before }}" = "0000000000000000000000000000000000000000" ]; then
+          if [ "$MODE" = "all" ] || [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
             echo "all=true" >> "$GITHUB_OUTPUT"
             echo "Building full registry#packages.${SYSTEM}.all"
           else
-            # Detect changed shard files since github.event.before
-            CHANGED="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'pkg/' 'lib/' 'flake.nix' 'flake.lock')"
+            # Detect changed shard files since BASE_SHA
+            CHANGED="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- 'pkg/' 'lib/' 'flake.nix' 'flake.lock')"
             if [ -z "$CHANGED" ]; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
               echo "No package or builder changes detected; skipping publish."
@@ -72,7 +89,7 @@ jobs:
             else
               echo "all=false" >> "$GITHUB_OUTPUT"
               # Extract changed package IDs directly from modified shards
-              python3 - "${{ github.event.before }}" "${{ github.sha }}" > /tmp/changed_ids.txt <<'PY'
+              python3 - "$BASE_SHA" "$HEAD_SHA" > /tmp/changed_ids.txt <<'PY'
           import json, subprocess, sys
           base, head = sys.argv[1], sys.argv[2]
           files = subprocess.check_output(["git", "diff", "--name-only", base, head, "--", "pkg/"], text=True).splitlines()

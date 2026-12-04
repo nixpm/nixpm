@@ -12,21 +12,26 @@ on:
         default: ""
 
 concurrency:
-  group: security-audit-${{ github.ref }}
+  # Serialize automated pushes to main across security-audit & auto-update
+  group: registry-main-writer
   cancel-in-progress: false
 
 permissions:
   contents: write
-  pull-requests: write
 
 jobs:
   audit:
-    name: Audit Registry via OSV.dev
+    name: Audit Registry via OSV.dev & Push to main
     runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.push.outputs.pushed }}
+      base_sha: ${{ steps.push.outputs.base_sha }}
+      head_sha: ${{ steps.push.outputs.head_sha }}
     steps:
-      - name: Checkout nixpm/registry
+      - name: Checkout nixpm/registry (main)
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Install Nix (Determinate Nix Installer)
@@ -52,31 +57,38 @@ jobs:
             --markdown-out /tmp/audit-summary.md \
             "${EXTRA_ARGS[@]}"
           /tmp/nixpm-cli/bin/nixpm registry check --registry .
+          cat /tmp/audit-summary.md >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Open or update Security Advisories PR
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit and push directly to main
+        id: push
         run: |
           set -euo pipefail
           if git diff --quiet; then
             echo "No security advisory changes detected."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          BRANCH="bot/security-audit"
           git config user.name "nixpm-bot"
           git config user.email "bot@nixpm.org"
-          git checkout -B "$BRANCH"
           git add -A
           git commit -m "security: sync OSV.dev vulnerability advisories"
-          git push --force origin "$BRANCH"
-          if gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' | grep -q '[0-9]'; then
-            PR_NUM="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
-            gh pr edit "$PR_NUM" --body-file /tmp/audit-summary.md
-            echo "Updated existing PR #${PR_NUM}"
-          else
-            gh pr create \
-              --base main \
-              --head "$BRANCH" \
-              --title "security: sync OSV.dev vulnerability advisories" \
-              --body-file /tmp/audit-summary.md
-          fi
+          git pull --rebase origin main
+          /tmp/nixpm-cli/bin/nixpm registry check --registry .
+          git push origin main
+          BASE_SHA="$(git rev-parse HEAD~1)"
+          HEAD_SHA="$(git rev-parse HEAD)"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+          echo "base_sha=${BASE_SHA}" >> "$GITHUB_OUTPUT"
+          echo "head_sha=${HEAD_SHA}" >> "$GITHUB_OUTPUT"
+
+  # Because GITHUB_TOKEN pushes do not trigger `on: push` workflows, invoke publish-cache directly!
+  publish:
+    name: Publish Updated Artifacts to cache.nixpm.org
+    needs: audit
+    if: needs.audit.outputs.pushed == 'true'
+    uses: ./.github/workflows/publish-cache.yml
+    with:
+      mode: affected
+      base_sha: ${{ needs.audit.outputs.base_sha }}
+      head_sha: ${{ needs.audit.outputs.head_sha }}
+    secrets: inherit
