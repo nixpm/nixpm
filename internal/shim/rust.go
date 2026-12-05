@@ -61,22 +61,45 @@ func assembleRust(ctx *Context, report *AssemblyReport) error {
 		args = append(args, "--extern", fmt.Sprintf("%s=%s", alias, artifactPath))
 	}
 
-	// Transitive Rust dependencies -> -L dependency=<storePath>/lib
-	// Plus transitive native C libraries -> -L native=..., -l ..., -Wl,-rpath,...
-	seenDepDirs := make(map[string]bool)
+	// Transitive Rust dependencies -> collapse N separate `/nix/store/.../lib` dirs into
+	// ONE flat zero-copy symlink farm `.nixpm/rust/deps/` so rustc performs O(1) lookups
+	// instead of O(N^2) linear directory scanning across hundreds of `-L dependency=` paths!
+	// Because every artifact carries its unique `-<crateHash>` suffix, diamond deps never collide.
+	depsFarmDir := filepath.Join(rustRoot, "deps")
+	if err := os.MkdirAll(depsFarmDir, 0o755); err != nil {
+		return err
+	}
+	seenDepFile := make(map[string]bool)
 	seenNativeDirs := make(map[string]bool)
 	seenNativeLibs := make(map[string]bool)
 	var nativeDirs []string
 	var nativeLibs []string
+	hasRustDeps := false
 
 	for _, pkg := range ctx.Graph.Ordered {
 		if pkg.Ecosystem != "rust" {
 			continue
 		}
 		libDir := filepath.Join(pkg.StorePath, "lib")
-		if !seenDepDirs[libDir] {
-			seenDepDirs[libDir] = true
-			args = append(args, "-L", "dependency="+libDir)
+		entries, err := os.ReadDir(libDir)
+		if err == nil {
+			for _, ent := range entries {
+				if ent.IsDir() {
+					continue
+				}
+				name := ent.Name()
+				if !(strings.HasSuffix(name, ".rlib") || strings.HasSuffix(name, ".rmeta") || strings.HasSuffix(name, ".so") || strings.HasSuffix(name, ".dylib")) {
+					continue
+				}
+				if !seenDepFile[name] {
+					seenDepFile[name] = true
+					if err := os.Symlink(filepath.Join(libDir, name), filepath.Join(depsFarmDir, name)); err != nil {
+						return fmt.Errorf("linking rust dep artifact %s: %w", name, err)
+					}
+					report.SymlinksCreated++
+					hasRustDeps = true
+				}
+			}
 		}
 		for _, nd := range pkg.MetaStringSlice("nativeLibDirs") {
 			if !seenNativeDirs[nd] {
@@ -90,6 +113,9 @@ func assembleRust(ctx *Context, report *AssemblyReport) error {
 				nativeLibs = append(nativeLibs, nl)
 			}
 		}
+	}
+	if hasRustDeps {
+		args = append(args, "-L", "dependency="+depsFarmDir)
 	}
 
 	sort.Strings(nativeDirs)

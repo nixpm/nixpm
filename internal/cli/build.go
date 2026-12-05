@@ -1092,18 +1092,53 @@ func execPassthrough(dir, nixpmDir, binary string, args []string) error {
 func buildShimEnv(nixpmDir string) []string {
 	env := os.Environ()
 	binDir := filepath.Join(nixpmDir, "bin")
-	updated := make([]string, 0, len(env)+6)
+	loaderPath := filepath.Join(nixpmDir, "js", "nixpm-loader.mjs")
+	v8CacheDir := filepath.Join(nixpmDir, "js", "v8-cache")
+	useJSFastLoader := false
+	if os.Getenv("NIXPM_NO_FAST_LOADER") != "1" {
+		if _, err := os.Stat(loaderPath); err == nil {
+			useJSFastLoader = true
+		}
+	}
+	importFlag := "--import=file://" + filepath.ToSlash(loaderPath)
+
+	updated := make([]string, 0, len(env)+8)
 	pathSet := false
+	nodeOptsSet := false
+	compileCacheSet := false
 	for _, kv := range env {
-		if strings.HasPrefix(kv, "PATH=") {
+		switch {
+		case strings.HasPrefix(kv, "PATH="):
 			updated = append(updated, "PATH="+binDir+":"+strings.TrimPrefix(kv, "PATH="))
 			pathSet = true
-		} else {
+		case useJSFastLoader && strings.HasPrefix(kv, "NODE_OPTIONS="):
+			cur := strings.TrimPrefix(kv, "NODE_OPTIONS=")
+			if !strings.Contains(cur, importFlag) {
+				if cur != "" {
+					cur = cur + " " + importFlag
+				} else {
+					cur = importFlag
+				}
+			}
+			updated = append(updated, "NODE_OPTIONS="+cur)
+			nodeOptsSet = true
+		case strings.HasPrefix(kv, "NODE_COMPILE_CACHE="):
+			updated = append(updated, kv)
+			compileCacheSet = true
+		default:
 			updated = append(updated, kv)
 		}
 	}
 	if !pathSet {
 		updated = append(updated, "PATH="+binDir)
+	}
+	if useJSFastLoader {
+		if !nodeOptsSet {
+			updated = append(updated, "NODE_OPTIONS="+importFlag)
+		}
+		if !compileCacheSet {
+			updated = append(updated, "NODE_COMPILE_CACHE="+v8CacheDir)
+		}
 	}
 	updated = append(updated,
 		"NIXPM_ROOT="+nixpmDir,

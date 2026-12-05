@@ -22,6 +22,8 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 		return err
 	}
 
+	var directEntries []JSDirectEntry
+
 	for _, d := range ctx.Graph.Direct {
 		if d.Ecosystem != "js" {
 			continue
@@ -43,6 +45,11 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 			return fmt.Errorf("linking JS package %q -> %s: %w", importName, target, err)
 		}
 		report.SymlinksCreated++
+		directEntries = append(directEntries, JSDirectEntry{
+			ImportName: importName,
+			LibDir:     target,
+			Immutable:  true,
+		})
 	}
 
 	// Link ONLY this app's pruned [workspace.js] local packages into <shimRoot>/js/node_modules!
@@ -69,6 +76,11 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 			return fmt.Errorf("linking JS workspace package %q -> %s: %w", ws.Name, wsTarget, err)
 		}
 		report.SymlinksCreated++
+		directEntries = append(directEntries, JSDirectEntry{
+			ImportName: ws.Name,
+			LibDir:     wsTarget,
+			Immutable:  false,
+		})
 	}
 
 	// Maintain node_modules symlink inside the app's directory (or project root)
@@ -115,5 +127,30 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 		return err
 	}
 	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/js/tsconfig.nixpm.json")
+
+	// Emit precomputed Nix-immutable JS resolve map + Node 24 synchronous module.registerHooks()
+	// loader + writable V8 bytecode compile cache directory (zero-ENOENT O(1) module resolution!).
+	resolveMap, err := BuildJSResolveMap(nmParent, directEntries, ctx.Graph.Ordered)
+	if err != nil {
+		return fmt.Errorf("building JS resolve map: %w", err)
+	}
+	rmData, err := json.Marshal(resolveMap)
+	if err != nil {
+		return err
+	}
+	rmData = append(rmData, '\n')
+	if err := os.WriteFile(filepath.Join(jsRoot, "resolve-map.json"), rmData, 0o644); err != nil {
+		return err
+	}
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/js/resolve-map.json")
+
+	if err := os.WriteFile(filepath.Join(jsRoot, "nixpm-loader.mjs"), []byte(NixpmJSLoaderMJS), 0o644); err != nil {
+		return err
+	}
+	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/js/nixpm-loader.mjs")
+
+	if err := os.MkdirAll(filepath.Join(jsRoot, "v8-cache"), 0o755); err != nil {
+		return err
+	}
 	return nil
 }

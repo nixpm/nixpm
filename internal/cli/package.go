@@ -14,6 +14,7 @@ import (
 
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/nix"
+	"nixpm.dev/nixpm/internal/shim"
 )
 
 type packageBuildPlan struct {
@@ -393,10 +394,11 @@ func generatePackageNixExpr(
 		fmt.Fprintf(&b, "    pname = %s;\n", strconv.Quote("nixpm-app-"+sanitizeNixIdent(pkgName)))
 		fmt.Fprintf(&b, "    version = %s;\n", strconv.Quote(m.Project.Version))
 		b.WriteString("    src = appSrc;\n")
-		b.WriteString("    nativeBuildInputs = [ tc.rustc tc.cc ];\n")
+		b.WriteString("    nativeBuildInputs = [ tc.rustc tc.cc ] ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.patchelf ];\n")
 		b.WriteString("    dontConfigure = true;\n")
+		b.WriteString("    dontPatchELF = true;\n")
 		b.WriteString("    buildPhase = ''\n")
-		b.WriteString("      mkdir -p \"$TMPDIR/ws\" \"$out/bin\"\n")
+		b.WriteString("      mkdir -p \"$TMPDIR/ws\" \"$TMPDIR/deps\" \"$out/bin\"\n")
 		b.WriteString("      BASE_ARGS=(-C \"linker=${tc.cc}/bin/cc\")\n")
 		for _, d := range directManifests {
 			alias := d.Alias
@@ -410,13 +412,17 @@ func generatePackageNixExpr(
 			v := depVarByPath[d.PM.StorePath]
 			fmt.Fprintf(&b, "      BASE_ARGS+=(--extern \"%s=${%s}/%s\")\n", alias, v, d.PM.Artifacts.Lib)
 		}
+		// Collapse all transitive crate lib dirs into ONE flat symlink farm ($TMPDIR/deps)
 		seenDepDirs := map[string]bool{}
 		for _, pm := range allManifests {
 			if !seenDepDirs[pm.StorePath] {
 				seenDepDirs[pm.StorePath] = true
 				v := depVarByPath[pm.StorePath]
-				fmt.Fprintf(&b, "      BASE_ARGS+=(-L \"dependency=${%s}/lib\")\n", v)
+				fmt.Fprintf(&b, "      for f in \"${%s}/lib/\"*.rlib \"${%s}/lib/\"*.rmeta \"${%s}/lib/\"*.so \"${%s}/lib/\"*.dylib; do [ -e \"$f\" ] && ln -sf \"$f\" \"$TMPDIR/deps/\"; done\n", v, v, v, v)
 			}
+		}
+		if len(seenDepDirs) > 0 {
+			b.WriteString("      BASE_ARGS+=(-L \"dependency=$TMPDIR/deps\")\n")
 		}
 		for _, nd := range natDirs {
 			expr := natVarByDir[nd]
@@ -461,6 +467,36 @@ func generatePackageNixExpr(
 		}
 		fmt.Fprintf(&b, "      ${tc.rustc}/bin/rustc --edition %s -C opt-level=%s \"''${BASE_ARGS[@]}\" \"''${WS_ARGS[@]}\" %s -o \"$out/bin/%s\"\n",
 			ed, opt, strconv.Quote(buildCfg.Rust.Entry), pkgName)
+		// Purpose-built for Nix (Shrinkwrap-style ELF direct DT_NEEDED rewriting):
+		// Replace every dynamic library soname in DT_NEEDED with its exact immutable /nix/store path
+		// and strip RUNPATH so ld-linux.so performs O(1) openat() with ZERO RUNPATH x NEEDED ENOENTs!
+		b.WriteString("      if command -v patchelf >/dev/null 2>&1; then\n")
+		fmt.Fprintf(&b, "        BIN=\"$out/bin/%s\"\n", pkgName)
+		b.WriteString("        RPATH=\"$(patchelf --print-rpath \"$BIN\" 2>/dev/null || true)\"\n")
+		b.WriteString("        ALL_RESOLVED=1\n")
+		b.WriteString("        while IFS= read -r need; do\n")
+		b.WriteString("          [ -z \"$need\" ] && continue\n")
+		b.WriteString("          case \"$need\" in\n")
+		b.WriteString("            /*|ld-linux*|ld-musl*) continue ;;\n")
+		b.WriteString("          esac\n")
+		b.WriteString("          FOUND=\"\"\n")
+		b.WriteString("          IFS=':' read -ra RDIRS <<< \"$RPATH\"\n")
+		b.WriteString("          for d in \"''${RDIRS[@]}\"; do\n")
+		b.WriteString("            if [ -n \"$d\" ] && [ -e \"$d/$need\" ]; then\n")
+		b.WriteString("              FOUND=\"$d/$need\"\n")
+		b.WriteString("              break\n")
+		b.WriteString("            fi\n")
+		b.WriteString("          done\n")
+		b.WriteString("          if [ -n \"$FOUND\" ]; then\n")
+		b.WriteString("            patchelf --replace-needed \"$need\" \"$FOUND\" \"$BIN\"\n")
+		b.WriteString("          else\n")
+		b.WriteString("            ALL_RESOLVED=0\n")
+		b.WriteString("          fi\n")
+		b.WriteString("        done < <(patchelf --print-needed \"$BIN\")\n")
+		b.WriteString("        if [ \"$ALL_RESOLVED\" = \"1\" ]; then\n")
+		b.WriteString("          patchelf --remove-rpath \"$BIN\"\n")
+		b.WriteString("        fi\n")
+		b.WriteString("      fi\n")
 		b.WriteString("    '';\n")
 		b.WriteString("    installPhase = ''test -x \"$out/bin/" + pkgName + "\"'';\n")
 		b.WriteString("  };\n")
@@ -486,16 +522,50 @@ func generatePackageNixExpr(
 			runEntry = filepath.ToSlash(filepath.Join(outDir, strings.TrimSuffix(filepath.Base(buildCfg.JS.Entry), ".ts")+".js"))
 		}
 
+		// Precompute the immutable /nix/store JS resolve map in Go so the packaged binary
+		// resolves all package imports in O(1) memory lookups with ZERO node_modules walks!
+		var pkgJSDirects []shim.JSDirectEntry
+		for _, d := range directManifests {
+			imp := d.Alias
+			if imp == "" {
+				imp = d.PM.MetaString("packageName")
+			}
+			if imp == "" {
+				imp = d.PM.Name
+			}
+			pkgJSDirects = append(pkgJSDirects, shim.JSDirectEntry{
+				ImportName: imp,
+				LibDir:     filepath.Join(d.PM.StorePath, d.PM.Artifacts.Lib),
+				Immutable:  true,
+			})
+		}
+		pkgResolveMap, err := shim.BuildJSResolveMap("__APP_ROOT__", pkgJSDirects, allManifests)
+		if err != nil {
+			return "", fmt.Errorf("precomputing JS resolve map for package: %w", err)
+		}
+		pkgResolveMapJSON, err := json.Marshal(pkgResolveMap)
+		if err != nil {
+			return "", err
+		}
+		fmt.Fprintf(&b, "  jsResolveMapFile = pkgs.writeText \"nixpm-resolve-map.json\" %s;\n", nixQuote(string(pkgResolveMapJSON)+"\n"))
+		fmt.Fprintf(&b, "  jsLoaderCjsFile = pkgs.writeText \"nixpm-loader.cjs\" %s;\n", nixQuote(shim.NixpmJSLoaderCJS))
+
 		b.WriteString("  appDrv = pkgs.stdenvNoCC.mkDerivation {\n")
 		fmt.Fprintf(&b, "    pname = %s;\n", strconv.Quote("nixpm-app-"+sanitizeNixIdent(pkgName)))
 		fmt.Fprintf(&b, "    version = %s;\n", strconv.Quote(m.Project.Version))
 		b.WriteString("    src = appSrc;\n")
 		b.WriteString("    nativeBuildInputs = [ tc.nodejs tc.typescript ];\n")
 		b.WriteString("    dontConfigure = true;\n")
+		b.WriteString("    dontPatchShebangs = true;\n")
 		b.WriteString("    buildPhase = ''\n")
-		b.WriteString("      mkdir -p \"$out/app/node_modules\" \"$out/bin\"\n")
+		b.WriteString("      mkdir -p \"$out/app/node_modules\" \"$out/app/.nixpm/js\" \"$out/bin\"\n")
 		b.WriteString("      cp -r . \"$out/app/\"\n")
 		b.WriteString("      chmod -R u+w \"$out/app\"\n")
+		b.WriteString("      cat > \"$out/app/.nixpm/js/tsconfig.nixpm.json\" <<'TSCFG'\n")
+		b.WriteString("{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"esModuleInterop\": true\n  }\n}\n")
+		b.WriteString("TSCFG\n")
+		b.WriteString("      cp \"${jsResolveMapFile}\" \"$out/app/resolve-map.json\"\n")
+		b.WriteString("      cp \"${jsLoaderCjsFile}\" \"$out/app/nixpm-loader.cjs\"\n")
 		for _, d := range directManifests {
 			imp := d.Alias
 			if imp == "" {
@@ -541,9 +611,15 @@ func generatePackageNixExpr(
 			fmt.Fprintf(&b, "      (cd \"$out/app\" && if [ -f tsconfig.json ]; then ${tc.typescript}/bin/tsc -p tsconfig.json; else ${tc.typescript}/bin/tsc --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --outDir %s %s; fi)\n",
 				strconv.Quote(outDir), strconv.Quote(buildCfg.JS.Entry))
 		}
+		// Direct #!node entrypoint: ZERO /bin/sh process spawn + synchronous O(1) Nix resolve hooks!
 		fmt.Fprintf(&b, "      cat > \"$out/bin/%s\" <<EOF\n", pkgName)
-		b.WriteString("#!${pkgs.runtimeShell}\n")
-		fmt.Fprintf(&b, "exec \"${tc.nodejs}/bin/node\" \"$out/app/%s\" \"\\$@\"\n", runEntry)
+		b.WriteString("#!${tc.nodejs}/bin/node\n")
+		b.WriteString("\"use strict\";\n")
+		b.WriteString("const path = require(\"node:path\");\n")
+		b.WriteString("const { pathToFileURL } = require(\"node:url\");\n")
+		b.WriteString("const appDir = \"$out/app\";\n")
+		b.WriteString("require(path.join(appDir, \"nixpm-loader.cjs\")).installNixpmHooks(path.join(appDir, \"resolve-map.json\"));\n")
+		fmt.Fprintf(&b, "import(pathToFileURL(path.join(appDir, %s)).href).catch((err) => { console.error(err); process.exit(1); });\n", strconv.Quote(runEntry))
 		b.WriteString("EOF\n")
 		fmt.Fprintf(&b, "      chmod +x \"$out/bin/%s\"\n", pkgName)
 		b.WriteString("    '';\n")
@@ -584,4 +660,10 @@ func generatePackageNixExpr(
 	b.WriteString("})\n")
 
 	return b.String(), nil
+}
+
+// nixQuote encodes s as a Nix double-quoted string literal, escaping `${` so
+// Nix never treats literal JS/JSON substrings as string interpolation.
+func nixQuote(s string) string {
+	return strings.ReplaceAll(strconv.Quote(s), "${", `\${`)
 }

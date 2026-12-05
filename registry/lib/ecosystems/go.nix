@@ -170,6 +170,7 @@ let
           -importcfg "$TMPDIR/bin_${b.name}.importcfg" \
           -link-main "${b.dir}" \
           -link-out "$out/bin/${b.name}"
+        remove-references-to -t "${go}" "$out/bin/${b.name}"
       '') bins;
 
       binsManifestJson = builtins.toJSON (
@@ -187,7 +188,10 @@ let
       inherit src;
       outputs = [ "out" "source" ];
 
-      nativeBuildInputs = [ go jq goCompileHelper ] ++ lib.optional useCgo pkgs.stdenv.cc;
+      nativeBuildInputs =
+        [ go jq goCompileHelper ]
+        ++ lib.optional (bins != [ ]) pkgs.removeReferencesTo
+        ++ lib.optional useCgo pkgs.stdenv.cc;
       dontConfigure = true;
 
       # Do not run default unpack on read-only store dirs when srcSubdir exists

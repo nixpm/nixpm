@@ -241,6 +241,14 @@ func writeEnvScript(ctx *Context, nixpmRoot string, hasJS, hasGo, hasRust bool) 
 	fmt.Fprintf(&b, "export PATH=%q:\"$PATH\"\n", filepath.Join(nixpmRoot, "bin"))
 	if hasJS {
 		fmt.Fprintf(&b, "export NIXPM_NODE_MODULES=%q\n", filepath.Join(nixpmRoot, "js", "node_modules"))
+		fmt.Fprintf(&b, "export NODE_COMPILE_CACHE=\"${NODE_COMPILE_CACHE:-%s}\"\n", filepath.Join(nixpmRoot, "js", "v8-cache"))
+		loaderURL := "file://" + filepath.ToSlash(filepath.Join(nixpmRoot, "js", "nixpm-loader.mjs"))
+		b.WriteString("if [ \"${NIXPM_NO_FAST_LOADER:-}\" != \"1\" ]; then\n")
+		fmt.Fprintf(&b, "  case \" ${NODE_OPTIONS:-} \" in\n")
+		fmt.Fprintf(&b, "    *\"--import=%s\"*) ;;\n", loaderURL)
+		fmt.Fprintf(&b, "    *) export NODE_OPTIONS=\"${NODE_OPTIONS:+${NODE_OPTIONS} }--import=%s\" ;;\n", loaderURL)
+		b.WriteString("  esac\n")
+		b.WriteString("fi\n")
 	}
 	if hasGo {
 		fmt.Fprintf(&b, "export GOPROXY=off\n")
