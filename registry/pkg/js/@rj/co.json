@@ -1,0 +1,3 @@
+{
+  "@rjsf/core": ["5.24.8","npm:@rjsf/core@5.24.8","sha256-kIObCoyYeiFU7GTNfi2fv46a5cPxeD8sh7r+kL9zyNw=",1741969226,["lodash","lodash-es","markdown-to-jsx","nanoid","prop-types"],{"desc":"A simple React component capable of building HTML forms out of a JSON schema.","license":"Apache-2.0"}]
+}

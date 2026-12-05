@@ -1,0 +1,3 @@
+{
+  "@portabletext/keyboard-shortcuts": ["2.1.2","npm:@portabletext/keyboard-shortcuts@2.1.2","sha256-6NiqDmx3eCYriKNwgRB40Z6yYztmtycMBSFe4dfOzgc=",1765904654,[],{"desc":"Create platform-aware keyboard shortcuts with automatic detection of Apple vs non-Apple platforms","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@sentry/webpack-plugin": ["4.6.1","npm:@sentry/webpack-plugin@4.6.1","sha256-r/CIPch0R8loY3LjYRBglXjnhL2gsKMINPh+gKgr37A=",1763635452,["@sentry/bundler-plugin-core","unplugin","uuid"],{"desc":"Official Sentry Webpack plugin","license":"MIT"}]
+}

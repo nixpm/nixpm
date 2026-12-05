@@ -1,0 +1,3 @@
+{
+  "@databricks/sql": ["1.12.0","npm:@databricks/sql@1.12.0","sha256-L3mZe3x6jdjcHxGsjXVz6gwD82pSf/RjJYfOJTYrcy4=",1758193803,["apache-arrow","commander","node-fetch","node-int64","open","openid-client","proxy-agent","thrift","uuid","winston"],{"desc":"Driver for connection to Databricks SQL via Thrift API.","license":"Apache 2.0"}]
+}

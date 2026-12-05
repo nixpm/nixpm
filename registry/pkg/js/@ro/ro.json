@@ -1,0 +1,3 @@
+{
+  "@rollup/rollup-linux-x64-gnu": ["4.62.5","npm:@rollup/rollup-linux-x64-gnu@4.62.5","sha256-6d2oGgXXO3OaDYqrX/xsHhbKbidyVawoGkm/uE7kHoc=",1787245438,[],{"desc":"Native bindings for Rollup","license":"MIT"}]
+}

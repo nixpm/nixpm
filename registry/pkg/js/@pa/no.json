@@ -1,0 +1,3 @@
+{
+  "@parse/node-apn": ["7.0.1","npm:@parse/node-apn@7.0.1","sha256-D7nuKmlTIfxP8LVCi5cilSyD7+BxFqTZjvCRMpIcz9A=",1764868518,["debug","jsonwebtoken","node-forge","verror"],{"desc":"An interface to the Apple Push Notification service for Node.js","license":"MIT"}]
+}

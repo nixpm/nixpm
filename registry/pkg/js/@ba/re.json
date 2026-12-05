@@ -1,4 +1,6 @@
 {
   "@babel/register": ["8.1.2","npm:@babel/register@8.1.2","sha256-r83cW/mmzWeKGO5aZCUdFn27cmnEpcf3S6NB2XXgFBo=",1794427005,["@cspotcode/source-map-support",["cacache@20","cacache"],"clone-deep","empathic","pirates"],{"desc":"babel require hook","license":"MIT"}],
+  "@babel/regjsgen": ["0.8.0","npm:@babel/regjsgen@0.8.0","sha256-vC/qYnbym9xdH3vF0d6jmocEgswGswcVIhXrW1O3tM0=",1674648269,[],{"desc":"Generate regular expressions from regjsparser’s AST.","license":"MIT"}],
+  "@base-ui-components/react": ["1.0.0-beta.6","npm:@base-ui-components/react@1.0.0-beta.6","sha256-o/rSyjCwcfNMbCsOBWVovqbZQvCTI25UonxVhkSvi1g=",1763416689,["@babel/runtime","@base-ui-components/utils","@floating-ui/react-dom","@floating-ui/utils","reselect","tabbable","use-sync-external-store"],{"desc":"Base UI is a library of headless ('unstyled') React components and low-level hooks. You gain complete control over your app's CSS and accessibility features.","license":"MIT"}],
   "@base-ui/react": ["1.9.0","npm:@base-ui/react@1.9.0","sha256-al3+dzn8p4DozUv4TQOu7Vy8RJL6r5XqQ5TcIGE8TP4=",1791535963,["@babel/runtime","@base-ui/utils","@floating-ui/react-dom","@floating-ui/utils","use-sync-external-store"],{"desc":"Base UI is a library of headless ('unstyled') React components and low-level hooks. You gain complete control over your app's CSS and accessibility features.","license":"MIT"}]
 }

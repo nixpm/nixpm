@@ -1,0 +1,3 @@
+{
+  "@stripe/link-sdk": ["0.14.0","npm:@stripe/link-sdk@0.14.0","sha256-efyKrtb2H0uDbc2kxLt8xUvdFjOKVVWGEoU5yM6+s0w=",1792429881,["zod"],{"desc":"Node.js SDK for building agents that use Link","license":"MIT"}]
+}

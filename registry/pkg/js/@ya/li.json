@@ -1,0 +1,3 @@
+{
+  "@yarnpkg/libzip": ["3.2.2","npm:@yarnpkg/libzip@3.2.2","sha256-AyroiwE1ra77/SEphqoWHVPRI+ckQ3VnZAB+PhZJOyA=",1758220424,["@types/emscripten","@yarnpkg/fslib","tslib"],{"license":"BSD-2-Clause"}]
+}

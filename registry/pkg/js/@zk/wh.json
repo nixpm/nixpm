@@ -1,0 +1,3 @@
+{
+  "@zkochan/which": ["2.0.3","npm:@zkochan/which@2.0.3","sha256-0wVMv2B8EhpragU9VU9UHVoWWtpKmCBORai5NPoyH1Y=",1631663427,["isexe"],{"bin":{"node-which":"bin/node-which"},"desc":"Like which(1) unix command. Find the first instance of an executable in the PATH.","license":"ISC"}]
+}

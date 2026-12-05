@@ -1,4 +1,6 @@
 {
+  "@stdlib/process-cwd": ["0.0.8","npm:@stdlib/process-cwd@0.0.8","sha256-9vKCKW5j5oEQvJI96LMJIzkEDOFGPAlPeBDy2lZzu2o=",1645038106,["@stdlib/cli-ctor","@stdlib/fs-read-file"],{"bin":{"cwd":"bin/cli"},"desc":"Return the current working directory.","license":"Apache-2.0"}],
+  "@stdlib/process-read-stdin": ["0.0.7","npm:@stdlib/process-read-stdin@0.0.7","sha256-dw0C91437VoapsA9KcPhxnByBgRqWCjST15C6Nz83bk=",1645035877,["@stdlib/assert-is-function","@stdlib/assert-is-string","@stdlib/buffer-ctor","@stdlib/buffer-from-string","@stdlib/streams-node-stdin","@stdlib/utils-next-tick"],{"desc":"Read data from stdin.","license":"Apache-2.0"}],
   "@storybook/preset-scss": ["1.0.3","npm:@storybook/preset-scss@1.0.3","sha256-rM09N3CMXppnuw3ZTjkdPKDdUZaB5FSX/Wvj+LS817o=",1602771286,[],{"desc":"SCSS preset for Storybook","license":"MIT"}],
   "@storybook/preview-api": ["7.6.24","npm:@storybook/preview-api@7.6.24","sha256-UxCfL4/an3mYiApgU60sGLInanJMPtO2lfFx/qjrwKY=",1772795446,["@storybook/channels","@storybook/client-logger","@storybook/core-events","@storybook/csf","@storybook/global","@storybook/types","@types/qs","dequal","lodash","memoizerific","qs","synchronous-promise","ts-dedent","util-deprecate"],{"license":"MIT"}]
 }

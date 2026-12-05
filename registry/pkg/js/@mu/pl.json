@@ -1,0 +1,3 @@
+{
+  "@mux/playback-core": ["0.32.2","npm:@mux/playback-core@0.32.2","sha256-K2nst2q+jygJbcEU8qMEQ9E8w4GZZqGLGGTLXfjU/Zs=",1766096132,["hls.js","mux-embed"],{"desc":"Core library for media playback in the browser shared by mux elements","license":"MIT"}]
+}

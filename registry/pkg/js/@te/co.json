@@ -1,0 +1,4 @@
+{
+  "@temporalio/common": ["1.13.0","npm:@temporalio/common@1.13.0","sha256-/SF1QU0IJy5US5fhMJ122VW1hNI1HP2j1OGc6movn/g=",1756329240,["@temporalio/proto","long","ms","nexus-rpc","proto3-json-serializer"],{"desc":"Common library for code that's used across the Client, Worker, and/or Workflow","license":"MIT"}],
+  "@temporalio/core-bridge": ["1.13.0","npm:@temporalio/core-bridge@1.13.0","sha256-ezwEZq1mHrbL3Ju6pa0V7MOHnNjZwHdZ0Hy4dgXIq3w=",1756329279,["@grpc/grpc-js","@temporalio/common","arg","cargo-cp-artifact","which"],{"desc":"Temporal.io SDK Core<>Node bridge","license":"MIT"}]
+}

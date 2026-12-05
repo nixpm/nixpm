@@ -1,3 +1,4 @@
 {
-  "@angular/forms": ["22.3.0","npm:@angular/forms@22.3.0","sha256-qex9c+CZBz7sB98oDhSV4Rdi4vyjElVIFYCDZax+VUU=",1795030211,["@standard-schema/spec","tslib","zod"],{"desc":"Angular - directives and services for creating forms","license":"MIT"}]
+  "@angular/forms": ["22.3.0","npm:@angular/forms@22.3.0","sha256-qex9c+CZBz7sB98oDhSV4Rdi4vyjElVIFYCDZax+VUU=",1795030211,["@standard-schema/spec","tslib","zod"],{"desc":"Angular - directives and services for creating forms","license":"MIT"}],
+  "@anthropic-ai/foundry-sdk": ["0.2.3","npm:@anthropic-ai/foundry-sdk@0.2.3","sha256-8cP8Y0BgrI5u3c44+7F37BQaNMGnN9y+j2KlTjdm79c=",1770314042,["@anthropic-ai/sdk"],{"desc":"The official TypeScript library for the Anthropic Foundry API","license":"MIT"}]
 }

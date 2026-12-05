@@ -1,0 +1,3 @@
+{
+  "@expo/sudo-prompt": ["9.3.2","npm:@expo/sudo-prompt@9.3.2","sha256-J07rTZVolUry0q+wZv4XLWAG38c+M/hIWaNtl8ex8OM=",1737625512,[],{"desc":"Run a command using sudo, prompting the user with an OS dialog if necessary","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@yarnpkg/shell": ["4.1.3","npm:@yarnpkg/shell@4.1.3","sha256-CknGVFEi6BAZJRi5qo2IJTBwd887GVCNvMyebSSqvWk=",1748982797,["@yarnpkg/fslib","@yarnpkg/parsers","chalk","clipanion","cross-spawn","fast-glob","micromatch","tslib"],{"bin":{"shell":"lib/cli.js"},"license":"BSD-2-Clause"}]
+}

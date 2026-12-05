@@ -1,4 +1,5 @@
 {
+  "@emmetio/codemirror6-plugin": ["0.2.0","npm:@emmetio/codemirror6-plugin@0.2.0","sha256-ry1vadox33mEbw+okPE2OCUwbzDpIIh7jRsKE/O+8qk=",1659882551,["@emmetio/math-expression","emmet"]],
   "@emnapi/core": ["1.11.3","npm:@emnapi/core@1.11.3","sha256-Nkv4bR32puk/dLFP3QPIOQnGk1ARQ6eqCLWn52op6z8=",1784962826,["@emnapi/wasi-threads","tslib"],{"desc":"emnapi core","license":"MIT"}],
   "@emotion/core": ["10.3.1","npm:@emotion/core@10.3.1","sha256-WuwxhThYeLXT+vL6/iHHHY4qvc064aFE3bYlAKFZNKE=",1638952453,[["@babel/runtime@7","@babel/runtime"],["@emotion/cache@10","@emotion/cache"],"@emotion/css",["@emotion/serialize@0.11","@emotion/serialize"],["@emotion/sheet@0.9","@emotion/sheet"],["@emotion/utils@0.11","@emotion/utils"]],{"license":"MIT"}]
 }

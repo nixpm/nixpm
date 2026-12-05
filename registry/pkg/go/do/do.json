@@ -1,3 +1,4 @@
 {
+  "github.com/docker/docker-credential-helpers": ["v0.9.3","gomod:github.com/docker/docker-credential-helpers@v0.9.3","sha256-99JcEMWuWPBuyl7J9QYCriIJE/OS80TEIqPFljgpsZM=",1741953156,["github.com/danieljoos/wincred"]],
   "github.com/docopt/docopt-go": ["v0.0.0-20180111231733-ee0de3bc6815","gomod:github.com/docopt/docopt-go@v0.0.0-20180111231733-ee0de3bc6815","sha256-qWSEeFg9xPMvbMhdrQFfLaraMGJ1E52oy+kgKcXZfK8=",1515712653]
 }

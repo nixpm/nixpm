@@ -1,0 +1,3 @@
+{
+  "@remote-dom/polyfill": ["1.5.1","npm:@remote-dom/polyfill@1.5.1","sha256-V1CkDg9KxkYU8HO07CxCdoYQb4RmOWJvp6IozAu0zYE=",1760106803,[],{"desc":"A polyfill for the browser APIs used by Remote DOM","license":"MIT"}]
+}

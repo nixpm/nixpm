@@ -1,0 +1,4 @@
+{
+  "@msgpack/msgpack": ["3.1.2","npm:@msgpack/msgpack@3.1.2","sha256-y3VjHzttJ0GqWGQahcoav5X0T5s+0jrZmEmlaydxXKo=",1748135368,[],{"desc":"MessagePack for ECMA-262/JavaScript/TypeScript","license":"ISC"}],
+  "@msgpackr-extract/msgpackr-extract-linux-x64": ["3.0.3","npm:@msgpackr-extract/msgpackr-extract-linux-x64@3.0.3","sha256-ha+FxCV5yqao43oN2CFA8WSmzZPFqA1MpcvDI3i0TVo=",1717908837,[],{"desc":"Platform specific binary for msgpackr-extract on linux OS with x64 architecture","license":"MIT"}]
+}

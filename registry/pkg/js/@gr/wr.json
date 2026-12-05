@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/wrap": ["11.1.14","npm:@graphql-tools/wrap@11.1.14","sha256-K9/ExsVqt56lZjaeSeODDogxEj2N9tYJOwhEtwyKEOc=",1776249889,["@graphql-tools/delegate","@graphql-tools/schema","@graphql-tools/utils","@whatwg-node/promise-helpers","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

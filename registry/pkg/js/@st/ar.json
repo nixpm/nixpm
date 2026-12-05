@@ -1,0 +1,7 @@
+{
+  "@stdlib/array-float32": ["0.0.6","npm:@stdlib/array-float32@0.0.6","sha256-pMIGLzoaWUT9Henxl2coIIb2fJAcY81w08x4EYwp1bk=",1645043103,["@stdlib/assert-has-float32array-support"],{"desc":"Float32Array.","license":"Apache-2.0"}],
+  "@stdlib/array-float64": ["0.0.6","npm:@stdlib/array-float64@0.0.6","sha256-NF+zRtO8ltSSHbtJSbAQQF9pvJWzBwx3GIOvxibOVrc=",1645028061,["@stdlib/assert-has-float64array-support"],{"desc":"Float64Array.","license":"Apache-2.0"}],
+  "@stdlib/array-uint16": ["0.0.6","npm:@stdlib/array-uint16@0.0.6","sha256-I+FUHFPMYYy9yYwdQhoIt5Ybshl6xUausmcipz4IRu8=",1645045026,["@stdlib/assert-has-uint16array-support"],{"desc":"Uint16Array.","license":"Apache-2.0"}],
+  "@stdlib/array-uint32": ["0.0.6","npm:@stdlib/array-uint32@0.0.6","sha256-1AMFLwJqAo3LSgBsOPQXUDKDYZvlw5Ct7YagciyMwxs=",1645039602,["@stdlib/assert-has-uint32array-support"],{"desc":"Uint32Array.","license":"Apache-2.0"}],
+  "@stdlib/array-uint8": ["0.0.7","npm:@stdlib/array-uint8@0.0.7","sha256-pd/HBZHrPdtjDLqNkOIqyi/KQwIdiU/KNx60fAzDuBo=",1645002946,["@stdlib/assert-has-uint8array-support"],{"desc":"Uint8Array.","license":"Apache-2.0"}]
+}

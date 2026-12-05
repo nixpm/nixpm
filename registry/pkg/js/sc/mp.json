@@ -1,0 +1,3 @@
+{
+  "scmp": ["2.1.0","npm:scmp@2.1.0","sha256-aqqxAImMfPZ+/13LeXm20J6ersju04W6reV8gef/JoY=",1577387314,[],{"desc":"safe, constant-time comparison of Buffers","license":"BSD-3-Clause"}]
+}

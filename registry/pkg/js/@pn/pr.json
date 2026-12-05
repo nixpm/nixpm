@@ -1,0 +1,3 @@
+{
+  "@pnpm/prune-lockfile": ["4.0.16","npm:@pnpm/prune-lockfile@4.0.16","sha256-H/rxAdlMMJFVfAeHkNOO0B+xGFkiFXWaMlXHg0KCQ3Y=",1664758711,["@pnpm/constants","@pnpm/lockfile-types","@pnpm/types","dependency-path","ramda"],{"desc":"Prune a pnpm-lock.yaml","license":"MIT"}]
+}

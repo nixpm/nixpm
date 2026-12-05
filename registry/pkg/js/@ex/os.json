@@ -1,0 +1,3 @@
+{
+  "@expo/osascript": ["2.7.1","npm:@expo/osascript@2.7.1","sha256-+qAMw0TBS+OopB3/bKFiDrMUcy5KbDUsNLRgH0vvZXk=",1784109598,["@expo/spawn-async"],{"desc":"Tools for running an osascripts in Node","license":"MIT"}]
+}

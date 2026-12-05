@@ -1,0 +1,3 @@
+{
+  "@quilted/events": ["2.1.3","npm:@quilted/events@2.1.3","sha256-OmctIc9ei/Jg+kW0FgOXWJ+8gOaFF/4WnOYxJXV6w5w=",1739934926,["@preact/signals-core"],{"desc":"Tiny helpers for working with events in any JavaScript environment","license":"MIT"}]
+}

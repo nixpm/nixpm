@@ -1,3 +1,6 @@
 {
-  "ts-pnp": ["1.2.0","npm:ts-pnp@1.2.0","sha256-lQXPlbkLyJzJVBWU2WbBM6s+kb1Hs7RR0IBEKBvTv4M=",1585244762,[],{"desc":"plug'n'play resolver for TypeScript","license":"MIT"}]
+  "ts-pnp": ["1.2.0","npm:ts-pnp@1.2.0","sha256-lQXPlbkLyJzJVBWU2WbBM6s+kb1Hs7RR0IBEKBvTv4M=",1585244762,[],{"desc":"plug'n'play resolver for TypeScript","license":"MIT"}],
+  "ts-poet": ["6.12.0","npm:ts-poet@6.12.0","sha256-e9bGzquLmvjd/AirIvL7FZkuZiKek9uKw2Gn1ywa+pI=",1748565555,["dprint-node"],{"desc":"code generation DSL for TypeScript","license":"Apache-2.0"}],
+  "ts-proto": ["2.8.3","npm:ts-proto@2.8.3","sha256-qzdueivxzCqIS77Q+dUIobklbQ2jK5K6VKxc0qPX3MM=",1761768003,["@bufbuild/protobuf","case-anything","ts-poet","ts-proto-descriptors"],{"bin":{"protoc-gen-ts_proto":"protoc-gen-ts_proto"},"license":"ISC"}],
+  "ts-proto-descriptors": ["2.0.0","npm:ts-proto-descriptors@2.0.0","sha256-b3LW+/f16byaIYv7haEuPVJiKN26RWGzS6QNfhtTEhs=",1725414111,["@bufbuild/protobuf"],{"license":"ISC"}]
 }

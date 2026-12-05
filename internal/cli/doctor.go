@@ -176,7 +176,11 @@ func cmdDoctor(args []string) error {
 		fmt.Printf("  [INFO] Public binary cache disabled (use_public_cache=false or NIXPM_NO_PUBLIC_CACHE=1)\n")
 	} else {
 		fmt.Printf("  [OK]   Binary cache substituters configured: %s\n", strings.Join(effSubs, ", "))
-		if cfg, cfgErr := cacheRunner.NixShowConfig(); cfgErr == nil {
+		if allDaemonSubs, ok := readNixSubstitutersFast(); ok {
+			if m.Cache.UsePublicCacheEnabled() && nix.DefaultPublicCacheURL != "" && !strings.Contains(allDaemonSubs, nix.DefaultPublicCacheURL) {
+				fmt.Printf("  [INFO] %s is not yet in system nix.conf (run 'nixpm cache setup' for multi-user nix-daemon trust)\n", nix.DefaultPublicCacheURL)
+			}
+		} else if cfg, cfgErr := cacheRunner.NixShowConfig(); cfgErr == nil {
 			allDaemonSubs := cfg["substituters"] + " " + cfg["extra-substituters"]
 			if m.Cache.UsePublicCacheEnabled() && nix.DefaultPublicCacheURL != "" && !strings.Contains(allDaemonSubs, nix.DefaultPublicCacheURL) {
 				fmt.Printf("  [INFO] %s is not yet in system nix.conf (run 'nixpm cache setup' for multi-user nix-daemon trust)\n", nix.DefaultPublicCacheURL)
@@ -189,6 +193,42 @@ func cmdDoctor(args []string) error {
 	}
 	fmt.Println("\nStatus: HEALTHY")
 	return nil
+}
+
+// readNixSubstitutersFast reads substituters/extra-substituters directly from
+// /etc/nix/nix.conf and user nix.conf without spawning `nix show-config` (~850 ENOENTs!).
+func readNixSubstitutersFast() (string, bool) {
+	var paths []string
+	paths = append(paths, "/etc/nix/nix.conf")
+	if xdg := os.Getenv("XDG_CONFIG_HOME"); xdg != "" {
+		paths = append(paths, filepath.Join(xdg, "nix", "nix.conf"))
+	} else if home := os.Getenv("HOME"); home != "" {
+		paths = append(paths, filepath.Join(home, ".config", "nix", "nix.conf"))
+	}
+	foundAny := false
+	var subs strings.Builder
+	for _, p := range paths {
+		data, err := os.ReadFile(p)
+		if err != nil {
+			continue
+		}
+		foundAny = true
+		for _, line := range strings.Split(string(data), "\n") {
+			if idx := strings.IndexByte(line, '#'); idx >= 0 {
+				line = line[:idx]
+			}
+			line = strings.TrimSpace(line)
+			if eq := strings.IndexByte(line, '='); eq > 0 {
+				key := strings.TrimSpace(line[:eq])
+				val := strings.TrimSpace(line[eq+1:])
+				if key == "substituters" || key == "extra-substituters" {
+					subs.WriteByte(' ')
+					subs.WriteString(val)
+				}
+			}
+		}
+	}
+	return subs.String(), foundAny
 }
 
 func dirRegularFileBytes(root string) int64 {

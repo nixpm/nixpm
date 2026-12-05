@@ -1,0 +1,3 @@
+{
+  "@turbopuffer/turbopuffer": ["2.8.0","npm:@turbopuffer/turbopuffer@2.8.0","sha256-zbr9JnaviZ3knzo7zmkJkPoHcXv8zseDmlsVszyt7gY=",1785857606,["pako","undici"],{"desc":"The official TypeScript library for the Turbopuffer API","license":"MIT"}]
+}

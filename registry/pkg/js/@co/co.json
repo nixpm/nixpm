@@ -1,9 +1,12 @@
 {
+  "@codemirror/commands": ["6.11.1","npm:@codemirror/commands@6.11.1","sha256-IQG4i2dH3a1L5Qhyc8vfYnvG2BLqI6edzKNgwsCBYSw=",1789491276,["@codemirror/language","@codemirror/state","@codemirror/view","@lezer/common"],{"desc":"Collection of editing commands for the CodeMirror code editor","license":"MIT"}],
   "@colordx/core": ["7.5.0","npm:@colordx/core@7.5.0","sha256-7AZmjYofIlu41jOq/br51Tlx8SsUGFGTuP/c+OX7PaA=",1795457676,[],{"desc":"A high-performance color library with extended support for modern color spaces including OKLCH, OKLAB, Display-P3, and more","license":"MIT"}],
   "@colors/colors": ["1.6.1","npm:@colors/colors@1.6.1","sha256-71sLZvNZ55Km9vzLOj9LYA6atdhrDEzLVitifu3q26s=",1788753087,[],{"desc":"get colors in your node.js console","license":"MIT"}],
   "@colors/colors@1": ["1.6.0","npm:@colors/colors@1.6.0","sha256-7TwjA6ms45c3Wffb/+b+hQr0u4xt+OR4MusrW7tTV40=",1688966175,[],{"desc":"get colors in your node.js console","license":"MIT","pkg":"@colors/colors"}],
   "@commitlint/config-angular": ["21.2.4","npm:@commitlint/config-angular@21.2.4","sha256-P1jlbhk5TGJ02JYDd1Rt5KjLkWIxa1ulW5/Ybrtp1i4=",1792327900,["@commitlint/config-angular-type-enum"],{"desc":"Shareable commitlint config enforcing the angular commit convention","license":"MIT"}],
   "@commitlint/config-angular-type-enum": ["21.0.1","npm:@commitlint/config-angular-type-enum@21.0.1","sha256-eHo7BSP5ZLX+IlSfu1GnRF+IJXV/lgktLU0yBJd22o0=",1778595997,[],{"desc":"Shareable commitlint config enforcing the angular commit convention types","license":"MIT"}],
   "@commitlint/config-conventional": ["21.2.4","npm:@commitlint/config-conventional@21.2.4","sha256-yu7oJ5nvu6CNB55CFO/PNo0iIhpnYn9mPh1ScH98KAA=",1792327902,["@commitlint/types","conventional-changelog-conventionalcommits"],{"desc":"Shareable commitlint config enforcing conventional commits","license":"MIT"}],
-  "@commitlint/config-validator": ["21.2.3","npm:@commitlint/config-validator@21.2.3","sha256-tapbDhktKxN3I4aG3QbI8iZHavHDQS/wKWhcYBa6J4g=",1789836669,["@commitlint/types",["ajv@8","ajv"]],{"desc":"config validator for commitlint.config.js","license":"MIT"}]
+  "@commitlint/config-validator": ["21.2.3","npm:@commitlint/config-validator@21.2.3","sha256-tapbDhktKxN3I4aG3QbI8iZHavHDQS/wKWhcYBa6J4g=",1789836669,["@commitlint/types",["ajv@8","ajv"]],{"desc":"config validator for commitlint.config.js","license":"MIT"}],
+  "@connectrpc/connect": ["2.1.1","npm:@connectrpc/connect@2.1.1","sha256-LooVBqwgLgjMq9WxACJZgl07IW3o3OIhaBxNOlLIztE=",1763398246,[],{"desc":"Type-safe APIs with Protobuf and TypeScript.","license":"Apache-2.0"}],
+  "@connectrpc/connect-node": ["2.1.1","npm:@connectrpc/connect-node@2.1.1","sha256-kQXeyNWPrc0O/PI9supcEDMAEa654ON8H3EU5tAv1Kg=",1763398251,[],{"license":"Apache-2.0"}]
 }

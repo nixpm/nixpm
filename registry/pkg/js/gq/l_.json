@@ -1,0 +1,3 @@
+{
+  "gql-pathify": ["1.0.8","npm:gql-pathify@1.0.8","sha256-rFeCl/xIs8hauc78SYaLehm01D8TOBa3inJjt2mtVTU=",1666296642,[],{"desc":"Parses GraphQL code to a flat list with paths to nodes being used.","license":"MIT"}]
+}

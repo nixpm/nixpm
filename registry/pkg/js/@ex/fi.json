@@ -1,0 +1,3 @@
+{
+  "@expo/fingerprint": ["0.20.13","npm:@expo/fingerprint@0.20.13","sha256-YcaCUonlzCnQhL0yPKkl4kwJ7Fqamtp+vS4Ji81QmmA=",1789126329,["@expo/env","@expo/spawn-async","arg","chalk","debug","getenv","glob","ignore","minimatch","resolve-from","semver"],{"bin":{"fingerprint":"bin/cli.js"},"desc":"A library to generate a fingerprint from a React Native project","license":"MIT"}]
+}

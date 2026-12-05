@@ -712,13 +712,14 @@ let
   };
 
   toolchainPackages = {
-    nodejs = pkgs.nodejs;
+    nodejs = ecosystems.js.nodejsPackage;
     typescript = pkgs.typescript;
+    esbuild = ecosystems.js.esbuildPackage;
     go = pkgs.go;
     go-stdlib-cache = ecosystems.go.stdlibCache;
     go-compile = ecosystems.go.goCompileHelper;
-    rustc = pkgs.rustc;
-    cc = pkgs.stdenv.cc;
+    rustc = ecosystems.rust.rustc;
+    cc = ecosystems.rust.moldLinker;
   };
 in
 {

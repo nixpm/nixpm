@@ -1,0 +1,4 @@
+{
+  "@types/apollo-upload-client": ["17.0.1","npm:@types/apollo-upload-client@17.0.1","sha256-Ud1WZaCbKpe4QrgWPiiBkygk2zuz98UIRZkDchWJK04=",1656374507,["@apollo/client","@types/extract-files","graphql"],{"desc":"TypeScript definitions for apollo-upload-client","license":"MIT"}],
+  "@types/appdmg": ["0.5.5","npm:@types/appdmg@0.5.5","sha256-aP8aBqJ5kiy+lK1Pe0A8/5SGRvczKDxcPmlsrtaxwxE=",1699312653,["@types/node"],{"desc":"TypeScript definitions for appdmg","license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
   "ts-easing": ["0.2.0","npm:ts-easing@0.2.0","sha256-FK9pRIQrza7l1fXGe+Ztj1k1zLWe+lH+bogNUCYfugI=",1542131377,[],{"desc":"Collection of easing functions in TypeScript","license":"Unlicense"}],
+  "ts-error": ["1.0.6","npm:ts-error@1.0.6","sha256-NHP9fQw7n4FG3JtzXrD8n/dabqel0t0x1DyNjrYPx4o=",1589492934,[],{"desc":"An extendable Error class that actually works, with TypeScript definition files, supporting old and new style classes and compatibility even with the oldest browsers","license":"MIT"}],
   "ts-essentials": ["7.0.3","npm:ts-essentials@7.0.3","sha256-2hS8HNITRNQK87m4jb7ecbicOpzjh4jWgEdPa3+D/p0=",1627751295,[],{"desc":"All essential TypeScript types in one place","license":"MIT"}]
 }

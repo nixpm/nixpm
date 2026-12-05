@@ -1,0 +1,3 @@
+{
+  "puppeteer-core": ["24.36.1","npm:puppeteer-core@24.36.1","sha256-CgYV0olBV+5SZCe4D0du0WU80b1R+FVkiVMqlcJ4gCE=",1769546481,["@puppeteer/browsers","chromium-bidi","debug","devtools-protocol","typed-query-selector","webdriver-bidi-protocol","ws"],{"desc":"A high-level API to control headless Chrome over the DevTools Protocol","license":"Apache-2.0"}]
+}

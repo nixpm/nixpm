@@ -1,3 +1,4 @@
 {
-  "d3-geo": ["3.1.2","npm:d3-geo@3.1.2","sha256-fhAm6Uw23V0wgVqfTEKKGkk+eAFaXTMF1p+XQ0l8V0E=",1793686172,["d3-array"],{"desc":"Shapes and calculators for spherical coordinates.","license":"ISC"}]
+  "d3-geo": ["3.1.2","npm:d3-geo@3.1.2","sha256-fhAm6Uw23V0wgVqfTEKKGkk+eAFaXTMF1p+XQ0l8V0E=",1793686172,["d3-array"],{"desc":"Shapes and calculators for spherical coordinates.","license":"ISC"}],
+  "d3-geo-projection": ["0.2.16","npm:d3-geo-projection@0.2.16","sha256-JbIYTLPdWxTa8hotM5PgVYQtzqekpgCtlhsGSlghMkQ=",1452099838,["brfs"],{"desc":"Extended geographic projections for D3.js."}]
 }

@@ -1,3 +1,4 @@
 {
+  "drizzle-kit": ["1.0.0-rc.5-5935859","npm:drizzle-kit@1.0.0-rc.5-5935859","sha256-fQpCMLDo7M+DLedwj65AQXVEhKo8Bdub759CcNn1bss=",1788949726,["@drizzle-team/brocli","@js-temporal/polyfill","esbuild","get-tsconfig","jiti"],{"bin":{"drizzle-kit":"bin.cjs"},"license":"MIT"}],
   "drizzle-orm": ["0.45.4","npm:drizzle-orm@0.45.4","sha256-WfI7Z5eqQZjVlMc8xIMwiB0U3L2R4pKmWNbgu7DDVcs=",1791456641,[],{"desc":"Drizzle ORM package for SQL databases","license":"Apache-2.0"}]
 }

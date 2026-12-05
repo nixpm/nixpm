@@ -1,0 +1,4 @@
+{
+  "onnxruntime-common": ["1.30.0","npm:onnxruntime-common@1.30.0","sha256-A7oHCi8whReLrc30wFnkGpEUrjAxbZ63rw3WcQCIxnQ=",1789416241,[],{"desc":"ONNXRuntime JavaScript API library","license":"MIT"}],
+  "onnxruntime-web": ["1.30.0","npm:onnxruntime-web@1.30.0","sha256-sMZr38dy9GmyLxYzfKaM+0PFd1R0+Wbrhk0rAcHpQw0=",1789417213,["flatbuffers","guid-typescript","long","onnxruntime-common","platform","protobufjs"],{"desc":"A Javascript library for running ONNX models on browsers","license":"MIT"}]
+}

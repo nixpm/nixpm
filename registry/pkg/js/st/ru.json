@@ -1,3 +1,4 @@
 {
+  "structured-headers": ["0.4.1","npm:structured-headers@0.4.1","sha256-+3lZ2wIABzWtDz9ZFg7SuIu8lU3y7jSbNXMrAky4KIs=",1623310736,[],{"desc":"Implementation of RFC8941, structured headers for HTTP.","license":"MIT"}],
   "structured-source": ["4.0.0","npm:structured-source@4.0.0","sha256-fFjRKL0O4vVEX9wssycKb0n9q16MlrhJ6nxNMrsNG2M=",1673173961,["boundary"],{"desc":"Provides StructuredSource and functionality for converting range and loc vice versa.","license":"BSD-2-Clause"}]
 }

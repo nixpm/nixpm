@@ -1,0 +1,3 @@
+{
+  "imul": ["1.0.1","npm:imul@1.0.1","sha256-cyxsQr8z9RpJBi8FQm8TmgjucMGIiubgTxPUE5uOrtk=",1475222072,[],{"desc":"ES2015 Math.imul() ponyfill","license":"MIT"}]
+}

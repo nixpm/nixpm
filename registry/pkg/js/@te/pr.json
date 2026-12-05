@@ -1,0 +1,3 @@
+{
+  "@temporalio/proto": ["1.13.0","npm:@temporalio/proto@1.13.0","sha256-HjLmVEb8Y12ux4BbzCa0fd7JbOD2hgb+XAQ+K9MSERY=",1756329237,["long","protobufjs"],{"desc":"Temporal.io SDK compiled protobuf definitions","license":"MIT"}]
+}

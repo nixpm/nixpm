@@ -1,0 +1,3 @@
+{
+  "@expo/package-manager": ["1.13.1","npm:@expo/package-manager@1.13.1","sha256-xm03uSV8zzPdkv044Su7xyEennc7scBCpqZPRLp2Dsg=",1784109601,["@expo/json-file","@expo/spawn-async","chalk","npm-package-arg","ora","resolve-workspace-root"],{"desc":"A library for installing and finding packages in a project","license":"MIT"}]
+}

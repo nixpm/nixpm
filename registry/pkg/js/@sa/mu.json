@@ -1,0 +1,4 @@
+{
+  "@sanity/mutate": ["0.16.1","npm:@sanity/mutate@0.16.1","sha256-StEDzQMb/mZF/65sCP1YDAAmbyQfLgwYI6fMUIvegdo=",1769179776,["@sanity/client","@sanity/diff-match-patch","@sanity/uuid","hotscript","lodash","mendoza","nanoid","rxjs"],{"desc":"Experimental toolkit for working with Sanity mutations in JavaScript & TypeScript","license":"MIT"}],
+  "@sanity/mutator": ["5.21.0","npm:@sanity/mutator@5.21.0","sha256-3hy7DCBNQrlWo1jljiWzkZbwUn/hSHlzFjD0iEN/4Gs=",1776264181,["@sanity/diff-match-patch","@sanity/types","@sanity/uuid","debug","lodash-es"],{"desc":"A set of models to make it easier to utilize the powerful real time collaborative features of Sanity","license":"MIT"}]
+}

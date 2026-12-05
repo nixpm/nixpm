@@ -1,0 +1,3 @@
+{
+  "@neondatabase/serverless": ["0.10.4","npm:@neondatabase/serverless@0.10.4","sha256-fG+ROt3GG8P/aFkhVJyoe/xJ5LJSbzmbhcrj5vh/eTU=",1732539414,["@types/pg"],{"desc":"node-postgres for serverless environments from neon.tech","license":"MIT"}]
+}

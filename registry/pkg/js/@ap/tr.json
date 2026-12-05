@@ -1,0 +1,3 @@
+{
+  "@apm-js-collab/tracing-hooks": ["0.3.1","npm:@apm-js-collab/tracing-hooks@0.3.1","sha256-sxpsYnDY9VlZ+mCo6YOdO2CxtxkYvOqccaJJeVFYE8E=",1758889353,["@apm-js-collab/code-transformer","debug","module-details-from-path"],{"desc":"CJS and ESM hooks for orchestrion","license":"Apache-2.0"}]
+}

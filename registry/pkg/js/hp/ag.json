@@ -1,0 +1,3 @@
+{
+  "hpagent": ["1.2.0","npm:hpagent@1.2.0","sha256-B0Sov+wlOtQvN/ygcnns6a6buyObXwo9mNRqA82oG+M=",1667052664,[],{"desc":"A ready to use http and https agent for working with proxies that keeps connections alive!","license":"MIT"}]
+}

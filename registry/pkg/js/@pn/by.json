@@ -1,0 +1,3 @@
+{
+  "@pnpm/byline": ["1.0.0","npm:@pnpm/byline@1.0.0","sha256-QgKbE+7oNpOC6vJF1zUDK46N34Rdg7lMgyMg4hYiEVE=",1635722700,[],{"desc":"simple line-by-line stream reader","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@tsrs/linux-x64-gnu": ["0.23.0-ts7.1.0-beta","npm:@tsrs/linux-x64-gnu@0.23.0-ts7.1.0-beta","sha256-mdWJxdl53ymU6GdqN6VrYa2hQId38ufR0QPaAJTuEhM=",1794024368,[],{"desc":"The linux-x64-gnu binary for tsrs","license":"Apache-2.0"}]
+}

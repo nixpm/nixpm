@@ -1,0 +1,3 @@
+{
+  "rename-overwrite": ["5.0.4","npm:rename-overwrite@5.0.4","sha256-jg8Leq1QXJwCr9rlDcFTBU1fkfwZHaW5172QK++h/BY=",1720308774,["@zkochan/rimraf","fs-extra"],{"desc":"Like `fs.rename` but overwrites existing file or directory","license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
+  "iterall": ["1.3.0","npm:iterall@1.3.0","sha256-g+GvQLJg1bpm/k+LMdHCzto+CGY8n290CbkK9jhwnfs=",1578018635,[],{"desc":"Minimal zero-dependency utilities for using JavaScript Iterables in all environments.","license":"MIT"}],
   "iterare": ["1.2.1","npm:iterare@1.2.1","sha256-QfknJKzm+ImcXT+XmVdjk2mFYazfYyx+oYN1/26hQdA=",1591462213,[],{"desc":"Array methods for ES6 Iterators","license":"ISC"}],
   "iterator.prototype": ["1.1.5","npm:iterator.prototype@1.1.5","sha256-i+Ix4auSp4mylDUSll6ZChbkYTw4t0+3LkV4v5urTfo=",1735800315,["define-data-property","es-object-atoms","get-intrinsic","get-proto","has-symbols","set-function-name"],{"desc":"`Iterator.prototype`, or a shared object to use.","license":"MIT"}]
 }

@@ -1,0 +1,6 @@
+{
+  "rquickjs": ["0.11.0","crate:rquickjs@0.11.0","sha256-mwO9xrjxx6Xq8DpeV/lU+Pl7R21dWX6riPLzKffAmCg=",1766582349,["rquickjs-core"],{"build":false,"desc":"High level bindings to the QuickJS JavaScript engine","features":["default","std"],"license":"MIT"}],
+  "rquickjs-core": ["0.11.0","crate:rquickjs-core@0.11.0","sha256-yuLYRsp9WTf4/5ch8o5ruIhJvFEb0NnJYXXYIxyBn0o=",1766582325,["hashbrown@0.16","rquickjs-sys"],{"build":false,"desc":"High level bindings to the QuickJS JavaScript engine","features":["default","std"],"license":"MIT"}],
+  "rquickjs-macro": ["0.11.0","crate:rquickjs-macro@0.11.0","sha256-TyoK2IAAn5cqcbvCB/oxVcp52u4bqdrResHrpDpayrg=",1766582339,["convert_case","fnv","ident_case","indexmap","proc-macro-crate","proc-macro2","quote","rquickjs-core","syn@2"],{"build":false,"desc":"Procedural macros for rquickjs","license":"MIT","type":"proc-macro"}],
+  "rquickjs-sys": ["0.11.0","crate:rquickjs-sys@0.11.0","sha256-QdRsxfl1pociYyV+5vgccGDCrGV6nmbpMsjv7Xx+cQA=",1766582305,[],{"buildDeps":["cc"],"desc":"QuickJS bindings for rquickjs","license":"MIT"}]
+}

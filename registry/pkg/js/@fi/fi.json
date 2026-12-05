@@ -1,0 +1,5 @@
+{
+  "@firebase/firestore": ["4.8.0","npm:@firebase/firestore@4.8.0","sha256-PsoS6wIq/r+eMxsH0DryYott5pZpPC0wql9L0lmub1c=",1751302123,["@firebase/component","@firebase/logger","@firebase/util","@firebase/webchannel-wrapper","@grpc/grpc-js","@grpc/proto-loader","tslib"],{"desc":"The Cloud Firestore component of the Firebase JS SDK.","license":"Apache-2.0"}],
+  "@firebase/firestore-compat": ["0.4.6","npm:@firebase/firestore-compat@0.4.6","sha256-Rn2Wav1IeuRgP8WyyhhFU92uyaTEsb/RPGyze0U4aTQ=",1772207924,["@firebase/component","@firebase/firestore","@firebase/firestore-types","@firebase/util","tslib"],{"desc":"The Cloud Firestore component of the Firebase JS SDK.","license":"Apache-2.0"}],
+  "@firebase/firestore-types": ["3.0.3","npm:@firebase/firestore-types@3.0.3","sha256-cND9j0vGncy6q3JyOmZgBQMeKVRVHHuwA1KdZWjzjQ4=",1731597950,[],{"desc":"@firebase/firestore Types","license":"Apache-2.0"}]
+}

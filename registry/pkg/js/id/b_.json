@@ -1,5 +1,6 @@
 {
   "idb": ["8.0.4","npm:idb@8.0.4","sha256-QQY9ao28xmfgH7SYS1wMMAms9UpKXjAERDnoHhWBcrU=",1791274840,[],{"desc":"A small wrapper that makes IndexedDB usable","license":"ISC"}],
+  "idb-keyval": ["6.2.5","npm:idb-keyval@6.2.5","sha256-KPuLlDp78QVMeUbwJGDE1q5a9z9E7thbVQYpXQmj+6M=",1780396661,[],{"desc":"A super-simple-small keyval store built on top of IndexedDB","license":"Apache-2.0"}],
   "idb-wrapper": ["1.7.2","npm:idb-wrapper@1.7.2","sha256-WySyGpQgejk2k0ZpPuxlPss8tCLoUZhY9OeFXRb5bOw=",1511869059,[],{"desc":"A cross-browser wrapper for IndexedDB","license":"MIT"}],
   "idb@7": ["7.1.1","npm:idb@7.1.1","sha256-sHIZ/5jNa2eGvbxmxYxxLoEUP96WofdDR9BwAShtJmI=",1667557735,[],{"desc":"A small wrapper that makes IndexedDB usable","license":"ISC","pkg":"idb"}]
 }

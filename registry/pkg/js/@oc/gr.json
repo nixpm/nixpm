@@ -1,3 +1,4 @@
 {
-  "@octokit/graphql": ["9.0.6","npm:@octokit/graphql@9.0.6","sha256-UPDBV0O4izL7amxyNRWyGJxntgIar0fYgPDcdRe75lg=",1795725313,["@octokit/request","@octokit/types","universal-user-agent"],{"desc":"GitHub GraphQL API client for browsers and Node","license":"MIT"}]
+  "@octokit/graphql": ["9.0.6","npm:@octokit/graphql@9.0.6","sha256-UPDBV0O4izL7amxyNRWyGJxntgIar0fYgPDcdRe75lg=",1795725313,["@octokit/request","@octokit/types","universal-user-agent"],{"desc":"GitHub GraphQL API client for browsers and Node","license":"MIT"}],
+  "@octokit/graphql-schema": ["15.26.1","npm:@octokit/graphql-schema@15.26.1","sha256-CS+gnuxgNfotYOl0UIFB7UtsVsV+zYtTwKEkQwo+U94=",1763995345,["graphql","graphql-tag"],{"desc":"GitHub's GraphQL Schema with validation. Automatically updated.","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@envelop/types": ["5.2.1","npm:@envelop/types@5.2.1","sha256-xumkelazgINRTvMGu1x0AHqkQrMbkImCUod3qyKQmIU=",1741275456,["@whatwg-node/promise-helpers","tslib"],{"license":"MIT"}]
+}

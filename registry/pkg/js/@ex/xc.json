@@ -1,0 +1,3 @@
+{
+  "@expo/xcpretty": ["4.4.5","npm:@expo/xcpretty@4.4.5","sha256-066GzmMxs5AT8eX9K9T6w22knaW2FAfDDHvZ8eXTxa8=",1788865611,["@babel/code-frame","chalk","js-yaml"],{"bin":{"excpretty":"build/cli.js"},"desc":"Parse and format xcodebuild logs","license":"BSD-3-Clause"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@zkochan/js-yaml": ["0.0.7","npm:@zkochan/js-yaml@0.0.7","sha256-feHhYBNh0oy/XGVgzGg59Hdz3W2aNRkXRR8zX74ZK8I=",1709893275,["argparse"],{"bin":{"js-yaml":"bin/js-yaml.js"},"desc":"YAML 1.2 parser and serializer","license":"MIT"}]
+}

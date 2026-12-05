@@ -1,0 +1,3 @@
+{
+  "@portabletext/editor": ["6.6.2","npm:@portabletext/editor@6.6.2","sha256-TDlPMt44mTwtP0Wu8cCskSmc7ogbp2Z+U7DBbGNgRkM=",1775629438,["@portabletext/html","@portabletext/keyboard-shortcuts","@portabletext/markdown","@portabletext/patches","@portabletext/schema","@portabletext/to-html","@xstate/react","debug","scroll-into-view-if-needed","xstate"],{"desc":"Portable Text Editor made in React","license":"MIT"}]
+}

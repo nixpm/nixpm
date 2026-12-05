@@ -1,6 +1,8 @@
 {
   "@types/pacote": ["11.1.8","npm:@types/pacote@11.1.8","sha256-O/8/R+TYF+hbr9KuuQrSlXriD1r1pjAG7AWfczTQFE4=",1699389006,["@types/node","@types/npm-registry-fetch","@types/npmlog","@types/ssri"],{"desc":"TypeScript definitions for pacote","license":"MIT"}],
+  "@types/pad-left": ["2.1.1","npm:@types/pad-left@2.1.1","sha256-FE7C9RcPgTHAUuru7ZcUx99VMA9w/85O4lN+Gm3io/Q=",1626148904,[],{"desc":"TypeScript definitions for pad-left","license":"MIT"}],
   "@types/pako": ["2.0.4","npm:@types/pako@2.0.4","sha256-B/PWPCV3P18Afx18XhJpPMlGv0Ws/odCb1joF4KoWLI=",1755247281,[],{"desc":"TypeScript definitions for pako","license":"MIT"}],
+  "@types/papaparse": ["5.3.14","npm:@types/papaparse@5.3.14","sha256-PrvMsGqmt0hpeyiyVw+WHz8G97dinn5OweMhzJ00dkk=",1701065306,["@types/node"],{"desc":"TypeScript definitions for papaparse","license":"MIT"}],
   "@types/parse-json": ["4.0.2","npm:@types/parse-json@4.0.2","sha256-hpFuYrzIxq0ixaRPGbzZ+fjV90XbmoWHvUDQn/XSfIA=",1699360513,[],{"desc":"TypeScript definitions for parse-json","license":"MIT"}],
   "@types/parse-path": ["7.1.0","npm:@types/parse-path@7.1.0","sha256-FUpCV1FEvRoNRV8GuqYmb0X9qEGGjCzl2Yuw3pBrLFM=",1746475425,["parse-path"],{"desc":"Stub TypeScript definitions entry for parse-path, which provides its own types definitions","license":"MIT"}],
   "@typescript-eslint/parser": ["8.74.0","npm:@typescript-eslint/parser@8.74.0","sha256-ayK6LBzd0Lrk4mDcr3C798qr42Bi1Id7J3bYZScsaNk=",1795453805,["@typescript-eslint/scope-manager","@typescript-eslint/types","@typescript-eslint/typescript-estree","@typescript-eslint/visitor-keys","debug"],{"desc":"An ESLint custom parser which leverages TypeScript ESTree","license":"MIT"}],

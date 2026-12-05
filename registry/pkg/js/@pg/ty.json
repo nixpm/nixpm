@@ -1,0 +1,3 @@
+{
+  "@pgsql/types": ["14.1.2","npm:@pgsql/types@14.1.2","sha256-QdR10HERtw7OEbCFlOFTTy/xE4h7tdU7VuZPWm0T/h4=",1765441783,[],{"desc":"PostgreSQL AST types from the real Postgres parser","license":"MIT"}]
+}

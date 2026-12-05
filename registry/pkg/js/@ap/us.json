@@ -1,0 +1,3 @@
+{
+  "@apollo/usage-reporting-protobuf": ["4.1.1","npm:@apollo/usage-reporting-protobuf@4.1.1","sha256-7LiW7hZYN8tj6wSQdf1ewpcSvrsm+SigFJ9B4A+Zd+s=",1687797457,["@apollo/protobufjs"],{"desc":"Protobuf format for Apollo usage reporting","license":"MIT"}]
+}

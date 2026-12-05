@@ -1,0 +1,3 @@
+{
+  "@pnpm/build-modules": ["9.3.11","npm:@pnpm/build-modules@9.3.11","sha256-RcRdQjKobwd5zS5wO9Clj8HSU6DgTFRTiZ9Od1r4d+U=",1665418325,["@pnpm/calc-dep-state","@pnpm/core-loggers","@pnpm/error","@pnpm/graph-sequencer","@pnpm/lifecycle","@pnpm/link-bins","@pnpm/read-package-json","@pnpm/store-controller-types","@pnpm/types","patch-package","ramda","run-groups"],{"desc":"Build packages in node_modules","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "join-component": ["1.1.0","npm:join-component@1.1.0","sha256-JMFHnrA6M5pAwhcsnrEZ3D7M9hCyCdDg6+vRIlmsoNk=",1356828192,[],{"desc":"Join a list","license":"MIT"}]
+}

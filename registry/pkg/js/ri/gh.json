@@ -1,0 +1,3 @@
+{
+  "right-pad": ["1.1.1","npm:right-pad@1.1.1","sha256-t8bEVdhIUcDBHx5B3pRz6y46Bl18qoNHxPIXz7ek5/I=",1745447112,[],{"desc":"Right Pad adds a padding to the right side of the string with the character of your choice or just blank space.","license":"MIT"}]
+}

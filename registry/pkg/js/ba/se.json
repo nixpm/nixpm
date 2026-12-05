@@ -1,8 +1,11 @@
 {
   "base": ["0.11.2","npm:base@0.11.2","sha256-TuRTiQGQ+zMEwazWvwOHZVk4ulxnFwSQ53HDXNeA6Vk=",1504834552,["cache-base","class-utils",["component-emitter@1","component-emitter"],["define-property@1","define-property"],"isobject","mixin-deep","pascalcase"],{"desc":"base is the foundation for creating modular, unit testable and highly pluggable node.js applications, starting with a handful of common methods, like `set`, `ge","license":"MIT"}],
+  "base-64": ["1.0.0","npm:base-64@1.0.0","sha256-J0eGhhLKbmDGyfInfO/F/Dt4f5HIPZ/gXbElgIGTQ6w=",1602953105,[],{"desc":"A robust base64 encoder/decoder that is fully compatible with `atob()` and `btoa()`, written in JavaScript.","license":"MIT"}],
   "base-individual-comfortable-crop": ["31.3.43","npm:base-individual-comfortable-crop@31.3.43","sha256-tAsTgMgqn5revTymfT7+1yr+tCUl1C1MWoXRT5yAKbU=",1710550305,[["@ant-design/web3-common@1","@ant-design/web3-common"],["@ant-design/web3-icons@1","@ant-design/web3-icons"],"child_process","random-words",["undici@6","undici"]],{"desc":"base-individual-comfortable-crop","license":"MIT"}],
   "base-x": ["3.0.11","npm:base-x@3.0.11","sha256-Y64vskTiJSLL+C1xI9GdjwKw6OLhoWQ4FOHXxwwc0b8=",1741396101,["safe-buffer"],{"desc":"Fast base encoding / decoding of any given alphabet","license":"MIT"}],
+  "base32-encode": ["1.2.0","npm:base32-encode@1.2.0","sha256-h6rlCYyqvox+NECuHn/ZxERXZYyLruRM3UAoXPPDKjY=",1617085220,["to-data-view"],{"license":"MIT"}],
   "base64-arraybuffer": ["1.0.2","npm:base64-arraybuffer@1.0.2","sha256-H5dW4YbteTLZ7SYh+/UwHGGH1cZQe9OmqcBqtsdPwd8=",1642861873,[],{"desc":"Encode/decode base64 data into ArrayBuffers","license":"MIT"}],
   "base64-js": ["1.5.1","npm:base64-js@1.5.1","sha256-LZGj7J4BbIJL9l6ECGOwv/mtGWvPNoNs9F+RrJUH9Ds=",1605123228,[],{"desc":"Base64 encoding/decoding in pure JS","license":"MIT"}],
+  "base64id": ["2.0.0","npm:base64id@2.0.0","sha256-lvv9RLhWX1OyyM5FxGBQBnYH/aZ9sccX64OKh227LEY=",1558955564,[],{"desc":"Generates a base64 id","license":"MIT"}],
   "baseline-browser-mapping": ["2.11.40","npm:baseline-browser-mapping@2.11.40","sha256-p/McF9unOJi5/IatP1KArOpMhNTjtQ0R/zYyheQNrV4=",1795733708,[],{"bin":{"baseline-browser-mapping":"dist/cli.cjs"},"desc":"A library for obtaining browser versions with their maximum supported Baseline feature set and Widely Available status.","license":"Apache-2.0"}]
 }

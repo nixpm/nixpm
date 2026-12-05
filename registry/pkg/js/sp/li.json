@@ -1,5 +1,6 @@
 {
   "split": ["1.0.1","npm:split@1.0.1","sha256-imdbT9/I9ADjWDHnOCxzS2bN2VUc0Ol7/O8Kg7ggiR0=",1501747438,["through"],{"desc":"split a Text Stream into a Line Stream","license":"MIT"}],
+  "split-ca": ["1.0.1","npm:split-ca@1.0.1","sha256-PYQnx6/GlEjRyV9fuQceOhQmLLZx0oN0whsxTuKobAg=",1456855687,[],{"desc":"Simple module to split a single certificate authority chain file (aka: bundle, ca-bundle, ca-chain, etc.) into an array, as expected by the node.js tls api.","license":"ISC"}],
   "split-on-first": ["4.0.0","npm:split-on-first@4.0.0","sha256-1SP0l5n1qoZBSs22qMeAx8Tj5w96UV3VvCpDC9OvEc8=",1755681131,[],{"desc":"Split a string on the first occurance of a given separator","license":"MIT"}],
   "split-string": ["3.1.0","npm:split-string@3.1.0","sha256-xL67GqCh5RFfudE5SQQPrAApqLTTrz55BxjxO7weoa4=",1511106895,["extend-shallow"],{"desc":"Split a string on a character except when the character is escaped.","license":"MIT"}],
   "split2": ["4.2.0","npm:split2@4.2.0","sha256-SxJrEm8K5Dt7M1b1KTjgdoGTRR9MjRguAHXDF3y78Aw=",1679819582,[],{"desc":"split a Text Stream into a Line Stream, using Stream 3","license":"ISC"}],

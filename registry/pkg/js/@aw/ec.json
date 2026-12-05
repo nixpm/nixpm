@@ -1,0 +1,3 @@
+{
+  "@aws-sdk/ec2-metadata-service": ["3.921.0","npm:@aws-sdk/ec2-metadata-service@3.921.0","sha256-B9iII/Yj/1ARfEzczdKmAcfGQfQDC+9CZZFFI2uLi7k=",1761852186,["@aws-sdk/types","@smithy/node-config-provider","@smithy/node-http-handler","@smithy/protocol-http","@smithy/types","@smithy/util-stream","tslib"],{"license":"Apache-2.0"}]
+}

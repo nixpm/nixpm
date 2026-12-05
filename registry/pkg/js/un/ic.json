@@ -1,4 +1,5 @@
 {
+  "unicode": ["9.0.1","npm:unicode@9.0.1","sha256-cRYjGRANx5NP0RY2xkbV6VxEe99kdfxMLmlahrYCti8=",1491394284,[],{"desc":"unicode lookup table"}],
   "unicode-canonical-property-names-ecmascript": ["2.0.1","npm:unicode-canonical-property-names-ecmascript@2.0.1","sha256-BDtpY2M6reoY8P+oCmTB0O9ZDZnvZ0Cf/oQ/AMKEn+M=",1726129249,[],{"desc":"The set of canonical Unicode property names supported in ECMAScript RegExp property escapes.","license":"MIT"}],
   "unicode-emoji-modifier-base": ["1.0.0","npm:unicode-emoji-modifier-base@1.0.0","sha256-zsP6SIyWObMhaqf6Ld9EE8timinXo685iwqecJ74ug0=",1466684286,[],{"desc":"The set of Unicode symbols that can serve as a base for emoji modifiers, i.e. those with the `Emoji_Modifier_Base` property set to `Yes`.","license":"MIT"}],
   "unicode-length": ["1.0.3","npm:unicode-length@1.0.3","sha256-c1Hmeat6LfazgjNlj6mkCqMofkREtxfMhDbBxJ0o6xU=",1472049119,[["punycode@1","punycode"],["strip-ansi@3","strip-ansi"]],{"desc":"Get the length of unicode strings","license":"MIT"}],

@@ -1,3 +1,4 @@
 {
+  "fs-capacitor": ["8.0.0","npm:fs-capacitor@8.0.0","sha256-lBeMZiV2Nhnvrw+Xyhpp7VUdmXu+5/Y7godadvDrw6U=",1658529332,[],{"desc":"Filesystem-buffered, passthrough stream that buffers indefinitely rather than propagate backpressure from downstream consumers.","license":"MIT"}],
   "fs-constants": ["1.0.0","npm:fs-constants@1.0.0","sha256-X8BGzfIVaEnEGeipji8Cvwk145KuhhsGd2282pZJy20=",1524753752,[],{"desc":"Require constants across node and the browser","license":"MIT"}]
 }

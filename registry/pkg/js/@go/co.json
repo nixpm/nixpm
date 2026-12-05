@@ -1,0 +1,4 @@
+{
+  "@google-cloud/common": ["6.0.0","npm:@google-cloud/common@6.0.0","sha256-zwjXPck1vSpugk8982wcGdUw0LzEjOgZTXm2+DwQkhQ=",1741032063,["@google-cloud/projectify","@google-cloud/promisify","arrify","duplexify","extend","google-auth-library","html-entities","retry-request","teeny-request"],{"desc":"Common components for Cloud APIs Node.js Client Libraries","license":"Apache-2.0"}],
+  "@google-cloud/compute": ["4.0.1","npm:@google-cloud/compute@4.0.1","sha256-FvaIfg3rWThIxpwQBjZVC9+5oQAt2tfa6A18R6jCF04=",1694030814,["google-gax"],{"desc":"Google Compute Engine Client Library for Node.js","license":"Apache-2.0"}]
+}

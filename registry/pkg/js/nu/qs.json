@@ -1,0 +1,3 @@
+{
+  "nuqs": ["1.15.3","npm:nuqs@1.15.3","sha256-rq3GgqAc7fkNujYQCgr6U+lGQv0VaDNb9p1A9NoEPsc=",1705531421,["mitt"],{"desc":"Type-safe search params state manager for Next.js - Like React.useState, but stored in the URL query string","license":"MIT"}]
+}

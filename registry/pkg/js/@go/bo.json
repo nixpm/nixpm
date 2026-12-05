@@ -1,0 +1,3 @@
+{
+  "@gorhom/bottom-sheet": ["5.2.12","npm:@gorhom/bottom-sheet@5.2.12","sha256-RpPYkNXQ4HzJVIWxtug9wqSiYlEEpy5It9I7sE7k8wU=",1777475292,["@gorhom/portal","invariant"],{"desc":"A performant interactive bottom sheet with fully configurable options 🚀","license":"MIT"}]
+}

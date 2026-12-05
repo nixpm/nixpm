@@ -1,0 +1,4 @@
+{
+  "@pnpm/graceful-fs": ["2.0.0","npm:@pnpm/graceful-fs@2.0.0","sha256-+1SCYiB94mYnqljAZCuEIHWqtlgq5cdwbrWU9yLIs+8=",1647716723,["graceful-fs"],{"desc":"Promisified graceful-fs","license":"MIT"}],
+  "@pnpm/graph-sequencer": ["1.0.0","npm:@pnpm/graph-sequencer@1.0.0","sha256-hL8xJeeM4LjLOwcq2tXVSoFHcsdPVmUJ8PcYTIUIOPQ=",1647809338,[],{"desc":"Sort items in a graph using a topological sort while resolving cycles with priority groups","license":"MIT"}]
+}

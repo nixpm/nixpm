@@ -1,0 +1,3 @@
+{
+  "@types/uid-safe": ["2.1.2","npm:@types/uid-safe@2.1.2","sha256-YPpRkdUwTkXRo9C+YbCmMGTxp7w9V22ClvSLWC3asAs=",1534461798,[],{"desc":"TypeScript definitions for uid-safe","license":"MIT"}]
+}

@@ -1,6 +1,8 @@
 {
   "@types/is-empty": ["1.2.3","npm:@types/is-empty@1.2.3","sha256-2WfTAr6YquqEvU1S0xNqw0abTAJs5yypzU/pmc/ic+4=",1699344086,[],{"desc":"TypeScript definitions for is-empty","license":"MIT"}],
   "@types/is-function": ["1.0.3","npm:@types/is-function@1.0.3","sha256-7Yxr0M+V3KXMuSxHd45my5zBdEEgp2JqstWRdneqWTQ=",1699344122,[],{"desc":"TypeScript definitions for is-function","license":"MIT"}],
+  "@types/is-glob": ["4.0.2","npm:@types/is-glob@4.0.2","sha256-H9TH3bHpUUMGxvVf5eaW/aYqPJ6t7On8L7v4lt5k9Fw=",1625607720,[],{"desc":"TypeScript definitions for is-glob","license":"MIT"}],
+  "@types/isomorphic-fetch": ["0.0.36","npm:@types/isomorphic-fetch@0.0.36","sha256-0qlrFI4SmezA1oi9vBOmDCGG0EnpVd0yt8iO1SDtohY=",1646890309,[],{"desc":"TypeScript definitions for isomorphic-fetch","license":"MIT"}],
   "@types/istanbul-lib-coverage": ["2.0.6","npm:@types/istanbul-lib-coverage@2.0.6","sha256-Xgntn/lBL6t87UiPJJY6RzJRwK1U3/wzRlBWZlDInfY=",1699344649,[],{"desc":"TypeScript definitions for istanbul-lib-coverage","license":"MIT"}],
   "@types/istanbul-lib-report": ["3.0.3","npm:@types/istanbul-lib-report@3.0.3","sha256-487aW8iWZHqNSO+ynirXQGX+3/QxBzVF2cIaBrrTKNE=",1699344668,["@types/istanbul-lib-coverage"],{"desc":"TypeScript definitions for istanbul-lib-report","license":"MIT"}],
   "@types/istanbul-reports": ["3.0.4","npm:@types/istanbul-reports@3.0.4","sha256-UyRNFdV2B220JHMR+BKVFMVkdos8TUwXBbnnZGXJOa0=",1699344686,["@types/istanbul-lib-report"],{"desc":"TypeScript definitions for istanbul-reports","license":"MIT"}]

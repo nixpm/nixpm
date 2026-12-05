@@ -1,4 +1,5 @@
 {
   "launch-editor": ["2.14.2","npm:launch-editor@2.14.2","sha256-kAi4xlMuI3TgNdBBCQ/Cij7iVBqqtj1SlGDoqrphECo=",1791256341,["picocolors","shell-quote"],{"desc":"launch editor from node.js","license":"MIT"}],
-  "launch-editor-middleware": ["2.14.2","npm:launch-editor-middleware@2.14.2","sha256-ae5FxC+rhdbv35mWTLFWHFpOpfsguGwjwU8JOus7eB4=",1791256318,["launch-editor"],{"desc":"express middleware for launching editor","license":"MIT"}]
+  "launch-editor-middleware": ["2.14.2","npm:launch-editor-middleware@2.14.2","sha256-ae5FxC+rhdbv35mWTLFWHFpOpfsguGwjwU8JOus7eB4=",1791256318,["launch-editor"],{"desc":"express middleware for launching editor","license":"MIT"}],
+  "launder": ["1.7.1","npm:launder@1.7.1","sha256-xc1xXbqyU32D/50ELn8bUXArZvYMg61sgH0m+OdtJHg=",1778680859,["dayjs"],{"desc":"A sanitize module for the people. Built for ApostropheCMS.","license":"MIT"}]
 }

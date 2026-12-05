@@ -1,3 +1,4 @@
 {
+  "@pnpm/default-reporter": ["10.1.1","npm:@pnpm/default-reporter@10.1.1","sha256-6SObcKMW9FGNTJugC75rgD5nUYfToqy5NmJJHs2oRzs=",1665418459,["@pnpm/config","@pnpm/core-loggers","@pnpm/error","@pnpm/render-peer-issues","@pnpm/types","ansi-diff","boxen","chalk","normalize-path","pretty-bytes","pretty-ms","ramda","right-pad","rxjs","semver","stacktracey","string-length","strip-ansi"],{"desc":"The default reporter of pnpm","license":"MIT"}],
   "@pnpm/deps.graph-sequencer": ["1100.0.1","npm:@pnpm/deps.graph-sequencer@1100.0.1","sha256-MZC6LMtKgk+vkUWHZOi3xNhl3Vln+SbXZ1GR2BYpkg4=",1784821266,[],{"desc":"Sort items in a graph using a topological sort","license":"MIT"}]
 }

@@ -1,3 +1,4 @@
 {
+  "@portabletext/types": ["4.0.2","npm:@portabletext/types@4.0.2","sha256-HR1mwL8PQKvjcXkZtx3cklGSaCua+7od5+vBlDtm7dg=",1772624449,[],{"desc":"Shared TypeScript definitions for core Portable Text data structures","license":"MIT"}],
   "@posthog/types": ["1.427.2","npm:@posthog/types@1.427.2","sha256-Q03urfs6yGdd79rhFfmdr4hrWWj7BBZOOlQ544Ga6Fc=",1795606719,[],{"desc":"Type definitions for the PostHog JavaScript SDK","license":"MIT"}]
 }

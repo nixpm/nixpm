@@ -1,0 +1,3 @@
+{
+  "@types/git-url-parse": ["9.0.1","npm:@types/git-url-parse@9.0.1","sha256-AOZZFUx7HAwh3Cum+CZsb4R6j3Ychwy8TaASR/ud1EY=",1625605176,[],{"desc":"TypeScript definitions for git-url-parse","license":"MIT"}]
+}

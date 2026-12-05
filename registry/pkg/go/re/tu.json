@@ -1,0 +1,3 @@
+{
+  "github.com/restatedev/sdk-go/x/tunnel": ["v0.1.1","gomod:github.com/restatedev/sdk-go/x/tunnel@v0.1.1","sha256-Q+C2FYcX1zenf3TfFlLgQ+M/0U6jaT9dRzgn4J45Jw0=",1784031269,["github.com/golang-jwt/jwt/v5","github.com/mr-tron/base58","github.com/restatedev/sdk-go","github.com/stretchr/testify","golang.org/x/net"]]
+}

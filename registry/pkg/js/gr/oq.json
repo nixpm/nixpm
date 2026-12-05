@@ -1,0 +1,4 @@
+{
+  "groq": ["5.20.0","npm:groq@5.20.0","sha256-+aRPKSIV5ieO0Sr//6TcDQOQ0PaebadQBpUrdT0lsvs=",1775566075,[],{"desc":"Tagged template literal for Sanity.io GROQ-queries","license":"MIT"}],
+  "groq-js": ["1.29.0","npm:groq-js@1.29.0","sha256-DKkv6dsNRaUfb+3TPqEtGtFmtNJkTD8wrtg5qU14xQc=",1772809552,["debug"],{"license":"MIT"}]
+}

@@ -289,6 +289,18 @@ func generatePackageNixExpr(
 		depVarByPath[pm.StorePath] = v
 		fmt.Fprintf(&b, "  %s = builtins.storePath %s;\n", v, strconv.Quote(pm.StorePath))
 	}
+	depTypesVarByPath := make(map[string]string)
+	if lang == "js" {
+		for i, lp := range targetPkgs {
+			if lp.Ecosystem == "js" && lp.TypesPath != "" {
+				tv := fmt.Sprintf("depTypes_%d", i)
+				depTypesVarByPath[lp.StorePath] = tv
+				fmt.Fprintf(&b, "  %s = builtins.storePath %s;\n", tv, strconv.Quote(lp.TypesPath))
+			}
+		}
+	}
+
+	jsBundled := false
 
 	switch lang {
 	case "go":
@@ -394,7 +406,7 @@ func generatePackageNixExpr(
 		fmt.Fprintf(&b, "    pname = %s;\n", strconv.Quote("nixpm-app-"+sanitizeNixIdent(pkgName)))
 		fmt.Fprintf(&b, "    version = %s;\n", strconv.Quote(m.Project.Version))
 		b.WriteString("    src = appSrc;\n")
-		b.WriteString("    nativeBuildInputs = [ tc.rustc tc.cc ] ++ lib.optionals pkgs.stdenv.isLinux [ pkgs.patchelf ];\n")
+		b.WriteString("    nativeBuildInputs = [ tc.rustc tc.cc ] ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.patchelf ];\n")
 		b.WriteString("    dontConfigure = true;\n")
 		b.WriteString("    dontPatchELF = true;\n")
 		b.WriteString("    buildPhase = ''\n")
@@ -461,11 +473,11 @@ func generatePackageNixExpr(
 				depIdent := strings.ReplaceAll(dep, "-", "_")
 				extraFlags += fmt.Sprintf(` --extern %s="$TMPDIR/ws/lib%s.rlib"`, depIdent, depIdent)
 			}
-			fmt.Fprintf(&b, "      ${tc.rustc}/bin/rustc --crate-name %s --crate-type %s --edition %s -C opt-level=%s \"''${BASE_ARGS[@]}\" -L \"dependency=$TMPDIR/ws\"%s --out-dir \"$TMPDIR/ws\" \"${wsSrc_%d}/%s\"\n",
+			fmt.Fprintf(&b, "      ${tc.rustc}/bin/rustc --crate-name %s --crate-type %s --edition %s -C opt-level=%s -C codegen-units=1 \"''${BASE_ARGS[@]}\" -L \"dependency=$TMPDIR/ws\"%s --out-dir \"$TMPDIR/ws\" \"${wsSrc_%d}/%s\"\n",
 				ident, ct, wsEd, opt, extraFlags, i, wsEntry)
 			fmt.Fprintf(&b, "      WS_ARGS+=(--extern %s=\"$TMPDIR/ws/lib%s%s\")\n", ident, ident, ext)
 		}
-		fmt.Fprintf(&b, "      ${tc.rustc}/bin/rustc --edition %s -C opt-level=%s \"''${BASE_ARGS[@]}\" \"''${WS_ARGS[@]}\" %s -o \"$out/bin/%s\"\n",
+		fmt.Fprintf(&b, "      ${tc.rustc}/bin/rustc --edition %s -C opt-level=%s -C codegen-units=1 -C strip=symbols \"''${BASE_ARGS[@]}\" \"''${WS_ARGS[@]}\" %s -o \"$out/bin/%s\"\n",
 			ed, opt, strconv.Quote(buildCfg.Rust.Entry), pkgName)
 		// Purpose-built for Nix (Shrinkwrap-style ELF direct DT_NEEDED rewriting):
 		// Replace every dynamic library soname in DT_NEEDED with its exact immutable /nix/store path
@@ -483,7 +495,7 @@ func generatePackageNixExpr(
 		b.WriteString("          IFS=':' read -ra RDIRS <<< \"$RPATH\"\n")
 		b.WriteString("          for d in \"''${RDIRS[@]}\"; do\n")
 		b.WriteString("            if [ -n \"$d\" ] && [ -e \"$d/$need\" ]; then\n")
-		b.WriteString("              FOUND=\"$d/$need\"\n")
+		b.WriteString("              FOUND=\"$(readlink -f \"$d/$need\")\"\n")
 		b.WriteString("              break\n")
 		b.WriteString("            fi\n")
 		b.WriteString("          done\n")
@@ -496,6 +508,43 @@ func generatePackageNixExpr(
 		b.WriteString("        if [ \"$ALL_RESOLVED\" = \"1\" ]; then\n")
 		b.WriteString("          patchelf --remove-rpath \"$BIN\"\n")
 		b.WriteString("        fi\n")
+		b.WriteString("        # Zero-copy deep transitive DT_NEEDED promotion\n")
+		b.WriteString("        declare -A SEEN_SONAME=()\n")
+		b.WriteString("        declare -A VISITED_SO=()\n")
+		b.WriteString("        QUEUE=()\n")
+		b.WriteString("        while IFS= read -r need; do\n")
+		b.WriteString("          [ -z \"$need\" ] && continue\n")
+		b.WriteString("          SEEN_SONAME[\"$(basename \"$need\")\"]=1\n")
+		b.WriteString("          case \"$need\" in /*) QUEUE+=(\"$need\") ;; esac\n")
+		b.WriteString("        done < <(patchelf --print-needed \"$BIN\")\n")
+		b.WriteString("        QI=0\n")
+		b.WriteString("        while [ \"$QI\" -lt \"''${#QUEUE[@]}\" ]; do\n")
+		b.WriteString("          CUR=\"''${QUEUE[$QI]}\"\n")
+		b.WriteString("          QI=$((QI + 1))\n")
+		b.WriteString("          [ -n \"''${VISITED_SO[$CUR]:-}\" ] && continue\n")
+		b.WriteString("          [ -e \"$CUR\" ] || continue\n")
+		b.WriteString("          VISITED_SO[\"$CUR\"]=1\n")
+		b.WriteString("          SRPATH=\"$(patchelf --print-rpath \"$CUR\" 2>/dev/null || true)\"\n")
+		b.WriteString("          while IFS= read -r sneed; do\n")
+		b.WriteString("            [ -z \"$sneed\" ] && continue\n")
+		b.WriteString("            case \"$sneed\" in ld-linux*|ld-musl*) continue ;; esac\n")
+		b.WriteString("            if [ \"''${sneed#/}\" != \"$sneed\" ]; then\n")
+		b.WriteString("              QUEUE+=(\"$sneed\")\n")
+		b.WriteString("              continue\n")
+		b.WriteString("            fi\n")
+		b.WriteString("            [ -n \"''${SEEN_SONAME[$sneed]:-}\" ] && continue\n")
+		b.WriteString("            IFS=':' read -ra SDIRS <<< \"$SRPATH\"\n")
+		b.WriteString("            for sd in \"''${SDIRS[@]}\"; do\n")
+		b.WriteString("              if [ -n \"$sd\" ] && [ -e \"$sd/$sneed\" ]; then\n")
+		b.WriteString("                RESOLVED_SD=\"$(readlink -f \"$sd/$sneed\")\"\n")
+		b.WriteString("                SEEN_SONAME[\"$sneed\"]=1\n")
+		b.WriteString("                patchelf --add-needed \"$RESOLVED_SD\" \"$BIN\"\n")
+		b.WriteString("                QUEUE+=(\"$RESOLVED_SD\")\n")
+		b.WriteString("                break\n")
+		b.WriteString("              fi\n")
+		b.WriteString("            done\n")
+		b.WriteString("          done < <(patchelf --print-needed \"$CUR\" 2>/dev/null || true)\n")
+		b.WriteString("        done\n")
 		b.WriteString("      fi\n")
 		b.WriteString("    '';\n")
 		b.WriteString("    installPhase = ''test -x \"$out/bin/" + pkgName + "\"'';\n")
@@ -522,8 +571,12 @@ func generatePackageNixExpr(
 			runEntry = filepath.ToSlash(filepath.Join(outDir, strings.TrimSuffix(filepath.Base(buildCfg.JS.Entry), ".ts")+".js"))
 		}
 
-		// Precompute the immutable /nix/store JS resolve map in Go so the packaged binary
-		// resolves all package imports in O(1) memory lookups with ZERO node_modules walks!
+		// Always attempt single-file tree-shaken esbuild bundling by default (zero flags!)
+		// unless a dep contains native .node or .wasm assets, with automatic build-time
+		// fallback to our fast unbundled O(1) Nix resolve-map mode if esbuild cannot bundle.
+		tryBundle := !hasNativeOrWasmAsset(allManifests)
+		jsBundled = tryBundle
+
 		var pkgJSDirects []shim.JSDirectEntry
 		for _, d := range directManifests {
 			imp := d.Alias
@@ -554,18 +607,27 @@ func generatePackageNixExpr(
 		fmt.Fprintf(&b, "    pname = %s;\n", strconv.Quote("nixpm-app-"+sanitizeNixIdent(pkgName)))
 		fmt.Fprintf(&b, "    version = %s;\n", strconv.Quote(m.Project.Version))
 		b.WriteString("    src = appSrc;\n")
-		b.WriteString("    nativeBuildInputs = [ tc.nodejs tc.typescript ];\n")
+		if tryBundle {
+			b.WriteString("    nativeBuildInputs = [ tc.nodejs tc.typescript tc.esbuild ];\n")
+		} else {
+			b.WriteString("    nativeBuildInputs = [ tc.nodejs tc.typescript ];\n")
+		}
 		b.WriteString("    dontConfigure = true;\n")
 		b.WriteString("    dontPatchShebangs = true;\n")
 		b.WriteString("    buildPhase = ''\n")
-		b.WriteString("      mkdir -p \"$out/app/node_modules\" \"$out/app/.nixpm/js\" \"$out/bin\"\n")
-		b.WriteString("      cp -r . \"$out/app/\"\n")
-		b.WriteString("      chmod -R u+w \"$out/app\"\n")
-		b.WriteString("      cat > \"$out/app/.nixpm/js/tsconfig.nixpm.json\" <<'TSCFG'\n")
+		b.WriteString("      STAGE=\"$TMPDIR/stage\"\n")
+		b.WriteString("      mkdir -p \"$STAGE/node_modules\" \"$STAGE/.nixpm/js\" \"$out/app\" \"$out/bin\"\n")
+		b.WriteString("      cp -r . \"$STAGE/\"\n")
+		b.WriteString("      chmod -R u+w \"$STAGE\"\n")
+		b.WriteString("      cat > \"$STAGE/.nixpm/js/tsconfig.nixpm.json\" <<'TSCFG'\n")
 		b.WriteString("{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"strict\": true,\n    \"skipLibCheck\": true,\n    \"esModuleInterop\": true\n  }\n}\n")
 		b.WriteString("TSCFG\n")
-		b.WriteString("      cp \"${jsResolveMapFile}\" \"$out/app/resolve-map.json\"\n")
-		b.WriteString("      cp \"${jsLoaderCjsFile}\" \"$out/app/nixpm-loader.cjs\"\n")
+		hasAnyTS := buildCfg.JS.TypeScript
+		for _, ws := range orderedWS {
+			if ws.TypeScript {
+				hasAnyTS = true
+			}
+		}
 		for _, d := range directManifests {
 			imp := d.Alias
 			if imp == "" {
@@ -575,14 +637,25 @@ func generatePackageNixExpr(
 				imp = d.PM.Name
 			}
 			v := depVarByPath[d.PM.StorePath]
-			fmt.Fprintf(&b, "      mkdir -p \"$(dirname \"$out/app/node_modules/%s\")\"\n", imp)
-			fmt.Fprintf(&b, "      ln -s \"${%s}/%s\" \"$out/app/node_modules/%s\"\n", v, d.PM.Artifacts.Lib, imp)
+			fmt.Fprintf(&b, "      mkdir -p \"$(dirname \"$STAGE/node_modules/%s\")\"\n", imp)
+			if tv := depTypesVarByPath[d.PM.StorePath]; hasAnyTS && tv != "" {
+				// During tsc typechecking, link split `$types/lib` when it has declarations
+				// (falls back to runtime `$out/lib` for untyped JS deps), then swap to pure
+				// runtime `$out/lib` right after tsc so zero `.d.ts` enter `$out` or OCI!
+				fmt.Fprintf(&b, "      if find \"${%s}/lib\" -type f \\( -name '*.d.ts' -o -name '*.d.mts' -o -name '*.d.cts' \\) -print -quit 2>/dev/null | grep -q .; then\n", tv)
+				fmt.Fprintf(&b, "        ln -s \"${%s}/lib\" \"$STAGE/node_modules/%s\"\n", tv, imp)
+				fmt.Fprintf(&b, "      else\n")
+				fmt.Fprintf(&b, "        ln -s \"${%s}/%s\" \"$STAGE/node_modules/%s\"\n", v, d.PM.Artifacts.Lib, imp)
+				fmt.Fprintf(&b, "      fi\n")
+			} else {
+				fmt.Fprintf(&b, "      ln -s \"${%s}/%s\" \"$STAGE/node_modules/%s\"\n", v, d.PM.Artifacts.Lib, imp)
+			}
 		}
 		for i, ws := range orderedWS {
-			fmt.Fprintf(&b, "      mkdir -p \"$out/app/ws-libs/ws-%d\"\n", i)
-			fmt.Fprintf(&b, "      cp -r \"${wsSrc_%d}\"/. \"$out/app/ws-libs/ws-%d/\"\n", i, i)
-			fmt.Fprintf(&b, "      chmod -R u+w \"$out/app/ws-libs/ws-%d\"\n", i)
-			fmt.Fprintf(&b, "      ln -s \"$out/app/node_modules\" \"$out/app/ws-libs/ws-%d/node_modules\"\n", i)
+			fmt.Fprintf(&b, "      mkdir -p \"$STAGE/ws-libs/ws-%d\"\n", i)
+			fmt.Fprintf(&b, "      cp -r \"${wsSrc_%d}\"/. \"$STAGE/ws-libs/ws-%d/\"\n", i, i)
+			fmt.Fprintf(&b, "      chmod -R u+w \"$STAGE/ws-libs/ws-%d\"\n", i)
+			fmt.Fprintf(&b, "      ln -s \"$STAGE/node_modules\" \"$STAGE/ws-libs/ws-%d/node_modules\"\n", i)
 			if ws.TypeScript {
 				wsEntry := ws.Entry
 				if wsEntry == "" {
@@ -594,33 +667,122 @@ func generatePackageNixExpr(
 				}
 				baseJS := strings.TrimSuffix(filepath.Base(wsEntry), ".ts") + ".js"
 				baseDTS := strings.TrimSuffix(filepath.Base(wsEntry), ".ts") + ".d.ts"
-				fmt.Fprintf(&b, "      (cd \"$out/app/ws-libs/ws-%d\" && ${tc.typescript}/bin/tsc --target ES2022 --module ESNext --moduleResolution bundler --declaration --strict --skipLibCheck --outDir %s %s)\n",
+				fmt.Fprintf(&b, "      (cd \"$STAGE/ws-libs/ws-%d\" && ${tc.typescript}/bin/tsc --target ES2022 --module ESNext --moduleResolution bundler --declaration --strict --skipLibCheck --outDir %s %s)\n",
 					i, strconv.Quote(wsOut), strconv.Quote(wsEntry))
 				pkgJSON := fmt.Sprintf(`{"name":%q,"type":"module","main":"./%s","types":"./%s","exports":{".":{"types":"./%s","import":"./%s","default":"./%s"}}}`,
 					ws.Name, baseJS, baseDTS, baseDTS, baseJS, baseJS)
-				fmt.Fprintf(&b, "      printf '%%s\\n' %s > \"$out/app/ws-libs/ws-%d/%s/package.json\"\n",
+				fmt.Fprintf(&b, "      printf '%%s\\n' %s > \"$STAGE/ws-libs/ws-%d/%s/package.json\"\n",
 					strconv.Quote(pkgJSON), i, wsOut)
-				fmt.Fprintf(&b, "      mkdir -p \"$(dirname \"$out/app/node_modules/%s\")\"\n", ws.Name)
-				fmt.Fprintf(&b, "      ln -s \"$out/app/ws-libs/ws-%d/%s\" \"$out/app/node_modules/%s\"\n", i, wsOut, ws.Name)
+				fmt.Fprintf(&b, "      mkdir -p \"$(dirname \"$STAGE/node_modules/%s\")\"\n", ws.Name)
+				fmt.Fprintf(&b, "      ln -s \"$STAGE/ws-libs/ws-%d/%s\" \"$STAGE/node_modules/%s\"\n", i, wsOut, ws.Name)
 			} else {
-				fmt.Fprintf(&b, "      mkdir -p \"$(dirname \"$out/app/node_modules/%s\")\"\n", ws.Name)
-				fmt.Fprintf(&b, "      ln -s \"$out/app/ws-libs/ws-%d\" \"$out/app/node_modules/%s\"\n", i, ws.Name)
+				fmt.Fprintf(&b, "      mkdir -p \"$(dirname \"$STAGE/node_modules/%s\")\"\n", ws.Name)
+				fmt.Fprintf(&b, "      ln -s \"$STAGE/ws-libs/ws-%d\" \"$STAGE/node_modules/%s\"\n", i, ws.Name)
 			}
 		}
 		if buildCfg.JS.TypeScript {
-			fmt.Fprintf(&b, "      (cd \"$out/app\" && if [ -f tsconfig.json ]; then ${tc.typescript}/bin/tsc -p tsconfig.json; else ${tc.typescript}/bin/tsc --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --outDir %s %s; fi)\n",
+			fmt.Fprintf(&b, "      (cd \"$STAGE\" && if [ -f tsconfig.json ]; then ${tc.typescript}/bin/tsc -p tsconfig.json; else ${tc.typescript}/bin/tsc --target ES2022 --module NodeNext --moduleResolution NodeNext --strict --skipLibCheck --outDir %s %s; fi)\n",
 				strconv.Quote(outDir), strconv.Quote(buildCfg.JS.Entry))
 		}
-		// Direct #!node entrypoint: ZERO /bin/sh process spawn + synchronous O(1) Nix resolve hooks!
-		fmt.Fprintf(&b, "      cat > \"$out/bin/%s\" <<EOF\n", pkgName)
+		if hasAnyTS && len(depTypesVarByPath) > 0 {
+			// Swap node_modules symlinks from compile-time `$types/lib` to pure runtime `$out/lib`
+			// before esbuild bundling or unbundled packaging!
+			for _, d := range directManifests {
+				if depTypesVarByPath[d.PM.StorePath] == "" {
+					continue
+				}
+				imp := d.Alias
+				if imp == "" {
+					imp = d.PM.MetaString("packageName")
+				}
+				if imp == "" {
+					imp = d.PM.Name
+				}
+				v := depVarByPath[d.PM.StorePath]
+				fmt.Fprintf(&b, "      ln -sfn \"${%s}/%s\" \"$STAGE/node_modules/%s\"\n", v, d.PM.Artifacts.Lib, imp)
+			}
+		}
+		b.WriteString("      BUNDLED=0\n")
+		if tryBundle {
+			// Purpose-built for Nix JS packaging (zero flags, automatic fallbacks):
+			// 1. Try CJS single-file bundle:
+			//    - >= 16 KiB: AOT-precompile V8 bytecode ($out/app/bundle.v8c) at Nix build time
+			//      without executing user code! Guaranteed ABI match with pinned ${tc.nodejs}/bin/node,
+			//      works on read-only /nix/store & any container UID (+31% faster cold start!).
+			//    - < 16 KiB: single-file direct #!node executable ($out/bin/<pkg>) + $out/package.json
+			//      (zero wrapper, zero upward package.json ENOENTs, ~65 syscalls total!).
+			// 2. If CJS fails (e.g. top-level await): auto-fallback to single-file ESM executable.
+			// 3. If esbuild fails at all: auto-fallback to unbundled O(1) resolve-map mode.
+			fmt.Fprintf(&b, "      if (cd \"$STAGE\" && ${tc.esbuild}/bin/esbuild %s --bundle --platform=node --format=cjs --minify-whitespace --minify-syntax --tree-shaking=true --outfile=\"$TMPDIR/bundle.cjs\" 2>/dev/null); then\n",
+				strconv.Quote(runEntry))
+			b.WriteString("        sed -i '1{/^#!/d}' \"$TMPDIR/bundle.cjs\"\n")
+			b.WriteString("        printf '{\"type\":\"commonjs\"}\\n' > \"$out/package.json\"\n")
+			b.WriteString("        BUNDLE_SZ=\"$(wc -c < \"$TMPDIR/bundle.cjs\")\"\n")
+			b.WriteString("        if [ \"$BUNDLE_SZ\" -ge 16384 ] && ${tc.nodejs}/bin/node -e 'const fs=require(\"node:fs\"),vm=require(\"node:vm\");const c=fs.readFileSync(process.argv[1],\"utf8\");const fn=vm.compileFunction(c,[\"exports\",\"require\",\"module\",\"__filename\",\"__dirname\"],{filename:process.argv[2],produceCachedData:true});fs.writeFileSync(process.argv[3],fn.cachedData);' \"$TMPDIR/bundle.cjs\" \"$out/app/bundle.cjs\" \"$out/app/bundle.v8c\" 2>/dev/null; then\n")
+			b.WriteString("          mv \"$TMPDIR/bundle.cjs\" \"$out/app/bundle.cjs\"\n")
+			fmt.Fprintf(&b, "          cat > \"$out/bin/%s\" <<EOF\n", pkgName)
+			b.WriteString("#!${tc.nodejs}/bin/node\n")
+			b.WriteString("\"use strict\";\n")
+			b.WriteString("const fs = require(\"node:fs\");\n")
+			b.WriteString("const vm = require(\"node:vm\");\n")
+			b.WriteString("const path = require(\"node:path\");\n")
+			b.WriteString("const { createRequire } = require(\"node:module\");\n")
+			b.WriteString("const file = \"$out/app/bundle.cjs\";\n")
+			b.WriteString("const fn = vm.compileFunction(fs.readFileSync(file, \"utf8\"), [\"exports\", \"require\", \"module\", \"__filename\", \"__dirname\"], { filename: file, cachedData: fs.readFileSync(\"$out/app/bundle.v8c\") });\n")
+			b.WriteString("fn(module.exports, createRequire(file), module, file, path.dirname(file));\n")
+			b.WriteString("EOF\n")
+			b.WriteString("        else\n")
+			b.WriteString("          rm -f \"$out/app/bundle.v8c\"\n")
+			fmt.Fprintf(&b, "          { printf '#!${tc.nodejs}/bin/node\\n'; cat \"$TMPDIR/bundle.cjs\"; } > \"$out/bin/%s\"\n", pkgName)
+			b.WriteString("          rmdir \"$out/app\" 2>/dev/null || true\n")
+			b.WriteString("        fi\n")
+			b.WriteString("        BUNDLED=1\n")
+			fmt.Fprintf(&b, "      elif (cd \"$STAGE\" && ${tc.esbuild}/bin/esbuild %s --bundle --platform=node --format=esm --minify-whitespace --minify-syntax --tree-shaking=true --banner:js='import{createRequire as __nixpmCR}from\"node:module\";const require=__nixpmCR(import.meta.url);' --outfile=\"$TMPDIR/bundle.mjs\"); then\n",
+				strconv.Quote(runEntry))
+			b.WriteString("        sed -i '1{/^#!/d}' \"$TMPDIR/bundle.mjs\"\n")
+			b.WriteString("        printf '{\"type\":\"module\"}\\n' > \"$out/package.json\"\n")
+			fmt.Fprintf(&b, "        { printf '#!${tc.nodejs}/bin/node\\n'; cat \"$TMPDIR/bundle.mjs\"; } > \"$out/bin/%s\"\n", pkgName)
+			b.WriteString("        rmdir \"$out/app\" 2>/dev/null || true\n")
+			b.WriteString("        BUNDLED=1\n")
+			b.WriteString("      fi\n")
+		}
+		b.WriteString("      if [ \"$BUNDLED\" != \"1\" ]; then\n")
+		b.WriteString("        printf '{\"type\":\"commonjs\"}\\n' > \"$out/package.json\"\n")
+		b.WriteString("        cp -a \"$STAGE\"/. \"$out/app/\"\n")
+		b.WriteString("        cp \"${jsResolveMapFile}\" \"$out/app/resolve-map.json\"\n")
+		b.WriteString("        cp \"${jsLoaderCjsFile}\" \"$out/app/nixpm-loader.cjs\"\n")
+		// Fix any workspace node_modules symlinks that pointed to $STAGE so they point to $out/app
+		for i := range orderedWS {
+			fmt.Fprintf(&b, "        ln -sfn \"$out/app/node_modules\" \"$out/app/ws-libs/ws-%d/node_modules\"\n", i)
+		}
+		for i, ws := range orderedWS {
+			if ws.TypeScript {
+				wsOut := ws.OutDir
+				if wsOut == "" {
+					wsOut = "dist"
+				}
+				fmt.Fprintf(&b, "        ln -sfn \"$out/app/ws-libs/ws-%d/%s\" \"$out/app/node_modules/%s\"\n", i, wsOut, ws.Name)
+			} else {
+				fmt.Fprintf(&b, "        ln -sfn \"$out/app/ws-libs/ws-%d\" \"$out/app/node_modules/%s\"\n", i, ws.Name)
+			}
+		}
+		fmt.Fprintf(&b, "        cat > \"$out/bin/%s\" <<EOF\n", pkgName)
 		b.WriteString("#!${tc.nodejs}/bin/node\n")
 		b.WriteString("\"use strict\";\n")
+		b.WriteString("const moduleApi = require(\"node:module\");\n")
 		b.WriteString("const path = require(\"node:path\");\n")
 		b.WriteString("const { pathToFileURL } = require(\"node:url\");\n")
+		b.WriteString("if (!process.env.NODE_DISABLE_COMPILE_CACHE && typeof moduleApi.enableCompileCache === \"function\") {\n")
+		b.WriteString("  try {\n")
+		b.WriteString("    const cdir = process.env.NODE_COMPILE_CACHE || (process.env.XDG_CACHE_HOME ? path.join(process.env.XDG_CACHE_HOME, \"nixpm\", \"v8-cache\") : (process.env.HOME ? path.join(process.env.HOME, \".cache\", \"nixpm\", \"v8-cache\") : \"\"));\n")
+		b.WriteString("    if (cdir) moduleApi.enableCompileCache({ directory: cdir, portable: true });\n")
+		b.WriteString("  } catch {}\n")
+		b.WriteString("}\n")
 		b.WriteString("const appDir = \"$out/app\";\n")
 		b.WriteString("require(path.join(appDir, \"nixpm-loader.cjs\")).installNixpmHooks(path.join(appDir, \"resolve-map.json\"));\n")
 		fmt.Fprintf(&b, "import(pathToFileURL(path.join(appDir, %s)).href).catch((err) => { console.error(err); process.exit(1); });\n", strconv.Quote(runEntry))
 		b.WriteString("EOF\n")
+		b.WriteString("      fi\n")
 		fmt.Fprintf(&b, "      chmod +x \"$out/bin/%s\"\n", pkgName)
 		b.WriteString("    '';\n")
 		b.WriteString("    installPhase = ''test -x \"$out/bin/" + pkgName + "\"'';\n")
@@ -636,6 +798,27 @@ func generatePackageNixExpr(
 		fmt.Fprintf(&b, "    name = %s;\n", strconv.Quote(imageName))
 		fmt.Fprintf(&b, "    tag = %s;\n", strconv.Quote(imageTag))
 		b.WriteString("    maxLayers = 100;\n")
+		// Explicit semantic OCI layer grouping: separate stable toolchain runtime and
+		// immutable third-party Nix store deps into lower cached layers so a 1-line edit
+		// to app code only uploads a tiny delta top layer!
+		switch lang {
+		case "js":
+			b.WriteString("    layers = [\n")
+			b.WriteString("      (n2c.buildLayer { deps = [ tc.nodejs ]; })\n")
+			if !jsBundled && len(allManifests) > 0 {
+				var depRefs []string
+				for i := range allManifests {
+					depRefs = append(depRefs, fmt.Sprintf("dep_%d", i))
+				}
+				fmt.Fprintf(&b, "      (n2c.buildLayer { deps = [ %s ]; })\n", strings.Join(depRefs, " "))
+			}
+			b.WriteString("    ];\n")
+		case "rust":
+			// Group dynamic native C runtime (glibc + tiny 197 KiB libgcc on Linux) into a lower cached layer
+			b.WriteString("    layers = lib.optionals pkgs.stdenv.hostPlatform.isLinux [\n")
+			b.WriteString("      (n2c.buildLayer { deps = [ pkgs.glibc (pkgs.stdenv.cc.cc.libgcc or pkgs.stdenv.cc.cc.lib) ]; })\n")
+			b.WriteString("    ];\n")
+		}
 		b.WriteString("    copyToRoot = pkgs.buildEnv {\n")
 		fmt.Fprintf(&b, "      name = %s;\n", strconv.Quote(pkgName+"-root"))
 		b.WriteString("      paths = [ appDrv ];\n")
@@ -666,4 +849,20 @@ func generatePackageNixExpr(
 // Nix never treats literal JS/JSON substrings as string interpolation.
 func nixQuote(s string) string {
 	return strings.ReplaceAll(strconv.Quote(s), "${", `\${`)
+}
+
+// hasNativeOrWasmAsset returns true if any resolved JS dependency ships a native
+// `.node` C++ addon or `.wasm` binary (which cannot be inlined into a single-file bundle).
+func hasNativeOrWasmAsset(pkgs []*nix.PkgManifest) bool {
+	for _, pm := range pkgs {
+		if pm.Ecosystem != "js" {
+			continue
+		}
+		for _, f := range pm.MetaStringSlice("runtimeFiles") {
+			if strings.HasSuffix(f, ".node") || strings.HasSuffix(f, ".wasm") {
+				return true
+			}
+		}
+	}
+	return false
 }

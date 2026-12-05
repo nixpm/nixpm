@@ -1,0 +1,3 @@
+{
+  "@lezer/go": ["1.0.0","npm:@lezer/go@1.0.0","sha256-F1tIn369M/TKjnflkTmafMjOtP8zAvF6NCUdUqW7Srs=",1708100012,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"Lezer-based Go grammar","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@headlessui/react": ["1.7.19","npm:@headlessui/react@1.7.19","sha256-5E+2HchjkbAmvVxvHfHPp+Y+5MYlRUpEpGiKX4d+318=",1713195713,["@tanstack/react-virtual","client-only"],{"desc":"A set of completely unstyled, fully accessible UI components for React, designed to integrate beautifully with Tailwind CSS.","license":"MIT"}]
+}

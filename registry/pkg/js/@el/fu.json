@@ -1,0 +1,3 @@
+{
+  "@electron/fuses": ["1.8.0","npm:@electron/fuses@1.8.0","sha256-8O0ZKcvCMOqcFovQPcvtlmIeRlCPR8As366+jwco+GY=",1711388505,["chalk","fs-extra","minimist"],{"bin":{"electron-fuses":"dist/bin.js"},"desc":"Flip Electron Fuses and customize your packaged build of Electron","license":"MIT"}]
+}

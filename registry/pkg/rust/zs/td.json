@@ -1,0 +1,4 @@
+{
+  "zstd-safe": ["7.3.0","crate:zstd-safe@7.3.0","sha256-GdUFWrgrUkq1vJcYowWXE5HJZJ+O0O5jjB2Xm4PhxoQ=",1788532281,["zstd-sys"],{"desc":"Safe low-level bindings for the zstd compression library.","edition":"2018","features":["arrays","default","legacy","zdict_builder"],"license":"BSD-3-Clause"}],
+  "zstd-sys": ["2.1.2+zstd.1.5.7","crate:zstd-sys@2.1.2+zstd.1.5.7","sha256-uQTfBw5nXEUrOTW0UY9fbKzVnYOU5x1IwZwZnw2J9D0=",1792169948,[],{"buildDeps":["cc","pkg-config"],"desc":"Low-level bindings for the zstd compression library.","edition":"2018","features":["default","legacy","zdict_builder"],"libs":["zstd"],"license":"BSD-3-Clause","native":["zstd"]}]
+}

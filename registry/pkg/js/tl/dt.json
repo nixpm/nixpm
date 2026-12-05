@@ -2,5 +2,6 @@
   "tldts": ["7.6.2","npm:tldts@7.6.2","sha256-JgeC86NOmxwstjn/93kNw2aTva1umol6rJxnycf6zR0=",1795774636,["tldts-core"],{"bin":{"tldts":"bin/cli.js"},"desc":"Library to work against complex domain names, subdomains and URIs.","license":"MIT"}],
   "tldts-core": ["7.6.2","npm:tldts-core@7.6.2","sha256-joGsV6PtyLgHnor32kb/3ObO89jfYG5D0yK9CgjT0zQ=",1795774687,[],{"desc":"tldts core primitives (internal module)","license":"MIT"}],
   "tldts-core@6": ["6.1.86","npm:tldts-core@6.1.86","sha256-7EtYb/KO0Rt3uhx0a7rWk1TaOQV5zTGSWCZ1Nk9o4jQ=",1744441756,[],{"desc":"tldts core primitives (internal module)","license":"MIT","pkg":"tldts-core"}],
+  "tldts-icann": ["7.0.29","npm:tldts-icann@7.0.29","sha256-6VkIV0oEVe61+fbb4R92AAJQdSjKi17IDNmvRyHYI3k=",1777378891,["tldts-core"],{"desc":"Library to work against complex domain names, subdomains and URIs. Only contains ICANN section.","license":"MIT"}],
   "tldts@6": ["6.1.86","npm:tldts@6.1.86","sha256-FdlrmCbCmj5Cg+dbxe/hXxK5ydMWCyc7vWTgn1YYoTw=",1744441761,[["tldts-core@6","tldts-core"]],{"bin":{"tldts":"bin/cli.js"},"desc":"Library to work against complex domain names, subdomains and URIs.","license":"MIT","pkg":"tldts"}]
 }

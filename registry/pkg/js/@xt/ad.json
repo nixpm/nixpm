@@ -1,0 +1,9 @@
+{
+  "@xterm/addon-canvas": ["0.7.0","npm:@xterm/addon-canvas@0.7.0","sha256-fkOXaVXUHy4gL+kUrAeG7oB6lKJluIK04H9S17N+RpM=",1712325715,[],{"license":"MIT"}],
+  "@xterm/addon-fit": ["0.11.0","npm:@xterm/addon-fit@0.11.0","sha256-W7UvELD7qWafLVdLSCK8/ijEgf8eltSqIf4u2ze8fhM=",1766411425,[],{"license":"MIT"}],
+  "@xterm/addon-search": ["0.16.0","npm:@xterm/addon-search@0.16.0","sha256-9Gp8qVZBDLaiG++wDAv1n7dCw6mrno6EUWhICSNXpXI=",1766411439,[],{"license":"MIT"}],
+  "@xterm/addon-serialize": ["0.13.0","npm:@xterm/addon-serialize@0.13.0","sha256-7wqhtxas0GpborAkFQxKXTGefTL80ItMBNvzefDWHKY=",1712325737,[],{"license":"MIT"}],
+  "@xterm/addon-unicode11": ["0.9.0","npm:@xterm/addon-unicode11@0.9.0","sha256-t3J3E4rnE11ri4BgYhqAbXvLdW+HVR/CAnMN8R05+kQ=",1766411448,[],{"license":"MIT"}],
+  "@xterm/addon-web-links": ["0.12.0","npm:@xterm/addon-web-links@0.12.0","sha256-4lwIoIMLpPTgZ/MHBioh+fim+hzHLJs5JiZ+uVwpJ8U=",1766411456,[],{"license":"MIT"}],
+  "@xterm/addon-webgl": ["0.19.0","npm:@xterm/addon-webgl@0.19.0","sha256-Gr0fcEPPmMyytG8vSYlfDMfoJS+rjrqAYaKfs/4UQ7Q=",1766411463,[],{"license":"MIT"}]
+}

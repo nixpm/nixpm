@@ -1,3 +1,4 @@
 {
-  "window-vibrancy": ["0.8.1","crate:window-vibrancy@0.8.1","sha256-t5GsJqWRNnlMGV8gyhmwusbMyHzRkP1UECvEQC+LzS0=",1790096733,["raw-window-handle"],{"build":false,"desc":"Make your windows vibrant.","license":"Apache-2.0 OR MIT"}]
+  "window-vibrancy": ["0.8.1","crate:window-vibrancy@0.8.1","sha256-t5GsJqWRNnlMGV8gyhmwusbMyHzRkP1UECvEQC+LzS0=",1790096733,["raw-window-handle"],{"build":false,"desc":"Make your windows vibrant.","license":"Apache-2.0 OR MIT"}],
+  "windows": ["0.62.2","crate:windows@0.62.2","sha256-oi1lVbiptg2L+chkBza043Y5fFhaNh6Isq7wLia0ZQc=",1759778389,[],{"build":false,"desc":"Rust for Windows","features":["default","std"],"license":"MIT OR Apache-2.0"}]
 }

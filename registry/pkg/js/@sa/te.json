@@ -1,0 +1,4 @@
+{
+  "@sanity/telemetry": ["0.9.0","npm:@sanity/telemetry@0.9.0","sha256-x0adbfAwKfCdAdMe3Ys+Bf2VYMQRWF67uGCaNVdB95c=",1773910451,["rxjs","typeid-js"],{"desc":"Utils for collecting telemetry data from Sanity CLI and Sanity Studio","license":"MIT"}],
+  "@sanity/template-validator": ["3.1.0","npm:@sanity/template-validator@3.1.0","sha256-rsVuCQm5ZgNEXWB1K+b1WihFQfQ0iYjIKSJaMQ3TmBk=",1773953524,["@actions/core","@actions/github","yaml"],{"bin":{"sanity-template-validate":"dist/cli.cjs","template-validator":"dist/cli.cjs"},"desc":"Sanity template validator for remote templates","license":"MIT"}]
+}

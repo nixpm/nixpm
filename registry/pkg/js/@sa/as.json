@@ -1,3 +1,5 @@
 {
+  "@sanity/asset-utils": ["2.3.0","npm:@sanity/asset-utils@2.3.0","sha256-WpKUzR2ISBXPf6STSl2nUJSE8c/zc0fxs7afHObzaug=",1756383450,[],{"license":"MIT"}],
+  "@sanity/assist": ["5.0.4","npm:@sanity/assist@5.0.4","sha256-P4lh+UgR73ld7dyMsDcdM11R6MC3qEOL9frApSSeFc0=",1768528517,["@portabletext/types","@sanity/client","@sanity/color","@sanity/icons","@sanity/incompatible-plugin","@sanity/ui","date-fns","get-random-values-esm","lodash","lodash-es","react-fast-compare","rxjs","rxjs-exhaustmap-with-trailing"],{"desc":"You create the instructions; Sanity AI Assist does the rest.","license":"MIT"}],
   "@sapphire/async-queue": ["1.5.5","npm:@sapphire/async-queue@1.5.5","sha256-Gz/rvfGLhmdxZ9WWlybi9BDgFg4XVVMh/be7LJ0Bn/k=",1731152304,[],{"desc":"Sequential asynchronous lock-based queue for promises","license":"MIT"}]
 }

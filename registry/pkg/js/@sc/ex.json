@@ -1,0 +1,3 @@
+{
+  "@scalar/express-api-reference": ["0.10.11","npm:@scalar/express-api-reference@0.10.11","sha256-eqHIQsdu0kNgTY1y33uufPcyCWdbIvna5lacWc6Mrwk=",1784239820,["@scalar/client-side-rendering"],{"desc":"Express middleware to serve beautiful, interactive API documentation from OpenAPI/Swagger documents.","license":"MIT"}]
+}

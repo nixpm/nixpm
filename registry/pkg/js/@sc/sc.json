@@ -1,3 +1,4 @@
 {
+  "@scalar/schemas": ["0.7.4","npm:@scalar/schemas@0.7.4","sha256-/eL1+yxj+5EzDxCbU96qnLiJ+yMoM8p22Bn/1TsEonc=",1784239791,["@scalar/helpers","@scalar/validation"],{"desc":"Schemas for Scalar packages","license":"MIT"}],
   "@scarf/scarf": ["1.4.0","npm:@scarf/scarf@1.4.0","sha256-fQjm8zR4B24z0sLI3Ui88fx4l/CU3eRXXhpQ1hvZdqw=",1730907755,[],{"desc":"Scarf is like Google Analytics for your npm packages. Gain insights into how your packages are installed and used, and by which companies.","license":"Apache-2.0"}]
 }

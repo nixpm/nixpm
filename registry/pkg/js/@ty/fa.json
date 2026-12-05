@@ -1,4 +1,5 @@
 {
   "@types/faker": ["6.6.11","npm:@types/faker@6.6.11","sha256-KRTU89i4Hg5xfpAGYWqBBLQeYZNDmomVySKFFR3S4gA=",1729646211,["faker"],{"desc":"Stub TypeScript definitions entry for faker, which provides its own types definitions","license":"MIT"}],
-  "@types/fancy-log": ["1.3.0","npm:@types/fancy-log@1.3.0","sha256-o01+TGmAxiypvluh7e7sqQhXFWPtCYbbS23OePymmos=",1509946152,[],{"desc":"TypeScript definitions for fancy-log","license":"MIT"}]
+  "@types/fancy-log": ["1.3.0","npm:@types/fancy-log@1.3.0","sha256-o01+TGmAxiypvluh7e7sqQhXFWPtCYbbS23OePymmos=",1509946152,[],{"desc":"TypeScript definitions for fancy-log","license":"MIT"}],
+  "@types/fast-levenshtein": ["0.0.1","npm:@types/fast-levenshtein@0.0.1","sha256-GKinLbXXIsHRONq5yHnjHjleaR0TzwfSsVuIUrg8cDQ=",1475603237,[],{"desc":"TypeScript definitions for fast-levenshtein","license":"MIT"}]
 }

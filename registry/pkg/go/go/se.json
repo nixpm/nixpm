@@ -1,4 +1,5 @@
 {
+  "cloud.google.com/go/secretmanager": ["v1.19.0","gomod:cloud.google.com/go/secretmanager@v1.19.0","sha256-Wmk/WLcz6Jxy4nE7MePk+TKq1hxF9pVtbeoD77ZoO0U=",1776121171,["cloud.google.com/go/iam","google.golang.org/genproto/googleapis/api","google.golang.org/grpc","google.golang.org/protobuf"]],
   "github.com/go-openapi/runtime/server-middleware": ["v0.33.5","gomod:github.com/go-openapi/runtime/server-middleware@v0.33.5","sha256-iOvdOLWf3GiugTr8jcyFo5iRr8Y/k2durXjlK7QY+sM=",1794989476],
   "github.com/gorilla/securecookie": ["v1.1.2","gomod:github.com/gorilla/securecookie@v1.1.2","sha256-KnmEHZhb2qPi4UmenbhwAmFp14gwfHeB38mnBLrgbgc=",1697627920],
   "github.com/gorilla/sessions": ["v1.4.0","gomod:github.com/gorilla/sessions@v1.4.0","sha256-F6fJvRLh7YyOWnyUaYDUAUuG57sLNvikfDZ7ycjoAL4=",1724162840,["github.com/gorilla/securecookie"]]

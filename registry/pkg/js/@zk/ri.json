@@ -1,0 +1,3 @@
+{
+  "@zkochan/rimraf": ["2.1.3","npm:@zkochan/rimraf@2.1.3","sha256-ASaurwoE3LvBHZUvHcFsLNz6GhNS4164MxA/bxb8yL8=",1692441383,["rimraf"],{"desc":"rm -rf for Node. Similar to rimraf but returns a promise","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "@redis/client": ["6.4.0","npm:@redis/client@6.4.0","sha256-b350JNhTI/db5wB2gAtDwN4StU0euSZPkQ+4gMMcH3I=",1795439661,[],{"license":"MIT"}]
+  "@redis/client": ["6.4.0","npm:@redis/client@6.4.0","sha256-b350JNhTI/db5wB2gAtDwN4StU0euSZPkQ+4gMMcH3I=",1795439661,[],{"license":"MIT"}],
+  "@redocly/cli": ["2.37.0","npm:@redocly/cli@2.37.0","sha256-nAofkr4L0QVn/1ue34FMB6AxrVYu8vyMsX8dj2edKKw=",1783062407,[],{"bin":{"openapi":"bin/cli.js","redocly":"bin/cli.js"},"license":"MIT"}]
 }

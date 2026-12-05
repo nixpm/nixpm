@@ -1,0 +1,5 @@
+{
+  "@tldraw/state": ["5.2.4","npm:@tldraw/state@5.2.4","sha256-+wIF3dZ6iCUojoYnXNiPLVkmXTQmSuLVTJwSRENCJf8=",1783619156,["@tldraw/utils"],{"desc":"tldraw infinite canvas SDK (state).","license":"MIT"}],
+  "@tldraw/state-react": ["5.2.4","npm:@tldraw/state-react@5.2.4","sha256-rTm0PCH5OPfipIibpBh0YYmRL+0BQ7gBH8lxZ7pzXFI=",1783619169,["@tldraw/state","@tldraw/utils"],{"desc":"tldraw infinite canvas SDK (react bindings for state).","license":"MIT"}],
+  "@tldraw/store": ["5.2.4","npm:@tldraw/store@5.2.4","sha256-EGWQhhQ0WEYZ/t1S/46kz01Dvh/QbD/lFJVJydYmTZA=",1783619182,["@tldraw/state","@tldraw/utils"],{"desc":"tldraw infinite canvas SDK (store).","license":"MIT"}]
+}

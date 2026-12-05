@@ -1,0 +1,3 @@
+{
+  "@sanity/id-utils": ["1.0.0","npm:@sanity/id-utils@1.0.0","sha256-/FgcNFF6sZcikXI9ijPB8IepsrafcEJVtoh9S4ZNqUU=",1731329296,["@sanity/uuid","lodash","ts-brand"],{"desc":"Utilities for working with Sanity document IDs","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@azure/storage-blob": ["12.26.0","npm:@azure/storage-blob@12.26.0","sha256-RlaGJECQirCNpMWl4PhNehI3WoJ29hKXkP+t3BY0G5c=",1732098865,["@azure/abort-controller","@azure/core-auth","@azure/core-client","@azure/core-http-compat","@azure/core-lro","@azure/core-paging","@azure/core-rest-pipeline","@azure/core-tracing","@azure/core-util","@azure/core-xml","@azure/logger","events","tslib"],{"desc":"Microsoft Azure Storage SDK for JavaScript - Blob","license":"MIT"}]
+}

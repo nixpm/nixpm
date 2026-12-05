@@ -1,5 +1,6 @@
 {
   "easy-extender": ["2.3.4","npm:easy-extender@2.3.4","sha256-ZHNx4UsU+AoTaNpKqBfD+9FMyXUvSMaqJQFkRMI51XQ=",1535296084,["lodash"],{"desc":"plugin/hooks interface"}],
   "easy-stack": ["1.0.1","npm:easy-stack@1.0.1","sha256-JC2ca+NCy95IDzlqUtru0hPGYFZFGdrqFaicryVpVBs=",1605128916,[],{"desc":"Simple JS stack with auto run for node and browsers","license":"MIT"}],
-  "easy-transform-stream": ["1.0.1","npm:easy-transform-stream@1.0.1","sha256-d+9c35E/cty6sL45bQkQz9Uhl1FjbwUqFPU8bc1fy70=",1698786956,[],{"desc":"Create a transform stream using await instead of callbacks","license":"MIT"}]
+  "easy-transform-stream": ["1.0.1","npm:easy-transform-stream@1.0.1","sha256-d+9c35E/cty6sL45bQkQz9Uhl1FjbwUqFPU8bc1fy70=",1698786956,[],{"desc":"Create a transform stream using await instead of callbacks","license":"MIT"}],
+  "easymde": ["2.20.0","npm:easymde@2.20.0","sha256-MVPBYbNb2p06pp7oDw9YHFdy9t+wX3PgRZfL7prZ3FA=",1741107889,["@types/codemirror","@types/marked","codemirror","codemirror-spell-checker","marked"],{"desc":"A simple, beautiful, and embeddable JavaScript Markdown editor that easy to use. Features include autosaving and spell checking.","license":"MIT"}]
 }

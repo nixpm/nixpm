@@ -1,0 +1,3 @@
+{
+  "@statsig/expo-bindings": ["3.33.0","npm:@statsig/expo-bindings@3.33.0","sha256-f+zr8XrWAT32aQqVhgccX0gspg4cgNu8byNXIBykxAk=",1776981776,["@statsig/client-core","@statsig/js-client","@statsig/react-bindings","@statsig/react-native-core"],{"license":"ISC"}]
+}

@@ -1,3 +1,4 @@
 {
-  "dependency-graph": ["1.0.0","npm:dependency-graph@1.0.0","sha256-XNfU/5c6tcwKAMfbeBzY0PdyEvomitwpial8GcFC10o=",1701821385,[],{"desc":"Simple dependency graph.","license":"MIT"}]
+  "dependency-graph": ["1.0.0","npm:dependency-graph@1.0.0","sha256-XNfU/5c6tcwKAMfbeBzY0PdyEvomitwpial8GcFC10o=",1701821385,[],{"desc":"Simple dependency graph.","license":"MIT"}],
+  "dependency-path": ["9.2.6","npm:dependency-path@9.2.6","sha256-A2PtJfER1FeikxgKc0LXOz6Mix+KTbOKaSCYU7XuomI=",1664758641,["@pnpm/crypto.base32-hash","@pnpm/types","encode-registry","semver"],{"desc":"Utilities for working with symlinked node_modules","license":"MIT"}]
 }

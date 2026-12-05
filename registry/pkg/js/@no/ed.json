@@ -1,3 +1,4 @@
 {
+  "@noble/ed25519": ["3.1.0","npm:@noble/ed25519@3.1.0","sha256-M7dBG5kWK/y45b8vw5iNkgeBv5of72mqV+4tqxxPLyI=",1775944373,[],{"desc":"Fastest 5KB JS implementation of ed25519 EDDSA signatures compliant with RFC8032, FIPS 186-5 & ZIP215","license":"MIT"}],
   "@nomicfoundation/edr": ["0.26.0","npm:@nomicfoundation/edr@0.26.0","sha256-l/eFGr+oBoutlkvhC9j5ZWS5fH3NVp0PE63ODgMeQsk=",1795187421,[],{"license":"MIT"}]
 }

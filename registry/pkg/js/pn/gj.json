@@ -1,0 +1,3 @@
+{
+  "pngjs": ["3.4.0","npm:pngjs@3.4.0","sha256-FoDUiljEJM2hi8XthbYHG0HVcUyXONqHeZAf7md4+CQ=",1552136457,[],{"desc":"PNG encoder/decoder in pure JS, supporting any bit size & interlace, async & sync with full test suite.","license":"MIT"}]
+}

@@ -1,3 +1,5 @@
 {
+  "@graphql-codegen/core": ["6.2.0","npm:@graphql-codegen/core@6.2.0","sha256-COSvVsUuL1XJ95TAaOAp4vxk3fGgmdbblU+1rjsrsWA=",1783346606,["@graphql-codegen/plugin-helpers","@graphql-tools/schema","@graphql-tools/utils","tslib"],{"license":"MIT"}],
+  "@graphql-tools/code-file-loader": ["8.1.32","npm:@graphql-tools/code-file-loader@8.1.32","sha256-muu++pAkthZ8FzUZsmRpf/Zxre0rDilQq0e4vwhZIrA=",1776944270,["@graphql-tools/graphql-tag-pluck","@graphql-tools/utils","globby","tslib","unixify"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}],
   "@graphql-typed-document-node/core": ["3.2.0","npm:@graphql-typed-document-node/core@3.2.0","sha256-NRvSNx2BC3aUkrRd5AdITkclFlgOQPDt4WZ7nBRmoGM=",1679293670,[],{"license":"MIT"}]
 }

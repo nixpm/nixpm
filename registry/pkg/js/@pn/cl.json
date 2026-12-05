@@ -1,0 +1,4 @@
+{
+  "@pnpm/cli-meta": ["3.0.8","npm:@pnpm/cli-meta@3.0.8","sha256-vwVwWBvwewWjWbzMvK0hpFa6tZ1A7dLKduqa66uPIvs=",1664758323,["@pnpm/types","load-json-file"],{"desc":"Reads the metainfo of the currently running pnpm instance","license":"MIT"}],
+  "@pnpm/cli-utils": ["0.7.43","npm:@pnpm/cli-utils@0.7.43","sha256-ehQ/9K5+eeTimfnDiHHSXBa5bthxdSYvUIj9KlWSVJk=",1665418488,["@pnpm/cli-meta","@pnpm/config","@pnpm/default-reporter","@pnpm/error","@pnpm/manifest-utils","@pnpm/package-is-installable","@pnpm/read-project-manifest","@pnpm/types","chalk","load-json-file"],{"desc":"Utils for pnpm commands","license":"MIT"}]
+}

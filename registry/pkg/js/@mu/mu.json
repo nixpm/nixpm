@@ -1,0 +1,6 @@
+{
+  "@mux/mux-data-google-ima": ["0.2.8","npm:@mux/mux-data-google-ima@0.2.8","sha256-Bli+nQl9dM7cpPQv8rR32egNlOeZ8ttuEKLtLBpmC3M=",1744045249,["mux-embed"],{"desc":"Mux Data SDK extension for monitoring Google IMA Ads with mux-embed","license":"MIT"}],
+  "@mux/mux-player": ["3.10.2","npm:@mux/mux-player@3.10.2","sha256-2dkwQ6Qu5MybCZDyBrtT9swg45QgkrKMrn47XjkZras=",1766096111,["@mux/mux-video","@mux/playback-core","media-chrome","player.style"],{"desc":"An open source Mux player web component that Just Works™","license":"MIT"}],
+  "@mux/mux-player-react": ["3.10.2","npm:@mux/mux-player-react@3.10.2","sha256-gqKlZnu9iGojTer/U15HvbHcOX+/bkKqoFJfiGM+PSc=",1766096119,["@mux/mux-player","@mux/playback-core","prop-types"],{"desc":"An open source Mux player for React that Just Works™","license":"MIT"}],
+  "@mux/mux-video": ["0.29.2","npm:@mux/mux-video@0.29.2","sha256-lwbXlft18e18CG8RMJ0YaMWtq7spXXLWYq8JKDD+kxM=",1766096123,["@mux/mux-data-google-ima","@mux/playback-core","castable-video","custom-media-element","media-tracks"],{"desc":"A custom mux video element for the browser that Just Works™","license":"MIT"}]
+}

@@ -1,0 +1,5 @@
+{
+  "@firebase/functions": ["0.13.2","npm:@firebase/functions@0.13.2","sha256-yhrXIT6bYnkSlhFGXMvT2OiVTGiyyjCK8E5QhvmCeeA=",1772207832,["@firebase/app-check-interop-types","@firebase/auth-interop-types","@firebase/component","@firebase/messaging-interop-types","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/functions-compat": ["0.4.2","npm:@firebase/functions-compat@0.4.2","sha256-8IQi6plgPoFX839W1FUPHKlsZ6vjkACWu3eqnw28PnU=",1772207838,["@firebase/component","@firebase/functions","@firebase/functions-types","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/functions-types": ["0.6.3","npm:@firebase/functions-types@0.6.3","sha256-BaxyV2Kyu82MI5t8cl86NN160Yikr7IbdNPhJXBhKrA=",1731597532,[],{"desc":"@firebase/functions Types","license":"Apache-2.0"}]
+}

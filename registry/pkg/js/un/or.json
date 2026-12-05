@@ -1,0 +1,3 @@
+{
+  "unorm": ["1.6.0","npm:unorm@1.6.0","sha256-dLSg1bFm8cfy+lr8D4nIGQaHaTVrlQetSfxHyX+EIOs=",1562327010,[],{"desc":"JavaScript Unicode 8.0 Normalization - NFC, NFD, NFKC, NFKD. Read <http://unicode.org/reports/tr15/> UAX #15 Unicode Normalization Forms.","license":"MIT or GPL-2.0"}]
+}

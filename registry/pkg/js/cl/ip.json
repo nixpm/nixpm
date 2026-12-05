@@ -1,4 +1,5 @@
 {
+  "clipanion": ["4.0.0-rc.4","npm:clipanion@4.0.0-rc.4","sha256-bEGoMesWY5dCpax7mhboDX4LAeG0hRNHP+jd/saOFDI=",1725614200,["typanion"],{"desc":"Type-safe CLI library / framework with no runtime dependencies","license":"MIT"}],
   "clipboard": ["2.0.11","npm:clipboard@2.0.11","sha256-gOTkzOKOkrekBEGUeRjXf8clMCmEIlYiDDKlg9glieU=",1651687300,["good-listener","select","tiny-emitter"],{"desc":"Modern copy to clipboard. No Flash. Just 2kb","license":"MIT"}],
   "clipboard-copy": ["3.2.0","npm:clipboard-copy@3.2.0","sha256-0pRaghpz0jWWT48ppyBoWgHuciXmvpnC74QMIWsR4Nk=",1604434474,[],{"desc":"Lightweight copy to clipboard for the web","license":"MIT"}],
   "clipboard-image": ["0.1.0","npm:clipboard-image@0.1.0","sha256-jqKCNkEQv5jxvSDYiuQ17EcW3sQJDjMyGlI218jGy9A=",1756296276,["run-jxa"],{"bin":{"clipboard-image":"cli.js"},"desc":"Get and set images on the macOS clipboard","license":"MIT"}],

@@ -1,0 +1,3 @@
+{
+  "koffi": ["3.3.2","npm:koffi@3.3.2","sha256-1ptyMbNioIgHgjgqqM6/uicim6NT/voAXxxfU5Ukg34=",1790532458,[],{"desc":"Fast and easy-to-use dynamic C FFI (foreign function interface) for Node.js","license":"MIT"}]
+}

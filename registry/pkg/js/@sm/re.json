@@ -1,0 +1,3 @@
+{
+  "@smakss/react-scroll-direction": ["4.0.4","npm:@smakss/react-scroll-direction@4.0.4","sha256-/mRNgHqIz9w+gY4j2JQY0iUQB1Z1cTd6jy+WSDnsV3Y=",1707809506,[],{"desc":"Enhance your React apps with advanced scroll detection using @smakss/react-scroll-direction. This powerful hook not only detects scroll direction but also provides scroll position information. Ideal for React, Remix, Next.js, and Gatsby pro","license":"MIT"}]
+}

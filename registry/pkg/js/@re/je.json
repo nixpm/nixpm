@@ -1,0 +1,3 @@
+{
+  "@react-native/jest-preset": ["0.86.3","npm:@react-native/jest-preset@0.86.3","sha256-3kjpMMH3P3RPsOPZ6UovMcQ1qIcSQjHCyatlTNABw5w=",1787578257,["@jest/create-cache-key-function","@react-native/js-polyfills","babel-jest","jest-environment-node","regenerator-runtime"],{"desc":"Jest preset for React Native apps","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/load": ["8.1.10","npm:@graphql-tools/load@8.1.10","sha256-osSSk88Vrqs4pycccZF2zaGl/0+N76wHBhP32DUPWw4=",1776944270,["@graphql-tools/schema","@graphql-tools/utils","p-limit","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

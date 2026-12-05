@@ -1,12 +1,16 @@
 {
+  "simple-code-frame": ["1.3.0","npm:simple-code-frame@1.3.0","sha256-5KigkluAMvJU6Wl1fqpDY6HyLflN54TeVPRpLIelWuk=",1674604886,["kolorist"],{"desc":"A tiny utility to create code frames","license":"MIT"}],
   "simple-concat": ["1.0.1","npm:simple-concat@1.0.1","sha256-DRNOwhXSWMUSt3NmuJZi5axuvunwDVFvQnjlsG8N9+s=",1594960584,[],{"desc":"Super-minimalist version of `concat-stream`. Less than 15 lines!","license":"MIT"}],
   "simple-get": ["4.0.1","npm:simple-get@4.0.1","sha256-zaiktkv5aVFkI0KQJrve56rS0QnzgW/T6QhgTO+790g=",1643081033,[["decompress-response@6","decompress-response"],"once","simple-concat"],{"desc":"Simplest way to make http get requests. Supports HTTPS, redirects, gzip/deflate, streams in < 100 lines.","license":"MIT"}],
   "simple-git": ["4.1.0","npm:simple-git@4.1.0","sha256-7UEtBM1YGTj+M8K3myt84B1NOBw2kgLRwA9uq/ZDoNA=",1794853539,["@kwsites/file-exists","@kwsites/promise-deferred","@simple-git/args-pathspec","@simple-git/argv-parser","debug"],{"desc":"Simple GIT interface for node.js","license":"MIT"}],
   "simple-html-tokenizer": ["1.0.0","npm:simple-html-tokenizer@1.0.0","sha256-iFNjmRxm7VerZ6VN+3dCR9Xhsk4nhmPm69TFG5I9BOA=",1792171450,[],{"desc":"Simple HTML Tokenizer is a lightweight JavaScript library that can be used to tokenize the kind of HTML normally found in templates.","license":"MIT"}],
+  "simple-lru-cache": ["0.0.2","npm:simple-lru-cache@0.0.2","sha256-9LpBUEdGCVmuVUSfZiUQAO0bdjb8W8ZspTGB1DNrt98=",1427808757],
   "simple-plist": ["1.4.0","npm:simple-plist@1.4.0","sha256-VIt0LfG8WuEkBGu3/fqm1fQBZJBPzswW11YoYXJBALs=",1657465222,["bplist-creator",["bplist-parser@0.3","bplist-parser"],["plist@3","plist"]],{"desc":"A wrapper utility for interacting with plist data.","license":"MIT"}],
   "simple-swizzle": ["0.2.4","npm:simple-swizzle@0.2.4","sha256-0IJ9D0c57IH2jD02Mrz1kItDC3K7WRNrEpP0YP3uoN4=",1757780361,["is-arrayish"],{"desc":"Simply swizzle your arguments","license":"MIT"}],
   "simple-update-notifier": ["2.0.0","npm:simple-update-notifier@2.0.0","sha256-QY5XR8ZVazUB42vsN3CzDajXlKXxW57ioN0b7tlFWHM=",1687780547,["semver"],{"desc":"Simple update notifier to check for npm updates for cli applications","license":"MIT"}],
+  "simple-wcswidth": ["1.1.2","npm:simple-wcswidth@1.1.2","sha256-rABMOf/BOGfXqo5OyTgNyIJ5B5Vm3Yx7/f8DkeuEOZE=",1750919510,[],{"desc":"Simplified JS/TS implementation of wcswidth() written by Markus Kuhn in C","license":"MIT"}],
   "simple-xml-to-json": ["1.2.7","npm:simple-xml-to-json@1.2.7","sha256-OcPiakR9gHaQHXYSiq4OXo9DpfvkZviRjInFRVJSmMs=",1775552860,[],{"desc":"Convert XML to JSON - Fast & Simple","license":"MIT"}],
+  "simple-zstd": ["1.4.2","npm:simple-zstd@1.4.2","sha256-vXxpK4RcpkT/iSysPS+UgmKsfqkws1/TrSDch2okg4A=",1666146546,["is-zst","peek-stream","process-streams","through2"],{"desc":"Node.js interface to the system installed zstd.","license":"MIT"}],
   "simplebar": ["4.2.3","npm:simplebar@4.2.3","sha256-pXc497kBWpF4BID5wYmqpq79CoQmTebDKj91XMKGUhA=",1568937076,["can-use-dom","core-js","lodash.debounce","lodash.memoize","lodash.throttle","resize-observer-polyfill"],{"desc":"Scrollbars, simpler.","license":"MIT"}],
   "simplebar-react": ["1.2.3","npm:simplebar-react@1.2.3","sha256-JkMYVafy3GEHXfCbezCgvKipE5nnAc64qpXLdY8mHdc=",1568937080,["prop-types","simplebar"],{"desc":"React component for SimpleBar","license":"MIT"}]
 }

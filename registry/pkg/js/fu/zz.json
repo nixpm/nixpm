@@ -1,3 +1,4 @@
 {
+  "fuzzball": ["1.4.0","npm:fuzzball@1.4.0","sha256-1v04tFrDTpivR0lwMkgwtD9/U8KliwWo2RckI5m2HMo=",1617325999,["heap","setimmediate","string.fromcodepoint","string.prototype.codepointat"],{"desc":"Fuzzy string matching algorithms and utilities, port of the fuzzywuzzy Python library.","license":"GPL-2.0"}],
   "fuzzysort": ["4.0.2","npm:fuzzysort@4.0.2","sha256-+BRy794ZgFSrB/CjNb8C97nQlM2S+DP8xY1LZcrepoE=",1786605452,[],{"desc":"Fast SublimeText-like fuzzy search for JavaScript","license":"MIT"}]
 }

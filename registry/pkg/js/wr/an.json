@@ -1,0 +1,3 @@
+{
+  "wrangler": ["4.123.0","npm:wrangler@4.123.0","sha256-IsVjlrPKGmTKsisZd9j65DhDztFux2f/jSrH8NiUjjI=",1786637356,["@cloudflare/kv-asset-handler","@cloudflare/unenv-preset","blake3-wasm","esbuild","miniflare","path-to-regexp","unenv","workerd"],{"bin":{"cf-wrangler":"bin/cf-wrangler.js","wrangler":"bin/wrangler.js","wrangler2":"bin/wrangler.js"},"desc":"Command-line interface for all things Cloudflare Workers","license":"MIT OR Apache-2.0"}]
+}

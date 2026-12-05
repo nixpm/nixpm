@@ -1,0 +1,3 @@
+{
+  "legacy-javascript": ["0.0.4","npm:legacy-javascript@0.0.4","sha256-b+yqtrdcsmveA8sUiZzQ/tQKyyQoNC5FDncxtOMMCHg=",1792786280,[],{"desc":"Identify legacy polyfills and code transforms","license":"Apache-2.0"}]
+}

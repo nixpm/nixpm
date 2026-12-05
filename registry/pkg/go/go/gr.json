@@ -1,4 +1,5 @@
 {
+  "github.com/GoogleCloudPlatform/grpc-gcp-go/grpcgcp": ["v1.6.0","gomod:github.com/GoogleCloudPlatform/grpc-gcp-go/grpcgcp@v1.6.0","sha256-dFdNrkTX9GGVm4nA6IZ79p+MBQ79IMdFy5lqKDFdyu4=",1762365843,["github.com/golang/mock","github.com/google/go-cmp","go.opentelemetry.io/otel","go.opentelemetry.io/otel/metric","go.opentelemetry.io/otel/sdk/metric","google.golang.org/grpc","google.golang.org/protobuf"]],
   "github.com/golang/groupcache": ["v0.0.0-20241129210726-2c02b8208cf8","gomod:github.com/golang/groupcache@v0.0.0-20241129210726-2c02b8208cf8","sha256-P/3XCpfbs8NrpoDyCAVynO5hsZeVuZfEhR8IhklUo7c=",1732914446,["github.com/golang/protobuf"]],
   "github.com/google/go-replayers/grpcreplay": ["v1.5.1","gomod:github.com/google/go-replayers/grpcreplay@v1.5.1","sha256-lqoVC8ZCuj1UZUcrHEz2nzqgOcDXnOmLfHDWAmxp7oA=",1789077175,["google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

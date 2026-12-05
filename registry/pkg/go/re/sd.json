@@ -1,0 +1,3 @@
+{
+  "github.com/restatedev/sdk-go": ["v1.0.2","gomod:github.com/restatedev/sdk-go@v1.0.2","sha256-TqOj1kAWlPfjPLHx5/j9kZe1FXPe4Jut7Atz8MmrVQk=",1784017918,["github.com/golang-jwt/jwt/v5","github.com/google/uuid","github.com/invopop/jsonschema","github.com/mr-tron/base58","github.com/stretchr/testify","github.com/tetratelabs/wazero","go.opentelemetry.io/otel","google.golang.org/protobuf"]]
+}

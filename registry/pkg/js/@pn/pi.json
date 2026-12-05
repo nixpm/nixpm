@@ -1,0 +1,4 @@
+{
+  "@pnpm/pick-fetcher": ["1.0.0","npm:@pnpm/pick-fetcher@1.0.0","sha256-+mvoK0JKdXA/kC8kIkmk0PWYXEwDvbSuzYAu29SKK44=",1660125102,[],{"desc":"Pick a package fetcher by type","license":"MIT"}],
+  "@pnpm/pick-registry-for-package": ["3.0.8","npm:@pnpm/pick-registry-for-package@3.0.8","sha256-3DXaAwxUfR9m4V32NgyZa7z/nULNbg9hG0TutI97dKM=",1664758359,["@pnpm/types"],{"desc":"Picks the right registry for the package from a registries config","license":"MIT"}]
+}

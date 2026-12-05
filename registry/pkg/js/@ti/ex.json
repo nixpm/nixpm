@@ -11,6 +11,7 @@
   "@tiptap/extension-gapcursor": ["3.35.1","npm:@tiptap/extension-gapcursor@3.35.1","sha256-3aLmk0aJOeQSOxM9Qxwxt6b3qmxu1wD2MmQzwIxyzZU=",1795784341,[],{"desc":"gapcursor extension for tiptap","license":"MIT"}],
   "@tiptap/extension-hard-break": ["3.35.1","npm:@tiptap/extension-hard-break@3.35.1","sha256-Uv3wO8QCZJ/zJ/oHk30yUaCqk+WWpYi4gQ+/w4vDYg4=",1795784322,[],{"desc":"hard break extension for tiptap","license":"MIT"}],
   "@tiptap/extension-heading": ["3.35.1","npm:@tiptap/extension-heading@3.35.1","sha256-i2v7+dr+TWdJXO+P4w3eGWL1r21tYzzCpPMupyTxavI=",1795784323,[],{"desc":"heading extension for tiptap","license":"MIT"}],
+  "@tiptap/extension-highlight": ["3.19.0","npm:@tiptap/extension-highlight@3.19.0","sha256-2nrdXJTTm7LZNPYv9SOFLpqRw9EPKeCgceOfR3rBep4=",1770137276,[],{"desc":"highlight extension for tiptap","license":"MIT"}],
   "@tiptap/extension-horizontal-rule": ["3.35.1","npm:@tiptap/extension-horizontal-rule@3.35.1","sha256-9WKLO0H0KATbtMrONPIGKZNUM+uiVgy6/l4Ocd4pe54=",1795784373,[],{"desc":"horizontal rule extension for tiptap","license":"MIT"}],
   "@tiptap/extension-italic": ["3.35.1","npm:@tiptap/extension-italic@3.35.1","sha256-MQpBcDrOkeunDNhwOW/p/TecAulZj9qEXQozN8YgHog=",1795784434,[],{"desc":"italic extension for tiptap","license":"MIT"}],
   "@tiptap/extension-link": ["3.35.1","npm:@tiptap/extension-link@3.35.1","sha256-bY6I9SS7qsxhwOYz0pJDvdgQXIudsiImIuUaV42xzAo=",1795784321,["linkifyjs"],{"desc":"link extension for tiptap","license":"MIT"}],

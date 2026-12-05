@@ -1,0 +1,3 @@
+{
+  "octokit": ["3.1.2","npm:octokit@3.1.2","sha256-paGJZJY6n3Ye0qiNCTcpD8H+bfsuUaYBPqJi1RvDkzM=",1700066421,["@octokit/app","@octokit/core","@octokit/oauth-app","@octokit/plugin-paginate-graphql","@octokit/plugin-paginate-rest","@octokit/plugin-rest-endpoint-methods","@octokit/plugin-retry","@octokit/plugin-throttling","@octokit/request-error","@octokit/types"],{"desc":"The all-batteries-included GitHub SDK for Browsers, Node.js, and Deno","license":"MIT"}]
+}

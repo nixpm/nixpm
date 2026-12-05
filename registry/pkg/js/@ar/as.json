@@ -1,0 +1,3 @@
+{
+  "@architect/asap": ["7.0.10","npm:@architect/asap@7.0.10","sha256-20V+Qecc19gw1ABotN0E4HNsrCGdtKPWADE2eGh8oCY=",1714414640,["@aws-lite/client","@aws-lite/s3"],{"desc":"Architect Static Asset Proxy (ASAP) - a helpful library for Lambda-based static asset delivery","license":"Apache-2.0"}]
+}

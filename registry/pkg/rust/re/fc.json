@@ -1,0 +1,3 @@
+{
+  "refcell-lock-api": ["0.1.0","crate:refcell-lock-api@0.1.0","sha256-taqo8+Jvj/f+uxHCo9LZILMxbTgedQctwxtxHB32SHU=",1705421924,["lock_api@0.4"],{"buildDeps":["cfg_aliases"],"desc":"A single-threaded implementation of lock_api for RefCell, to alllow abstracting between single-threaded & multi-threaded code","features":["default"],"license":"Apache-2.0 OR MIT"}]
+}

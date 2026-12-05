@@ -1,0 +1,4 @@
+{
+  "@segment/isodate": ["1.0.3","npm:@segment/isodate@1.0.3","sha256-nwQxFq1QcrWfB1FFCNBtAVMHHssx/fGFU/UyfQiCENQ=",1507843424,[],{"desc":"Parse an ISO date string into a Date","license":"SEE LICENSE IN LICENSE"}],
+  "@segment/isodate-traverse": ["1.1.1","npm:@segment/isodate-traverse@1.1.1","sha256-CIZplYnGLwKFvnWN6GYSf56Em2OP1jEgft2tE8hsvR4=",1621970797,["@segment/isodate"],{"desc":"Traverse an object and convert all ISO strings into Dates.","license":"SEE LICENSE IN LICENSE"}]
+}

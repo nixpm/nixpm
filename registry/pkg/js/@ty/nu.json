@@ -1,0 +1,3 @@
+{
+  "@types/nunjucks": ["3.2.6","npm:@types/nunjucks@3.2.6","sha256-hh6B5zh+QosjKNBmYCaGwJESgj1XYBqdbQGatlhDIqA=",1699359107,[],{"desc":"TypeScript definitions for nunjucks","license":"MIT"}]
+}

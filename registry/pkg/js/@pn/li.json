@@ -1,0 +1,4 @@
+{
+  "@pnpm/lifecycle": ["13.1.12","npm:@pnpm/lifecycle@13.1.12","sha256-k+rpg0m4oLM/b7Cm4+KGop4tIlhf35wlBACVzS0Xs8w=",1665418309,["@pnpm/core-loggers","@pnpm/directory-fetcher","@pnpm/npm-lifecycle","@pnpm/read-package-json","@pnpm/store-controller-types","@pnpm/types","path-exists","run-groups"],{"desc":"Package lifecycle hook runner","license":"MIT"}],
+  "@pnpm/link-bins": ["7.2.10","npm:@pnpm/link-bins@7.2.10","sha256-Hxum3edxYjENrDvDx/n8Zb4PIbGUimDRFoh0jLgOVyQ=",1665418295,["@pnpm/error","@pnpm/manifest-utils","@pnpm/package-bins","@pnpm/read-modules-dir","@pnpm/read-package-json","@pnpm/read-project-manifest","@pnpm/types","@zkochan/cmd-shim","@zkochan/rimraf","bin-links","is-subdir","is-windows","normalize-path","p-settle","ramda","symlink-dir"],{"desc":"Link bins to node_modules/.bin","license":"MIT"}]
+}

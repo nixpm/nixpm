@@ -1,3 +1,4 @@
 {
-  "@apollo/client": ["4.3.8","npm:@apollo/client@4.3.8","sha256-kCBXBVdrXLOhSFmle9qziUP9DZ4ay11QOoQR1yQLsDM=",1794267222,["@graphql-typed-document-node/core","@wry/caches","@wry/equality","@wry/trie","graphql-tag","optimism","tslib"],{"desc":"A fully-featured caching GraphQL client.","license":"MIT"}]
+  "@apollo/client": ["4.3.8","npm:@apollo/client@4.3.8","sha256-kCBXBVdrXLOhSFmle9qziUP9DZ4ay11QOoQR1yQLsDM=",1794267222,["@graphql-typed-document-node/core","@wry/caches","@wry/equality","@wry/trie","graphql-tag","optimism","tslib"],{"desc":"A fully-featured caching GraphQL client.","license":"MIT"}],
+  "@apollo/client-devtools-vscode": ["4.25.5","npm:@apollo/client-devtools-vscode@4.25.5","sha256-kSDeMQldtts2UZ3L2pR6v8QcZ7Ox/ZtF2OPTEQYCzoM=",1777322440,["semver"],{"license":"MIT"}]
 }

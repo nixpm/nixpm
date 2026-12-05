@@ -1,0 +1,4 @@
+{
+  "@types/event-source-polyfill": ["1.0.5","npm:@types/event-source-polyfill@1.0.5","sha256-ng1f+WIumvSRH+Dl0fN9I+MtpBLnWk/1X5Y5J07SW28=",1700524950,[],{"desc":"TypeScript definitions for event-source-polyfill","license":"MIT"}],
+  "@types/eventsource": ["1.1.15","npm:@types/eventsource@1.1.15","sha256-uj2fSSZ0acyoujqTTl17K4gPQP0LuGCfGh2V1bBrbYU=",1699324044,[],{"desc":"TypeScript definitions for eventsource","license":"MIT"}]
+}

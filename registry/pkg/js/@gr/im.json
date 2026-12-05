@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/import": ["7.1.14","npm:@graphql-tools/import@7.1.14","sha256-Iolu0H+bV1lwA/uKVTHFPKbBz8CVpblYoC7UewU3DZ4=",1776944267,["@graphql-tools/utils","resolve-from","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

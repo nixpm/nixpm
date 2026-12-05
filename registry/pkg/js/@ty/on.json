@@ -1,0 +1,3 @@
+{
+  "@types/on-headers": ["1.0.4","npm:@types/on-headers@1.0.4","sha256-AwCoHc9A9psmbkZYJM82rcHrQwOCpYM4PbmdTDg0Hgg=",1749262713,["@types/node"],{"desc":"TypeScript definitions for on-headers","license":"MIT"}]
+}

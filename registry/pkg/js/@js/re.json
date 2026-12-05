@@ -1,0 +1,3 @@
+{
+  "@jsep-plugin/regex": ["1.0.4","npm:@jsep-plugin/regex@1.0.4","sha256-2NCoZzPiaPjTITU3DEyrDl/0BrbVmJiiJ7MyL9wDaJc=",1730818529,[],{"desc":"Adds regex expression support","license":"MIT"}]
+}

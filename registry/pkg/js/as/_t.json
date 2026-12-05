@@ -1,0 +1,3 @@
+{
+  "as-table": ["1.0.55","npm:as-table@1.0.55","sha256-qfON5YFEaKCqTSp1sf9p14GioFiasSTLmGc4fmPDpJU=",1568294471,["printable-characters"],{"desc":"A simple function that print objects / arrays as ASCII tables. Handles ANSI styling and weird 💩 Unicode emoji symbols – they won't break the layout.","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@datadog/mobile-react-native": ["3.8.0","npm:@datadog/mobile-react-native@3.8.0","sha256-osNwFQ2Cdq/muYxkoLhUgrQwgjWwgIxjx4fHfI0BrYE=",1790069879,["@datadog/flagging-core","big-integer"],{"desc":"A client-side React Native module to interact with Datadog","license":"Apache-2.0"}],
+  "@datadog/mobile-react-navigation": ["3.8.0","npm:@datadog/mobile-react-navigation@3.8.0","sha256-xUO+0rmGVODGdU6nqdVOjdmyTaL8KKSSfV84yOF6VFQ=",1790069736,[],{"desc":"A client-side React Native module to interact with Datadog","license":"Apache-2.0"}]
+}

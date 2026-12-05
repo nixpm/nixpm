@@ -1,0 +1,3 @@
+{
+  "@zkochan/retry": ["0.2.0","npm:@zkochan/retry@0.2.0","sha256-yV0AvSncELb032mFA2N9CALXBPwPPzuYQXvliIwIA1w=",1591486615,[],{"desc":"Abstraction for exponential and custom retry strategies for failed operations.","license":"MIT"}]
+}

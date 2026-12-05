@@ -1,0 +1,3 @@
+{
+  "comver-to-semver": ["1.0.0","npm:comver-to-semver@1.0.0","sha256-AMBDbqakMUbyPY9XkwsTgT221Brt/i4XZQQ9A9zpAvQ=",1617580779,[],{"desc":"Converts a comver (compatible version) to a semver (semantic version).","license":"MIT"}]
+}

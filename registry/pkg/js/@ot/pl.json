@@ -1,0 +1,4 @@
+{
+  "@otplib/plugin-base32-scure": ["13.5.0","npm:@otplib/plugin-base32-scure@13.5.0","sha256-tV3JW+7nGKKiP7XnsfaRaB71+wjmhDcx0c/LNXczfp8=",1787323606,["@otplib/core","@scure/base"],{"desc":"Base32 plugin for otplib using @scure/base","license":"MIT"}],
+  "@otplib/plugin-crypto-noble": ["13.5.0","npm:@otplib/plugin-crypto-noble@13.5.0","sha256-JyRhv7K63Ds35WfcyIG5krxO6mYE/1AoeVSXhVnfsQU=",1787323670,["@noble/hashes","@otplib/core"],{"desc":"Pure JavaScript crypto implementation using noble-hashes for otplib","license":"MIT"}]
+}

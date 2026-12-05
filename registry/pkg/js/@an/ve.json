@@ -1,0 +1,3 @@
+{
+  "@anthropic-ai/vertex-sdk": ["0.14.4","npm:@anthropic-ai/vertex-sdk@0.14.4","sha256-/Cs3+facJK8R/6owcwDBRvAP1dBrR6IeX/1Ctdx0FH8=",1771531604,["@anthropic-ai/sdk","google-auth-library"],{"desc":"The official TypeScript library for the Anthropic Vertex API","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@ianvs/prettier-plugin-sort-imports": ["4.7.0","npm:@ianvs/prettier-plugin-sort-imports@4.7.0","sha256-qoC1VSghrRIdLIfB5IdXg3bT/DvxK8M3r7TAXV9QSBc=",1756381043,["@babel/generator","@babel/parser","@babel/traverse","@babel/types","semver"],{"desc":"A prettier plugins to sort imports in provided RegEx order","license":"Apache-2.0"}]
+}

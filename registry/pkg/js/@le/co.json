@@ -1,0 +1,3 @@
+{
+  "@lezer/common": ["1.5.2","npm:@lezer/common@1.5.2","sha256-GjO809HcQA5GJm9pUuKfjTKSbgYlbau5aTZE+P8e/zQ=",1775650935,[],{"desc":"Syntax tree data structure and parser interfaces for the lezer parser","license":"MIT"}]
+}

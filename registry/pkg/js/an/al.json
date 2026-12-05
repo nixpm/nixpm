@@ -1,0 +1,3 @@
+{
+  "analytics-node": ["6.2.0","npm:analytics-node@6.2.0","sha256-+sz3ee8savNohZGZ5mksVuyrXrxq5veDsNIHEcwUdIA=",1659463287,["@segment/loosely-validate-event","axios","axios-retry","lodash.isstring","md5","ms","remove-trailing-slash","uuid"],{"desc":"The hassle-free way to integrate analytics into any Node.js application","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@langchain/anthropic": ["1.3.3","npm:@langchain/anthropic@1.3.3","sha256-91rvDpBvSLRDeBR/Q4J/vIlDPp87Fegn2aTy/16vNBA=",1766447057,["@anthropic-ai/sdk","zod"],{"desc":"Anthropic integrations for LangChain.js","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@oslojs/encoding": ["1.1.0","npm:@oslojs/encoding@1.1.0","sha256-/uEpsL7OUqd+aa2/02Jx6MO4uEbXVbjn2h2TFd51QEo=",1727176104,[],{"desc":"Runtime-agnostic library for encoding and decoding data","license":"MIT"}]
+}

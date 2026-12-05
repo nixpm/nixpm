@@ -1,0 +1,3 @@
+{
+  "@mdx-js/mdx": ["3.1.1","npm:@mdx-js/mdx@3.1.1","sha256-DEMyNWPS2fMHmoclVuynFBjc+RO1NPmRY7mHEKVpWiI=",1756490574,["@types/estree","@types/estree-jsx","@types/hast","@types/mdx","acorn","collapse-white-space","devlop","estree-util-is-identifier-name","estree-util-scope","estree-walker","hast-util-to-jsx-runtime","markdown-extensions","recma-build-jsx","recma-jsx","recma-stringify","rehype-recma","remark-mdx","remark-parse","remark-rehype","source-map","unified","unist-util-position-from-estree","unist-util-stringify-position","unist-util-visit","vfile"],{"desc":"MDX compiler","license":"MIT"}]
+}

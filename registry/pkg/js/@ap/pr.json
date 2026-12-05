@@ -1,0 +1,3 @@
+{
+  "@apollo/protobufjs": ["1.2.7","npm:@apollo/protobufjs@1.2.7","sha256-6mVZaTueGIVYR7FoFzgqUPH5uNeyb/yDUE/RmHQTddI=",1668020617,["@protobufjs/aspromise","@protobufjs/base64","@protobufjs/codegen","@protobufjs/eventemitter","@protobufjs/fetch","@protobufjs/float","@protobufjs/inquire","@protobufjs/path","@protobufjs/pool","@protobufjs/utf8","@types/long","long"],{"bin":{"apollo-pbjs":"bin/pbjs","apollo-pbts":"bin/pbts"},"desc":"Protocol Buffers for JavaScript (& TypeScript).","license":"BSD-3-Clause"}]
+}

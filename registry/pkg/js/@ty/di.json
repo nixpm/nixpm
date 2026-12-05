@@ -1,0 +1,4 @@
+{
+  "@types/diff": ["5.2.1","npm:@types/diff@5.2.1","sha256-QlAGOG2cGXuvoiBaIfNQHYXMPqQ3uPOT0aQNkSonaII=",1715022408,[],{"desc":"TypeScript definitions for diff","license":"MIT"}],
+  "@types/diff-match-patch": ["1.0.36","npm:@types/diff-match-patch@1.0.36","sha256-rvFTvm2RYPTfWFW/LTyGsId2irLxlZ/RDYe3OCG8NcI=",1699321550,[],{"desc":"TypeScript definitions for diff-match-patch","license":"MIT"}]
+}

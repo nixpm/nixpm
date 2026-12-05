@@ -1,0 +1,3 @@
+{
+  "@langchain/openai": ["1.2.0","npm:@langchain/openai@1.2.0","sha256-1GeB2/WPYYDMBSkeL7gw59vnCAKd4p48gxavdgQGdF4=",1765590930,["js-tiktoken","openai","zod"],{"desc":"OpenAI integrations for LangChain.js","license":"MIT"}]
+}

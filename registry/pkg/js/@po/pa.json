@@ -1,0 +1,3 @@
+{
+  "@portabletext/patches": ["2.0.4","npm:@portabletext/patches@2.0.4","sha256-AR/entCPA0h2WZMF/ovR5AYvZ5LBSa2XTUHZf9xXSZ0=",1766134192,["@sanity/diff-match-patch"],{"desc":"Portable Text Patches","license":"MIT"}]
+}

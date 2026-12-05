@@ -1,4 +1,5 @@
 {
+  "@esbuild-kit/core-utils": ["3.3.2","npm:@esbuild-kit/core-utils@3.3.2","sha256-z7bqw+ebkD+BiLdhD/5V7yKzXWYL7Rnlg2Uui6x37qc=",1694932388,["esbuild","source-map-support"],{"license":"MIT"}],
   "@eslint/compat": ["2.1.1","npm:@eslint/compat@2.1.1","sha256-TCzi/Mh7okoN8UlpZj2ENNmvbXTSHAYYsOLICfLKs/Y=",1788458998,["@eslint/core"],{"desc":"Compatibility utilities for ESLint","license":"Apache-2.0"}],
   "@eslint/config-array": ["0.23.7","npm:@eslint/config-array@0.23.7","sha256-i3SaOzjL32jh6uD16BD1KzxFXOizwD8rRMyzk+Sdwco=",1795793502,["@eslint/object-schema","debug","minimatch"]],
   "@eslint/config-array@0.21": ["0.21.2","npm:@eslint/config-array@0.21.2","sha256-eB85IWhgn4GYWZMUSeYgGSxHWdQ55wvNMpK29ti6+uo=",1772826285,[["@eslint/object-schema@2","@eslint/object-schema"],"debug",["minimatch@3","minimatch"]],{"desc":"General purpose glob-based configuration matching.","license":"Apache-2.0","pkg":"@eslint/config-array"}],

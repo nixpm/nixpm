@@ -4,5 +4,6 @@
   "plur@2": ["2.1.2","npm:plur@2.1.2","sha256-rg+N35nvXaQbDdvHH+k2/90TpiALJVmqJHLeQPVzMY8=",1450831419,[["irregular-plurals@1","irregular-plurals"]],{"desc":"Pluralize a word","license":"MIT","pkg":"plur"}],
   "plur@4": ["4.0.0","npm:plur@4.0.0","sha256-RiqoQGPh4/7D6AhDhkj084SNDPFiX7McxTgRHfvTgT0=",1581859615,["irregular-plurals"],{"desc":"Pluralize a word","license":"MIT","pkg":"plur"}],
   "pluralize": ["8.0.0","npm:pluralize@8.0.0","sha256-wyLcwYza0VRL/p5nLmBCv/A+lyrG24xV4Hn2+Ui59CQ=",1558760817,[],{"desc":"Pluralize and singularize any word","license":"MIT"}],
+  "pluralize-esm": ["9.0.5","npm:pluralize-esm@9.0.5","sha256-YdelmKfXOanQp6MqdaIrd7bdJb/zY8C90BTesIys7Bc=",1674180278,[],{"desc":"Pluralize and singularize any word","license":"MIT"}],
   "pluralize@7": ["7.0.0","npm:pluralize@7.0.0","sha256-kmptsAE3F25nDMXhfry2DWkEb7zDUGPjo3lCUPrZ6qk=",1503253117,[],{"desc":"Pluralize and singularize any word","license":"MIT","pkg":"pluralize"}]
 }

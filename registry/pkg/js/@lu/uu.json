@@ -1,0 +1,3 @@
+{
+  "@lukeed/uuid": ["2.0.1","npm:@lukeed/uuid@2.0.1","sha256-lM6vmIYT9ml+L0oayLI1csg3S9IsuxVjlCCXJAH1YYs=",1680292664,["@lukeed/csprng"],{"desc":"A tiny (230B) and fast UUID (v4) generator for Node and the browser","license":"MIT"}]
+}

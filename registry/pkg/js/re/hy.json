@@ -1,4 +1,8 @@
 {
+  "rehype-harden": ["1.1.8","npm:rehype-harden@1.1.8","sha256-uqjGevsv50QIDOQ4sBs3BbdJ6DgGpRo7+04bHEbDHPw=",1771470339,["unist-util-visit"],{"desc":"A security-focused rehype plugin that filters URLs based on allowed prefixes","license":"MIT"}],
+  "rehype-katex": ["7.0.1","npm:rehype-katex@7.0.1","sha256-cQ6NURG67qk7gyiy/IRcWQXm2kXWajk5QG+UaTRAua8=",1724069361,["@types/hast","@types/katex","hast-util-from-html-isomorphic","hast-util-to-text","katex","unist-util-visit-parents","vfile"],{"desc":"rehype plugin to transform inline and block math with KaTeX","license":"MIT"}],
   "rehype-raw": ["7.0.0","npm:rehype-raw@7.0.0","sha256-wrKI1+3UFNBk5zp6gdjfk4Od+22jsDBYt0g2s5AAoCM=",1693044227,["@types/hast","hast-util-raw","vfile"],{"desc":"rehype plugin to reparse the tree (and raw nodes)","license":"MIT"}],
-  "rehype-sanitize": ["6.0.0","npm:rehype-sanitize@6.0.0","sha256-Me5DASNKYM53/WwGj3tzNEmrHxKyx8mNK5z8uWihmlk=",1693048265,["@types/hast","hast-util-sanitize"],{"desc":"rehype plugin to sanitize HTML","license":"MIT"}]
+  "rehype-recma": ["1.0.0","npm:rehype-recma@1.0.0","sha256-r1dnRGWHlsIBW0IYnHoh0OgTWVPxlT5lAROgzRU3j78=",1729251584,["@types/estree","@types/hast","hast-util-to-estree"],{"desc":"recma plugin to transform HTML (hast) to JS (estree)","license":"MIT"}],
+  "rehype-sanitize": ["6.0.0","npm:rehype-sanitize@6.0.0","sha256-Me5DASNKYM53/WwGj3tzNEmrHxKyx8mNK5z8uWihmlk=",1693048265,["@types/hast","hast-util-sanitize"],{"desc":"rehype plugin to sanitize HTML","license":"MIT"}],
+  "rehype-stringify": ["10.0.1","npm:rehype-stringify@10.0.1","sha256-Y1BLJ9F4pwSt8b7E9zptm0x8t42KtuVXD6fbaAqPKcM=",1727449732,["@types/hast","hast-util-to-html","unified"],{"desc":"rehype plugin to serialize HTML","license":"MIT"}]
 }

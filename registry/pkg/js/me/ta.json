@@ -1,3 +1,4 @@
 {
-  "metalsmith": ["2.7.0","npm:metalsmith@2.7.0","sha256-OV6pMo9JTWZ2UE7vEm5V2WetWxjABJyBzUogB/phb5k=",1770671100,[["chokidar@4","chokidar"],["commander@11","commander"],"debug","gray-matter","is-utf8","lodash.clonedeepwith","micromatch","stat-mode","ware"],{"bin":{"metalsmith":"bin/metalsmith"},"desc":"An extremely simple, pluggable static site generator.","license":"MIT"}]
+  "metalsmith": ["2.7.0","npm:metalsmith@2.7.0","sha256-OV6pMo9JTWZ2UE7vEm5V2WetWxjABJyBzUogB/phb5k=",1770671100,[["chokidar@4","chokidar"],["commander@11","commander"],"debug","gray-matter","is-utf8","lodash.clonedeepwith","micromatch","stat-mode","ware"],{"bin":{"metalsmith":"bin/metalsmith"},"desc":"An extremely simple, pluggable static site generator.","license":"MIT"}],
+  "metaviewport-parser": ["0.3.0","npm:metaviewport-parser@0.3.0","sha256-Yt7JH4bIxGXa9SG+amv5KjWmAljzXOYx8Qr0+hDgNXI=",1674165399,[],{"desc":"Parser for the content attribute of the meta viewport","license":"MIT"}]
 }

@@ -12,9 +12,11 @@
   "buffer-from": ["1.1.2","npm:buffer-from@1.1.2","sha256-8dpJi5qu37MruotYJ6QBjTJbgWOO4eDu3gOoJ6Mi9H0=",1627578333,[],{"license":"MIT"}],
   "buffer-image-size": ["0.6.4","npm:buffer-image-size@0.6.4","sha256-hlcg2m7WL5TeuJ99d0HQ74DBsYKuc5NZIGqsI2svSSI=",1519870516,["@types/node"],{"desc":"get dimensions of any image buffer","license":"MIT"}],
   "buffer-indexof-polyfill": ["1.0.2","npm:buffer-indexof-polyfill@1.0.2","sha256-x2KYyKgiiVlpDV099PbUtMXeEvgzyk0RokVNbGrCw18=",1599618245,[],{"desc":"This is a polyfill for Buffer#indexOf introduced in NodeJS 4.0.","license":"MIT"}],
+  "buffer-writer": ["2.0.0","npm:buffer-writer@2.0.0","sha256-N2mPFrkebS28vMvCHAAuXC5P5DF7TmTCdHqwQM2Gf5I=",1541600244,[],{"desc":"a fast, efficient buffer writer","license":"MIT"}],
   "buffer-xor": ["1.0.3","npm:buffer-xor@1.0.3","sha256-MQN6RxlAy1O3P0DEwKbnA5PSJREC1a7ON6lEYGgVlJU=",1443165316,[],{"desc":"A simple module for bitwise-xor on buffers","license":"MIT"}],
   "buffer@4": ["4.9.2","npm:buffer@4.9.2","sha256-srzV0vJi1ULDB7SWe/hzi47K8T9S1DcITsi9uf4eqvM=",1573256836,["base64-js","ieee754",["isarray@1","isarray"]],{"desc":"Node.js Buffer API, for the browser","license":"MIT","pkg":"buffer"}],
   "buffer@5": ["5.7.1","npm:buffer@5.7.1","sha256-BR9EQnHS60hW0AgO7CgAWd8NPc6jICGb9s2ZSC6Ea2o=",1604526695,["base64-js","ieee754"],{"desc":"Node.js Buffer API, for the browser","license":"MIT","pkg":"buffer"}],
   "buffers": ["0.1.1","npm:buffers@0.1.1","sha256-WruUKkwAAqcrzXxF8VG0xh31m/fdbxVUra2hKFn51eE=",1318462413,[],{"desc":"Treat a collection of Buffers as a single contiguous partially mutable Buffer."}],
-  "bufferstreams": ["1.0.1","npm:bufferstreams@1.0.1","sha256-EtRTw9O5Cc/PmfT0gKJEgTjAi4yDv/W2fJ28Pwyu8mo=",1423504895,[["readable-stream@1","readable-stream"]],{"desc":"Abstract streams to deal with the whole buffered contents."}]
+  "bufferstreams": ["1.0.1","npm:bufferstreams@1.0.1","sha256-EtRTw9O5Cc/PmfT0gKJEgTjAi4yDv/W2fJ28Pwyu8mo=",1423504895,[["readable-stream@1","readable-stream"]],{"desc":"Abstract streams to deal with the whole buffered contents."}],
+  "bufferutil": ["4.0.9","npm:bufferutil@4.0.9","sha256-NFkN+ETlitnGZD0rjfkhh8FH8Rud0JpHsGEaM3KS61w=",1735318102,["node-gyp-build"],{"desc":"WebSocket buffer utils","license":"MIT"}]
 }

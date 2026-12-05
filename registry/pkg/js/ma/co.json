@@ -1,4 +1,5 @@
 {
+  "macos-alias": ["0.2.12","npm:macos-alias@0.2.12","sha256-NkgMemHcYnBjcRlIyqDaHaEMh3puFfo0JfrY3U8T8JI=",1732111088,["nan"],{"license":"MIT"}],
   "macos-release": ["3.5.1","npm:macos-release@3.5.1","sha256-oaEonDhfezC47uGDs51Cmj0UVTIoIa4yPtGi4aWGA3Y=",1780957831,[],{"desc":"Get the name and version of a macOS release from the Darwin version","license":"MIT"}],
   "macos-version": ["6.0.0","npm:macos-version@6.0.0","sha256-V6NA1mpdZDvWKA9Oz4/dtlA8ssJ00rswISKUXLTkQXY=",1628778404,["semver"],{"desc":"Get or check the current macOS version","license":"MIT"}]
 }

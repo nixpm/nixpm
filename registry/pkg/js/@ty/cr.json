@@ -1,3 +1,4 @@
 {
+  "@types/crc32-stream": ["4.0.3","npm:@types/crc32-stream@4.0.3","sha256-X2EHebbPGa0vtUS9eTQS1GGZUTeajDGaluracBRKzrs=",1699319492,["@types/node"],{"desc":"TypeScript definitions for crc32-stream","license":"MIT"}],
   "@types/crypto-js": ["4.2.2","npm:@types/crypto-js@4.2.2","sha256-JH3PokwTlu9UaQf5kiQH401si6s6ZwdfBx3uV+EbDiI=",1705905432,[],{"desc":"TypeScript definitions for crypto-js","license":"MIT"}]
 }

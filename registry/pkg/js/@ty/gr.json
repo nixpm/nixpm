@@ -1,4 +1,7 @@
 {
   "@types/graceful-fs": ["4.1.9","npm:@types/graceful-fs@4.1.9","sha256-d93kTBdA5BJ9VJH3eOWJM/udL6cvu7yMrwtd3unKlXQ=",1699339058,["@types/node"],{"desc":"TypeScript definitions for graceful-fs","license":"MIT"}],
-  "@types/graphql": ["14.5.0","npm:@types/graphql@14.5.0","sha256-mgE5wjMCMkS9KWSFY5sWi4Ti8Fqvyt8FlMo1qByXfTs=",1566575263,["graphql"],{"desc":"Stub TypeScript definitions entry for graphql, which provides its own types definitions","license":"MIT"}]
+  "@types/graphql": ["14.5.0","npm:@types/graphql@14.5.0","sha256-mgE5wjMCMkS9KWSFY5sWi4Ti8Fqvyt8FlMo1qByXfTs=",1566575263,["graphql"],{"desc":"Stub TypeScript definitions entry for graphql, which provides its own types definitions","license":"MIT"}],
+  "@types/graphql-depth-limit": ["1.1.6","npm:@types/graphql-depth-limit@1.1.6","sha256-os3T2MeyAIxrSpBXnaef5kSQO950AWEG6Z3u25acX5c=",1699339448,["graphql"],{"desc":"TypeScript definitions for graphql-depth-limit","license":"MIT"}],
+  "@types/graphql-list-fields": ["2.0.3","npm:@types/graphql-list-fields@2.0.3","sha256-isK8/g4paklcKmu3jSF3Zze/6YpaN8T102k5uIjL6ZM=",1566832755,["graphql"],{"desc":"TypeScript definitions for graphql-list-fields","license":"MIT"}],
+  "@types/graphql-upload": ["16.0.0","npm:@types/graphql-upload@16.0.0","sha256-OCrHKC5n1N7UM548l41jX1sp6dzT/EcVuJKsYlXFaF4=",1678732368,["@types/express","@types/koa","fs-capacitor","graphql"],{"desc":"TypeScript definitions for graphql-upload","license":"MIT"}]
 }

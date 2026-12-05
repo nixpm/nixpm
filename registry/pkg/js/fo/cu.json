@@ -1,4 +1,5 @@
 {
   "focus-lock": ["1.3.6","npm:focus-lock@1.3.6","sha256-0lgf3uBK0mo2TzosfQUi+kg+fVvqNPLBqpN5hevuz7I=",1735956237,["tslib"],{"desc":"DOM trap for a focus","license":"MIT"}],
-  "focus-trap": ["7.8.0","npm:focus-trap@7.8.0","sha256-Nko+Ten9gvH378AJkOE8fwt0jR0II9OTTCQkxJpV+DU=",1768083854,["tabbable"],{"desc":"Trap focus within a DOM node.","license":"MIT"}]
+  "focus-trap": ["7.8.0","npm:focus-trap@7.8.0","sha256-Nko+Ten9gvH378AJkOE8fwt0jR0II9OTTCQkxJpV+DU=",1768083854,["tabbable"],{"desc":"Trap focus within a DOM node.","license":"MIT"}],
+  "focus-trap-react": ["11.0.4","npm:focus-trap-react@11.0.4","sha256-HJ5kHDoHpn17v4x7vjtVUgUF934oZZYwbdYasWqS9EQ=",1748395957,["focus-trap","tabbable"],{"desc":"A React component that traps focus.","license":"MIT"}]
 }

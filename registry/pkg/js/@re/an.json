@@ -1,0 +1,3 @@
+{
+  "@react-native-firebase/analytics": ["23.8.8","npm:@react-native-firebase/analytics@23.8.8","sha256-fq1dlliEUW8IcutvRr3ZNrVFlm0iI2NZUwZ38Dds52o=",1773344177,["superstruct"],{"desc":"React Native Firebase - The analytics module provides out of the box support with Google Analytics for Firebase. Integration with the Android & iOS allows for in-depth analytical insight reporting, such as device information, location, user","license":"Apache-2.0"}]
+}

@@ -1,4 +1,6 @@
 {
   "rxjs": ["7.8.2","npm:rxjs@7.8.2","sha256-UGVROyiIJrN/sLqXlEocTfZQMxtvSD8Gvl2X96Q7XFg=",1740193242,["tslib"],{"desc":"Reactive Extensions for modern JavaScript","license":"Apache-2.0"}],
+  "rxjs-exhaustmap-with-trailing": ["2.1.1","npm:rxjs-exhaustmap-with-trailing@2.1.1","sha256-H0vWGSi+f8j/uFSY+dLMaeT3H4tg8RlzkOGq45X8whA=",1674817946,[],{"desc":"A variant of RxJS exhaustMap that includes the trailing value emitted from the source observable while waiting for the inner observable to complete","license":"MIT"}],
+  "rxjs-mergemap-array": ["0.1.0","npm:rxjs-mergemap-array@0.1.0","sha256-m0lex5tuyeMTf7WXql1ku9mpf7sHhbxut5fh6jHVm+Y=",1721725745,[],{"desc":"An RxJS map operator that takes an observable of arrays as input and emits arrays where each element represents emissions from the projected observable.","license":"MIT"}],
   "rxjs@6": ["6.6.7","npm:rxjs@6.6.7","sha256-VDIcgb9jyGuaBRimtt1JX3qEy/VCPtiqLxq/1cSxgHM=",1616973224,[["tslib@1","tslib"]],{"desc":"Reactive Extensions for modern JavaScript","license":"Apache-2.0","pkg":"rxjs"}]
 }

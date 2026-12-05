@@ -1,4 +1,5 @@
 {
+  "indefinite": ["2.4.2","npm:indefinite@2.4.2","sha256-jZWISRrU/pxtQfr5g/bHOh6nQYy4oDfUPFxn0WX6aO4=",1666021369,[],{"desc":"Prefix a noun with an indefinite article - a or an - based on whether it begins with a vowel","license":"MIT"}],
   "indent-string": ["6.0.0","npm:indent-string@6.0.0","sha256-AvFMkEkPov+HnXCghST02AsXgcE9vqeshZAzCYZJeZI=",1794760975,[],{"desc":"Indent each line in a string","license":"MIT"}],
   "indent-string@2": ["2.1.0","npm:indent-string@2.1.0","sha256-jsDFNzaZvzLXeVD0O9YBqUyQmJRJGOSkN1ZtduX3c44=",1440160512,["repeating"],{"desc":"Indent each line in a string","license":"MIT","pkg":"indent-string"}],
   "indent-string@3": ["3.2.0","npm:indent-string@3.2.0","sha256-xGV53zA4lrUAUMap0ei2IZ1bN7aJKkRUl66mV4Tq7XA=",1500831461,[],{"desc":"Indent each line in a string","license":"MIT","pkg":"indent-string"}],

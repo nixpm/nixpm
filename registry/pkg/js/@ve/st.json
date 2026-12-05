@@ -1,0 +1,3 @@
+{
+  "@vercel/stega": ["1.1.0","npm:@vercel/stega@1.1.0","sha256-wUuvJRiEgarFf2aTReHGQtp9F9H5pLWYVJIOjaAAy7U=",1773861273,[],{"desc":"Utilities for steganography","license":"MPL-2.0"}]
+}

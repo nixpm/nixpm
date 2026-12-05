@@ -1,0 +1,3 @@
+{
+  "@pnpm/crypto.base32-hash": ["1.0.1","npm:@pnpm/crypto.base32-hash@1.0.1","sha256-oenBM1E/1w0no0i6RJ5Gy7ubhGl/4sytlpmYtNif1gg=",1656767674,["rfc4648"],{"desc":"Create a base32 hash","license":"MIT"}]
+}

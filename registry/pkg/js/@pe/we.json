@@ -1,0 +1,3 @@
+{
+  "@peculiar/webcrypto": ["1.7.1","npm:@peculiar/webcrypto@1.7.1","sha256-OqCjEWEEoCrhdXkcqIl+ZOiJeih5q1jTPvgqzlYYTNg=",1777649243,["@peculiar/asn1-schema","@peculiar/json-schema","@peculiar/utils","tslib","webcrypto-core"],{"desc":"A WebCrypto Polyfill for NodeJS","license":"MIT"}]
+}

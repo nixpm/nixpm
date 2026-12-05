@@ -1,3 +1,4 @@
 {
+  "google.golang.org/api": ["v0.287.1","gomod:google.golang.org/api@v0.287.1","sha256-xQZT+5oBy3+ZolAZnklbxeqjlKMBYHg/WXfdEr5am/w=",1783446987,["cloud.google.com/go/auth","cloud.google.com/go/auth/oauth2adapt","cloud.google.com/go/compute/metadata","github.com/google/s2a-go","github.com/google/uuid","github.com/googleapis/enterprise-certificate-proxy","go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc","go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp","golang.org/x/net","golang.org/x/oauth2","golang.org/x/sync","golang.org/x/time","google.golang.org/genproto","google.golang.org/grpc"]],
   "istio.io/api": ["v1.32.1","gomod:istio.io/api@v1.32.1","sha256-4jKrzL6UguW/ELNDwJi4Y/kmKtk/hUXqajxTCwLoVcs=",1792603838,["github.com/golang/protobuf","google.golang.org/genproto/googleapis/api","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

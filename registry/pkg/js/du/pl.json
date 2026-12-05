@@ -1,4 +1,5 @@
 {
+  "duplex-maker": ["1.0.0","npm:duplex-maker@1.0.0","sha256-tsGVtgk87Jckn6uGRm1KckyqVzbwdg2/4r73n+3c6qM=",1414069394,[],{"desc":"Create a duplex stream from a writable and a readable","license":"MIT"}],
   "duplexer": ["0.1.2","npm:duplexer@0.1.2","sha256-PQZbW7oPvpHa9yXNSwWemotO23UwUd7s98eL2odyNCM=",1597220839,[],{"desc":"Creates a duplex stream","license":"MIT"}],
   "duplexer2": ["0.1.4","npm:duplexer2@0.1.4","sha256-Oc6m3hS7bOSesKEKxHPgSnOAbgPi7+/yMC8K3Q39AxQ=",1446970059,[["readable-stream@2","readable-stream"]],{"desc":"Like duplexer but using streams3","license":"BSD-3-Clause"}],
   "duplexer2@0.0": ["0.0.2","npm:duplexer2@0.0.2","sha256-FqEQlQhZa0SlSgORsxdIGe0/7yypYZc7LheCg1c0X1g=",1398042611,[["readable-stream@1","readable-stream"]],{"desc":"Like duplexer (http://npm.im/duplexer) but using streams2","license":"BSD","pkg":"duplexer2"}],

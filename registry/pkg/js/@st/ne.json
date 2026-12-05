@@ -1,0 +1,3 @@
+{
+  "@storybook/nextjs-vite": ["10.3.6","npm:@storybook/nextjs-vite@10.3.6","sha256-pYCxuJXWYt+kuO+bkS5QGm/hKR2vkjKSn+ZtLWZHiCY=",1777471385,["@storybook/builder-vite","@storybook/react","@storybook/react-vite","styled-jsx","vite-plugin-storybook-nextjs"],{"desc":"Storybook for Next.js and Vite: Develop, document, and test UI components in isolation","license":"MIT"}]
+}

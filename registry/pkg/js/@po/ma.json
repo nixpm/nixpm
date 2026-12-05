@@ -1,0 +1,3 @@
+{
+  "@portabletext/markdown": ["1.2.0","npm:@portabletext/markdown@1.2.0","sha256-RvMFdoPmx0DUfD+fvCFEj3LYmc1L2i76Ki61NvMzwPY=",1774859377,["@mdit/plugin-alert","@portabletext/schema","@portabletext/toolkit","markdown-it"],{"desc":"Convert Portable Text to and from Markdown","license":"MIT"}]
+}

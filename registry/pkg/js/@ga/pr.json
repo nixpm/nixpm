@@ -1,3 +1,4 @@
 {
-  "@gar/promise-retry": ["1.0.3","npm:@gar/promise-retry@1.0.3","sha256-GhCeYJtm3IflCGEEyxec1l0K4F5b9nll+g7LY9l+vWI=",1773864908,[],{"desc":"Retries a function that returns a promise, leveraging the power of the retry module.","license":"MIT"}]
+  "@gar/promise-retry": ["1.0.3","npm:@gar/promise-retry@1.0.3","sha256-GhCeYJtm3IflCGEEyxec1l0K4F5b9nll+g7LY9l+vWI=",1773864908,[],{"desc":"Retries a function that returns a promise, leveraging the power of the retry module.","license":"MIT"}],
+  "@gar/promisify": ["1.1.3","npm:@gar/promisify@1.1.3","sha256-q14DlqUn1aVF80MfLxXplN5KlRvV1R1JAXMmTViAPWo=",1645025177,[],{"desc":"Promisify an entire class or object","license":"MIT"}]
 }

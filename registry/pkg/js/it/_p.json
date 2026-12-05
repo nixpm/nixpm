@@ -1,0 +1,3 @@
+{
+  "it-pushable": ["3.2.3","npm:it-pushable@3.2.3","sha256-T5znBuypy9V55rZqwInFahksY3MyQdsIKxr9yv9WCx8=",1700123077,["p-defer"],{"desc":"An iterable that you can push values into","license":"Apache-2.0 OR MIT"}]
+}

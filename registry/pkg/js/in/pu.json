@@ -1,3 +1,4 @@
 {
+  "input-format": ["0.3.8","npm:input-format@0.3.8","sha256-QWojCmruqUhV0rJzYXg0zGP5sF8p44BegNOG0Q4LKZc=",1653132222,["prop-types"],{"desc":"Formatting user's text input on-the-fly","license":"MIT"}],
   "input-otp": ["1.5.0","npm:input-otp@1.5.0","sha256-VV7d90iTIxt5txBX4U2ThaTjUpBpveREswWWckmnusA=",1787048409,[],{"desc":"One-time password input component for React.","license":"MIT"}]
 }

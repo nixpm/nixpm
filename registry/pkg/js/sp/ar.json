@@ -1,4 +1,5 @@
 {
+  "spark-md5": ["3.0.2","npm:spark-md5@3.0.2","sha256-Lm/SKO9K6nVE/c4u5+pSz69axWnDo3vTh2KbZwEEfmY=",1629907459,[],{"desc":"Lightning fast normal and incremental md5 for javascript","license":"(WTFPL OR MIT)"}],
   "sparkles": ["2.1.0","npm:sparkles@2.1.0","sha256-rVDjVLANc8mmyuLWnvl0ZaRYe148WVpp8FVXsshhW7o=",1711230266,[],{"desc":"Namespaced global event emitter","license":"MIT"}],
   "sparkles@1": ["1.0.1","npm:sparkles@1.0.1","sha256-Dg0mWg1Bz8ksSOlbwpZRV8dg5VpvFU7fI6W1U7Mgx5E=",1526266664,[],{"desc":"Namespaced global event emitter","license":"MIT","pkg":"sparkles"}],
   "sparse-bitfield": ["3.0.3","npm:sparse-bitfield@3.0.3","sha256-79PBhttHapQGS2wPOgrmuKa5LcXYnq8ri83oiP1lhm8=",1488673065,["memory-pager"],{"desc":"Bitfield that allocates a series of small buffers to support sparse bits without allocating a massive buffer","license":"MIT"}]

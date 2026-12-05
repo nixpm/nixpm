@@ -1,0 +1,3 @@
+{
+  "nlcst-to-string": ["4.0.0","npm:nlcst-to-string@4.0.0","sha256-DXT+MWM1GWL/ZH70zl0NDa/SKGFfxkzdNkRQ4/ULUyI=",1689593724,["@types/nlcst"],{"desc":"nlcst utility to transform a tree to a string","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "after": ["0.8.2","npm:after@0.8.2","sha256-/WbOBhHIyeR7R8kZYfCqBnptz6NwRxEQiGh+/XSPjFM=",1471308639,[],{"desc":"after - tiny flow control","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@expo/image-utils": ["0.11.6","npm:@expo/image-utils@0.11.6","sha256-GFtin8XloLDLsHMES7k0CKVyhyc5lCWuve1JUk0TLq4=",1791288623,["@expo/require-utils","@expo/spawn-async","chalk","getenv","jimp-compact","parse-png","semver"],{"desc":"A package used by Expo CLI for processing images","license":"MIT"}]
+}

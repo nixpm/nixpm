@@ -1,0 +1,3 @@
+{
+  "cloud.google.com/go/run": ["v1.22.0","gomod:cloud.google.com/go/run@v1.22.0","sha256-+3PRXSsABtMQjoDxyYUsH/dJIx5xqicg+3dVrJDaqnQ=",1783977288,["cloud.google.com/go/iam","cloud.google.com/go/longrunning","go.opentelemetry.io/otel/trace","google.golang.org/genproto/googleapis/api","google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

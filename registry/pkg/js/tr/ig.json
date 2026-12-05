@@ -1,0 +1,3 @@
+{
+  "trigram-utils": ["2.0.1","npm:trigram-utils@2.0.1","sha256-5EVQMgCZFhjnE7lY3hCP9JpAsgVbHCxS7E/RZ8QuZAs=",1636271212,["collapse-white-space","n-gram"],{"desc":"A few language trigram utilities","license":"MIT"}]
+}

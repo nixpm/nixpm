@@ -1,0 +1,4 @@
+{
+  "robot3": ["0.4.1","npm:robot3@0.4.1","sha256-MC8pr6wc9/t3Xe1qqEkYp9GrpCuLpYhNbiL+taCuozQ=",1698094420,[],{"desc":"A functional, immutable Finite State Machine library","license":"BSD-2-Clause"}],
+  "robots-parser": ["3.0.1","npm:robots-parser@3.0.1","sha256-XcS7NDWmS1HBxyWYfNdKQ8gw9fRjVn313t2Yo48xyAU=",1677005691,[],{"desc":"A specification compliant robots.txt parser with wildcard (*) matching support.","license":"MIT"}]
+}

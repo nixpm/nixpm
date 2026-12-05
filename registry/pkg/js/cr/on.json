@@ -1,4 +1,7 @@
 {
   "cron-parser": ["5.10.7","npm:cron-parser@5.10.7","sha256-DhnEHF2GGLwwIiYn5DWVm3t/rUnOQnyaSltqkxBsBJY=",1795616905,["luxon"],{"desc":"Node.js library for parsing crontab instructions","license":"MIT"}],
-  "cron-parser@4": ["4.9.0","npm:cron-parser@4.9.0","sha256-5XWogDA8DT8v3j9CcoupcGwwnBOqDrMcqnZXLs2Q8/Y=",1692022282,["luxon"],{"desc":"Node.js library for parsing crontab instructions","license":"MIT","pkg":"cron-parser"}]
+  "cron-parser@4": ["4.9.0","npm:cron-parser@4.9.0","sha256-5XWogDA8DT8v3j9CcoupcGwwnBOqDrMcqnZXLs2Q8/Y=",1692022282,["luxon"],{"desc":"Node.js library for parsing crontab instructions","license":"MIT","pkg":"cron-parser"}],
+  "cron-validator": ["1.3.1","npm:cron-validator@1.3.1","sha256-zDfp4Y94fLATjFfeCP7PYV19iXne8cuSVaB6Ljb2En8=",1642688085,[],{"desc":"Validates cron expressions","license":"MIT"}],
+  "croner": ["10.0.1","npm:croner@10.0.1","sha256-fZ+02mjadauHBt+bvQqBmeSBnOtdv6WDcYIw64IRInQ=",1769978969,[],{"desc":"Trigger functions and/or evaluate cron expressions in JavaScript. No dependencies. Most features. All environments.","license":"MIT"}],
+  "cronstrue": ["3.9.0","npm:cronstrue@3.9.0","sha256-jiPMUXwdX2MDtjm3ZLSjxDETbHyqgyQ45KWZkBk3SgQ=",1761167198,[],{"bin":{"cronstrue":"bin/cli.js"},"desc":"Convert cron expressions into human readable descriptions","license":"MIT"}]
 }

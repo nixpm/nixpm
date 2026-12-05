@@ -1,0 +1,3 @@
+{
+  "ferroid": ["2.0.0","crate:ferroid@2.0.0","sha256-J0BMOx1U3MAbsPEzfIl36P0BshItuDeNCvjqEi8nmJI=",1774090689,["portable-atomic"],{"build":false,"desc":"High-performance ULID and Snowflake-style IDs. Unique, monotonic, and lexicographically sortable IDs optimized for low-latency services and async workloads.","edition":"2024","features":["default"],"license":"MIT OR Apache-2.0"}]
+}

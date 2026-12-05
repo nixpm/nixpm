@@ -1,3 +1,4 @@
 {
+  "new-date": ["1.0.3","npm:new-date@1.0.3","sha256-bqh6Acu4e8no91Q1N4Ap4sfDPQPWyItXaZe1G8+DxcM=",1621970646,["@segment/isodate"],{"desc":"Creates a new Date, but accepts a few more input types than normal.","license":"SEE LICENSE IN LICENSE"}],
   "new-github-release-url": ["2.0.0","npm:new-github-release-url@2.0.0","sha256-5kEFRXnefOF/XQGerWqZb3dvKrWAN11XQ2sDaj5E5dk=",1634572205,[["type-fest@2","type-fest"]],{"desc":"Generate a URL for opening a new GitHub release with prefilled tag, body, and other fields","license":"MIT"}]
 }

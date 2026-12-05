@@ -1,0 +1,4 @@
+{
+  "@uiw/codemirror-extensions-basic-setup": ["4.25.9","npm:@uiw/codemirror-extensions-basic-setup@4.25.9","sha256-ijuBMBE5g6PTgiE6Qix3mwudWVbU68wb9FATr/zxvSc=",1774454794,["@codemirror/autocomplete","@codemirror/commands","@codemirror/language","@codemirror/lint","@codemirror/search","@codemirror/state","@codemirror/view"],{"desc":"Basic configuration for the CodeMirror6 code editor.","license":"MIT"}],
+  "@uiw/codemirror-themes": ["4.25.9","npm:@uiw/codemirror-themes@4.25.9","sha256-8wcrZmgzcV8Fr2O5V+rpZhF4mnbt4lAaS0b+r5FOEss=",1774454672,["@codemirror/language","@codemirror/state","@codemirror/view"],{"desc":"Themes for CodeMirror.","license":"MIT"}]
+}

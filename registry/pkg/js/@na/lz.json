@@ -1,0 +1,5 @@
+{
+  "@napi-rs/lzma": ["1.5.1","npm:@napi-rs/lzma@1.5.1","sha256-I1Xim7Z02IV7qMU3Pb6ol3XWPBAlNb6Jx67FIwHqHes=",1783994250,[],{"desc":"lzma / lzma2 / xz compression for Node.js and the browser, backed by pure-Rust lzma-rust2 via https://napi.rs","license":"MIT"}],
+  "@napi-rs/lzma-linux-x64-gnu": ["1.5.1","npm:@napi-rs/lzma-linux-x64-gnu@1.5.1","sha256-geum4D9mj8g0WXSwSY8q8NEINz4/GpPT7dpuCc2ZSrw=",1783994157,[],{"desc":"lzma / lzma2 / xz compression for Node.js and the browser, backed by pure-Rust lzma-rust2 via https://napi.rs","license":"MIT"}],
+  "@napi-rs/lzma-wasm32-wasi": ["1.5.1","npm:@napi-rs/lzma-wasm32-wasi@1.5.1","sha256-pOfsItK/bx+vtMNjpKdH61sYhi0u6j1AqfgWIiKZqs8=",1783994228,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"lzma / lzma2 / xz compression for Node.js and the browser, backed by pure-Rust lzma-rust2 via https://napi.rs","license":"MIT"}]
+}

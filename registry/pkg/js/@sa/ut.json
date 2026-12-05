@@ -1,0 +1,3 @@
+{
+  "@sanity/util": ["5.21.0","npm:@sanity/util@5.21.0","sha256-tJp13PwmBaTv3adj2ISzfy8gVYtkRqpXUtRQESG23Wo=",1776264202,["@date-fns/tz","@date-fns/utc","@sanity/client","@sanity/types","date-fns","rxjs"],{"desc":"Utilities shared across projects of Sanity","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/go-openapi/swag": ["v0.23.0","gomod:github.com/go-openapi/swag@v0.23.0","sha256-jU/luRYX4/A4So/gB+iEB5aB9r+ghGKH1Sz2E4vv6N0=",1710007871,["github.com/mailru/easyjson","github.com/stretchr/testify","gopkg.in/yaml.v3"]]
+}

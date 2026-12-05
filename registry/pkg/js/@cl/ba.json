@@ -1,0 +1,3 @@
+{
+  "@clerk/backend": ["2.33.0","npm:@clerk/backend@2.33.0","sha256-KIpQKoAB60frQzeiyWYiEWmQadPsvD1CZmJIACXBebw=",1772220947,["@clerk/shared","@clerk/types","standardwebhooks","tslib"],{"desc":"Clerk Backend SDK - REST Client for Backend API & JWT verification utilities","license":"MIT"}]
+}

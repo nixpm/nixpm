@@ -1,0 +1,4 @@
+{
+  "@tldraw/sync": ["5.2.4","npm:@tldraw/sync@5.2.4","sha256-v+Pf1MReHxfyFwPYPyWT35sGELPCk+ZbSUyC0OQwOpA=",1783619316,["@tldraw/state","@tldraw/state-react","@tldraw/sync-core","@tldraw/utils","nanoevents","tldraw","ws"],{"desc":"tldraw infinite canvas SDK (multiplayer sync react bindings).","license":"SEE LICENSE IN LICENSE.md"}],
+  "@tldraw/sync-core": ["5.2.4","npm:@tldraw/sync-core@5.2.4","sha256-OwP9PqltOj6WsJiH42/7VLhY/HrcHFMLBjkM7QJMaX4=",1783619299,["@tldraw/state","@tldraw/store","@tldraw/tlschema","@tldraw/utils","nanoevents","ws"],{"desc":"tldraw infinite canvas SDK (multiplayer sync).","license":"SEE LICENSE IN LICENSE.md"}]
+}

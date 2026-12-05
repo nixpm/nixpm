@@ -1,0 +1,3 @@
+{
+  "@npmcli/move-file": ["2.0.1","npm:@npmcli/move-file@2.0.1","sha256-SiXkW7ZoPcAdXgojdC12evp8tEQIiommzWyuwuFglZU=",1660593198,["mkdirp","rimraf"],{"desc":"move a file (fork of move-file)","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
+  "symlink-dir": ["5.2.1","npm:symlink-dir@5.2.1","sha256-PgCTb7C0epxkLcBBqD8tFCULI4QuU58UbPZPK/HO/Dk=",1703459715,["better-path-resolve","rename-overwrite"],{"bin":{"symlink-dir":"dist/cli.js"},"desc":"Cross-platform directory symlinking","license":"MIT"}],
   "symlink-or-copy": ["1.3.1","npm:symlink-or-copy@1.3.1","sha256-b+C//tIS2kFbX3Yl66YI+gF1cfJEjwWxtdH8s+MICUk=",1577130389,[],{"desc":"Symlink files or directories, falling back to copying on Windows","license":"MIT"}]
 }

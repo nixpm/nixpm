@@ -1,0 +1,3 @@
+{
+  "@jest/transform": ["30.1.2","npm:@jest/transform@30.1.2","sha256-hkTJxlnXK7GUh5hn4DzU7FDCAHdA2S56WwQRpe7eeas=",1756687364,["@babel/core","@jest/types","@jridgewell/trace-mapping","babel-plugin-istanbul","chalk","convert-source-map","fast-json-stable-stringify","graceful-fs","jest-haste-map","jest-regex-util","jest-util","micromatch","pirates","slash","write-file-atomic"],{"license":"MIT"}]
+}

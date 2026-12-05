@@ -1,0 +1,3 @@
+{
+  "@tldraw/tlschema": ["5.2.4","npm:@tldraw/tlschema@5.2.4","sha256-IEZqpVFHI5elnWMoeXh4xRuJmifu5nW2eaK5QjnprQ8=",1783619208,["@tldraw/state","@tldraw/store","@tldraw/utils","@tldraw/validate"],{"desc":"tldraw infinite canvas SDK (schema).","license":"MIT"}]
+}

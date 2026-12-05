@@ -1,0 +1,3 @@
+{
+  "falafel": ["2.2.5","npm:falafel@2.2.5","sha256-S6Re2l/f0hHRVXKnn9oxvFWwvRpjWB7WZR5K3Ss1eqM=",1652255363,["acorn","isarray"],{"desc":"transform the ast on a recursive walk","license":"MIT"}]
+}

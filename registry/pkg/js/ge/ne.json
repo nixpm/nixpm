@@ -2,5 +2,6 @@
   "generate-function": ["2.3.1","npm:generate-function@2.3.1","sha256-NvbZFA3UVkLxOn2N7tqIKx2Gy7igvtXgt2Fyk5/knGs=",1535726781,["is-property"],{"desc":"Module that helps you write generated functions in Node","license":"MIT"}],
   "generate-object-property": ["1.2.0","npm:generate-object-property@1.2.0","sha256-NChVDHWjvJXBdRIu3LwzjvJ4EdZ7t7AkRlGrOCM4Z6M=",1431893704,["is-property"],{"desc":"Generate safe JS code that can used to reference a object property","license":"MIT"}],
   "generator-function": ["2.0.1","npm:generator-function@2.0.1","sha256-XUImzQlx4XTbs6TW1E55pyE0u9xfC+CxnZ/Oh6ouujw=",1759256613,[],{"desc":"A function that returns the normally hidden `GeneratorFunction` constructor","license":"MIT"}],
-  "generic-names": ["4.0.0","npm:generic-names@4.0.0","sha256-dXBthIGp4hs9p8zWJtZmU/yrD0YQd2kD6NfJpslLIS4=",1640172296,["loader-utils"],{"desc":"Helper for building generic names, similar to webpack","license":"MIT"}]
+  "generic-names": ["4.0.0","npm:generic-names@4.0.0","sha256-dXBthIGp4hs9p8zWJtZmU/yrD0YQd2kD6NfJpslLIS4=",1640172296,["loader-utils"],{"desc":"Helper for building generic names, similar to webpack","license":"MIT"}],
+  "generic-pool": ["3.9.0","npm:generic-pool@3.9.0","sha256-hxwUieAHneLyyFWqZ8PCXVMLsMyCoX0KtvYteb/0TyI=",1662792832,[],{"desc":"Generic resource pooling for Node.JS","license":"MIT"}]
 }

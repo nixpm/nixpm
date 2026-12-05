@@ -1,0 +1,3 @@
+{
+  "@testcontainers/valkey": ["11.14.0","npm:@testcontainers/valkey@11.14.0","sha256-GqtN16M8rZyinMv+j9Q1PYfcBOFnYaVN7Lt8iRZRjrg=",1775639507,[],{"desc":"Valkey module for Testcontainers","license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
+  "resedit": ["2.0.3","npm:resedit@2.0.3","sha256-7ccR090t9KsJDpnnnBfFqqDcX71emNDgHYLkTdqjlt8=",1728389616,["pe-library"],{"desc":"Node.js library editing Windows Resource data","license":"MIT"}],
   "reselect": ["5.3.0","npm:reselect@5.3.0","sha256-bHwlJqZGkT3EgN5LGQ3enGgsmUVfVIFAt/fUVAsk1KU=",1787364780,[],{"desc":"Selectors for Redux.","license":"MIT"}],
   "reselect@4": ["4.1.8","npm:reselect@4.1.8","sha256-OWPBjw6ndITKCRsgGzYtZA7Xs9mERqYecgDE0EI+zYo=",1681677100,[],{"desc":"Selectors for Redux.","license":"MIT","pkg":"reselect"}],
   "reselect@5": ["5.2.0","npm:reselect@5.2.0","sha256-wNLOYCdAEuy8iQm2Sa4KImrM+heICxTv9eYEyQSMyys=",1778860301,[],{"desc":"Selectors for Redux.","license":"MIT","pkg":"reselect"}],

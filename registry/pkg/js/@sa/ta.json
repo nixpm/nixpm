@@ -1,0 +1,3 @@
+{
+  "@sanity/table": ["3.1.12","npm:@sanity/table@3.1.12","sha256-sfmzg8K96mA+ksqNQailA8cZIxCk1be1fWCpItbEQ2k=",1784795915,["@sanity/icons","@sanity/ui","@sanity/uuid"],{"desc":"Table schema type and input component for Sanity Studio","license":"MIT"}]
+}

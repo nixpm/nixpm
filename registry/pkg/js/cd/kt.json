@@ -1,0 +1,4 @@
+{
+  "cdktf": ["0.21.0","npm:cdktf@0.21.0","sha256-jv5KG9fhAdFztBp+8GhOpARsLJwvHnEqQpWO4oPdZ6U=",1749055596,["archiver","json-stable-stringify","semver"],{"desc":"Cloud Development Kit for Terraform","license":"MPL-2.0"}],
+  "cdktf-cli": ["0.21.0","npm:cdktf-cli@0.21.0","sha256-G2JrBuVD9y5eZxajhjxTc1oaUQfRTHHstKb3Xfm9VYE=",1749055570,["@cdktf/cli-core","@cdktf/commons","@cdktf/hcl-tools","@cdktf/hcl2cdk","@cdktf/hcl2json","@inquirer/prompts","@sentry/node","cdktf","ci-info","codemaker","constructs","cross-spawn","https-proxy-agent","ink-select-input","ink-table","jsii","jsii-pacmak","jsii-rosetta","minimatch","node-fetch","pidtree","pidusage","tunnel-agent","xml-js","yargs","yoga-layout-prebuilt","zod"],{"bin":{"cdktf":"bundle/bin/cdktf"},"desc":"CDK for Terraform CLI","license":"MPL-2.0"}]
+}

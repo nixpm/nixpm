@@ -1,0 +1,3 @@
+{
+  "@sanity/export": ["6.1.0","npm:@sanity/export@6.1.0","sha256-Pdb6srwh3kmGp6gsSRFIBg8m6EoJCy2ZXgIOHyTZByw=",1772209460,["debug","get-it","json-stream-stringify","p-queue","tar","tar-stream"],{"bin":{"detect-corrupt":"bin/detect-corrupt.js"},"desc":"Export Sanity documents and assets","license":"MIT"}]
+}

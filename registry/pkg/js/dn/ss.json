@@ -1,0 +1,3 @@
+{
+  "dnssd-advertise": ["1.1.6","npm:dnssd-advertise@1.1.6","sha256-AvfYOhFAak4bf0h9N+ZyWoJfleqLhcUtzpfMpYQVzJU=",1781161810,[],{"desc":"A Bonjour DNS-SD service announcer via mDNS on UDP","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@hcaptcha/react-native-hcaptcha": ["2.1.0","npm:@hcaptcha/react-native-hcaptcha@2.1.0","sha256-Kji4znkUU7Pe19DUJa2C3Q24cjnLX8ET4ucJnONX/PI=",1760686214,["@babel/core","@babel/preset-env","@babel/runtime","@react-native/babel-preset"],{"desc":"hCaptcha Library for React Native (both Android and iOS)","license":"MIT"}]
+}

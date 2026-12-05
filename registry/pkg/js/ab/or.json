@@ -1,3 +1,5 @@
 {
-  "abort-controller": ["3.0.0","npm:abort-controller@3.0.0","sha256-8iDKo2rTwnYtzjP8LMIiR+7lAZz33Lwm1eMIZUf1KfU=",1553937332,["event-target-shim"],{"desc":"An implementation of WHATWG AbortController interface.","license":"MIT"}]
+  "abort-controller": ["3.0.0","npm:abort-controller@3.0.0","sha256-8iDKo2rTwnYtzjP8LMIiR+7lAZz33Lwm1eMIZUf1KfU=",1553937332,["event-target-shim"],{"desc":"An implementation of WHATWG AbortController interface.","license":"MIT"}],
+  "abort-controller-x": ["0.4.3","npm:abort-controller-x@0.4.3","sha256-Be0Ellht+ixEroCNLW0HsQpFd589S51YvKbo3pJDYDA=",1689319530,[],{"desc":"Abortable async function helpers","license":"MIT"}],
+  "abortcontroller-polyfill": ["1.7.5","npm:abortcontroller-polyfill@1.7.5","sha256-MhCRLGgIyQiuB/jm4DNicwuFUVfOROYOghJfhim7Fh0=",1665222316,[],{"desc":"Polyfill/ponyfill for the AbortController DOM API + optional patching of fetch (stub that calls catch, doesn't actually abort request).","license":"MIT"}]
 }

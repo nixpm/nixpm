@@ -1,0 +1,5 @@
+{
+  "@sanity/diff": ["5.21.0","npm:@sanity/diff@5.21.0","sha256-2TVFP4B1CyEbP71+ghcycS1ukFZHXopgmEBTBgBvY84=",1776264150,["@sanity/diff-match-patch"],{"desc":"Generates diffs between documents and primitive types","license":"MIT"}],
+  "@sanity/diff-match-patch": ["3.2.0","npm:@sanity/diff-match-patch@3.2.0","sha256-TVG2LgNS7a8gsT2T1SKO/UdMPVldlLqX09evDIEhVbM=",1737542199,[],{"desc":"Robust diff, match and patch algorithms to perform operations required for synchronizing plain text","license":"Apache-2.0"}],
+  "@sanity/diff-patch": ["6.0.0","npm:@sanity/diff-patch@6.0.0","sha256-YlZ/FQsFE6BBdYQwKyaTyvTrKjZCZKoHDldxaiiGU1w=",1749845274,["@sanity/diff-match-patch"],{"desc":"Generates a set of Sanity patches needed to change an item (usually a document) from one shape to another","license":"MIT"}]
+}

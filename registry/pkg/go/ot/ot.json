@@ -1,3 +1,5 @@
 {
-  "go.opentelemetry.io/otel/exporters/otlp/otlpmetric": ["v0.43.0","gomod:go.opentelemetry.io/otel/exporters/otlp/otlpmetric@v0.43.0","sha256-zN8kMw6kUmP84jHBFMDIXmXCr61r2YqJ+AZ7A8F514s=",1699634553]
+  "go.opentelemetry.io/otel/exporters/otlp/otlpmetric": ["v0.43.0","gomod:go.opentelemetry.io/otel/exporters/otlp/otlpmetric@v0.43.0","sha256-zN8kMw6kUmP84jHBFMDIXmXCr61r2YqJ+AZ7A8F514s=",1699634553],
+  "go.opentelemetry.io/otel/exporters/otlp/otlptrace": ["v1.44.0","gomod:go.opentelemetry.io/otel/exporters/otlp/otlptrace@v1.44.0","sha256-zVGvAcVq8AxCBKZXvm65MzoyZfiBAXM5peykh4naoxk=",1779900157,["go.opentelemetry.io/otel","go.opentelemetry.io/otel/sdk","go.opentelemetry.io/otel/trace","go.opentelemetry.io/proto/otlp"]],
+  "go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp": ["v1.44.0","gomod:go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp@v1.44.0","sha256-s+niD/t3kkzEvw/vtNFsqitmChQkXmmNrLxfWVOI9Xw=",1779900157,["github.com/cenkalti/backoff/v5","go.opentelemetry.io/otel","go.opentelemetry.io/otel/exporters/otlp/otlptrace","go.opentelemetry.io/otel/metric","go.opentelemetry.io/otel/sdk","go.opentelemetry.io/otel/trace","go.opentelemetry.io/proto/otlp","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

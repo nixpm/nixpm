@@ -1,5 +1,6 @@
 {
   "@types/debounce": ["1.2.4","npm:@types/debounce@1.2.4","sha256-d8gm+Fv2szqXmNGitRFWiau5jazA235tfE6WRUMdapw=",1699320775,[],{"desc":"TypeScript definitions for debounce","license":"MIT"}],
   "@types/debug": ["4.1.13","npm:@types/debug@4.1.13","sha256-iUC6mAnjY5i8H2mYKJyA4ZzB2xsSCu2laxbVAoIhG3I=",1773902843,["@types/ms"],{"desc":"TypeScript definitions for debug","license":"MIT"}],
-  "@types/deep-eql": ["4.0.2","npm:@types/deep-eql@4.0.2","sha256-EvBVnpJZ+bYmwHoV1iw8WMFfy+KTXT7KPoLdU81qlTM=",1699320852,[],{"desc":"TypeScript definitions for deep-eql","license":"MIT"}]
+  "@types/deep-eql": ["4.0.2","npm:@types/deep-eql@4.0.2","sha256-EvBVnpJZ+bYmwHoV1iw8WMFfy+KTXT7KPoLdU81qlTM=",1699320852,[],{"desc":"TypeScript definitions for deep-eql","license":"MIT"}],
+  "@types/detect-port": ["1.3.5","npm:@types/detect-port@1.3.5","sha256-qEfGilXrtpM7jnReieD+P1SKqqtdJ7IoL0LFrj9rx74=",1699321389,[],{"desc":"TypeScript definitions for detect-port","license":"MIT"}]
 }

@@ -1,0 +1,4 @@
+{
+  "tonic-build": ["0.14.6","crate:tonic-build@0.14.6","sha256-Is3qzQASCGd1TBNWxKkpRK2CgfpGZHtrzR0/1YFUcy0=",1778112597,["prettyplease@0.2","proc-macro2","quote","syn@2"],{"build":false,"desc":"Codegen module of `tonic` gRPC implementation.","edition":"2024","features":["default","transport"],"license":"MIT"}],
+  "tonic-prost-build": ["0.14.6","crate:tonic-prost-build@0.14.6","sha256-ebuNaaLCLsZ3mt2g6u0oJ4C7XepMmbQHI7w/Fra8lSg=",1778115095,["prettyplease@0.2","proc-macro2","prost-build","prost-types","quote","syn@2","tempfile","tonic-build"],{"build":false,"desc":"Prost build integration for tonic","edition":"2024","features":["cleanup-markdown","default","transport"],"license":"MIT"}]
+}

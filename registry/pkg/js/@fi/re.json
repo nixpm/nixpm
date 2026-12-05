@@ -1,0 +1,6 @@
+{
+  "@figma/rest-api-spec": ["0.36.0","npm:@figma/rest-api-spec@0.36.0","sha256-gphnPWlRLWXJT2RbXYiCQVRkNtw11aFwVJU/PTaBdS0=",1769033630,[],{"desc":"Typings for the Figma REST API","license":"MIT License"}],
+  "@firebase/remote-config": ["0.8.1","npm:@firebase/remote-config@0.8.1","sha256-ohAkxCxxr4IsTk0beQO0mzpu3wuHtX3nu3irVSyaEXM=",1772207868,["@firebase/component","@firebase/installations","@firebase/logger","@firebase/util","tslib"],{"desc":"The Remote Config package of the Firebase JS SDK","license":"Apache-2.0"}],
+  "@firebase/remote-config-compat": ["0.2.22","npm:@firebase/remote-config-compat@0.2.22","sha256-Fy09bHi2PwYXR/rSvdsrrMrnzonk3/vF4dvqlL9vjkk=",1772207873,["@firebase/component","@firebase/logger","@firebase/remote-config","@firebase/remote-config-types","@firebase/util","tslib"],{"desc":"The compatibility package of Remote Config","license":"Apache-2.0"}],
+  "@firebase/remote-config-types": ["0.5.0","npm:@firebase/remote-config-types@0.5.0","sha256-4M9hvvj3t4LuAGkb2dEAucCCuZyf72tHg5mO4L3ZXPw=",1758236876,[],{"desc":"@firebase/remote-config Types","license":"Apache-2.0"}]
+}

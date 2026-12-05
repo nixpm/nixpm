@@ -5,6 +5,7 @@
   "reduce-function-call": ["1.0.3","npm:reduce-function-call@1.0.3","sha256-l5UKB+EJoh4Di4XTWvzMLgY7UdI3z+CTXrMMbMoAxlU=",1568266524,[["balanced-match@1","balanced-match"]],{"desc":"Reduce function calls in a string, using a callback","license":"MIT"}],
   "redux": ["5.0.1","npm:redux@5.0.1","sha256-ijX4ZVatCg3AD9MZfrKrsYQTYS9+LLCUyNv3K7Abuvc=",1703350048,[],{"desc":"Predictable state container for JavaScript apps","license":"MIT"}],
   "redux-logger": ["4.0.0","npm:redux-logger@4.0.0","sha256-pKon8BRlmzfn399tAMGrTCmglxLXgNuTCGjxmZkHfpI=",1553890169,["deep-diff"],{"desc":"Logger for Redux","license":"MIT"}],
+  "redux-observable": ["3.0.0-rc.2","npm:redux-observable@3.0.0-rc.2","sha256-TtAFXRdAwDyKLNiK5NnDCf2hYFYhYsB5uBBfeMJTdFA=",1702635153,[],{"desc":"RxJS based middleware for Redux. Compose and cancel async actions and more.","license":"MIT"}],
   "redux-saga": ["1.6.0","npm:redux-saga@1.6.0","sha256-NcevMNA1AVlA9UgxRAfweUDR3XW9ViBO5SHFFwCwKsQ=",1794558854,[["@babel/runtime@7","@babel/runtime"],"@redux-saga/core"],{"desc":"Saga middleware for Redux to handle Side Effects","license":"MIT"}],
   "redux-thunk": ["3.1.0","npm:redux-thunk@3.1.0","sha256-dlGivSwA8nxGeUp93qVjvXaNPkCM3/xLlv2datEVayM=",1701697837,[],{"desc":"Thunk middleware for Redux.","license":"MIT"}],
   "redux@4": ["4.2.1","npm:redux@4.2.1","sha256-Tp8vWnNl7qlVjbRmvEwQtSAGh01vPSEIyqikwuI6CuM=",1674942918,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Predictable state container for JavaScript apps","license":"MIT","pkg":"redux"}]

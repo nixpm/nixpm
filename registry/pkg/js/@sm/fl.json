@@ -1,0 +1,3 @@
+{
+  "@smartesting/flaky-test-detector": ["1.0.3","npm:@smartesting/flaky-test-detector@1.0.3","sha256-Yn+hUGQ1OfFPqHdgb0C6QxRCMxh7Dxw5+2DhdpnMjQQ=",1689845802,["@cucumber/cucumber-json-converter","@teppeis/multimaps","commander","junit2json"],{"bin":{"flaky-test-detector":"bin/flaky-test-detector"},"desc":"KISS approach for flaky test detection","license":"MIT"}]
+}

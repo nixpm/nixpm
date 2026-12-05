@@ -2,6 +2,7 @@
   "clone": ["2.1.2","npm:clone@2.1.2","sha256-S0S3SNpXEV0YtekYUo1rfHigP6ED6ULni5U2G2ilbyw=",1521666430,[],{"desc":"deep cloning of objects and arrays","license":"MIT"}],
   "clone-buffer": ["1.0.0","npm:clone-buffer@1.0.0","sha256-1woA2QMCCwqfuGmJd5FrCRzgu2FCnVHZf2GkewvL/rw=",1474782560,[],{"desc":"Easier Buffer cloning in node.","license":"MIT"}],
   "clone-deep": ["4.0.1","npm:clone-deep@4.0.1","sha256-Hf+o/CvUbNwspP1i340K/IAkRFfSBGAL2VroOApDYDo=",1542844824,[["is-plain-object@2","is-plain-object"],"kind-of","shallow-clone"],{"desc":"Recursively (deep) clone JavaScript native types, like Object, Array, RegExp, Date as well as primitives.","license":"MIT"}],
+  "clone-regexp": ["3.0.0","npm:clone-regexp@3.0.0","sha256-5mQ8NoY9jmOfrx6wayWnfh58BMFfXCaThA7Nts8PH6Y=",1617891161,["is-regexp"],{"desc":"Clone and modify a RegExp instance","license":"MIT"}],
   "clone-response": ["2.0.0","npm:clone-response@2.0.0","sha256-XYz6oREMD8/dfC8R3miCs8LjvLaGMyIVcgsksUdLXyc=",1658070797,["mimic-response"],{"desc":"Clone a Node.js HTTP response stream","license":"MIT"}],
   "clone-response@1": ["1.0.2","npm:clone-response@1.0.2","sha256-oJrKP7j7et865nDpaEzmdFaVs5xNQwA22e9XX4Oa7ro=",1502988275,[["mimic-response@1","mimic-response"]],{"desc":"Clone a Node.js HTTP response stream","license":"MIT","pkg":"clone-response"}],
   "clone-stats": ["0.0.1","npm:clone-stats@0.0.1","sha256-WA2FZQYyLgZ61OicV1uw9eoN7tEXiNGsobTxDRGxhg0=",1389423795,[],{"desc":"Safely clone node's fs.Stats instances without losing their class methods","license":"MIT"}],

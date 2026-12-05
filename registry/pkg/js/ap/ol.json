@@ -1,0 +1,4 @@
+{
+  "apollo-upload-client": ["17.0.0","npm:apollo-upload-client@17.0.0","sha256-VchCHghkFCr1OvFcYHs7yTh6sT4DJZVfIJM0tWcfIoc=",1638876535,["extract-files"],{"desc":"A terminating Apollo Link for Apollo Client that fetches a GraphQL multipart request if the GraphQL variables contain files (by default FileList, File, Blob, or ReactNativeFile instances), or else fetches a regular GraphQL POST or GET reque","license":"MIT"}],
+  "apollo3-cache-persist": ["0.15.0","npm:apollo3-cache-persist@0.15.0","sha256-XQ3abZ4ER/+LMy5aYnzJt7fgaa4yL4UGb9ZKnZzCfB8=",1711453793,[],{"desc":"Simple persistence for all Apollo cache implementations","license":"MIT"}]
+}

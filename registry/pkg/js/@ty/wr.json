@@ -1,0 +1,3 @@
+{
+  "@types/wrap-ansi": ["3.0.0","npm:@types/wrap-ansi@3.0.0","sha256-oLpllVOT/1IOzgd/eHUAYwV74O8/O0518FWvMffgEAw=",1521846032,[],{"desc":"TypeScript definitions for wrap-ansi","license":"MIT"}]
+}

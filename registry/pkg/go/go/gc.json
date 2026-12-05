@@ -1,4 +1,5 @@
 {
+  "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp": ["v1.32.0","gomod:github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp@v1.32.0","sha256-AAo+01uK/fN6p3bMGJ8Tw8OU4aI05jvCAXGRRc3GmYQ=",1775505039,["cloud.google.com/go/compute/metadata","github.com/stretchr/testify"]],
   "github.com/go-git/gcfg": ["v1.5.0","gomod:github.com/go-git/gcfg@v1.5.0","sha256-XWiNLRk6VQ3ys689QZ6cLbpWHWqgkNajPrwF2qlMQK4=",1583800672,["gopkg.in/warnings.v0"]],
   "github.com/go-git/gcfg/v2": ["v2.0.3","gomod:github.com/go-git/gcfg/v2@v2.0.3","sha256-oWdLtxkEJmeiZMpXyp2vRv1L1Kih+ngEXIOTgeg9Ceg=",1795006915]
 }

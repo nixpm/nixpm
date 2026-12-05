@@ -1,3 +1,4 @@
 {
+  "@codemirror/merge": ["6.12.2","npm:@codemirror/merge@6.12.2","sha256-Bz1oEkBR3Pt9vSKMfG7Uy111h4f4PpAJ3Prxc1md3gc=",1780991921,["@codemirror/language","@codemirror/state","@codemirror/view","@lezer/highlight","style-mod"],{"desc":"A diff/merge view for CodeMirror","license":"MIT"}],
   "@commitlint/message": ["21.2.0","npm:@commitlint/message@21.2.0","sha256-3sCjPwjSQZXfW2VcYmOlm1sgTYWU84HtiEJTuRFCBFs=",1782813229,[],{"desc":"Lint your commit messages","license":"MIT"}]
 }

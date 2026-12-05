@@ -1,3 +1,4 @@
 {
-  "@tanstack/query-core": ["5.108.4","npm:@tanstack/query-core@5.108.4","sha256-judXXTmhOAA8Nfrrp7sH+6VvCp5ENqHShKaYAa+E4E0=",1795440127,[],{"desc":"The framework agnostic core that powers TanStack Query","license":"MIT"}]
+  "@tanstack/query-core": ["5.108.4","npm:@tanstack/query-core@5.108.4","sha256-judXXTmhOAA8Nfrrp7sH+6VvCp5ENqHShKaYAa+E4E0=",1795440127,[],{"desc":"The framework agnostic core that powers TanStack Query","license":"MIT"}],
+  "@tanstack/query-db-collection": ["1.2.4","npm:@tanstack/query-db-collection@1.2.4","sha256-KMJNpOMcmACHUcgiFajz1NkXPpYyZK1XMmAd5SuQXWE=",1786647044,["@standard-schema/spec","@tanstack/db"],{"desc":"TanStack Query collection for TanStack DB","license":"MIT"}]
 }

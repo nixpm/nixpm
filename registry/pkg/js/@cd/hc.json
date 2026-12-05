@@ -1,0 +1,5 @@
+{
+  "@cdktf/hcl-tools": ["0.21.0","npm:@cdktf/hcl-tools@0.21.0","sha256-XJMN0i+131IVe3pDnCV+HsbNfpfRSDz2eIW+cTMfFOQ=",1749055580,["fs-extra"],{"desc":"Interact with HCL helper libraries for output of HCL configuration","license":"MPL-2.0"}],
+  "@cdktf/hcl2cdk": ["0.21.0","npm:@cdktf/hcl2cdk@0.21.0","sha256-E0Ic18bo9k5703u7kcQL9OXQ1jBhNuILY3FsA0rbMKo=",1749055582,["@babel/generator","@babel/template","@babel/types","@cdktf/commons","@cdktf/hcl2json","@cdktf/provider-generator","@cdktf/provider-schema","camelcase","cdktf","codemaker","deep-equal","glob","graphology","graphology-types","jsii-rosetta","prettier","reserved-words","zod"],{"desc":"Transform HCL into CDK","license":"MPL-2.0"}],
+  "@cdktf/hcl2json": ["0.21.0","npm:@cdktf/hcl2json@0.21.0","sha256-OcjKlzWU75qtYp69DTSk349sOghg3l0DM3Bamf1nc4w=",1749055585,["fs-extra"],{"desc":"Transform HCL into JSON","license":"MPL-2.0"}]
+}

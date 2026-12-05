@@ -1,0 +1,3 @@
+{
+  "@lezer/css": ["1.3.3","npm:@lezer/css@1.3.3","sha256-9utrsdDhAmvoHJSknydcfDPJ9IgKtGk6Xo1NF3Yw26k=",1774274861,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"lezer-based CSS grammar","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@nicolo-ribaudo/semver-v6": ["6.3.3","npm:@nicolo-ribaudo/semver-v6@6.3.3","sha256-+/1sppFZUDyTITuo3Iu632wgnpQARuo2pSUsD7uRG/o=",1688407898,[],{"bin":{"semver":"bin/semver.js"},"desc":"v6 of the \"semver\" package, with security fixes backported from v7.","license":"ISC"}]
+}

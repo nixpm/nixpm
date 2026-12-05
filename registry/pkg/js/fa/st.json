@@ -1,8 +1,10 @@
 {
+  "fast-base64-decode": ["1.0.0","npm:fast-base64-decode@1.0.0","sha256-3MYdTmT1OgzTOOddIX43qk5Y3q5CR/dz7X3Bd8Fhu6Y=",1535373868,[],{"license":"MIT"}],
   "fast-check": ["4.11.0","npm:fast-check@4.11.0","sha256-CvvGowDyROSk3bywE+g1y0CsmY56V31KgvtdAemDdnA=",1795301070,["pure-rand"],{"desc":"Property based testing framework for JavaScript (like QuickCheck)","license":"MIT"}],
   "fast-check@3": ["3.23.2","npm:fast-check@3.23.2","sha256-DOhYY48M8ZW5DLVMzfqDfOtLTvvpwjwRF1GzzvK86tc=",1734131954,[["pure-rand@6","pure-rand"]],{"desc":"Property based testing framework for JavaScript (like QuickCheck)","license":"MIT","pkg":"fast-check"}],
   "fast-content-type-parse": ["4.0.1","npm:fast-content-type-parse@4.0.1","sha256-lmCdLAlGYLlGekbJa/Sb4hJoJzUa5QK2BDyc/fEe2AE=",1791626843,[],{"desc":"Parse HTTP Content-Type header according to RFC 9110","license":"MIT"}],
   "fast-copy": ["4.3.4","npm:fast-copy@4.3.4","sha256-UGK3yNamqAjR0HVQrSfE/AHDnX/hyPfBrhxQodNt3Tk=",1795536448,[],{"desc":"A blazing fast deep object copier","license":"MIT"}],
+  "fast-crc32c": ["2.0.0","npm:fast-crc32c@2.0.0","sha256-5DoydWO2vSOt3c1dneHWIIw9btt09WGnG73WONQsa10=",1570251029,[],{"desc":"CRC32C algorithm with hardware acceleration and software fallback.","license":"MIT"}],
   "fast-csv": ["5.0.8","npm:fast-csv@5.0.8","sha256-UfkXfWVZ/IMfvecQ52w2KPqz83ZGF9Q20RyBsYqjzs4=",1791214808,["@fast-csv/format","@fast-csv/parse"],{"desc":"CSV parser and writer","license":"MIT"}],
   "fast-csv@4": ["4.3.6","npm:fast-csv@4.3.6","sha256-ZFV/P+CnOgtjZc8xYuUyUN3z1uHBACx1GL9fNF/umdQ=",1607061468,[["@fast-csv/format@4","@fast-csv/format"],["@fast-csv/parse@4","@fast-csv/parse"]],{"desc":"CSV parser and writer","license":"MIT","pkg":"fast-csv"}],
   "fast-decode-uri-component": ["1.0.1","npm:fast-decode-uri-component@1.0.1","sha256-1AwrOj9cFjTOyah+Cxniw4YPfrEEUTQiCA6i9vTui3Q=",1552662978,[],{"desc":"Fast and safe decodeURIComponent","license":"MIT"}],

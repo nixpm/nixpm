@@ -1,0 +1,3 @@
+{
+  "yeast": ["0.1.2","npm:yeast@0.1.2","sha256-CTSFE/x9MAuVMjoAr5QWJWaM9aIxYPFuW7SEfT4w/P0=",1441553990,[],{"desc":"Tiny but linear growing unique id generator","license":"MIT"}]
+}

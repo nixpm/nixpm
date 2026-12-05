@@ -1,0 +1,3 @@
+{
+  "es-iterator-helpers": ["1.2.1","npm:es-iterator-helpers@1.2.1","sha256-7BDDElsHgAHh5awCTCjloqfo2KOY0O8FM7e75A855Nk=",1734714349,["call-bind","call-bound","define-properties","es-abstract","es-errors","es-set-tostringtag","function-bind","get-intrinsic","globalthis","gopd","has-property-descriptors","has-proto","has-symbols","internal-slot","iterator.prototype","safe-array-concat"],{"desc":"An ESnext spec-compliant iterator helpers shim/polyfill/replacement that works as far down as ES3.","license":"MIT"}]
+}

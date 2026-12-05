@@ -3,6 +3,7 @@
   "arr-diff@1": ["1.1.0","npm:arr-diff@1.1.0","sha256-8Eat1J6K+z4kpGmPxYhBoWtA1pV/wkCd2uiqyDQOqaU=",1440319282,["arr-flatten",["array-slice@0.2","array-slice"]],{"desc":"Returns an array with only the unique values from the first array, by excluding all values from additional arrays using strict equality for comparisons.","license":"MIT","pkg":"arr-diff"}],
   "arr-diff@2": ["2.0.0","npm:arr-diff@2.0.0","sha256-T3JcznDWntCGqtHXf1h4Rso+qHcbvxuujwwCE604PfI=",1449375974,["arr-flatten"],{"desc":"Returns an array with only the unique values from the first array, by excluding all values from additional arrays using strict equality for comparisons.","license":"MIT","pkg":"arr-diff"}],
   "arr-flatten": ["1.1.0","npm:arr-flatten@1.1.0","sha256-Mb130gwiwAh7iR2fmBuPqsJ5mVULVAN+WLhGfVcLQWw=",1499280631,[],{"desc":"Recursively flatten an array or arrays.","license":"MIT"}],
+  "arr-rotate": ["1.0.0","npm:arr-rotate@1.0.0","sha256-5PkcOYT0uvQHrEfEXDPYYTFt4/fbhyq9+p2JGg4ggm8=",1522161929,[],{"desc":"Rotate all items in an array","license":"MIT"}],
   "arr-union": ["3.1.0","npm:arr-union@3.1.0","sha256-mybBR6j11whgJ7BkvPcpiyCsyV4yN3qmMuVVQ9aOkHE=",1456232080,[],{"desc":"Combines a list of arrays, returning a single array with unique values, using strict equality for comparisons.","license":"MIT"}],
   "arr-union@2": ["2.1.0","npm:arr-union@2.1.0","sha256-tVONfpNvJUhJvwge0Z6YsPxnqePzL7SSySDcWStgUSI=",1434354472,[],{"desc":"Combines a list of arrays, returning a single array with unique values, using strict equality for comparisons.","license":"MIT","pkg":"arr-union"}]
 }

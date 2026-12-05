@@ -1,0 +1,4 @@
+{
+  "wait-for-expect": ["3.0.2","npm:wait-for-expect@3.0.2","sha256-Ryy0+PFakKKGw1zB8BgNWOKBKcy0coYGSi9JUKSAq3k=",1580985573,[],{"desc":"Wait for expectation to be true, useful for integration and end to end testing","license":"MIT"}],
+  "wait-port": ["1.1.0","npm:wait-port@1.1.0","sha256-D0Mrd1HRDuVxmtp+UhfZXahrUYSYr7Nno8PVM/1p5Gk=",1695244887,["chalk","commander","debug"],{"bin":{"wait-port":"bin/wait-port.js"},"desc":"Utility to wait for a TCP port to open.","license":"MIT"}]
+}

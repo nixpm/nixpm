@@ -1,0 +1,3 @@
+{
+  "@segment/tsub": ["2.0.0","npm:@segment/tsub@2.0.0","sha256-6szwZgyYQ/ZdgJYwiCaRpEw3HsG/PlpbV0b9KTyy+zk=",1685473847,["@stdlib/math-base-special-ldexp","dlv","dset","tiny-hashes"],{"bin":{"tsub":"dist/index.js"},"desc":"Tsub for JS","license":"ISC"}]
+}

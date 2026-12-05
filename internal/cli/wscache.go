@@ -129,5 +129,15 @@ func safeCacheKey(s string) string {
 }
 
 func wsCacheEntryDir(projectDir, eco, name, fingerprint string) string {
-	return filepath.Join(projectDir, ".nixpm", "ws-cache", eco, fmt.Sprintf("%s-%s", safeCacheKey(name), fingerprint))
+	base := strings.TrimSpace(os.Getenv("NIXPM_BUILD_CACHE_DIR"))
+	if base == "" {
+		if xdg := os.Getenv("XDG_CACHE_HOME"); xdg != "" {
+			base = filepath.Join(xdg, "nixpm", "build")
+		} else if home := os.Getenv("HOME"); home != "" {
+			base = filepath.Join(home, ".cache", "nixpm", "build")
+		} else {
+			base = filepath.Join(projectDir, ".nixpm", "ws-cache")
+		}
+	}
+	return filepath.Join(base, eco, fmt.Sprintf("%s-%s", safeCacheKey(name), fingerprint))
 }

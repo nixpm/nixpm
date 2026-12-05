@@ -1,3 +1,5 @@
 {
+  "nice-grpc": ["2.1.12","npm:nice-grpc@2.1.12","sha256-oeqR8J6tylPoQcFAiiBhx1COvacHx9L1aADJ8S2KVSA=",1742985910,["@grpc/grpc-js","abort-controller-x","nice-grpc-common"],{"desc":"A Node.js gRPC library that is nice to you","license":"MIT"}],
+  "nice-grpc-common": ["2.0.2","npm:nice-grpc-common@2.0.2","sha256-Uy3ge7YOwQGXnuUMZmHh5hHbNrsOXDI+hqLJG/HBY6k=",1680298143,["ts-error"],{"desc":"Common stuff for nice-grpc and nice-grpc-web","license":"MIT"}],
   "nice-try": ["1.0.5","npm:nice-try@1.0.5","sha256-ehIIY7sON7g9oA3R5y9u4gYe1Yc2j1iWu2zGUX52Scw=",1535223789,[],{"desc":"Tries to execute a function and discards any error that occurs","license":"MIT"}]
 }

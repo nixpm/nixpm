@@ -1,0 +1,4 @@
+{
+  "@electron-forge/publisher-base": ["8.0.0-alpha.10","npm:@electron-forge/publisher-base@8.0.0-alpha.10","sha256-xRieS0snjxxI063MQxg73wBKiKsL8V/0ZHteN+VM9m8=",1783015767,["@electron-forge/shared-types"],{"desc":"Base publisher for Electron Forge","license":"MIT"}],
+  "@electron-forge/publisher-github": ["8.0.0-alpha.10","npm:@electron-forge/publisher-github@8.0.0-alpha.10","sha256-94xJ3pD9onEkY9GKsHivC7TAfkODwZqZ+kPhWGuVsvg=",1783015786,["@electron-forge/publisher-base","@electron-forge/shared-types","@octokit/core","@octokit/plugin-retry","@octokit/request-error","@octokit/rest","@octokit/types","debug","mime-types"],{"desc":"GitHub publisher for Electron Forge","license":"MIT"}]
+}

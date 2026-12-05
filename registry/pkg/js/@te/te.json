@@ -1,0 +1,3 @@
+{
+  "@temporalio/testing": ["1.13.0","npm:@temporalio/testing@1.13.0","sha256-yCJoC0e9rUoOlL7JT+/gP1ppQVrv2I6+FEbH1Qa8FY0=",1756329283,["@temporalio/activity","@temporalio/client","@temporalio/common","@temporalio/core-bridge","@temporalio/proto","@temporalio/worker","@temporalio/workflow","abort-controller"],{"desc":"Temporal.io SDK Testing sub-package","license":"MIT"}]
+}

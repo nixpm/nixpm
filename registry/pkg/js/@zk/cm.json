@@ -1,0 +1,3 @@
+{
+  "@zkochan/cmd-shim": ["5.4.1","npm:@zkochan/cmd-shim@5.4.1","sha256-iSO4DYX+fE1T2KYaMc1nZUadJRSuiWrtQrSWbt99qAo=",1674698046,["cmd-extension","graceful-fs","is-windows"],{"desc":"Used in pnpm for command line application support","license":"BSD-2-Clause"}]
+}

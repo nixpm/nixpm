@@ -1,3 +1,4 @@
 {
+  "@prefresh/utils": ["1.2.1","npm:@prefresh/utils@1.2.1","sha256-k6uCoI4XBHHo1lY/M808iQtDR+51MkA8YxBwH6e06FQ=",1751131536,[],{"desc":"Shared utilities for the prefresh integrations.","license":"MIT"}],
   "@protobufjs/utf8": ["1.1.2","npm:@protobufjs/utf8@1.1.2","sha256-MRgb4WpCGjelSX+MZ+OQ3Iu+7V24Gz6r/zTS9Zewuc8=",1783293482,[],{"desc":"A minimal UTF8 implementation for number arrays.","license":"BSD-3-Clause"}]
 }

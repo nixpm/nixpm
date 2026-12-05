@@ -1,0 +1,3 @@
+{
+  "dprint-node": ["1.0.8","npm:dprint-node@1.0.8","sha256-6GHThq4W97Jp/3hspB45M/pTjqktuS6AMWrZkEg0HmU=",1694754027,["detect-libc"],{"desc":"A node API for the dprint TypeScript and JavaScript code formatter","license":"MIT"}]
+}

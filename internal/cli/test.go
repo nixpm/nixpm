@@ -13,6 +13,7 @@ import (
 	"strings"
 	"time"
 
+	"nixpm.dev/nixpm/internal/gocompile"
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/shim"
 )
@@ -187,7 +188,17 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	goBin := filepath.Join(nixpmDir, "bin", "go")
 	goCompileBin := filepath.Join(nixpmDir, "bin", "nixpm-go-compile")
 	compileCfg := filepath.Join(nixpmDir, "go", "importcfg.compile")
-	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0")
+	goroot, _ := gocompile.GetGoRoot(goBin)
+	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0", "GOTELEMETRY=off")
+	if goroot != "" {
+		env = append(env, "GOROOT="+goroot)
+	}
+	compileTool := ""
+	linkTool := ""
+	if goroot != "" {
+		compileTool = gocompile.GoToolBin(goroot, "compile")
+		linkTool = gocompile.GoToolBin(goroot, "link")
+	}
 	tag := "go"
 	if appLabel != "" {
 		tag = appLabel + ":go"
@@ -258,7 +269,7 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 
 	totalFuncs := 0
 	for idx, td := range testDirs {
-		n, err := runSingleGoTestPkg(goBin, activeCfg, td.dir, td.importPath, filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", idx)), env)
+		n, err := runSingleGoTestPkg(goBin, compileTool, linkTool, activeCfg, td.dir, td.importPath, filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", idx)), env)
 		if err != nil {
 			return fmt.Errorf("go test %s: %w", td.importPath, err)
 		}
@@ -269,7 +280,14 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	return nil
 }
 
-func runSingleGoTestPkg(goBin, importCfg, pkgDir, importPath, workTmp string, env []string) (int, error) {
+func goToolCmd(goBin, directBin, tool string, args ...string) *exec.Cmd {
+	if directBin != "" {
+		return exec.Command(directBin, args...)
+	}
+	return exec.Command(goBin, append([]string{"tool", tool}, args...)...)
+}
+
+func runSingleGoTestPkg(goBin, compileTool, linkTool, importCfg, pkgDir, importPath, workTmp string, env []string) (int, error) {
 	if err := os.MkdirAll(workTmp, 0o755); err != nil {
 		return 0, err
 	}
@@ -339,7 +357,7 @@ func runSingleGoTestPkg(goBin, importCfg, pkgDir, importPath, workTmp string, en
 		rewritten = append(rewritten, tmPath)
 
 		mainObj := filepath.Join(workTmp, "testmain.a")
-		c1 := exec.Command(goBin, append([]string{"tool", "compile", "-p", "main", "-complete", "-pack", "-importcfg", importCfg, "-o", mainObj}, rewritten...)...)
+		c1 := goToolCmd(goBin, compileTool, "compile", append([]string{"-p", "main", "-complete", "-pack", "-dwarf=false", "-importcfg", importCfg, "-o", mainObj}, rewritten...)...)
 		c1.Env = env
 		c1.Stdout = os.Stdout
 		c1.Stderr = os.Stderr
@@ -347,7 +365,7 @@ func runSingleGoTestPkg(goBin, importCfg, pkgDir, importPath, workTmp string, en
 			return 0, fmt.Errorf("go tool compile (main test): %w", err)
 		}
 		binPath := filepath.Join(workTmp, "test.bin")
-		c2 := exec.Command(goBin, "tool", "link", "-importcfg", importCfg, "-o", binPath, mainObj)
+		c2 := goToolCmd(goBin, linkTool, "link", "-s", "-w", "-importcfg", importCfg, "-o", binPath, mainObj)
 		c2.Env = env
 		c2.Stdout = os.Stdout
 		c2.Stderr = os.Stderr
@@ -363,7 +381,7 @@ func runSingleGoTestPkg(goBin, importCfg, pkgDir, importPath, workTmp string, en
 
 	// Non-main package: compile package + *_test.go into pkg.a, then link a tiny testmain importing it!
 	pkgObj := filepath.Join(workTmp, "pkg.a")
-	c1 := exec.Command(goBin, append([]string{"tool", "compile", "-p", importPath, "-complete", "-pack", "-importcfg", importCfg, "-o", pkgObj}, srcFiles...)...)
+	c1 := goToolCmd(goBin, compileTool, "compile", append([]string{"-p", importPath, "-complete", "-pack", "-dwarf=false", "-importcfg", importCfg, "-o", pkgObj}, srcFiles...)...)
 	c1.Env = env
 	c1.Stdout = os.Stdout
 	c1.Stderr = os.Stderr
@@ -401,7 +419,7 @@ func runSingleGoTestPkg(goBin, importCfg, pkgDir, importPath, workTmp string, en
 	}
 
 	mainObj := filepath.Join(workTmp, "testmain.a")
-	c2 := exec.Command(goBin, "tool", "compile", "-p", "main", "-complete", "-pack", "-importcfg", testCfg, "-o", mainObj, tmPath)
+	c2 := goToolCmd(goBin, compileTool, "compile", "-p", "main", "-complete", "-pack", "-dwarf=false", "-importcfg", testCfg, "-o", mainObj, tmPath)
 	c2.Env = env
 	c2.Stdout = os.Stdout
 	c2.Stderr = os.Stderr
@@ -410,7 +428,7 @@ func runSingleGoTestPkg(goBin, importCfg, pkgDir, importPath, workTmp string, en
 	}
 
 	binPath := filepath.Join(workTmp, "test.bin")
-	c3 := exec.Command(goBin, "tool", "link", "-importcfg", testCfg, "-o", binPath, mainObj)
+	c3 := goToolCmd(goBin, linkTool, "link", "-s", "-w", "-importcfg", testCfg, "-o", binPath, mainObj)
 	c3.Env = env
 	c3.Stdout = os.Stdout
 	c3.Stderr = os.Stderr

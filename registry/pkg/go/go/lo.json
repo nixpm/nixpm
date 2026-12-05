@@ -1,4 +1,6 @@
 {
+  "cloud.google.com/go/logging": ["v1.19.0","gomod:cloud.google.com/go/logging@v1.19.0","sha256-hr/eTwF4OC8Y+hY3ihypMLratx6n1OUhZktNM8x4M50=",1783977288,["cloud.google.com/go/compute/metadata","cloud.google.com/go/longrunning","go.opentelemetry.io/otel/trace","google.golang.org/genproto/googleapis/api","google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]],
+  "cloud.google.com/go/longrunning": ["v1.2.0","gomod:cloud.google.com/go/longrunning@v1.2.0","sha256-G+bXhBin5zy/FAfXAcJfKurgJFNu6tMKWX0g8hymA7o=",1783533914,["go.opentelemetry.io/otel","go.opentelemetry.io/otel/trace","google.golang.org/genproto/googleapis/api","google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]],
   "github.com/go-kit/log": ["v0.2.1","gomod:github.com/go-kit/log@v0.2.1","sha256-iaHWrnkIM4E7eka0GQFHL74qa5j0fGqIPDgGKqlrPiw=",1651067741,["github.com/go-logfmt/logfmt"]],
   "github.com/go-log/log": ["v0.2.0","gomod:github.com/go-log/log@v0.2.0","sha256-A8UjE5kywOuT1zGmhGCd+P7zX88M7E14aofwAVJRvF8=",1576678604],
   "github.com/go-logfmt/logfmt": ["v0.6.1","gomod:github.com/go-logfmt/logfmt@v0.6.1","sha256-SnB7Lxa7n22CgDSuLYFTOjEz8nK0x4dqmbJZ/OpPb8I=",1759682025],

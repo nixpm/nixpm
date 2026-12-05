@@ -1,3 +1,4 @@
 {
+  "@types/generic-pool": ["3.8.3","npm:@types/generic-pool@3.8.3","sha256-04XXtvMqd10F36VE5ItRqXSopj8NIwkb6aR/s/zCSAA=",1729646329,["generic-pool"],{"desc":"Stub TypeScript definitions entry for generic-pool, which provides its own types definitions","license":"MIT"}],
   "@types/geojson": ["7946.0.16","npm:@types/geojson@7946.0.16","sha256-FM3IMfFmkvWX0wdRp5fmec7jSD8d1Bki+vLyWFHfa74=",1737657421,[],{"desc":"TypeScript definitions for geojson","license":"MIT"}]
 }

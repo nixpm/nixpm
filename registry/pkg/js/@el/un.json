@@ -1,0 +1,3 @@
+{
+  "@electron/universal": ["3.0.6","npm:@electron/universal@3.0.6","sha256-GfygwtbXh3hEPkkxLp3hFjVccjNOdUpStlRr7T2GlM4=",1783026784,["@electron/asar","debug","plist"],{"desc":"Utility for creating Universal macOS applications from two x64 and arm64 Electron applications","license":"MIT"}]
+}

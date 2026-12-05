@@ -1,0 +1,3 @@
+{
+  "ndjson": ["2.0.0","npm:ndjson@2.0.0","sha256-DwU4qsmYCk+uIKZ6b3Tvr2mXhr9GaGzP/0Eu22Bsb/0=",1597526206,["json-stringify-safe","minimist","readable-stream","split2","through2"],{"bin":{"ndjson":"cli.js"},"desc":"Streaming newline delimited json parser + serializer","license":"BSD-3-Clause"}]
+}

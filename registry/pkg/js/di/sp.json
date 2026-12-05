@@ -1,0 +1,3 @@
+{
+  "disposablestack": ["1.1.7","npm:disposablestack@1.1.7","sha256-z1XwB+eEZ8JsagQBNxlC4xOHLGzbxoUYOCLFkF2LpuQ=",1734023543,["call-bind","call-bound","define-properties","es-abstract","es-errors","es-set-tostringtag","get-intrinsic","globalthis","has-symbols","hasown","internal-slot","suppressed-error"],{"desc":"An ESnext spec-compliant `DisposableStack`, `AsyncDisposableStack`, `Symbol.dispose`, and `Symbol.asyncDispose` shim/polyfill/replacement that works as far down as ES3.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "fix-dts-default-cjs-exports": ["1.0.1","npm:fix-dts-default-cjs-exports@1.0.1","sha256-OkycioBPMJgVfAZbbGf6kxi5grem2bzVdobqTfr1QTw=",1742292251,["magic-string","mlly","rollup"],{"desc":"Utility to fix TypeScript declarations when using default exports in CommonJS.","license":"MIT"}]
+}

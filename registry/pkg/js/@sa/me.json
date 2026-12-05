@@ -1,0 +1,4 @@
+{
+  "@sanity/media-library-types": ["1.2.0","npm:@sanity/media-library-types@1.2.0","sha256-GZbEcnSdemQJ/SHcATdZ520UbymecdasKyb9CDfjeu4=",1768386694,[],{"desc":"Type definitions for common Sanity Media Library data structures","license":"MIT"}],
+  "@sanity/message-protocol": ["0.23.0","npm:@sanity/message-protocol@0.23.0","sha256-Xj62c+/D1bOTXFeyrmUD5jPEz7mnYeZJyoxlo3L46Eg=",1776159697,["@sanity/comlink"],{"desc":"Message protocols for the Sanity platform","license":"MIT"}]
+}

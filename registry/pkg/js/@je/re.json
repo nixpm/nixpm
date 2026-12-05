@@ -1,0 +1,3 @@
+{
+  "@jest/reporters": ["30.1.3","npm:@jest/reporters@30.1.3","sha256-FivlRSGw+UoGbWRd0181iBUmJIErThpooGXmsX1s4Hk=",1756821154,["@bcoe/v8-coverage","@jest/console","@jest/test-result","@jest/transform","@jest/types","@jridgewell/trace-mapping","@types/node","chalk","collect-v8-coverage","exit-x","glob","graceful-fs","istanbul-lib-coverage","istanbul-lib-instrument","istanbul-lib-report","istanbul-lib-source-maps","istanbul-reports","jest-message-util","jest-util","jest-worker","slash","string-length","v8-to-istanbul"],{"desc":"Jest's reporters","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "pptxgenjs": ["3.12.0","npm:pptxgenjs@3.12.0","sha256-7idWenNDs11CaCxAqSVxLOhfVPsG9sZKmeDD+v4ufmU=",1679284028,["@types/node","https","image-size","jszip"],{"desc":"Create JavaScript PowerPoint Presentations","license":"MIT"}]
+}

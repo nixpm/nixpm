@@ -1,4 +1,6 @@
 {
+  "media-chrome": ["4.17.2","npm:media-chrome@4.17.2","sha256-mTDgLqY5jg+dI+QBaHZwdSFHJwffP4HKzLMgl9BpRpE=",1765824796,["ce-la-react"],{"desc":"Custom elements (web components) for making audio and video player controls that look great in your website or app.","license":"MIT"}],
+  "media-tracks": ["0.3.4","npm:media-tracks@0.3.4","sha256-lF1Yq8oYbRP65A34wIiHFdIbiTIFBe8cW3P0wbbMPSE=",1762789956,[],{"desc":"Polyfill audio and video tracks with renditions.","license":"MIT"}],
   "media-typer": ["1.1.1","npm:media-typer@1.1.1","sha256-kdqWOsh+u22lf9Zu8d+G9t+0PToKwuMZHhnjtmfRUaI=",1784838025,[],{"desc":"Simple RFC 6838 media type parser and formatter","license":"MIT"}],
   "media-typer@0.3": ["0.3.0","npm:media-typer@0.3.0","sha256-8veVaJwD2iMdFmkCEYODr0FHkxxl/Y21yWB+V4KkfyM=",1410150744,[],{"desc":"Simple RFC 6838 media type parser and formatter","license":"MIT","pkg":"media-typer"}]
 }

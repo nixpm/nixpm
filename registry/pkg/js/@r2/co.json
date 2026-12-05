@@ -1,0 +1,3 @@
+{
+  "@r2wc/core": ["1.3.0","npm:@r2wc/core@1.3.0","sha256-IVbOjnI/hTc8mee/pgsyfJ0KUzgUEvM6cIgKNJJKMXc=",1757714935,[],{"desc":"Convert framework components to native Web Components.","license":"MIT"}]
+}

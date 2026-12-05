@@ -1,0 +1,3 @@
+{
+  "@datadog/wasm-js-rewriter": ["5.0.4","npm:@datadog/wasm-js-rewriter@5.0.4","sha256-8kDXMisn5CjDLVubStd5hVCOqGEKZUCJnm0H7pWkt7M=",1787220367,["js-yaml","lru-cache","module-details-from-path","node-gyp-build"],{"desc":"Datadog instrumentation addon for Node.js","license":"Apache-2.0"}]
+}

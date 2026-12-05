@@ -1,0 +1,3 @@
+{
+  "tsx": ["4.15.9","npm:tsx@4.15.9","sha256-IU9lfmD4SbMFlow9AO57GPjn91mejlPmwdVDzOjAdyQ=",1719622189,["esbuild","get-tsconfig"],{"bin":{"tsx":"dist/cli.mjs"},"desc":"TypeScript Execute (tsx): Node.js enhanced with esbuild to run TypeScript & ESM files","license":"MIT"}]
+}

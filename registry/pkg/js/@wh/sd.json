@@ -1,0 +1,3 @@
+{
+  "@whop/sdk": ["0.0.40","npm:@whop/sdk@0.0.40","sha256-QIp5/+BHWzvu6hsKyC458QZuqgh7EzQtLEvDK2koVFY=",1780460536,["jose","standardwebhooks"],{"desc":"The official TypeScript library for the Whop API","license":"Apache-2.0"}]
+}

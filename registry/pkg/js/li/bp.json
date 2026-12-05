@@ -1,3 +1,4 @@
 {
+  "libpg-query": ["14.4.3","npm:libpg-query@14.4.3","sha256-MDarDLZzD+oLs6S+MLEzE/U1kO65a2WnyBwjROejRc8=",1765442828,["@pgsql/types"],{"desc":"The real PostgreSQL query parser","license":"MIT"}],
   "libphonenumber-js": ["1.13.17","npm:libphonenumber-js@1.13.17","sha256-1/jUJ9vf6fh7RVPcxr3I6XDLJ5y6MnL2bjL1yQcWGdk=",1795079637,[],{"desc":"A simpler (and smaller) rewrite of Google Android's libphonenumber library in javascript","license":"MIT"}]
 }

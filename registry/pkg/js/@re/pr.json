@@ -1,0 +1,4 @@
+{
+  "@react-email/preview": ["0.0.13","npm:@react-email/preview@0.0.13","sha256-lmxjHVWr0DsC2cO8DV4vLbr1YQuL8yQDZVabI3Mi3ts=",1747060849,[],{"desc":"A preview text that will be displayed in the inbox of the recipient","license":"MIT"}],
+  "@react-email/preview-server": ["5.2.10","npm:@react-email/preview-server@5.2.10","sha256-U42LQtrpFpoC+LFerYS+E7qSXDjuHPMHO2xCDZj2n+k=",1773782656,["esbuild","next"],{"desc":"A live preview of your emails right in your browser.","license":"MIT"}]
+}

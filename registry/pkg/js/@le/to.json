@@ -1,0 +1,4 @@
+{
+  "@lenml/tokenizer-gemma3": ["3.7.2","npm:@lenml/tokenizer-gemma3@3.7.2","sha256-DuJbtUrPT7dt0u6K41VwlUDFhDkXYRnNMN+Ct5o9gck=",1757125325,["@lenml/tokenizers"],{"desc":"gemma3 tokenizer for NodeJS/Browser","license":"Apache-2.0"}],
+  "@lenml/tokenizers": ["3.7.2","npm:@lenml/tokenizers@3.7.2","sha256-z+yu+YQ4f/wo4Tr1hshlpK0H2aYDMi6o7wCp75PJ5TY=",1757124113,[],{"desc":"a lightweight no-dependency fork of transformers.js (only tokenizers)","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@graphql-codegen/gql-tag-operations": ["5.2.0","npm:@graphql-codegen/gql-tag-operations@5.2.0","sha256-yJM8YE1FL9jA8nQmpSjHCSpv10tNO1LNsgLXS7I6HlQ=",1776074866,["@graphql-codegen/plugin-helpers","@graphql-codegen/visitor-plugin-common","@graphql-tools/utils","auto-bind","tslib"],{"desc":"GraphQL Code Generator plugin for generating a typed gql tag function","license":"MIT"}]
+}

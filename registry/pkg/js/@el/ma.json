@@ -1,0 +1,7 @@
+{
+  "@electron-forge/maker-base": ["8.0.0-alpha.10","npm:@electron-forge/maker-base@8.0.0-alpha.10","sha256-cf1Opd4kOVCsw7SGYFJEm5trY1KhCD13QewlJaqloeY=",1783015767,["@electron-forge/shared-types","which"],{"desc":"Base maker for Electron Forge","license":"MIT"}],
+  "@electron-forge/maker-deb": ["8.0.0-alpha.10","npm:@electron-forge/maker-deb@8.0.0-alpha.10","sha256-cP7Yyowpk9u4bjBtVdxSVUWzEGr1uuPIPpIKoMfTVcw=",1783015770,["@electron-forge/maker-base","@electron-forge/shared-types"],{"desc":"Deb maker for Electron Forge","license":"MIT"}],
+  "@electron-forge/maker-dmg": ["8.0.0-alpha.10","npm:@electron-forge/maker-dmg@8.0.0-alpha.10","sha256-hvHQev3lxd1RcKOgUeZFf7mK4STzs5YMZPuJz2ZV/4M=",1783015770,["@electron-forge/maker-base","@electron-forge/shared-types"],{"desc":"DMG maker for Electron Forge","license":"MIT"}],
+  "@electron-forge/maker-squirrel": ["8.0.0-alpha.10","npm:@electron-forge/maker-squirrel@8.0.0-alpha.10","sha256-XnFk8V0ErScpKi+A60GWqIsqaCDxendAkw4yOTsP8q0=",1783015776,["@electron-forge/core-utils","@electron-forge/maker-base","@electron-forge/shared-types"],{"desc":"Squirrel maker for Electron Forge","license":"MIT"}],
+  "@electron-forge/maker-zip": ["8.0.0-alpha.10","npm:@electron-forge/maker-zip@8.0.0-alpha.10","sha256-ESDH5VrhafkbSeLWb0goR6m3O9lnf6v4cJGF6SHeYpo=",1783015777,["@electron-forge/core-utils","@electron-forge/maker-base","@electron-forge/shared-types","cross-zip"],{"desc":"ZIP maker for Electron Forge","license":"MIT"}]
+}

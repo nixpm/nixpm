@@ -1,0 +1,3 @@
+{
+  "@koromix/koffi-linux-x64": ["3.3.2","npm:@koromix/koffi-linux-x64@3.3.2","sha256-Td9A79906LdgSNelQzdqLz+NmoFlS6KDNkf63F07fqU=",1790532379,[],{"desc":"Fast and easy-to-use dynamic C FFI (foreign function interface) for Node.js (@koromix/koffi-linux-x64)","license":"MIT"}]
+}

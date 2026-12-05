@@ -1,0 +1,3 @@
+{
+  "@algorithm.ts/lcs": ["4.0.6","npm:@algorithm.ts/lcs@4.0.6","sha256-Ss10kf3ls4OSxZ5bdpaW5SpnJsv0pOAhFoRjABkT8E4=",1774265953,[],{"desc":"Find the longest common subsequence.","license":"MIT"}]
+}

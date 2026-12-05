@@ -1,0 +1,5 @@
+{
+  "@bufbuild/buf": ["1.67.0","npm:@bufbuild/buf@1.67.0","sha256-O/Go6aNES9xjvxsUXb+oHCYBkOdmyDsvaeVuF9UWxzg=",1775155367,[],{"bin":{"buf":"bin/buf","protoc-gen-buf-breaking":"bin/protoc-gen-buf-breaking","protoc-gen-buf-lint":"bin/protoc-gen-buf-lint"},"desc":"The buf CLI is a tool for working with Protocol Buffers.","license":"Apache-2.0"}],
+  "@bufbuild/buf-linux-aarch64": ["1.67.0","npm:@bufbuild/buf-linux-aarch64@1.67.0","sha256-mZtALq6BnIHBrYG34iNXTb0/vn+COX0pCszaAXju4zE=",1775155300,[],{"desc":"The buf CLI is a tool for working with Protocol Buffers.","license":"Apache-2.0"}],
+  "@bufbuild/buf-linux-x64": ["1.67.0","npm:@bufbuild/buf-linux-x64@1.67.0","sha256-olSPY3/kCSw3HWSaW5mGEvqB/+VmhBtWhPONzVjHqg4=",1775155330,[],{"desc":"The buf CLI is a tool for working with Protocol Buffers.","license":"Apache-2.0"}]
+}

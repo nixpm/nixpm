@@ -1,0 +1,3 @@
+{
+  "@sanity/sdk": ["2.8.0","npm:@sanity/sdk@2.8.0","sha256-YBbCU6SAQv/RYraO81GGie4wznkButcFSPYIfLHB/lM=",1771601314,["@sanity/bifur-client","@sanity/client","@sanity/comlink","@sanity/diff-match-patch","@sanity/diff-patch","@sanity/id-utils","@sanity/json-match","@sanity/message-protocol","@sanity/mutate","@sanity/types","groq","groq-js","lodash-es","reselect","rxjs","zustand"],{"desc":"Sanity SDK","license":"MIT"}]
+}

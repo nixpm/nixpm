@@ -1,4 +1,5 @@
 {
+  "@openai/apps-sdk-ui": ["0.2.1","npm:@openai/apps-sdk-ui@0.2.1","sha256-uoSt93NXjk3Vkfzp4QcYCYxYuWDJf8j18kJSmWyPhhs=",1764607712,["clsx","lodash","luxon","radix-ui","react-markdown","react-merge-refs","react-syntax-highlighter","rehype-katex","remark-breaks","remark-directive","remark-gfm","remark-math","unist-util-visit","usehooks-ts"],{"desc":"Design system for building apps for ChatGPT with Apps SDK","license":"MIT"}],
   "@opentelemetry/api": ["1.10.0","npm:@opentelemetry/api@1.10.0","sha256-2DUsPbgxs4osF314RcjhgShIKvKbx4+UdhuPrisov7c=",1792520597,[],{"desc":"Public API for OpenTelemetry","license":"Apache-2.0"}],
   "@opentelemetry/api-logs": ["0.223.2","npm:@opentelemetry/api-logs@0.223.2","sha256-54XTONirZAYjNJVEaWLD7IzhcpmC0uTnCL3E1rh63C8=",1794502229,["@opentelemetry/api"],{"desc":"Public logs API for OpenTelemetry","license":"Apache-2.0"}]
 }

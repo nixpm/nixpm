@@ -1,6 +1,7 @@
 {
   "@volar/language-core": ["2.4.31","npm:@volar/language-core@2.4.31","sha256-hBfNcw/IRhIrPRnvYX49LWcgsuogt6+p8XQMA80ZmFw=",1793999169,["@volar/source-map"],{"license":"MIT"}],
   "@volar/language-core@2": ["2.4.30","npm:@volar/language-core@2.4.30","sha256-1+9/uEaOePdb9bWNY2YULFPLNIrCS+GY20kjmfmlkcM=",1792690701,[["@volar/source-map@2","@volar/source-map"]],{"license":"MIT","pkg":"@volar/language-core"}],
+  "@volar/language-server": ["2.4.28","npm:@volar/language-server@2.4.28","sha256-p14ULAuBKj5ZEkBqhYXzpetPJj0g/Cto6dFYTQ3Tf0U=",1769845362,["@volar/language-core","@volar/language-service","@volar/typescript","path-browserify","request-light","vscode-languageserver","vscode-languageserver-protocol","vscode-languageserver-textdocument","vscode-uri"],{"license":"MIT"}],
   "@volar/language-service": ["2.4.31","npm:@volar/language-service@2.4.31","sha256-84Kch0yp51zycfbS6fDDuVeWcVNgVc1ewOi2CLGazNA=",1793999157,["@volar/language-core","vscode-languageserver-protocol","vscode-languageserver-textdocument","vscode-uri"],{"license":"MIT"}],
   "@volar/language-service@2": ["2.4.30","npm:@volar/language-service@2.4.30","sha256-SoTdDGxHFRRZoaWlThJlOFy361Q2drNDgLX4b7On2lo=",1792690774,[["@volar/language-core@2","@volar/language-core"],"vscode-languageserver-protocol","vscode-languageserver-textdocument","vscode-uri"],{"license":"MIT","pkg":"@volar/language-service"}]
 }

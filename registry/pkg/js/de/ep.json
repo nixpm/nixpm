@@ -9,6 +9,7 @@
   "deep-extend": ["0.6.0","npm:deep-extend@0.6.0","sha256-7ELaZLoNz6avpFjK9nX3LnXyijf1RqZFsIRMuPK24TQ=",1527012797,[],{"desc":"Recursive object extending","license":"MIT"}],
   "deep-is": ["0.1.4","npm:deep-is@0.1.4","sha256-lCUSf2gkAHrLYjZ2TnOMaZM+uviLCB/UwkWf/dAZ5BE=",1630774520],
   "deep-object-diff": ["1.1.9","npm:deep-object-diff@1.1.9","sha256-LI/K3g6AHf9as3oirCRIbVvzILh4ahX404hTZMz2GoA=",1668259766,[],{"desc":"Deep diffs two objects, including nested structures of arrays and objects, and return the difference.","license":"MIT"}],
+  "deepcopy": ["2.1.0","npm:deepcopy@2.1.0","sha256-MPnZAkg0sJXv7UENIKjuyXGucaLXTyjFqDQpd2ty+0Y=",1596990988,["type-detect"],{"desc":"deep copy data","license":"MIT"}],
   "deepmerge": ["4.3.1","npm:deepmerge@4.3.1","sha256-xYwYkDQJ+zfusrsu+l0Hen+3UmhwkU+RpNDHcjzJEmg=",1679007536,[],{"desc":"A library for deep (recursive) merging of Javascript objects","license":"MIT"}],
   "deepmerge-ts": ["8.0.2","npm:deepmerge-ts@8.0.2","sha256-xY2CVSgakic3GhmTMUnkzEdGo2b3FxO6V2pFT1D9N10=",1787313067,[],{"desc":"Deeply merge 2 or more objects respecting type information.","license":"BSD-3-Clause"}],
   "deepmerge@1": ["1.5.2","npm:deepmerge@1.5.2","sha256-lNZOEvV0hZ+G9G1HwmMoU7b82yAo3fX4KfuGGyuK4mg=",1506004388,[],{"desc":"A library for deep (recursive) merging of Javascript objects","license":"MIT","pkg":"deepmerge"}],

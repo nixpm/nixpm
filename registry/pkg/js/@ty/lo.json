@@ -1,5 +1,17 @@
 {
   "@types/lodash": ["4.17.27","npm:@types/lodash@4.17.27","sha256-wIHxudiJYxw77lCk+mUL1Ml8wplmZcYs3nnLS19ZSgw=",1792597278,[],{"desc":"TypeScript definitions for lodash","license":"MIT"}],
   "@types/lodash-es": ["4.17.12","npm:@types/lodash-es@4.17.12","sha256-NGHlFkE1UlGtxN5zvaz2PK4osfb9aMggxvF46yiLPwU=",1700582858,["@types/lodash"],{"desc":"TypeScript definitions for lodash-es","license":"MIT"}],
+  "@types/lodash.camelcase": ["4.3.7","npm:@types/lodash.camelcase@4.3.7","sha256-roWIn2iFTB3OVDQwbW34jO8nxu/dF6sPPAn0ZXxmIY4=",1650323147,["@types/lodash"],{"desc":"TypeScript definitions for lodash.camelCase","license":"MIT"}],
+  "@types/lodash.chunk": ["4.2.7","npm:@types/lodash.chunk@4.2.7","sha256-FLzRIL/Afycnc4/ZgJyB2ZFCghBzh4BlPtaVIIO5Gq0=",1650323167,["@types/lodash"],{"desc":"TypeScript definitions for lodash.chunk","license":"MIT"}],
+  "@types/lodash.debounce": ["4.0.9","npm:@types/lodash.debounce@4.0.9","sha256-D/P8sBQAPyJUO7VtWw9F/T+bmpIvs11tKEdWaPEkL+o=",1699351235,["@types/lodash"],{"desc":"TypeScript definitions for lodash.debounce","license":"MIT"}],
+  "@types/lodash.findlastindex": ["4.6.7","npm:@types/lodash.findlastindex@4.6.7","sha256-o9PZHxYgAcbM2fuK+FGgdKxySXskI9DdEKkP9EBZ+n0=",1650323345,["@types/lodash"],{"desc":"TypeScript definitions for lodash.findLastIndex","license":"MIT"}],
+  "@types/lodash.isnan": ["3.0.7","npm:@types/lodash.isnan@3.0.7","sha256-Z/aCCVvGjlfRHz2m1TmZgYNeujHtLRR6Qq2ud1Cv9ow=",1650323639,["@types/lodash"],{"desc":"TypeScript definitions for lodash.isNaN","license":"MIT"}],
+  "@types/lodash.map": ["4.6.13","npm:@types/lodash.map@4.6.13","sha256-F/Q2UPeIkuvXg/14tlf+S8QeDN8gbEkHhMYyL8vQOg4=",1532393304,["@types/lodash"],{"desc":"TypeScript definitions for lodash.map","license":"MIT"}],
+  "@types/lodash.mapvalues": ["4.6.9","npm:@types/lodash.mapvalues@4.6.9","sha256-bkcwggGc4r0GdPY5Y/q+lKJ7hXugC9Can3q4UULr7dU=",1699352251,["@types/lodash"],{"desc":"TypeScript definitions for lodash.mapvalues","license":"MIT"}],
+  "@types/lodash.merge": ["4.6.9","npm:@types/lodash.merge@4.6.9","sha256-Jr5Lk6SCJdg3TzFIOR0cs69DwI/WlhXbMfdlML8wL/w=",1699352301,["@types/lodash"],{"desc":"TypeScript definitions for lodash.merge","license":"MIT"}],
+  "@types/lodash.parseint": ["4.0.7","npm:@types/lodash.parseint@4.0.7","sha256-SvhG6+0YP5vlzlbbwE9UPolFFMuMg8y26hMeQtsesek=",1650323933,["@types/lodash"],{"desc":"TypeScript definitions for lodash.parseInt","license":"MIT"}],
+  "@types/lodash.reduce": ["4.6.9","npm:@types/lodash.reduce@4.6.9","sha256-Afvb5h5zjC/0C89C+PW2pGhj+LcEQMQFPtueS4TFQKQ=",1699352745,["@types/lodash"],{"desc":"TypeScript definitions for lodash.reduce","license":"MIT"}],
+  "@types/lodash.some": ["4.6.9","npm:@types/lodash.some@4.6.9","sha256-GZf3AZAQZGwMYPBh+b4DDhaVVzAJeYTJ4Brt3FVHkTo=",1699352887,["@types/lodash"],{"desc":"TypeScript definitions for lodash.some","license":"MIT"}],
+  "@types/lodash.template": ["4.5.3","npm:@types/lodash.template@4.5.3","sha256-M8omkGODC3IbiqBnCUN432Wv3ZzAqYWRJDmj3+YHbkQ=",1699353075,["@types/lodash"],{"desc":"TypeScript definitions for lodash.template","license":"MIT"}],
   "@types/long": ["5.0.0","npm:@types/long@5.0.0","sha256-MZ4pT8mFuxoP2LR1xJRHrfp2GbmkS031S8P/lAIDYpI=",1660165357,["long"],{"desc":"Stub TypeScript definitions entry for long, which provides its own types definitions","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@scalar/types": ["0.16.4","npm:@scalar/types@0.16.4","sha256-XWYwMJ7YFghAxDJu1hAhrbX8OVsiIJaU+x/oBnr/Tjw=",1784239724,["@scalar/helpers","nanoid","type-fest","zod"],{"desc":"Types to work with Scalar packages","license":"MIT"}]
+}

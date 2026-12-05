@@ -1,0 +1,4 @@
+{
+  "third-party-capital": ["1.0.20","npm:third-party-capital@1.0.20","sha256-nNj2/M9vhx3Q9575IgV9ukBZKTarsXsDVFcx1ISdwX0=",1692217877,[],{"license":"ISC"}],
+  "third-party-web": ["0.30.0","npm:third-party-web@0.30.0","sha256-LxXLHhUfHKdJfFL9NSZLpQ2geRvc1wvCKX0ATgVH/mU=",1789402580,[],{"desc":"Categorized data on third party entities on the web.","license":"MIT"}]
+}

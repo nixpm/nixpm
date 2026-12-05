@@ -1,0 +1,3 @@
+{
+  "@lezer/cpp": ["1.1.2","npm:@lezer/cpp@1.1.2","sha256-Qm0NIS+LcUNagCrOsxk3sd81dReYHx6kJDuMjUprV1U=",1703784181,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"lezer-based C++ grammar","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "github.com/outcaste-io/ristretto": ["v0.2.3","gomod:github.com/outcaste-io/ristretto@v0.2.3","sha256-RrsAWKPCH86jple3KvDgFZbGKiAGIOaKgwBKM4Sizf0=",1690430853,["github.com/cespare/xxhash/v2","github.com/dgryski/go-farm","github.com/dustin/go-humanize","github.com/pkg/errors","github.com/stretchr/testify","go.uber.org/atomic","golang.org/x/sys"]]
+}

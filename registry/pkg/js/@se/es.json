@@ -1,0 +1,3 @@
+{
+  "@sentry/esbuild-plugin": ["3.5.0","npm:@sentry/esbuild-plugin@3.5.0","sha256-4bzSI3Lq+tXPqODEVfLRO+GzqGHNQeGQMBnGM9M6Dw8=",1747820027,["@sentry/bundler-plugin-core","unplugin","uuid"],{"desc":"Official Sentry esbuild plugin","license":"MIT"}]
+}

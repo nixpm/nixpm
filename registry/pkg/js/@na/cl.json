@@ -1,0 +1,3 @@
+{
+  "@napi-rs/cli": ["3.8.6","npm:@napi-rs/cli@3.8.6","sha256-6y7xPl2BTRp5sjSNusSG0U0CZ8E08F3/l90fWMUyrss=",1786506061,["@inquirer/prompts","@napi-rs/cross-toolchain","@napi-rs/wasm-tools","@octokit/rest","clipanion","colorette","es-toolkit","js-yaml","obug","semver","typanion","typescript"],{"bin":{"napi":"dist/cli.js","napi-raw":"cli.mjs"},"desc":"Cli tools for napi-rs","license":"MIT"}]
+}

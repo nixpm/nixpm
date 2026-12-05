@@ -1,3 +1,4 @@
 {
-  "js-levenshtein": ["1.1.6","npm:js-levenshtein@1.1.6","sha256-R4TKfFPWP1/RkM9f9oCNDxn4XiMzB2BuBujH69/8+lM=",1547155632,[],{"desc":"The most efficient JS implementation calculating the Levenshtein distance, i.e. the difference between two strings.","license":"MIT"}]
+  "js-levenshtein": ["1.1.6","npm:js-levenshtein@1.1.6","sha256-R4TKfFPWP1/RkM9f9oCNDxn4XiMzB2BuBujH69/8+lM=",1547155632,[],{"desc":"The most efficient JS implementation calculating the Levenshtein distance, i.e. the difference between two strings.","license":"MIT"}],
+  "js-library-detector": ["6.7.0","npm:js-library-detector@6.7.0","sha256-igXT0GBkg7kVDkYlIPkGkWtqFi0VBiz8jY/HV03OV7g=",1690469642,[],{"desc":"Detects the JavaScript libraries running on a page","license":"MIT"}]
 }

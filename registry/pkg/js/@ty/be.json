@@ -1,0 +1,3 @@
+{
+  "@types/better-sqlite3": ["7.6.13","npm:@types/better-sqlite3@7.6.13","sha256-qKj/6H5guGgI1z7+m2kAXroOocE2yzf1uA8UeIx6j7k=",1743791895,["@types/node"],{"desc":"TypeScript definitions for better-sqlite3","license":"MIT"}]
+}

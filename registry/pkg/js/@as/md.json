@@ -1,0 +1,3 @@
+{
+  "@astrojs/mdx": ["8.0.3","npm:@astrojs/mdx@8.0.3","sha256-UFBQArlbNChou3oUJOfCN2bPIHpSjFl6NfSyxibznRY=",1791290551,["@astrojs/markdown-satteri","es-module-lexer"],{"desc":"Add support for MDX pages in your Astro site","license":"MIT"}]
+}

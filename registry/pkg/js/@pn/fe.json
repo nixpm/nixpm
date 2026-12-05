@@ -1,0 +1,4 @@
+{
+  "@pnpm/fetcher-base": ["13.1.2","npm:@pnpm/fetcher-base@13.1.2","sha256-TK0u++xWCa03b0M8CTUgLS88TD9xT4gBytH9vOTR/Eo=",1664758395,["@pnpm/resolver-base","@pnpm/types","@types/ssri"],{"desc":"Types for pnpm-compatible fetchers","license":"MIT"}],
+  "@pnpm/fetching-types": ["3.0.0","npm:@pnpm/fetching-types@3.0.0","sha256-lDOz9Ax+3YCTE8XvsoWPR/HYaBIaSuSFOAmLw1yl6sE=",1647716712,["@zkochan/retry","node-fetch"],{"desc":"Types for fetching","license":"MIT"}]
+}

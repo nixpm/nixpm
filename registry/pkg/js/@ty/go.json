@@ -1,0 +1,4 @@
+{
+  "@types/google-cloud__storage": ["1.7.2","npm:@types/google-cloud__storage@1.7.2","sha256-eea7+570ufULyCRZU7P03kgV1dNx9YoTMbZUyoEX8X4=",1535567136,["@types/node","@types/request"],{"desc":"TypeScript definitions for @google-cloud/storage","license":"MIT"}],
+  "@types/google-protobuf": ["3.15.12","npm:@types/google-protobuf@3.15.12","sha256-khtF5J3lOto7ZX+S7qd/bTXjWYUIPM/v6edVng1Zfmc=",1700555785,[],{"desc":"TypeScript definitions for google-protobuf","license":"MIT"}]
+}

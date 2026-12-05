@@ -1,3 +1,4 @@
 {
-  "@unrs/resolver-binding-linux-x64-gnu": ["1.13.0","npm:@unrs/resolver-binding-linux-x64-gnu@1.13.0","sha256-rotdR+kFGSe791rwsqx3foIT8xUfo+psPIwfGqtqXJs=",1793473200,[],{"desc":"UnRS Resolver Node API","license":"MIT"}]
+  "@unrs/resolver-binding-linux-x64-gnu": ["1.13.0","npm:@unrs/resolver-binding-linux-x64-gnu@1.13.0","sha256-rotdR+kFGSe791rwsqx3foIT8xUfo+psPIwfGqtqXJs=",1793473200,[],{"desc":"UnRS Resolver Node API","license":"MIT"}],
+  "@unrs/resolver-binding-wasm32-wasi": ["1.11.1","npm:@unrs/resolver-binding-wasm32-wasi@1.11.1","sha256-AuBB9ENVRVE7nyIJFrpfBFsmxYHoOAEEcLGNBh3b2J4=",1752073095,["@napi-rs/wasm-runtime"],{"desc":"UnRS Resolver Node API with PNP support","license":"MIT"}]
 }

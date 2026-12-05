@@ -1,0 +1,3 @@
+{
+  "@electron/packager": ["20.0.4","npm:@electron/packager@20.0.4","sha256-Sdd1nzAKpsTpuEa4C4YM5MpNRXPBSkIX1m8Dln6QRGw=",1784741216,["@electron/asar","@electron/get","@electron/notarize","@electron/osx-sign","@electron/universal","@electron/windows-sign","@malept/cross-spawn-promise","debug","filenamify","galactus","graceful-fs","junk","plist","resedit","semver","yargs-parser"],{"bin":{"electron-packager":"bin/electron-packager.mjs"},"desc":"Customize and package your Electron app with OS-specific bundles (.app, .exe, etc.) via JS or CLI","license":"BSD-2-Clause"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@codemirror/search": ["6.7.2","npm:@codemirror/search@6.7.2","sha256-qs86JuC2N2fvIcMa0kpCan1yzuegGQlDZy/qCW/Ge3Q=",1788195680,["@codemirror/state","@codemirror/view","crelt"],{"desc":"Search functionality for the CodeMirror code editor","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@pnpm/write-project-manifest": ["3.0.10","npm:@pnpm/write-project-manifest@3.0.10","sha256-Cc16lxfKN7gomMphxKh3uaLxxiuq/CDzENYNwvG25dU=",1665418245,["@pnpm/types","json5","write-file-atomic","write-yaml-file"],{"desc":"Write a project manifest (called package.json in most cases)","license":"MIT"}]
+}

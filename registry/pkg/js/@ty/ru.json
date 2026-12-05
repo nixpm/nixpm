@@ -1,0 +1,3 @@
+{
+  "@typescript-eslint/rule-tester": ["8.14.0","npm:@typescript-eslint/rule-tester@8.14.0","sha256-Rt7pXcn4c6ituJmmTS9DqZ/0ODMn+4xigZopQsIFMnw=",1731345411,["@typescript-eslint/typescript-estree","@typescript-eslint/utils","ajv","json-stable-stringify-without-jsonify","lodash.merge","semver"],{"desc":"Tooling to test ESLint rules","license":"MIT"}]
+}

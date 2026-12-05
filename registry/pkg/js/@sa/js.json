@@ -1,0 +1,3 @@
+{
+  "@sanity/json-match": ["1.0.5","npm:@sanity/json-match@1.0.5","sha256-W/0PHjYBNvE0BGgmC755h9/r9l6l+GKvCZcANGz3GRU=",1751312573,[],{"desc":"A lightweight and lazy implementation of JSONMatch made for JavaScript","license":"MIT"}]
+}

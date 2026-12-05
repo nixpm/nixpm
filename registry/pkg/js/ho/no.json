@@ -1,3 +1,4 @@
 {
-  "hono": ["4.13.22","npm:hono@4.13.22","sha256-nK17jFuxVGOZ7CgEQ80s6+U3CjDBl3kqjfLrUmoqPzc=",1795565217,[],{"desc":"Web framework built on Web Standards","license":"MIT"}]
+  "hono": ["4.13.22","npm:hono@4.13.22","sha256-nK17jFuxVGOZ7CgEQ80s6+U3CjDBl3kqjfLrUmoqPzc=",1795565217,[],{"desc":"Web framework built on Web Standards","license":"MIT"}],
+  "hono-rate-limiter": ["0.5.3","npm:hono-rate-limiter@0.5.3","sha256-c/wKRQcNq+aJZy/LP0JaZ/nZldACq1MbwuMK6t8qOp4=",1767032079,[],{"desc":"Rate limit middleware for Hono.","license":"MIT"}]
 }

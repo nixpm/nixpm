@@ -1,0 +1,3 @@
+{
+  "@lezer/markdown": ["1.7.2","npm:@lezer/markdown@1.7.2","sha256-6qprr09/IzKcQbWCGeCEw9vDKi855V4V2uDJMGa/U34=",1784106470,["@lezer/common","@lezer/highlight"],{"desc":"Incremental Markdown parser that consumes and emits Lezer trees","license":"MIT"}]
+}

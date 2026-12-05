@@ -1,6 +1,7 @@
 {
   "mkdirp": ["3.0.1","npm:mkdirp@3.0.1","sha256-fWTOfqnYO6PHk4F+Hhyn7gAX43tIoEEVtE9BXC94zgM=",1682357258,[],{"bin":{"mkdirp":"dist/cjs/src/bin.js"},"desc":"Recursively mkdir, like `mkdir -p`","license":"MIT"}],
   "mkdirp-classic": ["0.5.3","npm:mkdirp-classic@0.5.3","sha256-CU1Una7m/cchjwbg1wE8ZhXaTU74RI7s4rzMTqCarJI=",1588586163,[],{"desc":"Mirror of mkdirp 0.5.2","license":"MIT"}],
+  "mkdirp-infer-owner": ["2.0.0","npm:mkdirp-infer-owner@2.0.0","sha256-17HNKnzKfRd/VQCXqJqWsVsQN+s+9Aw6+ekL2o8F2SE=",1594426530,["chownr","infer-owner","mkdirp"],{"desc":"mkdirp, but chown to the owner of the containing folder if possible and necessary","license":"ISC"}],
   "mkdirp@0.3": ["0.3.5","npm:mkdirp@0.3.5","sha256-WKK5r+0o48QIwu7QHfy5yA0iE19/fQflKx4d1Ux9kAo=",1361533465,[],{"desc":"Recursively mkdir, like `mkdir -p`","license":"MIT","pkg":"mkdirp"}],
   "mkdirp@0.5": ["0.5.6","npm:mkdirp@0.5.6","sha256-tZp8STUp5DdTzh/78AI6SH3MpYdYvUeIUhLbTe8OmrY=",1647992895,["minimist"],{"bin":{"mkdirp":"bin/cmd.js"},"desc":"Recursively mkdir, like `mkdir -p`","license":"MIT","pkg":"mkdirp"}],
   "mkdirp@1": ["1.0.4","npm:mkdirp@1.0.4","sha256-FsQ8klkGEeQftp/5a3F9KrZPqo9wpR1tuRwqS9WTDxU=",1585933388,[],{"bin":{"mkdirp":"bin/cmd.js"},"desc":"Recursively mkdir, like `mkdir -p`","license":"MIT","pkg":"mkdirp"}]

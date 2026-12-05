@@ -1,0 +1,3 @@
+{
+  "@vscode/emmet-helper": ["2.11.0","npm:@vscode/emmet-helper@2.11.0","sha256-WHgjisP4dhjWi25D7N/cBue4aQpg5E+sFKsH7lWgfkc=",1732127180,["emmet","jsonc-parser","vscode-languageserver-textdocument","vscode-languageserver-types","vscode-uri"],{"desc":"Helper to use emmet modules in Visual Studio Code","license":"MIT"}]
+}

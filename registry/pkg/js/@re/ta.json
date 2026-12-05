@@ -1,0 +1,3 @@
+{
+  "@react-email/tailwind": ["2.0.1","npm:@react-email/tailwind@2.0.1","sha256-aG6nKYxrY0AvrD34g+KB/NL4wNYdw6uMOLlXWFVqmYs=",1762963792,["tailwindcss"],{"desc":"A React component to wrap emails with Tailwind CSS","license":"MIT"}]
+}

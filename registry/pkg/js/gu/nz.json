@@ -1,0 +1,3 @@
+{
+  "gunzip-maybe": ["1.4.2","npm:gunzip-maybe@1.4.2","sha256-C1VaTnclRp6rBMPxkhCW6IydEAuP+P/tnSZXytiA9e8=",1587567603,["browserify-zlib","is-deflate","is-gzip","peek-stream","pumpify","through2"],{"bin":{"gunzip-maybe":"bin.js"},"desc":"Transform stream that gunzips its input if it is gzipped and just echoes it if not","license":"MIT"}]
+}

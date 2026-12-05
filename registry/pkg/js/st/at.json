@@ -1,7 +1,9 @@
 {
   "stat-mode": ["1.0.0","npm:stat-mode@1.0.0","sha256-eHhFlJsTUhrLWCFVa+8ef+5e8dMHA+kX4GCDOuqByOc=",1573176184,[],{"desc":"Offers convenient getters and setters for the stat `mode`","license":"MIT"}],
   "statehood": ["6.0.9","npm:statehood@6.0.9","sha256-snjeDD+I0NNFrNzSFCd4QkKKFB4Yx2w5ACDeKkIRMFU=",1548964038,[["boom@7","boom"],"bounce","bourne",["cryptiles@4","cryptiles"],["hoek@6","hoek"],"iron",["joi@14","joi"]],{"desc":"HTTP State Management Utilities","license":"BSD-3-Clause"}],
+  "static-eval": ["2.1.0","npm:static-eval@2.1.0","sha256-MIIR3/w4jo8qvtQG2bRvEZyJc9Otmc0MSWUC1cU9F/s=",1592216632,["escodegen"],{"desc":"evaluate statically-analyzable expressions","license":"MIT"}],
   "static-extend": ["0.1.2","npm:static-extend@0.1.2","sha256-HFObvYI9zkRtUKnWCwKUf4Il046r4mMiC/kDSz4rqmY=",1465497937,[["define-property@0.2","define-property"],"object-copy"],{"desc":"Adds a static `extend` method to a class, to simplify inheritance. Extends the static properties, prototype properties, and descriptors from a `Parent` construc","license":"MIT"}],
+  "static-module": ["2.2.5","npm:static-module@2.2.5","sha256-6Hcr1N68T4yeHAdwoX5KUsYOM3Tun0BQs8Hu1nCoAFI=",1525853375,["concat-stream","convert-source-map","duplexer2","escodegen","falafel","has","magic-string","merge-source-map","object-inspect","quote-stream","readable-stream","shallow-copy","static-eval","through2"],{"desc":"convert module usage to inline expressions","license":"MIT"}],
   "statuses": ["2.0.2","npm:statuses@2.0.2","sha256-u1Bz2/B/aqyVFT5lkk48RNV/zlrbHjRvVsudaWgsdA8=",1749239761,[],{"desc":"HTTP status utility","license":"MIT"}],
   "statuses@1": ["1.5.0","npm:statuses@1.5.0","sha256-qwQGUMGgHvt1NwXlkESPyv/+WzTRyStIMhX8+2YRiWc=",1522201397,[],{"desc":"HTTP status utility","license":"MIT","pkg":"statuses"}]
 }

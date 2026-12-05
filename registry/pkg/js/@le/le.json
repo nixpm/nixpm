@@ -1,0 +1,3 @@
+{
+  "@lezer/lezer": ["1.1.2","npm:@lezer/lezer@1.1.2","sha256-JhHFHcZmvSSziP0QosfmOIOOgUyGaUNp322nO/fUhf0=",1688374792,["@lezer/highlight","@lezer/lr"],{"desc":"Lezer grammar for Lezer grammars","license":"MIT"}]
+}

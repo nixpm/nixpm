@@ -6,5 +6,6 @@
   "is-buffer": ["2.0.5","npm:is-buffer@2.0.5","sha256-t6PaOWkQDhJ5FpSNVhXO5P+BurY9F8QaRtuEOwLbBK8=",1604431173,[],{"desc":"Determine if an object is a Buffer","license":"MIT"}],
   "is-buffer@1": ["1.1.6","npm:is-buffer@1.1.6","sha256-ZqhOEtSsW9VIca+cNURW1kJrDYAM/JqAv9c8kIaioHg=",1508967388,[],{"desc":"Determine if an object is a Buffer","license":"MIT","pkg":"is-buffer"}],
   "is-builtin-module": ["5.0.0","npm:is-builtin-module@5.0.0","sha256-fdT1PQSs0d+YVYMy//IxSUG/NQM9LcfT3WqIUycWdy8=",1740649444,["builtin-modules"],{"desc":"Check if a string matches the name of a Node.js builtin module","license":"MIT"}],
-  "is-bun-module": ["2.0.0","npm:is-bun-module@2.0.0","sha256-qKNhuQujKGIoo3CuMkMHiwvl09k+u7PmMVWxipusjKI=",1742770314,["semver"],{"desc":"Is this specifier a Bun core module or supported Node one?","license":"MIT"}]
+  "is-bun-module": ["2.0.0","npm:is-bun-module@2.0.0","sha256-qKNhuQujKGIoo3CuMkMHiwvl09k+u7PmMVWxipusjKI=",1742770314,["semver"],{"desc":"Is this specifier a Bun core module or supported Node one?","license":"MIT"}],
+  "is-bzip2": ["1.0.0","npm:is-bzip2@1.0.0","sha256-eb3P0SmbuVgysam7dJluahIIukUslY53yucmrHGiVeU=",1408925618,[],{"desc":"Check if a Buffer/Uint8Array is a BZIP2 file","license":"MIT"}]
 }

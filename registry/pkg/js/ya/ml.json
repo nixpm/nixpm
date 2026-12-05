@@ -2,6 +2,7 @@
   "yaml": ["2.9.1","npm:yaml@2.9.1","sha256-1lYDT0Bi5ecchTe6Ll2S0N/Sc/cGR16XTQ0LYVb1tFk=",1789158610,[],{"bin":{"yaml":"bin.mjs"},"desc":"JavaScript parser and stringifier for YAML","license":"ISC"}],
   "yaml-ast-parser": ["0.0.43","npm:yaml-ast-parser@0.0.43","sha256-oj+cVm0tn3wanB1DYLUK5ae6kHBJ+IEREtzYo63YWLU=",1542290001,[],{"license":"Apache-2.0"}],
   "yaml-eslint-parser": ["2.1.0","npm:yaml-eslint-parser@2.1.0","sha256-FeUsfgi9a9vXNSAE/lQLNHO9FQbwwxmcjFLzWeQJijw=",1783491213,["eslint-visitor-keys","yaml"],{"desc":"A YAML parser that produces output compatible with ESLint","license":"MIT"}],
+  "yaml-language-server": ["1.23.0","npm:yaml-language-server@1.23.0","sha256-UMUzUyBiJOhtwMOK6a8dfcC4/vXLlV7lgCu66+Jv144=",1778182079,["@vscode/l10n","ajv","ajv-draft-04","ajv-i18n","prettier","request-light","vscode-json-languageservice","vscode-languageserver","vscode-languageserver-textdocument","vscode-languageserver-types","vscode-uri","yaml"],{"bin":{"yaml-language-server":"bin/yaml-language-server"},"desc":"YAML language server","license":"MIT"}],
   "yaml-types": ["0.4.0","npm:yaml-types@0.4.0","sha256-bIzhgpGY1HEB/ELlQqEWqn16UEIlz4eCiFcw9zlDCNw=",1720358961,[],{"desc":"Useful JavaScript types for YAML","license":"ISC"}],
   "yaml@1": ["1.10.3","npm:yaml@1.10.3","sha256-sXsWM4E743DcvlYnDdMlA6gkuWgw5hnO7BLAry4oSLI=",1774088912,[],{"desc":"JavaScript parser and stringifier for YAML","license":"ISC","pkg":"yaml"}]
 }

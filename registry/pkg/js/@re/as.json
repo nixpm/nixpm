@@ -1,4 +1,6 @@
 {
   "@react-dnd/asap": ["5.0.2","npm:@react-dnd/asap@5.0.2","sha256-EEgb/dZ1v90eghCUNsFZSv6OAfXDoo77a+mWuNDGV7E=",1650400265,[],{"desc":"High-priority task queue for Node.js and browsers","license":"MIT"}],
-  "@react-native/asset-utils": ["0.88.1","npm:@react-native/asset-utils@0.88.1","sha256-nuDfI/MByQiQ7NWZmBbXdzMOHBr40QD9UyqMrLGfGZg=",1793103091,[],{"desc":"Asset path utilities for React Native.","license":"MIT"}]
+  "@react-native-async-storage/async-storage": ["2.2.0","npm:@react-native-async-storage/async-storage@2.2.0","sha256-XI4ahElXafeZ3zJ+fK2NQZ/nP6m4pdXDL8GdWR44mNs=",1749125748,["merge-options"],{"desc":"Asynchronous, persistent, key-value storage system for React Native.","license":"MIT"}],
+  "@react-native/asset-utils": ["0.88.1","npm:@react-native/asset-utils@0.88.1","sha256-nuDfI/MByQiQ7NWZmBbXdzMOHBr40QD9UyqMrLGfGZg=",1793103091,[],{"desc":"Asset path utilities for React Native.","license":"MIT"}],
+  "@react-native/assets-registry": ["0.86.3","npm:@react-native/assets-registry@0.86.3","sha256-C2ZwT+BcccKs5Qw8u6vy+iPF0af998YHBixIUvz4do0=",1787578272,[],{"desc":"Asset support code for React Native.","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@temporalio/client": ["1.13.0","npm:@temporalio/client@1.13.0","sha256-SaDK9hc0MxUrd+vENyrjvr0hccDO1zHtBcyuqYTYV9w=",1756329243,["@grpc/grpc-js","@temporalio/common","@temporalio/proto","abort-controller","long","uuid"],{"desc":"Temporal.io SDK Client sub-package","license":"MIT"}]
+}

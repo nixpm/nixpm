@@ -1,0 +1,3 @@
+{
+  "sha256-uint8array": ["0.10.7","npm:sha256-uint8array@0.10.7","sha256-xVuSnMgLgtYoyTVMxlC2GGTmW53ZrOM7fHB6Z+f8gG8=",1692636071,[],{"desc":"Fast SHA-256 digest hash based on Uint8Array, pure JavaScript.","license":"MIT"}]
+}

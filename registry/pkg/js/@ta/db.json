@@ -1,0 +1,4 @@
+{
+  "@tanstack/db": ["0.7.2","npm:@tanstack/db@0.7.2","sha256-vH1jBONNUlTywW1JG6iUY1RNjuIEjPme4NVOIeNIdG8=",1786647035,["@standard-schema/spec","@tanstack/db-ivm","@tanstack/pacer-lite"],{"desc":"A reactive client store for building super fast apps on sync","license":"MIT"}],
+  "@tanstack/db-ivm": ["0.1.18","npm:@tanstack/db-ivm@0.1.18","sha256-jPidcV8nNfEAWV740jr3OW14zpxO66QX8nfD9vaoWqQ=",1774463546,["fractional-indexing","sorted-btree"],{"desc":"Incremental View Maintenance for TanStack DB based on Differential Dataflow","license":"MIT"}]
+}

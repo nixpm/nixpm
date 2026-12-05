@@ -1,0 +1,3 @@
+{
+  "@malept/flatpak-bundler": ["0.4.0","npm:@malept/flatpak-bundler@0.4.0","sha256-Gg0lVXkGb/X7jCtKjj9m1Ssej3aodkuZ4n3Wj2EwV/U=",1591458801,["debug","fs-extra","lodash","tmp-promise"],{"desc":"A small utility for packing files in a flatpak.","license":"MIT"}]
+}

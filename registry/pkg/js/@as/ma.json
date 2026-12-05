@@ -1,0 +1,4 @@
+{
+  "@astrojs/markdown-remark": ["7.3.0","npm:@astrojs/markdown-remark@7.3.0","sha256-8wpJQ2HvS3yqZDdYKLLv66GFTu0Oh4FRC0m0oAeO3v4=",1788205107,["@astrojs/prism","@mdx-js/mdx","acorn","estree-util-visit","github-slugger","hast-util-from-html","hast-util-to-html","hast-util-to-text","mdast-util-definitions","rehype-raw","rehype-stringify","remark-gfm","remark-parse","remark-rehype","remark-smartypants","source-map","unified","unist-util-remove-position","unist-util-visit","unist-util-visit-parents","vfile"],{"license":"MIT"}],
+  "@astrojs/markdown-satteri": ["0.4.3","npm:@astrojs/markdown-satteri@0.4.3","sha256-sEIL3igSt6zbiKwRlte+qMKiwEro9Im15DaVruyGop8=",1791290559,["@astrojs/prism","github-slugger","satteri"],{"license":"MIT"}]
+}

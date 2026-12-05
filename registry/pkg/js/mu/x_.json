@@ -1,0 +1,3 @@
+{
+  "mux-embed": ["5.9.0","npm:mux-embed@5.9.0","sha256-2gMFNCprWX3pdxtdBOS4AQlyHkHUgsFnJ46OIi6uqO4=",1743100694,[],{"desc":"Mux Javascript SDK and HTML5 Video element monitor","license":"MIT"}]
+}

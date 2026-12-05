@@ -1,0 +1,3 @@
+{
+  "@langchain/core": ["1.1.8","npm:@langchain/core@1.1.8","sha256-HFgE0NMhRzycJHe98qkv1urIqTzhcXrlONal3JJsO8A=",1766447058,["@cfworker/json-schema","ansi-styles","camelcase","decamelize","js-tiktoken","langsmith","mustache","p-queue","uuid","zod"],{"desc":"Core LangChain.js abstractions and schemas","license":"MIT"}]
+}

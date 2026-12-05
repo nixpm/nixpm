@@ -1,0 +1,3 @@
+{
+  "scriptjs": ["2.5.9","npm:scriptjs@2.5.9","sha256-aoJavxDTFfOkgENF7F3O9KgbPPNyAEWpakDS79UYDyk=",1538431539,[],{"desc":"Asyncronous JavaScript loader and dependency manager","license":"MIT"}]
+}

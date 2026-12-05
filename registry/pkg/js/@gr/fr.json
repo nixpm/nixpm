@@ -1,0 +1,3 @@
+{
+  "@graphql-codegen/fragment-matcher": ["6.0.1","npm:@graphql-codegen/fragment-matcher@6.0.1","sha256-IUukARECsdiNa7if1Vaz5UCq3whA/uaAZ1Luzh4SOQw=",1776074866,["@graphql-codegen/plugin-helpers","tslib"],{"desc":"graphql-code-generate plugin for generating fragments matcher introspection file","license":"MIT"}]
+}

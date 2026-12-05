@@ -1,0 +1,3 @@
+{
+  "@electron/notarize": ["3.1.1","npm:@electron/notarize@3.1.1","sha256-zJL8WcPi+xvY4nwWGorNplzAh5s/FXPqGY2N9DPXz34=",1761895034,["debug","promise-retry"],{"desc":"Notarize your Electron app","license":"MIT"}]
+}

@@ -1,3 +1,5 @@
 {
-  "@types/markdown-it": ["14.2.0","npm:@types/markdown-it@14.2.0","sha256-tFnqNrLivEIk8JhnDUAP/qpF8Y1XkD7cULYx3IqLhVQ=",1787010017,["@types/linkify-it","@types/mdurl"],{"desc":"TypeScript definitions for markdown-it","license":"MIT"}]
+  "@types/markdown-it": ["14.2.0","npm:@types/markdown-it@14.2.0","sha256-tFnqNrLivEIk8JhnDUAP/qpF8Y1XkD7cULYx3IqLhVQ=",1787010017,["@types/linkify-it","@types/mdurl"],{"desc":"TypeScript definitions for markdown-it","license":"MIT"}],
+  "@types/markdown-table": ["2.0.0","npm:@types/markdown-table@2.0.0","sha256-BtznhBVRyzwwGUGxeNXxwwSVwgoB0Xn6CW5TaPbtwBw=",1583347490,[],{"desc":"TypeScript definitions for markdown-table","license":"MIT"}],
+  "@types/marked": ["4.3.2","npm:@types/marked@4.3.2","sha256-MfhyFkXOJ9PA6t5sr/4OZe6IG3D8D9MgdhmZFyCHobI=",1695808288,[],{"desc":"TypeScript definitions for Marked","license":"MIT"}]
 }

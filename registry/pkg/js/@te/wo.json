@@ -1,0 +1,4 @@
+{
+  "@temporalio/worker": ["1.13.0","npm:@temporalio/worker@1.13.0","sha256-aKjTqbaGq04tQmo5BreJp+qE6Gsjq0o9g+Qjg9fJ7T8=",1756329282,["@grpc/grpc-js","@swc/core","@temporalio/activity","@temporalio/client","@temporalio/common","@temporalio/core-bridge","@temporalio/nexus","@temporalio/proto","@temporalio/workflow","abort-controller","heap-js","memfs","nexus-rpc","proto3-json-serializer","protobufjs","rxjs","source-map","source-map-loader","supports-color","swc-loader","unionfs","webpack"],{"desc":"Temporal.io SDK Worker sub-package","license":"MIT"}],
+  "@temporalio/workflow": ["1.13.0","npm:@temporalio/workflow@1.13.0","sha256-dUPeKzm2yjdmqpDmQKqyBFraEiQVIHBXOG4jjGMhRK8=",1756329243,["@temporalio/common","@temporalio/proto","nexus-rpc"],{"desc":"Temporal.io SDK Workflow sub-package","license":"MIT"}]
+}

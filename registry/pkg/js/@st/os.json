@@ -1,0 +1,4 @@
+{
+  "@stdlib/os-byte-order": ["0.0.7","npm:@stdlib/os-byte-order@0.0.7","sha256-Hi2bPaUyvfluekxV4s+uOY0qjE4N0lqdJVO/5cxu8g8=",1645036946,["@stdlib/assert-is-big-endian","@stdlib/assert-is-little-endian","@stdlib/cli-ctor","@stdlib/fs-read-file","@stdlib/utils-library-manifest"],{"bin":{"byte-order":"bin/cli"},"desc":"Platform byte order.","license":"Apache-2.0"}],
+  "@stdlib/os-float-word-order": ["0.0.7","npm:@stdlib/os-float-word-order@0.0.7","sha256-lT9S1yKeuRqo3z+vMB+Pa8GD3fWD05VI65a+K6xDcDQ=",1645042423,["@stdlib/cli-ctor","@stdlib/fs-read-file","@stdlib/os-byte-order","@stdlib/utils-library-manifest"],{"bin":{"float-word-order":"bin/cli"},"desc":"Platform float word order.","license":"Apache-2.0"}]
+}

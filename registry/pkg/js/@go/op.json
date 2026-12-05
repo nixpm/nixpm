@@ -1,0 +1,4 @@
+{
+  "@google-cloud/opentelemetry-cloud-monitoring-exporter": ["0.20.0","npm:@google-cloud/opentelemetry-cloud-monitoring-exporter@0.20.0","sha256-Lu/9d7ftQ06qMCTg7DHixUSbBUEN3veyU5qkW2ELH6A=",1727299758,["@google-cloud/opentelemetry-resource-util","@google-cloud/precise-date","google-auth-library","googleapis"],{"desc":"OpenTelemetry Google Cloud Monitoring Exporter allows the user to send collected metrics to Google Cloud Monitoring.","license":"Apache-2.0"}],
+  "@google-cloud/opentelemetry-resource-util": ["2.4.0","npm:@google-cloud/opentelemetry-resource-util@2.4.0","sha256-obqT752NGqgHMmPy72B87/Q/DbtjGn9QJJHkJ/T9duo=",1727299756,["@opentelemetry/semantic-conventions","gcp-metadata"],{"desc":"Resource util used by other @google-cloud/opentelemetry* packages","license":"Apache-2.0"}]
+}

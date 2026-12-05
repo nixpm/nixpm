@@ -1,0 +1,4 @@
+{
+  "@electron-forge/core": ["8.0.0-alpha.10","npm:@electron-forge/core@8.0.0-alpha.10","sha256-6VgPSlfDEniD+/C18QiacYlFHbiE5zbnYD4OrtQRFIA=",1783015786,["@electron-forge/core-utils","@electron-forge/maker-base","@electron-forge/plugin-base","@electron-forge/publisher-base","@electron-forge/shared-types","@electron-forge/tracer","@electron/get","@electron/packager","debug","graceful-fs","jiti","listr2"],{"desc":"A complete tool for building modern Electron applications","license":"MIT"}],
+  "@electron-forge/core-utils": ["8.0.0-alpha.10","npm:@electron-forge/core-utils@8.0.0-alpha.10","sha256-AboDodBLloiMZGcZgjOhWHInKlXh73ppYqfq3+kTHMc=",1783015767,["@electron-forge/shared-types","@electron/rebuild","@malept/cross-spawn-promise","debug","graceful-fs","semver"],{"desc":"Core utilities for the Electron Forge packages","license":"MIT"}]
+}

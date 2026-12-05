@@ -1,0 +1,3 @@
+{
+  "@preact/preset-vite": ["2.10.2","npm:@preact/preset-vite@2.10.2","sha256-Q8Iz6E6CPFL4VjiIavslQzCeAF5+pHJKs0uTzxT3/PI=",1751011993,["@babel/plugin-transform-react-jsx","@babel/plugin-transform-react-jsx-development","@prefresh/vite","@rollup/pluginutils","babel-plugin-transform-hook-names","debug","picocolors","vite-prerender-plugin"],{"desc":"Preact preset for the vite bundler","license":"MIT"}]
+}

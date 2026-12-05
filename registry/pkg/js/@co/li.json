@@ -1,3 +1,4 @@
 {
+  "@codemirror/lint": ["6.9.7","npm:@codemirror/lint@6.9.7","sha256-rPC+KKUhtwtTrPhEiygVPlMZ7ScgkOR7zCroadZpfM0=",1780992006,["@codemirror/state","@codemirror/view","crelt"],{"desc":"Linting support for the CodeMirror code editor","license":"MIT"}],
   "@commitlint/lint": ["21.2.4","npm:@commitlint/lint@21.2.4","sha256-Fk8KxvXBYoly/5yymmvmhj0TAmAQwd/hiuqRhcgqQis=",1792327877,["@commitlint/is-ignored","@commitlint/parse","@commitlint/rules","@commitlint/types"],{"desc":"Lint a string against commitlint rules","license":"MIT"}]
 }

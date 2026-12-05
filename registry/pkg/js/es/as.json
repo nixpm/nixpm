@@ -1,0 +1,4 @@
+{
+  "esast-util-from-estree": ["2.0.0","npm:esast-util-from-estree@2.0.0","sha256-HQXPdTp9dCC+yemnQxOCpIJRN0943+znglo4FL29vXQ=",1690792682,["@types/estree-jsx","devlop","estree-util-visit","unist-util-position-from-estree"],{"desc":"esast utility to transform from estree","license":"MIT"}],
+  "esast-util-from-js": ["2.0.1","npm:esast-util-from-js@2.0.1","sha256-cKpE5dkgaUrQSaJeF5eZuVQTPSc6mBLhSiZnhx8jJYY=",1690792906,["@types/estree-jsx","acorn","esast-util-from-estree","vfile-message"],{"desc":"estree (and esast) utility to parse from JavaScript","license":"MIT"}]
+}

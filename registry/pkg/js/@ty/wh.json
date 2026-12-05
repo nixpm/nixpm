@@ -1,4 +1,5 @@
 {
   "@types/whatwg-mimetype": ["3.0.2","npm:@types/whatwg-mimetype@3.0.2","sha256-sGDLPyHXJyetTDpEdI0jM5n7ZtQRAxjLZbjHFfloLfI=",1699384454,[],{"desc":"TypeScript definitions for whatwg-mimetype","license":"MIT"}],
-  "@types/whatwg-url": ["13.0.0","npm:@types/whatwg-url@13.0.0","sha256-zjYW4csfzK5ldDMuXsmyzEvWIMd5mXYFnQtAAgmOLE0=",1731372397,["@types/webidl-conversions"],{"desc":"TypeScript definitions for whatwg-url","license":"MIT"}]
+  "@types/whatwg-url": ["13.0.0","npm:@types/whatwg-url@13.0.0","sha256-zjYW4csfzK5ldDMuXsmyzEvWIMd5mXYFnQtAAgmOLE0=",1731372397,["@types/webidl-conversions"],{"desc":"TypeScript definitions for whatwg-url","license":"MIT"}],
+  "@types/which": ["3.0.4","npm:@types/which@3.0.4","sha256-b6GFtzKZ20FNuOAbL6ftB2Sves9l+OABqzGqTAqgzdw=",1717090563,[],{"desc":"TypeScript definitions for which","license":"MIT"}]
 }

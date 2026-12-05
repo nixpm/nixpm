@@ -1,0 +1,3 @@
+{
+  "@sentry/babel-plugin-component-annotate": ["4.8.0","npm:@sentry/babel-plugin-component-annotate@4.8.0","sha256-K2sLVk1ZMFnCXJeshctuWW2V6Lye6ipxbvMPjevgIGM=",1769434770,[],{"desc":"A Babel plugin that annotates frontend components with additional data to enrich the experience in Sentry","license":"MIT"}]
+}

@@ -132,18 +132,33 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			return err
 		}
 		resolvedRefs[name] = ref
-		meta, err := runner.FlakeMetadata(ref)
-		if err != nil {
-			return fmt.Errorf("reading registry %q flake metadata (%s): %w", name, ref, err)
-		}
-		lockedRegs[name] = manifest.LockedRegistry{
-			URL:          allRegRaw[name],
-			LockedURL:    meta.ResolvedURL,
-			Rev:          meta.Locked.Rev,
-			NarHash:      meta.Locked.NarHash,
-			LastModified: meta.LastModified,
-		}
 	}
+
+	// Zero-nix warm install fast-path: if nixpm.toml, nixpm.lock, local registry shards,
+	// overrides, and /nix/store paths are all unchanged, return in ~2ms with 0 nix calls!
+	if tryWarmInstallFastPath(projectDir, system, m, resolvedRefs, opts, start) {
+		return nil
+	}
+
+	// Fetch flake metadata concurrently while Nix realizes toolchains & packages!
+	metaDone := make(chan error, 1)
+	go func() {
+		for _, name := range regNames {
+			meta, err := runner.FlakeMetadata(resolvedRefs[name])
+			if err != nil {
+				metaDone <- fmt.Errorf("reading registry %q flake metadata (%s): %w", name, resolvedRefs[name], err)
+				return
+			}
+			lockedRegs[name] = manifest.LockedRegistry{
+				URL:          allRegRaw[name],
+				LockedURL:    meta.ResolvedURL,
+				Rev:          meta.Locked.Rev,
+				NarHash:      meta.Locked.NarHash,
+				LastModified: meta.LastModified,
+			}
+		}
+		metaDone <- nil
+	}()
 
 	activeEcos := m.ActiveEcosystems()
 
@@ -216,17 +231,24 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	// Realize toolchains + direct packages via Nix!
 	// - Pure fast-path when no [overrides], no private package repos, and no --with-src
 	// - Expression resolver path when [overrides], private packages, or --with-src is requested
+	// - Separate JS `$types` outputs (.d.ts) are realized ONLY when TypeScript is used!
+	needJSTypes := projectNeedsJSTypes(projectDir, m)
 	var tcPaths map[string]string
 	var directStorePaths []string
 	var srcPaths map[string]string
+	var typesPaths map[string]string
 
 	if !m.HasOverrides() && !opts.WithSrc && !hasPrivateReqs(directReqs) {
-		tcPaths, directStorePaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs)
+		tcPaths, directStorePaths, typesPaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs, needJSTypes)
 	} else {
-		tcPaths, directStorePaths, srcPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, opts.WithSrc)
+		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, opts.WithSrc, needJSTypes)
 	}
 	if err != nil {
+		<-metaDone
 		return fmt.Errorf("realizing packages via Nix: %w", err)
+	}
+	if metaErr := <-metaDone; metaErr != nil {
+		return metaErr
 	}
 
 	var lockedTC manifest.LockedToolchains
@@ -285,14 +307,35 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		return err
 	}
 
-	// Collect NAR hashes & sizes from Nix store for cryptographic lockfile integrity
-	allStorePaths := make([]string, 0, len(graph.Ordered))
-	for _, pm := range graph.Ordered {
-		allStorePaths = append(allStorePaths, pm.StorePath)
+	// Collect NAR hashes & sizes from Nix store for cryptographic lockfile integrity.
+	// Because /nix/store paths are content-addressed and immutable, reuse NarHash & NarSize
+	// from any existing nixpm.lock and ONLY invoke `nix path-info` for new store paths!
+	pathInfos := make(map[string]nix.StorePathInfo, len(graph.Ordered))
+	if prevLF, err := manifest.LoadLockfile(projectDir); err == nil {
+		for _, prev := range prevLF.Packages {
+			if prev.StorePath != "" && prev.NarHash != "" {
+				pathInfos[prev.StorePath] = nix.StorePathInfo{
+					Path:    prev.StorePath,
+					NarHash: prev.NarHash,
+					NarSize: prev.NarSize,
+				}
+			}
+		}
 	}
-	pathInfos, err := runner.PathInfos(allStorePaths)
-	if err != nil {
-		return fmt.Errorf("querying Nix store path-info: %w", err)
+	var missingInfoPaths []string
+	for _, pm := range graph.Ordered {
+		if _, ok := pathInfos[pm.StorePath]; !ok {
+			missingInfoPaths = append(missingInfoPaths, pm.StorePath)
+		}
+	}
+	if len(missingInfoPaths) > 0 {
+		fetched, err := runner.PathInfos(missingInfoPaths)
+		if err != nil {
+			return fmt.Errorf("querying Nix store path-info: %w", err)
+		}
+		for k, v := range fetched {
+			pathInfos[k] = v
+		}
 	}
 
 	lf := &manifest.Lockfile{
@@ -344,6 +387,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			Version:    pm.Version,
 			StorePath:  pm.StorePath,
 			SrcPath:    srcPaths[pm.StorePath],
+			TypesPath:  typesPaths[pm.StorePath],
 			NarHash:    pi.NarHash,
 			NarSize:    pi.NarSize,
 			Direct:     isDirect,
@@ -364,6 +408,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		Lockfile:   lf,
 		Graph:      graph,
 		SrcPaths:   srcPaths,
+		TypesPaths: typesPaths,
 	})
 	if err != nil {
 		return fmt.Errorf("assembling local shims: %w", err)
@@ -371,6 +416,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 
 	elapsed := time.Since(start)
 	directCount := len(directs)
+	saveInstallState(projectDir, system, m, resolvedRefs, lf, opts, report, directCount)
 	transCount := len(graph.Ordered) - directCount
 	ecoStr := strings.Join(report.Ecosystems, ", ")
 	if ecoStr == "" {
@@ -411,13 +457,53 @@ func printAdvisoryWarnings(pkgs []*nix.PkgManifest) {
 	}
 }
 
+// projectNeedsJSTypes reports whether any JS/TS target in the project uses TypeScript
+// (so `nixpm install` automatically realizes split `$types` outputs with zero flags).
+func projectNeedsJSTypes(projectDir string, m *manifest.Manifest) bool {
+	if m.Build.JS.TypeScript {
+		return true
+	}
+	for _, ws := range m.Workspace.JS {
+		if ws.TypeScript {
+			return true
+		}
+	}
+	if _, err := os.Stat(filepath.Join(projectDir, "tsconfig.json")); err == nil {
+		return true
+	}
+	for _, d := range m.Deps["js"] {
+		if strings.HasPrefix(d.Package, "@types/") {
+			return true
+		}
+	}
+	for _, app := range m.Apps {
+		if app.Build.JS.TypeScript {
+			return true
+		}
+		appDir := projectDir
+		if app.Dir != "" && app.Dir != "." {
+			appDir = filepath.Join(projectDir, app.Dir)
+		}
+		if _, err := os.Stat(filepath.Join(appDir, "tsconfig.json")); err == nil {
+			return true
+		}
+		for _, d := range app.Deps["js"] {
+			if strings.HasPrefix(d.Package, "@types/") {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 func realizePureInstallables(
 	runner *nix.Runner,
 	system string,
 	resolvedRefs map[string]string,
 	tcSlots []string,
 	directReqs []directReq,
-) (map[string]string, []string, error) {
+	needJSTypes bool,
+) (map[string]string, []string, map[string]string, error) {
 	defaultRef := resolvedRefs["default"]
 	var installables []string
 	for _, slot := range tcSlots {
@@ -427,20 +513,39 @@ func realizePureInstallables(
 		ref := resolvedRefs[req.registry]
 		installables = append(installables, fmt.Sprintf("%s#packages.%s.\"%s/%s\"", ref, system, req.eco, req.spec.Package))
 	}
+	var jsTypeReqIdx []int
+	if needJSTypes {
+		for i, req := range directReqs {
+			if req.eco == "js" {
+				ref := resolvedRefs[req.registry]
+				installables = append(installables, fmt.Sprintf("%s#packages.%s.\"js/%s\".types", ref, system, req.spec.Package))
+				jsTypeReqIdx = append(jsTypeReqIdx, i)
+			}
+		}
+	}
 
 	outPaths, err := runner.BuildInstallables(installables)
 	if err != nil {
-		return nil, nil, err
+		return nil, nil, nil, err
 	}
 	if len(outPaths) != len(installables) {
-		return nil, nil, fmt.Errorf("nix build returned %d paths for %d installables", len(outPaths), len(installables))
+		return nil, nil, nil, fmt.Errorf("nix build returned %d paths for %d installables", len(outPaths), len(installables))
 	}
 
 	tcPaths := make(map[string]string, len(tcSlots))
 	for i, slot := range tcSlots {
 		tcPaths[slot] = outPaths[i]
 	}
-	return tcPaths, outPaths[len(tcSlots):], nil
+	directOut := outPaths[len(tcSlots) : len(tcSlots)+len(directReqs)]
+	var typesPaths map[string]string
+	if len(jsTypeReqIdx) > 0 {
+		typesPaths = make(map[string]string, len(jsTypeReqIdx))
+		base := len(tcSlots) + len(directReqs)
+		for j, reqIdx := range jsTypeReqIdx {
+			typesPaths[directOut[reqIdx]] = outPaths[base+j]
+		}
+	}
+	return tcPaths, directOut, typesPaths, nil
 }
 
 type exprResolvedPlan struct {
@@ -450,11 +555,15 @@ type exprResolvedPlan struct {
 		Out string `json:"out"`
 		Src string `json:"src"`
 	} `json:"srcPairs,omitempty"`
+	TypesPairs []struct {
+		Out   string `json:"out"`
+		Types string `json:"types"`
+	} `json:"typesPairs,omitempty"`
 }
 
 // realizeWithExpr composes surgical transitive DAG overrides cleanly inside Nix
 // via `defaultFlake.lib.loadWithOverrides`, and optionally realizes separate `$src`
-// outputs when `withSrc` is true (keeping default installs lean!).
+// or `$types` outputs (keeping default JS-only installs lean!).
 func realizeWithExpr(
 	runner *nix.Runner,
 	projectDir string,
@@ -464,7 +573,8 @@ func realizeWithExpr(
 	tcSlots []string,
 	directReqs []directReq,
 	withSrc bool,
-) (map[string]string, []string, map[string]string, error) {
+	needJSTypes bool,
+) (map[string]string, []string, map[string]string, map[string]string, error) {
 	var b strings.Builder
 	b.WriteString("let\n")
 
@@ -502,7 +612,7 @@ func realizeWithExpr(
 					var err error
 					absPath, err = filepath.Abs(filepath.Join(projectDir, absPath))
 					if err != nil {
-						return nil, nil, nil, err
+						return nil, nil, nil, nil, err
 					}
 				}
 				pkgFile := absPath
@@ -510,7 +620,7 @@ func realizeWithExpr(
 					pkgFile = filepath.Join(absPath, "package.nix")
 				}
 				if _, err := os.Stat(pkgFile); err != nil {
-					return nil, nil, nil, fmt.Errorf("override [overrides.%s].%s: %s not found", eco, ov.Target, pkgFile)
+					return nil, nil, nil, nil, fmt.Errorf("override [overrides.%s].%s: %s not found", eco, ov.Target, pkgFile)
 				}
 				fmt.Fprintf(&b, "      %s = %s;\n", strconv.Quote(ov.Target), pkgFile)
 			} else if len(ov.Features) > 0 {
@@ -541,7 +651,7 @@ func realizeWithExpr(
 		for _, req := range privReqs {
 			srcExpr, err := privateSrcNixExpr(projectDir, req)
 			if err != nil {
-				return nil, nil, nil, err
+				return nil, nil, nil, nil, err
 			}
 			fmt.Fprintf(&b, "      %s = { kind = \"privateSrc\"; src = %s; };\n",
 				strconv.Quote(req.spec.Package), srcExpr)
@@ -575,28 +685,35 @@ func realizeWithExpr(
 	if withSrc {
 		b.WriteString("  srcPairs = map (p: { out = \"${p}\"; src = if p ? source then \"${p.source}\" else \"${p}/src\"; }) allDrvs;\n")
 	}
+	if needJSTypes {
+		b.WriteString("  typesPairs = map (p: { out = \"${p}\"; types = \"${p.types}\"; }) (builtins.filter (p: (p.passthru.nixpm.ecosystem or \"\") == \"js\" && p ? types) directDrvs);\n")
+	}
 	b.WriteString("})\n")
 
 	planPath, err := runner.BuildExprOutPath(b.String())
 	if err != nil {
-		return nil, nil, nil, err
+		return nil, nil, nil, nil, err
 	}
 	data, err := os.ReadFile(planPath)
 	if err != nil {
-		return nil, nil, nil, fmt.Errorf("reading resolved plan %s: %w", planPath, err)
+		return nil, nil, nil, nil, fmt.Errorf("reading resolved plan %s: %w", planPath, err)
 	}
 	var plan exprResolvedPlan
 	if err := json.Unmarshal(data, &plan); err != nil {
-		return nil, nil, nil, fmt.Errorf("parsing resolved plan JSON: %w", err)
+		return nil, nil, nil, nil, fmt.Errorf("parsing resolved plan JSON: %w", err)
 	}
 	if len(plan.Deps) != len(directReqs) {
-		return nil, nil, nil, fmt.Errorf("resolved plan returned %d deps for %d requests", len(plan.Deps), len(directReqs))
+		return nil, nil, nil, nil, fmt.Errorf("resolved plan returned %d deps for %d requests", len(plan.Deps), len(directReqs))
 	}
 	srcMap := make(map[string]string, len(plan.SrcPairs))
 	for _, pair := range plan.SrcPairs {
 		srcMap[pair.Out] = pair.Src
 	}
-	return plan.Toolchains, plan.Deps, srcMap, nil
+	typesMap := make(map[string]string, len(plan.TypesPairs))
+	for _, pair := range plan.TypesPairs {
+		typesMap[pair.Out] = pair.Types
+	}
+	return plan.Toolchains, plan.Deps, srcMap, typesMap, nil
 }
 
 func sanitizeNixIdent(s string) string {
@@ -727,11 +844,16 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 	checkPath(lf.Toolchains.Rustc)
 	checkPath(lf.Toolchains.LinkerCC)
 	srcPaths := make(map[string]string)
+	typesPaths := make(map[string]string)
 	for _, pkg := range lf.Packages {
 		checkPath(pkg.StorePath)
 		if pkg.SrcPath != "" {
 			checkPath(pkg.SrcPath)
 			srcPaths[pkg.StorePath] = pkg.SrcPath
+		}
+		if pkg.TypesPath != "" {
+			checkPath(pkg.TypesPath)
+			typesPaths[pkg.StorePath] = pkg.TypesPath
 		}
 	}
 
@@ -774,6 +896,7 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 		Lockfile:   lf,
 		Graph:      graph,
 		SrcPaths:   srcPaths,
+		TypesPaths: typesPaths,
 	})
 	if err != nil {
 		return err

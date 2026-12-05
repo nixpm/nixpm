@@ -1,0 +1,3 @@
+{
+  "lookup-closest-locale": ["6.2.0","npm:lookup-closest-locale@6.2.0","sha256-mYOTRBsB1cyQBFS8ar7k+U+hbG4B1EiMNAD8PJfUPdk=",1536764603,[],{"desc":"Lookup the closest locale from among object keys","license":"MIT"}]
+}

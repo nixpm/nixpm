@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/documents": ["1.0.1","npm:@graphql-tools/documents@1.0.1","sha256-GnIkhWlxrNleD66R7cPt254deUvingfcYOpBW4u9xu4=",1716805551,["lodash.sortby","tslib"],{"desc":"Utilities for GraphQL documents.","license":"MIT"}]
+}

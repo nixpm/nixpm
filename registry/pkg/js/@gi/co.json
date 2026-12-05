@@ -1,0 +1,3 @@
+{
+  "@gitbeaker/core": ["43.5.0","npm:@gitbeaker/core@43.5.0","sha256-sHeHSJ5Y5V7vNC92kDhxyfQniUyg/JhY7lyS6mCY+rA=",1756826435,["@gitbeaker/requester-utils","qs","xcase"],{"desc":"Core API implementation of the GitLab API","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@cdktf/commons": ["0.21.0","npm:@cdktf/commons@0.21.0","sha256-ZYrSsReY9QcxPL/8I59TwAmFf+g8qrLalrFFwl50pXU=",1749055576,["@sentry/node","cdktf","ci-info","codemaker","cross-spawn","follow-redirects","fs-extra","log4js","strip-ansi","uuid","validator"],{"desc":"CDK for Terraform Common utilities","license":"MPL-2.0"}]
+}

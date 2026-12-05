@@ -1,0 +1,3 @@
+{
+  "@astrojs/check": ["0.9.10","npm:@astrojs/check@0.9.10","sha256-jPfb6WxQSB0uct/3ZLfvRkpd12z5BRik2DBWvsvltJc=",1785157817,["@astrojs/language-server","chokidar","kleur","yargs"],{"bin":{"astro-check":"bin/astro-check.js"},"desc":"Type checking and diagnostics for Astro projects","license":"MIT"}]
+}

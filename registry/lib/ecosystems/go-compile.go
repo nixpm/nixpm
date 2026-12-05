@@ -14,6 +14,7 @@ import (
 	"runtime"
 	"sort"
 	"strings"
+	"sync"
 )
 
 // nixpm-go-compile compiles an entire multi-package Go module hermetically inside
@@ -43,6 +44,7 @@ func main() {
 	modPath := flag.String("module", "", "Canonical Go module import path (e.g. github.com/gorilla/mux)")
 	srcDir := flag.String("src", ".", "Module source root directory")
 	outLibDir := flag.String("out-lib", "", "Output lib directory for compiled .a archives and importcfg")
+	outPkgDefDir := flag.String("out-pkgdef", "", "Optional output directory for header-only __.PKGDEF export archives (~90% smaller for compile-only consumers)")
 	baseImportCfg := flag.String("importcfg", "", "Base importcfg containing stdlib + upstream nixpm .a archives")
 	goBin := flag.String("go", "go", "Path to pinned go binary")
 	pkgsCSV := flag.String("pkgs", "", "Optional comma-separated relative package subdirs to compile (empty = all satisfiable)")
@@ -50,6 +52,8 @@ func main() {
 	linkMain := flag.String("link-main", "", "Optional relative dir of a `main` package to compile & link")
 	linkOut := flag.String("link-out", "", "Output executable path when --link-main is set")
 	allowIncomplete := flag.Bool("allow-incomplete", true, "Skip subpackages whose external imports are not in importcfg (e.g. unused tools/examples)")
+	emitDwarf := flag.Bool("dwarf", false, "Emit DWARF debug info in compiled .a archives (false cuts .a size ~25-28%)")
+	linkFlags := flag.String("ldflags", "-s -w", "Space-separated flags passed to `go tool link` (default strips DWARF/symtab while keeping stack traces)")
 	flag.Parse()
 
 	if *modPath == "" || *outLibDir == "" || *baseImportCfg == "" {
@@ -129,59 +133,96 @@ func main() {
 	compiled := make(map[string]string) // importPath -> archivePath
 	var exportedLines []string
 
-	// Multi-pass topological compilation
-	for {
-		progressed := false
-		// Sort deterministically
-		var remaining []*pkgTask
-		for _, t := range discovered {
-			if _, done := compiled[t.importPath]; !done {
-				// Skip `main` packages unless this exact dir is --link-main
-				if t.bpkg.Name == "main" && (*linkMain == "" || cleanRel(t.relDir) != cleanRel(*linkMain)) {
-					continue
-				}
-				remaining = append(remaining, t)
-			}
-		}
-		sort.Slice(remaining, func(i, j int) bool { return remaining[i].importPath < remaining[j].importPath })
+	// Multi-pass parallel topological wave compilation: every package whose
+	// dependencies are satisfied in the current wave compiles concurrently!
+	maxWorkers := runtime.GOMAXPROCS(0)
+	if maxWorkers < 1 {
+		maxWorkers = 1
+	}
 
-		for _, t := range remaining {
-			if !depsSatisfied(t, available) {
+	type waveResult struct {
+		task         *pkgTask
+		isMainTarget bool
+		archivePath  string
+		err          error
+	}
+
+	for {
+		// Sort deterministically and collect all packages ready in this wave
+		var ready []*pkgTask
+		for _, t := range discovered {
+			if _, done := compiled[t.importPath]; done {
 				continue
 			}
-			isMainTarget := *linkMain != "" && cleanRel(t.relDir) == cleanRel(*linkMain)
-			compilePkgPath := t.importPath
-			if isMainTarget {
-				compilePkgPath = "main"
+			// Skip `main` packages unless this exact dir is --link-main
+			if t.bpkg.Name == "main" && (*linkMain == "" || cleanRel(t.relDir) != cleanRel(*linkMain)) {
+				continue
 			}
-
-			archiveName := encodeArchiveName(t.importPath) + ".a"
-			archivePath := filepath.Join(absOutLib, archiveName)
-			if isMainTarget {
-				archivePath = filepath.Join(tmpDir, "main.a")
+			if depsSatisfied(t, available) {
+				ready = append(ready, t)
 			}
+		}
+		if len(ready) == 0 {
+			break
+		}
+		sort.Slice(ready, func(i, j int) bool { return ready[i].importPath < ready[j].importPath })
 
-			if err := compileOne(*goBin, goroot, goLang, tmpDir, workCfgPath, compilePkgPath, t, archivePath); err != nil {
-				fatalf("compiling %s: %v", t.importPath, err)
-			}
-
-			compiled[t.importPath] = archivePath
-			if !isMainTarget {
-				available[t.importPath] = archivePath
-				line := fmt.Sprintf("packagefile %s=%s\n", t.importPath, archivePath)
-				exportedLines = append(exportedLines, line)
-				f, err := os.OpenFile(workCfgPath, os.O_APPEND|os.O_WRONLY, 0o644)
-				if err != nil {
-					fatalf("append workCfg: %v", err)
+		results := make([]waveResult, len(ready))
+		if len(ready) == 1 || maxWorkers == 1 {
+			for i, t := range ready {
+				isMainTarget := *linkMain != "" && cleanRel(t.relDir) == cleanRel(*linkMain)
+				compilePkgPath := t.importPath
+				archivePath := filepath.Join(absOutLib, encodeArchiveName(t.importPath)+".a")
+				if isMainTarget {
+					compilePkgPath = "main"
+					archivePath = filepath.Join(tmpDir, "main.a")
 				}
-				_, _ = f.WriteString(line)
-				_ = f.Close()
+				err := compileOne(*goBin, goroot, goLang, absSrc, *modPath, *emitDwarf, tmpDir, workCfgPath, compilePkgPath, t, archivePath)
+				results[i] = waveResult{task: t, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
 			}
-			progressed = true
+		} else {
+			sem := make(chan struct{}, maxWorkers)
+			var wg sync.WaitGroup
+			for i, t := range ready {
+				wg.Add(1)
+				go func(idx int, task *pkgTask) {
+					defer wg.Done()
+					sem <- struct{}{}
+					defer func() { <-sem }()
+					isMainTarget := *linkMain != "" && cleanRel(task.relDir) == cleanRel(*linkMain)
+					compilePkgPath := task.importPath
+					archivePath := filepath.Join(absOutLib, encodeArchiveName(task.importPath)+".a")
+					if isMainTarget {
+						compilePkgPath = "main"
+						archivePath = filepath.Join(tmpDir, "main.a")
+					}
+					err := compileOne(*goBin, goroot, goLang, absSrc, *modPath, *emitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
+					results[idx] = waveResult{task: task, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
+				}(i, t)
+			}
+			wg.Wait()
 		}
 
-		if !progressed {
-			break
+		var waveCfgLines strings.Builder
+		for _, r := range results {
+			if r.err != nil {
+				fatalf("compiling %s: %v", r.task.importPath, r.err)
+			}
+			compiled[r.task.importPath] = r.archivePath
+			if !r.isMainTarget {
+				available[r.task.importPath] = r.archivePath
+				line := fmt.Sprintf("packagefile %s=%s\n", r.task.importPath, r.archivePath)
+				exportedLines = append(exportedLines, line)
+				waveCfgLines.WriteString(line)
+			}
+		}
+		if waveCfgLines.Len() > 0 {
+			f, err := os.OpenFile(workCfgPath, os.O_APPEND|os.O_WRONLY, 0o644)
+			if err != nil {
+				fatalf("append workCfg: %v", err)
+			}
+			_, _ = f.WriteString(waveCfgLines.String())
+			_ = f.Close()
 		}
 	}
 
@@ -203,8 +244,19 @@ func main() {
 		if err := os.MkdirAll(filepath.Dir(*linkOut), 0o755); err != nil {
 			fatalf("mkdir link-out parent: %v", err)
 		}
-		cmd := exec.Command(*goBin, "tool", "link", "-importcfg", workCfgPath, "-o", *linkOut, mainArchive)
-		cmd.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off")
+		linkArgs := []string{"-buildid=", "-importcfg", workCfgPath}
+		for _, f := range strings.Fields(*linkFlags) {
+			linkArgs = append(linkArgs, f)
+		}
+		linkArgs = append(linkArgs, "-o", *linkOut, mainArchive)
+		linkBin := goToolBin(goroot, *goBin, "link")
+		var cmd *exec.Cmd
+		if linkBin != "" {
+			cmd = exec.Command(linkBin, linkArgs...)
+		} else {
+			cmd = exec.Command(*goBin, append([]string{"tool", "link"}, linkArgs...)...)
+		}
+		cmd.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
 		if out, err := cmd.CombinedOutput(); err != nil {
 			fatalf("go tool link %s failed: %v\n%s", *linkOut, err, string(out))
 		}
@@ -238,6 +290,84 @@ func main() {
 	if err := os.WriteFile(outCfg, []byte(strings.Join(exportedLines, "")), 0o644); err != nil {
 		fatalf("write out importcfg: %v", err)
 	}
+
+	// Emit optional header-only __.PKGDEF export archives into -out-pkgdef (~90% smaller
+	// than full .a archives for compile-only / typecheck consumers!)
+	if *outPkgDefDir != "" {
+		absPkgDef, err := filepath.Abs(*outPkgDefDir)
+		if err != nil {
+			fatalf("abs out-pkgdef: %v", err)
+		}
+		if err := os.MkdirAll(absPkgDef, 0o755); err != nil {
+			fatalf("mkdir out-pkgdef: %v", err)
+		}
+		var pkgDefLines []string
+		for _, imp := range sortedKeys(compiled) {
+			srcA := compiled[imp]
+			dstA := filepath.Join(absPkgDef, filepath.Base(srcA))
+			if err := extractPkgDefArchive(srcA, dstA); err != nil {
+				fatalf("extracting __.PKGDEF for %s: %v", imp, err)
+			}
+			pkgDefLines = append(pkgDefLines, fmt.Sprintf("packagefile %s=%s\n", imp, dstA))
+		}
+		sort.Strings(pkgDefLines)
+		if err := os.WriteFile(filepath.Join(absPkgDef, "importcfg"), []byte(strings.Join(pkgDefLines, "")), 0o644); err != nil {
+			fatalf("write pkgdef importcfg: %v", err)
+		}
+	}
+}
+
+func sortedKeys(m map[string]string) []string {
+	out := make([]string, 0, len(m))
+	for k := range m {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+// extractPkgDefArchive extracts ONLY the `__.PKGDEF` export-data member from a compiled
+// Go Unix `ar` archive into a standalone minimal `ar` archive accepted by `go tool compile`.
+func extractPkgDefArchive(srcPath, dstPath string) error {
+	data, err := os.ReadFile(srcPath)
+	if err != nil {
+		return err
+	}
+	const arMagic = "!<arch>\n"
+	if len(data) < len(arMagic) || string(data[:len(arMagic)]) != arMagic {
+		return fmt.Errorf("%s: not a valid ar archive", srcPath)
+	}
+	off := len(arMagic)
+	for off+60 <= len(data) {
+		hdr := data[off : off+60]
+		name := strings.TrimSpace(strings.TrimRight(string(hdr[0:16]), "/"))
+		sizeStr := strings.TrimSpace(string(hdr[48:58]))
+		var size int
+		if _, err := fmt.Sscanf(sizeStr, "%d", &size); err != nil || size < 0 {
+			return fmt.Errorf("%s: invalid ar member size %q", srcPath, sizeStr)
+		}
+		bodyStart := off + 60
+		bodyEnd := bodyStart + size
+		if bodyEnd > len(data) {
+			return fmt.Errorf("%s: truncated ar member %q", srcPath, name)
+		}
+		if name == "__.PKGDEF" {
+			var out bytes.Buffer
+			out.WriteString(arMagic)
+			out.Write(hdr)
+			out.Write(data[bodyStart:bodyEnd])
+			if size%2 == 1 {
+				out.WriteByte('\n')
+			}
+			return os.WriteFile(dstPath, out.Bytes(), 0o644)
+		}
+		off = bodyEnd
+		if off%2 == 1 {
+			off++
+		}
+	}
+	// Fallback if archive has no __.PKGDEF member
+	return os.WriteFile(dstPath, data, 0o644)
 }
 
 func discoverPackages(ctx *build.Context, absSrc, modPath string, includeMain bool, onlyPkgs, skipPkgs map[string]bool) ([]*pkgTask, error) {
@@ -302,13 +432,13 @@ func discoverPackages(ctx *build.Context, absSrc, modPath string, includeMain bo
 	return tasks, err
 }
 
-func compileOne(goBin, goroot, goLang, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {
+func compileOne(goBin, goroot, goLang, absSrc, modPath string, emitDwarf bool, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {
 	pkgWork := filepath.Join(tmpDir, encodeArchiveName(t.importPath))
 	if err := os.MkdirAll(pkgWork, 0o755); err != nil {
 		return err
 	}
 
-	env := append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off")
+	env := append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
 
 	// Prepare optional -embedcfg JSON for //go:embed directives
 	var embedCfgPath string
@@ -349,9 +479,8 @@ func compileOne(goBin, goroot, goLang, tmpDir, importCfgPath, pkgPath string, t 
 			return fmt.Errorf("placeholder go_asm.h: %w", err)
 		}
 
-		// Step A: `go tool asm -gensymabis`
+		// Step A: `go tool asm -gensymabis` (invoked directly from GOROOT/pkg/tool — zero `go` driver spawn!)
 		asmArgs := []string{
-			"tool", "asm",
 			"-p", pkgPath,
 			"-trimpath", pkgWork + "=>",
 			"-I", pkgWork,
@@ -363,18 +492,21 @@ func compileOne(goBin, goroot, goLang, tmpDir, importCfgPath, pkgPath string, t 
 			"-o", symabisPath,
 		}
 		asmArgs = append(asmArgs, sFiles...)
-		if err := runCmd(goBin, asmArgs, t.absDir, env); err != nil {
+		if err := runGoTool(goroot, goBin, "asm", asmArgs, t.absDir, env); err != nil {
 			return fmt.Errorf("asm -gensymabis: %w", err)
 		}
 	}
 
-	// Step B: `go tool compile`
+	// Step B: `go tool compile` (invoked directly from GOROOT/pkg/tool — zero `go` driver spawn!)
 	compileArgs := []string{
-		"tool", "compile",
 		"-p", pkgPath,
 		"-pack",
+		"-trimpath", absSrc + "=>" + modPath,
 		"-importcfg", importCfgPath,
 		"-o", outArchive,
+	}
+	if !emitDwarf {
+		compileArgs = append(compileArgs, "-dwarf=false")
 	}
 	if goLang != "" {
 		compileArgs = append(compileArgs, "-lang="+goLang)
@@ -388,7 +520,7 @@ func compileOne(goBin, goroot, goLang, tmpDir, importCfgPath, pkgPath string, t 
 		compileArgs = append(compileArgs, "-embedcfg", embedCfgPath)
 	}
 	compileArgs = append(compileArgs, goFiles...)
-	if err := runCmd(goBin, compileArgs, t.absDir, env); err != nil {
+	if err := runGoTool(goroot, goBin, "compile", compileArgs, t.absDir, env); err != nil {
 		return fmt.Errorf("compile: %w", err)
 	}
 
@@ -398,7 +530,6 @@ func compileOne(goBin, goroot, goLang, tmpDir, importCfgPath, pkgPath string, t 
 		for idx, sf := range sFiles {
 			obj := filepath.Join(pkgWork, fmt.Sprintf("asm_%d.o", idx))
 			asmArgs := []string{
-				"tool", "asm",
 				"-p", pkgPath,
 				"-trimpath", pkgWork + "=>",
 				"-I", pkgWork,
@@ -409,13 +540,13 @@ func compileOne(goBin, goroot, goLang, tmpDir, importCfgPath, pkgPath string, t 
 				"-o", obj,
 				sf,
 			}
-			if err := runCmd(goBin, asmArgs, t.absDir, env); err != nil {
+			if err := runGoTool(goroot, goBin, "asm", asmArgs, t.absDir, env); err != nil {
 				return fmt.Errorf("asm %s: %w", filepath.Base(sf), err)
 			}
 			objFiles = append(objFiles, obj)
 		}
-		packArgs := append([]string{"tool", "pack", "r", outArchive}, objFiles...)
-		if err := runCmd(goBin, packArgs, t.absDir, env); err != nil {
+		packArgs := append([]string{"r", outArchive}, objFiles...)
+		if err := runGoTool(goroot, goBin, "pack", packArgs, t.absDir, env); err != nil {
 			return fmt.Errorf("pack: %w", err)
 		}
 	}
@@ -556,7 +687,32 @@ func readGoModLang(srcRoot string) string {
 	return ""
 }
 
+func goToolBin(goroot, goBin, tool string) string {
+	p := filepath.Join(goroot, "pkg", "tool", runtime.GOOS+"_"+runtime.GOARCH, tool)
+	if fi, err := os.Stat(p); err == nil && !fi.IsDir() {
+		return p
+	}
+	return ""
+}
+
+func runGoTool(goroot, goBin, tool string, args []string, dir string, env []string) error {
+	if direct := goToolBin(goroot, goBin, tool); direct != "" {
+		return runCmd(direct, args, dir, env)
+	}
+	return runCmd(goBin, append([]string{"tool", tool}, args...), dir, env)
+}
+
 func getGoRoot(goBin string) (string, error) {
+	// Derive GOROOT directly from the immutable Nix store layout (<store>/bin/go -> <store>/share/go)
+	// with ZERO `go env GOROOT` subprocess spawn!
+	if realGo, err := filepath.EvalSymlinks(goBin); err == nil {
+		base := filepath.Dir(filepath.Dir(realGo))
+		for _, cand := range []string{base, filepath.Join(base, "share", "go")} {
+			if _, err := os.Stat(filepath.Join(cand, "pkg", "tool", runtime.GOOS+"_"+runtime.GOARCH, "compile")); err == nil {
+				return cand, nil
+			}
+		}
+	}
 	out, err := exec.Command(goBin, "env", "GOROOT").Output()
 	if err != nil {
 		return "", err

@@ -1,0 +1,3 @@
+{
+  "@tldraw/driver": ["5.2.4","npm:@tldraw/driver@5.2.4","sha256-vUyVKEhTZdeapv15mT4HAWGGWnO+tdNyxN4ekW1dI0c=",1783619238,["@tldraw/editor","@tldraw/utils"],{"desc":"Imperative API for driving the tldraw editor programmatically.","license":"SEE LICENSE IN LICENSE.md"}]
+}

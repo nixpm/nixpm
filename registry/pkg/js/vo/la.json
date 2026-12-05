@@ -1,0 +1,9 @@
+{
+  "volar-service-css": ["0.0.71","npm:volar-service-css@0.0.71","sha256-acyFVd5WVprYcQPgmAGTU5ScKkdgo7/uFEy7vz+NoiQ=",1778370532,["vscode-css-languageservice","vscode-languageserver-textdocument","vscode-uri"],{"desc":"Integrate vscode-css-languageservice into Volar","license":"MIT"}],
+  "volar-service-emmet": ["0.0.71","npm:volar-service-emmet@0.0.71","sha256-4/rJ55xFlADGE3JZXoXzxx1L0GyBhJCG5QDRBEtzI4Q=",1778370532,["@emmetio/css-parser","@emmetio/html-matcher","@vscode/emmet-helper","vscode-uri"],{"desc":"Integrate @vscode/emmet-helper into Volar","license":"MIT"}],
+  "volar-service-html": ["0.0.71","npm:volar-service-html@0.0.71","sha256-MIhv7psI77naVKy/epP2/DGXiOzpBBChr3/eY6hBEa0=",1778370532,["vscode-html-languageservice","vscode-languageserver-textdocument","vscode-uri"],{"desc":"Integrate vscode-languageservice-html into Volar","license":"MIT"}],
+  "volar-service-prettier": ["0.0.71","npm:volar-service-prettier@0.0.71","sha256-ZnM1zWqTYKWaXgwS2M79A/hBiYaRie9wLBPQNPgLGYk=",1778370534,["vscode-uri"],{"desc":"Integrate Prettier into Volar","license":"MIT"}],
+  "volar-service-typescript": ["0.0.71","npm:volar-service-typescript@0.0.71","sha256-/SVOGvPAFmAA51sbgegvlEoIq/cR9x592L8UjkDn1/0=",1778370537,["path-browserify","semver","typescript-auto-import-cache","vscode-languageserver-textdocument","vscode-nls","vscode-uri"],{"desc":"Integrate TypeScript into Volar","license":"MIT"}],
+  "volar-service-typescript-twoslash-queries": ["0.0.71","npm:volar-service-typescript-twoslash-queries@0.0.71","sha256-0qkanShEDmTJqCKF5uvyate20jrNyKTzoL6Fm/ANfxE=",1778370539,["vscode-uri"],{"desc":"Integrate TypeScript Twoslash into Volar","license":"MIT"}],
+  "volar-service-yaml": ["0.0.71","npm:volar-service-yaml@0.0.71","sha256-Xhpo8AWFzB+AUL9YBBN32UUB8GLtJD3fym2w5OOwkVE=",1778370537,["vscode-uri","yaml-language-server"],{"desc":"Integrate yaml-language-server into Volar","license":"MIT"}]
+}

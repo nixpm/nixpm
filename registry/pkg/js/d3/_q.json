@@ -1,3 +1,4 @@
 {
-  "d3-quadtree": ["3.0.2","npm:d3-quadtree@3.0.2","sha256-r8/EWR+iwiyzik73Pm/O1yBKx8sGjnazTnbpjatXZ28=",1793679418,[],{"desc":"Two-dimensional recursive spatial subdivision.","license":"ISC"}]
+  "d3-quadtree": ["3.0.2","npm:d3-quadtree@3.0.2","sha256-r8/EWR+iwiyzik73Pm/O1yBKx8sGjnazTnbpjatXZ28=",1793679418,[],{"desc":"Two-dimensional recursive spatial subdivision.","license":"ISC"}],
+  "d3-queue": ["2.0.3","npm:d3-queue@2.0.3","sha256-n9vmhilHpTel633++UO1VhxewgKJdarHTekzBHjlqQw=",1457025501,[],{"desc":"Evaluate asynchronous tasks with configurable concurrency.","license":"BSD-3-Clause"}]
 }

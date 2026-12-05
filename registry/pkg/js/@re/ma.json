@@ -1,0 +1,3 @@
+{
+  "@react-email/markdown": ["0.0.17","npm:@react-email/markdown@0.0.17","sha256-qDHils3CAo06r5Z6N/wwOEKmSkLl5/CcqCxozwAmYy0=",1762516970,["marked"],{"desc":"Convert Markdown to valid React Email template code.","license":"MIT"}]
+}

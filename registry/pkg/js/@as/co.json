@@ -1,0 +1,6 @@
+{
+  "@astrojs/compiler-binding": ["0.5.2","npm:@astrojs/compiler-binding@0.5.2","sha256-tCImXOYrRd1/8PlRXVe2+VfYHr5+1tphznCjICFT7tA=",1791976199,[],{"desc":"Astro Compiler","license":"MIT"}],
+  "@astrojs/compiler-binding-linux-x64-gnu": ["0.5.2","npm:@astrojs/compiler-binding-linux-x64-gnu@0.5.2","sha256-ndV32awpuiPFcMUUn1EjojVdoch0iUSNuEXJCMhPNSg=",1791976098,[],{"desc":"Astro Compiler","license":"MIT"}],
+  "@astrojs/compiler-binding-wasm32-wasi": ["0.5.2","npm:@astrojs/compiler-binding-wasm32-wasi@0.5.2","sha256-dz7ADDleVBrD36F4/W3VWm5ZBSqdEZfyMiZdLnmMSNc=",1791976130,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"Astro Compiler","license":"MIT"}],
+  "@astrojs/compiler-rs": ["0.5.2","npm:@astrojs/compiler-rs@0.5.2","sha256-TJ2G5DTo9KW0dbhHogou30cqfm9vPIDXrAEtQ7Tm9kA=",1791976142,["@astrojs/compiler-binding"],{"license":"MIT"}]
+}

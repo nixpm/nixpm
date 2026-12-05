@@ -1,0 +1,4 @@
+{
+  "@pnpm/modules-cleaner": ["12.0.25","npm:@pnpm/modules-cleaner@12.0.25","sha256-rrxjJapAGmlJDaRKtS07TsFYdp5XiyrGB3tjiavCe28=",1665322911,["@pnpm/core-loggers","@pnpm/filter-lockfile","@pnpm/lockfile-types","@pnpm/lockfile-utils","@pnpm/read-modules-dir","@pnpm/remove-bins","@pnpm/store-controller-types","@pnpm/types","@zkochan/rimraf","dependency-path","ramda"],{"desc":"Exports util functions to clean up node_modules","license":"MIT"}],
+  "@pnpm/modules-yaml": ["10.0.8","npm:@pnpm/modules-yaml@10.0.8","sha256-11iM52ZqlpL/PfEtwNUtBn5RUmzxm0d5bcd3z4ZTEYE=",1664758341,["@pnpm/types","is-windows","read-yaml-file","write-yaml-file"],{"desc":"Reads/writes `node_modules/.modules.yaml`","license":"MIT"}]
+}

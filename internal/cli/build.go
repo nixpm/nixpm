@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"nixpm.dev/nixpm/internal/gocompile"
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/shim"
 )
@@ -164,15 +165,36 @@ func buildJSWith(projectDir, workDir, nixpmDir string, cfg manifest.JSBuildConfi
 
 	if cfg.TypeScript {
 		tscBin := filepath.Join(binDir, "tsc")
+		tscReal, _ := filepath.EvalSymlinks(tscBin)
+		outDir := cfg.OutDir
+		if outDir == "" {
+			outDir = "dist"
+		}
+		outEntry := filepath.Join(workDir, outDir, strings.TrimSuffix(filepath.Base(cfg.Entry), ".ts")+".js")
+		stampPath := filepath.Join(nixpmDir, "build-stamps", "js.hash")
+		nmHash := hashNodeModulesLinks(filepath.Join(nixpmDir, "js", "node_modules"))
+		appFP, fpErr := computeWorkspaceFingerprint(workDir,
+			"tsc="+tscReal,
+			"entry="+cfg.Entry,
+			"out="+outDir,
+			"nm="+nmHash,
+			fmt.Sprintf("wsBuilt=%d", wsBuilt),
+		)
+		if fpErr == nil && wsBuilt == 0 {
+			if _, statErr := os.Stat(outEntry); statErr == nil {
+				if prev, err := os.ReadFile(stampPath); err == nil && strings.TrimSpace(string(prev)) == appFP {
+					wsNote := formatWSCacheNote(wsBuilt, wsCached, "JS workspace pkgs")
+					fmt.Printf("nixpm build [%s]: up to date (100%% cached) in %s%s\n", tag, time.Since(start).Round(time.Millisecond), wsNote)
+					return nil
+				}
+			}
+		}
+
 		tsconfig := filepath.Join(workDir, "tsconfig.json")
 		var cmd *exec.Cmd
 		if _, err := os.Stat(tsconfig); err == nil {
 			cmd = exec.Command(tscBin, "-p", tsconfig)
 		} else {
-			outDir := cfg.OutDir
-			if outDir == "" {
-				outDir = "dist"
-			}
 			cmd = exec.Command(tscBin,
 				"--target", "ES2022",
 				"--module", "NodeNext",
@@ -188,6 +210,10 @@ func buildJSWith(projectDir, workDir, nixpmDir string, cfg manifest.JSBuildConfi
 		cmd.Stderr = os.Stderr
 		if err := cmd.Run(); err != nil {
 			return fmt.Errorf("tsc build failed: %w", err)
+		}
+		if fpErr == nil {
+			_ = os.MkdirAll(filepath.Dir(stampPath), 0o755)
+			_ = os.WriteFile(stampPath, []byte(appFP+"\n"), 0o644)
 		}
 		wsNote := formatWSCacheNote(wsBuilt, wsCached, "JS workspace pkgs")
 		fmt.Printf("nixpm build [%s]: type-checked & compiled via pinned tsc in %s%s\n", tag, time.Since(start).Round(time.Millisecond), wsNote)
@@ -411,9 +437,6 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 	var rootSkipDirs []string
 	wsRebuilt, wsCached := 0, 0
 	if len(wsMembers) > 0 {
-		if _, err := os.Stat(goCompileBin); err != nil {
-			return fmt.Errorf("[workspace.go] requires nixpm-go-compile helper in %s/bin (run 'nixpm install')", nixpmDir)
-		}
 		var err error
 		activeCompileCfg, rootSkipDirs, wsRebuilt, wsCached, err = buildGoWorkspace(projectDir, workDir, nixpmDir, goBin, goCompileBin, compileCfg, wsMembers, env)
 		if err != nil {
@@ -422,27 +445,49 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		activeLinkCfg = activeCompileCfg
 	}
 
-	// Multi-package Go build via pinned nixpm-go-compile (handles multi-pkg repos, .s asm, //go:embed!)
-	if _, err := os.Stat(goCompileBin); err == nil && cfg.Module != "" {
-		goCompileArgs := []string{
-			"-go", goBin,
-			"-module", cfg.Module,
-			"-src", workDir,
-			"-out-lib", objDir,
-			"-importcfg", activeCompileCfg,
-			"-link-main", cfg.Entry,
-			"-link-out", outPath,
+	// Incremental root Go build stamp: skip recompiling & relinking when sources + importcfg are unchanged!
+	goReal, _ := filepath.EvalSymlinks(goBin)
+	goStampPath := filepath.Join(nixpmDir, "build-stamps", "go.hash")
+	goAppFP, goFPErr := computeWorkspaceFingerprint(workDir,
+		"go="+goReal,
+		"mod="+cfg.Module,
+		"entry="+cfg.Entry,
+		"out="+outPath,
+		"cfg="+hashFileBytes(activeCompileCfg),
+		"skip="+strings.Join(rootSkipDirs, ","),
+	)
+	if goFPErr == nil && wsRebuilt == 0 {
+		if _, statErr := os.Stat(outPath); statErr == nil {
+			if prev, err := os.ReadFile(goStampPath); err == nil && strings.TrimSpace(string(prev)) == goAppFP {
+				wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace modules")
+				fmt.Printf("nixpm build [%s]: up to date -> %s (100%% cached) in %s%s\n",
+					tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
+				return nil
+			}
 		}
-		if len(rootSkipDirs) > 0 {
-			goCompileArgs = append(goCompileArgs, "-skip", strings.Join(rootSkipDirs, ","))
+	}
+
+	// Multi-package Go build IN-PROCESS (invokes GOROOT/pkg/tool/{compile,asm,pack,link}
+	// directly — zero `nixpm-go-compile` subprocess and zero `go` driver spawns!)
+	if cfg.Module != "" {
+		if _, err := gocompile.Run(gocompile.Options{
+			GoBin:           goBin,
+			Module:          cfg.Module,
+			SrcDir:          workDir,
+			OutLibDir:       objDir,
+			BaseImportCfg:   activeCompileCfg,
+			Skip:            rootSkipDirs,
+			LinkMain:        cfg.Entry,
+			LinkOut:         outPath,
+			LinkFlags:       "-s -w",
+			EmitDwarf:       false,
+			AllowIncomplete: true,
+		}); err != nil {
+			return fmt.Errorf("go build failed: %w", err)
 		}
-		cmd := exec.Command(goCompileBin, goCompileArgs...)
-		cmd.Dir = workDir
-		cmd.Env = env
-		cmd.Stdout = os.Stdout
-		cmd.Stderr = os.Stderr
-		if err := cmd.Run(); err != nil {
-			return fmt.Errorf("nixpm-go-compile failed: %w", err)
+		if goFPErr == nil {
+			_ = os.MkdirAll(filepath.Dir(goStampPath), 0o755)
+			_ = os.WriteFile(goStampPath, []byte(goAppFP+"\n"), 0o644)
 		}
 		wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace modules")
 		fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external deps recompiled)%s\n",
@@ -592,22 +637,16 @@ func buildGoWorkspace(
 				unlock()
 				return "", nil, 0, 0, err
 			}
-			args := []string{
-				"-go", goBin,
-				"-module", mem.Module,
-				"-src", modDir,
-				"-out-lib", outLib,
-				"-importcfg", workCfgPath,
-			}
-			if len(mem.Skip) > 0 {
-				args = append(args, "-skip", strings.Join(mem.Skip, ","))
-			}
-			cmd := exec.Command(goCompileBin, args...)
-			cmd.Dir = projectDir
-			cmd.Env = env
-			cmd.Stdout = os.Stdout
-			cmd.Stderr = os.Stderr
-			if err := cmd.Run(); err != nil {
+			if _, err := gocompile.Run(gocompile.Options{
+				GoBin:           goBin,
+				Module:          mem.Module,
+				SrcDir:          modDir,
+				OutLibDir:       outLib,
+				BaseImportCfg:   workCfgPath,
+				Skip:            mem.Skip,
+				EmitDwarf:       false,
+				AllowIncomplete: true,
+			}); err != nil {
 				_ = os.RemoveAll(outLib)
 				unlock()
 				return "", nil, 0, 0, fmt.Errorf("[workspace.go] building %s (%s): %w", mem.Module, mem.Path, err)
@@ -721,12 +760,35 @@ func buildRustWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg man
 	}
 	rustcArgs = append(rustcArgs, filepath.Join(workDir, cfg.Entry), "-o", outPath)
 
+	// Incremental root Rust build stamp: skip recompiling & relinking when sources + args are unchanged!
+	rustcReal, _ := filepath.EvalSymlinks(rustcBin)
+	rsStampPath := filepath.Join(nixpmDir, "build-stamps", "rust.hash")
+	rsAppFP, rsFPErr := computeWorkspaceFingerprint(workDir,
+		"rustc="+rustcReal,
+		"args="+hashFileBytes(argsFile),
+		"flags="+strings.Join(rustcArgs, "\x00"),
+	)
+	if rsFPErr == nil && wsRebuilt == 0 {
+		if _, statErr := os.Stat(outPath); statErr == nil {
+			if prev, err := os.ReadFile(rsStampPath); err == nil && strings.TrimSpace(string(prev)) == rsAppFP {
+				wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace crates")
+				fmt.Printf("nixpm build [%s]: up to date -> %s (100%% cached) in %s%s\n",
+					tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
+				return nil
+			}
+		}
+	}
+
 	cmd := exec.Command(rustcBin, rustcArgs...)
 	cmd.Dir = workDir
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
 		return fmt.Errorf("rustc build failed: %w", err)
+	}
+	if rsFPErr == nil {
+		_ = os.MkdirAll(filepath.Dir(rsStampPath), 0o755)
+		_ = os.WriteFile(rsStampPath, []byte(rsAppFP+"\n"), 0o644)
 	}
 
 	wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace crates")
@@ -1080,24 +1142,21 @@ func runTarget(
 }
 
 func execPassthrough(dir, nixpmDir, binary string, args []string) error {
-	cmd := exec.Command(binary, args...)
-	cmd.Dir = dir
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	cmd.Stdin = os.Stdin
-	cmd.Env = buildShimEnv(nixpmDir)
-	return cmd.Run()
+	env := buildShimEnv(nixpmDir)
+	argv := append([]string{binary}, args...)
+	return replaceProcessWithExec(dir, binary, argv, env)
 }
 
 func buildShimEnv(nixpmDir string) []string {
 	env := os.Environ()
 	binDir := filepath.Join(nixpmDir, "bin")
 	loaderPath := filepath.Join(nixpmDir, "js", "nixpm-loader.mjs")
-	v8CacheDir := filepath.Join(nixpmDir, "js", "v8-cache")
+	v8CacheDir := shim.DefaultV8CacheDir(nixpmDir)
 	useJSFastLoader := false
 	if os.Getenv("NIXPM_NO_FAST_LOADER") != "1" {
 		if _, err := os.Stat(loaderPath); err == nil {
 			useJSFastLoader = true
+			_ = os.MkdirAll(v8CacheDir, 0o755)
 		}
 	}
 	importFlag := "--import=file://" + filepath.ToSlash(loaderPath)

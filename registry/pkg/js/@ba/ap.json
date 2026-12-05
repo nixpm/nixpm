@@ -1,0 +1,3 @@
+{
+  "@bacons/apple-targets": ["3.0.7","npm:@bacons/apple-targets@3.0.7","sha256-yMqAmwWEbyHhJqh+EtC4u9ANpPML5whXiFKebCANTig=",1768081425,["@bacons/xcode","@react-native/normalize-colors","debug","glob"],{"desc":"Generate Apple Targets with Expo Prebuild","license":"MIT"}]
+}

@@ -1,3 +1,6 @@
 {
+  "@expo/code-signing-certificates": ["0.0.6","npm:@expo/code-signing-certificates@0.0.6","sha256-jX6GIXvnkYQnzPROr39FzaFqYlnko45X/VySW9gDq30=",1767719094,["node-forge"],{"desc":"A library for working with expo-updates code signing certificates","license":"MIT"}],
+  "@expo/config": ["57.0.9","npm:@expo/config@57.0.9","sha256-R0u3KLW8Vx2yEYVXdPJpsXevc3XcYmrZWhZWhR3S5w4=",1787558355,["@expo/config-plugins","@expo/config-types","@expo/json-file","@expo/require-utils","deepmerge","getenv","glob","resolve-workspace-root","semver","slugify"],{"desc":"A library for interacting with the app.json","license":"MIT"}],
+  "@expo/config-plugins": ["57.0.9","npm:@expo/config-plugins@57.0.9","sha256-MLii51h6M5PRPqesFw0t5CIJ5DUTVL2cWhySpoOL1pk=",1787558071,["@expo/config-types","@expo/json-file","@expo/plist","@expo/require-utils","@expo/sdk-runtime-versions","chalk","debug","getenv","glob","semver","slugify","xcode","xml2js"],{"desc":"A library for Expo config plugins","license":"MIT"}],
   "@expo/config-types": ["58.0.3","npm:@expo/config-types@58.0.3","sha256-phMjBNVWmDCoyJllTAqPGRm8ZOvMQu5TK1NDSOBLacg=",1791882171,[],{"desc":"Types for the Expo config object app.config.ts","license":"MIT"}]
 }

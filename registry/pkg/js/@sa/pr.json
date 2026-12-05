@@ -1,0 +1,7 @@
+{
+  "@sanity/presentation-comlink": ["2.0.1","npm:@sanity/presentation-comlink@2.0.1","sha256-Er1/qhwX+ltPKMNDKK9tYJ6eOsgNsMjMT7FHxYTASg0=",1764029263,["@sanity/comlink","@sanity/visual-editing-types"],{"license":"MIT"}],
+  "@sanity/preview-kit": ["5.0.41","npm:@sanity/preview-kit@5.0.41","sha256-v24ysSppegJWBuQugOlqLUttc3dtQTYM0Mlj9EMZndI=",1712499459,["@sanity/preview-kit-compat","@vercel/stega","lru-cache","mendoza","react-fast-compare","use-sync-external-store"],{"desc":"General purpose utils for live content and visual editing","license":"MIT"}],
+  "@sanity/preview-kit-compat": ["1.4.15","npm:@sanity/preview-kit-compat@1.4.15","sha256-Mlr7STZP9fu8Pr/SGD75SZpUgkzyCuHLeVsd8argVv8=",1712331528,[],{"license":"MIT"}],
+  "@sanity/preview-url-secret": ["4.0.5","npm:@sanity/preview-url-secret@4.0.5","sha256-Mhi8cI9WDYhCJvbj/Sb02RaE0e+//rY/sJe1HugUBTM=",1776164275,["@sanity/uuid"],{"license":"MIT"}],
+  "@sanity/prism-groq": ["1.1.2","npm:@sanity/prism-groq@1.1.2","sha256-TU9EIQ8iXH8tYo1vPtsFFforC9N+dFd4SvXBfz8tSHQ=",1775593351,[],{"desc":"GROQ language definition for Prism.js","license":"MIT"}]
+}

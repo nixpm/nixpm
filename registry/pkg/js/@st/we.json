@@ -1,0 +1,3 @@
+{
+  "@statsig/web-analytics": ["3.33.0","npm:@statsig/web-analytics@3.33.0","sha256-AQglOt+fU6AMC77AFdYE4i51vC0f1XasZ+CV87Vazb0=",1776981769,["@statsig/client-core","@statsig/js-client","web-vitals"],{"license":"ISC"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@sanity/webhook": ["4.0.2-bc","npm:@sanity/webhook@4.0.2-bc","sha256-PRmKV56Xv7nL4rssAkt5leb8BDqqNPS2uN65U7PZifc=",1709039379,[],{"desc":"Toolkit for dealing with GROQ-powered webhooks delivered by Sanity.io","license":"MIT"}]
+}

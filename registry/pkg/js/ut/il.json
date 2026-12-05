@@ -1,6 +1,7 @@
 {
   "util": ["0.12.5","npm:util@0.12.5","sha256-JnT1T9zsNRe31xMo4eDxTv4nsYX1TX3Cp99WrGnPVA8=",1665951987,["inherits","is-arguments","is-generator-function","is-typed-array","which-typed-array"],{"desc":"Node.js's util module for all engines","license":"MIT"}],
   "util-deprecate": ["1.0.2","npm:util-deprecate@1.0.2","sha256-rIdgRwu72yh5o+nvWoU8FWww1LMLAIKmtv8wPKglaeY=",1444243060,[],{"desc":"The Node.js `util.deprecate()` function with browser support","license":"MIT"}],
+  "util-promisifyall": ["1.0.6","npm:util-promisifyall@1.0.6","sha256-+ubqpjJdwJYbhYkrnq/44j/TyesPEIGPmVENsfuD+0E=",1550415521,[],{"desc":"promisifyAll with node's native promisify function","license":"MIT"}],
   "util@0.10": ["0.10.4","npm:util@0.10.4","sha256-66MIkEKWGe14y4bbElt25jMlR1RRuqXvL6MzpPS+Uos=",1528061603,[["inherits@2","inherits"]],{"desc":"Node.JS util module","license":"MIT","pkg":"util"}],
   "util@0.11": ["0.11.1","npm:util@0.11.1","sha256-ntuvQcxcXS6OUJfYmbPQJHQ3zO05TBQp75u952Fi5Sk=",1541076327,[["inherits@2","inherits"]],{"desc":"Node.JS util module","license":"MIT","pkg":"util"}],
   "utila": ["0.4.0","npm:utila@0.4.0","sha256-rSdG+/++WuyWSrXcZdS8Kq4RhuOr1mv92eEZPd/q9AU=",1413972463,[],{"desc":"notareplacementforunderscore","license":"MIT"}],

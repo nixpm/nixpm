@@ -1,0 +1,3 @@
+{
+  "@peculiar/json-schema": ["1.1.12","npm:@peculiar/json-schema@1.1.12","sha256-m8/lig0Tp1l96uvn59byd5NUFp1sYVKRl9AV1NcBauc=",1595408441,["tslib"],{"desc":"This package uses ES2015 decorators to simplify JSON schema creation and use","license":"MIT"}]
+}

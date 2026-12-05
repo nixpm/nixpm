@@ -1,0 +1,3 @@
+{
+  "thrift": ["0.16.0","npm:thrift@0.16.0","sha256-n/lqDCB6Dwo07m+EywoUYenX6/R4e+Ypv9EMC8rTlrw=",1645128284,["browser-or-node","isomorphic-ws","node-int64","q","ws"],{"desc":"node.js bindings for the Apache Thrift RPC system","license":"Apache-2.0"}]
+}

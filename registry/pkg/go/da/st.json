@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/datadog-agent/pkg/remoteconfig/state": ["v0.69.0","gomod:github.com/DataDog/datadog-agent/pkg/remoteconfig/state@v0.69.0","sha256-5SibiyYHE3A3Vmp+LG7VcXnkELDV2TU+o9ZSVvFPsiw=",1755109428,["github.com/DataDog/go-tuf","github.com/pkg/errors","github.com/secure-systems-lab/go-securesystemslib","github.com/stretchr/testify"]]
+}

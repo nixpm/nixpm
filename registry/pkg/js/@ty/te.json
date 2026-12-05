@@ -1,3 +1,5 @@
 {
+  "@types/tedious": ["4.0.14","npm:@types/tedious@4.0.14","sha256-WMO9yCGG7Lj2KJcEoR3O+JIVhut03Y7xywh4k5RWFzc=",1699378951,["@types/node"],{"desc":"TypeScript definitions for tedious","license":"MIT"}],
+  "@types/tern": ["0.23.9","npm:@types/tern@0.23.9","sha256-MN/Czhx1RUvINFX4hJ12X/AI0D4BDgbZ+cpfHlaqLIk=",1700614364,["@types/estree"],{"desc":"TypeScript definitions for tern","license":"MIT"}],
   "@types/testing-library__jest-dom": ["6.0.0","npm:@types/testing-library__jest-dom@6.0.0","sha256-dsmaznuhuhGTyUxgkPX5okM90t0wLrd/LxX6wESEHcI=",1692124377,["@testing-library/jest-dom"],{"desc":"Stub TypeScript definitions entry for @testing-library/jest-dom, which provides its own types definitions","license":"MIT"}]
 }

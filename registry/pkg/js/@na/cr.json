@@ -1,0 +1,3 @@
+{
+  "@napi-rs/cross-toolchain": ["1.0.3","npm:@napi-rs/cross-toolchain@1.0.3","sha256-z5bQg7Jio+hfmtOl8/7ICW6WQlE9dPrVfexJsdxKvBA=",1755253895,["@napi-rs/lzma","@napi-rs/tar","debug"],{"license":"MIT"}]
+}

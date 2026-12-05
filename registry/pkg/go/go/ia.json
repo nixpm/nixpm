@@ -1,0 +1,3 @@
+{
+  "cloud.google.com/go/iam": ["v1.11.0","gomod:cloud.google.com/go/iam@v1.11.0","sha256-q9HsL4BmjGlOaXydKVcnssgfnd9X8EFz2OLYeaw/BJ4=",1778188893,["cloud.google.com/go/longrunning","google.golang.org/genproto/googleapis/api","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

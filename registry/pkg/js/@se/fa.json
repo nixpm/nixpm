@@ -1,0 +1,3 @@
+{
+  "@segment/facade": ["3.4.10","npm:@segment/facade@3.4.10","sha256-mFih9BPl6dAIRBMTBNPk7a//dpfVQz1mOT0Hv0aTkCg=",1673370984,["@segment/isodate-traverse","inherits","new-date","obj-case"],{"desc":"Providing common fields for analytics integrations","license":"SEE LICENSE IN LICENSE"}]
+}

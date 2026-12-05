@@ -1,0 +1,3 @@
+{
+  "@preeternal/react-native-cookie-manager": ["6.4.1","npm:@preeternal/react-native-cookie-manager@6.4.1","sha256-90oEPV6JYpac9hJ3PVh5P6HX3rWl9VBYey9iy21Bm8w=",1788544195,[],{"desc":"A modern, New Architecture–ready Cookie Manager for React Native.A drop-in replacement for @react-native-cookies/cookies, fully rewritten with TypeScript, TurboModules, and platform-native implementations for iOS and Android. Supports readi","license":"MIT"}]
+}

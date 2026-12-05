@@ -5,5 +5,6 @@
   "is-git-url": ["1.0.0","npm:is-git-url@1.0.0","sha256-RWLgj5PtbACLVQ2Z8liyaEoIWpRZspLW9X6PUFlQbhs=",1492481996,[],{"desc":"Regex to validate that a URL is a git url.","license":"MIT"}],
   "is-glob": ["4.0.3","npm:is-glob@4.0.3","sha256-7FIQemaZXYPFuIoAykkbzU8g5B2TlAUoymUpYM0QO9A=",1632934367,["is-extglob"]],
   "is-glob@2": ["2.0.1","npm:is-glob@2.0.1","sha256-2ESPVIzYDq4iIF/4Wxc4xuGahE1udlMl3qumNlbfF60=",1443760481,[["is-extglob@1","is-extglob"]],{"desc":"Returns `true` if the given string looks like a glob pattern or an extglob pattern. This makes it easy to create code that only uses external modules like node-","license":"MIT","pkg":"is-glob"}],
-  "is-glob@3": ["3.1.0","npm:is-glob@3.1.0","sha256-xnipZAB+pLdAZIr+4juBYnmSB0Ojze5ykHjsSKnD+KQ=",1476311827,["is-extglob"],{"desc":"Returns `true` if the given string looks like a glob pattern or an extglob pattern. This makes it easy to create code that only uses external modules like node-","license":"MIT","pkg":"is-glob"}]
+  "is-glob@3": ["3.1.0","npm:is-glob@3.1.0","sha256-xnipZAB+pLdAZIr+4juBYnmSB0Ojze5ykHjsSKnD+KQ=",1476311827,["is-extglob"],{"desc":"Returns `true` if the given string looks like a glob pattern or an extglob pattern. This makes it easy to create code that only uses external modules like node-","license":"MIT","pkg":"is-glob"}],
+  "is-gzip": ["1.0.0","npm:is-gzip@1.0.0","sha256-zzzg3GF2U+5jZodRHUjRWY5p/EpizztBQMenkyzXTB8=",1408925792,[],{"desc":"Check if a Buffer/Uint8Array is a GZIP file","license":"MIT"}]
 }

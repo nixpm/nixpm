@@ -1,0 +1,3 @@
+{
+  "@temporalio/nexus": ["1.13.0","npm:@temporalio/nexus@1.13.0","sha256-DF5TNBUTG7UQPuDZryg6r2xfO/26iNAthkF+E/asvJU=",1756329245,["@temporalio/client","@temporalio/common","@temporalio/proto","long","nexus-rpc"],{"desc":"Temporal.io SDK Nexus sub-package","license":"MIT"}]
+}

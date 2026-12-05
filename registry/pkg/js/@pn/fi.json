@@ -1,0 +1,5 @@
+{
+  "@pnpm/filter-lockfile": ["6.0.22","npm:@pnpm/filter-lockfile@6.0.22","sha256-bjMmT/03gpNyRonJ/JCdSUiDi1xPXgJLgg0JpUfn538=",1665322873,["@pnpm/constants","@pnpm/error","@pnpm/lockfile-types","@pnpm/lockfile-utils","@pnpm/lockfile-walker","@pnpm/package-is-installable","@pnpm/types","dependency-path","ramda"],{"desc":"Filters a lockfile","license":"MIT"}],
+  "@pnpm/filter-workspace-packages": ["5.1.3","npm:@pnpm/filter-workspace-packages@5.1.3","sha256-yuW5ZXX/zgpI5EQeE2C4usJc68/gLAha8t3FElxkDgo=",1665418550,["@pnpm/error","@pnpm/find-workspace-packages","@pnpm/matcher","execa","find-up","is-subdir","micromatch","pkgs-graph","ramda"],{"desc":"Filters packages in a workspace","license":"MIT"}],
+  "@pnpm/find-workspace-packages": ["4.0.43","npm:@pnpm/find-workspace-packages@4.0.43","sha256-dtgOyxXGJRmyxXBG+dk1Bn3KLgWKGZ4hVFqJIt9fqAw=",1665418495,["@pnpm/cli-utils","@pnpm/constants","@pnpm/types","find-packages","read-yaml-file"],{"desc":"Finds packages inside a workspace","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "google-cloud-gax-internal": ["0.7.18","crate:google-cloud-gax-internal@0.7.18","sha256-8Dp71o3sZ+vfMjtHQ4FNGa9+VzXrKRS/fF+pG01p1PY=",1787787315,[],{"buildDeps":["rustc_version"],"desc":"Google Cloud Client Libraries for Rust - Implementation Details","edition":"2024","features":["_default-rustls-provider","default"],"license":"Apache-2.0"}]
+}

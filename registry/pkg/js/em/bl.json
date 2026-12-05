@@ -1,5 +1,8 @@
 {
   "embla-carousel": ["8.6.0","npm:embla-carousel@8.6.0","sha256-ZWgjaD1reJqlw9LXFuLKsUX6aRtC5H+5CjdZfW+8CY4=",1743788258,[],{"desc":"A lightweight carousel library with fluid motion and great swipe precision","license":"MIT"}],
+  "embla-carousel-auto-scroll": ["8.6.0","npm:embla-carousel-auto-scroll@8.6.0","sha256-IVOWWs1f+txk8DFG64cq4SwgSvtfOrimCkDZv1gMH7E=",1743788264,[],{"desc":"An auto scroll plugin for Embla Carousel","license":"MIT"}],
+  "embla-carousel-autoplay": ["8.6.0","npm:embla-carousel-autoplay@8.6.0","sha256-00i77J2IK+8rzFS7PioapmNBwlVbWF3fHbvZRusdTRY=",1743788266,[],{"desc":"An autoplay plugin for Embla Carousel","license":"MIT"}],
   "embla-carousel-react": ["8.6.0","npm:embla-carousel-react@8.6.0","sha256-CziRfs8C2ipTnNSbk7ebJhV/rn11SZI1+Jy8d/St+Po=",1743788273,["embla-carousel","embla-carousel-reactive-utils"],{"desc":"A lightweight carousel library with fluid motion and great swipe precision","license":"MIT"}],
-  "embla-carousel-reactive-utils": ["8.6.0","npm:embla-carousel-reactive-utils@8.6.0","sha256-4zJj5n2Y7DvbAAGbHjj6M/+o6fNgzN7P0CCW1E2tlRs=",1743788272,[],{"desc":"Reactive utilities for Embla Carousel","license":"MIT"}]
+  "embla-carousel-reactive-utils": ["8.6.0","npm:embla-carousel-reactive-utils@8.6.0","sha256-4zJj5n2Y7DvbAAGbHjj6M/+o6fNgzN7P0CCW1E2tlRs=",1743788272,[],{"desc":"Reactive utilities for Embla Carousel","license":"MIT"}],
+  "embla-carousel-wheel-gestures": ["8.1.0","npm:embla-carousel-wheel-gestures@8.1.0","sha256-bHVTsveJAL5QhIk7i9aFvk+BbeIF6ZzIO8WarigIqzA=",1754995304,["wheel-gestures"],{"desc":"wheel gestures for embla carousel","license":"MIT"}]
 }

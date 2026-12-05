@@ -1,0 +1,3 @@
+{
+  "@codemirror/autocomplete": ["6.20.3","npm:@codemirror/autocomplete@6.20.3","sha256-oyj2TheX1eceyQgJqgMeVWgt7+dieQBPot7Zt8c65Hw=",1780498277,["@codemirror/language","@codemirror/state","@codemirror/view","@lezer/common"],{"desc":"Autocompletion for the CodeMirror code editor","license":"MIT"}]
+}

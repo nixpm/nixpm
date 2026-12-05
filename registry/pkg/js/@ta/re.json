@@ -1,4 +1,6 @@
 {
+  "@tanem/react-nprogress": ["5.0.63","npm:@tanem/react-nprogress@5.0.63","sha256-3LvUFD4bSWj24hrhMOUQaSzxscy5EUjJxCX0gjFGGTw=",1771233691,["@babel/runtime","hoist-non-react-statics"],{"desc":"A React primitive for building slim progress bars.","license":"MIT"}],
+  "@tanstack/react-db": ["0.2.1","npm:@tanstack/react-db@0.2.1","sha256-lSgDF9ksK4xiE0MABrfj8lDvKdTR3EgBtOVXydl+U3o=",1786647039,["@tanstack/db","use-sync-external-store"],{"desc":"React integration for @tanstack/db","license":"MIT"}],
   "@tanstack/react-query": ["5.108.4","npm:@tanstack/react-query@5.108.4","sha256-S9qYd7fNWEN7q+GSPAsHESsTOf4VpvdPXjku7GM4xag=",1795440010,["@tanstack/query-core"],{"desc":"Hooks for managing, caching and syncing asynchronous and remote data in React","license":"MIT"}],
   "@tanstack/react-router": ["1.170.46","npm:@tanstack/react-router@1.170.46","sha256-LkIwDQ9NeTakjpx8QuLI2KfGrwBXwXwCYwNkaS2tH+0=",1792699814,["@tanstack/history","@tanstack/react-store","@tanstack/router-core","isbot"],{"desc":"Modern and scalable routing for React applications","license":"MIT"}],
   "@tanstack/react-store": ["0.11.4","npm:@tanstack/react-store@0.11.4","sha256-Et5QE0hcs52QwhaYrbkGEq8sadfuVMQheFmNCTlw09w=",1795366849,["@tanstack/store","use-sync-external-store"],{"desc":"Framework agnostic type-safe store w/ reactive framework adapters","license":"MIT"}],

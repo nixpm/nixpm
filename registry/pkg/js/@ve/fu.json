@@ -1,0 +1,3 @@
+{
+  "@vercel/functions": ["1.6.0","npm:@vercel/functions@1.6.0","sha256-/eKppzGz2qFkx9BEVzXnFebpOvg9IQOKYOKKb3zEl8g=",1738115091,[],{"desc":"Runtime functions to be used with your Vercel Functions","license":"Apache-2.0"}]
+}

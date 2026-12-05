@@ -1,0 +1,3 @@
+{
+  "@lezer/rust": ["1.0.2","npm:@lezer/rust@1.0.2","sha256-diJzVZnweRMUx3A+zTN5POus6SHKE4H4U4fXvsUvnLs=",1703784086,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"Lezer-based Rust grammar","license":"MIT"}]
+}

@@ -1,0 +1,6 @@
+{
+  "recma-build-jsx": ["1.0.0","npm:recma-build-jsx@1.0.0","sha256-GFagsIEYapw0nx/UyQwt2+XLoGLet8Kr4oRccHC3cg0=",1729251549,["@types/estree","estree-util-build-jsx","vfile"],{"desc":"recma plugin to add support for parsing and serializing JSX","license":"MIT"}],
+  "recma-jsx": ["1.0.1","npm:recma-jsx@1.0.1","sha256-RqR7ojDwlhehMU3+uS862dh7g575XN+Q8WPznQymQfw=",1753726712,["acorn-jsx","estree-util-to-js","recma-parse","recma-stringify","unified"],{"desc":"recma plugin to add support for parsing and serializing JSX","license":"MIT"}],
+  "recma-parse": ["1.0.0","npm:recma-parse@1.0.0","sha256-Jsks6uEoYmDIV2vsC79QaAQ2JxVQ95Er0ltRgm43mVQ=",1729251324,["@types/estree","esast-util-from-js","unified","vfile"],{"desc":"recma plugin to parse JavaScript","license":"MIT"}],
+  "recma-stringify": ["1.0.0","npm:recma-stringify@1.0.0","sha256-PEVAvZvnzYtSKwURaxLPhZHsxUmDaCWKP65mkzGEzCk=",1729251414,["@types/estree","estree-util-to-js","unified","vfile"],{"desc":"recma plugin to serialize JavaScript","license":"MIT"}]
+}

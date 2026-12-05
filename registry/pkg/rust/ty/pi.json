@@ -1,0 +1,3 @@
+{
+  "typify-impl": ["0.6.2","crate:typify-impl@0.6.2","sha256-3yJvwfA9bC2LZiCdJuv7qNuDG4i1Pzym0Qm0h9uLW18=",1777046358,["heck","log","proc-macro2","quote","regress","schemars@0.8","semver","serde","serde_json","syn@2","thiserror","unicode-ident"],{"build":false,"desc":"typify backend implementation","license":"Apache-2.0"}]
+}

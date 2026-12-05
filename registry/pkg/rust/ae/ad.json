@@ -1,0 +1,3 @@
+{
+  "aead": ["0.5.2","crate:aead@0.5.2","sha256-SVLXmjhVToqAnAnfIS8nN0NRNRsVimfhXAnSO7lBMh0=",1680450178,["crypto-common@0.1","generic-array@0.14"],{"desc":"Traits for Authenticated Encryption with Associated Data (AEAD) algorithms,\nsuch as AES-GCM as ChaCha20Poly1305, which provide a high-level API","features":["alloc"],"license":"MIT OR Apache-2.0"}]
+}

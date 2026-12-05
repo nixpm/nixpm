@@ -1,3 +1,4 @@
 {
-  "store2": ["2.14.4","npm:store2@2.14.4","sha256-DCj4FabsPF9qwNSmabV8mSe5xTvuGU7ENqf0cFIV+7o=",1735253866,[],{"desc":"Better localStorage","license":"MIT"}]
+  "store2": ["2.14.4","npm:store2@2.14.4","sha256-DCj4FabsPF9qwNSmabV8mSe5xTvuGU7ENqf0cFIV+7o=",1735253866,[],{"desc":"Better localStorage","license":"MIT"}],
+  "storybook": ["10.3.6","npm:storybook@10.3.6","sha256-pnL48jhteloGPxxewHcI35LlaNTg9Z6RBRZroaXeosA=",1777471377,["@storybook/global","@storybook/icons","@testing-library/jest-dom","@testing-library/user-event","@vitest/expect","@vitest/spy","@webcontainer/env","esbuild","open","recast","semver","use-sync-external-store","ws"],{"bin":{"storybook":"dist/bin/dispatcher.js"},"desc":"Storybook: Develop, document, and test UI components in isolation","license":"MIT"}]
 }

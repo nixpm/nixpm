@@ -1,0 +1,3 @@
+{
+  "swc-loader": ["0.2.6","npm:swc-loader@0.2.6","sha256-xKZk6G1yWUa7eob6UmXKz3vwlYxWAzDClDouLRMENW4=",1707121783,["@swc/counter"],{"desc":"Webpack plugin for swc","license":"MIT"}]
+}

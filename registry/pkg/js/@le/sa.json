@@ -1,0 +1,3 @@
+{
+  "@lezer/sass": ["1.0.4","npm:@lezer/sass@1.0.4","sha256-p1hgQgEBV+hY7dlXggce/OhRc4oT7WaIr+AMWJClrRU=",1703784266,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"Lezer-based Sass/SCSS grammar","license":"MIT"}]
+}

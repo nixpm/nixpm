@@ -1,0 +1,3 @@
+{
+  "cloud.google.com/go/auth/oauth2adapt": ["v0.2.8","gomod:cloud.google.com/go/auth/oauth2adapt@v0.2.8","sha256-ag9F17Bonj0XHhZD7Z6vz3M8ZAWTf7TyidFW5cWI/eE=",1742483901,["cloud.google.com/go/auth","golang.org/x/oauth2"]]
+}

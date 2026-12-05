@@ -1,0 +1,3 @@
+{
+  "cm6-graphql": ["0.1.0","npm:cm6-graphql@0.1.0","sha256-DwC1EmTXHSO/yCOCJ9tALWtskw2IKHEztpuogFBY4is=",1723578032,["graphql-language-service"],{"desc":"GraphQL language support for CodeMirror 6","license":"MIT"}]
+}

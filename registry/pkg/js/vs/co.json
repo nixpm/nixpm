@@ -1,5 +1,6 @@
 {
   "vscode-css-languageservice": ["6.3.10","npm:vscode-css-languageservice@6.3.10","sha256-4CVzXGUzgJmWpcmytOfw79v1qE9roIjPHG0faIeyItA=",1771881422,["@vscode/l10n","vscode-languageserver-textdocument",["vscode-languageserver-types@3","vscode-languageserver-types"],"vscode-uri"],{"desc":"Language service for CSS, LESS and SCSS","license":"MIT"}],
+  "vscode-html-languageservice": ["5.6.2","npm:vscode-html-languageservice@5.6.2","sha256-mzCSCf/x3dZgFq+KCSDACihOkhctLSQ2iSywlr5M6BI=",1771881358,["@vscode/l10n","vscode-languageserver-textdocument","vscode-languageserver-types","vscode-uri"],{"desc":"Language service for HTML","license":"MIT"}],
   "vscode-json-languageservice": ["4.2.1","npm:vscode-json-languageservice@4.2.1","sha256-jZkk022D7sM2OjBMhcy6DjVsUdmBvO6s44fSJxY1xV4=",1647622888,["jsonc-parser","vscode-languageserver-textdocument","vscode-languageserver-types","vscode-nls","vscode-uri"],{"desc":"Language service for JSON","license":"MIT"}],
   "vscode-jsonrpc": ["10.0.2","npm:vscode-jsonrpc@10.0.2","sha256-beu/Qt2zne42udvkvbTxXooElwbPAOiHyvh/e+RRMNM=",1795694109,[],{"desc":"A json rpc implementation over streams","license":"MIT"}],
   "vscode-jsonrpc@8": ["8.2.0","npm:vscode-jsonrpc@8.2.0","sha256-k26vzbJwUXgBn3zvwyN7lQ5eLRgnzZ8l0ntoV7dEJ8w=",1695126726,[],{"desc":"A json rpc implementation over streams","license":"MIT","pkg":"vscode-jsonrpc"}],

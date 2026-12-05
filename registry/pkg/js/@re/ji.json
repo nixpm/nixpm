@@ -1,0 +1,3 @@
+{
+  "@rexxars/jiti": ["2.6.2","npm:@rexxars/jiti@2.6.2","sha256-QSzfsJy/wFtKrk7XadBYyiKoJWmZ0AWrUYV0Dr2fD3M=",1771550299,[],{"bin":{"jiti":"lib/jiti-cli.mjs"},"desc":"Runtime typescript and ESM support for Node.js","license":"MIT"}]
+}

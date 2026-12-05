@@ -1,0 +1,3 @@
+{
+  "tsup": ["8.5.1","npm:tsup@8.5.1","sha256-ftI5SNWFpHWV/6AwbpAPYD7FEx3d9szrFuM+ipSJ36Q=",1762982502,["bundle-require","cac","chokidar","consola","debug","esbuild","fix-dts-default-cjs-exports","joycon","picocolors","postcss-load-config","resolve-from","rollup","source-map","sucrase","tinyexec","tinyglobby","tree-kill"],{"bin":{"tsup":"dist/cli-default.js","tsup-node":"dist/cli-node.js"},"desc":"Bundle your TypeScript library with no config, powered by esbuild","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "@google/genai": ["3.6.1","npm:@google/genai@3.6.1","sha256-RIPyABrzI2QJY0Nwc0ZnCXtG1OqWxGD3UOTAzzFisO0=",1795040652,[["google-auth-library@10","google-auth-library"],["p-retry@4","p-retry"],["protobufjs@7","protobufjs"],"ws"],{"license":"Apache-2.0"}]
+  "@google/genai": ["3.6.1","npm:@google/genai@3.6.1","sha256-RIPyABrzI2QJY0Nwc0ZnCXtG1OqWxGD3UOTAzzFisO0=",1795040652,[["google-auth-library@10","google-auth-library"],["p-retry@4","p-retry"],["protobufjs@7","protobufjs"],"ws"],{"license":"Apache-2.0"}],
+  "@google/generative-ai": ["0.24.1","npm:@google/generative-ai@0.24.1","sha256-9PBE3LYzF9wbl+N+K9hUsJEKzeItuzTDimX1SeDs2Hc=",1745948901,[],{"desc":"Google AI JavaScript SDK","license":"Apache-2.0"}]
 }

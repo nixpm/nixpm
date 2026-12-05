@@ -1,0 +1,5 @@
+{
+  "@react-native-menu/menu": ["2.0.0","npm:@react-native-menu/menu@2.0.0","sha256-1XxcovMY3mG70cLk3sICqDrlbstBRr0MkPs3JY4I864=",1757463659,[],{"desc":"UIMenu component for react-native","license":"MIT"}],
+  "@react-native/metro-babel-transformer": ["0.86.3","npm:@react-native/metro-babel-transformer@0.86.3","sha256-B509NQm0I3IRfkIpmK1F4mSZPHzw3SSswANHZU/Hp2o=",1787578243,["@babel/core","@react-native/babel-preset","hermes-parser","nullthrows"],{"desc":"Babel transformer for React Native applications.","license":"MIT"}],
+  "@react-native/metro-config": ["0.86.3","npm:@react-native/metro-config@0.86.3","sha256-+eT8vvCeTYiRe4DiSzZy4WGczxwSakLJNDgj+mEwW0U=",1787578252,["@react-native/js-polyfills","@react-native/metro-babel-transformer","metro-config","metro-runtime"],{"desc":"Metro configuration for React Native.","license":"MIT"}]
+}

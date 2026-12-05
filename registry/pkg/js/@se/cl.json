@@ -1,3 +1,5 @@
 {
-  "@sentry/cli": ["3.8.2","npm:@sentry/cli@3.8.2","sha256-EOBnyY0PGZ/+xLu+PqNDqmlXCGfAN5lWs+bZOsERIeA=",1792666982,["progress",["proxy-from-env@1","proxy-from-env"],["undici@6","undici"],"which"],{"bin":{"sentry-cli":"bin/sentry-cli"},"desc":"A command line utility to work with Sentry. https://docs.sentry.io/hosted/learn/cli/","license":"FSL-1.1-MIT"}]
+  "@sentry/cli": ["3.8.2","npm:@sentry/cli@3.8.2","sha256-EOBnyY0PGZ/+xLu+PqNDqmlXCGfAN5lWs+bZOsERIeA=",1792666982,["progress",["proxy-from-env@1","proxy-from-env"],["undici@6","undici"],"which"],{"bin":{"sentry-cli":"bin/sentry-cli"},"desc":"A command line utility to work with Sentry. https://docs.sentry.io/hosted/learn/cli/","license":"FSL-1.1-MIT"}],
+  "@sentry/cli-linux-i686": ["2.58.4","npm:@sentry/cli-linux-i686@2.58.4","sha256-ms3oQ2soSsax/ci+gUzOV2QoesEcKep5wkRWEoeMU24=",1765535809,[],{"desc":"The linux x86 and ia32 distribution of the Sentry CLI binary.","license":"FSL-1.1-MIT"}],
+  "@sentry/cli-linux-x64": ["2.58.4","npm:@sentry/cli-linux-x64@2.58.4","sha256-uSlZkMZi6/zgvJTOmub5NYygv1P7kPagT0RX0jtlIMI=",1765535813,[],{"desc":"The linux x64 distribution of the Sentry CLI binary.","license":"FSL-1.1-MIT"}]
 }

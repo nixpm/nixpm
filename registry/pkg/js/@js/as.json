@@ -1,0 +1,3 @@
+{
+  "@jsep-plugin/assignment": ["1.3.0","npm:@jsep-plugin/assignment@1.3.0","sha256-KDaBbS5ybALWpXeyy1NoMmadeOepy/Ep7dzSb5BgZPg=",1730818278,[],{"desc":"Adds assignment expression support","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@astrojs/language-server": ["2.17.0","npm:@astrojs/language-server@2.17.0","sha256-AGh70ZkTkq48UUwbcVzkJwwgOcZc4kyWkCxU3WDQFTU=",1789587919,["@astrojs/astro2tsx","@astrojs/yaml2ts","@volar/kit","@volar/language-core","@volar/language-server","@volar/language-service","muggle-string","tinyglobby","volar-service-css","volar-service-emmet","volar-service-html","volar-service-prettier","volar-service-typescript","volar-service-typescript-twoslash-queries","volar-service-yaml","vscode-html-languageservice","vscode-uri"],{"bin":{"astro-ls":"bin/nodeServer.js"},"license":"MIT"}]
+}

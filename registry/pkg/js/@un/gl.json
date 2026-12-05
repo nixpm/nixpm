@@ -1,0 +1,3 @@
+{
+  "@ungap/global-this": ["0.4.4","npm:@ungap/global-this@0.4.4","sha256-8K3JMsmwBY0ee85EwdV5RzV8PEaQA+66PSWM4JYZ/28=",1611131293,[],{"desc":"A cross engine globalThis.","license":"ISC"}]
+}

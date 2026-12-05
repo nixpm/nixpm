@@ -1,0 +1,3 @@
+{
+  "@vercel/otel": ["1.14.0","npm:@vercel/otel@1.14.0","sha256-MiTBKHlRv3DfKEhJeK3V7qO7lt/7SPC+rhtTZs8lF/g=",1760981534,[],{"desc":"Vercel wrapper around OpenTelemetry APIs","license":"MIT"}]
+}

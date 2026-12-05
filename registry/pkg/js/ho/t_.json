@@ -1,0 +1,3 @@
+{
+  "hot-shots": ["13.2.0","npm:hot-shots@13.2.0","sha256-F0DFAYxq9gfjMLGzpngZmAJee/1dhFPpSt76wM8/7Jw=",1769985308,[],{"desc":"Node.js client for StatsD, DogStatsD, and Telegraf","license":"MIT"}]
+}

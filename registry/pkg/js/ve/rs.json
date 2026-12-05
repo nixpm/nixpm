@@ -1,3 +1,4 @@
 {
-  "version-range": ["4.15.0","npm:version-range@4.15.0","sha256-zglkwkOzJvsqqZxhZKdIxux4oDD0IeCO+FVTrHCjoGQ=",1754632243,[],{"desc":"Check version ranges like `>=N` and `X || Y || Z` with support for Node.js, Web Browsers, Deno, and TypeScript.","license":"Artistic-2.0"}]
+  "version-range": ["4.15.0","npm:version-range@4.15.0","sha256-zglkwkOzJvsqqZxhZKdIxux4oDD0IeCO+FVTrHCjoGQ=",1754632243,[],{"desc":"Check version ranges like `>=N` and `X || Y || Z` with support for Node.js, Web Browsers, Deno, and TypeScript.","license":"Artistic-2.0"}],
+  "version-selector-type": ["3.0.0","npm:version-selector-type@3.0.0","sha256-Isnjird+jMhJOg++YB/a79Wlp9pmQ7MfJrZkRFm9UlE=",1588449223,["semver"],{"desc":"Returns the type and normalized version of a version selector","license":"MIT"}]
 }

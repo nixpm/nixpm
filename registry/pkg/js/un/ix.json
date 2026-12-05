@@ -1,0 +1,4 @@
+{
+  "unix-dgram": ["2.0.6","npm:unix-dgram@2.0.6","sha256-y1OR8FVAvD4DDzH6f/VoTyFrGtrBNxvFi7Rp+gMehv0=",1665996158,["bindings","nan"],{"desc":"Unix datagram socket"}],
+  "unixify": ["1.0.0","npm:unixify@1.0.0","sha256-lzAdc3/xvkLRdxNW7Vs3F1ZKpqX/CDQdLx/lCVWDzqI=",1492217058,["normalize-path"],{"desc":"Convert Windows file paths to unix paths.","license":"MIT"}]
+}

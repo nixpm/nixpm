@@ -1,0 +1,3 @@
+{
+  "@codemirror/rangeset": ["0.19.9","npm:@codemirror/rangeset@0.19.9","sha256-lW7BfE0FB8MEzw2l66Cx4DwbqvsWJGtZK5AxXduB1dQ=",1646833477,["@codemirror/state"],{"desc":"Range set data structure for the CodeMirror code editor","license":"MIT"}]
+}

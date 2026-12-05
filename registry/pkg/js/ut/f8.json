@@ -1,3 +1,4 @@
 {
-  "utf8": ["3.0.0","npm:utf8@3.0.0","sha256-XGgiXtoZ4UiCTCI+yxdg0dOeVEglrZtbcJnEgdcMtQQ=",1512357936,[],{"desc":"A well-tested UTF-8 encoder/decoder written in JavaScript.","license":"MIT"}]
+  "utf8": ["3.0.0","npm:utf8@3.0.0","sha256-XGgiXtoZ4UiCTCI+yxdg0dOeVEglrZtbcJnEgdcMtQQ=",1512357936,[],{"desc":"A well-tested UTF-8 encoder/decoder written in JavaScript.","license":"MIT"}],
+  "utf8-byte-length": ["1.0.5","npm:utf8-byte-length@1.0.5","sha256-S3fZFelDZ1AtPXtO6bEYtbRhZw+BbCR74ZjFIJJU6DM=",1715714285,[],{"desc":"Get utf8 byte length of string","license":"(WTFPL OR MIT)"}]
 }

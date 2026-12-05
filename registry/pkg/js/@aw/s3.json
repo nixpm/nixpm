@@ -1,3 +1,4 @@
 {
+  "@aws-lite/s3": ["0.1.22","npm:@aws-lite/s3@0.1.22","sha256-u+AjV6b4ZSRrJiTaUuam6XiJ8MQHx7Hh6baTkN1dMnk=",1718133364,[],{"desc":"Official `aws-lite` plugin for S3","license":"Apache-2.0"}],
   "@aws-sdk/s3-request-presigner": ["3.1178.0","npm:@aws-sdk/s3-request-presigner@3.1178.0","sha256-cWHi+PZSmzKyywLQB/YkonLcTjrhgwSocErmR+phWpE=",1795635794,["@aws-sdk/core","@aws-sdk/signature-v4-multi-region","@aws-sdk/types","@smithy/core","@smithy/types","tslib"],{"license":"Apache-2.0"}]
 }

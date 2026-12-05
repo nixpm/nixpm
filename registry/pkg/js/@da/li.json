@@ -1,0 +1,5 @@
+{
+  "@datadog/libdatadog": ["0.21.0","npm:@datadog/libdatadog@0.21.0","sha256-ocl079P02KToeJikT7GajCCroeIfycZuHwWwhioWxP0=",1788546662,["@datadog/libdatadog-wasm"],{"desc":"WASM Node.js bindings for libdatadog","license":"Apache-2.0"}],
+  "@datadog/libdatadog-extras": ["0.21.0","npm:@datadog/libdatadog-extras@0.21.0","sha256-hJHC/XI0vQNPig66CnBcmE6JoaEd1P6dXEtaEG/bfLM=",1788546640,[],{"desc":"Optional native and WASM libdatadog functionality for Node.js","license":"Apache-2.0"}],
+  "@datadog/libdatadog-wasm": ["0.21.0","npm:@datadog/libdatadog-wasm@0.21.0","sha256-or9iX7PJkmoBTyPDQ3cFcngM3XZnq6ZM79QV9tXWI04=",1788546530,[],{"desc":"WASM fallback for @datadog/libdatadog","license":"Apache-2.0"}]
+}

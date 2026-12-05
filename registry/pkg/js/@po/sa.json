@@ -1,0 +1,3 @@
+{
+  "@portabletext/sanity-bridge": ["3.0.0","npm:@portabletext/sanity-bridge@3.0.0","sha256-DWJfuDH88OIqco9wKTFmenf1iyxOEzOLKVahtMX0u1Q=",1772207958,["@portabletext/schema","@sanity/schema","@sanity/types"],{"desc":"Convert a Sanity Schema to a Portable Text Schema","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "cmake": ["0.1.58","crate:cmake@0.1.58","sha256-tGlLaXaRVeH4sIknpv72nKlY0oB3xj+Hc4Li0/c4JL0=",1774547909,["cc"],{"build":false,"desc":"A build dependency for running `cmake` to build a native library","license":"MIT OR Apache-2.0"}]
+}

@@ -1,3 +1,4 @@
 {
+  "slug": ["9.1.0","npm:slug@9.1.0","sha256-1rDSByZCX7stQfWUMXB0Lb9yCoTCvB7Ihha7QG29Pf0=",1716579411,[],{"bin":{"slug":"cli.js"},"desc":"slugifies even utf-8 chars!","license":"MIT"}],
   "slugify": ["1.6.9","npm:slugify@1.6.9","sha256-s729Yi5oK0YNYNAWDwzUD6666mna3zNoDYudzbLphrY=",1775083924,[],{"desc":"Slugifies a String","license":"MIT"}]
 }

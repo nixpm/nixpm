@@ -1,3 +1,5 @@
 {
-  "@firebase/installations": ["0.6.24","npm:@firebase/installations@0.6.24","sha256-ul8/BqWThTrGl33YIk+//Gw68ijJIEfmF2JTckP6zG8=",1787170816,["@firebase/component","@firebase/util",["idb@7","idb"],"tslib"],{"license":"Apache-2.0"}]
+  "@firebase/installations": ["0.6.24","npm:@firebase/installations@0.6.24","sha256-ul8/BqWThTrGl33YIk+//Gw68ijJIEfmF2JTckP6zG8=",1787170816,["@firebase/component","@firebase/util",["idb@7","idb"],"tslib"],{"license":"Apache-2.0"}],
+  "@firebase/installations-compat": ["0.2.20","npm:@firebase/installations-compat@0.2.20","sha256-X94d7KRjpMuFuG24rlYqSIwMUSwpkMaluUQJ69TbbCQ=",1772207929,["@firebase/component","@firebase/installations","@firebase/installations-types","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/installations-types": ["0.5.3","npm:@firebase/installations-types@0.5.3","sha256-tJbzZAqhWGBeLZook9yZpmrpDJE25KL8xaj+ujN0Xbk=",1731597960,[],{"desc":"@firebase/installations Types","license":"Apache-2.0"}]
 }

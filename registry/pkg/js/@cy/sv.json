@@ -1,0 +1,3 @@
+{
+  "@cyberalien/svg-utils": ["1.2.19","npm:@cyberalien/svg-utils@1.2.19","sha256-vNVNN8ch3KGpgKGpU6tJJoXqXro9CKiDk3vPHRaKy9w=",1784316498,["@iconify/types"],{"desc":"Common functions for working with SVG used by various packages.","license":"MIT"}]
+}

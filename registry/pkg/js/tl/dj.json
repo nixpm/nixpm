@@ -1,0 +1,3 @@
+{
+  "tldjs": ["2.3.1","npm:tldjs@2.3.1","sha256-vTaW8WZwvKii35zK0dAeHm8451UvN9V+d6VpxbqObVM=",1518976968,["punycode"],{"desc":"JavaScript API to work against complex domain names, subdomains and URIs.","license":"MIT"}]
+}

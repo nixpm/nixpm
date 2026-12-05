@@ -1,0 +1,3 @@
+{
+  "@types/formidable": ["2.0.5","npm:@types/formidable@2.0.5","sha256-c1YH7W+GlPkv5mSCGZV1bOjJVvv2Ws2JQWGWSYgJQ9s=",1651505506,["@types/node"],{"desc":"TypeScript definitions for formidable","license":"MIT"}]
+}

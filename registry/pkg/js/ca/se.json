@@ -1,4 +1,6 @@
 {
+  "case": ["1.6.3","npm:case@1.6.3","sha256-0BSYRWf9fj8VEkQHbZTtfMRk9dfVhTYsSfCFSnjIlV4=",1585054186,[],{"desc":"Extensible string utility for converting, identifying and flipping string case","license":"(MIT OR GPL-3.0-or-later)"}],
+  "case-anything": ["2.1.13","npm:case-anything@2.1.13","sha256-z4/gxXLRkHnBybn0ACgsRWwuZFXDLzuBXrUBXZSf6yk=",1684901425,[],{"desc":"camelCase, kebab-case, PascalCase... a simple integration with nano package size. (SMALL footprint!)","license":"MIT"}],
   "case-sensitive-paths-webpack-plugin": ["2.4.0","npm:case-sensitive-paths-webpack-plugin@2.4.0","sha256-JbURac3nLGAkjicO6m7vwtLnx6OlpQveLPzFVFXQIxo=",1614018066,[],{"desc":"Enforces module path case sensitivity in Webpack","license":"MIT"}],
   "caseless": ["0.12.0","npm:caseless@0.12.0","sha256-PCMJPKAV5jgZK0X8JrkGO1eGAmPo6xvI+n0bH0mwC7o=",1485466650,[],{"desc":"Caseless object set/get/has, very useful when working with HTTP headers.","license":"Apache-2.0"}],
   "caseless@0.11": ["0.11.0","npm:caseless@0.11.0","sha256-YfbAYjoITzAfpxIYr3ZmfKiKLAYU/NeaVGpISXgnbUQ=",1435268362,[],{"desc":"Caseless object set/get/has, very useful when working with HTTP headers.","license":"Apache-2.0","pkg":"caseless"}]

@@ -1,0 +1,3 @@
+{
+  "@quilted/threads": ["3.3.1","npm:@quilted/threads@3.3.1","sha256-nY8hlAisHpUzHFvoIK9IHlzkmBsTafCywsiFMYY0olY=",1751831134,["@quilted/events"],{"desc":"Helpers for communicating between JavaScript environments using message passing.","license":"MIT"}]
+}

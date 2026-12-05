@@ -151,14 +151,16 @@ func runAppsInstall(
 	}
 
 	// Realize ONLY targetApps' toolchains & unique direct packages via Nix!
+	needJSTypes := projectNeedsJSTypes(projectDir, m)
 	var tcPaths map[string]string
 	var directStorePaths []string
 	var srcPaths map[string]string
+	var typesPaths map[string]string
 
 	if !m.HasOverrides() && !opts.WithSrc && !hasPrivateReqs(uniqueReqs) {
-		tcPaths, directStorePaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, uniqueReqs)
+		tcPaths, directStorePaths, typesPaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, uniqueReqs, needJSTypes)
 	} else {
-		tcPaths, directStorePaths, srcPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, opts.WithSrc)
+		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, opts.WithSrc, needJSTypes)
 	}
 	if err != nil {
 		return fmt.Errorf("realizing packages via Nix: %w", err)
@@ -310,6 +312,7 @@ func runAppsInstall(
 			Version:    pm.Version,
 			StorePath:  pm.StorePath,
 			SrcPath:    srcPaths[pm.StorePath],
+			TypesPath:  typesPaths[pm.StorePath],
 			NarHash:    pi.NarHash,
 			NarSize:    pi.NarSize,
 			Direct:     isDirect,
@@ -370,6 +373,7 @@ func runAppsInstall(
 			Lockfile:         lf,
 			Graph:            appGraphs[app.Name],
 			SrcPaths:         srcPaths,
+			TypesPaths:       typesPaths,
 			App:              app,
 			ActiveEcosystems: m.ActiveEcosystemsForApp(app),
 		})
@@ -495,6 +499,7 @@ func runFrozenAppsInstall(
 
 	activeEcoSet := map[string]bool{}
 	srcPaths := make(map[string]string)
+	typesPaths := make(map[string]string)
 	lockedTargetApps := make([]manifest.LockedApp, 0, len(targetApps))
 
 	for _, app := range targetApps {
@@ -515,6 +520,10 @@ func runFrozenAppsInstall(
 			if lp.SrcPath != "" {
 				checkPath(lp.SrcPath)
 				srcPaths[lp.StorePath] = lp.SrcPath
+			}
+			if lp.TypesPath != "" {
+				checkPath(lp.TypesPath)
+				typesPaths[lp.StorePath] = lp.TypesPath
 			}
 		}
 	}
@@ -589,6 +598,7 @@ func runFrozenAppsInstall(
 			Lockfile:         lf,
 			Graph:            graph,
 			SrcPaths:         srcPaths,
+			TypesPaths:       typesPaths,
 			App:              app,
 			ActiveEcosystems: la.Ecosystems,
 		})

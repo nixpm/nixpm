@@ -1,0 +1,3 @@
+{
+  "@shikijs/rehype": ["4.4.3","npm:@shikijs/rehype@4.4.3","sha256-b+2w6Aq5t5uFu8Pk3vPvF9ZUXcwanaKPpNnNI5ZQnkQ=",1786337857,["@shikijs/types","@types/hast","hast-util-to-string","shiki","unified","unist-util-visit"],{"desc":"rehype integration for shiki","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
+  "oneline": ["2.0.0","npm:oneline@2.0.0","sha256-pqPs+WefPJHHDk8/BOBGBREQ3fngJsI9I5KSWPwWBOw=",1742142132,[],{"desc":"Write nice template literals with newlines, but format as a single-line string","license":"MIT"}],
   "onelogger": ["1.0.1","npm:onelogger@1.0.1","sha256-aQdGscmBosF3aIDK5aYMZh4OfRNQDdw0d6IBlgith3I=",1735715043,[],{"desc":"the only ONE logger","license":"MIT"}]
 }

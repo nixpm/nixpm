@@ -1,0 +1,3 @@
+{
+  "@portabletext/html": ["1.0.1","npm:@portabletext/html@1.0.1","sha256-mHPSANCuM487wuucYgGdb60S4/f5vSMtOWKcUbjw4MQ=",1773934807,["@portabletext/schema","@vercel/stega"],{"desc":"Convert HTML to Portable Text with built-in support for Google Docs, Word, and Notion","license":"MIT"}]
+}

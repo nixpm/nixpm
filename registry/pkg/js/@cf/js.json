@@ -1,0 +1,3 @@
+{
+  "@cfworker/json-schema": ["4.1.1","npm:@cfworker/json-schema@4.1.1","sha256-vMByjXEvqYfXMJl0sPdgHCztA/bifomvY0pbXdNYWPQ=",1738358031,[],{"desc":"A JSON schema validator that will run on Cloudflare workers. Supports drafts 4, 7, 2019-09, and 2020-12.","license":"MIT"}]
+}

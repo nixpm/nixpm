@@ -1,0 +1,4 @@
+{
+  "esbuild": ["0.28.2","npm:esbuild@0.28.2","sha256-UJpV0wDOHNufOGKpLlT5Ks/PocP+7jCLkQjczveWbIo=",1786219255,[],{"bin":{"esbuild":"bin/esbuild"},"desc":"An extremely fast JavaScript and CSS bundler and minifier.","license":"MIT"}],
+  "esbuild-register": ["3.6.0","npm:esbuild-register@3.6.0","sha256-AcoPFpR3DsxfEYnQPlaKCv8bpu1wAonfKmV3HhIrW4c=",1721915206,["debug"],{"desc":"Transpile JSX, TypeScript and esnext features on the fly with esbuild","license":"MIT"}]
+}

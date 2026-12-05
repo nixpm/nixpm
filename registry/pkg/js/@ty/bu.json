@@ -1,3 +1,4 @@
 {
-  "@types/buble": ["0.19.2","npm:@types/buble@0.19.2","sha256-EPMReGnUYyq1F4yNU7J3DCUG6lyToSU+tClomkEuRi4=",1552410751,[["magic-string@0.25","magic-string"]],{"desc":"TypeScript definitions for buble","license":"MIT"}]
+  "@types/buble": ["0.19.2","npm:@types/buble@0.19.2","sha256-EPMReGnUYyq1F4yNU7J3DCUG6lyToSU+tClomkEuRi4=",1552410751,[["magic-string@0.25","magic-string"]],{"desc":"TypeScript definitions for buble","license":"MIT"}],
+  "@types/bun": ["1.4.4","npm:@types/bun@1.4.4","sha256-Xi4OMNybsppppfmoxW7onATQtfTVu9cuml50Ti5AZt0=",1792714183,["bun-types"],{"desc":"TypeScript definitions for bun","license":"MIT"}]
 }

@@ -1,0 +1,7 @@
+{
+  "docker-compose": ["1.4.2","npm:docker-compose@1.4.2","sha256-esjyL4tX+FdU4jvvzpXVqLBz3CA4We1kA3cBjiDuHSc=",1774974991,["yaml"],{"desc":"Manage docker-compose from Node.js","license":"MIT"}],
+  "docker-modem": ["5.0.7","npm:docker-modem@5.0.7","sha256-O+YjFYjQMv6eE0rbfKra8HuUetO9xRcw62c8QE9jIs8=",1774036629,["debug","readable-stream","split-ca","ssh2"],{"desc":"Docker remote API network layer module.","license":"Apache-2.0"}],
+  "dockerfile-ast": ["0.7.1","npm:dockerfile-ast@0.7.1","sha256-ZHi0UlkFTPs/xs/1jSUtlELfwLlWZR5Y12ynPGIsSd4=",1753105500,["vscode-languageserver-textdocument","vscode-languageserver-types"],{"desc":"Parse a Dockerfile into an array of instructions and comments.","license":"MIT"}],
+  "dockerfile-utils": ["0.16.3","npm:dockerfile-utils@0.16.3","sha256-GxAzq0vHBg9r6i2CJfTMG0fZ//iEhCg1hFJbNh4ttFc=",1753110928,["dockerfile-ast","vscode-languageserver-textdocument","vscode-languageserver-types"],{"bin":{"dockerfile-utils":"bin/dockerfile-utils"},"desc":"Utilities for formatting and linting a Dockerfile.","license":"MIT"}],
+  "dockerode": ["4.0.10","npm:dockerode@4.0.10","sha256-M9vKUosUPvk26AlPf9foKOVWRt5Lz/6k398x4ljYdQw=",1774040575,["@balena/dockerignore","@grpc/grpc-js","@grpc/proto-loader","docker-modem","protobufjs","tar-fs","uuid"],{"desc":"Docker Remote API module.","license":"Apache-2.0"}]
+}

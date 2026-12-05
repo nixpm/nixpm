@@ -1,0 +1,3 @@
+{
+  "smee-client": ["2.0.1","npm:smee-client@2.0.1","sha256-uNuF9L1tff641Ia2+skj+nhPBgHSxk6YPyjegLuCSvA=",1706974879,["commander","eventsource","validator"],{"bin":{"smee":"bin/smee.js"},"desc":"Client to proxy webhooks to localhost","license":"ISC"}]
+}

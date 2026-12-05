@@ -1,0 +1,3 @@
+{
+  "@workos-inc/node": ["7.50.0","npm:@workos-inc/node@7.50.0","sha256-ogoQlTJW3fjIndw8NUkuxFvhEXeTKhkDgKaZRsDjSQ0=",1746456219,["iron-session","jose","leb","pluralize"],{"desc":"A Node wrapper for the WorkOS API","license":"MIT"}]
+}

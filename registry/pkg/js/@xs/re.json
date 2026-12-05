@@ -1,0 +1,3 @@
+{
+  "@xstate/react": ["6.1.0","npm:@xstate/react@6.1.0","sha256-AZI5JruMDqvLh2utXX7tTECwUTIjepy85VAoB7n/5hg=",1772126991,["use-isomorphic-layout-effect","use-sync-external-store"],{"desc":"XState tools for React","license":"MIT"}]
+}

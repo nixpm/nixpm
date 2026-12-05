@@ -1,0 +1,3 @@
+{
+  "@datadog/pprof": ["5.18.1","npm:@datadog/pprof@5.18.1","sha256-EcB9vWfQbJbNjSfuQ9CoVVtTygQboST6x+bd7+UYAfY=",1787242387,["node-gyp-build","pprof-format","source-map"],{"desc":"pprof support for Node.js","license":"Apache-2.0"}]
+}

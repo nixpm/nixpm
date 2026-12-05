@@ -1,0 +1,3 @@
+{
+  "@sanity/themer-legacy": ["0.2.2","npm:@sanity/themer-legacy@0.2.2","sha256-DO6qM3rOM2LOaUSDHT0Fjn3KVF5JqSWkJOYWVd2uDYo=",1790765939,["@sanity/color","@sanity/icons","@sanity/ui","react-compiler-runtime"],{"desc":"The hosted Themer service (themer.sanity.build) as an npm package: the exact same Sanity Studio theme generator, running locally, and a Studio tool to edit its themes.","license":"MIT"}]
+}

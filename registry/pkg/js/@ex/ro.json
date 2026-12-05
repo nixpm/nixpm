@@ -1,0 +1,3 @@
+{
+  "@expo/router-server": ["57.0.12","npm:@expo/router-server@57.0.12","sha256-9iLRrdH43N4ZjK3JuFmSt1nNERcZwkWmKb6as6mRfto=",1791288613,["debug"],{"desc":"Expo Router is a file-based router for React Native and web applications.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@astrojs/astro2tsx": ["0.1.1","npm:@astrojs/astro2tsx@0.1.1","sha256-UL6sb8DZHCRzoXPTBnvO7iv8BCyyvyerJVVUA8CJHNI=",1790003307,["@emnapi/core","@napi-rs/wasm-runtime"],{"desc":"Convert .astro files to TSX for TypeScript editor tooling","license":"MIT"}]
+}

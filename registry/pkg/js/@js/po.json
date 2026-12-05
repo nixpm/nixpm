@@ -1,0 +1,3 @@
+{
+  "@js-temporal/polyfill": ["0.5.1","npm:@js-temporal/polyfill@0.5.1","sha256-YNvfrPyV950/msDYgN33+ipGWg8WRYUiuKcX69jP510=",1743453445,["jsbi"],{"desc":"Polyfill for Temporal (https://github.com/tc39/proposal-temporal), an ECMA TC39 Stage 3 proposal","license":"ISC"}]
+}

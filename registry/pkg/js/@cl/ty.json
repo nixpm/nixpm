@@ -1,0 +1,3 @@
+{
+  "@clerk/types": ["4.101.20","npm:@clerk/types@4.101.20","sha256-Yqrutvv2jTAC0Qgn3NudAygujiIwaMMYKIraeFoNFGE=",1772220958,["@clerk/shared"],{"desc":"Typings for Clerk libraries.","license":"MIT"}]
+}

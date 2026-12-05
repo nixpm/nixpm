@@ -1,3 +1,5 @@
 {
-  "@tailwindcss/oxide": ["4.3.5","npm:@tailwindcss/oxide@4.3.5","sha256-wPxeMgvzqLc5HhNNlWa9L7RgrBq6RpeCB/3CxCSIwT4=",1793978632,[],{"license":"MIT"}]
+  "@tailwindcss/oxide": ["4.3.5","npm:@tailwindcss/oxide@4.3.5","sha256-wPxeMgvzqLc5HhNNlWa9L7RgrBq6RpeCB/3CxCSIwT4=",1793978632,[],{"license":"MIT"}],
+  "@tailwindcss/oxide-linux-x64-gnu": ["4.3.3","npm:@tailwindcss/oxide-linux-x64-gnu@4.3.3","sha256-5GEGSYpHxcOwMTSYrQt/pJVx8altXJ9M6bH+rqv6W1w=",1784203389,[],{"license":"MIT"}],
+  "@tailwindcss/oxide-wasm32-wasi": ["4.3.3","npm:@tailwindcss/oxide-wasm32-wasi@4.3.3","sha256-xWsTbfqhco8ZSKzPU4T3wm5885zHwsflkmBFs9/27wg=",1784203457,["@emnapi/core","@emnapi/runtime","@emnapi/wasi-threads","@napi-rs/wasm-runtime","@tybys/wasm-util","tslib"],{"license":"MIT"}]
 }

@@ -1,6 +1,7 @@
 {
   "random-bytes": ["1.0.0","npm:random-bytes@1.0.0","sha256-KxGAzlzrjoVFfUk/WBFSi6ljk3rgRE8DSmZg1X8XtUk=",1453015977,[],{"desc":"URL and cookie safe UIDs","license":"MIT"}],
   "random-int": ["3.1.0","npm:random-int@3.1.0","sha256-Y7Rag089c5cF3VFL7SewPDx5ifR9k3Rl1j7w9lJvfcU=",1757938004,[],{"desc":"Generate a random integer","license":"MIT"}],
+  "random-path": ["0.1.2","npm:random-path@0.1.2","sha256-YaRm2GEw3qp16EwXVOZZMuudNI7PkVye5KwGYIJZcHE=",1589828508,["base32-encode","murmur-32"],{"license":"MIT"}],
   "random-words": ["2.0.1","npm:random-words@2.0.1","sha256-nlljBvmU4VJ35tNJDoJ9FnLok0jFobbRj7IOjUMY9uE=",1706192850,["seedrandom"],{"desc":"Generate one or more common English words","license":"MIT"}],
   "randomatic": ["3.1.1","npm:randomatic@3.1.1","sha256-l31K/6b6ORPHZmgJH5KJfdJu8K3x7w/ZUOLiXGJecd4=",1540321406,[["is-number@4","is-number"],"kind-of","math-random"],{"desc":"Generate randomized strings of a specified length using simple character sequences. The original generate-password.","license":"MIT"}],
   "randombytes": ["2.1.0","npm:randombytes@2.1.0","sha256-Abr0ohEDpcB9XXrFyNIPNqFVeANanb4rkCQR5B2MXjY=",1550584119,["safe-buffer"],{"desc":"random bytes from browserify stand alone","license":"MIT"}],

@@ -1,0 +1,3 @@
+{
+  "umask": ["1.1.0","npm:umask@1.1.0","sha256-3I652+3ag5vnqm1TPU/T4VIE1nOycCfwCxNkykbV1gY=",1421326032,[],{"desc":"convert umask from string <-> number","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "@embroider/macros": ["1.21.4","npm:@embroider/macros@1.21.4","sha256-2aoi9HsguozFbvMNzPvG9sMVAykmZHRnM5rpl17NlLw=",1792675212,["@embroider/shared-internals","assert-never","babel-import-util","ember-cli-babel","find-up","lodash","resolve","semver"],{"desc":"Standardized build-time macros for ember apps.","license":"MIT"}]
+  "@embroider/macros": ["1.21.4","npm:@embroider/macros@1.21.4","sha256-2aoi9HsguozFbvMNzPvG9sMVAykmZHRnM5rpl17NlLw=",1792675212,["@embroider/shared-internals","assert-never","babel-import-util","ember-cli-babel","find-up","lodash","resolve","semver"],{"desc":"Standardized build-time macros for ember apps.","license":"MIT"}],
+  "@emmetio/math-expression": ["1.0.4","npm:@emmetio/math-expression@1.0.4","sha256-J4uhly7h30AEUplMDqCMkXk2b1/g831UyAQk8sD0m2M=",1586900093,["@emmetio/scanner"],{"desc":"Parse and evaluate simple math expressions","license":"MIT"}]
 }

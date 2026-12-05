@@ -1,0 +1,3 @@
+{
+  "@monodon/rust": ["3.0.0","npm:@monodon/rust@3.0.0","sha256-wXkQ4sjHtzFgqF6BKp8LJzK8KeLWDprwrhvBdTvS9Z8=",1780347215,["@ltd/j-toml","@nx/devkit","chalk","npm-run-path","semver","tslib"],{"license":"MIT"}]
+}

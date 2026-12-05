@@ -1,0 +1,3 @@
+{
+  "@google-cloud/secret-manager": ["6.3.0","npm:@google-cloud/secret-manager@6.3.0","sha256-Je5hrET1KD49i9AFdj/cnaL8h/MQtHWJQ/QOfsCylG0=",1784657836,["google-gax"],{"desc":"Secrets client for Node.js","license":"Apache-2.0"}]
+}

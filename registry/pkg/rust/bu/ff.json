@@ -1,0 +1,6 @@
+{
+  "buffa": ["0.9.2","crate:buffa@0.9.2","sha256-eC3sjCEk27kCTBYfzqRSQx3GggL5OmgmCdUBQEeyCHs=",1788470027,["bytes","foldhash@0.1","hashbrown@0.15","once_cell","rustversion","smoothutf8","thiserror"],{"build":false,"desc":"A pure Rust Protocol Buffers implementation with first-class editions support","features":["default","fast-utf8","std"],"license":"Apache-2.0"}],
+  "buffa-build": ["0.9.1","crate:buffa-build@0.9.1","sha256-7X3US2nxtuCtLfQDafYa4yV4nmcL+X4qs2m4iCIRqcg=",1784840659,["buffa","buffa-codegen","tempfile"],{"build":false,"desc":"Build-time integration for buffa (use in build.rs)","license":"Apache-2.0"}],
+  "buffa-codegen": ["0.9.1","crate:buffa-codegen@0.9.1","sha256-gJbS+xwgZGjoNdoUZiP68dYiYANrD5F042xO8K3QLHw=",1784840649,["buffa","buffa-descriptor","prettyplease@0.2","proc-macro2","quote","syn@2","thiserror"],{"build":false,"desc":"Shared code generation logic for buffa (descriptor → Rust source)","license":"Apache-2.0"}],
+  "buffa-descriptor": ["0.9.1","crate:buffa-descriptor@0.9.1","sha256-2mhoC0ntWxJ7pdL4yh6Z+naDSkS/dDxKZH+3OTNbgZE=",1784840633,["buffa","rustversion"],{"build":false,"desc":"Protobuf descriptor types (FileDescriptorProto, DescriptorProto, ...) for buffa","features":["default","std"],"license":"Apache-2.0"}]
+}

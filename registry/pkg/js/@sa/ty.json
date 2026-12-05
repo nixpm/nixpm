@@ -1,0 +1,3 @@
+{
+  "@sanity/types": ["5.21.0","npm:@sanity/types@5.21.0","sha256-qMaIcqyppZ8PFOQNItIX3Fhjojbh9fmpjiMvBVxoHGo=",1776264162,["@sanity/client","@sanity/media-library-types"],{"desc":"Type definitions for common Sanity data structures","license":"MIT"}]
+}

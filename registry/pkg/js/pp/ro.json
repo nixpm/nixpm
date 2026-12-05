@@ -1,0 +1,3 @@
+{
+  "pprof-format": ["2.3.2","npm:pprof-format@2.3.2","sha256-SJuVAfK2RJHXJ/hzZFDyn8waRGUG7+tCu25sgHYQ3k8=",1791200968,[],{"desc":"Pure JavaScript pprof encoder and decoder","license":"MIT"}]
+}

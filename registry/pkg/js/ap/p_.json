@@ -1,3 +1,4 @@
 {
+  "app-builder-lib": ["26.16.1","npm:app-builder-lib@26.16.1","sha256-LRklEz/Lcb4t/J61tMz3gMRKRVfz9ZjgQvZLjCkiqSY=",1788805532,["@electron/asar","@electron/fuses","@electron/get","@electron/notarize","@electron/osx-sign","@electron/rebuild","@electron/universal","@malept/flatpak-bundler","@noble/hashes","@peculiar/webcrypto","@types/fs-extra","ajv","asn1js","async-exit-hook","builder-util","builder-util-runtime","chromium-pickle-js","ci-info","debug","dotenv","dotenv-expand","ejs","electron-publish","fs-extra","hosted-git-info","isbinaryfile","jiti","js-yaml","json5","lazy-val","minimatch","pkijs","plist","proper-lockfile","resedit","semver","tar","temp-file","tiny-async-pool","unzipper","which"],{"desc":"electron-builder lib","license":"MIT"}],
   "app-root-path": ["3.1.0","npm:app-root-path@3.1.0","sha256-pLwWGz50wtBOtQ1u3uu2O8cEYGNWOataE9TJ+u0lFXM=",1660620471,[],{"desc":"Determine an app's root path from anywhere inside the app","license":"MIT"}]
 }

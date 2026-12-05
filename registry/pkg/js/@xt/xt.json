@@ -1,0 +1,3 @@
+{
+  "@xterm/xterm": ["6.0.0","npm:@xterm/xterm@6.0.0","sha256-zvXw/gCBNx2oHI7qQTVrFJs4ulvNdduRgk+c+RIgsoE=",1766411412,[],{"desc":"Full xterm terminal, in your browser","license":"MIT"}]
+}

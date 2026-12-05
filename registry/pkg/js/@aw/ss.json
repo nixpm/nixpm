@@ -1,0 +1,3 @@
+{
+  "@aws-lite/ssm": ["0.2.5","npm:@aws-lite/ssm@0.2.5","sha256-ny+n7XXXFNlDR3vU0iPsxo3LrB8M198b+awwdE81ybE=",1722528300,[],{"desc":"Official `aws-lite` plugin for SSM","license":"Apache-2.0"}]
+}

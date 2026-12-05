@@ -1,6 +1,7 @@
 {
   "@types/prettier": ["3.0.0","npm:@types/prettier@3.0.0","sha256-tbGXvQtPoP8ClH26CHaaBj8xK1DoX71kt/b7zxcj6Yk=",1690644769,["prettier"],{"desc":"Stub TypeScript definitions entry for prettier, which provides its own types definitions","license":"MIT"}],
   "@types/prettier@2": ["2.7.3","npm:@types/prettier@2.7.3","sha256-UxD1CqXEj7CRbQOZ/Ci/22LAfaCCsyLzcf70nF6xd6s=",1685547217,[],{"desc":"TypeScript definitions for prettier","license":"MIT","pkg":"@types/prettier"}],
+  "@types/prismjs": ["1.26.5","npm:@types/prismjs@1.26.5","sha256-/Fl2ATrwlXAZQUFjSfb1Nl+SS+CePA9xT9yNSQ418jQ=",1729654893,[],{"desc":"TypeScript definitions for prismjs","license":"MIT"}],
   "@types/prompts": ["2.4.9","npm:@types/prompts@2.4.9","sha256-lBT2+VDO5/WH5095X4p2JOxHjijUCvukFte0YKXJtlY=",1700527778,["@types/node",["kleur@3","kleur"]],{"desc":"TypeScript definitions for prompts","license":"MIT"}],
   "@types/prop-types": ["15.7.15","npm:@types/prop-types@15.7.15","sha256-bwBEgaplBUFh7wDXrPAp+pQrhSVSuSWeQ0Pa9h5uebE=",1749499354,[],{"desc":"TypeScript definitions for prop-types","license":"MIT"}],
   "@typescript-eslint/project-service": ["8.74.0","npm:@typescript-eslint/project-service@8.74.0","sha256-xuSFQxLqX9hf1Lo7vjqERMBGWDKi1tqsMjblwOa6Tfo=",1795453602,["@typescript-eslint/tsconfig-utils","@typescript-eslint/types","debug"],{"desc":"Standalone TypeScript project service wrapper for linting.","license":"MIT"}],

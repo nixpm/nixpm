@@ -1,0 +1,4 @@
+{
+  "@lezer/java": ["1.1.2","npm:@lezer/java@1.1.2","sha256-akoFmcw8eWAHgaBF86E1Z52k9ukZYDJtRwsDsTlB6nc=",1713515831,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"lezer-based Java grammar","license":"MIT"}],
+  "@lezer/javascript": ["1.5.1","npm:@lezer/javascript@1.5.1","sha256-FAR8WUehT5CFSGbzShy30EP3y9RbPdz5LXuDTzrkdxk=",1744991336,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"lezer-based JavaScript grammar","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/url-loader": ["9.1.2","npm:@graphql-tools/url-loader@9.1.2","sha256-5xaKg3+XJQX25ZdAP1gs88wImpOAQ+Cy94j9GstiLJM=",1776944271,["@graphql-tools/executor-graphql-ws","@graphql-tools/executor-http","@graphql-tools/executor-legacy-ws","@graphql-tools/utils","@graphql-tools/wrap","@types/ws","@whatwg-node/fetch","@whatwg-node/promise-helpers","isomorphic-ws","sync-fetch","tslib","ws"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

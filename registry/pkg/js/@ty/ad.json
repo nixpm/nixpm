@@ -1,0 +1,3 @@
+{
+  "@types/adm-zip": ["0.5.7","npm:@types/adm-zip@0.5.7","sha256-Jh6OawL4RrOmEMFWts60thUPy0z9JxkDy4ZVVTvHgO4=",1732809773,["@types/node"],{"desc":"TypeScript definitions for adm-zip","license":"MIT"}]
+}

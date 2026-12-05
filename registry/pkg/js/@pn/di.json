@@ -1,0 +1,3 @@
+{
+  "@pnpm/directory-fetcher": ["3.1.5","npm:@pnpm/directory-fetcher@3.1.5","sha256-B6mrXFpAp21DaiAwPRIlApWKn6svHaKAEYCdzOFHJ3M=",1665418288,["@pnpm/fetcher-base","@pnpm/read-project-manifest","@pnpm/resolver-base","npm-packlist","ramda"],{"desc":"A fetcher for local directory packages","license":"MIT"}]
+}

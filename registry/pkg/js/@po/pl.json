@@ -1,0 +1,8 @@
+{
+  "@portabletext/plugin-character-pair-decorator": ["7.0.25","npm:@portabletext/plugin-character-pair-decorator@7.0.25","sha256-xZrqFJqF2rVhL9nhysFPsVMY71a3Bkgk2OH+ibfpQMw=",1775629437,["@xstate/react","remeda","xstate"],{"desc":"Automatically match a pair of characters and decorate the text in between","license":"MIT"}],
+  "@portabletext/plugin-input-rule": ["4.0.25","npm:@portabletext/plugin-input-rule@4.0.25","sha256-vljVlnzL+kAbw2+D7JD98Ye6fHpWx7+iJrFWfGFiJqM=",1775629438,["@xstate/react","xstate"],{"desc":"Easily configure input rules in the Portable Text Editor","license":"MIT"}],
+  "@portabletext/plugin-markdown-shortcuts": ["7.0.25","npm:@portabletext/plugin-markdown-shortcuts@7.0.25","sha256-MIrAt7ImdVdl4+yqOSHqzQsLxPR+tWf2K2rmnhTZ5/g=",1775629438,["@portabletext/plugin-character-pair-decorator","@portabletext/plugin-input-rule"],{"desc":"Adds helpful Markdown shortcuts to the editor","license":"MIT"}],
+  "@portabletext/plugin-one-line": ["6.0.25","npm:@portabletext/plugin-one-line@6.0.25","sha256-fY4ZL2vNg0V71FbFsZWeiDaEJEfAcgAfX8j6CDymsUk=",1775629438,[],{"desc":"🤏 Restricts the Portable Text Editor to a single line","license":"MIT"}],
+  "@portabletext/plugin-paste-link": ["3.0.25","npm:@portabletext/plugin-paste-link@3.0.25","sha256-B6tn2o5EPA4fB2KsuX2+wbuICRqIZBv/IpGcUthy+mA=",1775629438,[],{"desc":"Allows pasting links in the Portable Text Editor","license":"MIT"}],
+  "@portabletext/plugin-typography": ["7.0.25","npm:@portabletext/plugin-typography@7.0.25","sha256-t+Y0jGJzoVUSKumFLd7YXJqK9FjW8ssijmPOFtMUr1Q=",1775629437,["@portabletext/plugin-input-rule"],{"desc":"Automatically transform text to typographic variants","license":"MIT"}]
+}

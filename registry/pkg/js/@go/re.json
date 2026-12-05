@@ -1,0 +1,5 @@
+{
+  "@google-cloud/recaptcha-enterprise": ["5.2.0","npm:@google-cloud/recaptcha-enterprise@5.2.0","sha256-DZGqz9aJQYGiyb8FdYO8cluj6vPpchUXeqvfodFxsnM=",1705417943,["google-gax"],{"desc":"reCAPTCHA Enterprise API client for Node.js","license":"Apache-2.0"}],
+  "@google-cloud/recaptcha-enterprise-react-native": ["18.8.2","npm:@google-cloud/recaptcha-enterprise-react-native@18.8.2","sha256-+HtudaFn0sEHNBddKFUdM8ZOLSHzKGIQrHHfUt1jfvc=",1764084323,[],{"desc":"React Native plugin for reCAPTCHA Enterprise Mobile SDK","license":"Apache"}],
+  "@google-cloud/resource-manager": ["5.0.1","npm:@google-cloud/resource-manager@5.0.1","sha256-sC4hIdmY6TSBY2G0Kqqb75mN1+jvOKHIZN4v4o6UJZ0=",1694034980,["google-gax"],{"desc":"Cloud Resource Manager Client Library for Node.js","license":"Apache-2.0"}]
+}

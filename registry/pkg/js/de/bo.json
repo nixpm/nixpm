@@ -2,6 +2,7 @@
   "debounce": ["4.0.0","npm:debounce@4.0.0","sha256-Tc+uK24RdCUsuzM9fP2KhgtpC3fqbpdrCQJT65TmZJ0=",1794684523,[],{"desc":"Delay function calls until a set time elapses after the last invocation","license":"MIT"}],
   "debounce-fn": ["7.0.0","npm:debounce-fn@7.0.0","sha256-HBXbbAxgUvFo2f8H2LyLYEF2lzTnNwT7Yfxa7iWEpmQ=",1792069776,["mimic-function"],{"desc":"Debounce a function","license":"MIT"}],
   "debounce-fn@6": ["6.0.0","npm:debounce-fn@6.0.0","sha256-RgwlbxIOfi9s2zdsH7x5ixq08Wg6PDrSaejXWp4xjFU=",1699216781,["mimic-function"],{"desc":"Debounce a function","license":"MIT","pkg":"debounce-fn"}],
+  "debounce-promise": ["3.1.2","npm:debounce-promise@3.1.2","sha256-1X6YKUPDZEdbPrXocGY/e5siGv1w/FSWJQ1yhnLMaQk=",1557078499,[],{"desc":"Create a debounced version of a promise returning function","license":"MIT"}],
   "debounce@1": ["1.2.1","npm:debounce@1.2.1","sha256-V1/tsGuzs0Dtk5EGl8vNWYVtCTzpC6xSYBe60J8SIC4=",1615314745,[],{"desc":"Creates and returns a new debounced version of the passed function that will postpone its execution until after wait milliseconds have elapsed since the last ti","license":"MIT","pkg":"debounce"}],
   "debounce@3": ["3.0.0","npm:debounce@3.0.0","sha256-JxuJCWssLffmKdpJKQK5Bem2sSw2QmL7RK5x8YFmZyA=",1762108658,[],{"desc":"Delay function calls until a set time elapses after the last invocation","license":"MIT","pkg":"debounce"}]
 }

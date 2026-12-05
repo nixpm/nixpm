@@ -1,4 +1,5 @@
 {
+  "extract-files": ["11.0.0","npm:extract-files@11.0.0","sha256-tFppmIBzO4/iQbSqH83i4JHnvyzc9kUWyywVwc2zOSc=",1623397942,[],{"desc":"Clones a value, recursively extracting File, Blob and ReactNativeFile instances with their object paths, replacing them with null. FileList instances are treated as File instance arrays.","license":"MIT"}],
   "extract-from-css": ["0.4.4","npm:extract-from-css@0.4.4","sha256-cokaUImTxY7Kp6RO8Mp/0pdmhqdCspUMMRqBRShXKwY=",1425150276,[["css@2","css"]],{"desc":"Extract information from CSS code","license":"MIT"}],
   "extract-stack": ["2.0.0","npm:extract-stack@2.0.0","sha256-KZ3Q0DVC6/XbpGCGbd52fGpgcMiJx6K51mPtPnM98XA=",1555469677,[],{"desc":"Extract the actual stack of an error","license":"MIT"}],
   "extract-text-webpack-plugin": ["3.0.2","npm:extract-text-webpack-plugin@3.0.2","sha256-bfLcrDK3/0FoLlD1e4q8nE/Tbjdt8t6iwk8JlAA313c=",1508951440,[["async@2","async"],["loader-utils@1","loader-utils"],["schema-utils@0.3","schema-utils"],["webpack-sources@1","webpack-sources"]],{"desc":"Extract text from bundle into a file.","license":"MIT"}],

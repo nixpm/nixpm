@@ -1,0 +1,3 @@
+{
+  "@astrojs/sitemap": ["3.7.4","npm:@astrojs/sitemap@3.7.4","sha256-pDnIrhefkScjqGh+z6QDMVl9o+wdLo4+vPO+bhZ75EY=",1788205158,["sitemap","zod"],{"desc":"Generate a sitemap for your Astro site","license":"MIT"}]
+}

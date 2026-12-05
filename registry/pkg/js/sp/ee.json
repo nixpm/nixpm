@@ -1,0 +1,3 @@
+{
+  "speedline-core": ["1.4.3","npm:speedline-core@1.4.3","sha256-6LuOgQ/tSJGF21wzwYZWJjsgYpAKU/PTKekGRQC5IB8=",1595954255,["@types/node","image-ssim","jpeg-js"],{"desc":"Get the speed index from chrome dev tool timeline files","license":"MIT"}]
+}

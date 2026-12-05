@@ -1,0 +1,3 @@
+{
+  "@dagrejs/dagre": ["1.1.5","npm:@dagrejs/dagre@1.1.5","sha256-+HlW1wbrn72tf3T5z/y+T6F149QDH5wUOmiSH4n2zOQ=",1750149196,["@dagrejs/graphlib"],{"desc":"Graph layout for JavaScript","license":"MIT"}]
+}

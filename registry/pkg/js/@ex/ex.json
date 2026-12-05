@@ -1,0 +1,3 @@
+{
+  "@expo/expo-modules-macros-plugin": ["0.6.1","npm:@expo/expo-modules-macros-plugin@0.6.1","sha256-jkNR1PkB4MPTBcEbMG34oybLVZIrnCEY7mJAO9ipAaw=",1782372833,[],{"desc":"Swift macro plugin for Expo modules","license":"MIT"}]
+}

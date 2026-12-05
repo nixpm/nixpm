@@ -1,0 +1,3 @@
+{
+  "sitemap": ["9.0.1","npm:sitemap@9.0.1","sha256-7ne55pBKMY6sSeuz0/CdKUhcnUd8DM9UcQcv0NEsVGg=",1772256530,["@types/node","@types/sax","arg","sax"],{"bin":{"sitemap":"dist/esm/cli.js"},"desc":"Sitemap-generating lib/cli","license":"MIT"}]
+}

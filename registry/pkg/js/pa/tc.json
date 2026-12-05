@@ -1,0 +1,4 @@
+{
+  "patch-console": ["1.0.0","npm:patch-console@1.0.0","sha256-/hhe0CVsHkg3Ew71euQvAtV6trMWio+2inBnTMscXfw=",1592239448,[],{"desc":"Patch console methods to intercept output","license":"MIT"}],
+  "patch-package": ["6.5.1","npm:patch-package@6.5.1","sha256-Kra/yYtmDYMv7uusR/RJpIKuLCHAM8bKgS9EyFqCpa4=",1672768613,["@yarnpkg/lockfile","chalk","cross-spawn","find-yarn-workspace-root","fs-extra","is-ci","klaw-sync","minimist","open","rimraf","semver","slash","tmp","yaml"],{"bin":{"patch-package":"index.js"},"desc":"Fix broken node modules with no fuss","license":"MIT"}]
+}

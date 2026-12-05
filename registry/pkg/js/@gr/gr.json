@@ -1,3 +1,5 @@
 {
+  "@graphql-tools/graphql-file-loader": ["8.1.14","npm:@graphql-tools/graphql-file-loader@8.1.14","sha256-CWUU7BcUrMQq0b7RrypVRud5NW9RLeeT4A0JfrAlQjo=",1776944271,["@graphql-tools/import","@graphql-tools/utils","globby","tslib","unixify"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}],
+  "@graphql-tools/graphql-tag-pluck": ["8.3.31","npm:@graphql-tools/graphql-tag-pluck@8.3.31","sha256-bWymB81j04suoRwveLwOMbwYquOBsfM8fPRAq4Mjy/c=",1776944267,["@babel/core","@babel/parser","@babel/plugin-syntax-import-assertions","@babel/traverse","@babel/types","@graphql-tools/utils","tslib"],{"desc":"Pluck graphql-tag template literals","license":"MIT"}],
   "@grpc/grpc-js": ["1.14.7","npm:@grpc/grpc-js@1.14.7","sha256-KTcBaN0i756RrDjhkXveFbxjHQm8TVjbo3Pk/0xrZWo=",1793287191,["@grpc/proto-loader","@js-sdsl/ordered-map"],{"desc":"gRPC Library for Node - pure JS implementation","license":"Apache-2.0"}]
 }

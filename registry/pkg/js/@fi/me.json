@@ -1,0 +1,5 @@
+{
+  "@firebase/messaging": ["0.12.24","npm:@firebase/messaging@0.12.24","sha256-rctOGnJXu6WnZU5/ITEql9e49LVuJxy9OmTRmDQYUQ4=",1772207845,["@firebase/component","@firebase/installations","@firebase/messaging-interop-types","@firebase/util","idb","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/messaging-compat": ["0.2.24","npm:@firebase/messaging-compat@0.2.24","sha256-uBsDH8Ha+ebuYXZMYLvvd+JH3nSzZww6eZSFoqAGvWs=",1772207851,["@firebase/component","@firebase/messaging","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/messaging-interop-types": ["0.2.3","npm:@firebase/messaging-interop-types@0.2.3","sha256-jQ8i8gEAGCooBpLCqeTR36hQld/USfPnIm8NfKCHGtw=",1731597513,[],{"desc":"@firebase/messaging-interop-types Types","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "dmg-builder": ["26.16.1","npm:dmg-builder@26.16.1","sha256-7pIBG/FB4JCnrxShQF4S47C0LzvpwGonaQAZKl4gbdo=",1788805492,["app-builder-lib","builder-util","fs-extra","js-yaml"],{"license":"MIT"}]
+}

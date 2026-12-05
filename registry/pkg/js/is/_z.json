@@ -1,0 +1,3 @@
+{
+  "is-zst": ["1.0.0","npm:is-zst@1.0.0","sha256-Vn9wOT7OrzP/n8xKuwLXr6ZtgqhaldixP/FqZDXyn+w=",1565215508,[],{"desc":"Check if a buffer is zst compressed.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@envelop/instrumentation": ["1.0.0","npm:@envelop/instrumentation@1.0.0","sha256-wBDPysATOoyPTFEvGbftAVKD+8USwck/UKWua4fdxXk=",1741272169,["@whatwg-node/promise-helpers","tslib"],{"license":"MIT"}]
+}

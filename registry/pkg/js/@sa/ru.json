@@ -1,0 +1,3 @@
+{
+  "@sanity/runtime-cli": ["14.12.0","npm:@sanity/runtime-cli@14.12.0","sha256-pWjOlXMgEAQTrRvXQJrmHCV+CWl/c5Ax7jJ7HSXDMpc=",1776091362,["@architect/hydrate","@architect/inventory","@inquirer/prompts","@oclif/core","@oclif/plugin-help","@sanity/blueprints","@sanity/blueprints-parser","@sanity/client","adm-zip","array-treeify","cardinal","empathic","eventsource","groq-js","jiti","mime-types","ora","tar-stream","vite","vite-tsconfig-paths","ws","xdg-basedir"],{"bin":{"sanity-run":"bin/run.js"},"desc":"Sanity's Runtime CLI for Blueprints and Functions","license":"MIT"}]
+}

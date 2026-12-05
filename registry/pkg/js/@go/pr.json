@@ -1,4 +1,5 @@
 {
+  "@google-cloud/precise-date": ["5.0.0","npm:@google-cloud/precise-date@5.0.0","sha256-awOZ3ncyJfUc2rgK6T9ip3IePV2LknRkQkTY91gNJd0=",1741029351,[],{"desc":"A simple utility for precise-dateing functions and classes.","license":"Apache-2.0"}],
   "@google-cloud/projectify": ["6.2.1","npm:@google-cloud/projectify@6.2.1","sha256-oDXv4UZNkRqPU96Xacjy9OFikIaR34sSbqcknw2SPrM=",1792511178,[],{"desc":"A simple utility for replacing the projectid token in objects.","license":"Apache-2.0"}],
   "@google-cloud/promisify": ["6.2.1","npm:@google-cloud/promisify@6.2.1","sha256-/XWRb9ouaCSQJGkl3904QPywVQCAxKhQ9YSRPiWNBow=",1792511175,[],{"desc":"A simple utility for promisifying functions and classes.","license":"Apache-2.0"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@75lb/deep-merge": ["1.1.2","npm:@75lb/deep-merge@1.1.2","sha256-ZplL5ArmPTeJeCkhxKbxBbpQDTaKdjuE8tn3/bO6/94=",1722458472,["lodash","typical"],{"desc":"Deep-merge the values of one object structure into another","license":"MIT"}]
+}

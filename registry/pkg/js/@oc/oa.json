@@ -1,0 +1,5 @@
+{
+  "@octokit/oauth-app": ["6.0.0","npm:@octokit/oauth-app@6.0.0","sha256-e2ymBupGwrCR1QZRI6N3F6rpPp0ckvb2ubeF5bgWT0E=",1689023983,["@octokit/auth-oauth-app","@octokit/auth-oauth-user","@octokit/auth-unauthenticated","@octokit/core","@octokit/oauth-authorization-url","@octokit/oauth-methods","@types/aws-lambda","universal-user-agent"],{"desc":"GitHub OAuth toolset for Node.js","license":"MIT"}],
+  "@octokit/oauth-authorization-url": ["6.0.2","npm:@octokit/oauth-authorization-url@6.0.2","sha256-ooDU2R5rrgUZOdPjvEH16BVoaLq80juobpX2kBIl6Uw=",1686177101,[],{"desc":"Universal library to retrieve GitHubâs identity URL for the OAuth web flow","license":"MIT"}],
+  "@octokit/oauth-methods": ["4.0.1","npm:@octokit/oauth-methods@4.0.1","sha256-C7PrMtJYVri9h5NdAkGvJm/ybX3jEiLzc/I8WzZx3QA=",1699810411,["@octokit/oauth-authorization-url","@octokit/request","@octokit/request-error","@octokit/types","btoa-lite"],{"desc":"Set of stateless request methods to create, check, reset, refresh, and delete user access tokens for OAuth and GitHub Apps","license":"MIT"}]
+}

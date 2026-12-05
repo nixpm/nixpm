@@ -1,3 +1,4 @@
 {
-  "github.com/spacemonkeygo/spacelog": ["v0.0.0-20180420211403-2296661a0572","gomod:github.com/spacemonkeygo/spacelog@v0.0.0-20180420211403-2296661a0572","sha256-3D+KzWUb0zCLeC58B+UkCG/XrGR1LM3EgrJ4wN6vmM0=",1524258843,["github.com/spacemonkeygo/flagfile"]]
+  "github.com/spacemonkeygo/spacelog": ["v0.0.0-20180420211403-2296661a0572","gomod:github.com/spacemonkeygo/spacelog@v0.0.0-20180420211403-2296661a0572","sha256-3D+KzWUb0zCLeC58B+UkCG/XrGR1LM3EgrJ4wN6vmM0=",1524258843,["github.com/spacemonkeygo/flagfile"]],
+  "github.com/spiffe/spire-plugin-sdk": ["v1.4.4-0.20250606112051-68609d83ce7c","gomod:github.com/spiffe/spire-plugin-sdk@v1.4.4-0.20250606112051-68609d83ce7c","sha256-3nl4KWtAhKuy8EPG7Yw/n11ockSp7MZbwXUF+tuXm7Y=",1749208851,["github.com/go-jose/go-jose/v3","github.com/hashicorp/go-hclog","github.com/hashicorp/go-plugin","github.com/hashicorp/hcl","github.com/spiffe/go-spiffe/v2","github.com/stretchr/testify","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

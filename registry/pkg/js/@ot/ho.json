@@ -1,0 +1,3 @@
+{
+  "@otplib/hotp": ["13.5.0","npm:@otplib/hotp@13.5.0","sha256-sBz1gQEKpaxVH6g/gcM5B8M+yQNqaefi+cdqY5qqsLQ=",1787323687,["@otplib/core","@otplib/uri"],{"desc":"RFC 4226 HOTP implementation for otplib","license":"MIT"}]
+}

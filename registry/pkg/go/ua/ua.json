@@ -1,0 +1,3 @@
+{
+  "github.com/ua-parser/uap-go": ["v0.0.0-20250917011043-9c86a9b0f8f0","gomod:github.com/ua-parser/uap-go@v0.0.0-20250917011043-9c86a9b0f8f0","sha256-SVZU4DR63b1KPl9Gig3bE9U0pym5guaDLkgRxFueqR4=",1758071443,["github.com/hashicorp/golang-lru","gopkg.in/yaml.v3"]]
+}

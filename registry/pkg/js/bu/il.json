@@ -1,7 +1,10 @@
 {
   "buildcheck": ["0.0.7","npm:buildcheck@0.0.7","sha256-hSEqot7YHcDiul8x+mQ1/0g000WfOKAM9uka/tNT0aE=",1764111735,[],{"desc":"Build environment checking (a la autoconf) for node.js"}],
+  "builder-util": ["26.16.0","npm:builder-util@26.16.0","sha256-dY3Qw8SYQWsq64sRFcay0r2HWdTQuWxBLr9PuMxLRmA=",1788318058,["@types/debug","builder-util-runtime","chalk","cross-spawn","debug","fs-extra","http-proxy-agent","https-proxy-agent","js-yaml","sanitize-filename","source-map-support","stat-mode","temp-file","tiny-async-pool"],{"license":"MIT"}],
+  "builder-util-runtime": ["9.7.0","npm:builder-util-runtime@9.7.0","sha256-xw9vq0dRe/jPNZ/VqYv5JrD1x80aqLIRhT15+k4HEzs=",1780640281,["debug","sax"],{"license":"MIT"}],
   "builtin-modules": ["5.5.0","npm:builtin-modules@5.5.0","sha256-vcIQkEIeP9jJWczE1T6ikVISQ/HOSzMmpOte7g19t5I=",1793528966,[],{"desc":"A static list of the Node.js builtin modules from the latest Node.js version","license":"MIT"}],
   "builtin-modules@1": ["1.1.1","npm:builtin-modules@1.1.1","sha256-bhuQ5gk+uuXVzh7PmDoRSDA0/7IBSJvJuBihd1qwizc=",1451655873,[],{"desc":"List of the Node.js builtin modules","license":"MIT","pkg":"builtin-modules"}],
   "builtin-modules@3": ["3.3.0","npm:builtin-modules@3.3.0","sha256-+qfcZEJ1TO3KnLuSZt4pXtlj1yd2dAnkMfEGxPI24QI=",1652341713,[],{"desc":"List of the Node.js builtin modules","license":"MIT","pkg":"builtin-modules"}],
-  "builtin-status-codes": ["3.0.0","npm:builtin-status-codes@3.0.0","sha256-+nOuveq2Luq8266jxVlgQ8MLYlu6eZks5730D9sCONY=",1467230250,[],{"desc":"The map of HTTP status codes from the builtin http module","license":"MIT"}]
+  "builtin-status-codes": ["3.0.0","npm:builtin-status-codes@3.0.0","sha256-+nOuveq2Luq8266jxVlgQ8MLYlu6eZks5730D9sCONY=",1467230250,[],{"desc":"The map of HTTP status codes from the builtin http module","license":"MIT"}],
+  "builtins": ["5.1.0","npm:builtins@5.1.0","sha256-N3OLcRYUOpc7xi6t9OPvPs9mzG4fLJedDPmY7vIioj0=",1712524278,["semver"],{"desc":"List of node.js builtin modules","license":"MIT"}]
 }

@@ -5,6 +5,7 @@
   "cli-boxes@1": ["1.0.0","npm:cli-boxes@1.0.0","sha256-NenrTtE/KVPAcAUAA0HknKEdtPZX2zdAs1AAA9T6eOU=",1456820451,[],{"desc":"Boxes for use in the terminal","license":"MIT","pkg":"cli-boxes"}],
   "cli-boxes@2": ["2.2.1","npm:cli-boxes@2.2.1","sha256-EO6LtX+2e28iO36dfFhQGym0yfSlGZbzMrqxxMoywtY=",1598866354,[],{"desc":"Boxes for use in the terminal","license":"MIT","pkg":"cli-boxes"}],
   "cli-boxes@3": ["3.0.0","npm:cli-boxes@3.0.0","sha256-Nx277m9NsuWXYHFXPPhX+Ssx8UwAeBZjLtns500BIWI=",1610826678,[],{"desc":"Boxes for use in the terminal","license":"MIT","pkg":"cli-boxes"}],
+  "cli-columns": ["4.0.0","npm:cli-columns@4.0.0","sha256-AEsc6ENjELkQKyAPaWpBFVpAdVQMwgx+bjpUh9hyZ2g=",1632423073,["string-width","strip-ansi"],{"desc":"Columnated lists for the CLI.","license":"MIT"}],
   "cli-cursor": ["5.0.0","npm:cli-cursor@5.0.0","sha256-J+9UJWTerO8R1WQy86bQSXj6PBrgEJElGzOlb22uRsU=",1722002546,["restore-cursor"],{"desc":"Toggle the CLI cursor","license":"MIT"}],
   "cli-cursor@1": ["1.0.2","npm:cli-cursor@1.0.2","sha256-ryfD6/8mLbaELGUyQuGVOK/4YeVdf/2TqCZlhge2wkM=",1442584046,[["restore-cursor@1","restore-cursor"]],{"desc":"Toggle the CLI cursor","license":"MIT","pkg":"cli-cursor"}],
   "cli-cursor@2": ["2.1.0","npm:cli-cursor@2.1.0","sha256-dlbrRSEhihElhSiZevaVkX5Di6Tvzj4W8wDDGXq7HXM=",1483990810,[["restore-cursor@2","restore-cursor"]],{"desc":"Toggle the CLI cursor","license":"MIT","pkg":"cli-cursor"}],

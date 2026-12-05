@@ -1,0 +1,4 @@
+{
+  "@types/postcss-modules-local-by-default": ["4.0.2","npm:@types/postcss-modules-local-by-default@4.0.2","sha256-G64DdM2Vz/7nbUzM6TIF4LDULWz/qIKzaCdPcV2oKd0=",1699362879,["postcss"],{"desc":"TypeScript definitions for postcss-modules-local-by-default","license":"MIT"}],
+  "@types/postcss-modules-scope": ["3.0.4","npm:@types/postcss-modules-scope@3.0.4","sha256-Dh2XCE3lAdDt59UPSdToTr7rFOaGn77i+UUur1YM38E=",1699362899,["postcss"],{"desc":"TypeScript definitions for postcss-modules-scope","license":"MIT"}]
+}

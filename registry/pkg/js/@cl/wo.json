@@ -1,4 +1,6 @@
 {
+  "@cloudflare/workerd-linux-64": ["1.20260811.1","npm:@cloudflare/workerd-linux-64@1.20260811.1","sha256-J0csaL9WtlZhjpfIUkiD0v6rZFLKlx8NBWM7VrZG9aI=",1786409932,[],{"desc":"👷 workerd for Linux 64-bit, Cloudflare's JavaScript/Wasm Runtime","license":"Apache-2.0"}],
+  "@cloudflare/workerd-windows-64": ["1.20260811.1","npm:@cloudflare/workerd-windows-64@1.20260811.1","sha256-0P20aBGMqK34wvS21IjiUhqkMgVdzWkeagGScap/5dU=",1786409797,[],{"desc":"👷 workerd for Windows 64-bit, Cloudflare's JavaScript/Wasm Runtime","license":"Apache-2.0"}],
   "@cloudflare/workers-types": ["5.20261127.1","npm:@cloudflare/workers-types@5.20261127.1","sha256-sq6BCHvRYg0py0AGIZakVk5DmLgJp1TakkFM0H1oBOQ=",1795741729,[],{"desc":"TypeScript typings for Cloudflare Workers","license":"MIT OR Apache-2.0"}],
   "@cloudflare/workers-utils": ["0.58.0","npm:@cloudflare/workers-utils@0.58.0","sha256-yHhIJYEfKvuEQGe5yT4XnTT8C2VXD8vHiNUZ9Fe5ez0=",1795789012,["@cspotcode/source-map-support",["chalk@5","chalk"],["dotenv@16","dotenv"],["undici@7","undici"]],{"desc":"Internal utility package for workers-sdk. Not intended for external use — APIs may change without notice.","license":"MIT OR Apache-2.0"}]
 }

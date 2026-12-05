@@ -1,0 +1,4 @@
+{
+  "@bufbuild/cel": ["0.4.0","npm:@bufbuild/cel@0.4.0","sha256-Jo3F9zc84KMLMI2LUIgsIOHsA8ZfZ88BZE5qMMpEEr4=",1768930343,["@bufbuild/cel-spec"],{"desc":"A CEL evaluator for ECMAScript","license":"Apache-2.0"}],
+  "@bufbuild/cel-spec": ["0.4.0","npm:@bufbuild/cel-spec@0.4.0","sha256-UCC8e2w1SEk/k92HAKpgMeaTph6zisd3ZnWLTY8kzOY=",1768930355,[],{"desc":"CEL definitions and test data","license":"Apache-2.0"}]
+}

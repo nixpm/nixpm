@@ -4,5 +4,6 @@
   "@types/chai@4": ["4.3.20","npm:@types/chai@4.3.20","sha256-s/rXFombeEeQi2t1J5mqdsNCibuEaPqZWL1w6mfWLuI=",1727204950,[],{"desc":"TypeScript definitions for chai","license":"MIT","pkg":"@types/chai"}],
   "@types/chalk": ["2.2.4","npm:@types/chalk@2.2.4","sha256-4YGNJ+dL44Ftraeb831W76s2IpVhyATPRaUZeUNbXNg=",1729651251,["chalk"],{"desc":"Stub TypeScript definitions entry for chalk, which provides its own types definitions","license":"MIT"}],
   "@types/chalk-animation": ["1.6.3","npm:@types/chalk-animation@1.6.3","sha256-onEhIKH+8c8/Db6LkuwaWw6byynI9Fa0sp3CdF5Htcw=",1699316954,[],{"desc":"TypeScript definitions for chalk-animation","license":"MIT"}],
-  "@types/cheerio": ["0.22.35","npm:@types/cheerio@0.22.35","sha256-zPDlMmYwoMV8kgUWk74vTEqKyG5hpM5T1zuSf2TbFX0=",1700524217,["@types/node"],{"desc":"TypeScript definitions for cheerio","license":"MIT"}]
+  "@types/cheerio": ["0.22.35","npm:@types/cheerio@0.22.35","sha256-zPDlMmYwoMV8kgUWk74vTEqKyG5hpM5T1zuSf2TbFX0=",1700524217,["@types/node"],{"desc":"TypeScript definitions for cheerio","license":"MIT"}],
+  "@types/chroma-js": ["3.1.1","npm:@types/chroma-js@3.1.1","sha256-UzhaLmVemkzTFC/G5hYwAtrgVdYPZgsRIGFyCm3M4Z0=",1738166547,[],{"desc":"TypeScript definitions for chroma-js","license":"MIT"}]
 }

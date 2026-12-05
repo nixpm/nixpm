@@ -1,0 +1,3 @@
+{
+  "@lezer/xml": ["1.0.5","npm:@lezer/xml@1.0.5","sha256-WfCqj2CbVAkDlSj18HfdOU1+F4ZBeznFRfKOcftns7E=",1709539752,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"lezer-based XML grammar","license":"MIT"}]
+}

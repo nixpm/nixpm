@@ -1,0 +1,3 @@
+{
+  "@nx/workspace": ["23.2.0","npm:@nx/workspace@23.2.0","sha256-c48iQ9cJUMjTEsA0Q4Q43G5VVgf0ubFObbHxR2gsliI=",1788363898,["@nx/devkit","@zkochan/js-yaml","chalk","nx","picomatch","semver","tslib","yargs-parser"],{"desc":"The Workspace plugin contains executors and generators that are useful for any Nx workspace. It should be present in every Nx workspace and other plugins build on it.","license":"MIT"}]
+}

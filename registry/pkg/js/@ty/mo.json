@@ -1,5 +1,6 @@
 {
   "@types/mocha": ["10.0.10","npm:@types/mocha@10.0.10","sha256-aPAyUD9oQnbcE5FJ929owDFOZNSKQHWqnOoCzPkPp2I=",1732127905,[],{"desc":"TypeScript definitions for mocha","license":"MIT"}],
   "@types/mongodb": ["4.0.7","npm:@types/mongodb@4.0.7","sha256-H2Ss49WAkrSB+QBB1cfgHUdZGblJwj78ehKZGTSrGFE=",1627344109,["mongodb"],{"desc":"Stub TypeScript definitions entry for mongodb, which provides its own types definitions","license":"MIT"}],
-  "@types/mongoose": ["5.11.97","npm:@types/mongoose@5.11.97","sha256-GFqkVMqHD3IyX3UG13ieQs+AZ9kNkY1ScpgoT/2dvsU=",1622757702,["mongoose"],{"desc":"Stub TypeScript definitions entry for mongoose, which provides its own types definitions","license":"MIT"}]
+  "@types/mongoose": ["5.11.97","npm:@types/mongoose@5.11.97","sha256-GFqkVMqHD3IyX3UG13ieQs+AZ9kNkY1ScpgoT/2dvsU=",1622757702,["mongoose"],{"desc":"Stub TypeScript definitions entry for mongoose, which provides its own types definitions","license":"MIT"}],
+  "@types/morgan": ["1.9.4","npm:@types/morgan@1.9.4","sha256-nrrQvb9vOBZIzO+DiOJpHSPjPmgz8seXcUyjxDlJTd0=",1672442353,["@types/node"],{"desc":"TypeScript definitions for morgan","license":"MIT"}]
 }

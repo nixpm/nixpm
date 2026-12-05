@@ -1,3 +1,4 @@
 {
+  "@base-ui-components/utils": ["0.2.0","npm:@base-ui-components/utils@0.2.0","sha256-PGmLXnRELRsOAW3d9o5am7av7IR+59/8fIFqd7ANt6o=",1763393144,["@babel/runtime","@floating-ui/utils","reselect","use-sync-external-store"],{"desc":"A collection of React utility functions for Base UI.","license":"MIT"}],
   "@base-ui/utils": ["0.5.0","npm:@base-ui/utils@0.5.0","sha256-PtjsNMbUFEJR0M96C3PMQdzOqsn/wnz87Y6fbk9cbII=",1791535842,["@babel/runtime","@floating-ui/utils","reselect","use-sync-external-store"],{"desc":"A collection of React utility functions for Base UI.","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "wouter": ["3.8.1","npm:wouter@3.8.1","sha256-TDkEHd9nw5kjDLFCKOfJ+eJ9K0QKmWu+AyPcHbWwRT4=",1764670191,["mitt","regexparam","use-sync-external-store"],{"desc":"Minimalist-friendly ~1.5KB router for React","license":"Unlicense"}]
+}

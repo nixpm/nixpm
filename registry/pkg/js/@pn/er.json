@@ -1,0 +1,3 @@
+{
+  "@pnpm/error": ["5.0.3","npm:@pnpm/error@5.0.3","sha256-V+LAic0N7oLbLWLa2q31KsbU6M12BxrWqXuygfLn4pc=",1708781243,["@pnpm/constants"],{"desc":"An error class for pnpm errors","license":"MIT"}]
+}

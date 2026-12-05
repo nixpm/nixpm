@@ -1,0 +1,3 @@
+{
+  "google.golang.org/genproto": ["v0.0.0-20260319201613-d00831a3d3e7","gomod:google.golang.org/genproto@v0.0.0-20260319201613-d00831a3d3e7","sha256-P+OOSoZvxscSIQUUnYI44Xq7aft1eTMMLNdbxOgVhe8=",1773951373,["cloud.google.com/go/bigquery","cloud.google.com/go/iam","cloud.google.com/go/logging","cloud.google.com/go/longrunning","cloud.google.com/go/monitoring","cloud.google.com/go/run","cloud.google.com/go/secretmanager","cloud.google.com/go/spanner","github.com/golang/protobuf","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

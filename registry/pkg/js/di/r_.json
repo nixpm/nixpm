@@ -1,3 +1,4 @@
 {
+  "dir-compare": ["4.2.0","npm:dir-compare@4.2.0","sha256-SrIuoocRicUR0SebTGUt3+2VMtZdhOQzb07Ap0jlbjE=",1692567549,["minimatch","p-limit"],{"desc":"Node JS directory compare","license":"MIT"}],
   "dir-glob": ["3.0.1","npm:dir-glob@3.0.1","sha256-VBtlDAN9t0rKKmCQqhsZEe7+FBMkKgQ+qSMH+0UgQuk=",1561825326,[["path-type@4","path-type"]],{"desc":"Convert directories to glob compatible strings","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@apollo/cache-control-types": ["1.0.3","npm:@apollo/cache-control-types@1.0.3","sha256-xW/AvXldarRGHF94T8TgLOwsuxQtIUrY+elNrcl6jOE=",1687797457,[],{"desc":"TypeScript types for Apollo Server info.cacheControl","license":"MIT"}]
+}

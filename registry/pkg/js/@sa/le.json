@@ -1,0 +1,3 @@
+{
+  "@sanity/lezer-groq": ["1.0.3","npm:@sanity/lezer-groq@1.0.3","sha256-ua+YGjiKmDe3mjwGRIKP8ymks9ZHlYAIjhuQXJNaVqo=",1775595420,["@codemirror/language","@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"Lezer grammar for GROQ query language (CodeMirror 6)","license":"MIT"}]
+}

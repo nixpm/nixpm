@@ -1,0 +1,3 @@
+{
+  "lib0": ["0.2.117","npm:lib0@0.2.117","sha256-jmYB37yXORMWKJbhB1716ux4AyfbBjG/4gGMoVuBdIw=",1767132192,["isomorphic.js"],{"bin":{"0ecdsa-generate-keypair":"bin/0ecdsa-generate-keypair.js","0gentesthtml":"bin/gentesthtml.js","0serve":"bin/0serve.js"},"license":"MIT"}]
+}

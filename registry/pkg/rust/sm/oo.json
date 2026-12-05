@@ -1,0 +1,3 @@
+{
+  "smoothutf8": ["0.2.3","crate:smoothutf8@0.2.3","sha256-N1Q+4lqCM65gN9x0UsDpVRgFLHpUZrTC4JeluzIHLsI=",1782771489,[],{"build":false,"desc":"Portable, formally verified UTF-8 validation with an optional slack-buffer fast path for zero-copy parsers","license":"Apache-2.0"}]
+}

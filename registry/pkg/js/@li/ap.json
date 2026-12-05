@@ -1,0 +1,3 @@
+{
+  "@limrun/api": ["0.19.3","npm:@limrun/api@0.19.3","sha256-RHjERUGA9eIM/uH0f5pRH29aqrkS4Dxtqp0JVX8Y2YQ=",1769159778,["ws"],{"desc":"The official TypeScript library for the Limrun API","license":"Apache-2.0"}]
+}

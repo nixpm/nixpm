@@ -1,0 +1,4 @@
+{
+  "@effect/platform-node": ["4.0.0","npm:@effect/platform-node@4.0.0","sha256-ia5IT74Al6UFdLOY1U4Lj6P868xAM/1BpqCo0sKI6WI=",1790819315,["@effect/platform-node-shared","undici"],{"desc":"Platform specific implementations for the Node.js runtime","license":"MIT"}],
+  "@effect/platform-node-shared": ["4.0.0","npm:@effect/platform-node-shared@4.0.0","sha256-zHxfKOc5vNio5zc+y24HstmVxeHOKC7+CzSz8Jq9dY4=",1790819253,["@types/ws","ws"],{"desc":"Unified interfaces for common platform-specific services","license":"MIT"}]
+}

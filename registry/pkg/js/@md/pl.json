@@ -1,0 +1,3 @@
+{
+  "@mdit/plugin-alert": ["0.23.2","npm:@mdit/plugin-alert@0.23.2","sha256-Iaddx+32ODojYqWnPe8GT2MD0gor9RO56IXQZ5vUuqU=",1774914357,["@types/markdown-it"],{"desc":"alert plugin for MarkdownIt","license":"MIT"}]
+}

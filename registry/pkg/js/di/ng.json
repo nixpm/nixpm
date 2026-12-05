@@ -1,0 +1,3 @@
+{
+  "dingbat-to-unicode": ["1.0.1","npm:dingbat-to-unicode@1.0.1","sha256-b3xJOFvOeyB1Kxthsv/hoLe8ahCsT2twG+SiNg69kvc=",1610920385,[],{"desc":"Mapping from Dingbat fonts, such as Symbol, Webdings and Wingdings, to Unicode code points","license":"BSD-2-Clause"}]
+}

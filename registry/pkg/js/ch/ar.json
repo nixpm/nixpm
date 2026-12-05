@@ -13,5 +13,6 @@
   "chardet@0.4": ["0.4.2","npm:chardet@0.4.2","sha256-i9Taf1Euzvy5LOCLhhOFPGdG/NDg5H6GFoToXkMnTJ8=",1511730123,[],{"desc":"Character detector","license":"MIT","pkg":"chardet"}],
   "chardet@0.7": ["0.7.0","npm:chardet@0.7.0","sha256-TYQb2jo9Loir3T6zzXr34wuzAimgbXiLb6gnzqpQhPA=",1534546710,[],{"desc":"Character detector","license":"MIT","pkg":"chardet"}],
   "charenc": ["0.0.2","npm:charenc@0.0.2","sha256-TG1iG2jGmBmqhCCGsKFzzhJSBAhCwcOvD4EI12Qx4gs=",1482450160,[],{"desc":"character encoding utilities","license":"BSD-3-Clause"}],
-  "chart.js": ["4.6.2","npm:chart.js@4.6.2","sha256-s01G8g09vKD3lG7MYILiYD4rx2ekf1yQ/mFTQ22I5yQ=",1795461778,["@kurkle/color"],{"desc":"Simple HTML5 charts using the canvas element.","license":"MIT"}]
+  "chart.js": ["4.6.2","npm:chart.js@4.6.2","sha256-s01G8g09vKD3lG7MYILiYD4rx2ekf1yQ/mFTQ22I5yQ=",1795461778,["@kurkle/color"],{"desc":"Simple HTML5 charts using the canvas element.","license":"MIT"}],
+  "chartjs-adapter-date-fns": ["3.0.0","npm:chartjs-adapter-date-fns@3.0.0","sha256-pFTOck8q2aPeB09KFTCkX5BmX++gzoJH6r2m+4c7bF4=",1670717419,[],{"desc":"Chart.js adapter to use date-fns for time functionalities","license":"MIT"}]
 }

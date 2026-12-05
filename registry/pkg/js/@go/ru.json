@@ -1,0 +1,3 @@
+{
+  "@google-cloud/run": ["1.0.2","npm:@google-cloud/run@1.0.2","sha256-QscRBknhmHSJrf+X0mUzLMtdwa30kIsx4l/H+pXdIAw=",1697651212,["google-gax"],{"desc":"Cloud Run Admin API","license":"Apache-2.0"}]
+}

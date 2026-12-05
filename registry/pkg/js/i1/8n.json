@@ -1,3 +1,4 @@
 {
+  "i18n-iso-countries": ["7.14.0","npm:i18n-iso-countries@7.14.0","sha256-ksloAqlr9AKnD8UPGO0mrAGAdVtJ6GQmEYitMtO3cME=",1739818080,["diacritics"],{"desc":"i18n for ISO 3166-1 country codes","license":"MIT"}],
   "i18next": ["27.2.10","npm:i18next@27.2.10","sha256-GliIJ2l2UllsIG6S5qz51PCtKZ8beNEtBkbGm6dx/CQ=",1795781524,[],{"desc":"i18next internationalization framework","license":"MIT"}]
 }

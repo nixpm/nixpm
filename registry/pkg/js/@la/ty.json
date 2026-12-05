@@ -1,0 +1,3 @@
+{
+  "@lazy-node/types-path": ["1.0.3","npm:@lazy-node/types-path@1.0.3","sha256-PbRJok5k/SXGtLy8de+WGCCcs6VostaUP6iH3WRMEHQ=",1772417698,["@types/node","ts-type","tslib"],{"desc":"路徑處理類型定義模組 - 提供完整的路徑處理相關類型定義，支援多種平台和路徑處理庫","license":"ISC"}]
+}

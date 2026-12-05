@@ -13,9 +13,100 @@
 { pkgs }:
 
 let
-  inherit (pkgs) lib rustc stdenv jq;
+  inherit (pkgs) lib stdenv jq;
+  rustc = pkgs.rustc.unwrapped.out or pkgs.rustc;
 
   hp = pkgs.stdenv.hostPlatform;
+
+  # Purpose-built for Nix direct Rust -> ld.mold linker on Linux (~16 KiB C binary).
+  # Eliminates gcc-wrapper (bash), gcc, collect2, mold-wrapper, AND the ~200 MiB gcc
+  # compiler closure from Rust linking while keeping full -Wl, / @rspfile / -shared support!
+  moldLinker =
+    if hp.isLinux then
+      let
+        emulation =
+          if hp.isx86_64 then
+            "elf_x86_64"
+          else if hp.isAarch64 then
+            "aarch64linux"
+          else
+            "elf_x86_64";
+        dynLinker =
+          if hp.isx86_64 then
+            "${pkgs.glibc}/lib/ld-linux-x86-64.so.2"
+          else if hp.isAarch64 then
+            "${pkgs.glibc}/lib/ld-linux-aarch64.so.1"
+          else
+            "${pkgs.glibc}/lib/ld-linux-x86-64.so.2";
+        gccLibPkg = pkgs.stdenv.cc.cc.libgcc or pkgs.stdenv.cc.cc.lib;
+      in
+      pkgs.stdenvNoCC.mkDerivation {
+        pname = "nixpm-mold-cc";
+        version = pkgs.mold-unwrapped.version;
+        dontUnpack = true;
+        dontConfigure = true;
+        dontPatchELF = true;
+        nativeBuildInputs = [ stdenv.cc pkgs.patchelf pkgs.removeReferencesTo pkgs.binutils ];
+        buildPhase = ''
+          mkdir -p "$out/bin" "$out/crt"
+          GCC_CRT_DIR="$(dirname "$(${stdenv.cc}/bin/cc -print-file-name=crtbeginS.o)")"
+          for obj in crtbegin.o crtbeginS.o crtbeginT.o crtend.o crtendS.o libgcc.a libgcc_eh.a; do
+            if [ -f "$GCC_CRT_DIR/$obj" ]; then
+              cp "$GCC_CRT_DIR/$obj" "$out/crt/$obj"
+            fi
+          done
+          # Copy, strip, & Deep-Shrinkwrap ld.mold directly into $out/bin/ld.mold (eliminates
+          # 27 ELF ENOENTs per Rust link, shrinks ld.mold ~38%, & decouples from mold-unwrapped!)
+          cp "${pkgs.mold-unwrapped}/bin/ld.mold" "$out/bin/ld.mold"
+          chmod u+w,a+rx "$out/bin/ld.mold"
+          strip --strip-unneeded "$out/bin/ld.mold"
+          shrinkwrap_elf() {
+            local BIN="$1"
+            local RPATH="$(patchelf --print-rpath "$BIN" 2>/dev/null || true)"
+            local ALL_RESOLVED=1
+            while IFS= read -r need; do
+              [ -z "$need" ] && continue
+              case "$need" in /*|ld-linux*|ld-musl*) continue ;; esac
+              local FOUND=""
+              IFS=':' read -ra RDIRS <<< "$RPATH"
+              for d in "''${RDIRS[@]}"; do
+                if [ -n "$d" ] && [ -e "$d/$need" ]; then
+                  FOUND="$(readlink -f "$d/$need")"
+                  break
+                fi
+              done
+              if [ -n "$FOUND" ]; then
+                patchelf --replace-needed "$need" "$FOUND" "$BIN"
+              else
+                ALL_RESOLVED=0
+              fi
+            done < <(patchelf --print-needed "$BIN")
+            if [ "$ALL_RESOLVED" = "1" ]; then
+              patchelf --remove-rpath "$BIN"
+            fi
+          }
+          shrinkwrap_elf "$out/bin/ld.mold"
+          remove-references-to -t "${pkgs.mold-unwrapped}" "$out/bin/ld.mold"
+          chmod a-w "$out/bin/ld.mold"
+
+          ${stdenv.cc}/bin/cc -O2 -s -Wall \
+            -DMOLD_BIN="\"$out/bin/ld.mold\"" \
+            -DDYN_LINKER='"${dynLinker}"' \
+            -DGLIBC_LIB='"${pkgs.glibc}/lib"' \
+            -DGCC_LIB='"${gccLibPkg}/lib"' \
+            -DCRT_DIR="\"$out/crt\"" \
+            -DEMULATION='"${emulation}"' \
+            ${./mold-cc.c} -o "$out/bin/cc"
+          shrinkwrap_elf "$out/bin/cc"
+        '';
+        installPhase = ''
+          test -x "$out/bin/cc"
+        '';
+      }
+    else
+      stdenv.cc;
+
+  rustLinkerBin = "${moldLinker}/bin/cc";
   ccPath = "${stdenv.cc}/bin/cc";
   cxxPath = "${stdenv.cc}/bin/c++";
   arPath = "${stdenv.cc.bintools}/bin/ar";
@@ -59,7 +150,7 @@ let
 
   toolchainInfo = pkgToolchainMeta // {
     rustcPath = "${rustc}/bin/rustc";
-    linkerPath = ccPath;
+    linkerPath = rustLinkerBin;
   };
 
   sanitizeDrvName =
@@ -196,17 +287,20 @@ let
         BIN_ARGS=("''${RUSTC_ARGS[@]}")
         BIN_ARGS+=(--extern "${crateName}=$out/$ARTIFACT_REL")
         BIN_ARGS+=(-L "dependency=$out/lib")
-        BIN_ARGS+=(-C "linker=${ccPath}")
+        BIN_ARGS+=(-C "linker=${rustLinkerBin}")
+        BIN_ARGS+=(-C "strip=symbols")
         ${nativeRpathArgsScript}
         ${rustc}/bin/rustc \
           --crate-name "${builtins.replaceStrings [ "-" ] [ "_" ] b.name}" \
           --crate-type bin \
           --edition "${edition}" \
           -C "opt-level=${optLevel}" \
+          -C "codegen-units=1" \
           --cap-lints allow \
           "''${BIN_ARGS[@]}" \
           "${b.entry}" \
           -o "$out/bin/${b.name}"
+        shrinkwrap_elf "$out/bin/${b.name}"
       '') bins;
 
       binsManifestJson = builtins.toJSON (
@@ -222,10 +316,11 @@ let
       pname = "nixpm-rust-${safePname}";
       version = safeVersion;
       inherit src;
-      outputs = [ "out" "source" ];
+      outputs = [ "out" "rmeta" "source" ];
 
-      nativeBuildInputs = [ rustc jq ];
+      nativeBuildInputs = [ rustc jq ] ++ lib.optionals ((bins != [ ] || crateType == "proc-macro") && pkgs.stdenv.hostPlatform.isLinux) [ pkgs.patchelf ];
       dontConfigure = true;
+      dontPatchELF = bins != [ ] || crateType == "proc-macro";
 
       buildPhase = ''
         runHook preBuild
@@ -299,7 +394,7 @@ let
             ${rustc}/bin/rustc \
               --crate-name build_script_build \
               --edition "${edition}" \
-              -C "linker=${ccPath}" \
+              -C "linker=${rustLinkerBin}" \
               "''${BUILD_RS_ARGS[@]}" \
               "$BUILD_RS" -o "$TMPDIR/build_script_build"
             "$TMPDIR/build_script_build" > "$TMPDIR/build_script.out"
@@ -347,9 +442,12 @@ let
                 --crate-type proc-macro \
                 --edition "${edition}" \
                 -C "opt-level=${optLevel}" \
+                -C "codegen-units=1" \
+                -C "embed-bitcode=no" \
+                -C "strip=symbols" \
                 -C "metadata=$HASH" \
                 -C "extra-filename=-$HASH" \
-                -C "linker=${ccPath}" \
+                -C "linker=${rustLinkerBin}" \
                 --extern proc_macro \
                 "''${RUSTC_ARGS[@]}" \
                 --out-dir "$TMPDIR/out_lib" \
@@ -362,6 +460,8 @@ let
                 --crate-type rlib \
                 --edition "${edition}" \
                 -C "opt-level=${optLevel}" \
+                -C "codegen-units=1" \
+                -C "embed-bitcode=no" \
                 -C "metadata=$HASH" \
                 -C "extra-filename=-$HASH" \
                 --emit=metadata,link \
@@ -378,9 +478,19 @@ let
         runHook preInstall
 
         HASH="$NIXPM_CRATE_HASH"
-        mkdir -p "$out/lib" "$out/include" "$source"
+        mkdir -p "$out/lib" "$rmeta/lib" "$source"
 
-        cp -r "$TMPDIR/out_lib"/. "$out/lib/"
+        # Purpose-built for Nix multi-output split:
+        #   - $out/lib   holds ONLY .rlib (or proc-macro .so/.dylib) — removes 34% duplicate .rmeta bloat!
+        #   - $rmeta/lib holds standalone .rmeta for metadata-only typechecking without fetching LLVM codegen!
+        #   - $source    holds canonical crate sources (opt-in via `nixpm install --with-src`)
+        for f in "$TMPDIR/out_lib"/*; do
+          [ -e "$f" ] || continue
+          case "$f" in
+            *.rmeta) cp "$f" "$rmeta/lib/" ;;
+            *) cp "$f" "$out/lib/" ;;
+          esac
+        done
 
         # Canonical sources in separate `$source` output (opt-in via `nixpm install --with-src`)
         if [ -d src ]; then
@@ -398,15 +508,85 @@ let
           else
             ''
               ARTIFACT_REL="lib/lib${crateName}-$HASH.rlib"
-              META_REL="lib/lib${crateName}-$HASH.rmeta"
+              META_REL=""
             ''
         }
 
         test -f "$out/$ARTIFACT_REL"
 
+        shrinkwrap_elf() {
+          local BIN="$1"
+          command -v patchelf >/dev/null 2>&1 || return 0
+          local RPATH="$(patchelf --print-rpath "$BIN" 2>/dev/null || true)"
+          local ALL_RESOLVED=1
+          while IFS= read -r need; do
+            [ -z "$need" ] && continue
+            case "$need" in
+              /*|ld-linux*|ld-musl*) continue ;;
+            esac
+            local FOUND=""
+            IFS=':' read -ra RDIRS <<< "$RPATH"
+            for d in "''${RDIRS[@]}"; do
+              if [ -n "$d" ] && [ -e "$d/$need" ]; then
+                FOUND="$(readlink -f "$d/$need")"
+                break
+              fi
+            done
+            if [ -n "$FOUND" ]; then
+              patchelf --replace-needed "$need" "$FOUND" "$BIN"
+            else
+              ALL_RESOLVED=0
+            fi
+          done < <(patchelf --print-needed "$BIN")
+          if [ "$ALL_RESOLVED" = "1" ]; then
+            patchelf --remove-rpath "$BIN"
+          fi
+          # Zero-copy deep transitive DT_NEEDED promotion
+          declare -A SEEN_SONAME=()
+          declare -A VISITED_SO=()
+          local QUEUE=()
+          while IFS= read -r need; do
+            [ -z "$need" ] && continue
+            SEEN_SONAME["$(basename "$need")"]=1
+            case "$need" in /*) QUEUE+=("$need") ;; esac
+          done < <(patchelf --print-needed "$BIN")
+          local QI=0
+          while [ "$QI" -lt "''${#QUEUE[@]}" ]; do
+            local CUR="''${QUEUE[$QI]}"
+            QI=$((QI + 1))
+            [ -n "''${VISITED_SO[$CUR]:-}" ] && continue
+            [ -e "$CUR" ] || continue
+            VISITED_SO["$CUR"]=1
+            local SRPATH="$(patchelf --print-rpath "$CUR" 2>/dev/null || true)"
+            while IFS= read -r sneed; do
+              [ -z "$sneed" ] && continue
+              case "$sneed" in ld-linux*|ld-musl*) continue ;; esac
+              if [ "''${sneed#/}" != "$sneed" ]; then
+                QUEUE+=("$sneed")
+                continue
+              fi
+              [ -n "''${SEEN_SONAME[$sneed]:-}" ] && continue
+              IFS=':' read -ra SDIRS <<< "$SRPATH"
+              for sd in "''${SDIRS[@]}"; do
+                if [ -n "$sd" ] && [ -e "$sd/$sneed" ]; then
+                  local RESOLVED_SD="$(readlink -f "$sd/$sneed")"
+                  SEEN_SONAME["$sneed"]=1
+                  patchelf --add-needed "$RESOLVED_SD" "$BIN"
+                  QUEUE+=("$RESOLVED_SD")
+                  break
+                fi
+              done
+            done < <(patchelf --print-needed "$CUR" 2>/dev/null || true)
+          done
+        }
+
+        ${lib.optionalString (crateType == "proc-macro") ''
+          shrinkwrap_elf "$out/$ARTIFACT_REL"
+        ''}
+
         ${buildBinsScript}
 
-        jq -n \
+        jq -c -n \
           --arg schema "nixpm.pkg/v1" \
           --arg id "rust/${pname}@${version}" \
           --arg ecosystem "rust" \
@@ -497,5 +677,5 @@ let
     };
 in
 {
-  inherit buildPackage toolchainInfo;
+  inherit buildPackage toolchainInfo rustc moldLinker;
 }

@@ -1,0 +1,3 @@
+{
+  "author-regex": ["1.0.0","npm:author-regex@1.0.0","sha256-PNtoPsa9EKo1byZW4g3+TMeLbXNtZRpusODMkJRSqk4=",1488967790,[],{"desc":"Regular expression for parsing an `author` string into an object following npm conventions.","license":"MIT"}]
+}

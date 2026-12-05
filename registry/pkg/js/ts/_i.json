@@ -1,3 +1,4 @@
 {
-  "ts-interface-checker": ["0.1.13","npm:ts-interface-checker@0.1.13","sha256-li0gewA/g/ORdXhocUhEdOXTjv3m8hl/2PGaeEEcIv0=",1596576032,[],{"desc":"Runtime library to validate data against TypeScript interfaces","license":"Apache-2.0"}]
+  "ts-interface-checker": ["0.1.13","npm:ts-interface-checker@0.1.13","sha256-li0gewA/g/ORdXhocUhEdOXTjv3m8hl/2PGaeEEcIv0=",1596576032,[],{"desc":"Runtime library to validate data against TypeScript interfaces","license":"Apache-2.0"}],
+  "ts-invariant": ["0.10.3","npm:ts-invariant@0.10.3","sha256-VpSfTuHe6T/QynqSZiVblgy45yElZZuJzY6iRWXpt70=",1652461544,["tslib"],{"desc":"TypeScript implementation of invariant(condition, message)","license":"MIT"}]
 }

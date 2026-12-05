@@ -1,0 +1,3 @@
+{
+  "@sanity/bifur-client": ["1.0.0","npm:@sanity/bifur-client@1.0.0","sha256-GwUD13nQKc6vwLtcwozX6UUhvhNfw/NCMJA+qmsixU4=",1772762110,["nanoid","rxjs"],{"license":"MIT"}]
+}

@@ -1,3 +1,5 @@
 {
-  "@types/shelljs": ["0.10.0","npm:@types/shelljs@0.10.0","sha256-vDQwM7YyLKW6EjOtxs3k/Bg5u1K/A7TUFyHognLyH4w=",1765524989,["@types/node","fast-glob"],{"desc":"TypeScript definitions for shelljs","license":"MIT"}]
+  "@types/shell-quote": ["1.7.5","npm:@types/shell-quote@1.7.5","sha256-lZD9VMHZeKjnekLryVkC5jjMk7MiJEueLpjOlj/7blo=",1700528621,[],{"desc":"TypeScript definitions for shell-quote","license":"MIT"}],
+  "@types/shelljs": ["0.10.0","npm:@types/shelljs@0.10.0","sha256-vDQwM7YyLKW6EjOtxs3k/Bg5u1K/A7TUFyHognLyH4w=",1765524989,["@types/node","fast-glob"],{"desc":"TypeScript definitions for shelljs","license":"MIT"}],
+  "@types/shimmer": ["1.2.0","npm:@types/shimmer@1.2.0","sha256-ZroentbtxdCpaTOns+tCi9Cl4/PwK7XEjNC2R0xsCeA=",1720426167,[],{"desc":"TypeScript definitions for shimmer","license":"MIT"}]
 }

@@ -1,3 +1,4 @@
 {
+  "@graphql-codegen/schema-ast": ["5.0.2","npm:@graphql-codegen/schema-ast@5.0.2","sha256-q+MLpFHcgGe6stkrQ6IoDaULxxx1W4xHrMZI6L2/jIU=",1776074866,["@graphql-codegen/plugin-helpers","@graphql-tools/utils","tslib"],{"desc":"GraphQL Code Generator plugin for generating a .graphql file from a given schema","license":"MIT"}],
   "@graphql-tools/schema": ["11.0.10","npm:@graphql-tools/schema@11.0.10","sha256-j/o+yGjHP+qWwMN8f6bklD4cNtriqTnm7WURg0N1SFk=",1795615362,["@graphql-tools/merge","@graphql-tools/utils","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
 }

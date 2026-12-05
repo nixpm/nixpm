@@ -1,0 +1,3 @@
+{
+  "@tldraw/utils": ["5.2.4","npm:@tldraw/utils@5.2.4","sha256-ognveOBosIWTQfS6gtel87zlMR4feysHd/MzwwIU3Sk=",1783619132,["lodash.isequal","lodash.isequalwith","lodash.throttle","lodash.uniq"],{"desc":"tldraw infinite canvas SDK (private utilities).","license":"SEE LICENSE IN LICENSE.md"}]
+}

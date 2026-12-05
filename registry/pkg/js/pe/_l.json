@@ -1,0 +1,3 @@
+{
+  "pe-library": ["1.0.1","npm:pe-library@1.0.1","sha256-aMS6RzMalO/vR3gKnW36boXuJXqZsav4oZYkPswJKoc=",1713525165,[],{"desc":"Node.js library for Portable Executable format","license":"MIT"}]
+}

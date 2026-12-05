@@ -1,4 +1,6 @@
 {
+  "@statsig/client-core": ["3.33.0","npm:@statsig/client-core@3.33.0","sha256-vHezNlT9nyS3Whu0ohkQrKhbgFDlM9BaSwyvrG79uiE=",1776981763,[],{"license":"ISC"}],
+  "@stdlib/cli-ctor": ["0.0.3","npm:@stdlib/cli-ctor@0.0.3","sha256-2jhuRTf9yn/oXUVft602RjQxEaLR84rd7UmrIOK23Ws=",1645030132,["@stdlib/utils-define-nonenumerable-read-only-property","@stdlib/utils-noop","minimist"],{"desc":"Command-line interface.","license":"Apache-2.0"}],
   "@storybook/client-logger": ["7.6.24","npm:@storybook/client-logger@7.6.24","sha256-t1urKAec5iLwB8AOA9t50RmIZALNJ9CZWDVqKW3AdZk=",1772795425,["@storybook/global"],{"license":"MIT"}],
   "@storybook/client-logger@5": ["5.3.21","npm:@storybook/client-logger@5.3.21","sha256-wqxCwJM3KxKmVCkb48L/g1nhYye/KlXrMnxMhHwE+lI=",1598573391,["core-js"],{"license":"MIT","pkg":"@storybook/client-logger"}]
 }

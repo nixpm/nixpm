@@ -1,0 +1,3 @@
+{
+  "tldraw": ["5.2.4","npm:tldraw@5.2.4","sha256-tBBw3Tokk32v60IHDFfqa0SMxn4DbMyoiqsa+vke1o0=",1783619265,["@tiptap/core","@tiptap/extension-code","@tiptap/extension-highlight","@tiptap/extension-list","@tiptap/pm","@tiptap/react","@tiptap/starter-kit","@tldraw/driver","@tldraw/editor","@tldraw/store","classnames","idb","lz-string","radix-ui"],{"desc":"A tiny little drawing editor.","license":"SEE LICENSE IN LICENSE.md"}]
+}

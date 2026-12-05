@@ -1,3 +1,4 @@
 {
-  "@web/config-loader": ["1.0.1","npm:@web/config-loader@1.0.1","sha256-Wqw8wB3noAdROJOBuliJDBeLLvoxctkJVwYoCBqJw/8=",1794316037,[],{"desc":"Load a esm or cjs config from the file system","license":"MIT"}]
+  "@web/config-loader": ["1.0.1","npm:@web/config-loader@1.0.1","sha256-Wqw8wB3noAdROJOBuliJDBeLLvoxctkJVwYoCBqJw/8=",1794316037,[],{"desc":"Load a esm or cjs config from the file system","license":"MIT"}],
+  "@webpack-cli/configtest": ["2.1.1","npm:@webpack-cli/configtest@2.1.1","sha256-OuLP23b4kBETj1imFI3Mwr/kEcYk9ewIiCyZL3jfus0=",1685844835,[],{"desc":"Validate a webpack configuration.","license":"MIT"}]
 }

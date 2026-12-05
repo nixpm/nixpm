@@ -1,0 +1,3 @@
+{
+  "@effect/opentelemetry": ["4.0.0","npm:@effect/opentelemetry@4.0.0","sha256-yjfj9aR5Q/IobR6rDTfV0iVWA7hBukiWRJC2hnpoUcc=",1790819227,[],{"desc":"OpenTelemetry integration for Effect","license":"MIT"}]
+}

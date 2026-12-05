@@ -7,7 +7,9 @@
   "find-index": ["1.1.1","npm:find-index@1.1.1","sha256-bhl3c2e8uSyGvdY+rkWmzyaNIdKVNBut3qTtTt3mCtI=",1549992268,[],{"desc":"finds an item in an array matching a predicate function, and returns its index","license":"MIT"}],
   "find-my-way": ["9.10.2","npm:find-my-way@9.10.2","sha256-Vf8i7TgJ50jaaG3wTeLBL+dYkQW4NrCYrcVvo0CPq4E=",1795098435,["fast-deep-equal","fast-querystring","safe-regex2"],{"desc":"Crazy fast http radix based router","license":"MIT"}],
   "find-my-way@9": ["9.7.0","npm:find-my-way@9.7.0","sha256-I7xFADpy8+OIYRr5Kkx3nGMtQ1OpNDsS4aJv0cBv+mI=",1784652328,["fast-deep-equal","fast-querystring","safe-regex2"],{"desc":"Crazy fast http radix based router","license":"MIT","pkg":"find-my-way"}],
+  "find-packages": ["9.0.13","npm:find-packages@9.0.13","sha256-+OaJay4qw7Cyml1LGuLeaOUw4O96/nUuf1nFu2sQy4M=",1665418266,["@pnpm/read-project-manifest","@pnpm/types","fast-glob","p-filter"],{"desc":"Find all packages inside a directory","license":"MIT"}],
   "find-parent-dir": ["0.3.1","npm:find-parent-dir@0.3.1","sha256-N9zQQFyQE2yjrj0P9flE3tYKOuaP04qFd3NZzMx5j5c=",1621010853,[],{"desc":"Finds the first parent directory that contains a given file or directory.","license":"MIT"}],
+  "find-proc": ["0.2.0","npm:find-proc@0.2.0","sha256-riFtLgO1liOWQPt0LyfknBFU6qvBvdiSTenv830/a+c=",1788089419,[],{"license":"MIT"}],
   "find-rc": ["4.0.2","npm:find-rc@4.0.2","sha256-uOHRS/DvzU+UKG608Rqes7CXl7dkiWNqL/BAvyc+JRI=",1700682699,[],{"desc":"Find a .rc file given a name","license":"BSD-3-Clause"}],
   "find-replace": ["5.0.2","npm:find-replace@5.0.2","sha256-iB+dSl11ZiCH9Udk2PlyU6caca072oBLhgfjA2xTgX8=",1726532081,[],{"desc":"Replace or remove multiple items in an array.","license":"MIT"}],
   "find-replace@3": ["3.0.0","npm:find-replace@3.0.0","sha256-jnhKWPgAxTu6kTZB/Rfo0ETaofuzIDz1Ft9U67vu8SQ=",1553296859,[["array-back@3","array-back"]],{"desc":"Find and either replace or remove items in an array","license":"MIT","pkg":"find-replace"}],
@@ -23,5 +25,6 @@
   "find-versions": ["3.2.0","npm:find-versions@3.2.0","sha256-RMZvWcoSp3ONsDIPd5fD+wVBZn9BpMaR6ZMvKsjBbEo=",1574393127,[["semver-regex@2","semver-regex"]],{"desc":"Find semver versions in a string: `unicorn v1.2.3` → `1.2.3`","license":"MIT"}],
   "find-versions@6": ["6.0.0","npm:find-versions@6.0.0","sha256-T5qCfS17dzwgISDCfGOhsHWQGYcOzNkHXjPJNWjmePA=",1712131948,[["semver-regex@4","semver-regex"],"super-regex"],{"desc":"Find semver versions in a string: `unicorn v1.2.3` → `1.2.3`","license":"MIT","pkg":"find-versions"}],
   "find-yarn-workspace-root": ["2.0.0","npm:find-yarn-workspace-root@2.0.0","sha256-ABcHUKZnz2efn74IFqrYO+IdKslKcupAf5wOZE1e6vM=",1591918532,["micromatch"],{"desc":"Algorithm for finding the root of a yarn workspace, extracted from yarnpkg.com","license":"Apache-2.0"}],
+  "find-yarn-workspace-root2": ["1.2.53","npm:find-yarn-workspace-root2@1.2.53","sha256-NSftLvgYTqRJxVb76G6Z8BD26H9yiw9c2xMfLtx4bms=",1773038170,["micromatch","pkg-dir","tslib","upath2"],{"desc":"Algorithm for finding the root of a yarn workspace, extracted from yarnpkg.com","license":"Apache-2.0"}],
   "findup": ["0.1.5","npm:findup@0.1.5","sha256-p5Oh4VFbBU6VhENorW0ocDlgAt7k8IczWhsGACADPV4=",1396947724,[["colors@0.6","colors"],["commander@2","commander"]],{"bin":{"findup":"bin/findup.js"},"desc":"Walk up ancester's dir up to root"}]
 }

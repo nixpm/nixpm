@@ -1,0 +1,3 @@
+{
+  "@pnpm/pnpmfile": ["3.0.3","npm:@pnpm/pnpmfile@3.0.3","sha256-E/X1eBKr7RwQVlUmS9M/N8lCP1o9nqTB93aYWnBzrVI=",1665418438,["@pnpm/core","@pnpm/core-loggers","@pnpm/error","@pnpm/lockfile-types","@pnpm/store-controller-types","@pnpm/types","chalk","path-absolute"],{"desc":"Reading a .pnpmfile.cjs","license":"MIT"}]
+}

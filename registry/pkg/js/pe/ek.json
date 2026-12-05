@@ -1,3 +1,4 @@
 {
-  "peek-readable": ["5.4.2","npm:peek-readable@5.4.2","sha256-mGcUpa3VUoj7TJR5Bd3ITvi/1OK+8HNtDIQuQ0fmiE8=",1738175224,[],{"desc":"Read and peek from a readable stream","license":"MIT"}]
+  "peek-readable": ["5.4.2","npm:peek-readable@5.4.2","sha256-mGcUpa3VUoj7TJR5Bd3ITvi/1OK+8HNtDIQuQ0fmiE8=",1738175224,[],{"desc":"Read and peek from a readable stream","license":"MIT"}],
+  "peek-stream": ["1.1.3","npm:peek-stream@1.1.3","sha256-k3OjwwDn3AEzgo/cpk+zXRaQpRZbTVrEO5W+YfkSFtY=",1521673907,["buffer-from","duplexify","through2"],{"desc":"Transform stream that lets you peek the first line before deciding how to parse it","license":"MIT"}]
 }

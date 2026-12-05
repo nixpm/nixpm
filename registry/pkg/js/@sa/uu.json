@@ -1,0 +1,3 @@
+{
+  "@sanity/uuid": ["3.0.3","npm:@sanity/uuid@3.0.3","sha256-+MIYODO29XzEDCTwP9I9lR/z6Dz2lnC+8umDFRvLieg=",1781276939,["uuid"],{"desc":"Simple generation of sanity document IDs","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "swot-node": ["2.0.761","npm:swot-node@2.0.761","sha256-3LcUZswxCrLwBf9JSKlLtXM/WbsBBm5Oq0dsj7N1zzY=",1678662616,["academic-tld","tldjs"],{"desc":"🏫 Identify email addresses or domains names that belong to colleges or universities. Help automate the process of approving or rejecting academic discounts.","license":"Apache-2.0"}]
+}

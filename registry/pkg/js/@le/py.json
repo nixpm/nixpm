@@ -1,0 +1,3 @@
+{
+  "@lezer/python": ["1.1.14","npm:@lezer/python@1.1.14","sha256-r/wPfhgAM4OzN5bSt1q4jp3aH7Z6VcZK8HQIut+Pqeg=",1716626220,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"Lezer-based Python grammar","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "k6": ["0.0.0","npm:k6@0.0.0","sha256-rY5p3dB0IKyEBpnd/F/EVs+5U6UK59ee+DJ+g9YlnOY=",1497365397,[],{"desc":"Dummy package for autocompleting k6 scripts.","license":"AGPL-3.0"}]
+}

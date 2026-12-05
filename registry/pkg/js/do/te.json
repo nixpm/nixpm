@@ -1,7 +1,10 @@
 {
   "dotenv": ["18.0.10","npm:dotenv@18.0.10","sha256-rfwVkVb6ATi/MRoH9JR/w4X+b5znxGz5HPePuJ6dVyU=",1794185613,[],{"bin":{"dotenv":"dist/cli.cjs"},"desc":"Loads environment variables from .env file","license":"BSD-2-Clause"}],
+  "dotenv-cli": ["11.0.0","npm:dotenv-cli@11.0.0","sha256-aTZz38cGOp+Gl19MImV1gVGH2fG6ZKVGAIhy4AWMI+E=",1761684199,["cross-spawn","dotenv","dotenv-expand","minimist"],{"bin":{"dotenv":"cli.js"},"desc":"A global executable to run applications with the ENV variables loaded by dotenv","license":"MIT"}],
+  "dotenv-defaults": ["2.0.2","npm:dotenv-defaults@2.0.2","sha256-OJeyx5xCk8COBfdi/O9A12oLfbchNResEhCPt9IDBVI=",1622696787,["dotenv"],{"desc":"dotenv... but with defaults!","license":"MIT"}],
   "dotenv-expand": ["1000.0.0","npm:dotenv-expand@1000.0.0","sha256-eRzd6u0e7wr8u4IgXWD1E/L+1r/9j1dHBY6eFE/zU70=",1785350128,[],{"desc":"Expand environment variables using dotenv","license":"BSD-3-Clause"}],
   "dotenv-expand@5": ["5.1.0","npm:dotenv-expand@5.1.0","sha256-tWSUKqEetQK+jxm/F04ZSufwxRzN+ZtXa5v5gR+rNek=",1552923761,[],{"desc":"Expand environment variables using dotenv","license":"BSD-2-Clause","pkg":"dotenv-expand"}],
+  "dotenv-webpack": ["8.1.1","npm:dotenv-webpack@8.1.1","sha256-NX6Ee43+9LGE0yYGNHld7gl1GLRzZA4Ww5o94xfH4vc=",1750979279,["dotenv-defaults"],{"desc":"A simple webpack plugin to support dotenv.","license":"MIT"}],
   "dotenv@10": ["10.0.0","npm:dotenv@10.0.0","sha256-bMu7BHi+Cr9uw4SPCkCWBe8QjQPt2N+qFOjeVHIS6To=",1621626025,[],{"desc":"Loads environment variables from .env file","license":"BSD-2-Clause","pkg":"dotenv"}],
   "dotenv@16": ["16.3.1","npm:dotenv@16.3.1","sha256-0n80mfgoRRiSIuo+REQw8bZ70NaDxcyVH9J0HtgCLbE=",1687020473,[],{"desc":"Loads environment variables from .env file","license":"BSD-2-Clause","pkg":"dotenv"}],
   "dotenv@17": ["17.4.2","npm:dotenv@17.4.2","sha256-vQ+shsAZHi+KEi4iszA9kNvn+6qWLsn1DP0kAcHHgUQ=",1776012071,[],{"desc":"Loads environment variables from .env file","license":"BSD-2-Clause","pkg":"dotenv"}]

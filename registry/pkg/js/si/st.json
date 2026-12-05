@@ -1,4 +1,5 @@
 {
+  "sister": ["3.0.2","npm:sister@3.0.2","sha256-oj3/bEaOsBM5wb+dJHzNPmbpD+Q5RAYhdNTV7KvEjPU=",1557301524,[],{"desc":"Event manager.","license":"BSD-3-Clause"}],
   "sisteransi": ["2.0.0","npm:sisteransi@2.0.0","sha256-s8cKBR3If0YDmvcRni2E4/HtGyjn4eyYBndT2RjEMqg=",1782399627,[],{"desc":"ANSI escape codes for some terminal swag","license":"MIT"}],
   "sisteransi@1": ["1.0.5","npm:sisteransi@1.0.5","sha256-jrhjMBkYGoTeR1ym+MkEd90+qydMYnNKN0p9vmHUqp8=",1584536006,[],{"desc":"ANSI escape codes for some terminal swag","license":"MIT","pkg":"sisteransi"}]
 }

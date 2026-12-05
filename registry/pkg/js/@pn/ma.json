@@ -1,0 +1,4 @@
+{
+  "@pnpm/manifest-utils": ["3.1.6","npm:@pnpm/manifest-utils@3.1.6","sha256-9fcCcVe+Rj4MJELgBVgZT1eZGGMEIksnABb0QrM8CLc=",1665322766,["@pnpm/core-loggers","@pnpm/error","@pnpm/types"],{"desc":"Utils for dealing with package manifest","license":"MIT"}],
+  "@pnpm/matcher": ["3.2.0","npm:@pnpm/matcher@3.2.0","sha256-MXLCsM9bVBbXRr4akZV1gSiGnpC71AaJZtKoUkMjVDE=",1664758311,["escape-string-regexp"],{"desc":"A simple pattern matcher for pnpm","license":"MIT"}]
+}

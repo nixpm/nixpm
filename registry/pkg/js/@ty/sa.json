@@ -1,0 +1,4 @@
+{
+  "@types/sanitize-html": ["2.16.1","npm:@types/sanitize-html@2.16.1","sha256-yYQ30CQesg5z305cwhjB5HVBrgS7IUhIcavu2sHsWec=",1772806311,["htmlparser2"],{"desc":"TypeScript definitions for sanitize-html","license":"MIT"}],
+  "@types/sax": ["1.2.7","npm:@types/sax@1.2.7","sha256-1wSfqtm5rtVbo4ZHVo1313crvFc6kmiDBGazayWHaB8=",1699372817,["@types/node"],{"desc":"TypeScript definitions for sax","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@yarnpkg/pnp": ["2.3.2","npm:@yarnpkg/pnp@2.3.2","sha256-xBsl279yJlTwFMskr57r7MD0chEpCJnY2p/kACwtxng=",1606747551,["@types/node","@yarnpkg/fslib","tslib"],{"license":"BSD-2-Clause"}]
+}

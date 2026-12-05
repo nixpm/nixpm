@@ -1,0 +1,3 @@
+{
+  "@lezer/highlight": ["1.2.3","npm:@lezer/highlight@1.2.3","sha256-VNdGSla4dQjVH3Sp1aC2e0Cc2CT4XSnSAuhf6O72XrE=",1761471545,["@lezer/common"],{"desc":"Highlighting system for Lezer parse trees","license":"MIT"}]
+}

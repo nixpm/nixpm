@@ -1,0 +1,3 @@
+{
+  "@types/umzug": ["2.3.3","npm:@types/umzug@2.3.3","sha256-ujn8XWL759so4PlPvWnAa94b9mLqIQXY8dKOqu5NNNY=",1638408724,["@types/sequelize","mongodb"],{"desc":"TypeScript definitions for Umzug","license":"MIT"}]
+}

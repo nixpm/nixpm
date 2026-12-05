@@ -1,0 +1,3 @@
+{
+  "@yarnpkg/core": ["4.5.0","npm:@yarnpkg/core@4.5.0","sha256-oSyKJabvoPAWE8c9YpX8a/ft/ar4DcwiZmt9vB0h2WQ=",1762523676,["@arcanis/slice-ansi","@types/semver","@types/treeify","@yarnpkg/fslib","@yarnpkg/libzip","@yarnpkg/parsers","@yarnpkg/shell","camelcase","chalk","ci-info","clipanion","cross-spawn","diff","dotenv","es-toolkit","fast-glob","got","hpagent","micromatch","p-limit","semver","strip-ansi","tar","tinylogic","treeify","tslib"],{"license":"BSD-2-Clause"}]
+}

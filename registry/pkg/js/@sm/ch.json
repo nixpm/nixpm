@@ -1,0 +1,4 @@
+{
+  "@smithy/chunked-blob-reader": ["5.2.0","npm:@smithy/chunked-blob-reader@5.2.0","sha256-DNNtDlj4rbTPFgWW+9PtDmA9bh5FwTya2WFdrgpgOsQ=",1759248215,["tslib"],{"license":"Apache-2.0"}],
+  "@smithy/chunked-blob-reader-native": ["4.2.1","npm:@smithy/chunked-blob-reader-native@4.2.1","sha256-I7eqLwtSLKaEZLMii0grjbBW9fhA4yGx9u5YRXBYxw4=",1759951669,["@smithy/util-base64","tslib"],{"license":"Apache-2.0"}]
+}

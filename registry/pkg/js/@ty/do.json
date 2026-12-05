@@ -1,4 +1,7 @@
 {
+  "@types/docker-modem": ["3.0.6","npm:@types/docker-modem@3.0.6","sha256-LCEJfE4hFeMtYP5CDzcnqPtZ8j0ZenQ3KHpGXOuB8XE=",1699321888,["@types/node","@types/ssh2"],{"desc":"TypeScript definitions for docker-modem","license":"MIT"}],
+  "@types/dockerode": ["4.0.1","npm:@types/dockerode@4.0.1","sha256-U7OwWNGhUIDPoQCYhE3Ki2H3WZkTXP+hb7TgJrPl6RY=",1768967815,["@types/docker-modem","@types/node","@types/ssh2"],{"desc":"TypeScript definitions for dockerode","license":"MIT"}],
   "@types/doctrine": ["0.0.9","npm:@types/doctrine@0.0.9","sha256-ZBmeoHswPtLt2IsCVHXfgSC/s5UjCfZRkRfdXLOvrLA=",1699321914,[],{"desc":"TypeScript definitions for doctrine","license":"MIT"}],
+  "@types/dom-speech-recognition": ["0.0.4","npm:@types/dom-speech-recognition@0.0.4","sha256-CAODdEmSkhiGeHczd3fQwaTLDUiZKSKfbePZapy6SZQ=",1699322106,[],{"desc":"TypeScript definitions for dom-speech-recognition","license":"MIT"}],
   "@types/dotenv": ["8.2.3","npm:@types/dotenv@8.2.3","sha256-XDHCSoyJI1RVUSzVN6veLzu7H60HKqvrOc3nQ+wggDA=",1729648250,["dotenv"],{"desc":"Stub TypeScript definitions entry for dotenv, which provides its own types definitions","license":"MIT"}]
 }

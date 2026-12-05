@@ -1,0 +1,3 @@
+{
+  "lambda-runtimes": ["2.0.5","npm:lambda-runtimes@2.0.5","sha256-B0A4VMLB8ZStjxKVgyAwYExcDx8u/OMV1UrJMl0yk8w=",1737137767,[],{"desc":"Canonical list of AWS Lambda runtime identifiers and corresponding CPU architectures","license":"Apache-2.0"}]
+}

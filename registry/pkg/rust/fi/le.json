@@ -1,4 +1,5 @@
 {
+  "file-guard": ["0.2.0","crate:file-guard@0.2.0","sha256-KREA8qlT8ulkbXsF+DSWI4AsbtYW6ve+5EIa7A1wj48=",1709961285,["libc"],{"desc":"A cross-platform library for simple advisory file locking.","license":"MIT"}],
   "filedescriptor": ["0.8.3","crate:filedescriptor@0.8.3","sha256-hKJoqovt+8L7n2q/v+k4njubCTz1N3IdSOkGaI8IU3I=",1739247567,["libc",["thiserror@1","thiserror"]],{"build":false,"desc":"More ergonomic wrappers around RawFd and RawHandle","edition":"2018","license":"MIT"}],
   "filetime": ["0.2.30","crate:filetime@0.2.30","sha256-R50t6hcEI72Ws8EscqTcr2Xcoab7MCGvfAymM05vy4A=",1794862947,["cfg-if","libc"],{"desc":"Platform-agnostic accessors of timestamps in File metadata","edition":"2018","license":"MIT/Apache-2.0"}]
 }

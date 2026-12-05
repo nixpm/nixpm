@@ -1,3 +1,4 @@
 {
+  "@react-email/section": ["0.0.16","npm:@react-email/section@0.0.16","sha256-ISEBQkaCBCqL3Lf1OEjJXJe/bgdUGhPSbCjzrZjlM4Q=",1733250371,[],{"desc":"Display a section that can be formatted using columns","license":"MIT"}],
   "@redis/search": ["6.4.0","npm:@redis/search@6.4.0","sha256-oRGr1ZF33EcQk+zuPEmLEiBztu6dqAs/fav5FHSJu3U=",1795439653,[],{"license":"MIT"}]
 }

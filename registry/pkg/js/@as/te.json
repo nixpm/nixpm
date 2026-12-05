@@ -1,0 +1,3 @@
+{
+  "@astrojs/telemetry": ["3.3.3","npm:@astrojs/telemetry@3.3.3","sha256-L31VUAaVL2j6Jb8ZEjUMxtCpQILIZsSiwsmKgFGim7U=",1783526604,["ci-info","dset","is-docker","package-manager-detector"],{"license":"MIT"}]
+}

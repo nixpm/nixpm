@@ -1,0 +1,3 @@
+{
+  "@egjs/hammerjs": ["2.0.17","npm:@egjs/hammerjs@2.0.17","sha256-F5rm3n17GitYMv9lzC4Lxb43X3rw2BQfFxd10UNsXhg=",1576489313,["@types/hammerjs"],{"desc":"A javascript library for multi-touch gestures","license":"MIT"}]
+}

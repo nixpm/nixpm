@@ -1,0 +1,3 @@
+{
+  "@google-cloud/pubsub": ["5.2.0","npm:@google-cloud/pubsub@5.2.0","sha256-jKymZpaXT6Q0BXVCZIO1ZkP0sAnlKO8PRYS3c3QjSfQ=",1754590959,["@google-cloud/paginator","@google-cloud/precise-date","@google-cloud/projectify","@google-cloud/promisify","@opentelemetry/api","@opentelemetry/core","@opentelemetry/semantic-conventions","arrify","extend","google-auth-library","google-gax","heap-js","is-stream-ended","lodash.snakecase","p-defer"],{"desc":"Cloud Pub/Sub Client Library for Node.js","license":"Apache-2.0"}]
+}

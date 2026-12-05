@@ -1,0 +1,3 @@
+{
+  "@nationaldesignstudio/rampart-edge": ["2.0.5","npm:@nationaldesignstudio/rampart-edge@2.0.5","sha256-38zY+zwzJ+nz2sRefYjKAKphqdgwKSRngrcv1WpZfsA=",1792030451,[],{"desc":"Rampart Edge — client-side PII gate for AI assistants: deterministic validators + one 1.45 MB ONNX model (onnxruntime-web) that decides BLOCK or ALLOW before a message leaves the browser and marks the PII spans to redact.","license":"CC0-1.0"}]
+}

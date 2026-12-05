@@ -1,0 +1,3 @@
+{
+  "@pnpm/merge-lockfile-changes": ["3.0.11","npm:@pnpm/merge-lockfile-changes@3.0.11","sha256-HK5bQ0FTgIBkjF8FYwi/xDEQaNaOF3NtEFtYYbnRsrI=",1664758408,["@pnpm/lockfile-types","comver-to-semver","ramda","semver"],{"desc":"Merges lockfiles. Can automatically fix merge conflicts","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "observable-callback": ["1.0.3","npm:observable-callback@1.0.3","sha256-3WZhwCBJSFCoSOgbfUNcWO4ZD7yzZLUp64BdrdD0S0Y=",1690964838,[],{"desc":"A small utility for simplified creation of callback functions that publishes the argument to an observable stream when called.","license":"MIT"}]
+}

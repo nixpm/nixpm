@@ -1,4 +1,5 @@
 {
+  "@types/treeify": ["1.0.3","npm:@types/treeify@1.0.3","sha256-aXqnq8mi5+xX6qFFNy6miu3WE9ts8rkBAlpd9rBfJ3o=",1699380437,[],{"desc":"TypeScript definitions for treeify","license":"MIT"}],
   "@types/triple-beam": ["1.3.5","npm:@types/triple-beam@1.3.5","sha256-iqRnSjCdJqVXZRqbScI6PSYZMMVuPJoS81lADOXZk04=",1699380511,[],{"desc":"TypeScript definitions for triple-beam","license":"MIT"}],
   "@types/trusted-types": ["2.0.7","npm:@types/trusted-types@2.0.7","sha256-adn2+RGYdWcO6RdDl2weI68kqss2QMmXZKnS6Twsj74=",1700529205,[],{"desc":"TypeScript definitions for trusted-types","license":"MIT"}]
 }

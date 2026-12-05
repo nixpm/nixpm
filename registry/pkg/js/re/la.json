@@ -1,3 +1,4 @@
 {
-  "relateurl": ["0.2.7","npm:relateurl@0.2.7","sha256-8FWXnZINskTK3IyHVbW7F9cSedxwL9ZGONZQLeNhUU0=",1468503085,[],{"desc":"Minify URLs by converting them from absolute to relative.","license":"MIT"}]
+  "relateurl": ["0.2.7","npm:relateurl@0.2.7","sha256-8FWXnZINskTK3IyHVbW7F9cSedxwL9ZGONZQLeNhUU0=",1468503085,[],{"desc":"Minify URLs by converting them from absolute to relative.","license":"MIT"}],
+  "relay-runtime": ["12.0.0","npm:relay-runtime@12.0.0","sha256-q1EFU3d2Wbf2+Gz/RB0rG1m0UOhZkqCqobRYO8OMfs4=",1630513652,["@babel/runtime","fbjs","invariant"],{"desc":"A core runtime for building GraphQL-driven applications.","license":"MIT"}]
 }

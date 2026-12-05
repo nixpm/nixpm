@@ -1,0 +1,3 @@
+{
+  "@sanity/worker-channels": ["2.0.0","npm:@sanity/worker-channels@2.0.0","sha256-CRRsUVJxp7Elf2IfdMYdxNcamzePB2Y8hGcwTSGR4xo=",1772471906,[],{"desc":"Type-safe, structured communication between worker threads and parent processes via TypeScript meta-programming.","license":"MIT"}]
+}

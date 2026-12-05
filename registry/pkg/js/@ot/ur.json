@@ -1,0 +1,3 @@
+{
+  "@otplib/uri": ["13.5.0","npm:@otplib/uri@13.5.0","sha256-2bb1yy+WQW5lst9ovCyTI12VLOAkwCpjIDXsAt8VJ/Q=",1787323623,["@otplib/core"],{"desc":"otpauth:// URI parsing and generation for otplib","license":"MIT"}]
+}

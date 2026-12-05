@@ -1,0 +1,3 @@
+{
+  "@a2a-js/sdk": ["0.3.13","npm:@a2a-js/sdk@0.3.13","sha256-+m+T35tsqTxK6+Z+X3Hw15b+BoUrKqEbQg3OqI5+LUc=",1773659078,["uuid"],{"desc":"Server & Client SDK for Agent2Agent protocol","license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "grpc-gcp": ["1.0.1","npm:grpc-gcp@1.0.1","sha256-eIr30XgXCh/mdQR4NezXsjyXWAJkyASzG2a3++AYgqY=",1674686531,["@grpc/grpc-js"],{"desc":"Extension for supporting Google Cloud Platform specific features for gRPC.","license":"Apache-2.0"}],
+  "grpc-tools": ["1.13.1","npm:grpc-tools@1.13.1","sha256-KtMb3lu8Gt8P9h1HIORyh0LzIOGofoMTb0KHNUOVyuo=",1764607492,["@mapbox/node-pre-gyp"],{"bin":{"grpc_tools_node_protoc":"bin/protoc.js","grpc_tools_node_protoc_plugin":"bin/protoc_plugin.js"},"desc":"Tools for developing with gRPC on Node.js"}]
+}

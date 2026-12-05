@@ -1,0 +1,3 @@
+{
+  "fzf": ["0.5.2","npm:fzf@0.5.2","sha256-iWD9j1dfd6VaiOoNv+mEYtqe0pPG6xo3FZZxcz7urUs=",1682450765,[],{"desc":"Do fuzzy matching using FZF algorithm in JavaScript","license":"BSD-3-Clause"}]
+}

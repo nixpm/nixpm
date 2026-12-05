@@ -1,0 +1,3 @@
+{
+  "@graphql-codegen/near-operation-file-preset": ["5.2.1","npm:@graphql-codegen/near-operation-file-preset@5.2.1","sha256-3u0o11xAILKdRq5h2UA34jSSib/iAkD7fK81SaEdrdk=",1778332144,["@graphql-codegen/add","@graphql-codegen/plugin-helpers","@graphql-codegen/visitor-plugin-common","@graphql-tools/utils","parse-filepath","tslib"],{"desc":"GraphQL Code Generator preset for generating operation code near the operation file","license":"MIT"}]
+}

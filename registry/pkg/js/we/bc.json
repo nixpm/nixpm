@@ -1,0 +1,3 @@
+{
+  "webcrypto-core": ["1.9.2","npm:webcrypto-core@1.9.2","sha256-3GzUNUKmHzocj63BaFyBA924iHJx66CVw1FA/OhUF88=",1777648797,["@peculiar/asn1-schema","@peculiar/json-schema","@peculiar/utils","asn1js","tslib"],{"desc":"Common layer to be used by crypto libraries based on WebCrypto API for input validation.","license":"MIT"}]
+}

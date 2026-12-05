@@ -1,0 +1,3 @@
+{
+  "@lezer/lr": ["1.4.8","npm:@lezer/lr@1.4.8","sha256-Zqqi4J799B9Dvrdi2ODYYGqKPJ1mixlRVZTRAy2LY58=",1769344658,["@lezer/common"],{"desc":"Incremental parser","license":"MIT"}]
+}

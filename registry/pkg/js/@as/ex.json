@@ -1,0 +1,3 @@
+{
+  "@as-integrations/express4": ["1.1.2","npm:@as-integrations/express4@1.1.2","sha256-5frdeqPwCgN8DxbbBCHeSyYz4Xpmqs/H/L2UAJcNkVc=",1752774460,[],{"desc":"An Apollo Server integration for use with Express v4","license":"MIT"}]
+}

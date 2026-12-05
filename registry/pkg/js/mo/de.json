@@ -1,3 +1,4 @@
 {
+  "modern-screenshot": ["4.6.0","npm:modern-screenshot@4.6.0","sha256-Ck+UqYmR33MywegEcygbKKehxgzvLeYoDECzAjCngQo=",1739415732,[],{"desc":"Quickly generate image from DOM node using HTML5 canvas and SVG","license":"MIT"}],
   "modern-tar": ["0.8.7","npm:modern-tar@0.8.7","sha256-8nlRz135MDqSO722W6hGtmX0+v4IxSNeX0ZWtcPmlj4=",1795763885,[],{"desc":"Zero dependency streaming tar parser and writer for JavaScript.","license":"MIT"}]
 }

@@ -1,0 +1,4 @@
+{
+  "@gitbeaker/requester-utils": ["43.5.0","npm:@gitbeaker/requester-utils@43.5.0","sha256-CTlk+m63E/0A+NHjCrL09JqsQTMNxQokRsdQC85uF5g=",1756826433,["picomatch-browser","qs","rate-limiter-flexible","xcase"],{"desc":"Utility functions for requester implementatons used in @gitbeaker","license":"MIT"}],
+  "@gitbeaker/rest": ["43.5.0","npm:@gitbeaker/rest@43.5.0","sha256-A+fLUcZIVedAg1a8P2X3Fv1SAQ1lEyiactCzPKSExns=",1756826436,["@gitbeaker/core","@gitbeaker/requester-utils"],{"desc":"Cross Platform implementation of the GitLab API","license":"MIT"}]
+}

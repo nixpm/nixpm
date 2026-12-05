@@ -1,3 +1,4 @@
 {
-  "@manypkg/find-root": ["3.1.0","npm:@manypkg/find-root@3.1.0","sha256-yZs7mcCERLA2UrnNzlQM/PbLr6/z9RrCPjYwpZB7gxY=",1753415316,["@manypkg/tools"],{"license":"MIT"}]
+  "@manypkg/find-root": ["3.1.0","npm:@manypkg/find-root@3.1.0","sha256-yZs7mcCERLA2UrnNzlQM/PbLr6/z9RrCPjYwpZB7gxY=",1753415316,["@manypkg/tools"],{"license":"MIT"}],
+  "@marijn/find-cluster-break": ["1.0.4","npm:@marijn/find-cluster-break@1.0.4","sha256-iSSGYmA1Lb60fICOgSv4CJow8VNp8uUirLHg9whKC/8=",1787309773,[],{"desc":"Find the position of grapheme cluster breaks in a string","license":"MIT"}]
 }

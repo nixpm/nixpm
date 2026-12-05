@@ -1,0 +1,4 @@
+{
+  "@pnpm/hoist": ["6.2.14","npm:@pnpm/hoist@6.2.14","sha256-iVuBk9cHJcuAnKrNfSsD08D/RWNqZOIY7ccPSDFObRc=",1665418346,["@pnpm/constants","@pnpm/link-bins","@pnpm/lockfile-types","@pnpm/lockfile-utils","@pnpm/lockfile-walker","@pnpm/matcher","@pnpm/symlink-dependency","@pnpm/types","dependency-path","ramda"],{"desc":"Hoists dependencies in a node_modules created by pnpm","license":"MIT"}],
+  "@pnpm/hooks.read-package-hook": ["1.0.2","npm:@pnpm/hooks.read-package-hook@1.0.2","sha256-YR08FM8R+TGHz4fYsi2D/SZx/ER15zp97GNjxeTOM1w=",1665418274,["@pnpm/matcher","@pnpm/parse-overrides","@pnpm/parse-wanted-dependency","@pnpm/types","@yarnpkg/extensions","normalize-path","ramda","semver"],{"desc":"Creates the default package reader hook used by pnpm","license":"MIT"}]
+}

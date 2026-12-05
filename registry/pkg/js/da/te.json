@@ -1,6 +1,7 @@
 {
   "date-fns": ["4.4.0","npm:date-fns@4.4.0","sha256-lqYEu2r22oLbup9VeiQCGYVFD0S2wiaTYRuO65aEbso=",1780097022,[],{"desc":"Modern JavaScript date utility library","license":"MIT"}],
   "date-fns-jalali": ["4.4.0","npm:date-fns-jalali@4.4.0","sha256-AwC6ha3JmnfUJle7snQR11PsOMEFjLb5harOCINxnMo=",1795204000,[],{"desc":"Modern JavaScript date utility library for jalali calendar","license":"MIT"}],
+  "date-fns-tz": ["2.0.0","npm:date-fns-tz@2.0.0","sha256-uj2W+Y8gLlWAgTNhtmePMmEe7QIsXKQZlAuvlTfiKGk=",1675071933,[],{"desc":"Time zone support for date-fns v2 with the Intl API","license":"MIT"}],
   "date-fns@1": ["1.30.1","npm:date-fns@1.30.1","sha256-VB0BBPoTblXoQ7dU5r6i5PEC/XVe06I36E0u0S/8C8k=",1544450778,[],{"desc":"Modern JavaScript date utility library","license":"MIT","pkg":"date-fns"}],
   "date-format": ["4.0.14","npm:date-format@4.0.14","sha256-T/Vt1xkEqmJyRjqZl0XEWTBtcsAOhKkPZwjPsAhL4KA=",1664214205,[],{"desc":"Formatting Date objects as strings since 2013","license":"MIT"}],
   "date-now": ["0.1.4","npm:date-now@0.1.4","sha256-3dWcjYmHu4Qb87F63AJ3dTsmX23KAnuQxD/Vfa7c9O8=",1360378913,[],{"desc":"A requirable version of Date.now()"}],

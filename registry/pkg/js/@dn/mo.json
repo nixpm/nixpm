@@ -1,0 +1,3 @@
+{
+  "@dnd-kit/modifiers": ["6.0.1","npm:@dnd-kit/modifiers@6.0.1","sha256-nIfue8gdiNfzoFRsf5/wyrmDFfGgglc+eIqolVbHonE=",1670377692,["@dnd-kit/utilities","tslib"],{"desc":"Translate modifier presets for use with `@dnd-kit` packages.","license":"MIT"}]
+}

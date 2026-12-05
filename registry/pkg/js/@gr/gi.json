@@ -1,0 +1,4 @@
+{
+  "@graphql-tools/git-loader": ["8.0.36","npm:@graphql-tools/git-loader@8.0.36","sha256-3521V+jfgaPrHUyKqEylHutos7duYYIK5nY9p7ZKIvE=",1776944270,["@graphql-tools/graphql-tag-pluck","@graphql-tools/utils","is-glob","micromatch","tslib","unixify"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}],
+  "@graphql-tools/github-loader": ["9.1.2","npm:@graphql-tools/github-loader@9.1.2","sha256-Dp7+MMUNXImeytPhceQa0IBiS7kvUW9LEbkui91x9WE=",1776944271,["@graphql-tools/executor-http","@graphql-tools/graphql-tag-pluck","@graphql-tools/utils","@whatwg-node/fetch","@whatwg-node/promise-helpers","sync-fetch","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@react-email/head": ["0.0.12","npm:@react-email/head@0.0.12","sha256-1ZyJJq72Jlwk/FUehEzi5wK2ZMyxaM8662hiZS9CiBc=",1733250367,[],{"desc":"Contains head components such as style and meta elements.","license":"MIT"}],
+  "@react-email/heading": ["0.0.15","npm:@react-email/heading@0.0.15","sha256-z4Y6PFrQM7TXuh1II89H0F9nQkuWyuFMYdID2UAqTzI=",1733250369,[],{"desc":"A block of heading text","license":"MIT"}]
+}

@@ -1,0 +1,8 @@
+{
+  "ink": ["3.2.0","npm:ink@3.2.0","sha256-Xj7ieXQ/lAk4QvpC1zIVJB/nl6iL5nXdVfYz5iQM3pc=",1633635237,["ansi-escapes","auto-bind","chalk","cli-boxes","cli-cursor","cli-truncate","code-excerpt","indent-string","is-ci","lodash","patch-console","react-devtools-core","react-reconciler","scheduler","signal-exit","slice-ansi","stack-utils","string-width","type-fest","widest-line","wrap-ansi","ws","yoga-layout-prebuilt"],{"desc":"React for CLI","license":"MIT"}],
+  "ink-select-input": ["4.2.2","npm:ink-select-input@4.2.2","sha256-Zpqb5OLrjzoUNgol983W1zlPi9PnxsSYXRGsD4EbDYM=",1677706271,["arr-rotate","figures","lodash.isequal"],{"desc":"Select input component for Ink","license":"MIT"}],
+  "ink-spinner": ["4.0.3","npm:ink-spinner@4.0.3","sha256-SODqjB+wxjgWPWIKB8lIUcw+JBWP7BUH2nF/6c2Dc4U=",1633454392,["cli-spinners"],{"desc":"Spinner component for Ink","license":"MIT"}],
+  "ink-table": ["3.1.0","npm:ink-table@3.1.0","sha256-f0JUZsQD36Pw8+kO59KFDX4W7ecuymLHS9QrsBTb40o=",1701862906,["object-hash"],{"desc":"A table component for Ink.","license":"MIT"}],
+  "ink-testing-library": ["2.1.0","npm:ink-testing-library@2.1.0","sha256-NhE4Ad/6kQboqlgJQ5qHCxWGDYQJoLcOZ4m/dACTMMY=",1601737400,[],{"desc":"Utilities for testing Ink apps","license":"MIT"}],
+  "ink-use-stdout-dimensions": ["1.0.5","npm:ink-use-stdout-dimensions@1.0.5","sha256-IIdHNNzLL7KDZ0vD5wWdhqQib/OoKw6KOEnwKzjeJ/0=",1580068819,[],{"desc":"React hook for subscribing to stdout dimensions in Ink","license":"MIT"}]
+}

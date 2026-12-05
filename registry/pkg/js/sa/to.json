@@ -1,0 +1,3 @@
+{
+  "satori": ["0.11.0","npm:satori@0.11.0","sha256-rC0qRfM2Hw4bnq0Q72yCcNP7eQmTM7KGNob4ELawRYs=",1726324234,["@shuding/opentype.js","css-background-parser","css-box-shadow","css-gradient-parser","css-to-react-native","emoji-regex","escape-html","linebreak","parse-css-color","postcss-value-parser","yoga-wasm-web"],{"desc":"Enlightened library to convert HTML and CSS to SVG.","license":"MPL-2.0"}]
+}

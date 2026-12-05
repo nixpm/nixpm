@@ -1,4 +1,6 @@
 {
+  "@statsig/js-client": ["3.33.0","npm:@statsig/js-client@3.33.0","sha256-hhGyDsc7KaQS0DTxT9d5Z1Tva+nXbOCNaBThW81kW2Y=",1776981765,["@statsig/client-core"],{"license":"ISC"}],
+  "@statsig/js-local-overrides": ["3.33.0","npm:@statsig/js-local-overrides@3.33.0","sha256-gT30cCuWFt3zKzgHNWwpxjHSVNTS9SD4MtMMtnA540I=",1776981763,["@statsig/client-core"],{"license":"ISC"}],
   "@streamparser/json": ["0.0.26","npm:@streamparser/json@0.0.26","sha256-QyiAnjWazB44SChwBcXSu0i/POCG4/64Lmc9OMaR+Bc=",1787324381,[],{"desc":"Streaming JSON parser in Javascript for Node.js, Deno and the browser","license":"MIT"}],
   "@streamparser/json-node": ["0.0.26","npm:@streamparser/json-node@0.0.26","sha256-rKthaO2+67NVJYOyjHq9/qX+idYSW/8ewag22j5D7bI=",1787324321,["@streamparser/json"],{"desc":"Streaming JSON parser in Javascript for Node.js, Deno and the browser","license":"MIT"}]
 }

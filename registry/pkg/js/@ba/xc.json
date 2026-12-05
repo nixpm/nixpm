@@ -1,0 +1,3 @@
+{
+  "@bacons/xcode": ["1.0.0-alpha.27","npm:@bacons/xcode@1.0.0-alpha.27","sha256-up3eihYxewgpQOYO8zAST7tpy0c7xYTmGfhejF5WZ14=",1759364317,["@expo/plist","debug","uuid"],{"desc":"pbxproj parser","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@hono/otel": ["1.1.2","npm:@hono/otel@1.1.2","sha256-y4hNI2Ck3sMSAPz8Bh7f2trhtwuD1L1s3qzQodmIRVw=",1778228993,["@opentelemetry/api","@opentelemetry/semantic-conventions"],{"desc":"OpenTelemetry middleware for Hono","license":"MIT"}]
+}

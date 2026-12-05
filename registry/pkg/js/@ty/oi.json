@@ -1,0 +1,3 @@
+{
+  "@types/oidc-provider": ["9.11.1","npm:@types/oidc-provider@9.11.1","sha256-1IaWe8OCoYAoV7Yz+x5vhnXMJR4NrGGMl4DrQRD+7Ws=",1786121199,["@types/keygrip","@types/koa","@types/node"],{"desc":"TypeScript definitions for oidc-provider","license":"MIT"}]
+}

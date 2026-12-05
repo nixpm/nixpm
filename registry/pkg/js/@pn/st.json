@@ -1,0 +1,3 @@
+{
+  "@pnpm/store-controller-types": ["14.1.3","npm:@pnpm/store-controller-types@14.1.3","sha256-jaxJnT1x/ejg9S3SGY7D3LoxIbIJpVBEZv2QJa2DVzQ=",1664758486,["@pnpm/fetcher-base","@pnpm/resolver-base","@pnpm/types"],{"desc":"Types for the store controller","license":"MIT"}]
+}

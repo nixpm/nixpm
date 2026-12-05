@@ -1,0 +1,3 @@
+{
+  "quinn-udp": ["0.5.15","crate:quinn-udp@0.5.15","sha256-IaWtscPeJRogtwfxdAfpXIBvlrjpX9Jkj9kf1sROkAg=",1783192651,["libc","log","socket2","tracing"],{"buildDeps":["cfg_aliases"],"desc":"UDP sockets with ECN information for the QUIC transport protocol","features":["default","log"],"license":"MIT OR Apache-2.0"}]
+}

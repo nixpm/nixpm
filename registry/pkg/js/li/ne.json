@@ -1,5 +1,6 @@
 {
   "line-column-path": ["4.0.0","npm:line-column-path@4.0.0","sha256-mA9JZbU7t4STTX8zj9tvUIV+42O0SOVz2utmkgJ3x5U=",1763812334,[["unicorn-magic@0.4","unicorn-magic"]],{"desc":"Parse and stringify file paths with line and column like `unicorn.js:8:14`","license":"MIT"}],
+  "linebreak": ["1.1.0","npm:linebreak@1.1.0","sha256-j/goIvtVJ673lMqJmy8us5ZadVNZqPb2rVCB7rvU9WA=",1653022590,["base64-js","unicode-trie"],{"desc":"An implementation of the Unicode Line Breaking Algorithm (UAX #14)","license":"MIT"}],
   "lines-and-columns": ["2.0.4","npm:lines-and-columns@2.0.4","sha256-mpXp+izXzY0D4ZMl/Ai8yHB5O3O3v8phF8EbVlWu+c4=",1699321313,[],{"desc":"Maps lines and columns to character offsets and back.","license":"MIT"}],
   "lines-and-columns@1": ["1.2.4","npm:lines-and-columns@1.2.4","sha256-WUoaqN7ad2gwBKftukjtNRrFw19fcS7dRRog0pp4OHE=",1637465467,[],{"desc":"Maps lines and columns to character offsets and back.","license":"MIT","pkg":"lines-and-columns"}]
 }

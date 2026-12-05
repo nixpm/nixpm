@@ -3,9 +3,11 @@
   "temp-dir": ["3.0.0","npm:temp-dir@3.0.0","sha256-8AaL/EqBujUcScTJ122KoDErqZu/Jkj59w774kDzX+Y=",1664170099,[],{"desc":"Get the real path of the system temp directory","license":"MIT"}],
   "temp-dir@1": ["1.0.0","npm:temp-dir@1.0.0","sha256-LchZL0R3fW24q+JtowqMfGEbPdsnxqMHhlqtiQFseKM=",1490689216,[],{"desc":"Get the real path of the system temp directory","license":"MIT","pkg":"temp-dir"}],
   "temp-dir@2": ["2.0.0","npm:temp-dir@2.0.0","sha256-n5f52h4p8wjigAwREhFov7gIrBR736TonvYjLA+XK78=",1556460041,[],{"desc":"Get the real path of the system temp directory","license":"MIT","pkg":"temp-dir"}],
+  "temp-file": ["3.4.0","npm:temp-file@3.4.0","sha256-BjaBR+LjVRssa+DD7dJC/CW3vRVvHv/emWkzO48Qsdo=",1620714649,["async-exit-hook","fs-extra"],{"license":"MIT"}],
   "temp-write": ["0.1.1","npm:temp-write@0.1.1","sha256-hfWuVy0FLBCeKxtnn9z/r3KgJb8fM/XSMSc0CyQ2RUg=",1388592086,[["graceful-fs@2","graceful-fs"],["tempfile@0.1","tempfile"]],{"desc":"Write String/Buffer to a random temp file","license":"MIT"}],
   "tempfile": ["5.0.0","npm:tempfile@5.0.0","sha256-/ab2SPhPcdvrT0WVfZ8ZxJGCP3zU9O5biAOl/0py4yw=",1676183666,["temp-dir"],{"desc":"Get a random temporary file path","license":"MIT"}],
   "tempfile@0.1": ["0.1.3","npm:tempfile@0.1.3","sha256-DoLiaxnxOsLjgO3cVmluMOn7Xv1U4u0GwGA3PfG+yiQ=",1395868646,[["uuid@1","uuid"]],{"desc":"Get a random temp file path","license":"MIT","pkg":"tempfile"}],
   "tempfile@2": ["2.0.0","npm:tempfile@2.0.0","sha256-XjrTCTkxYsZ1noCMOh6Kvv4sHb4gca404T9pyElRgac=",1490717521,[["temp-dir@1","temp-dir"],["uuid@3","uuid"]],{"desc":"Get a random temporary file path","license":"MIT","pkg":"tempfile"}],
+  "template-file": ["6.0.1","npm:template-file@6.0.1","sha256-ZKUjbfeWQAp65ny2CVT6Kx/hB0H0is5m9Xwqvplza1k=",1644436251,["@blakek/deep","glob","mkdirp","p-limit"],{"bin":{"template-file":"dist/cli.js"},"desc":"🔀 Replace {{ variables }} in all your files","license":"MIT"}],
   "tempy": ["3.2.0","npm:tempy@3.2.0","sha256-E7xWg1M6JBe9EZqc5dgI1rKYEU9tbfXg0+Jxq8+4PT8=",1770048774,[["is-stream@3","is-stream"],"temp-dir",["type-fest@2","type-fest"],"unique-string"],{"desc":"Get a random temporary file or directory path","license":"MIT"}]
 }

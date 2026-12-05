@@ -1,0 +1,3 @@
+{
+  "@architect/parser": ["8.0.1","npm:@architect/parser@8.0.1","sha256-4vBqrzrdIjJJL8Hrk++K/ysWAXWFFSNd/pb7IeCMwvk=",1758662847,[],{"desc":"Architect Parser accepts plaintext, JSON, or YAML .arc manifests and returns a plain JavaScript Object","license":"Apache-2.0"}]
+}

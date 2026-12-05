@@ -1,0 +1,3 @@
+{
+  "@codemirror/state": ["6.7.5","npm:@codemirror/state@6.7.5","sha256-tpkOA7U22fCnRU4HGly0G/sgjZQGEiq2qbiqWdiDDSg=",1789491391,["@marijn/find-cluster-break"],{"desc":"Editor state data structures for the CodeMirror code editor","license":"MIT"}]
+}

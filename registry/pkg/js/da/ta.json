@@ -6,5 +6,6 @@
   "data-view-buffer": ["1.0.2","npm:data-view-buffer@1.0.2","sha256-PjMWgUN07oCeUt7XXBTFzNcQKzH6oWq3Vv6zPPH5xD8=",1734670393,["call-bound","es-errors","is-data-view"],{"desc":"Get the ArrayBuffer out of a DataView, robustly.","license":"MIT"}],
   "data-view-byte-length": ["1.0.2","npm:data-view-byte-length@1.0.2","sha256-HZ+U8GDG1m1q2kmkvXy5XGDy+14RYPRu5DvV4M8eBKw=",1734670655,["call-bound","es-errors","is-data-view"],{"desc":"Get the byteLength out of a DataView, robustly.","license":"MIT"}],
   "data-view-byte-offset": ["1.0.1","npm:data-view-byte-offset@1.0.1","sha256-Q3uwnDkc2KI5ju7cUHxsbFZCVJA38KJvDqmAk41HAko=",1734587960,["call-bound","es-errors","is-data-view"],{"desc":"Get the byteOffset out of a DataView, robustly.","license":"MIT"}],
-  "dataloader": ["2.2.3","npm:dataloader@2.2.3","sha256-PjstOxP9y1MRQvWCbsSzcP9lZHZ3+eOiTa1fIX7W2ro=",1733250492,[],{"desc":"A data loading utility to reduce requests to a backend via batching and caching.","license":"MIT"}]
+  "dataloader": ["2.2.3","npm:dataloader@2.2.3","sha256-PjstOxP9y1MRQvWCbsSzcP9lZHZ3+eOiTa1fIX7W2ro=",1733250492,[],{"desc":"A data loading utility to reduce requests to a backend via batching and caching.","license":"MIT"}],
+  "datamaps": ["0.5.9","npm:datamaps@0.5.9","sha256-+T2qd06bvVYGP/ZpBovvf7trawepvA8yZM4pvFRUwRw=",1526340413,["@types/d3","d3","topojson"],{"desc":"datamaps with d3.js","license":"MIT"}]
 }

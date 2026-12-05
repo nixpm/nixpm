@@ -1,0 +1,3 @@
+{
+  "youtube-player": ["5.5.2","npm:youtube-player@5.5.2","sha256-694zN9cB2TOD8iTT3xKxhIR5YVZj4DLSEO2zXOhdV6s=",1546328846,["debug","load-script","sister"],{"desc":"YouTube IFrame Player API abstraction.","license":"BSD-3-Clause"}]
+}

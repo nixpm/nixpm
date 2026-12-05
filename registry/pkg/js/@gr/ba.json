@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/batch-execute": ["10.0.8","npm:@graphql-tools/batch-execute@10.0.8","sha256-FX+YUjtVffXsQjP/m8/Hi9OfmfgE/zviMcjI0zCioO4=",1775212259,["@graphql-tools/utils","@whatwg-node/promise-helpers","dataloader","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

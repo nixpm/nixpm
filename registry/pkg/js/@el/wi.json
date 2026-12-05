@@ -1,0 +1,3 @@
+{
+  "@electron/windows-sign": ["2.0.6","npm:@electron/windows-sign@2.0.6","sha256-slaso5lYaFOcWUMMK/bALZZUoxN+40oPoEHz2uNbM8Y=",1782883054,["debug","graceful-fs","postject"],{"bin":{"electron-windows-sign":"bin/electron-windows-sign.mjs"},"desc":"Codesign Electron Windows apps","license":"BSD-2-Clause"}]
+}

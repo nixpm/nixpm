@@ -27,7 +27,7 @@
             version = "0.1.0";
             src = pkgs.lib.cleanSource ./.;
 
-            nativeBuildInputs = [ pkgs.go ];
+            nativeBuildInputs = [ pkgs.go pkgs.removeReferencesTo ];
             dontConfigure = true;
 
             buildPhase = ''
@@ -38,7 +38,7 @@
               export CGO_ENABLED=0
               mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
 
-              go build -trimpath -o nixpm ./cmd/nixpm
+              go build -trimpath -ldflags="-s -w" -o nixpm ./cmd/nixpm
             '';
 
             checkPhase = ''
@@ -49,6 +49,7 @@
             installPhase = ''
               mkdir -p "$out/bin"
               cp nixpm "$out/bin/nixpm"
+              remove-references-to -t "${pkgs.go}" "$out/bin/nixpm"
             '';
 
             meta = {

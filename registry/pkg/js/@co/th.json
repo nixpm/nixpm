@@ -1,0 +1,3 @@
+{
+  "@codemirror/theme-one-dark": ["6.1.2","npm:@codemirror/theme-one-dark@6.1.2","sha256-qlUx0s8QpbaS4zmiLcEnHPxVeLE901gAgZmiV+O0Hhs=",1681747000,["@codemirror/language","@codemirror/state","@codemirror/view","@lezer/highlight"],{"desc":"One Dark theme for the CodeMirror code editor","license":"MIT"}]
+}

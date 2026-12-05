@@ -32,5 +32,6 @@
   "common-sequence": ["3.0.0","npm:common-sequence@3.0.0","sha256-xZhhWX3BBMVU2W7qr9xia5M3zTr5tqN+XCltWOGhVHU=",1725628972,[],{"desc":"Returns an array containing the initial elements which both input arrays have in common","license":"MIT"}],
   "common-sequence@2": ["2.0.2","npm:common-sequence@2.0.2","sha256-gCLAJRaUK4HODQ7ZkbTvE+KWsYtAnC9JU72HqcgLNGU=",1615673811,[],{"desc":"Returns an array containing the initial elements which both input arrays have in common","license":"MIT","pkg":"common-sequence"}],
   "common-tags": ["1.8.2","npm:common-tags@1.8.2","sha256-wQwPXG1Rct5Hp4Gv31l/MrtIRtzMH5M8g9m5HJeUb24=",1637093261,[],{"desc":"a few common utility template tags for ES2015","license":"MIT"}],
-  "commondir": ["1.0.1","npm:commondir@1.0.1","sha256-jGg3gZrCHXpfkaYa2AiccVfiRHA1PXKbw1NYEmze+b0=",1426292101,[],{"desc":"compute the closest common parent for file paths","license":"MIT"}]
+  "commondir": ["1.0.1","npm:commondir@1.0.1","sha256-jGg3gZrCHXpfkaYa2AiccVfiRHA1PXKbw1NYEmze+b0=",1426292101,[],{"desc":"compute the closest common parent for file paths","license":"MIT"}],
+  "commonmark": ["0.31.2","npm:commonmark@0.31.2","sha256-u0hqHgMH6nLGY2fu3awdhFKvXxi1S+PT801jNOWMkE8=",1726759043,["entities","mdurl","minimist"],{"bin":{"commonmark":"bin/commonmark"},"desc":"a strongly specified, highly compatible variant of Markdown","license":"BSD-2-Clause"}]
 }

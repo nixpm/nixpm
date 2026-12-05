@@ -1,3 +1,4 @@
 {
+  "github.com/docker/cli": ["v29.5.3+incompatible","gomod:github.com/docker/cli@v29.5.3+incompatible","sha256-S95V+1ddZYr0PVn4Psw1XkN3PyuKTBpe3iJbaFEscLA=",1780506993],
   "github.com/docker/cli-docs-tool": ["v0.11.0","gomod:github.com/docker/cli-docs-tool@v0.11.0","sha256-Ouu0ubt4Hmwe7Fa8E1U2a98vTpEv3r85umbVm0E/k3Y=",1765290112,["github.com/spf13/cobra","github.com/spf13/pflag","go.yaml.in/yaml/v3"]]
 }

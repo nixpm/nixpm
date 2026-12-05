@@ -1,0 +1,4 @@
+{
+  "@parcel/watcher": ["2.5.1","npm:@parcel/watcher@2.5.1","sha256-uC7GSWuyU6p7oHKBzrE2nO8HsX5/LR67XCUTDG6v/VY=",1737861117,["detect-libc","is-glob","micromatch","node-addon-api"],{"desc":"A native C++ Node module for querying and subscribing to filesystem events. Used by Parcel 2.","license":"MIT"}],
+  "@parcel/watcher-linux-x64-glibc": ["2.5.1","npm:@parcel/watcher-linux-x64-glibc@2.5.1","sha256-W6URozdVo7qRhYl5Qiq0imxT1z7QCWj0luXwMrSlg6I=",1737861110,[],{"desc":"A native C++ Node module for querying and subscribing to filesystem events. Used by Parcel 2.","license":"MIT"}]
+}

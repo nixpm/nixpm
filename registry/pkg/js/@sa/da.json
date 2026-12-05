@@ -1,0 +1,3 @@
+{
+  "@sanity/dashboard": ["5.0.1","npm:@sanity/dashboard@5.0.1","sha256-SALj4Db5NmHT50G/pc8//yCSJE+187Vh4E9IkKGp/U0=",1766071174,["@sanity/icons","@sanity/image-url","@sanity/incompatible-plugin","@sanity/ui","lodash","rxjs"],{"desc":"Tool for rendering dashboard widgets","license":"MIT"}]
+}

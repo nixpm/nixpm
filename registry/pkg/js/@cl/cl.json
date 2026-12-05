@@ -1,0 +1,4 @@
+{
+  "@clickhouse/client": ["1.12.1","npm:@clickhouse/client@1.12.1","sha256-Y5X9euk5YABXaZ5PBWcH5e+vc4MwU/NikeBZJFxTvXg=",1755259327,["@clickhouse/client-common"],{"desc":"Official JS client for ClickHouse DB - Node.js implementation","license":"Apache-2.0"}],
+  "@clickhouse/client-common": ["1.12.1","npm:@clickhouse/client-common@1.12.1","sha256-KDZV2T+2dAH2Ep4bOLpPZFCoa+V6hOfA5I82CN4OdNU=",1755259317,[],{"desc":"Official JS client for ClickHouse DB - common types","license":"Apache-2.0"}]
+}

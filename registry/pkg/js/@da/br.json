@@ -1,0 +1,7 @@
+{
+  "@datadog/browser-core": ["7.15.0","npm:@datadog/browser-core@7.15.0","sha256-HxejdvJCoyc0mVK3Eg4yPw11XxXHkx8pwKxLm2ZETfY=",1790675641,["@datadog/js-core"],{"license":"Apache-2.0"}],
+  "@datadog/browser-logs": ["7.15.0","npm:@datadog/browser-logs@7.15.0","sha256-MRPwTRChO1zP8RhfAkSMmHO6Wa01yrnNeam7xrr4iEA=",1790675627,["@datadog/browser-core","@datadog/js-core"],{"license":"Apache-2.0"}],
+  "@datadog/browser-rum": ["7.15.0","npm:@datadog/browser-rum@7.15.0","sha256-D5uO2HyN+DJUl3ajvTOuGnkCb7lpKCOV/CMC/zQFhAw=",1790675981,["@datadog/browser-core","@datadog/browser-rum-core","@datadog/js-core"],{"license":"Apache-2.0"}],
+  "@datadog/browser-rum-core": ["7.15.0","npm:@datadog/browser-rum-core@7.15.0","sha256-m5Vkxo+q6yoYwfq4FW+zhEGHLAzrMJ4V3j2b26iUU3A=",1790675654,["@datadog/browser-core","@datadog/js-core"],{"license":"Apache-2.0"}],
+  "@datadog/browser-worker": ["4.46.0","npm:@datadog/browser-worker@4.46.0","sha256-TDqk9goZIW8dgZsqawDoA2qlvvA4qjcL/Sl7u5a25hE=",1690534094,["@datadog/browser-core"],{"license":"Apache-2.0"}]
+}

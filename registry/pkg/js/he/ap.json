@@ -1,3 +1,4 @@
 {
-  "heap": ["0.2.7","npm:heap@0.2.7","sha256-kF6j19qDpro2YBzVmbfungoKbDuPpeTWmC4ABoY3oh0=",1638432905,[],{"desc":"binary heap (priority queue) algorithms (ported from Python's heapq module)","license":"MIT"}]
+  "heap": ["0.2.7","npm:heap@0.2.7","sha256-kF6j19qDpro2YBzVmbfungoKbDuPpeTWmC4ABoY3oh0=",1638432905,[],{"desc":"binary heap (priority queue) algorithms (ported from Python's heapq module)","license":"MIT"}],
+  "heap-js": ["2.7.1","npm:heap-js@2.7.1","sha256-xFr+zomewvTiODyRAuhlEyK6RK20hTdW+EHZa8ZGZ4Y=",1759232054,[],{"desc":"Efficient Binary heap (priority queue, binary tree) data structure for JavaScript / TypeScript. Includes JavaScript methods, Python's heapq module methods, and Java's PriorityQueue methods.","license":"BSD-3-Clause"}]
 }

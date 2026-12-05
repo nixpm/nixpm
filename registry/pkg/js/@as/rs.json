@@ -1,0 +1,3 @@
+{
+  "@astrojs/rss": ["4.0.19","npm:@astrojs/rss@4.0.19","sha256-ZE0zNXyk5q6gDieb3N2/cxcLVxpdg55Wo6QgQTRhdZE=",1782821922,["fast-xml-parser","piccolore","zod"],{"desc":"Add RSS feeds to your Astro projects","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@otplib/totp": ["13.5.0","npm:@otplib/totp@13.5.0","sha256-ejy/IWprLTwAn+dX4Eg1yvZiq3ypwIM7qEdB1AF5zws=",1787323569,["@otplib/core","@otplib/hotp","@otplib/uri"],{"desc":"RFC 6238 TOTP implementation for otplib","license":"MIT"}]
+}

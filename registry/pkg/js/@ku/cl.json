@@ -1,0 +1,3 @@
+{
+  "@kubernetes/client-node": ["1.4.0","npm:@kubernetes/client-node@1.4.0","sha256-X7wc3XCDzgkFOPiCI71WJzFtSH495H4JW4NllF5MekE=",1759506155,["@types/js-yaml","@types/node","@types/node-fetch","@types/stream-buffers","form-data","hpagent","isomorphic-ws","js-yaml","jsonpath-plus","node-fetch","openid-client","rfc4648","socks-proxy-agent","stream-buffers","tar-fs","ws"],{"desc":"NodeJS client for kubernetes","license":"Apache-2.0"}]
+}

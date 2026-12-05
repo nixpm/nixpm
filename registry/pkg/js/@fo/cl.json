@@ -1,0 +1,3 @@
+{
+  "@formatjs/cli": ["6.14.2","npm:@formatjs/cli@6.14.2","sha256-07dH1sO9OyxE+HNSQGb6yLELu+ZkkmW4oeX/iYfxs4k=",1776111651,[],{"bin":{"formatjs":"bin/formatjs"},"desc":"A CLI for formatjs.","license":"MIT"}]
+}

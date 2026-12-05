@@ -1,0 +1,5 @@
+{
+  "@firebase/storage": ["0.14.1","npm:@firebase/storage@0.14.1","sha256-pkHp4Riy9GJqziWvgXTQbtSe8RfgaCh2RESlvUB8S6E=",1772207937,["@firebase/component","@firebase/util","tslib"],{"license":"Apache-2.0"}],
+  "@firebase/storage-compat": ["0.4.1","npm:@firebase/storage-compat@0.4.1","sha256-XrVvabUO8vBT6FTvKN7ePZgU+CmHt012/y1bHnaUYo0=",1772207943,["@firebase/component","@firebase/storage","@firebase/storage-types","@firebase/util","tslib"],{"desc":"The Firebase Firestore compatibility package","license":"Apache-2.0"}],
+  "@firebase/storage-types": ["0.8.3","npm:@firebase/storage-types@0.8.3","sha256-Zaf5QPkPiPow6WTroglkshTn1lbmRXRXyzObYYsfEys=",1731597977,[],{"desc":"@firebase/storage Types","license":"Apache-2.0"}]
+}

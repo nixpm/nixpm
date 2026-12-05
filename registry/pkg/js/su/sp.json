@@ -1,0 +1,3 @@
+{
+  "suspend-react": ["0.1.3","npm:suspend-react@0.1.3","sha256-7rDr7PSiUZxdobGikKyL2RJn7eJC+fxXwQI88a2mUBY=",1686666749,[],{"desc":"Integrate React Suspense into your apps","license":"MIT"}]
+}

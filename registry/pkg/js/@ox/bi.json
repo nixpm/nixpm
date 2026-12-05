@@ -1,5 +1,8 @@
 {
+  "@oxc-parser/binding-linux-x64-gnu": ["0.132.0","npm:@oxc-parser/binding-linux-x64-gnu@0.132.0","sha256-zPkCDguq0Nb+awK9CQiPM/y5Zz0KMDa6mV4G6iTcgns=",1779103317,[],{"desc":"Oxc Parser Node API","license":"MIT"}],
+  "@oxc-parser/binding-wasm32-wasi": ["0.132.0","npm:@oxc-parser/binding-wasm32-wasi@0.132.0","sha256-pFOiYjLa7MtKu6TkGiMfm5dyrkQhCE3/U3nquvLvrF8=",1779103298,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"Oxc Parser Node API","license":"MIT"}],
   "@oxc-resolver/binding-linux-x64-gnu": ["11.24.2","npm:@oxc-resolver/binding-linux-x64-gnu@11.24.2","sha256-UZ3ZtcICaiF19oRmkSL2cjNfieQt/UIYkTceY0GLWcQ=",1783873844,[],{"desc":"Oxc Resolver Node API","license":"MIT"}],
+  "@oxc-resolver/binding-wasm32-wasi": ["11.21.3","npm:@oxc-resolver/binding-wasm32-wasi@11.21.3","sha256-M9y6GLPQZR+7ntBwvPmfek9GlBSmK+T8wvbfpYPW/yo=",1781743948,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"Oxc Resolver Node API","license":"MIT"}],
   "@oxfmt/binding-linux-x64-gnu": ["0.80.0","npm:@oxfmt/binding-linux-x64-gnu@0.80.0","sha256-HNZIrGzJPLM0NmVAXlKZbPwrC5mLLkfEsGEptvFtwZQ=",1795449657,[],{"desc":"Formatter for the JavaScript Oxidation Compiler","license":"MIT"}],
   "@oxlint/binding-linux-x64-gnu": ["1.95.0","npm:@oxlint/binding-linux-x64-gnu@1.95.0","sha256-8Joz25x2deq1U8BpI3a48NR1+fJl207aTnF4UXP1QQo=",1795449659,[],{"desc":"Linter for the JavaScript Oxidation Compiler","license":"MIT"}]
 }

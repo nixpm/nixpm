@@ -1,0 +1,3 @@
+{
+  "@shuding/opentype.js": ["1.4.0-beta.0","npm:@shuding/opentype.js@1.4.0-beta.0","sha256-4K0NNilzPuD/6YXpFnHVaQpy58OfMkVQPYAElHOuD38=",1661547709,["fflate","string.prototype.codepointat"],{"bin":{"ot":"bin/ot"},"desc":"OpenType font parser","license":"MIT"}]
+}

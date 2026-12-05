@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -119,6 +120,26 @@ func (r *Runner) run(args ...string) (string, string, error) {
 }
 
 func (r *Runner) CurrentSystem() (string, error) {
+	if envSys := strings.TrimSpace(os.Getenv("NIXPM_SYSTEM")); envSys != "" {
+		return envSys, nil
+	}
+	var arch string
+	switch runtime.GOARCH {
+	case "amd64":
+		arch = "x86_64"
+	case "arm64":
+		arch = "aarch64"
+	}
+	var osName string
+	switch runtime.GOOS {
+	case "linux":
+		osName = "linux"
+	case "darwin":
+		osName = "darwin"
+	}
+	if arch != "" && osName != "" {
+		return arch + "-" + osName, nil
+	}
 	out, _, err := r.run("eval", "--impure", "--raw", "--expr", "builtins.currentSystem")
 	if err != nil {
 		return "", err

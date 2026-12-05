@@ -1,0 +1,3 @@
+{
+  "hotscript": ["1.0.13","npm:hotscript@1.0.13","sha256-uYSe/zIUXXUfK/JLlE2540bt93zguhVhu+KwhGU5Z0s=",1688378304,[],{"desc":"A library of composable functions for the type-level! Transform your TypeScript types in any way you want using functions you already know.","license":"ISC"}]
+}

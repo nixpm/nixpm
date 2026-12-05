@@ -1,3 +1,4 @@
 {
+  "@types/inflection": ["1.13.0","npm:@types/inflection@1.13.0","sha256-gALXvtEwtQfkoZSvDI9dtziXWzrN6960Do560bvQxp8=",1631550711,[],{"desc":"TypeScript definitions for inflection","license":"MIT"}],
   "@types/inquirer": ["10.0.0","npm:@types/inquirer@10.0.0","sha256-t3pbRtuDFWgVuUemSP9Hc9WqPaXMCsV7FxP60Cva938=",1793237618,["inquirer"],{"desc":"Stub TypeScript definitions entry for inquirer, which provides its own types definitions","license":"MIT"}]
 }

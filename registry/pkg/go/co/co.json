@@ -2,6 +2,7 @@
   "github.com/containerd/continuity": ["v0.5.0","gomod:github.com/containerd/continuity@v0.5.0","sha256-YTOJZtXPbRBfRlRmVw7JTbFU5mG2N37gC8/FdWZo4UY=",1777423693,["github.com/containerd/log","github.com/opencontainers/go-digest","golang.org/x/sync","golang.org/x/sys","google.golang.org/protobuf"]],
   "github.com/coredns/corefile-migration": ["v1.0.36","gomod:github.com/coredns/corefile-migration@v1.0.36","sha256-6NKlrph4RH9oAJ6WFSu6HTWEX1/Mx3PIJD/N7ueN7k4=",1793064623,["github.com/coredns/caddy"]],
   "github.com/cosmos/cosmos-proto": ["v1.0.0-beta.5","gomod:github.com/cosmos/cosmos-proto@v1.0.0-beta.5","sha256-dFEumueJt+B8A6/7PkzqrIQZ65q6Efco+9DJoYkY6W4=",1713435259,["google.golang.org/protobuf","gotest.tools/v3","pgregory.net/rapid"]],
+  "go.opentelemetry.io/collector/component": ["v1.31.0","gomod:go.opentelemetry.io/collector/component@v1.31.0","sha256-TMsTdvioD3u4xVX4GD7VhfiTUsu4wcKa/y4FXDcuPkI=",1745867057,["go.opentelemetry.io/collector/internal/telemetry"]],
   "go.opentelemetry.io/collector/config/configcompression": ["v1.72.0","gomod:go.opentelemetry.io/collector/config/configcompression@v1.72.0","sha256-U+WyDQWnyEppZ0c1I6ZzuJ3FIsS3Y0Lq8hjd6a1pauE=",1795470540],
   "go.opentelemetry.io/collector/config/confignet": ["v1.72.0","gomod:go.opentelemetry.io/collector/config/confignet@v1.72.0","sha256-ezKseVdLpdxctlBv2E2ZMJedepEbPITUmQM9WHqgBsM=",1795470540],
   "go.opentelemetry.io/collector/config/configretry": ["v1.72.0","gomod:go.opentelemetry.io/collector/config/configretry@v1.72.0","sha256-ucVYcdbQOYYfQpawhj1pjztUBB3Yi0R3Sw1rwb+lk7U=",1795470540],

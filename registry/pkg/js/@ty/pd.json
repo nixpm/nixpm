@@ -1,0 +1,3 @@
+{
+  "@types/pdfkit": ["0.13.4","npm:@types/pdfkit@0.13.4","sha256-4ncVFvoKmpdB2uh1gjxS/3xaGMI7oTSHjvhRohYkhro=",1707471358,["@types/node"],{"desc":"TypeScript definitions for pdfkit","license":"MIT"}]
+}

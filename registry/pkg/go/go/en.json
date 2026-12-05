@@ -1,3 +1,4 @@
 {
-  "github.com/gobuffalo/envy": ["v1.10.2","gomod:github.com/gobuffalo/envy@v1.10.2","sha256-bJphh13LRe7F6coHGfoCPN+BficXrBGEs8pwejQ3SmQ=",1662221195,["github.com/joho/godotenv","github.com/rogpeppe/go-internal"]]
+  "github.com/gobuffalo/envy": ["v1.10.2","gomod:github.com/gobuffalo/envy@v1.10.2","sha256-bJphh13LRe7F6coHGfoCPN+BficXrBGEs8pwejQ3SmQ=",1662221195,["github.com/joho/godotenv","github.com/rogpeppe/go-internal"]],
+  "github.com/googleapis/enterprise-certificate-proxy": ["v0.3.17","gomod:github.com/googleapis/enterprise-certificate-proxy@v0.3.17","sha256-Lu+w1YC5EOxJxzCKorgybJuIGLSi3iVbnDQO5rOmeAA=",1782241075,["golang.org/x/crypto","golang.org/x/sys"]]
 }

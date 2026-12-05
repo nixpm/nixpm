@@ -1,0 +1,3 @@
+{
+  "@iconify/tools": ["5.0.14","npm:@iconify/tools@5.0.14","sha256-KhApKoDsimQRKSCcsJpn1VE0O5XjboUt5/HKc8MXMV8=",1787681283,["@cyberalien/svg-utils","@iconify/types","@iconify/utils","fflate","modern-tar","pathe","svgo"],{"desc":"Collection of functions for cleaning up and parsing SVG for Iconify project","license":"MIT"}]
+}

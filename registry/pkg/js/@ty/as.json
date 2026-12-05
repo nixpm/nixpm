@@ -1,0 +1,4 @@
+{
+  "@types/asn1": ["0.2.4","npm:@types/asn1@0.2.4","sha256-Dvz3zuLYqeHbZlvPPFm1HQwKabI99rsjnqbs4yOXreM=",1700523740,["@types/node"],{"desc":"TypeScript definitions for asn1","license":"MIT"}],
+  "@types/async-lock": ["1.4.2","npm:@types/async-lock@1.4.2","sha256-+RQwybbZpAJrcAJs8yU84BFySgKzDbCKWcNwkLgcs+w=",1699313189,[],{"desc":"TypeScript definitions for async-lock","license":"MIT"}]
+}

@@ -1,3 +1,5 @@
 {
+  "@emmetio/css-abbreviation": ["2.1.8","npm:@emmetio/css-abbreviation@2.1.8","sha256-944k1XepyLcGTBUMbJYKgDvki4190wL+IvI2tAktoHI=",1683705421,["@emmetio/scanner"],{"desc":"Parses Emmet CSS abbreviation into AST tree","license":"MIT"}],
+  "@emmetio/css-parser": ["0.4.1","npm:@emmetio/css-parser@0.4.1","sha256-bOMIDKi/+wOAK9E9xsJKisMi09XJH6X22Eks9hyc5K0=",1762424418,["@emmetio/stream-reader","@emmetio/stream-reader-utils"],{"desc":"CSS/LESS/SCSS fast and minimalistic parser","license":"MIT"}],
   "@emotion/css": ["10.0.27","npm:@emotion/css@10.0.27","sha256-HjCLPaw2TD1SGqXO+sMFP6943lTKsjyR7WTXELlO+mg=",1577056277,[["@emotion/serialize@0.11","@emotion/serialize"],["@emotion/utils@0.11","@emotion/utils"],"babel-plugin-emotion"],{"desc":"a function to serialize css and object styless","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "tlds": ["1.255.0","npm:tlds@1.255.0","sha256-vM0NiGRxC8/AKC3Ca1VBYkhgk8viOrReV0oLxRdKNlQ=",1727438913,[],{"bin":{"tlds":"bin.js"},"desc":"A list of TLDs.","license":"MIT"}]
+}

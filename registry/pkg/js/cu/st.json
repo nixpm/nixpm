@@ -1,3 +1,4 @@
 {
-  "custom-event": ["1.0.1","npm:custom-event@1.0.1","sha256-l5IYtM4ir8mt+rfRrN0B9mF37zqk1ZwuqDso3jExDl4=",1476381234,[],{"desc":"Cross-browser `CustomEvent` constructor","license":"MIT"}]
+  "custom-event": ["1.0.1","npm:custom-event@1.0.1","sha256-l5IYtM4ir8mt+rfRrN0B9mF37zqk1ZwuqDso3jExDl4=",1476381234,[],{"desc":"Cross-browser `CustomEvent` constructor","license":"MIT"}],
+  "custom-media-element": ["1.4.5","npm:custom-media-element@1.4.5","sha256-zKtr8Ab2Dn+i5+WXU/88X0gjDyNzAY4dJ6xy5WKIBGk=",1749488149,[],{"desc":"A custom element for extending the native media elements (<audio> or <video>)","license":"MIT"}]
 }

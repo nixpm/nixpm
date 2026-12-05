@@ -1,3 +1,4 @@
 {
+  "warn-once": ["0.1.1","npm:warn-once@0.1.1","sha256-rMyIpUlLNo01DFvKynFL0xbYA4DnIrxK834GRIk++3U=",1659833066,[],{"desc":"Show a warning once","license":"MIT"}],
   "warning": ["4.0.3","npm:warning@4.0.3","sha256-OST1Pw5OsupWd8xp1wFqcb//g9BMm0QOr49U0A0GuA8=",1549746508,["loose-envify"],{"desc":"A mirror of Facebook's Warning","license":"MIT"}]
 }

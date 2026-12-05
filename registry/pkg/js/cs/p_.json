@@ -1,0 +1,3 @@
+{
+  "csp_evaluator": ["1.1.5","npm:csp_evaluator@1.1.5","sha256-+FZ6FoYWZuL50D1jamXvaBzJJcsNFHxwi/B4j5QeZ9g=",1740033709,[],{"desc":"Evaluate Content Security Policies for a wide range of bypasses and weaknesses","license":"Apache-2.0"}]
+}

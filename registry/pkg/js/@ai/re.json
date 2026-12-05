@@ -1,0 +1,3 @@
+{
+  "@ai-sdk/react": ["2.0.119","npm:@ai-sdk/react@2.0.119","sha256-KwID8kVHRO0D9O8xzKhSd+u2UqtwdKXWlKg30ZebhOw=",1767120914,["@ai-sdk/provider-utils","ai","swr","throttleit"],{"license":"Apache-2.0"}]
+}

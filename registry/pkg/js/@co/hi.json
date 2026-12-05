@@ -1,0 +1,4 @@
+{
+  "@codemirror/highlight": ["0.19.8","npm:@codemirror/highlight@0.19.8","sha256-BtAO2l8sSo6Pp8RiA/V9OFeQ7ZYii5vwjBrxGizgXOE=",1648367145,["@codemirror/language","@codemirror/rangeset","@codemirror/state","@codemirror/view","@lezer/common","style-mod"],{"desc":"Syntax highlighting for the CodeMirror code editor","license":"MIT"}],
+  "@codemirror/history": ["0.19.2","npm:@codemirror/history@0.19.2","sha256-ewR+TilnTlDn9ZSne9Ml0Cg30glzREHHUuyfyhNE4IE=",1641217955,["@codemirror/state","@codemirror/view"],{"desc":"Undo/redo history for the CodeMirror code editor","license":"MIT"}]
+}

@@ -1,3 +1,4 @@
 {
-  "@types/css-tree": ["2.3.11","npm:@types/css-tree@2.3.11","sha256-l9COgRj7BQ2AC7+O8U1RcuvWa8c4wDFMq8K13owHKLc=",1759179742,[],{"desc":"TypeScript definitions for css-tree","license":"MIT"}]
+  "@types/css-tree": ["2.3.11","npm:@types/css-tree@2.3.11","sha256-l9COgRj7BQ2AC7+O8U1RcuvWa8c4wDFMq8K13owHKLc=",1759179742,[],{"desc":"TypeScript definitions for css-tree","license":"MIT"}],
+  "@types/csurf": ["1.11.2","npm:@types/csurf@1.11.2","sha256-V55SO5YKAoaAwQQZVyssqgFeglfTMb5Dbt482vBrqQ8=",1625603938,["@types/express-serve-static-core"],{"desc":"TypeScript definitions for csurf","license":"MIT"}]
 }

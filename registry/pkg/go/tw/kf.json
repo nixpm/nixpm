@@ -1,0 +1,3 @@
+{
+  "github.com/twmb/franz-go/pkg/kfake": ["v0.0.0-20260606182254-a0f8f332c495","gomod:github.com/twmb/franz-go/pkg/kfake@v0.0.0-20260606182254-a0f8f332c495","sha256-XrlMAMRe3ECa0r9rM+aBe3qHSJMXPQEvHGTQRtC/aug=",1780770174,["github.com/twmb/franz-go","github.com/twmb/franz-go/pkg/kmsg","golang.org/x/crypto"]]
+}

@@ -1,0 +1,3 @@
+{
+  "@sanity/migrate": ["6.1.1","npm:@sanity/migrate@6.1.1","sha256-QS+NzDFQPx9sEarM0cSgaRq33Jxt78H5Mr98d0oPZAE=",1774971291,["@sanity/client","@sanity/mutate","@sanity/types","@sanity/util","arrify","console-table-printer","debug","fast-fifo","groq-js","p-map"],{"desc":"Tooling for running data migrations on Sanity.io projects","license":"MIT"}]
+}

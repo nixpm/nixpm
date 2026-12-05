@@ -1,3 +1,4 @@
 {
+  "blake3-wasm": ["2.1.5","npm:blake3-wasm@2.1.5","sha256-3ky09j7ZiRRJArRqe0hdgsZogSKhXyV0aZMcdf1vOkI=",1606638010,[],{"desc":"BLAKE3 hashing for JavaScript: native Node bindings (where available) and WebAssembly","license":"MIT"}],
   "blakejs": ["1.2.1","npm:blakejs@1.2.1","sha256-DSSfCmynUtXdZYxpOB6cvyblqQoeUq39SwgLMm+Qn7Y=",1647797878,[],{"desc":"Pure Javascript implementation of the BLAKE2b and BLAKE2s hash functions","license":"MIT"}]
 }

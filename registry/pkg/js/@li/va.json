@@ -1,0 +1,3 @@
+{
+  "@libav.js/variant-webm-vp9": ["6.7.7","npm:@libav.js/variant-webm-vp9@6.7.7","sha256-DO4mINa3OgDI4Dr0qJCDUMnFpnOVyIB31xTocGXYc80=",1750121333,[],{"desc":"A compilation of the libraries associated with handling audio and video in ffmpeg—libavformat, libavcodec, libavfilter, libavutil and libswresample—for WebAssembly and asm.js, and thus the web. This package includes only one variant.","license":"LGPL-2.1"}]
+}

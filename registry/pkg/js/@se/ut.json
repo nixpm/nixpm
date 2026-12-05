@@ -1,0 +1,3 @@
+{
+  "@sentry/utils": ["7.120.3","npm:@sentry/utils@7.120.3","sha256-GzyKC5twbZ4DD/8k67sIOYLCIRfbrq8Gp0BnhGcE1N0=",1736498777,["@sentry/types"],{"desc":"Utilities for all Sentry JavaScript SDKs","license":"MIT"}]
+}

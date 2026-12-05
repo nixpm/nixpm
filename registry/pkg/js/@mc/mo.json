@@ -1,0 +1,3 @@
+{
+  "@mcp-use/modelcontextprotocol-sdk": ["1.24.3-mcp-use.4","npm:@mcp-use/modelcontextprotocol-sdk@1.24.3-mcp-use.4","sha256-qBOBZR+0osUmn7yi6/SBi/NCkRzY9mHhngVoTiuD9oY=",1765364900,["ajv","ajv-formats","content-type","cors","cross-spawn","eventsource","eventsource-parser","express","express-rate-limit","jose","json-schema-typed","pkce-challenge","raw-body","zod","zod-to-json-schema"],{"desc":"Model Context Protocol implementation for TypeScript","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "go.opentelemetry.io/otel/sdk": ["v1.44.0","gomod:go.opentelemetry.io/otel/sdk@v1.44.0","sha256-JBhahAj5XWCAsLv+/t7kTqZNnvmiEjESLr4TlcTVPOY=",1779900157,["github.com/go-logr/logr","github.com/google/go-cmp","github.com/google/uuid","github.com/stretchr/testify","go.opentelemetry.io/otel","go.opentelemetry.io/otel/metric","go.opentelemetry.io/otel/trace","go.uber.org/goleak","golang.org/x/sys"]]
+}

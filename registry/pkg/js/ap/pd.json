@@ -1,0 +1,3 @@
+{
+  "appdmg": ["0.6.6","npm:appdmg@0.6.6","sha256-h3J+Dbi2Pg+NGMriD3Jjq8msfULyB0SPViA3LIIA/XQ=",1675417826,["async","ds-store","execa","fs-temp","fs-xattr","image-size","is-my-json-valid","minimist","parse-color","path-exists","repeat-string"],{"bin":{"appdmg":"bin/appdmg.js"},"license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@cdktf/node-pty-prebuilt-multiarch": ["0.10.2","npm:@cdktf/node-pty-prebuilt-multiarch@0.10.2","sha256-c9uodEqh/0gFuw0wD6QGKY9GggXuQQtZDuoFIju9zyA=",1744803124,["nan","prebuild-install"],{"desc":"Fork pseudoterminals in Node.JS","license":"MIT"}]
+}

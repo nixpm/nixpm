@@ -1,5 +1,10 @@
 {
   "tree-dump": ["1.1.0","npm:tree-dump@1.1.0","sha256-fj1b26hQ+uyHdh0luLQ9iTeFM7slitSYPNckdRc0jiU=",1756988321,[],{"desc":"Tree or binary tree printer, print any tree to terminal or debug window","license":"Apache-2.0"}],
   "tree-kill": ["1.2.2","npm:tree-kill@1.2.2","sha256-UAq31dhZW/oFNRTicTC9OeMQeju5XZat/f20N2O0PPE=",1576089261,[],{"bin":{"tree-kill":"cli.js"},"desc":"kill trees of processes","license":"MIT"}],
-  "tree-sync": ["1.4.0","npm:tree-sync@1.4.0","sha256-wPhGK3S5rXlCAD/daSLvR6/6S30n7xQ8wzfdQ+qbYV4=",1543971835,[["debug@2","debug"],"fs-tree-diff",["mkdirp@0.5","mkdirp"],"quick-temp","walk-sync"],{"license":"ISC"}]
+  "tree-sitter": ["0.22.4","npm:tree-sitter@0.22.4","sha256-vqPEm0shJ5SEd7Yi/JCSJ1RlwgHDbwC/I3TwNg2AEbY=",1735524322,["node-addon-api","node-gyp-build"],{"desc":"Node.js bindings to the Tree-sitter parsing library","license":"MIT"}],
+  "tree-sitter-javascript": ["0.23.1","npm:tree-sitter-javascript@0.23.1","sha256-Ywps88xfV1zsxEIerHZcvphxihucayn0B7blBtqmsLo=",1731217382,["node-addon-api","node-gyp-build"],{"desc":"JavaScript grammar for tree-sitter","license":"MIT"}],
+  "tree-sitter-python": ["0.23.6","npm:tree-sitter-python@0.23.6","sha256-k93f20Oamaceq28ZBXAzRq1CoMcN268Zln38Qr56BLs=",1734909040,["node-addon-api","node-gyp-build"],{"desc":"Python grammar for tree-sitter","license":"MIT"}],
+  "tree-sitter-typescript": ["0.23.2","npm:tree-sitter-typescript@0.23.2","sha256-8HxBVl3s/M8uf5rhTtIqH2BcEtE1bcKvjoqoLo2irtE=",1731292783,["node-addon-api","node-gyp-build","tree-sitter-javascript"],{"desc":"TypeScript and TSX grammars for tree-sitter","license":"MIT"}],
+  "tree-sync": ["1.4.0","npm:tree-sync@1.4.0","sha256-wPhGK3S5rXlCAD/daSLvR6/6S30n7xQ8wzfdQ+qbYV4=",1543971835,[["debug@2","debug"],"fs-tree-diff",["mkdirp@0.5","mkdirp"],"quick-temp","walk-sync"],{"license":"ISC"}],
+  "treeify": ["1.1.0","npm:treeify@1.1.0","sha256-WJ4EKkeQbrp2ORQxAr4eWIHluyg/j1x/QgRFoSl6xjk=",1518789060,[],{"desc":"converts a JS object into a nice and readable tree structure for the console","license":"MIT"}]
 }

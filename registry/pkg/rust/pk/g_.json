@@ -1,0 +1,3 @@
+{
+  "pkg-config": ["0.3.34","crate:pkg-config@0.3.34","sha256-ukt8CWxZoTEeN3rA/RzXxR0l1rXtXSpRk8N1iHhZGEU=",1786696071,[],{"build":false,"desc":"A library to run the pkg-config system tool at build time in order to be used in\nCargo build scripts.","license":"MIT OR Apache-2.0"}]
+}

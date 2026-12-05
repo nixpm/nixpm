@@ -1,0 +1,3 @@
+{
+  "sirv": ["2.0.4","npm:sirv@2.0.4","sha256-IyDEvLAhA/LXxCHwHqP68SvBF4Q/KwgAJulUOEOpnxE=",1703088635,["@polka/url","mrmime","totalist"],{"desc":"The optimized & lightweight middleware for serving requests to static assets","license":"MIT"}]
+}

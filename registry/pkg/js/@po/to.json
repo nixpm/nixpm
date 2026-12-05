@@ -1,0 +1,4 @@
+{
+  "@portabletext/to-html": ["5.0.2","npm:@portabletext/to-html@5.0.2","sha256-DdphuUlFlpawWQ+57NsPMVnwz5fjEJAJK7sXq8GQiO4=",1772627642,["@portabletext/toolkit","@portabletext/types"],{"desc":"Render Portable Text to HTML","license":"MIT"}],
+  "@portabletext/toolkit": ["5.0.2","npm:@portabletext/toolkit@5.0.2","sha256-9rptmHHYcfQ0zPkI5RWCQoFSR+h4JC+HdeLBid4z49U=",1772625899,["@portabletext/types"],{"desc":"Toolkit of handy utility functions for dealing with Portable Text","license":"MIT"}]
+}

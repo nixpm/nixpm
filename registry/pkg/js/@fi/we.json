@@ -1,0 +1,3 @@
+{
+  "@firebase/webchannel-wrapper": ["1.0.5","npm:@firebase/webchannel-wrapper@1.0.5","sha256-x1s/KmzJxK4EwQf+o5yN9LB6bF1WY8Eqmly6oZwjORg=",1758236889,[],{"desc":"A wrapper of the webchannel packages from closure-library for use outside of a closure compiled application","license":"Apache-2.0"}]
+}

@@ -1,3 +1,4 @@
 {
-  "@angular/http": ["7.2.16","npm:@angular/http@7.2.16","sha256-/bkp/nhnqxYIraMN6xwEGWHAPE8QFRb4kuDvEz8ev5U=",1578514894,[["tslib@1","tslib"]],{"desc":"Angular - the http service","license":"MIT"}]
+  "@angular/http": ["7.2.16","npm:@angular/http@7.2.16","sha256-/bkp/nhnqxYIraMN6xwEGWHAPE8QFRb4kuDvEz8ev5U=",1578514894,[["tslib@1","tslib"]],{"desc":"Angular - the http service","license":"MIT"}],
+  "@animaapp/http-client-figma": ["1.0.3","npm:@animaapp/http-client-figma@1.0.3","sha256-H8U087hpMEO9RtfkNCVxH7MGWr42sv48kCC2zUjPorw=",1739886421,["csvtojson","deepcopy","eventsource","md5"],{"desc":"Anima's HTTP client for Figma REST API","license":"ISC"}]
 }

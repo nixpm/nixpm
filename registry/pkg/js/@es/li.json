@@ -1,0 +1,3 @@
+{
+  "@esbuild/linux-x64": ["0.28.2","npm:@esbuild/linux-x64@0.28.2","sha256-IiVvIQX/NK0aQn6K8nMAL5PXmKaYKmtlG7hsmdYubuU=",1786219128,[],{"desc":"The Linux 64-bit binary for esbuild, a JavaScript bundler.","license":"MIT"}]
+}

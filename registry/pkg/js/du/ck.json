@@ -1,0 +1,3 @@
+{
+  "duck": ["0.1.12","npm:duck@0.1.12","sha256-xb2bNqeYylsY/peIzXrcUYX5AZt0wGrgr4UXu3FRMVU=",1620766202,["underscore"],{"desc":"Rich matchers inspired by Hamcrest. Useful for generating helpful assertion failure messages in tests.","license":"BSD"}]
+}

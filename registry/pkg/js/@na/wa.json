@@ -1,0 +1,6 @@
+{
+  "@napi-rs/wasm-runtime": ["0.2.12","npm:@napi-rs/wasm-runtime@0.2.12","sha256-91it8Z07DuErMwNc3ZAIX+9yXvLGIu+xC+06+XFh/Qs=",1752156241,["@emnapi/core","@emnapi/runtime","@tybys/wasm-util"],{"desc":"Runtime and polyfill for wasm targets","license":"MIT"}],
+  "@napi-rs/wasm-tools": ["1.1.0","npm:@napi-rs/wasm-tools@1.1.0","sha256-Kz9QpdiZ6uN2byF/Ez+LgNvoK6KYcGo+C29bvmMTAQM=",1784913688,[],{"desc":"https://github.com/rustwasm/walrus bindings","license":"MIT"}],
+  "@napi-rs/wasm-tools-linux-x64-gnu": ["1.1.0","npm:@napi-rs/wasm-tools-linux-x64-gnu@1.1.0","sha256-WWMVUaj9Z9ZsqsfkgIPGELI1pX8AjSWoLm3ZJuKPOdU=",1784913618,[],{"desc":"https://github.com/rustwasm/walrus bindings","license":"MIT"}],
+  "@napi-rs/wasm-tools-wasm32-wasi": ["1.1.0","npm:@napi-rs/wasm-tools-wasm32-wasi@1.1.0","sha256-aZlhFwoQ5T2pn9hco412ou1gdnyKqteFGDJho2GhxJs=",1784913683,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"https://github.com/rustwasm/walrus bindings","license":"MIT"}]
+}

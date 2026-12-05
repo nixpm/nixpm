@@ -1,3 +1,4 @@
 {
+  "better_any": ["0.2.1","crate:better_any@0.2.1","sha256-rmeV36/doLNpv1mt8NlpHXMDUQTRHRW467lH4EI0fc4=",1765574862,[],{"build":false,"desc":"Type id and Any for non static types","edition":"2018","features":["any","default"],"license":"MIT OR Apache-2.0"}],
   "better_scoped_tls": ["2.0.0","crate:better_scoped_tls@2.0.0","sha256-NGS8jaDgjE1WcCeyzRjSYqW7svmQ5WXOZKl00JFv57U=",1795156900,["scoped-tls"],{"build":false,"desc":"scoped-tls, but with good error message","license":"Apache-2.0"}]
 }

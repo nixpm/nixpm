@@ -1,0 +1,3 @@
+{
+  "@pnpm/which-version-is-pinned": ["3.0.0","npm:@pnpm/which-version-is-pinned@3.0.0","sha256-7ULxjo7Zc6lQHFPNfRu7VZ5T4O/lryiYeh3WD3JVmQk=",1656767663,["semver-utils"],{"desc":"Takes a version spec and returns which version is pinned by it","license":"MIT"}]
+}

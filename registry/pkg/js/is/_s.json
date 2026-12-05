@@ -6,6 +6,7 @@
   "is-ssh": ["1.4.1","npm:is-ssh@1.4.1","sha256-kyiuNjE7aLn3EdOV+baMu9qGBx7lGTl/J6EwGtb9HEI=",1739477813,["protocols"],{"desc":"Check if an input value is a ssh url or not.","license":"MIT"}],
   "is-standalone-pwa": ["0.1.1","npm:is-standalone-pwa@0.1.1","sha256-fQnC52PqA8tq8OVuH4ZtMJvq3l8NUpVDcWPIQGMsXGQ=",1730978014,[],{"desc":"Detect if PWA is running in standalone mode","license":"MIT"}],
   "is-stream": ["4.0.1","npm:is-stream@4.0.1","sha256-4KwXB52nU6MxJXn4pCwl9jNREthjdCd4PFwKUdxZa6A=",1708370052,[],{"desc":"Check if something is a Node.js stream","license":"MIT"}],
+  "is-stream-ended": ["0.1.4","npm:is-stream-ended@0.1.4","sha256-2Kb/ifaWK6BJ56JMJQk7gJzs9HvsBrboq3BGeVdOAbE=",1522622966,[],{"desc":"Check if a stream has ended","license":"MIT"}],
   "is-stream@1": ["1.1.0","npm:is-stream@1.1.0","sha256-8fAw+WPWodAWy1fYEX1/2r/OSGINjzccB2Nw+VUluRA=",1460446915,[],{"desc":"Check if something is a Node.js stream","license":"MIT","pkg":"is-stream"}],
   "is-stream@2": ["2.0.1","npm:is-stream@2.0.1","sha256-Fh80EDj5F2Taioq1Q5Q877MARryNTEB3CzpqWiSUlJQ=",1627296664,[],{"desc":"Check if something is a Node.js stream","license":"MIT","pkg":"is-stream"}],
   "is-stream@3": ["3.0.0","npm:is-stream@3.0.0","sha256-1vnXxC/Da9IMv3J4hSA9lMDFmDrk+fxRkTAt0OLYcPk=",1628592734,[],{"desc":"Check if something is a Node.js stream","license":"MIT","pkg":"is-stream"}],

@@ -1,0 +1,4 @@
+{
+  "@mcp-ui/client": ["5.17.3","npm:@mcp-ui/client@5.17.3","sha256-K3hVGiN3ycm8Axjdo252enB+3zXd2b0GViMNUb4WDAc=",1766250649,["@modelcontextprotocol/sdk","@quilted/threads","@r2wc/react-to-web-component","@remote-dom/core","@remote-dom/react"],{"desc":"mcp-ui Client SDK","license":"Apache-2.0"}],
+  "@mcp-use/cli": ["2.7.0","npm:@mcp-use/cli@2.7.0","sha256-rCn1vF3maM/L2Dg6c95R2TM+VyANKgynOQD23rtyvGM=",1766079101,["@mcp-use/inspector","@tailwindcss/vite","@vitejs/plugin-react","chalk","chokidar","commander","dotenv","esbuild","globby","mcp-use","open","tsx","vite","ws","zod"],{"bin":{"mcp-use":"dist/index.cjs"},"desc":"The mcp-use CLI is a tool for building and deploying MCP servers with support for ChatGPT Apps, Code Mode, OAuth, Notifications, Sampling, Observability and more.","license":"MIT"}]
+}

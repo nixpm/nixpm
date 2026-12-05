@@ -1,0 +1,5 @@
+{
+  "@firebase/performance": ["0.7.7","npm:@firebase/performance@0.7.7","sha256-TVV4Sp6F8o6oqJCOvq4+362mCU7HOgIRO9hwrA+c55w=",1751302072,["@firebase/component","@firebase/installations","@firebase/logger","@firebase/util","tslib","web-vitals"],{"desc":"Firebase performance for web","license":"Apache-2.0"}],
+  "@firebase/performance-compat": ["0.2.23","npm:@firebase/performance-compat@0.2.23","sha256-J4m9f/3CtlkJhm8VZbvAsdfRcRb3Ix97RcimlCJCte0=",1772207862,["@firebase/component","@firebase/logger","@firebase/performance","@firebase/performance-types","@firebase/util","tslib"],{"desc":"The compatibility package of Firebase Performance","license":"Apache-2.0"}],
+  "@firebase/performance-types": ["0.2.3","npm:@firebase/performance-types@0.2.3","sha256-R6DjHdJVoK/ugPUolRuDkDVD8qn1qqT+T1gumXSABrY=",1731597558,[],{"desc":"@firebase/performance Types","license":"Apache-2.0"}]
+}

@@ -1,3 +1,4 @@
 {
-  "@samverschueren/stream-to-observable": ["0.3.1","npm:@samverschueren/stream-to-observable@0.3.1","sha256-gKZAVPqlKz/0RrUoM9hCTGXHrkkcJ17sATqfxwp08F4=",1596971178,["any-observable"],{"desc":"Convert Node Streams into ECMAScript-Observables","license":"MIT"}]
+  "@samverschueren/stream-to-observable": ["0.3.1","npm:@samverschueren/stream-to-observable@0.3.1","sha256-gKZAVPqlKz/0RrUoM9hCTGXHrkkcJ17sATqfxwp08F4=",1596971178,["any-observable"],{"desc":"Convert Node Streams into ECMAScript-Observables","license":"MIT"}],
+  "@sanity/studio-secrets": ["3.0.3","npm:@sanity/studio-secrets@3.0.3","sha256-ExdWTydDE2jb+OYLKLUEvaqRCpxm+Q/t2F2Pn6aQ6j4=",1766072141,["@sanity/incompatible-plugin","@sanity/ui"],{"desc":"React hooks and UI for reading and managing secrets in a Sanity Studio. This is a good pattern for keeping configuration secret. Instead of using environment variables which would be bundled with the Studio source (it is an SPA), we store s","license":"MIT"}]
 }

@@ -1,0 +1,4 @@
+{
+  "@expo/devcert": ["1.2.1","npm:@expo/devcert@1.2.1","sha256-DIN19OppciSuBiAZ4kXnqYnOBFJQwUGnOIDE9/EiiE4=",1764914406,["@expo/sudo-prompt","debug"],{"desc":"Generate trusted local SSL/TLS certificates for local SSL development","license":"MIT"}],
+  "@expo/devtools": ["57.0.1","npm:@expo/devtools@57.0.1","sha256-zxVIFxVr5G1tBTZzH8dfRxT4X6BQkZCTsusfGzmCBsA=",1784109629,["chalk"],{"desc":"DevTools plugin helpers for Expo","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@graphql-tools/delegate": ["12.0.14","npm:@graphql-tools/delegate@12.0.14","sha256-WTP6b9sjBN9sgHym19XPZ+3NnTWjrpICARVwt2CSx3Y=",1776249856,["@graphql-tools/batch-execute","@graphql-tools/executor","@graphql-tools/schema","@graphql-tools/utils","@repeaterjs/repeater","@whatwg-node/promise-helpers","dataloader","tslib"],{"desc":"A set of utils for faster development of GraphQL tools","license":"MIT"}]
+}

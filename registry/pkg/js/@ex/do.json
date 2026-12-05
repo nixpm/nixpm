@@ -1,0 +1,3 @@
+{
+  "@expo/dom-webview": ["57.0.1","npm:@expo/dom-webview@57.0.1","sha256-lCPetm1o/DOR1NsrFH9u5B2hv85G3CZ+PJP2WqGHe2o=",1784109586,[],{"desc":"A WebView specifically designed for Expo DOM components","license":"MIT"}]
+}

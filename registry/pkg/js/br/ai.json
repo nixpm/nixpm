@@ -1,0 +1,3 @@
+{
+  "braintrust": ["3.27.0","npm:braintrust@3.27.0","sha256-YLsr+MUQpveZMpqDTVmsTQFyKeIHPi30fagctQPfJXI=",1785862599,["@next/env","@vercel/functions","acorn","acorn-import-attributes","ajv","argparse","astring","cjs-module-lexer","cli-progress","cli-table3","cors","dotenv","esbuild","esquery","eventsource-parser","express","http-errors","meriyah","minimatch","module-details-from-path","mustache","pluralize","semifies","simple-git","source-map","termi-link","unplugin","uuid","zod-to-json-schema"],{"bin":{"braintrust":"dist/cli.js","bt":"bin/bt"},"desc":"SDK for integrating Braintrust","license":"MIT"}]
+}

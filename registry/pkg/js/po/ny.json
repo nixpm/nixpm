@@ -1,0 +1,3 @@
+{
+  "pony-cause": ["2.1.8","npm:pony-cause@2.1.8","sha256-bppmx1+rW5GBvSQjQ0tecF0nVjglbBKEmOcRlq3OEyY=",1668790005,[],{"desc":"Ponyfill and helpers for Error Causes","license":"0BSD"}]
+}

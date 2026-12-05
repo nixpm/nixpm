@@ -1,3 +1,4 @@
 {
-  "ts-loader": ["9.6.2","npm:ts-loader@9.6.2","sha256-IaVNV7Ys0DVOWfmLBULgmg4kTHDVEIDCl+anJXuMwSE=",1782112816,[["chalk@4","chalk"],"picomatch",["source-map@0.7","source-map"]],{"desc":"TypeScript loader for webpack","license":"MIT"}]
+  "ts-loader": ["9.6.2","npm:ts-loader@9.6.2","sha256-IaVNV7Ys0DVOWfmLBULgmg4kTHDVEIDCl+anJXuMwSE=",1782112816,[["chalk@4","chalk"],"picomatch",["source-map@0.7","source-map"]],{"desc":"TypeScript loader for webpack","license":"MIT"}],
+  "ts-log": ["2.2.4","npm:ts-log@2.2.4","sha256-phU7mj619BZWQBWmDdi5m7nLAwotwc+cEy4rM3KiG4Y=",1635320163,[],{"desc":"Abstract logger TypeScript interface with a dummy logger that does nothing, useful for libraries.","license":"MIT"}]
 }

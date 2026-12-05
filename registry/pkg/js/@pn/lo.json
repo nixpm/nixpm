@@ -1,0 +1,8 @@
+{
+  "@pnpm/lockfile-file": ["5.3.8","npm:@pnpm/lockfile-file@5.3.8","sha256-wb8b5ebl9KWNhrx6ps+/WCVkCp2bZvxwQz/YJFNWtJE=",1665418317,["@pnpm/constants","@pnpm/error","@pnpm/git-utils","@pnpm/lockfile-types","@pnpm/merge-lockfile-changes","@pnpm/types","@zkochan/rimraf","comver-to-semver","dependency-path","js-yaml","normalize-path","ramda","semver","sort-keys","strip-bom","write-file-atomic"],{"desc":"Read/write pnpm-lock.yaml files","license":"MIT"}],
+  "@pnpm/lockfile-to-pnp": ["1.0.5","npm:@pnpm/lockfile-to-pnp@1.0.5","sha256-RJJrz7e17d7JlMDDJqTe1AiycMPBWD7/bxfBBxpysso=",1665418354,["@pnpm/lockfile-file","@pnpm/lockfile-utils","@pnpm/types","@yarnpkg/pnp","dependency-path","normalize-path","ramda"],{"desc":"Creates a Plug'n'Play file from a pnpm-lock.yaml","license":"MIT"}],
+  "@pnpm/lockfile-types": ["4.3.3","npm:@pnpm/lockfile-types@4.3.3","sha256-cRPtBSUdEh3GLvWMh/noQYf5MFoMp4F4KP6tuxa02WE=",1664758335,["@pnpm/types"],{"desc":"Types for the pnpm-lock.yaml lockfile","license":"MIT"}],
+  "@pnpm/lockfile-utils": ["4.2.6","npm:@pnpm/lockfile-utils@4.2.6","sha256-xwzCRQOD+fdxBhdHnwDmf7dSyJat9VvoYHYMbi5ssSA=",1664758697,["@pnpm/lockfile-types","@pnpm/resolver-base","@pnpm/types","dependency-path","get-npm-tarball-url","ramda"],{"desc":"Utils for dealing with pnpm-lock.yaml","license":"MIT"}],
+  "@pnpm/lockfile-walker": ["5.0.15","npm:@pnpm/lockfile-walker@5.0.15","sha256-hUjpa5HTed4IWpJdZMg3xQH7lRN1PCR57dOvLOiaDz8=",1664758704,["@pnpm/lockfile-types","@pnpm/types","dependency-path","ramda"],{"desc":"Walk over all the dependencies in a lockfile","license":"MIT"}],
+  "@pnpm/logger": ["4.0.0","npm:@pnpm/logger@4.0.0","sha256-avz0+1Mq+zdIIp8h60D4sApfL2+4ya0pY4wR3kvvh30=",1617541381,["bole","ndjson"],{"desc":"Logger for pnpm","license":"MIT"}]
+}

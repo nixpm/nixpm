@@ -1,0 +1,3 @@
+{
+  "@sanity/schema": ["5.21.0","npm:@sanity/schema@5.21.0","sha256-f6B0a8euj/RiEuaivR8nL/KlWoEZYwmX6Z7LsSDsDeo=",1776264191,["@sanity/descriptors","@sanity/generate-help-url","@sanity/types","arrify","groq-js","humanize-list","leven","lodash-es","object-inspect"],{"license":"MIT"}]
+}

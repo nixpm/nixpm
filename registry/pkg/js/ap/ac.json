@@ -1,0 +1,3 @@
+{
+  "apache-arrow": ["21.2.0","npm:apache-arrow@21.2.0","sha256-s2j7MIxnrVejCv1BjyLl11Gde0LSlNGhUWdItii+u1Y=",1784597598,["@types/node","flatbuffers","json-with-bigint","tslib"],{"bin":{"arrow2csv":"bin/arrow2csv.js"},"desc":"Apache Arrow columnar in-memory format","license":"Apache-2.0"}]
+}

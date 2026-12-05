@@ -1,0 +1,3 @@
+{
+  "@actions/github": ["9.1.0","npm:@actions/github@9.1.0","sha256-4MgetA+TB6IEPncQi3712biurhb5Kso2ddCU86cqjE4=",1775679438,["@actions/http-client","@octokit/core","@octokit/plugin-paginate-rest","@octokit/plugin-rest-endpoint-methods","@octokit/request","@octokit/request-error","undici"],{"desc":"Actions github lib","license":"MIT"}]
+}

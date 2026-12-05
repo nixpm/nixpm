@@ -1,0 +1,3 @@
+{
+  "@otplib/core": ["13.5.0","npm:@otplib/core@13.5.0","sha256-eB3wGXuJR0mOoFS64PRww0jbFSMmidQnb7aXxwRKTmw=",1787323536,[],{"desc":"Core interfaces, types, and crypto abstraction for otplib","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "lop": ["0.4.2","npm:lop@0.4.2","sha256-F6eagbd0ixICtuN0I7ZYPpT/rUap8snb0fQtkl+6N1M=",1725294555,["duck","option","underscore"],{"desc":"Create parsers using parser combinators with helpful error messages","license":"BSD-2-Clause"}]
+}

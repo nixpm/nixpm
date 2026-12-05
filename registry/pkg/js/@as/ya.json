@@ -1,0 +1,3 @@
+{
+  "@astrojs/yaml2ts": ["0.2.4","npm:@astrojs/yaml2ts@0.2.4","sha256-x3E/PF8w8Jal/wXVQszgXqRaYoth091mxpY0dc5s27Y=",1779116263,["yaml"],{"desc":"Package to convert a YAML string to a Volar VirtualCode, to be used by the Astro language server to provide intellisense","license":"MIT"}]
+}

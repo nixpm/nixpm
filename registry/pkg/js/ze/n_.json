@@ -1,0 +1,4 @@
+{
+  "zen-observable": ["0.8.15","npm:zen-observable@0.8.15","sha256-FP0gEH1zxpD9/HG8QoFWJABqOA7bxUP/P9yUDcsQnqg=",1574188483,[],{"desc":"An Implementation of ES Observables","license":"MIT"}],
+  "zen-observable-ts": ["1.2.5","npm:zen-observable-ts@1.2.5","sha256-uUV/v3oYNqJM5Wumv+B7Kk6Zu1Bhgj6Xttci318TDSY=",1652460456,["zen-observable"],{"desc":"Thin wrapper around zen-observable and @types/zen-observable, to support ESM exports as well as CommonJS exports","license":"MIT"}]
+}

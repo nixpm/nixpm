@@ -2,6 +2,7 @@
   "text-decoder": ["1.2.7","npm:text-decoder@1.2.7","sha256-sUU8K5zzWYLS1ijp2oszUO+wFOfQ2EVgFN8+JjUSyco=",1771237259,["b4a"],{"desc":"Streaming text decoder that preserves multibyte Unicode characters","license":"Apache-2.0"}],
   "text-extensions": ["1.9.0","npm:text-extensions@1.9.0","sha256-lyAmPqyBeisA7SnrwAF4dJ3o9thKbAycUl5KbJz6UTU=",1539460298,[],{"desc":"List of text file extensions","license":"MIT"}],
   "text-hex": ["1.0.0","npm:text-hex@1.0.0","sha256-BJojy+PGqJiJLk5VlJHBZt0KHAzKXlqAlBb/vG6aRcQ=",1531822161,[],{"desc":"Generate a hex color from the given text","license":"MIT"}],
+  "text-security": ["3.2.1","npm:text-security@3.2.1","sha256-LtgKJbF8L+J0mlV6OXeww3jyq1eJjJRQc8eb0HqwWj0=",1617474971,[],{"desc":"Cross-browser alternative to -webkit-text-security","license":"SIL"}],
   "text-segmentation": ["1.0.3","npm:text-segmentation@1.0.3","sha256-KmQa2qKaP4W2JrcAIc00AXGtuwKvYVAHW8UrvLI9x2Y=",1642862756,["utrie"],{"license":"MIT"}],
   "text-table": ["0.2.0","npm:text-table@0.2.0","sha256-5aLlgyS88H30N4WzcI5Qz3o1o65EGaNt8BaYxKkTzF4=",1380945086,[],{"desc":"borderless text tables with alignment","license":"MIT"}],
   "textextensions": ["6.11.0","npm:textextensions@6.11.0","sha256-TIKVCnkoWgsSbi0hnE02jgHtKT5ExZmuaiADY5LMFeA=",1703836205,["editions"],{"desc":"A package that contains an array of every single file extension there is for text files","license":"Artistic-2.0"}],

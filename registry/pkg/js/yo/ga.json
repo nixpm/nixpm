@@ -1,0 +1,4 @@
+{
+  "yoga-layout-prebuilt": ["1.10.0","npm:yoga-layout-prebuilt@1.10.0","sha256-2NJv2rwq/hxyFALSMHTPxOkNbhgjl72yRmJ4tGcUyHY=",1601736985,["@types/yoga-layout"],{"desc":"Prebuilt yoga-layout package","license":"MIT"}],
+  "yoga-wasm-web": ["0.3.3","npm:yoga-wasm-web@0.3.3","sha256-6D00mS3Q3JAfqC/6ZD7rKGhdkfkSfgsaLAoOxfKRjOM=",1678805577,[],{"license":"MIT"}]
+}

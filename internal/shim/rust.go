@@ -43,6 +43,9 @@ func assembleRust(ctx *Context, report *AssemblyReport) error {
 	if linker != "" {
 		args = append(args, "-C", "linker="+linker)
 	}
+	if moldBinDir := ctx.Lockfile.Toolchains.LinkerMold; moldBinDir != "" {
+		args = append(args, "-C", "link-arg=-B"+moldBinDir, "-C", "link-arg=-fuse-ld=mold")
+	}
 
 	// Direct Rust dependencies -> --extern <crate_alias>=<storePath>/<artifact>
 	for _, d := range ctx.Graph.Direct {

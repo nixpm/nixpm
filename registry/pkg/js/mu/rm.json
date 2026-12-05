@@ -1,0 +1,4 @@
+{
+  "murmur-32": ["0.2.0","npm:murmur-32@0.2.0","sha256-V6JMqUgDXyzJ6o/z8GHhzJpDWWoFZ4OvTodJ29O5C6c=",1589828046,["encode-utf8","fmix","imul"],{"license":"MIT"}],
+  "murmurhash": ["2.0.1","npm:murmurhash@2.0.1","sha256-BjHVFIJ7mSO+utrY8IQ68kXER51gkZBdy9ByxNETPgs=",1653166481,[],{"desc":"A Node.js module for the optimized JavaScript implementation of the MurmurHash algorithms.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@scalar/client-side-rendering": ["0.3.4","npm:@scalar/client-side-rendering@0.3.4","sha256-IbjvJzQUp9eL9uCaPxZR0mSn9gMoJbd6xD42ctCpv14=",1784239799,["@scalar/schemas","@scalar/types","@scalar/validation"],{"desc":"Client-side rendering for the Scalar API Reference using the CDN","license":"MIT"}]
+}

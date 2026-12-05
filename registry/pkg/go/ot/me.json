@@ -1,0 +1,4 @@
+{
+  "go.opentelemetry.io/otel/metric": ["v1.44.0","gomod:go.opentelemetry.io/otel/metric@v1.44.0","sha256-gyzm/XJGzwq6c6OwQGco4cSUfJIJNYwrh/zP9uUOYME=",1779900157,["github.com/stretchr/testify","go.opentelemetry.io/otel@base"]],
+  "go.opentelemetry.io/otel/sdk/metric": ["v1.44.0","gomod:go.opentelemetry.io/otel/sdk/metric@v1.44.0","sha256-slYYd8uUiFJ4zhAarnkowu2Ucs3vtLMpA97dqV22L4w=",1779900157,["github.com/go-logr/logr","github.com/go-logr/stdr","github.com/google/go-cmp","github.com/google/uuid","github.com/stretchr/testify","go.opentelemetry.io/otel","go.opentelemetry.io/otel/metric","go.opentelemetry.io/otel/sdk","go.opentelemetry.io/otel/trace"]]
+}

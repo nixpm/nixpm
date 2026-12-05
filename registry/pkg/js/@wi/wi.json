@@ -1,0 +1,4 @@
+{
+  "@wistia/wistia-player": ["0.4.1","npm:@wistia/wistia-player@0.4.1","sha256-Qo2iP0vCbHNn/qTuo+qvHWx0fAWTtHwE7PUa7cEfb6c=",1768574088,["dotenv-webpack","iso8601-duration","lodash.merge","mux-embed","preact"],{"desc":"An embeddable wistia-player web component and React wrapper to add responsive, lightweight, and SEO-friendly videos to your site.","license":"MIT"}],
+  "@wistia/wistia-player-react": ["0.4.1","npm:@wistia/wistia-player-react@0.4.1","sha256-76j91Jq++8GXHsjABYClMnd2+an0HHHu/vp2UpvBVVU=",1768574089,["@wistia/type-guards","@wistia/wistia-player"],{"desc":"An embeddable wistia-player web component and React wrapper to add responsive, lightweight, and SEO-friendly videos to your site.","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@google-cloud/firestore": ["7.11.1","npm:@google-cloud/firestore@7.11.1","sha256-OxkQ7auIzvJwJ47NtLIng30Uwq4OV+vQXDlmYdFao1A=",1747239553,["@opentelemetry/api","fast-deep-equal","functional-red-black-tree","google-gax","protobufjs"],{"desc":"Firestore Client Library for Node.js","license":"Apache-2.0"}]
+}

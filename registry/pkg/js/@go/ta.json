@@ -1,0 +1,3 @@
+{
+  "@google-cloud/tasks": ["6.0.1","npm:@google-cloud/tasks@6.0.1","sha256-IL7SlOEa2D57H2+nWvSu3T83JQu3K/1q8YAgFrcA59Q=",1742430904,["google-gax"],{"desc":"Cloud Tasks API client for Node.js","license":"Apache-2.0"}]
+}

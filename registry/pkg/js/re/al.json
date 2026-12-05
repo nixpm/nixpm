@@ -1,4 +1,5 @@
 {
   "real-require": ["1.0.0","npm:real-require@1.0.0","sha256-tUgjSIUC1mcidfAliTwsuAYOYrDxiiWCtaAIY4tDfiM=",1773509309,[],{"desc":"Keep require and import consistent after bundling or transpiling","license":"MIT"}],
-  "real-require@0.1": ["0.1.0","npm:real-require@0.1.0","sha256-f7NmNNhyEOgGlUPLcDME6Y1jchJEWqp/sMzAW5Nq2AM=",1636110252,[],{"desc":"Keep require and import consistent after bundling or transpiling","license":"MIT","pkg":"real-require"}]
+  "real-require@0.1": ["0.1.0","npm:real-require@0.1.0","sha256-f7NmNNhyEOgGlUPLcDME6Y1jchJEWqp/sMzAW5Nq2AM=",1636110252,[],{"desc":"Keep require and import consistent after bundling or transpiling","license":"MIT","pkg":"real-require"}],
+  "realpath-missing": ["1.1.0","npm:realpath-missing@1.1.0","sha256-e8CtNprG0ytQiq1FlIlVxTRdYys/moNl+GLLYvEQY34=",1613084030,[],{"desc":"Canonicalize by following every symlink in every component of the given name recursively, without requirements on components existence","license":"MIT"}]
 }

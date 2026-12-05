@@ -1,3 +1,5 @@
 {
-  "@braintree/sanitize-url": ["7.1.2","npm:@braintree/sanitize-url@7.1.2","sha256-8z6lzwZHkhWwwHAhF7/A6A+71oYjgNcrcDvRExurURk=",1769710728,[],{"desc":"A url sanitizer","license":"MIT"}]
+  "@braintree/sanitize-url": ["7.1.2","npm:@braintree/sanitize-url@7.1.2","sha256-8z6lzwZHkhWwwHAhF7/A6A+71oYjgNcrcDvRExurURk=",1769710728,[],{"desc":"A url sanitizer","license":"MIT"}],
+  "@bruits/satteri-linux-x64-gnu": ["0.10.5","npm:@bruits/satteri-linux-x64-gnu@0.10.5","sha256-oGSQNfAjMyVZoo3F6DTh6UHf6q5w2UGThJM3ExdduTU=",1787171919,[],{"desc":"High-performance Markdown and MDX processing","license":"MIT"}],
+  "@bruits/satteri-wasm32-wasi": ["0.10.5","npm:@bruits/satteri-wasm32-wasi@0.10.5","sha256-kApT5jupzI46aYFO4iu6nBroRwj7DJZwMnHSjVW4rRA=",1787171742,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"High-performance Markdown and MDX processing","license":"MIT"}]
 }

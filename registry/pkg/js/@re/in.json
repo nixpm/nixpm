@@ -1,3 +1,4 @@
 {
+  "@react-aria/interactions": ["3.27.0","npm:@react-aria/interactions@3.27.0","sha256-a++JmfHi3ofq9LWxXzUPuWWdvGUxiCIom711CQxXHhk=",1770166329,["@react-aria/ssr","@react-aria/utils","@react-stately/flags","@react-types/shared","@swc/helpers"],{"desc":"Spectrum UI components in React","license":"Apache-2.0"}],
   "@react-dnd/invariant": ["4.0.2","npm:@react-dnd/invariant@4.0.2","sha256-VIQIXvfkOkHzSt1STDLg9V354V4QUB6TORL3k7opZnQ=",1650400265,[],{"desc":"invariantx","license":"MIT"}]
 }

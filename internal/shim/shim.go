@@ -28,6 +28,8 @@ type Context struct {
 	Graph      *nix.ResolvedGraph
 	// Optional map of package $out storePath -> realized $src output storePath (populated by `nixpm install --with-src`)
 	SrcPaths map[string]string
+	// Optional map of JS package $out storePath -> realized $types output storePath (auto-populated for TypeScript projects)
+	TypesPaths map[string]string
 	// Optional multi-app monorepo scoping: when App != nil, shims are assembled in
 	// isolation under .nixpm/apps/<App.Name>/ without wiping other apps!
 	App *manifest.AppConfig
@@ -241,7 +243,9 @@ func writeEnvScript(ctx *Context, nixpmRoot string, hasJS, hasGo, hasRust bool) 
 	fmt.Fprintf(&b, "export PATH=%q:\"$PATH\"\n", filepath.Join(nixpmRoot, "bin"))
 	if hasJS {
 		fmt.Fprintf(&b, "export NIXPM_NODE_MODULES=%q\n", filepath.Join(nixpmRoot, "js", "node_modules"))
-		fmt.Fprintf(&b, "export NODE_COMPILE_CACHE=\"${NODE_COMPILE_CACHE:-%s}\"\n", filepath.Join(nixpmRoot, "js", "v8-cache"))
+		fmt.Fprintf(&b, "_nixpm_v8_cache=\"${XDG_CACHE_HOME:-${HOME:+$HOME/.cache}}/nixpm/v8-cache\"\n")
+		fmt.Fprintf(&b, "if [ \"$_nixpm_v8_cache\" = \"/nixpm/v8-cache\" ]; then _nixpm_v8_cache=%q; fi\n", filepath.Join(nixpmRoot, "js", "v8-cache"))
+		b.WriteString("export NODE_COMPILE_CACHE=\"${NODE_COMPILE_CACHE:-$_nixpm_v8_cache}\"\n")
 		loaderURL := "file://" + filepath.ToSlash(filepath.Join(nixpmRoot, "js", "nixpm-loader.mjs"))
 		b.WriteString("if [ \"${NIXPM_NO_FAST_LOADER:-}\" != \"1\" ]; then\n")
 		fmt.Fprintf(&b, "  case \" ${NODE_OPTIONS:-} \" in\n")

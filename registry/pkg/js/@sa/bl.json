@@ -1,0 +1,5 @@
+{
+  "@sanity/block-tools": ["3.70.0","npm:@sanity/block-tools@3.70.0","sha256-cV7m9Apa6wTtWK0ztqnRPBi0giA+FsesZ5cICzeWiyQ=",1736868865,["@sanity/types","get-random-values-esm","lodash"],{"desc":"Can format HTML, Slate JSON or Sanity block array into any other format.","license":"MIT"}],
+  "@sanity/blueprints": ["0.15.2","npm:@sanity/blueprints@0.15.2","sha256-1RHyUgdFSn0+EnjzW3w0ZQePc/4AFnU+FH0DpXrcEwY=",1776090775,[],{"desc":"Helper methods and type definitions for Sanity Blueprints","license":"MIT"}],
+  "@sanity/blueprints-parser": ["0.4.0","npm:@sanity/blueprints-parser@0.4.0","sha256-ePgOteIHe2J/VoOJ0cHlWzz9Ea94wE1LudGYhB0bNnM=",1770826949,[],{"desc":"A parser and validator for Sanity Blueprint documents.","license":"MIT"}]
+}

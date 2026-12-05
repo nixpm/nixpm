@@ -1,3 +1,4 @@
 {
+  "@sentry/bundler-plugin-core": ["4.6.1","npm:@sentry/bundler-plugin-core@4.6.1","sha256-dkQCA47DyIsTuSEAK9M/hwSUORkJBaaf7PA0+vRwDIk=",1763635451,["@babel/core","@sentry/babel-plugin-component-annotate","@sentry/cli","dotenv","find-up","glob","magic-string","unplugin"],{"desc":"Sentry Bundler Plugin Core","license":"MIT"}],
   "@sentry/bundler-plugins": ["11.19.0","npm:@sentry/bundler-plugins@11.19.0","sha256-U5c6eGr6fhfL+I5ZrDAncXpfRu8ACtO45/pKL0TvIBc=",1795699943,["@sentry/core",["dotenv@17","dotenv"],"glob","magic-string",["oxc-parser@0.152","oxc-parser"],"sentry"],{"desc":"Sentry Bundler Plugins","license":"MIT"}]
 }

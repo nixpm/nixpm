@@ -1,3 +1,4 @@
 {
-  "rtl-css-js": ["1.16.1","npm:rtl-css-js@1.16.1","sha256-Rf5lFzhFjgtlawXJ/6fVlkzTD0U0XhTnTmoh1CjD75g=",1671636853,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Right To Left conversion for CSS in JS objects","license":"MIT"}]
+  "rtl-css-js": ["1.16.1","npm:rtl-css-js@1.16.1","sha256-Rf5lFzhFjgtlawXJ/6fVlkzTD0U0XhTnTmoh1CjD75g=",1671636853,[["@babel/runtime@7","@babel/runtime"]],{"desc":"Right To Left conversion for CSS in JS objects","license":"MIT"}],
+  "rtl-detect": ["1.1.2","npm:rtl-detect@1.1.2","sha256-xGIbwpTGhAR0H1z/F6/YyWJ2VcrwPJR08c47C51eDdo=",1698128593,[],{"desc":"Library will help you to detect if the locale is right-to-left language.","license":"BSD-3-Clause"}]
 }

@@ -1,0 +1,9 @@
+{
+  "@segment/analytics-core": ["1.8.2","npm:@segment/analytics-core@1.8.2","sha256-hsGUIZQfbZlWBh2skG1R1AWqwm02lLgBr1Cz8RRrKXY=",1752077253,["@lukeed/uuid","@segment/analytics-generic-utils","dset","tslib"],{"license":"MIT"}],
+  "@segment/analytics-generic-utils": ["1.2.0","npm:@segment/analytics-generic-utils@1.2.0","sha256-RKmRzRq52fz83wUGN6ZOJ3RmPAZGDNJu5tetqKdz+JU=",1709743479,["tslib"],{"license":"MIT"}],
+  "@segment/analytics-next": ["1.81.1","npm:@segment/analytics-next@1.81.1","sha256-BP6S8Undhx0uBoq51XifDq5WiYUu7+QlpD2G9JB/n4Q=",1752077254,["@lukeed/uuid","@segment/analytics-core","@segment/analytics-generic-utils","@segment/analytics-page-tools","@segment/analytics.js-video-plugins","@segment/facade","dset","js-cookie","node-fetch","tslib","unfetch"],{"license":"MIT"}],
+  "@segment/analytics-page-tools": ["1.0.0","npm:@segment/analytics-page-tools@1.0.0","sha256-wLOBfthxMrywKboqGSR3rodJd/7PnOfyEBcUapqAE0g=",1744687052,["tslib"],{"license":"MIT"}],
+  "@segment/analytics-react-native": ["2.24.0","npm:@segment/analytics-react-native@2.24.0","sha256-ho7A9Cp8J6Ni/d45cBRsNA/MbRmYYQheoYkNSCc0/a8=",1784927559,["@segment/tsub","@stdlib/number-float64-base-normalize","deepmerge","js-base64","uuid"],{"desc":"The hassle-free way to add Segment analytics to your React-Native app.","license":"MIT"}],
+  "@segment/analytics-react-native-plugin-amplitude-session": ["0.4.2","npm:@segment/analytics-react-native-plugin-amplitude-session@0.4.2","sha256-fYO2LWDtoDliof4l+KECOHRAoxMsI2Yj67Y6A4/WV8s=",1772506550,[],{"desc":"The hassle-free way to add Segment analytics to your React-Native app.","license":"MIT"}],
+  "@segment/analytics.js-video-plugins": ["0.2.1","npm:@segment/analytics.js-video-plugins@0.2.1","sha256-uVdNBOqY/9vrO9vT4FFW+NgK07XkMxIH2PmDMQlIgOs=",1611867348,["unfetch"],{"license":"ISC"}]
+}

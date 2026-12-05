@@ -1,0 +1,3 @@
+{
+  "@hey-api/client-fetch": ["0.13.0","npm:@hey-api/client-fetch@0.13.0","sha256-k53KzNOXv7cfVbGOIVIHnTwzk3Eg0V/CgSXRdiSG8I4=",1749548855,[],{"desc":"🚀 Fetch API client for `@hey-api/openapi-ts` codegen.","license":"MIT"}]
+}

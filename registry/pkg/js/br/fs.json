@@ -1,0 +1,3 @@
+{
+  "brfs": ["1.6.1","npm:brfs@1.6.1","sha256-/0QhqmBtDCbNgbOfK4P4pajsJeKsV/Uik/ER+gxqYfI=",1523433646,["quote-stream","resolve","static-module","through2"],{"bin":{"brfs":"bin/cmd.js"},"desc":"browserify fs.readFileSync() static asset inliner","license":"MIT"}]
+}

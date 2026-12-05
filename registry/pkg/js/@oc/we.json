@@ -1,0 +1,5 @@
+{
+  "@octokit/webhooks": ["12.0.10","npm:@octokit/webhooks@12.0.10","sha256-UE7dM9yuMyrK78AxJhRjtqcPADsUrKLzkNJcgHH0C2w=",1701652276,["@octokit/request-error","@octokit/webhooks-methods","@octokit/webhooks-types","aggregate-error"],{"desc":"GitHub webhook events toolset for Node.js","license":"MIT"}],
+  "@octokit/webhooks-methods": ["4.0.0","npm:@octokit/webhooks-methods@4.0.0","sha256-XJuAEqANdDWxH8/6DAou+cdi4aGqhHJsfGBz5JCuYvQ=",1686596915,[],{"desc":"Methods to handle GitHub Webhook requests","license":"MIT"}],
+  "@octokit/webhooks-types": ["7.1.0","npm:@octokit/webhooks-types@7.1.0","sha256-UeRo2XnSgRdvKpXAEP5tNUB8puB7p36dwWf25WsuKfY=",1688059811,[],{"desc":"Generated TypeScript definitions based on community contributed JSON Schemas","license":"MIT"}]
+}

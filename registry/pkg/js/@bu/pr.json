@@ -1,3 +1,6 @@
 {
-  "@bufbuild/protobuf": ["2.17.0","npm:@bufbuild/protobuf@2.17.0","sha256-lXfZqNRN8oWHQiFEVFty3JNAuqyIssGi4DNd5Zvjy/k=",1793867961,[],{"desc":"Protocol Buffers for ECMAScript. Fully compliant with the Protobuf conformance tests.","license":"(Apache-2.0 AND BSD-3-Clause)"}]
+  "@bufbuild/protobuf": ["2.17.0","npm:@bufbuild/protobuf@2.17.0","sha256-lXfZqNRN8oWHQiFEVFty3JNAuqyIssGi4DNd5Zvjy/k=",1793867961,[],{"desc":"Protocol Buffers for ECMAScript. Fully compliant with the Protobuf conformance tests.","license":"(Apache-2.0 AND BSD-3-Clause)"}],
+  "@bufbuild/protoc-gen-es": ["2.11.0","npm:@bufbuild/protoc-gen-es@2.11.0","sha256-3txtF/UUWwp0v2boyubn6eZyW89j7eKe74ArIlyCJ9Q=",1769008137,["@bufbuild/protobuf","@bufbuild/protoplugin"],{"bin":{"protoc-gen-es":"bin/protoc-gen-es"},"desc":"Protocol Buffers code generator for ECMAScript","license":"Apache-2.0"}],
+  "@bufbuild/protoplugin": ["2.11.0","npm:@bufbuild/protoplugin@2.11.0","sha256-lNupFGd3yH5jx2V7oApNk4D+tqpJbpUY/3OgnxZWPHY=",1769008135,["@bufbuild/protobuf","@typescript/vfs","typescript"],{"desc":"Helps to create your own Protocol Buffers code generators.","license":"Apache-2.0"}],
+  "@bufbuild/protovalidate": ["1.2.0","npm:@bufbuild/protovalidate@1.2.0","sha256-kWrt8G0l38hFJRXTFUSFkOZJ5m4fsCsBJsOUceq8nGI=",1776857367,["@bufbuild/cel"],{"desc":"Protocol Buffer Validation for ECMAScript","license":"Apache-2.0"}]
 }

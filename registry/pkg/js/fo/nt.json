@@ -1,4 +1,8 @@
 {
   "font-awesome": ["4.7.0","npm:font-awesome@4.7.0","sha256-c7VvpSJmt1Fr8PP6yzHls6U5RUZVlNBj+cC05mhb3fY=",1477344820,[],{"desc":"The iconic font and CSS framework","license":"(OFL-1.1 AND MIT)"}],
-  "fontkit": ["3.0.0","npm:fontkit@3.0.0","sha256-INnk70xxCSEXoQ79lkLFKawvPhxXmpsl0dZWz0do0rs=",1794440055,["brotli","dfa","fflate","restructure","unicode-properties","unicode-trie"],{"desc":"An advanced font engine for Node and the browser","license":"MIT"}]
+  "fontace": ["0.4.1","npm:fontace@0.4.1","sha256-zLtQhzeY55ZZstM9zNxt8eZdYKRR2kwj31pbY1mJ10w=",1769944701,["fontkitten"],{"desc":"Extract useful information from font files","license":"MIT"}],
+  "fonteditor-core": ["2.6.3","npm:fonteditor-core@2.6.3","sha256-vFx8amS+SLzBzaeOoTZWJ12euFofc+rRG0HkcoYjr+Q=",1756280904,["@xmldom/xmldom"],{"desc":"fonts (ttf, woff, woff2, eot, svg, otf) parse, write, transform, glyph adjust."}],
+  "fontfaceobserver": ["2.3.0","npm:fontfaceobserver@2.3.0","sha256-mx+Tnl9weVTlr5XGAYaaZ+WppoTlAhpiRpF21TedY1s=",1652693464,[],{"desc":"Detect if web fonts are available","license":"BSD-2-Clause"}],
+  "fontkit": ["3.0.0","npm:fontkit@3.0.0","sha256-INnk70xxCSEXoQ79lkLFKawvPhxXmpsl0dZWz0do0rs=",1794440055,["brotli","dfa","fflate","restructure","unicode-properties","unicode-trie"],{"desc":"An advanced font engine for Node and the browser","license":"MIT"}],
+  "fontkitten": ["1.0.3","npm:fontkitten@1.0.3","sha256-IgBlWpB13fy5bz1NcJAca5zfyMCOtQb2zrpYV0ipkNM=",1772786011,["tiny-inflate"],{"desc":"A lightweight font data library — fontkit’s little sibling","license":"MIT"}]
 }

@@ -1,0 +1,4 @@
+{
+  "@assistant-ui/react": ["0.10.43","npm:@assistant-ui/react@0.10.43","sha256-ysHMkjCDUwXC1Wh11O2RQv0ThPRmaw6owULajIfR5p4=",1755635871,["@radix-ui/primitive","@radix-ui/react-compose-refs","@radix-ui/react-context","@radix-ui/react-popover","@radix-ui/react-primitive","@radix-ui/react-slot","@radix-ui/react-use-callback-ref","@radix-ui/react-use-escape-keydown","@standard-schema/spec","assistant-cloud","assistant-stream","json-schema","nanoid","react-textarea-autosize","zod","zustand"],{"desc":"TypeScript/React library for AI Chat","license":"MIT"}],
+  "@astrojs/react": ["7.1.2","npm:@astrojs/react@7.1.2","sha256-MWkkp/hS55iHyRVsecHfYm2MHHr/9GV71yN8tbev2Jw=",1793198946,["@vitejs/plugin-react","devalue","ultrahtml","vite"],{"desc":"Use React components within Astro","license":"MIT"}]
+}

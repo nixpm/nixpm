@@ -1,4 +1,5 @@
 {
+  "fancy-ansi": ["0.1.1","npm:fancy-ansi@0.1.1","sha256-k7VblSkvDAyhxvrU5oM/qGZ662PPScyYX/qbXhE/AN8=",1712404981,["ansi-regex","escape-html"],{"desc":"Small JavaScript library for converting ANSI to HTML","license":"Apache-2.0"}],
   "fancy-log": ["1.3.3","npm:fancy-log@1.3.3","sha256-LmWwoqRsmDcgn0JxbnrHfwNBj6xJ8ZMMIKByrAtI6cI=",1543535708,["ansi-gray","color-support","parse-node-version","time-stamp"],{"desc":"Log things, prefixed with a timestamp.","license":"MIT"}],
   "fancy-log@2": ["2.0.0","npm:fancy-log@2.0.0","sha256-+sLMxRMwNJA43lTnwfNvUz6q8K0qZfrQpXy/QdEeCwQ=",1641582584,["color-support"],{"desc":"Log things, prefixed with a timestamp.","license":"MIT","pkg":"fancy-log"}]
 }

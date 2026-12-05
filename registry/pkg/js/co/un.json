@@ -1,0 +1,5 @@
+{
+  "country-data": ["0.0.31","npm:country-data@0.0.31","sha256-qMSzRUko4KIFpfIxDn1qEnoYlBHbiJEkghYQf/kC+AQ=",1477398780,["currency-symbol-map","underscore"],{"desc":"Data about countries - like their ISO codes and currencies","license":"MIT"}],
+  "country-flag-icons": ["1.5.7","npm:country-flag-icons@1.5.7","sha256-ylIS7YOtHs8avjJ19pOabgLTLM7E9LfcWJIH8RJvVxM=",1679493274,[],{"desc":"Vector (*.svg) country flag icons in 3x2 aspect ratio.","license":"MIT"}],
+  "country-locale-map": ["1.8.11","npm:country-locale-map@1.8.11","sha256-Mo4QSqaQx3qs10huldHEekZI/gAg3vHa2qXskAwJWqQ=",1669995557,["fuzzball"],{"desc":"Provides mapping between country codes and provides default country locales. Includes optional fuzzy matching for country name.","license":"MIT"}]
+}

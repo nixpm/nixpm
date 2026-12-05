@@ -1,0 +1,3 @@
+{
+  "@expo/prebuild-config": ["57.0.17","npm:@expo/prebuild-config@57.0.17","sha256-5YwRyV1Vdazy4Vl9GqsyFpLd8Sqa6AFmmKZTfQuDmog=",1791288788,["@expo/config","@expo/config-plugins","@expo/config-types","@expo/image-utils","@expo/json-file","@react-native/normalize-colors","debug","expo-modules-autolinking","resolve-from","semver"],{"desc":"Get the prebuild config","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "redlock-universal": ["0.8.4","npm:redlock-universal@0.8.4","sha256-XUNNn7y7lircFixnMglUs7rQpLZB1TErwIdY8sIqn8g=",1773409538,[],{"desc":"Production-ready distributed locks for Redis and Valkey with support for node-redis, ioredis, and Valkey GLIDE","license":"MIT"}]
+}

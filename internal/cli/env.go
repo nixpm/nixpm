@@ -1,10 +1,10 @@
 package cli
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
-	"os/exec"
 	"path/filepath"
 
 	"nixpm.dev/nixpm/internal/manifest"
@@ -88,18 +88,30 @@ func cmdExec(args []string) error {
 		return fmt.Errorf("shims not assembled yet (%s) — run 'nixpm install' first", nixpmDir)
 	}
 
+	env := buildShimEnv(nixpmDir)
 	bin := args[0]
+
+	// Fast path for JS CLI binaries: execve pinned `node <jsEntry> [args...]` directly
+	// (1 execve instead of 4 — zero /bin/sh, zero dirname fork, preserves require.main === module!).
+	if binsData, err := os.ReadFile(filepath.Join(nixpmDir, "js", "bins.json")); err == nil {
+		var jsBins map[string]string
+		if json.Unmarshal(binsData, &jsBins) == nil {
+			if jsEntry, ok := jsBins[bin]; ok && jsEntry != "" {
+				nodeLink := filepath.Join(nixpmDir, "bin", "node")
+				if nodeTarget, err := filepath.EvalSymlinks(nodeLink); err == nil {
+					argv := append([]string{nodeTarget, jsEntry}, args[1:]...)
+					return replaceProcessWithExec(workDir, nodeTarget, argv, env)
+				}
+			}
+		}
+	}
+
 	// Prefer pinned toolchain / package binary in <nixpmDir>/bin/
 	cand := filepath.Join(nixpmDir, "bin", bin)
 	if _, err := os.Stat(cand); err == nil {
 		bin = cand
 	}
 
-	cmd := exec.Command(bin, args[1:]...)
-	cmd.Dir = workDir
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	cmd.Stdin = os.Stdin
-	cmd.Env = buildShimEnv(nixpmDir)
-	return cmd.Run()
+	argv := append([]string{args[0]}, args[1:]...)
+	return replaceProcessWithExec(workDir, bin, argv, env)
 }

@@ -1,0 +1,4 @@
+{
+  "mailchecker": ["5.0.7","npm:mailchecker@5.0.7","sha256-uiGdApso7mezCGVScOz3N5Pbx8imtLv5iveAQhfMlc0=",1674597261,["async","eventemitter2","glob","lodash","mu2","node-range"],{"desc":"Cross-language temporary (disposable/throwaway) email detection library. Covers hundreds fake email providers.","license":"MIT"}],
+  "mailgun.js": ["10.2.3","npm:mailgun.js@10.2.3","sha256-713aXHHyKH9jaCkaQdb+C1OxM8pc3xamvBgo6Y/UbcU=",1721291427,["axios","base-64","url-join"],{"license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@prettier/plugin-oxc": ["0.0.4","npm:@prettier/plugin-oxc@0.0.4","sha256-Jx2nDxTkPc7drNZbSC5quMU11c8+ClcAtkG/RvAyVzM=",1750731470,["oxc-parser"],{"desc":"Prettier Oxc plugin.","license":"MIT"}]
+}

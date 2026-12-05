@@ -1,0 +1,4 @@
+{
+  "@valkey/valkey-glide": ["2.5.0","npm:@valkey/valkey-glide@2.5.0","sha256-FhcPxZV2wBI4hqVG3oLSWI570kzD0HNWPsbd2S6Izic=",1784057070,["long","protobufjs"],{"desc":"General Language Independent Driver for the Enterprise (GLIDE) for Valkey","license":"Apache-2.0"}],
+  "@valkey/valkey-glide-linux-x64-gnu": ["2.5.0","npm:@valkey/valkey-glide-linux-x64-gnu@2.5.0","sha256-Da+3rF4BQlXKfHXLAXt/AJVtr/vN+Wv9KdlH0f9JFFE=",1784057051,[],{"desc":"Native bindings for valkey-glide on linux-x64-gnu","license":"Apache-2.0"}]
+}

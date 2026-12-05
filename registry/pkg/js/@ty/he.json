@@ -1,0 +1,3 @@
+{
+  "@types/helmet": ["0.0.48","npm:@types/helmet@0.0.48","sha256-w5LVTQCbWq9VW5tqf+y7oMOfOuWw1aFFjaZrByH3JbI=",1597978366,["@types/express"],{"desc":"TypeScript definitions for helmet","license":"MIT"}]
+}

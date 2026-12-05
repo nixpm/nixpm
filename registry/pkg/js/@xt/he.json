@@ -1,0 +1,3 @@
+{
+  "@xterm/headless": ["5.5.0","npm:@xterm/headless@5.5.0","sha256-3kvAW3Awdm4DfBZ9xv4D26wbuGq9NsiHIjijcQjRXtI=",1712325704,[],{"desc":"A headless terminal component that runs in Node.js","license":"MIT"}]
+}

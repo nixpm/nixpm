@@ -1,0 +1,6 @@
+{
+  "retext": ["9.0.0","npm:retext@9.0.0","sha256-iz/zNljQpVKDwGDkC7J/5ReMzlJh6gsmOM7IKmSO0lE=",1694002577,["@types/nlcst","retext-latin","retext-stringify","unified"],{"desc":"natural language processor powered by plugins part of the unified collective","license":"MIT"}],
+  "retext-latin": ["4.0.0","npm:retext-latin@4.0.0","sha256-6W0U/lugfzEus3ddzYYYAvd+OZQs7198p2aVBJEIU18=",1694002485,["@types/nlcst","parse-latin","unified"],{"desc":"retext plugin to parse Latin-script prose","license":"MIT"}],
+  "retext-smartypants": ["6.2.0","npm:retext-smartypants@6.2.0","sha256-oPcBItFSOMKfWJkiwtOJwbwqSA+pSdC3cbB71ZuNkvo=",1728556619,["@types/nlcst","nlcst-to-string","unist-util-visit"],{"desc":"retext plugin to implement SmartyPants","license":"MIT"}],
+  "retext-stringify": ["4.0.0","npm:retext-stringify@4.0.0","sha256-AOwNORo+/LRQtOpzrHr4IwXKDEpIOrDrR7uz9zNZFJw=",1694002531,["@types/nlcst","nlcst-to-string","unified"],{"desc":"retext plugin to serialize prose","license":"MIT"}]
+}

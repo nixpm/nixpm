@@ -1,0 +1,4 @@
+{
+  "@expo/local-build-cache-provider": ["57.0.8","npm:@expo/local-build-cache-provider@57.0.8","sha256-Sm1C3ZV5pBl0iSuYacKoCN5AJfDNcsVtefLapbmlwX4=",1787774354,["@expo/config","chalk"],{"desc":"Local build cache provider for Expo","license":"MIT"}],
+  "@expo/log-box": ["57.0.4","npm:@expo/log-box@57.0.4","sha256-lZQltN2/vvQFt9iUaTgnzaI4+Xx2fw1OYJP8/zXuDbg=",1787774423,["@expo/dom-webview","anser","stacktrace-parser"],{"desc":"Error overlay for universal Expo apps.","license":"MIT"}]
+}

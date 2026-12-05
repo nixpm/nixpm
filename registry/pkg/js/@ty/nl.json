@@ -1,0 +1,3 @@
+{
+  "@types/nlcst": ["2.0.3","npm:@types/nlcst@2.0.3","sha256-qWR64s44VOt++OWRLdUKTTog/am0z61FUdfp+8iAUCg=",1699388817,["@types/unist"],{"desc":"TypeScript definitions for nlcst","license":"MIT"}]
+}

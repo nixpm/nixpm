@@ -1,0 +1,3 @@
+{
+  "github.com/twmb/franz-go/pkg/kadm": ["v1.18.0","gomod:github.com/twmb/franz-go/pkg/kadm@v1.18.0","sha256-D5sSMEi9jb/s4xw0o7t4sA7B43xOa96xqt1KWZxHMg8=",1776807415,["github.com/twmb/franz-go","github.com/twmb/franz-go/pkg/kmsg","golang.org/x/crypto"]]
+}

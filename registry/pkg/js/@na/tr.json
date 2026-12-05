@@ -1,0 +1,3 @@
+{
+  "@nats-io/transport-node": ["3.1.0","npm:@nats-io/transport-node@3.1.0","sha256-UT8SCofC9Lx6asTtsywi2fcWz/bMWQK2tOu03Y94JLI=",1752077093,["@nats-io/nats-core","@nats-io/nkeys","@nats-io/nuid"],{"desc":"Node.js client for NATS, a lightweight, high-performance cloud native messaging system","license":"Apache-2.0"}]
+}

@@ -1,0 +1,3 @@
+{
+  "@cucumber/cucumber-json-converter": ["0.0.3","npm:@cucumber/cucumber-json-converter@0.0.3","sha256-QKDqo0k39ahUI6dA2rIsMqt1Ws0lCryp3jihymowaDk=",1648045904,["ajv"],{"desc":"Validates and converts Cucumber JSON for different Cucumber implementations and versions","license":"MIT"}]
+}

@@ -1,0 +1,3 @@
+{
+  "mammoth": ["1.11.0","npm:mammoth@1.11.0","sha256-Orpz/HuB4gReawd/VggZ8E81loWS01LB/t1sNKgKhvc=",1758277923,["@xmldom/xmldom","argparse","base64-js","bluebird","dingbat-to-unicode","jszip","lop","path-is-absolute","underscore","xmlbuilder"],{"bin":{"mammoth":"bin/mammoth"},"desc":"Convert Word documents from docx to simple HTML and Markdown","license":"BSD-2-Clause"}]
+}

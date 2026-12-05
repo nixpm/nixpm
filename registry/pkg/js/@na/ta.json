@@ -1,0 +1,5 @@
+{
+  "@napi-rs/tar": ["1.1.1","npm:@napi-rs/tar@1.1.1","sha256-zmI2+mwfhqk4GrTsOjTqdCfrXk+KYyv6VwVmaHUgQQQ=",1784083747,[],{"desc":"Node.js tar binding https://docs.rs/tar/latest/tar/","license":"MIT"}],
+  "@napi-rs/tar-linux-x64-gnu": ["1.1.1","npm:@napi-rs/tar-linux-x64-gnu@1.1.1","sha256-3Hbt05xujopSEsamn9m8P6IGb+vpOfZ5dHTdMQkjKsc=",1784083682,[],{"desc":"Node.js tar binding https://docs.rs/tar/latest/tar/","license":"MIT"}],
+  "@napi-rs/tar-wasm32-wasi": ["1.1.1","npm:@napi-rs/tar-wasm32-wasi@1.1.1","sha256-k0HP8TGAbmaqpshSXmn0DePcnDlMvykQxdeHDSp+JjY=",1784083743,["@emnapi/core","@emnapi/runtime","@napi-rs/wasm-runtime"],{"desc":"Node.js tar binding https://docs.rs/tar/latest/tar/","license":"MIT"}]
+}

@@ -26,7 +26,7 @@ let
       export CGO_ENABLED=0
       mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/pkg"
 
-      ${go}/bin/go list -export -f '{{if .Export}}{{.ImportPath}}={{.Export}}{{end}}' std > "$TMPDIR/std.list"
+      ${go}/bin/go list -gcflags="all=-dwarf=false" -export -f '{{if .Export}}{{.ImportPath}}={{.Export}}{{end}}' std > "$TMPDIR/std.list"
 
       : > "$out/stdlib.importcfg"
       while IFS='=' read -r imp path; do
@@ -50,6 +50,7 @@ let
     version = go.version;
     dontUnpack = true;
     dontConfigure = true;
+    nativeBuildInputs = [ pkgs.removeReferencesTo ];
 
     buildPhase = ''
       export HOME="$TMPDIR/home"
@@ -59,7 +60,8 @@ let
       export CGO_ENABLED=0
       mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/bin"
       cp ${./go-compile.go} "$TMPDIR/go-compile.go"
-      ${go}/bin/go build -trimpath -o "$out/bin/nixpm-go-compile" "$TMPDIR/go-compile.go"
+      ${go}/bin/go build -trimpath -ldflags="-s -w" -o "$out/bin/nixpm-go-compile" "$TMPDIR/go-compile.go"
+      remove-references-to -t "${go}" "$out/bin/nixpm-go-compile"
     '';
 
     installPhase = ''
@@ -186,7 +188,7 @@ let
       pname = "nixpm-go-${safePname}";
       version = safeVersion;
       inherit src;
-      outputs = [ "out" "source" ];
+      outputs = [ "out" "pkgdef" "source" ];
 
       nativeBuildInputs =
         [ go jq goCompileHelper ]
@@ -223,7 +225,7 @@ let
           export CGO_CFLAGS="${cgoCFlags} ''${CGO_CFLAGS:-}"
           export CGO_LDFLAGS="${cgoLdFlags} ''${CGO_LDFLAGS:-}"
         ''}
-        mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/lib" "$out/include"
+        mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/lib" "$pkgdef/lib"
 
         cp "${stdlibCache}/stdlib.importcfg" "$TMPDIR/compile.importcfg"
         chmod u+w "$TMPDIR/compile.importcfg"
@@ -258,6 +260,7 @@ let
                 -module "${importPath}" \
                 -src "$WORK_SRC" \
                 -out-lib "$out/lib" \
+                -out-pkgdef "$pkgdef/lib" \
                 -importcfg "$TMPDIR/compile.importcfg" \
                 ${pkgsFlag} \
                 ${skipFlag}
@@ -277,8 +280,8 @@ let
         # Build any declared CLI executables
         ${buildBinsScript}
 
-        # Emit Universal Package ABI v1 manifest ($out/nixpm-pkg.json)
-        jq -n \
+        # Emit compact Universal Package ABI v1 manifest ($out/nixpm-pkg.json)
+        jq -c -n \
           --arg schema "nixpm.pkg/v1" \
           --arg id "go/${pname}@${version}" \
           --arg ecosystem "go" \

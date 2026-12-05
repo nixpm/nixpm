@@ -1,0 +1,3 @@
+{
+  "@sentry/vercel-edge": ["9.47.1","npm:@sentry/vercel-edge@9.47.1","sha256-+Re/1byipIeGA1wH/hijtQ9OENRNFrzroKuLPFRPX7E=",1763390811,["@opentelemetry/api","@opentelemetry/resources","@opentelemetry/semantic-conventions","@sentry/core","@sentry/opentelemetry"],{"desc":"Official Sentry SDK for the Vercel Edge Runtime","license":"MIT"}]
+}

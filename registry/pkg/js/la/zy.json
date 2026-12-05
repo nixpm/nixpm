@@ -1,3 +1,4 @@
 {
+  "lazy-val": ["1.0.5","npm:lazy-val@1.0.5","sha256-7ZQ/Wji6z+agb8tZsRAPjXpMYptqAJAEOMfLYYdwo3E=",1620970915,[],{"license":"MIT"}],
   "lazystream": ["1.0.1","npm:lazystream@1.0.1","sha256-BX4MD2CZmIKQEWmsVkjfPXV8YZYFA2Q98TnfDPJLvjc=",1634979855,[["readable-stream@2","readable-stream"]],{"desc":"Open Node Streams on demand.","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "@effect/sql-pg": ["4.0.0","npm:@effect/sql-pg@4.0.0","sha256-+5r+tBRO+pZflBNrVQTLpNeWy67jt0mP93Y0FDI1h0A=",1790819305,[],{"desc":"A PostgreSQL toolkit for Effect","license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
   "@jest/test-result": ["30.5.2","npm:@jest/test-result@30.5.2","sha256-DknxBRnoWOSGBQTsuLPvN08GJEt1iRXeYGnSmxwNMUY=",1789739789,["@jest/console","@jest/types","@types/istanbul-lib-coverage","collect-v8-coverage"],{"license":"MIT"}],
-  "@jest/test-result@26": ["26.6.2","npm:@jest/test-result@26.6.2","sha256-V3Ki9Xp4vSqYYckoPzZmDcWjCwzPJHxp+eUHjadkiT8=",1604321510,[["@jest/console@26","@jest/console"],["@jest/types@26","@jest/types"],"@types/istanbul-lib-coverage","collect-v8-coverage"],{"license":"MIT","pkg":"@jest/test-result"}]
+  "@jest/test-result@26": ["26.6.2","npm:@jest/test-result@26.6.2","sha256-V3Ki9Xp4vSqYYckoPzZmDcWjCwzPJHxp+eUHjadkiT8=",1604321510,[["@jest/console@26","@jest/console"],["@jest/types@26","@jest/types"],"@types/istanbul-lib-coverage","collect-v8-coverage"],{"license":"MIT","pkg":"@jest/test-result"}],
+  "@jest/test-sequencer": ["30.1.3","npm:@jest/test-sequencer@30.1.3","sha256-Nx5up8jPN3KSRjjBxqUCd6PdikJRVzhlo0qhwLCFWKM=",1756821154,["@jest/test-result","graceful-fs","jest-haste-map","slash"],{"license":"MIT"}]
 }

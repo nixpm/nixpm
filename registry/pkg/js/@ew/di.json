@@ -1,0 +1,3 @@
+{
+  "@ewoudenberg/difflib": ["0.1.0","npm:@ewoudenberg/difflib@0.1.0","sha256-gRBmoVLqF+WRk5qB3ssqjF7kpA1b1eJ3zYdU2qPUYWE=",1667915676,["heap"],{"desc":"Text diff library ported from Python's difflib module, forked from https://github.com/qiao/difflib.js"}]
+}

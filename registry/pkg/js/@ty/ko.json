@@ -1,0 +1,4 @@
+{
+  "@types/koa": ["2.15.0","npm:@types/koa@2.15.0","sha256-L1YQCohpIr1O81X1kyp8lnXR6yeNM797nI/wl/ZmAws=",1708643251,["@types/accepts","@types/content-disposition","@types/cookies","@types/http-assert","@types/http-errors","@types/keygrip","@types/koa-compose","@types/node"],{"desc":"TypeScript definitions for koa","license":"MIT"}],
+  "@types/koa-compose": ["3.2.4","npm:@types/koa-compose@3.2.4","sha256-mslLWcEAZDHzwATtLlBwudZ6XQ/gk30MN/AvMbbW38Y=",1558542030,[],{"desc":"TypeScript definitions for koa-compose","license":"MIT"}]
+}

@@ -1,5 +1,6 @@
 {
   "github.com/Shopify/goreferrer": ["v0.0.0-20250617153402-88c1d9a79b05","gomod:github.com/Shopify/goreferrer@v0.0.0-20250617153402-88c1d9a79b05","sha256-37ClW207I/zz8tZ2DA9ertBGEgLRvSPWPKFgt/fJItw=",1750174442,["golang.org/x/net"]],
   "github.com/shazow/go-diff": ["v0.0.0-20160112020656-b6b7b6733b8c","gomod:github.com/shazow/go-diff@v0.0.0-20160112020656-b6b7b6733b8c","sha256-C5kURhlsx8lVGH10+nLAqVw7yOpKCti82Js2hIt3QY0=",1452564416,["github.com/mb0/diff","github.com/pmezard/go-difflib","github.com/sergi/go-diff"]],
-  "github.com/shibumi/go-pathspec": ["v1.3.0","gomod:github.com/shibumi/go-pathspec@v1.3.0","sha256-0MRBcK/UVr8xfWVdo6KxXtTuyoATS4giLe50W0ePh+E=",1634510290]
+  "github.com/shibumi/go-pathspec": ["v1.3.0","gomod:github.com/shibumi/go-pathspec@v1.3.0","sha256-0MRBcK/UVr8xfWVdo6KxXtTuyoATS4giLe50W0ePh+E=",1634510290],
+  "github.com/shirou/gopsutil/v4": ["v4.25.6","gomod:github.com/shirou/gopsutil/v4@v4.25.6","sha256-bqJ/ir9lfqbPU2xIFsM1bglku2uIn2aAthF1o2X0dmY=",1751293490,["github.com/power-devops/perfstat","github.com/tklauser/go-sysconf","golang.org/x/sys"]]
 }

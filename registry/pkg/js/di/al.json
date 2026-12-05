@@ -1,0 +1,3 @@
+{
+  "dialcache": ["0.27.0","npm:dialcache@0.27.0","sha256-oIj0/1Vq1qpzXgWNSLJTb5/h/NjEHpewAazbh9rmUig=",1793130116,["@types/node","lru-cache"],{"desc":"A TypeScript library that organizes caching into use cases, with runtime control and observability for each one.","license":"MIT"}]
+}

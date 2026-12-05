@@ -1,0 +1,3 @@
+{
+  "@lezer/yaml": ["1.0.2","npm:@lezer/yaml@1.0.2","sha256-1JiNyEGyPGaQhqX22NnB6JuaXV98UrWifsGZ0fiYkxg=",1706463850,["@lezer/common","@lezer/highlight","@lezer/lr"],{"desc":"Lezer-based YAML grammar","license":"MIT"}]
+}

@@ -1,0 +1,4 @@
+{
+  "connectrpc-build": ["0.9.0","crate:connectrpc-build@0.9.0","sha256-PlwrhbDgKoF7oTOeUYrjzzHOJ2zl2+4WGOR2DQtWWbk=",1787631309,["anyhow","buffa","buffa-codegen","connectrpc-codegen","tempfile"],{"build":false,"desc":"Build-time integration for connectrpc (use in build.rs)","edition":"2024","license":"Apache-2.0"}],
+  "connectrpc-codegen": ["0.9.0","crate:connectrpc-codegen@0.9.0","sha256-f9MW/JbPW5bbHcJ3l5J3YFiFQdnkg3N8NTpiWH8d7LU=",1787631300,["anyhow","buffa","buffa-codegen","heck","prettyplease@0.2","proc-macro2","quote","syn@2"],{"build":false,"desc":"Library for generating ConnectRPC Rust service bindings from proto descriptors","edition":"2024","license":"Apache-2.0"}]
+}

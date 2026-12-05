@@ -1,0 +1,4 @@
+{
+  "@types/opener": ["1.4.3","npm:@types/opener@1.4.3","sha256-jnI3W3GTB6aYPGyNNLuhGYQtuiKYNGNRuIIxZqHpBGo=",1699359768,["@types/node"],{"desc":"TypeScript definitions for opener","license":"MIT"}],
+  "@types/opentype.js": ["1.3.9","npm:@types/opentype.js@1.3.9","sha256-jWF+inPtW25cfzeHNC9iD5oz/J022vKrBZje/tDW5yI=",1769200736,[],{"desc":"TypeScript definitions for opentype.js","license":"MIT"}]
+}

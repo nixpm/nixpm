@@ -5,5 +5,6 @@
   "multimatch@4": ["4.0.0","npm:multimatch@4.0.0","sha256-li2kKflagiGm/OvUBNJ9vkVgDPxXE6S2tz4I7BRKPiI=",1555920194,[["@types/minimatch@3","@types/minimatch"],["array-differ@3","array-differ"],["array-union@2","array-union"],["arrify@2","arrify"],["minimatch@3","minimatch"]],{"desc":"Extends `minimatch.match()` with support for multiple patterns","license":"MIT","pkg":"multimatch"}],
   "multimatch@7": ["7.0.0","npm:multimatch@7.0.0","sha256-n4S8JOxaNVRpoR2bMN55BIXedhgXctbaKRnQQxEv0AM=",1698427043,[["array-differ@4","array-differ"],"array-union",["minimatch@9","minimatch"]],{"desc":"Extends `minimatch.match()` with support for multiple patterns","license":"MIT","pkg":"multimatch"}],
   "multipasta": ["0.2.9","npm:multipasta@0.2.9","sha256-3S+vWZ80CMRk+cFmKxZzRf7KOaHFIh+O4X+kR+pf3t8=",1792620729,[],{"license":"MIT"}],
-  "multipipe": ["0.1.2","npm:multipipe@0.1.2","sha256-Gy7L+OW26LigC1e1JJ+GnNmdFV344AuvqTnJ+AjbTIo=",1415111488,[["duplexer2@0.0","duplexer2"]],{"desc":"pipe streams with centralized error handling","license":"MIT"}]
+  "multipipe": ["0.1.2","npm:multipipe@0.1.2","sha256-Gy7L+OW26LigC1e1JJ+GnNmdFV344AuvqTnJ+AjbTIo=",1415111488,[["duplexer2@0.0","duplexer2"]],{"desc":"pipe streams with centralized error handling","license":"MIT"}],
+  "multitars": ["1.0.2","npm:multitars@1.0.2","sha256-+nXAmBCoH0SwePjq1TkSCITCk0/iuVxQdBO/zApxEHk=",1786544209,[],{"desc":"Multipart and Tar utilities for the Web Streams API","license":"MIT"}]
 }

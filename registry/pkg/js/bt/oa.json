@@ -1,0 +1,3 @@
+{
+  "btoa-lite": ["1.0.0","npm:btoa-lite@1.0.0","sha256-0HfkQO4dP8wa+88GDcrmKHnBFN+jpCm/H0u07wi/+Ho=",1435250615,[],{"desc":"Smallest/simplest possible means of using btoa with both Node and browserify","license":"MIT"}]
+}

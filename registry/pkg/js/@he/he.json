@@ -1,0 +1,4 @@
+{
+  "@hegeldev/hegel": ["0.4.7","npm:@hegeldev/hegel@0.4.7","sha256-a/4yvcs9VGf52QhwXgaIi/uRmLVWvjcPOG/YByUx0x4=",1790253767,["koffi"],{"desc":"Property-based testing for TypeScript","license":"MIT"}],
+  "@hegeldev/hegel-linux-x64": ["0.4.7","npm:@hegeldev/hegel-linux-x64@0.4.7","sha256-dzXDVBCMveONUv088T6XPB+jWnOvo8xKVLgmZIUPJvQ=",1790170415,[],{"desc":"The Linux 64-bit native library for @hegeldev/hegel, a property-based testing library for TypeScript.","license":"MIT"}]
+}

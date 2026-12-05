@@ -1,0 +1,4 @@
+{
+  "@types/xml2js": ["0.4.14","npm:@types/xml2js@0.4.14","sha256-uR5xEMk90EJgjXgUBmljzHVNSo/NbU/6NKQAvWYZiqU=",1699385415,["@types/node"],{"desc":"TypeScript definitions for xml2js","license":"MIT"}],
+  "@types/xmlrpc": ["1.3.7","npm:@types/xmlrpc@1.3.7","sha256-0CMcidOnZKwcZLWo10sJToHkD157xsriEKiXeOP3vSM=",1625245600,["@types/node"],{"desc":"TypeScript definitions for xmlrpc","license":"MIT"}]
+}

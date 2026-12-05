@@ -38,6 +38,7 @@ type LockedToolchains struct {
 	GoCompile     string `json:"goCompile,omitempty"`
 	Rustc         string `json:"rustc,omitempty"`
 	LinkerCC      string `json:"linkerCC,omitempty"`
+	LinkerMold    string `json:"linkerMold,omitempty"`
 }
 
 type LockedPackage struct {
@@ -47,6 +48,7 @@ type LockedPackage struct {
 	Version    string   `json:"version"`
 	StorePath  string   `json:"storePath"`
 	SrcPath    string   `json:"srcPath,omitempty"`
+	TypesPath  string   `json:"typesPath,omitempty"`
 	NarHash    string   `json:"narHash,omitempty"`
 	NarSize    int64    `json:"narSize,omitempty"`
 	Direct     bool     `json:"direct"`

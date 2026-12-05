@@ -1,10 +1,12 @@
 {
   "@types/node": ["26.6.11","npm:@types/node@26.6.11","sha256-FICElymf6xIXfEHfZGIIYRwHk6YBb4jKmL9wwkIF3BQ=",1795654199,["undici-types"],{"desc":"TypeScript definitions for node","license":"MIT"}],
   "@types/node-fetch": ["2.6.13","npm:@types/node-fetch@2.6.13","sha256-yJ3sTcKbOmE3qyzso8WCN+VxYkc5jkPEADnob3TY578=",1753832167,["@types/node","form-data"],{"desc":"TypeScript definitions for node-fetch","license":"MIT"}],
+  "@types/node-os-utils": ["1.3.1","npm:@types/node-os-utils@1.3.1","sha256-WpFiq+xpFYqQEJ8kFhlRFg8q46hRzH1J7pdVlulsI14=",1678986186,[],{"desc":"TypeScript definitions for node-os-utils","license":"MIT"}],
   "@types/node@14": ["14.18.63","npm:@types/node@14.18.63","sha256-IVL3h0WGz5uYmmlrsOS1dUSAeQ/dtJxunzb+k5YAjvg=",1695502207,[],{"desc":"TypeScript definitions for Node.js","license":"MIT","pkg":"@types/node"}],
   "@types/node@16": ["16.9.1","npm:@types/node@16.9.1","sha256-L+I0sdv82XkC57rdIHuqcA8yyHaFcYahXOCm+0ES8lU=",1631217719,[],{"desc":"TypeScript definitions for Node.js","license":"MIT","pkg":"@types/node"}],
   "@types/node@18": ["18.19.130","npm:@types/node@18.19.130","sha256-41VAWZOf0yDb8EU8nAA9gwcV+whNRCqDaO9bpTYQuj0=",1760031338,[["undici-types@5","undici-types"]],{"desc":"TypeScript definitions for node","license":"MIT","pkg":"@types/node"}],
   "@types/node@22": ["22.7.5","npm:@types/node@22.7.5","sha256-ck9Z0wOIlJEtySPFEdodwl9vxm6V5Zbvu7S+UIQSLO8=",1728339003,[["undici-types@6","undici-types"]],{"desc":"TypeScript definitions for node","license":"MIT","pkg":"@types/node"}],
   "@types/node@8": ["8.5.8","npm:@types/node@8.5.8","sha256-hp0n+Fb5oBIFblFlFurN6qHfVocZtJRRXYTxMuqXklk=",1515427488,[],{"desc":"TypeScript definitions for Node.js","license":"MIT","pkg":"@types/node"}],
-  "@types/normalize-package-data": ["2.4.4","npm:@types/normalize-package-data@2.4.4","sha256-8hHBsw+VL3XMkweNqghHyX+XU5gmBHu6bQ12gUMiO1k=",1699358643,[],{"desc":"TypeScript definitions for normalize-package-data","license":"MIT"}]
+  "@types/normalize-package-data": ["2.4.4","npm:@types/normalize-package-data@2.4.4","sha256-8hHBsw+VL3XMkweNqghHyX+XU5gmBHu6bQ12gUMiO1k=",1699358643,[],{"desc":"TypeScript definitions for normalize-package-data","license":"MIT"}],
+  "@types/novnc__novnc": ["1.5.0","npm:@types/novnc__novnc@1.5.0","sha256-jt1Pl+iXvjLex9ciSoetF8lJ1BjrK9fQe/rXzVWkbPo=",1722280042,[],{"desc":"TypeScript definitions for @novnc/novnc","license":"MIT"}]
 }

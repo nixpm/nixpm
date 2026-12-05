@@ -1,0 +1,3 @@
+{
+  "@r2wc/react-to-web-component": ["2.1.0","npm:@r2wc/react-to-web-component@2.1.0","sha256-S30BhDtiUcVC3Y/4ny8Fe1oxEr7uK0g08dBwoNO81VE=",1757715599,["@r2wc/core"],{"desc":"Convert React components to native Web Components.","license":"MIT"}]
+}

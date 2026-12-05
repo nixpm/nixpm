@@ -1,0 +1,3 @@
+{
+  "@rjsf/utils": ["5.24.8","npm:@rjsf/utils@5.24.8","sha256-n0rn3n7ibKACkcXdoe9xvDtQ3jQXtkpA4YmzYoOTF58=",1741969222,["json-schema-merge-allof","jsonpointer","lodash","lodash-es","react-is"],{"desc":"Utility functions for @rjsf/core","license":"Apache-2.0"}]
+}

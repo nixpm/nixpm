@@ -1,0 +1,3 @@
+{
+  "@sentry/electron": ["5.12.0","npm:@sentry/electron@5.12.0","sha256-VKS4SAVYZu9kdTOBTV5qp91nVsOPnM7HDI50945oiSs=",1743588610,["@sentry/browser","@sentry/core","@sentry/node","deepmerge"],{"desc":"Official Sentry SDK for Electron","license":"MIT"}]
+}

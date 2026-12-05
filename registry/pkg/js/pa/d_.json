@@ -1,3 +1,4 @@
 {
-  "pad-component": ["0.0.1","npm:pad-component@0.0.1","sha256-z34XoH74vjHH6X23GtlKkYEPRD9j7NMR2IcHoAKDwFo=",1348677065,[],{"desc":"Pad strings to a given length"}]
+  "pad-component": ["0.0.1","npm:pad-component@0.0.1","sha256-z34XoH74vjHH6X23GtlKkYEPRD9j7NMR2IcHoAKDwFo=",1348677065,[],{"desc":"Pad strings to a given length"}],
+  "pad-left": ["2.1.0","npm:pad-left@2.1.0","sha256-6gb6MFU5pj7MLuHWJ+VIoYeYIA1ezM9CeN468GsL4qQ=",1462616331,["repeat-string"],{"desc":"Left pad a string with zeros or a specified string. Fastest implementation.","license":"MIT"}]
 }

@@ -1,0 +1,3 @@
+{
+  "mersenne-twister": ["1.1.0","npm:mersenne-twister@1.1.0","sha256-JfARWfVupJCUWz9LbYnKxxK5x7sTiXOUVRvq3QPg5T8=",1470041028,[],{"desc":"Mersenne twister pseudorandom number generator","license":"MIT"}]
+}

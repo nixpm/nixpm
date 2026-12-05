@@ -1,3 +1,4 @@
 {
-  "msgpackr": ["2.1.4","npm:msgpackr@2.1.4","sha256-Juo2IEZ0XO8b2AQp49X90WiYLLmu1oHKslWuVyHTTFE=",1793587926,[],{"desc":"Ultra-fast MessagePack implementation with extensions for records and structured cloning","license":"MIT"}]
+  "msgpackr": ["2.1.4","npm:msgpackr@2.1.4","sha256-Juo2IEZ0XO8b2AQp49X90WiYLLmu1oHKslWuVyHTTFE=",1793587926,[],{"desc":"Ultra-fast MessagePack implementation with extensions for records and structured cloning","license":"MIT"}],
+  "msgpackr-extract": ["3.0.3","npm:msgpackr-extract@3.0.3","sha256-2Mwt+8uQYnqFjbsi0Y+u/abkZHzlZGX0kpvaCVfzPD4=",1717908842,["node-gyp-build-optional-packages"],{"bin":{"download-msgpackr-prebuilds":"bin/download-prebuilds.js"},"desc":"Node addon for string extraction for msgpackr","license":"MIT"}]
 }

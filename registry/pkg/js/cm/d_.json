@@ -1,0 +1,4 @@
+{
+  "cmd-extension": ["1.0.2","npm:cmd-extension@1.0.2","sha256-ydIaTKAO872hXNCm4lE4h/mawGudVo5+udk1CYCsfXo=",1632863331,[],{"desc":"Gets the right command file extension on Windows","license":"MIT"}],
+  "cmd-shim": ["5.0.0","npm:cmd-shim@5.0.0","sha256-9ItIsoKc/TeVr6QMAzQsqqG8TNfR2eKvE3KdA8imuuM=",1649181108,["mkdirp-infer-owner"],{"desc":"Used in npm for command line application support","license":"ISC"}]
+}

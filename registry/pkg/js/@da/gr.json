@@ -1,0 +1,3 @@
+{
+  "@dagrejs/graphlib": ["2.2.4","npm:@dagrejs/graphlib@2.2.4","sha256-c/wwRJK4GSEVlxdyvXGPUR+JR7ufDET7y+fGDRw7pBc=",1723720033,[],{"desc":"A directed and undirected multi-graph library","license":"MIT"}]
+}

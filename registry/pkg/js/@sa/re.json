@@ -1,0 +1,3 @@
+{
+  "@sanity/react-loader": ["1.11.22","npm:@sanity/react-loader@1.11.22","sha256-gnEeH2W/R+SlPOYxLLzbz40GrLsDDH0bwxq90+/qxbU=",1760646019,["@sanity/client","@sanity/core-loader","@sanity/visual-editing-csm"],{"license":"MIT"}]
+}

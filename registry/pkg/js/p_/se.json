@@ -1,0 +1,3 @@
+{
+  "p-settle": ["4.1.1","npm:p-settle@4.1.1","sha256-87ijOOC7z2KblilDpTo/Owoa2ZruZD8TcLoJ+84WbZs=",1590739655,["p-limit","p-reflect"],{"desc":"Settle promises concurrently and get their fulfillment value or rejection reason","license":"MIT"}]
+}

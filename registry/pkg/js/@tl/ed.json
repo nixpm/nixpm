@@ -1,0 +1,3 @@
+{
+  "@tldraw/editor": ["5.2.4","npm:@tldraw/editor@5.2.4","sha256-33+RLgM6YSkfCFZ7n3EFrfqmsF+488p/NZkZT3s07pY=",1783619226,["@tiptap/core","@tiptap/pm","@tiptap/react","@tldraw/state","@tldraw/state-react","@tldraw/store","@tldraw/tlschema","@tldraw/utils","@tldraw/validate","classnames","eventemitter3","idb","is-plain-object","rbush"],{"desc":"tldraw infinite canvas SDK (editor).","license":"SEE LICENSE IN LICENSE.md"}]
+}

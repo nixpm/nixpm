@@ -1,0 +1,3 @@
+{
+  "@types/url-parse": ["1.4.8","npm:@types/url-parse@1.4.8","sha256-MTpwBGG0ID5DHGTEny/jXAyyu6i6XYhEh2YTnWgU210=",1644168701,[],{"desc":"TypeScript definitions for url-parse","license":"MIT"}]
+}

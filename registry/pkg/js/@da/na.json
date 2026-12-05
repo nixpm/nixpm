@@ -1,0 +1,5 @@
+{
+  "@datadog/native-appsec": ["11.0.2","npm:@datadog/native-appsec@11.0.2","sha256-K6YF7WQCmyEFSJycRL1kgglMqSU0zh+9Buek71nWPHU=",1786629595,["node-gyp-build"],{"desc":"Node.js bindings for libddwaf","license":"Apache-2.0"}],
+  "@datadog/native-iast-taint-tracking": ["4.2.1","npm:@datadog/native-iast-taint-tracking@4.2.1","sha256-e0/vxb/r4Sbr0Ry7GBFlAas6c6b/u/vl60eSVN4wvx8=",1786630940,["node-gyp-build"],{"desc":"Datadog IAST tant tracking support for NodeJS","license":"Apache-2.0"}],
+  "@datadog/native-metrics": ["4.0.0","npm:@datadog/native-metrics@4.0.0","sha256-wz6wjQn5ocm2rbWyxYUmMsWQfiV7XojVlf9Zr0uWs1A=",1787232111,["node-addon-api","node-gyp-build"],{"desc":"Native metrics collector for libuv and v8","license":"Apache-2.0"}]
+}

@@ -1,0 +1,4 @@
+{
+  "@effect/tsgo": ["0.67.5","npm:@effect/tsgo@0.67.5","sha256-q5qd2Edm7oZtf/nP2uqMwZOs/q3aajDfEL+SOy6l+fc=",1794059646,[],{"bin":{"effect-tsgo":"dist/effect-tsgo.cjs"},"desc":"Effect Language Service for TypeScript-Go — Effect-specific diagnostics and hover features.","license":"MIT"}],
+  "@effect/tsgo-linux-x64": ["0.67.5","npm:@effect/tsgo-linux-x64@0.67.5","sha256-PI+8Mm678xtOd2Dw47UzDpDPr5wvY5NOG1Vz7m9Losw=",1794059893,[],{"desc":"Effect Language Service for TypeScript-Go — Effect-specific diagnostics and hover features.","license":"MIT"}]
+}

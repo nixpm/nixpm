@@ -1,0 +1,3 @@
+{
+  "@pnpm/get-context": ["7.0.3","npm:@pnpm/get-context@7.0.3","sha256-aQS/ioiO0iRjduLc7apCl6b74omw4nOgUVxQplZ+Yxg=",1665418382,["@pnpm/constants","@pnpm/core-loggers","@pnpm/error","@pnpm/lockfile-file","@pnpm/modules-yaml","@pnpm/read-projects-context","@pnpm/types","@zkochan/rimraf","is-ci","path-absolute","ramda"],{"desc":"Gets context information about a project","license":"MIT"}]
+}

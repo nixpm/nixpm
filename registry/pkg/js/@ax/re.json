@@ -1,0 +1,3 @@
+{
+  "@axe-core/react": ["4.10.0","npm:@axe-core/react@4.10.0","sha256-MYwE0TPrDtkzPkvDocOLDjGJbTLyOo4oqapHgfpu7dg=",1724084183,["axe-core","requestidlecallback"],{"desc":"Dynamic accessibility analysis for React using axe-core","license":"MPL-2.0"}]
+}

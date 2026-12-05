@@ -1,0 +1,4 @@
+{
+  "oidc-provider": ["9.11.3","npm:oidc-provider@9.11.3","sha256-bSKcjUEHb/2Vxl7R5LyRLjfUhs7ybNWQDJkwCKzSU+g=",1786233367,["debug","jose","koa"],{"desc":"OAuth 2.0 Authorization Server implementation for Node.js with OpenID Connect","license":"MIT"}],
+  "oidc-token-hash": ["5.0.3","npm:oidc-token-hash@5.0.3","sha256-YoWPT57q60ndy0oztsoYYfttO/DVwIvVf/5L+YG0WaU=",1682443879,[],{"license":"MIT"}]
+}

@@ -1,4 +1,5 @@
 {
   "yaml-rust": ["0.4.5","crate:yaml-rust@0.4.5","sha256-rm9C/cSxCbn89MSzLLQGT0yP6oEZfTdD7lk5ETXb/wY=",1609703910,["linked-hash-map"],{"desc":"The missing YAML 1.2 parser for rust","edition":"2018","insecure":["RUSTSEC-2024-0320: yaml-rust is unmaintained."],"license":"MIT/Apache-2.0"}],
-  "yaml-rust2": ["0.13.2","crate:yaml-rust2@0.13.2","sha256-AdTwKl5BpTyrcNEKB8cQka9RT2GKDOzvOgFKeseg5w4=",1795242100,["arraydeque","encoding_rs","hashlink"],{"build":false,"desc":"A fully YAML 1.2 compliant YAML parser","edition":"2024","features":["default","encoding"],"license":"MIT OR Apache-2.0"}]
+  "yaml-rust2": ["0.13.2","crate:yaml-rust2@0.13.2","sha256-AdTwKl5BpTyrcNEKB8cQka9RT2GKDOzvOgFKeseg5w4=",1795242100,["arraydeque","encoding_rs","hashlink"],{"build":false,"desc":"A fully YAML 1.2 compliant YAML parser","edition":"2024","features":["default","encoding"],"license":"MIT OR Apache-2.0"}],
+  "yaml_serde": ["0.10.7","crate:yaml_serde@0.10.7","sha256-37uJeNKfWbjogeyuzn3H5Yavsb7rxCFtw1tD9nngeO8=",1787072211,["indexmap","itoa","libyaml-rs","ryu","serde"],{"build":false,"desc":"serde_yaml maintained by The YAML Organization","features":["default","std"],"license":"MIT OR Apache-2.0"}]
 }

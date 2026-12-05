@@ -1,3 +1,4 @@
 {
+  "@architect/inventory": ["5.0.0","npm:@architect/inventory@5.0.0","sha256-vOvQlQy/0/bdurbQXYmFjBF+xVg/gTqytq1YsSJo0DY=",1758740556,["@architect/asap","@architect/parser","@architect/utils","@aws-lite/client","@aws-lite/ssm"],{"desc":"Architect project resource enumeration utility","license":"Apache-2.0"}],
   "@artus/injection": ["0.5.3","npm:@artus/injection@0.5.3","sha256-SnPFkrW3TJfxlNAOK2LnjV0RxCb+b3OU6cG1iTQlLcQ=",1710475597,["tslib"],{"desc":"A IoC Implemention for Artus.","license":"ISC"}]
 }

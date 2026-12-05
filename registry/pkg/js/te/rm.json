@@ -1,4 +1,5 @@
 {
   "term-size": ["1.2.0","npm:term-size@1.2.0","sha256-XtVJzoAktlIBz4TOpYn3deFeVwN1GmomLB1asipOKlA=",1498495345,[["execa@0.7","execa"]],{"desc":"Reliably get the terminal window size (columns & rows)","license":"MIT"}],
+  "termi-link": ["1.1.0","npm:termi-link@1.1.0","sha256-MFkthxj7LDvYVu6il8boUF+WiuA1T7tvji3L/xt0Z30=",1737461361,[],{"desc":"This library provides terminal links for terminals that support them.","license":"MIT"}],
   "terminal-link": ["5.0.0","npm:terminal-link@5.0.0","sha256-Id4zCynXg305IPksxBpUITOH/RtNa95rbIPltwNvOlI=",1757330824,["ansi-escapes",["supports-hyperlinks@4","supports-hyperlinks"]],{"desc":"Create clickable links in the terminal","license":"MIT"}]
 }
