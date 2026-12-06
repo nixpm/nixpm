@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/k8s.io/client-go/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/k8s.io/client-go/v2@v2.3.0","sha256-d0KWRPMgiAF3T5LQPj+TUdGYl1+bTzHIHsp8947liz8=",1760968862,["github.com/DataDog/dd-trace-go/contrib/net/http/v2","github.com/DataDog/dd-trace-go/v2"]]
+}

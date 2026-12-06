@@ -589,7 +589,7 @@ func cmdRegistryUpdate(args []string) error {
 		case "js":
 			ing, ingErr = ingestNPM(c.UpstreamName + "@" + c.NewVersion)
 		case "go":
-			ing, ingErr = ingestGoMod(c.UpstreamName+"@"+c.NewVersion, nil, nil, nil)
+			ing, ingErr = ingestGoMod(c.UpstreamName+"@"+c.NewVersion, nil, nil, false, nil, nil)
 		case "rust":
 			ing, ingErr = ingestCrate(c.UpstreamName + "@" + c.NewVersion)
 		}

@@ -1,4 +1,5 @@
 {
   "github.com/DataDog/datadog-agent/pkg/trace/log": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/pkg/trace/log@v0.86.0","sha256-Zz6raXnAzQXAnDn97RzbZxvItMEDKrwyjDqWHAWjI80=",1795213445,["go.uber.org/atomic"]],
-  "github.com/DataDog/datadog-agent/pkg/util/log": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/pkg/util/log@v0.86.0","sha256-D06V18S7FqzJ2YBeSLF/VmBfiQsNndDF82Xn0D08ncI=",1795213445,["github.com/DataDog/datadog-agent/pkg/template","github.com/DataDog/datadog-agent/pkg/util/scrubber","go.uber.org/atomic","go.uber.org/zap","golang.org/x/time"]]
+  "github.com/DataDog/datadog-agent/pkg/util/log": ["v0.86.0","gomod:github.com/DataDog/datadog-agent/pkg/util/log@v0.86.0","sha256-D06V18S7FqzJ2YBeSLF/VmBfiQsNndDF82Xn0D08ncI=",1795213445,["github.com/DataDog/datadog-agent/pkg/template","github.com/DataDog/datadog-agent/pkg/util/scrubber","go.uber.org/atomic","go.uber.org/zap","golang.org/x/time"]],
+  "github.com/DataDog/dd-trace-go/contrib/sirupsen/logrus/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/sirupsen/logrus/v2@v2.3.0","sha256-GeJtt18dvI7xzQdYdNcJlWr5T2TS/gp7PwqJgpQmyhY=",1760968662,["github.com/DataDog/dd-trace-go/v2","github.com/sirupsen/logrus"]]
 }

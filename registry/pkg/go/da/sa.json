@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/IBM/sarama/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/IBM/sarama/v2@v2.3.0","sha256-9j0+mkcEdS1Q6HyT416F/EfmazX94ibYzXjSZt4hOOg=",1760968619,["github.com/DataDog/dd-trace-go/v2","github.com/IBM/sarama"]]
+}

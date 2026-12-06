@@ -119,15 +119,22 @@ func runAppsInstall(
 
 	resolvedRefs := make(map[string]string, len(regNames))
 	lockedRegs := make(map[string]manifest.LockedRegistry, len(regNames))
+	regPaths := make(map[string]string, len(regNames))
 	for _, name := range regNames {
 		ref, err := m.ResolveNamedRegistryRef(projectDir, name)
 		if err != nil {
 			return err
 		}
 		resolvedRefs[name] = ref
+		if strings.HasPrefix(ref, "path:") {
+			regPaths[name] = strings.TrimPrefix(ref, "path:")
+		}
 		meta, err := runner.FlakeMetadata(ref)
 		if err != nil {
 			return fmt.Errorf("reading registry %q flake metadata (%s): %w", name, ref, err)
+		}
+		if regPaths[name] == "" && meta.Path != "" {
+			regPaths[name] = meta.Path
 		}
 		lockedRegs[name] = manifest.LockedRegistry{
 			URL:          allRegRaw[name],
@@ -135,6 +142,44 @@ func runAppsInstall(
 			Rev:          meta.Locked.Rev,
 			NarHash:      meta.Locked.NarHash,
 			LastModified: meta.LastModified,
+		}
+	}
+
+	// Expand optional Go subpackage clusters per app (explicit `subpkgs` or local Go imports)
+	var appRegClusters map[string]GoClusterIndex
+	if activeEcoSet["go"] {
+		for _, app := range targetApps {
+			appWorkDir := projectDir
+			if app.Dir != "" && app.Dir != "." {
+				appWorkDir = filepath.Join(projectDir, app.Dir)
+			}
+			var appReqs []directReq
+			for _, b := range appBindings[app.Name] {
+				if b.eco == "go" {
+					appReqs = append(appReqs, uniqueReqs[b.reqIdx])
+				}
+			}
+			if len(appReqs) == 0 {
+				continue
+			}
+			expanded, rc, _ := expandGoClusterReqs(appWorkDir, appReqs, regPaths)
+			if len(rc) > 0 {
+				appRegClusters = rc
+			}
+			for _, er := range expanded[len(appReqs):] {
+				dedupKey := er.eco + "|" + er.registry + "|" + er.spec.Package + "|" + er.spec.Path + "|" + er.spec.Git + "|" + er.spec.Rev + "|" + er.spec.Ref + "|" + er.spec.Subdir
+				idx, exists := reqIdxByKey[dedupKey]
+				if !exists {
+					idx = len(uniqueReqs)
+					reqIdxByKey[dedupKey] = idx
+					uniqueReqs = append(uniqueReqs, er)
+				}
+				appBindings[app.Name] = append(appBindings[app.Name], appDirectBinding{
+					eco:    er.eco,
+					spec:   er.spec,
+					reqIdx: idx,
+				})
+			}
 		}
 	}
 
@@ -387,6 +432,9 @@ func runAppsInstall(
 		})
 		if err != nil {
 			return fmt.Errorf("assembling shims for app %q: %w", app.Name, err)
+		}
+		if len(appRegClusters) > 0 {
+			writeShimGoClustersIndex(filepath.Join(projectDir, shim.NixpmDir, "apps", app.Name), appRegClusters)
 		}
 		totalSymlinks += report.SymlinksCreated
 	}

@@ -278,6 +278,10 @@ func writeEnvScript(ctx *Context, nixpmRoot string, hasJS, hasGo, hasRust bool) 
 		} else {
 			fmt.Fprintf(&b, "export CGO_ENABLED=0\n")
 		}
+		goCCBin := filepath.Join(nixpmRoot, "bin", "go-cc")
+		if _, err := os.Stat(goCCBin); err == nil {
+			fmt.Fprintf(&b, "export CC=\"${CC:-%s}\"\n", goCCBin)
+		}
 		fmt.Fprintf(&b, "export NIXPM_GO_IMPORTCFG=%q\n", filepath.Join(nixpmRoot, "go", "importcfg.compile"))
 		fmt.Fprintf(&b, "export NIXPM_GO_LINKCFG=%q\n", filepath.Join(nixpmRoot, "go", "importcfg.link"))
 		synthMod := filepath.Join(nixpmRoot, "go", "go.mod")

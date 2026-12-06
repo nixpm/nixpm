@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/segmentio/kafka-go/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/segmentio/kafka-go/v2@v2.3.0","sha256-FDTZ3hNg3muZW7kQevJKWF+89zvwGV0js0HclHzFabA=",1760968763,["github.com/DataDog/dd-trace-go/v2","github.com/segmentio/kafka-go"]]
+}

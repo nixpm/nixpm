@@ -1,0 +1,4 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/go-chi/chi.v5/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/go-chi/chi.v5/v2@v2.3.0","sha256-pNd9uIv4XMN+P9KuiRJgmZbXpiKq+8kF3cXa697/4V0=",1760968711,["github.com/DataDog/dd-trace-go/v2","github.com/go-chi/chi/v5"]],
+  "github.com/DataDog/dd-trace-go/contrib/go-chi/chi/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/go-chi/chi/v2@v2.3.0","sha256-XjdP4kiZGxC1IJEyJocwWYK5zvxokU8ilO2jX2LQEe0=",1760968718,["github.com/DataDog/dd-trace-go/v2","github.com/go-chi/chi"]]
+}

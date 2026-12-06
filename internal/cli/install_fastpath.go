@@ -97,7 +97,7 @@ func computeInstallInputDigest(
 		}
 		regDir := strings.TrimPrefix(ref, "path:")
 		writeKV("reg:"+name, regDir)
-		for _, top := range []string{"flake.nix", "flake.lock", "meta.json", "index.json"} {
+		for _, top := range []string{"flake.nix", "flake.lock", "meta.json", "index.json", goClustersFilename} {
 			p := filepath.Join(regDir, top)
 			if _, err := os.Stat(p); err == nil {
 				if !hashFileInto(h, p) {
@@ -194,6 +194,35 @@ func computeInstallInputDigest(
 					}
 				}
 			}
+		}
+	}
+
+	// If any local registry defines Go subpackage clusters and the project has Go deps,
+	// include the resolved cluster IDs in the digest so adding a new cluster import
+	// invalidates the warm fast-path while normal edits still hit in ~2ms!
+	if len(m.Deps["go"]) > 0 {
+		localRegPaths := make(map[string]string, len(resolvedRefs))
+		for k, ref := range resolvedRefs {
+			if strings.HasPrefix(ref, "path:") {
+				localRegPaths[k] = strings.TrimPrefix(ref, "path:")
+			}
+		}
+		var goReqs []directReq
+		for _, dep := range m.Deps["go"] {
+			regName := dep.Registry
+			if regName == "" {
+				regName = "default"
+			}
+			goReqs = append(goReqs, directReq{eco: "go", spec: dep, registry: regName})
+		}
+		expanded, _, _ := expandGoClusterReqs(projectDir, goReqs, localRegPaths)
+		if len(expanded) > len(goReqs) {
+			var cids []string
+			for _, r := range expanded[len(goReqs):] {
+				cids = append(cids, r.registry+"/"+r.spec.Package)
+			}
+			sort.Strings(cids)
+			writeKV("goClusters", strings.Join(cids, ","))
 		}
 	}
 

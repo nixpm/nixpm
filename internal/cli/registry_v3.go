@@ -18,8 +18,12 @@ var (
 	reSRIHash    = regexp.MustCompile(`^sha256-[A-Za-z0-9+/]+=*$`)
 )
 
-// stripVersionSlot removes a trailing `@<slot>` version suffix while preserving npm `@scope/`.
+// stripVersionSlot removes a trailing `@<slot>` version suffix or `#<cluster>` Go cluster suffix
+// while preserving npm `@scope/`.
 func stripVersionSlot(name string) string {
+	if hash := strings.IndexByte(name, '#'); hash >= 0 {
+		name = name[:hash]
+	}
 	if strings.HasPrefix(name, "@") {
 		slash := strings.IndexByte(name, '/')
 		if slash < 0 {
@@ -105,6 +109,9 @@ func regenerateRegistryIndex(absReg string) (int, error) {
 	}
 	if err := os.WriteFile(filepath.Join(absReg, "index.json"), data, 0o644); err != nil {
 		return 0, err
+	}
+	if _, err := regenerateGoClustersIndex(absReg); err != nil {
+		return 0, fmt.Errorf("updating %s: %w", goClustersFilename, err)
 	}
 	return total, nil
 }
@@ -281,6 +288,22 @@ func cmdRegistryCheck(args []string) error {
 								}
 							}
 						}
+						if eco == "go" {
+							if clRaw, ok := extra["clusters"]; ok {
+								var clMap map[string]GoClusterSpec
+								if err := json.Unmarshal(clRaw, &clMap); err == nil {
+									for cname, cspec := range clMap {
+										cid := name + "#" + cname
+										var cdeps []string
+										if !cspec.NoCore {
+											cdeps = append(cdeps, name)
+										}
+										cdeps = append(cdeps, cspec.Deps...)
+										pkgsByEco[eco][cid] = cdeps
+									}
+								}
+							}
+						}
 					}
 				}
 				pkgsByEco[eco][name] = allDeps
@@ -360,6 +383,18 @@ func cmdRegistryCheck(args []string) error {
 					addErr("index.json is not canonically formatted (run 'nixpm registry fmt --registry %s')", *regDir)
 				}
 			}
+		}
+	}
+
+	// 5. Validate go-clusters.json is in sync whenever Go modules declare extra.clusters
+	if wantGC, gcCount, err := buildCanonicalGoClustersBytes(absReg); err != nil {
+		addErr("building canonical %s: %v", goClustersFilename, err)
+	} else if gcCount > 0 {
+		gcBytes, err := os.ReadFile(filepath.Join(absReg, goClustersFilename))
+		if err != nil {
+			addErr("missing %s (run 'nixpm registry fmt --registry %s')", goClustersFilename, *regDir)
+		} else if !bytes.Equal(gcBytes, wantGC) {
+			addErr("%s is out of sync or not canonically formatted (run 'nixpm registry fmt --registry %s')", goClustersFilename, *regDir)
 		}
 	}
 
@@ -450,6 +485,27 @@ func cmdRegistryAffected(args []string) error {
 					for _, dep := range extractDepNamesFromRaw(tuple[4]) {
 						depID := eco + "/" + dep
 						revDeps[depID] = append(revDeps[depID], id)
+					}
+				}
+				if eco == "go" && len(tuple) >= 6 && string(tuple[5]) != "null" {
+					var ex struct {
+						Clusters map[string]GoClusterSpec `json:"clusters"`
+					}
+					if err := json.Unmarshal(tuple[5], &ex); err == nil {
+						for cname, cspec := range ex.Clusters {
+							cid := eco + "/" + name + "#" + cname
+							allIDs = append(allIDs, cid)
+							if changedShards[relSlash] {
+								seeds[cid] = true
+							}
+							if !cspec.NoCore {
+								revDeps[id] = append(revDeps[id], cid)
+							}
+							for _, dep := range cspec.Deps {
+								depID := eco + "/" + dep
+								revDeps[depID] = append(revDeps[depID], cid)
+							}
+						}
 					}
 				}
 			}

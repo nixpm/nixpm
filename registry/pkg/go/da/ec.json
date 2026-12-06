@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/labstack/echo.v4/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/labstack/echo.v4/v2@v2.3.0","sha256-ApgZH8qFAmob+gMvj5afwA/wEFc02H5T7kyzuTRhazI=",1760968855,["github.com/DataDog/dd-trace-go/v2","github.com/labstack/echo/v4"]]
+}

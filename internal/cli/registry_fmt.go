@@ -219,6 +219,36 @@ func canonicalizeExtra(extra map[string]any) map[string]any {
 			} else {
 				out[k] = v
 			}
+		case "clusters":
+			if cm, ok := v.(map[string]any); ok {
+				norm := make(map[string]any, len(cm))
+				for cname, cval := range cm {
+					if cobj, ok := cval.(map[string]any); ok {
+						nc := make(map[string]any, len(cobj))
+						for ck, cv := range cobj {
+							switch ck {
+							case "pkgs", "native", "libs", "nativeLibs":
+								nc[ck] = sortUniqueStringsAny(cv)
+							case "deps":
+								deps := canonicalizeDepsList(cv)
+								if len(deps) > 0 {
+									nc[ck] = deps
+								}
+							default:
+								nc[ck] = cv
+							}
+						}
+						norm[cname] = nc
+					} else {
+						norm[cname] = cval
+					}
+				}
+				if len(norm) > 0 {
+					out[k] = norm
+				}
+			} else {
+				out[k] = v
+			}
 		default:
 			// Explicitly preserve unknown keys untouched (nested objects are still key-sorted by json.Marshal)
 			out[k] = v
@@ -364,13 +394,23 @@ func buildCanonicalIndexBytes(absReg string) ([]byte, int, error) {
 					walkErr = err
 					return err
 				}
-				var m map[string]json.RawMessage
+				var m map[string][]json.RawMessage
 				if err := json.Unmarshal(data, &m); err != nil {
 					walkErr = fmt.Errorf("parsing %s: %w", path, err)
 					return walkErr
 				}
-				for k := range m {
+				for k, tuple := range m {
 					namesSet[k] = true
+					if eco == "go" && len(tuple) >= 6 && string(tuple[5]) != "null" {
+						var ex struct {
+							Clusters map[string]json.RawMessage `json:"clusters"`
+						}
+						if err := json.Unmarshal(tuple[5], &ex); err == nil {
+							for cname := range ex.Clusters {
+								namesSet[k+"#"+cname] = true
+							}
+						}
+					}
 				}
 			}
 			return nil
@@ -435,10 +475,45 @@ func lintKnownExtraTypes(eco, name string, extra map[string]json.RawMessage) []s
 		case "desc", "license", "deprecated", "pkg", "entry", "types", "moduleType",
 			"imp", "srcSubdir", "crate", "type", "edition", "buildScript":
 			checkString(k, raw)
-		case "ts", "cgo", "build", "allowIncomplete":
+		case "ts", "cgo", "build", "allowIncomplete", "sourceOnly":
 			checkBool(k, raw)
 		case "native", "libs", "nativeLibs", "features", "platforms", "skip", "pkgs", "cfg", "insecure":
 			checkStringList(k, raw)
+		case "clusters":
+			var cm map[string]json.RawMessage
+			if err := json.Unmarshal(raw, &cm); err != nil {
+				errs = append(errs, fmt.Sprintf("%s/%s: extra.clusters must be an object mapping cluster name -> spec", eco, name))
+			} else {
+				for cname, cRaw := range cm {
+					var cSpec map[string]json.RawMessage
+					if err := json.Unmarshal(cRaw, &cSpec); err != nil {
+						errs = append(errs, fmt.Sprintf("%s/%s: extra.clusters.%s must be an object", eco, name, cname))
+						continue
+					}
+					if pRaw, ok := cSpec["pkgs"]; !ok {
+						errs = append(errs, fmt.Sprintf("%s/%s: extra.clusters.%s missing required 'pkgs' array", eco, name, cname))
+					} else {
+						var pkgs []string
+						if err := json.Unmarshal(pRaw, &pkgs); err != nil || len(pkgs) == 0 {
+							errs = append(errs, fmt.Sprintf("%s/%s: extra.clusters.%s.pkgs must be a non-empty array of strings", eco, name, cname))
+						}
+					}
+					if dRaw, ok := cSpec["deps"]; ok {
+						var arr []json.RawMessage
+						if err := json.Unmarshal(dRaw, &arr); err != nil {
+							errs = append(errs, fmt.Sprintf("%s/%s: extra.clusters.%s.deps must be an array", eco, name, cname))
+						}
+					}
+					for _, bk := range []string{"cgo", "noCore", "allowIncomplete", "sourceOnly"} {
+						if bRaw, ok := cSpec[bk]; ok {
+							var b bool
+							if err := json.Unmarshal(bRaw, &b); err != nil {
+								errs = append(errs, fmt.Sprintf("%s/%s: extra.clusters.%s.%s must be a boolean", eco, name, cname, bk))
+							}
+						}
+					}
+				}
+			}
 		case "buildDeps":
 			var arr []json.RawMessage
 			if err := json.Unmarshal(raw, &arr); err != nil {
@@ -568,6 +643,30 @@ func formatRegistryDir(absReg string, checkOnly bool) ([]string, int, error) {
 			if err := os.WriteFile(idxPath, idxFormatted, 0o644); err != nil {
 				return nil, total, err
 			}
+		}
+	}
+
+	// 4. Format & sync go-clusters.json (when any Go module declares extra.clusters)
+	gcPath := filepath.Join(absReg, goClustersFilename)
+	gcFormatted, gcCount, err := buildCanonicalGoClustersBytes(absReg)
+	if err != nil {
+		return nil, total, fmt.Errorf("building canonical %s: %w", goClustersFilename, err)
+	}
+	if gcCount > 0 {
+		total++
+		origGC, err := os.ReadFile(gcPath)
+		if err != nil || !bytes.Equal(origGC, gcFormatted) {
+			changed = append(changed, goClustersFilename)
+			if !checkOnly {
+				if err := os.WriteFile(gcPath, gcFormatted, 0o644); err != nil {
+					return nil, total, err
+				}
+			}
+		}
+	} else if _, err := os.Stat(gcPath); err == nil {
+		changed = append(changed, goClustersFilename)
+		if !checkOnly {
+			_ = os.Remove(gcPath)
 		}
 	}
 

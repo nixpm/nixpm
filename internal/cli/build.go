@@ -558,7 +558,14 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 			CC:              cgoCC,
 			ExtLdFlags:      cgoExtLdFlags,
 		}); err != nil {
-			return fmt.Errorf("go build failed: %w", err)
+			hint := ""
+			if idx := strings.Index(err.Error(), "missing imports: ["); idx >= 0 {
+				rest := err.Error()[idx+len("missing imports: ["):]
+				if end := strings.IndexByte(rest, ']'); end > 0 {
+					hint = formatGoClusterHint(nixpmDir, strings.Fields(rest[:end]))
+				}
+			}
+			return fmt.Errorf("go build failed: %w%s", err, hint)
 		}
 		if goFPErr == nil {
 			_ = os.MkdirAll(filepath.Dir(goStampPath), 0o755)
@@ -1249,10 +1256,11 @@ func buildShimEnv(nixpmDir string) []string {
 	}
 	importFlag := "--import=file://" + filepath.ToSlash(loaderPath)
 
-	updated := make([]string, 0, len(env)+8)
+	updated := make([]string, 0, len(env)+10)
 	pathSet := false
 	nodeOptsSet := false
 	compileCacheSet := false
+	ccSet := false
 	for _, kv := range env {
 		switch {
 		case strings.HasPrefix(kv, "PATH="):
@@ -1272,6 +1280,9 @@ func buildShimEnv(nixpmDir string) []string {
 		case strings.HasPrefix(kv, "NODE_COMPILE_CACHE="):
 			updated = append(updated, kv)
 			compileCacheSet = true
+		case strings.HasPrefix(kv, "CC="):
+			updated = append(updated, kv)
+			ccSet = true
 		default:
 			updated = append(updated, kv)
 		}
@@ -1288,8 +1299,14 @@ func buildShimEnv(nixpmDir string) []string {
 		}
 	}
 	cgoVal := "0"
-	if loadGoCgoMeta(nixpmDir).HasCgoDep {
+	if loadGoCgoMeta(nixpmDir).HasCgoDep || fileExists(filepath.Join(nixpmDir, "go", "importcfg.cgo.compile")) {
 		cgoVal = "1"
+	}
+	if !ccSet {
+		goCCPath := filepath.Join(binDir, "go-cc")
+		if fileExists(goCCPath) {
+			updated = append(updated, "CC="+goCCPath)
+		}
 	}
 	updated = append(updated,
 		"NIXPM_ROOT="+nixpmDir,

@@ -144,6 +144,16 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 
 	// Fetch flake metadata concurrently while Nix realizes toolchains & packages!
+	regPaths := make(map[string]string, len(regNames))
+	allLocalRegs := true
+	for _, name := range regNames {
+		if strings.HasPrefix(resolvedRefs[name], "path:") {
+			regPaths[name] = strings.TrimPrefix(resolvedRefs[name], "path:")
+		} else {
+			allLocalRegs = false
+		}
+	}
+	metaRegPaths := make(map[string]string, len(regNames))
 	metaDone := make(chan error, 1)
 	go func() {
 		for _, name := range regNames {
@@ -151,6 +161,9 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			if err != nil {
 				metaDone <- fmt.Errorf("reading registry %q flake metadata (%s): %w", name, resolvedRefs[name], err)
 				return
+			}
+			if meta.Path != "" {
+				metaRegPaths[name] = meta.Path
 			}
 			lockedRegs[name] = manifest.LockedRegistry{
 				URL:          allRegRaw[name],
@@ -162,6 +175,22 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		}
 		metaDone <- nil
 	}()
+	metaWaited := false
+	waitMeta := func() error {
+		if metaWaited {
+			return nil
+		}
+		metaWaited = true
+		if err := <-metaDone; err != nil {
+			return err
+		}
+		for k, v := range metaRegPaths {
+			if regPaths[k] == "" && v != "" {
+				regPaths[k] = v
+			}
+		}
+		return nil
+	}
 
 	activeEcos := m.ActiveEcosystems()
 
@@ -235,6 +264,26 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		}
 	}
 
+	// Expand optional Go subpackage clusters (`<mod>#<cluster>`) from explicit `subpkgs`
+	// or fast AST import scanning of local `.go` / `*_test.go` files!
+	hasGoDirect := false
+	for _, r := range directReqs {
+		if r.eco == "go" {
+			hasGoDirect = true
+			break
+		}
+	}
+	var regClusters map[string]GoClusterIndex
+	var localGoImports []string
+	if hasGoDirect {
+		if !allLocalRegs {
+			if err := waitMeta(); err != nil {
+				return err
+			}
+		}
+		directReqs, regClusters, localGoImports = expandGoClusterReqs(projectDir, directReqs, regPaths)
+	}
+
 	// Realize toolchains + direct packages via Nix!
 	// - Pure fast-path when no [overrides], no private package repos, and no --with-src / generate_vendor
 	// - Expression resolver path when [overrides], private packages, or --with-src / generate_vendor is requested
@@ -252,10 +301,10 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, needSrc, needJSTypes)
 	}
 	if err != nil {
-		<-metaDone
+		_ = waitMeta()
 		return fmt.Errorf("realizing packages via Nix: %w", err)
 	}
-	if metaErr := <-metaDone; metaErr != nil {
+	if metaErr := waitMeta(); metaErr != nil {
 		return metaErr
 	}
 
@@ -282,6 +331,91 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	graph, err := nix.LoadGraph(directs)
 	if err != nil {
 		return err
+	}
+
+	// If local Go files directly import an optional cluster of a *transitive* split Go module,
+	// realize those extra cluster(s) as well and merge them into the graph!
+	if len(regClusters) > 0 && len(localGoImports) > 0 {
+		realizedKeys := make(map[string]bool, len(directReqs))
+		for _, r := range directReqs {
+			if r.eco == "go" {
+				pkg := r.spec.Package
+				if pkg == "" {
+					pkg = r.spec.Key
+				}
+				realizedKeys[r.registry+"|"+pkg] = true
+			}
+		}
+		transModRegs := make(map[string]string)
+		for _, pm := range graph.Ordered {
+			if pm.Ecosystem != "go" {
+				continue
+			}
+			if _, _, isCluster := splitGoClusterID(pm.Name); isCluster {
+				continue
+			}
+			for regName, idx := range regClusters {
+				if len(idx[pm.Name]) > 0 {
+					if _, exists := transModRegs[pm.Name]; !exists {
+						transModRegs[pm.Name] = regName
+					}
+				}
+			}
+		}
+		var extraReqs []directReq
+		for _, hit := range matchImportsToGoClusters(localGoImports, transModRegs, regClusters) {
+			cid := hit.Module + "#" + hit.Cluster
+			if realizedKeys[hit.Registry+"|"+cid] {
+				continue
+			}
+			realizedKeys[hit.Registry+"|"+cid] = true
+			extraReqs = append(extraReqs, directReq{
+				eco: "go",
+				spec: manifest.DepSpec{
+					Key:      cid,
+					Package:  cid,
+					Registry: hit.Registry,
+				},
+				registry: hit.Registry,
+			})
+		}
+		if len(extraReqs) > 0 {
+			var extraPaths []string
+			var extraSrc map[string]string
+			if !m.HasOverrides() && !needSrc {
+				_, extraPaths, _, err = realizePureInstallables(runner, system, resolvedRefs, nil, extraReqs, false)
+			} else {
+				_, extraPaths, extraSrc, _, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, nil, extraReqs, needSrc, false)
+			}
+			if err != nil {
+				return fmt.Errorf("realizing transitive Go subpackage clusters: %w", err)
+			}
+			for k, v := range extraSrc {
+				if srcPaths == nil {
+					srcPaths = make(map[string]string)
+				}
+				srcPaths[k] = v
+			}
+			for i, req := range extraReqs {
+				sp := extraPaths[i]
+				pm, err := nix.LoadPkgManifest(sp)
+				if err != nil {
+					return fmt.Errorf("loading ABI manifest for %s/%s (%s): %w", req.eco, req.spec.Package, sp, err)
+				}
+				directReqs = append(directReqs, req)
+				directStorePaths = append(directStorePaths, sp)
+				directs = append(directs, nix.DirectSelection{
+					Ecosystem: req.eco,
+					Alias:     req.spec.Alias,
+					Manifest:  pm,
+				})
+				directMeta[sp] = req
+			}
+			graph, err = nix.LoadGraph(directs)
+			if err != nil {
+				return err
+			}
+		}
 	}
 
 	// If any transitive Go dependency requires CGO (e.g. mattn/go-sqlite3), automatically
@@ -426,6 +560,9 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	})
 	if err != nil {
 		return fmt.Errorf("assembling local shims: %w", err)
+	}
+	if len(regClusters) > 0 {
+		writeShimGoClustersIndex(filepath.Join(projectDir, shim.NixpmDir), regClusters)
 	}
 
 	elapsed := time.Since(start)

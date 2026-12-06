@@ -150,6 +150,7 @@ func (r *Runner) CurrentSystem() (string, error) {
 type FlakeMeta struct {
 	URL          string `json:"url"`
 	ResolvedURL  string `json:"resolvedUrl"`
+	Path         string `json:"path"`
 	LastModified int64  `json:"lastModified"`
 	Locked       struct {
 		Type    string `json:"type"`

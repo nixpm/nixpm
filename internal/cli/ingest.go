@@ -43,6 +43,8 @@ func cmdIngest(args []string) error {
 	libsCSV := fs.String("libs", "", "Optional comma-separated C linker libs for -l (e.g. z,ssl)")
 	goPkgsCSV := fs.String("pkgs", "", "Optional comma-separated Go subpackage dirs to compile (automatically includes internal deps & prunes unrelated fan-out)")
 	goSkipCSV := fs.String("skip", "", "Optional comma-separated Go subpackage dirs to skip (e.g. contrib,cmd,examples)")
+	goSplit := fs.Bool("split", false, "Split Go aggregator/cyclic module into lean core + isolated optional extra.clusters")
+	goCorePkgsCSV := fs.String("core-pkgs", "", "Optional comma-separated Go core subpackage dirs/prefixes when using --split")
 	recursive := fs.Bool("recursive", false, "Recursively ingest all missing transitive dependencies in topological order")
 	maxDepth := fs.Int("max-depth", 8, "Maximum recursion depth for --recursive")
 	minAgeFlag := fs.String("min-age", "0", "Optional minimum upstream release age before ingestion (default 0; release age policy is enforced client-side on install)")
@@ -50,7 +52,7 @@ func cmdIngest(args []string) error {
 	excludeMinAgeCSV := fs.String("exclude-min-age", "", "Comma-separated package names exempt from --min-age")
 	verify := fs.Bool("verify", true, "Hermetically build and verify nixpm.pkg/v1 ABI via Nix after writing shard")
 	dryRun := fs.Bool("dry-run", false, "Print the generated compact JSON tuple without modifying registry files")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"verify": true, "dry-run": true, "recursive": true, "allow-young": true})); err != nil {
+	if err := fs.Parse(reorderFlags(args, map[string]bool{"verify": true, "dry-run": true, "recursive": true, "allow-young": true, "split": true})); err != nil {
 		return err
 	}
 
@@ -111,12 +113,15 @@ func cmdIngest(args []string) error {
 		case "npm":
 			res, err = ingestNPM(specBody)
 		case "gomod":
-			var pkgsFilter, skipFilter []string
+			var pkgsFilter, skipFilter, corePkgsFilter []string
+			splitMode := false
 			if isRoot {
 				pkgsFilter = splitCSV(*goPkgsCSV)
 				skipFilter = splitCSV(*goSkipCSV)
+				splitMode = *goSplit
+				corePkgsFilter = splitCSV(*goCorePkgsCSV)
 			}
-			res, err = ingestGoMod(specBody, pkgsFilter, skipFilter, existing)
+			res, err = ingestGoMod(specBody, pkgsFilter, skipFilter, splitMode, corePkgsFilter, existing)
 		case "crate":
 			res, err = ingestCrate(specBody)
 		}
@@ -476,7 +481,7 @@ func escapeGoModPath(mod string) string {
 	return b.String()
 }
 
-func ingestGoMod(body string, pkgsFilter, skipFilter []string, existingMods map[string]bool) (*ingestedPkg, error) {
+func ingestGoMod(body string, pkgsFilter, skipFilter []string, splitMode bool, corePkgsFilter []string, existingMods map[string]bool) (*ingestedPkg, error) {
 	modPath, ver := splitSpecVersion(body)
 	if modPath == "" {
 		return nil, fmt.Errorf("empty Go module path")
@@ -539,6 +544,56 @@ func ingestGoMod(body string, pkgsFilter, skipFilter []string, existingMods map[
 		for _, d := range parseGoModAllRequires(string(gmBytes)) {
 			goModReqs[d.Name] = d.VersionHint
 		}
+	}
+
+	if splitMode {
+		splitRes := splitGoModuleClusters(modRoot, modPath, corePkgsFilter, skipFilter, goModReqs, existingMods)
+		extra := map[string]any{}
+		if splitRes.CoreUsesCgo {
+			extra["cgo"] = true
+		}
+		if len(splitRes.CorePkgs) > 0 {
+			extra["pkgs"] = splitRes.CorePkgs
+		} else if len(splitRes.CoreSkip) > 0 {
+			extra["skip"] = splitRes.CoreSkip
+		}
+		if len(splitRes.Clusters) > 0 {
+			extra["clusters"] = splitRes.Clusters
+		}
+		fmt.Printf("Go --split analysis for %s@%s: core deps=%d, clusters=%d, unbuilt-optional=%d\n",
+			modPath, ver, len(splitRes.CoreDeps), len(splitRes.Clusters), len(splitRes.UnbuiltPkgs))
+		if len(splitRes.Clusters) > 0 {
+			cnames := make([]string, 0, len(splitRes.Clusters))
+			for cn := range splitRes.Clusters {
+				cnames = append(cnames, cn)
+			}
+			sort.Strings(cnames)
+			for _, cn := range cnames {
+				cs := splitRes.Clusters[cn]
+				fmt.Printf("  + cluster #%s (pkgs=%v, deps=%v, cgo=%v)\n", cn, cs.Pkgs, cs.Deps, cs.Cgo)
+			}
+		}
+		if len(splitRes.UnbuiltPkgs) > 0 {
+			urels := make([]string, 0, len(splitRes.UnbuiltPkgs))
+			for r := range splitRes.UnbuiltPkgs {
+				urels = append(urels, r)
+			}
+			sort.Strings(urels)
+			fmt.Printf("  - %d optional subpackage(s) omitted (missing upstream deps in registry):\n", len(urels))
+			for _, r := range urels {
+				fmt.Printf("      %s (needs: %s)\n", r, strings.Join(splitRes.UnbuiltPkgs[r], ", "))
+			}
+		}
+		return &ingestedPkg{
+			Ecosystem:    "go",
+			DefaultName:  modPath,
+			Version:      ver,
+			SrcSpec:      fmt.Sprintf("gomod:%s@%s", modPath, ver),
+			Hash:         hash,
+			PublishedAt:  publishedAt,
+			DetectedDeps: splitRes.CoreDeps,
+			Extra:        extra,
+		}, nil
 	}
 
 	// Package-level AST import scan:

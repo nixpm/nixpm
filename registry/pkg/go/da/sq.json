@@ -1,3 +1,4 @@
 {
-  "github.com/DataDog/dd-trace-go/contrib/database/sql/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/database/sql/v2@v2.3.0","sha256-bTl97P1dSUM7YYMGl+y0ENkxkWqtRNlaK10bgHQP7L4=",1760968624,["github.com/DataDog/dd-trace-go/v2"]]
+  "github.com/DataDog/dd-trace-go/contrib/database/sql/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/database/sql/v2@v2.3.0","sha256-bTl97P1dSUM7YYMGl+y0ENkxkWqtRNlaK10bgHQP7L4=",1760968624,["github.com/DataDog/dd-trace-go/v2"]],
+  "github.com/DataDog/dd-trace-go/contrib/jmoiron/sqlx/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/jmoiron/sqlx/v2@v2.3.0","sha256-yq1ZTpdWoOBOOQlK7hE0dCa1tfpxpz1dGG5yDz+XFBE=",1760968838,["github.com/DataDog/dd-trace-go/contrib/database/sql/v2","github.com/DataDog/dd-trace-go/v2","github.com/jmoiron/sqlx"]]
 }

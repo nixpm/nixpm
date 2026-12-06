@@ -349,35 +349,102 @@ let
   safeOverrideFilename =
     name: builtins.replaceStrings [ "/" ] [ "__" ] name;
 
+  # Synthesize a Go subpackage cluster spec (`<mod>#<cluster>`) from its parent module tuple.
+  # Shares the parent's exact source fetchzip while compiling only `cluster.pkgs` with its
+  # minimal isolated dependency cone (`[ parent ] ++ cluster.deps` unless `noCore = true`).
+  synthesizeGoClusterSpec =
+    parent: clusterName: parentTuple:
+    let
+      len = builtins.length parentTuple;
+      version = builtins.elemAt parentTuple 0;
+      srcSpec = builtins.elemAt parentTuple 1;
+      hash = builtins.elemAt parentTuple 2;
+      publishedAt = if len >= 4 then builtins.elemAt parentTuple 3 else 0;
+      parentExtra = if len >= 6 && builtins.elemAt parentTuple 5 != null then builtins.elemAt parentTuple 5 else { };
+      clusters = parentExtra.clusters or { };
+      c =
+        clusters.${clusterName}
+          or (throw "nixpm-registry: Go cluster '${parent}#${clusterName}' not found in parent extra.clusters");
+      clusterDeps = lib.unique (
+        (if (c.noCore or false) then [ ] else [ parent ]) ++ (c.deps or [ ])
+      );
+      clusterExtra =
+        {
+          imp = parentExtra.imp or parent;
+          pkgs = c.pkgs or [ ];
+        }
+        // lib.optionalAttrs (parentExtra ? desc) { desc = parentExtra.desc; }
+        // lib.optionalAttrs (parentExtra ? license) { license = parentExtra.license; }
+        // lib.optionalAttrs (parentExtra ? deprecated) { deprecated = parentExtra.deprecated; }
+        // lib.optionalAttrs (parentExtra ? insecure) { insecure = parentExtra.insecure; }
+        // lib.optionalAttrs (c ? cgo) { cgo = c.cgo; }
+        // lib.optionalAttrs (c ? native) { native = c.native; }
+        // lib.optionalAttrs (c ? libs) { libs = c.libs; }
+        // lib.optionalAttrs (c ? nativeLibs) { nativeLibs = c.nativeLibs; }
+        // lib.optionalAttrs (c ? depsByPlatform) { depsByPlatform = c.depsByPlatform; }
+        // lib.optionalAttrs (c ? nativeByPlatform) { nativeByPlatform = c.nativeByPlatform; }
+        // lib.optionalAttrs (c ? libsByPlatform) { libsByPlatform = c.libsByPlatform; }
+        // lib.optionalAttrs (c ? allowIncomplete) { allowIncomplete = c.allowIncomplete; }
+        // lib.optionalAttrs (c ? sourceOnly) { sourceOnly = c.sourceOnly; };
+    in
+    {
+      kind = "tuple";
+      tuple = [
+        version
+        srcSpec
+        hash
+        publishedAt
+        clusterDeps
+        clusterExtra
+      ];
+      inherit srcRoot;
+      overrideFile = null;
+    };
+
   # Lazy per-shard spec loader: reads ONLY the single shard JSON file for `name` when forced!
   loadSpecLazy =
     eco: name:
-    let
-      ecoDir = pkgRoot + "/${eco}";
-      sp = shardPartsFor name;
-      v3ShardPath = ecoDir + "/${sp.d1}/${sp.d2}.json";
-      ovPath = ecoDir + "/overrides/${safeOverrideFilename name}.nix";
-      hasOv = builtins.pathExists ovPath;
-    in
-    if builtins.pathExists v3ShardPath then
+    if eco == "go" && lib.hasInfix "#" name then
       let
+        parts = lib.splitString "#" name;
+        parent = builtins.head parts;
+        clusterName = lib.concatStringsSep "#" (builtins.tail parts);
+        ecoDir = pkgRoot + "/${eco}";
+        sp = shardPartsFor parent;
+        v3ShardPath = ecoDir + "/${sp.d1}/${sp.d2}.json";
         raw = builtins.fromJSON (builtins.readFile v3ShardPath);
-        tuple =
-          raw.${name}
-            or (throw "nixpm-registry: '${eco}/${name}' missing from shard '${sp.d1}/${sp.d2}.json'");
+        parentTuple =
+          raw.${parent}
+            or (throw "nixpm-registry: parent '${eco}/${parent}' for cluster '${name}' missing from shard '${sp.d1}/${sp.d2}.json'");
       in
-      {
-        kind = "tuple";
-        inherit tuple srcRoot;
-        overrideFile = if hasOv then ovPath else null;
-      }
-    else if hasOv then
-      {
-        kind = "nixFile";
-        file = ovPath;
-      }
+      synthesizeGoClusterSpec parent clusterName parentTuple
     else
-      throw "nixpm-registry: package '${eco}/${name}' not found (expected shard '${sp.d1}/${sp.d2}.json')";
+      let
+        ecoDir = pkgRoot + "/${eco}";
+        sp = shardPartsFor name;
+        v3ShardPath = ecoDir + "/${sp.d1}/${sp.d2}.json";
+        ovPath = ecoDir + "/overrides/${safeOverrideFilename name}.nix";
+        hasOv = builtins.pathExists ovPath;
+      in
+      if builtins.pathExists v3ShardPath then
+        let
+          raw = builtins.fromJSON (builtins.readFile v3ShardPath);
+          tuple =
+            raw.${name}
+              or (throw "nixpm-registry: '${eco}/${name}' missing from shard '${sp.d1}/${sp.d2}.json'");
+        in
+        {
+          kind = "tuple";
+          inherit tuple srcRoot;
+          overrideFile = if hasOv then ovPath else null;
+        }
+      else if hasOv then
+        {
+          kind = "nixFile";
+          file = ovPath;
+        }
+      else
+        throw "nixpm-registry: package '${eco}/${name}' not found (expected shard '${sp.d1}/${sp.d2}.json')";
 
   # Full directory discovery fallback (used when index.json is absent, e.g. custom registries)
   discoverEcosystemSpecsByWalk =
@@ -395,18 +462,37 @@ let
           shardPath:
           let
             raw = builtins.fromJSON (builtins.readFile shardPath);
+            baseEntries = lib.mapAttrs (
+              name: tuple:
+              let
+                ovPath = ecoDir + "/overrides/${safeOverrideFilename name}.nix";
+              in
+              {
+                kind = "tuple";
+                inherit tuple srcRoot;
+                overrideFile = if builtins.pathExists ovPath then ovPath else null;
+              }
+            ) raw;
+            clusterEntries =
+              if eco != "go" then
+                { }
+              else
+                lib.foldl' (acc: x: acc // x) { } (
+                  lib.mapAttrsToList (
+                    name: tuple:
+                    let
+                      len = builtins.length tuple;
+                      extra = if len >= 6 && builtins.elemAt tuple 5 != null then builtins.elemAt tuple 5 else { };
+                      clusters = extra.clusters or { };
+                    in
+                    lib.mapAttrs' (
+                      cname: _:
+                      lib.nameValuePair "${name}#${cname}" (synthesizeGoClusterSpec name cname tuple)
+                    ) clusters
+                  ) raw
+                );
           in
-          lib.mapAttrs (
-            name: tuple:
-            let
-              ovPath = ecoDir + "/overrides/${safeOverrideFilename name}.nix";
-            in
-            {
-              kind = "tuple";
-              inherit tuple srcRoot;
-              overrideFile = if builtins.pathExists ovPath then ovPath else null;
-            }
-          ) raw;
+          baseEntries // clusterEntries;
 
         # 2-level v3 shard dirs: pkg/<eco>/<d1>/<d2>.json
         shardDirs = lib.filterAttrs (

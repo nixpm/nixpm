@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/aws/aws-sdk-go-v2/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/aws/aws-sdk-go-v2/v2@v2.3.0","sha256-Elr2FczOA+7r3gnGTTBgZeBEId+HO/QE0hVGg82FV1I=",1760968630,["github.com/DataDog/dd-trace-go/v2","github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/service/dynamodb","github.com/aws/aws-sdk-go-v2/service/eventbridge","github.com/aws/aws-sdk-go-v2/service/kinesis","github.com/aws/aws-sdk-go-v2/service/s3","github.com/aws/aws-sdk-go-v2/service/sfn","github.com/aws/aws-sdk-go-v2/service/sns","github.com/aws/aws-sdk-go-v2/service/sqs","github.com/aws/smithy-go"]]
+}

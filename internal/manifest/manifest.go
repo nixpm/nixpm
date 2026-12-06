@@ -65,6 +65,8 @@ type DepSpec struct {
 	Rev    string // Exact Git commit SHA
 	Ref    string // Git branch or tag ref (e.g. main, refs/tags/v1.0.0)
 	Subdir string // Optional subdirectory inside Git repository
+	// Optional explicit Go subpackage / cluster opt-ins (e.g. ["database/pgx/v5"] or ["*"])
+	Subpkgs []string
 }
 
 // IsPrivate reports whether this dependency is sourced directly from a private user repo
@@ -958,6 +960,7 @@ func parseDepSpec(key string, val any) (DepSpec, error) {
 		rev := asString(v["rev"])
 		ref := asString(v["ref"])
 		subdir := asString(v["subdir"])
+		subpkgs := asStringSlice(v["subpkgs"])
 		if p != "" && gitURL != "" {
 			return DepSpec{}, fmt.Errorf("dependency cannot specify both 'path' and 'git'")
 		}
@@ -977,6 +980,7 @@ func parseDepSpec(key string, val any) (DepSpec, error) {
 			Rev:      rev,
 			Ref:      ref,
 			Subdir:   subdir,
+			Subpkgs:  subpkgs,
 		}, nil
 	default:
 		return DepSpec{}, fmt.Errorf("expected string or inline table, got %T", val)
@@ -2026,13 +2030,13 @@ func writeOCISection(b *strings.Builder, section string, oci OCIConfig) {
 }
 
 func writeDepLine(b *strings.Builder, d DepSpec) {
-	if !d.IsPrivate() && d.Registry == "" && d.Alias == "" && d.Package == d.Key {
+	if !d.IsPrivate() && d.Registry == "" && d.Alias == "" && d.Package == d.Key && len(d.Subpkgs) == 0 {
 		fmt.Fprintf(b, "%s = \"*\"\n", formatKey(d.Key))
-	} else if !d.IsPrivate() && d.Registry == "" && d.Alias == d.Key && d.Package != d.Key {
+	} else if !d.IsPrivate() && d.Registry == "" && d.Alias == d.Key && d.Package != d.Key && len(d.Subpkgs) == 0 {
 		fmt.Fprintf(b, "%s = %s\n", formatKey(d.Key), formatValue(d.Package))
 	} else {
 		tbl := map[string]any{}
-		if d.Package != d.Key || (!d.IsPrivate() && d.Registry == "" && d.Alias == "") {
+		if d.Package != d.Key || (!d.IsPrivate() && d.Registry == "" && d.Alias == "" && len(d.Subpkgs) == 0) {
 			tbl["pkg"] = d.Package
 		}
 		if d.Alias != "" {
@@ -2055,6 +2059,9 @@ func writeDepLine(b *strings.Builder, d DepSpec) {
 		}
 		if d.Subdir != "" {
 			tbl["subdir"] = d.Subdir
+		}
+		if len(d.Subpkgs) > 0 {
+			tbl["subpkgs"] = d.Subpkgs
 		}
 		fmt.Fprintf(b, "%s = %s\n", formatKey(d.Key), formatValue(tbl))
 	}

@@ -1173,6 +1173,7 @@ url = "path:$ROOT/registry"
 
 [deps.go]
 "cloud.google.com/go/secretmanager" = "*"
+"github.com/golang-migrate/migrate/v4" = "*"
 "github.com/mattn/go-sqlite3" = "*"
 "github.com/google/go-containerregistry" = "*"
 
@@ -1308,6 +1309,7 @@ import (
 
 	"example.com/goprod/pkg/foo"
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
+	_ "github.com/golang-migrate/migrate/v4/database/pgx/v5"
 	"github.com/google/go-containerregistry/pkg/authn"
 	"github.com/google/go-containerregistry/pkg/v1/google"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
@@ -1371,7 +1373,21 @@ EOF
   grep -q "github.com/opencontainers/go-digest" vendor/modules.txt
   grep -q "google.golang.org/genproto/googleapis/api/annotations" vendor/modules.txt
   grep -q "google.golang.org/genproto/googleapis/rpc/status" vendor/modules.txt
-  "$NIXPM" exec -- go vet -mod=vendor ./...
+  grep -q "github.com/golang-migrate/migrate/v4/database/pgx/v5" vendor/modules.txt
+  grep -q "golang-migrate/migrate/v4#database/pgx/v5" nixpm.lock
+  if grep -q "cloud.google.com/go/spanner" nixpm.lock; then
+    echo "ERROR: unused spanner cluster leaked into lean Go cluster closure!" >&2
+    exit 1
+  fi
+  # Prove `nixpm exec -- go vet -mod=vendor ./...` exports CC=.nixpm/bin/go-cc for CGO even with no host gcc in PATH!
+  NO_GCC_EXEC_BIN="$TMP/no-gcc-exec-bin"
+  mkdir -p "$NO_GCC_EXEC_BIN"
+  for tool in sh env mkdir rm cp mv cat ls dirname basename; do
+    if p="$(command -v "$tool" 2>/dev/null)"; then
+      ln -sf "$p" "$NO_GCC_EXEC_BIN/$tool"
+    fi
+  done
+  env -u CC PATH="$NO_GCC_EXEC_BIN" "$NIXPM" exec -- go vet -mod=vendor ./...
 
   # Verify --frozen works cleanly with multi-system lockfile
   "$NIXPM" install --frozen

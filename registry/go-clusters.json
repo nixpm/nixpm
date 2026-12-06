@@ -1,0 +1,50 @@
+{
+  "github.com/golang-migrate/migrate/v4": {
+    "database/cassandra": "database/cassandra",
+    "database/mysql": "database/mysql",
+    "database/pgx": "database/pgx",
+    "database/pgx/v5": "database/pgx/v5",
+    "database/postgres": "database/postgres",
+    "database/redshift": "database/redshift",
+    "database/spanner": "database/spanner",
+    "database/sqlite": "database/sqlite",
+    "database/sqlite3": "database/sqlite3",
+    "database/sqlserver": "database/sqlserver",
+    "database/yugabytedb": "database/yugabytedb",
+    "source/google_cloud_storage": "source/google_cloud_storage",
+    "source/pkger": "source/pkger"
+  },
+  "github.com/jackc/pgtype": {
+    "ext/gofrs-uuid": "ext/gofrs-uuid",
+    "ext/shopspring-numeric": "ext/shopspring-numeric",
+    "pgxtype": "pgxtype"
+  },
+  "gopkg.in/DataDog/dd-trace-go.v1": {
+    "contrib/IBM/sarama.v1": "contrib/IBM/sarama.v1",
+    "contrib/aws/aws-sdk-go-v2/aws": "contrib/aws/aws-sdk-go-v2/aws",
+    "contrib/database/sql": "contrib/database/sql",
+    "contrib/emicklei/go-restful": "contrib/emicklei/go-restful",
+    "contrib/gin-gonic/gin": "contrib/gin-gonic/gin",
+    "contrib/go-chi/chi": "contrib/go-chi/chi",
+    "contrib/go-chi/chi.v5": "contrib/go-chi/chi.v5",
+    "contrib/gofiber/fiber.v2": "contrib/gofiber/fiber.v2",
+    "contrib/google.golang.org/api": "contrib/google.golang.org/api",
+    "contrib/google.golang.org/grpc": "contrib/google.golang.org/grpc",
+    "contrib/gorilla/mux": "contrib/gorilla/mux",
+    "contrib/gorm.io/gorm.v1": "contrib/gorm.io/gorm.v1",
+    "contrib/jackc/pgx.v5": "contrib/jackc/pgx.v5",
+    "contrib/jmoiron/sqlx": "contrib/jmoiron/sqlx",
+    "contrib/julienschmidt/httprouter": "contrib/julienschmidt/httprouter",
+    "contrib/k8s.io/client-go/kubernetes": "contrib/k8s.io/client-go/kubernetes",
+    "contrib/labstack/echo": "contrib/labstack/echo",
+    "contrib/labstack/echo.v4": "contrib/labstack/echo.v4",
+    "contrib/log/slog": "contrib/log/slog",
+    "contrib/net/http": "contrib/net/http",
+    "contrib/redis/go-redis.v9": "contrib/redis/go-redis.v9",
+    "contrib/segmentio/kafka.go.v0": "contrib/segmentio/kafka.go.v0",
+    "contrib/sirupsen/logrus": "contrib/sirupsen/logrus",
+    "contrib/uptrace/bun": "contrib/uptrace/bun",
+    "contrib/valyala/fasthttp.v1": "contrib/valyala/fasthttp.v1",
+    "contrib/zenazn/goji.v1/web": "contrib/zenazn/goji.v1/web"
+  }
+}

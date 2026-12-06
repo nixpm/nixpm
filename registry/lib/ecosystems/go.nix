@@ -123,7 +123,7 @@ let
   # Sanitize Go module path for Nix derivation pname (slashes/plus not allowed in store names)
   sanitizeDrvName =
     s:
-    builtins.replaceStrings [ "/" "+" ":" "@" ] [ "-" "-" "-" "-" ] s;
+    builtins.replaceStrings [ "/" "+" ":" "@" "#" ] [ "-" "-" "-" "-" "-" ] s;
 
   buildPackage =
     {

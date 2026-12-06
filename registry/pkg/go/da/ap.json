@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/google.golang.org/api/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/google.golang.org/api/v2@v2.3.0","sha256-hEREHwdfTGI9HgRj4cDFJ+CEMoJ9HFktttaeT3KuneU=",1760968879,["github.com/DataDog/dd-trace-go/contrib/net/http/v2","github.com/DataDog/dd-trace-go/v2","golang.org/x/oauth2"]]
+}

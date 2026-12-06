@@ -1,5 +1,7 @@
 {
   "github.com/DATA-DOG/go-sqlmock": ["v1.5.2","gomod:github.com/DATA-DOG/go-sqlmock@v1.5.2","sha256-69q5F4gSegHfl0b3T9ItNIydcWu2xIPVsHQXe6GEqXg=",1704576805],
+  "github.com/DataDog/dd-trace-go/contrib/gorm.io/gorm.v1/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/gorm.io/gorm.v1/v2@v2.3.0","sha256-fk3NNfwtkCDFW12hPV6x2dMQDk88dTLeeWvW38iGxS4=",1760968832,["github.com/DataDog/dd-trace-go/v2","gorm.io/gorm"]],
+  "github.com/DataDog/dd-trace-go/contrib/redis/go-redis.v9/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/redis/go-redis.v9/v2@v2.3.0","sha256-rPt25Ys6B/rni5nez18Q2hXHO+eL3LoKv01exJblvG0=",1760968667,["github.com/DataDog/dd-trace-go/v2","github.com/redis/go-redis/v9"]],
   "github.com/DataDog/go-libddwaf/v4": ["v4.3.2","gomod:github.com/DataDog/go-libddwaf/v4@v4.3.2","sha256-5OVkTFmFOM0vHlw8lgdWupVg8GpOM0lm8y6mYRvr0Vc=",1754584945,["github.com/ebitengine/purego","github.com/pkg/errors","github.com/stretchr/testify","golang.org/x/sys"]],
   "github.com/DataDog/go-runtime-metrics-internal": ["v0.0.4-0.20250721125240-fdf1ef85b633","gomod:github.com/DataDog/go-runtime-metrics-internal@v0.0.4-0.20250721125240-fdf1ef85b633","sha256-oC+a/Hiu04fLmMtXl4Dh2Xr7j97uZkPQAjPTvoPKBlI=",1753102360],
   "github.com/DataDog/go-sqllexer": ["v0.2.7","gomod:github.com/DataDog/go-sqllexer@v0.2.7","sha256-wEJMc44AxrJZo0WWAhL2aYSxxsI89EOSREJdvyUslQc=",1795209079],
