@@ -104,12 +104,14 @@ extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gb
 | `goEnv.toolchain` | Build-platform tools: `{ go, goCompile, goCC, nixpm, targetGo }`. |
 | `goEnv.vendor` / `goEnv.mkVendor` | Store path containing zero-copy symlinked `vendor/`, `vendor/modules.txt`, and synthetic `go.mod` matching `nixpm.lock` (exact parity with `nixpm install`). |
 | `goEnv.mkVendorShellSetup` | Reusable shell snippet for custom offline `-mod=vendor` checks (`go vet`, `go build`, `golangci-lint`). |
-| `goEnv.mkAutoScoper` / `goEnv.autoScoper` | Pure-Nix, zero-IFD Go import & `//go:embed` closure scanner (lazily memoized trie across all binaries). |
+| `goEnv.mkAutoScoper` / `goEnv.autoScoper` | Pure-Nix, zero-IFD Go import & `//go:embed` closure scanner (lazily memoized trie across all binaries, supporting `excludeTestDirs`, `compileOnlyTargets`, and `testdata`). |
+| `goEnv.cleanSrc` / `goEnv.mkCleanSrc` | Clean Go source tree filter dropping `.git`, `.nixpm`, `vendor`, `node_modules`, and `result*`. |
 | `goEnv.scopeSrc` / `nixpm.lib.go.scopeSrc` | Pure-Nix `builtins.path` source filter (backing `autoScope = true` and optional `closures` files). |
 | `goEnv.forTarget` | Memoized function `targetSystem -> goEnv` for multi-platform native + Linux container builds. |
-| `goEnv.buildApplication` | Builds Go binaries with reachable-package pruning, `env`, `doCheck`/`checkFlags`, `targetSystem`, `closures`, and toolchain ref stripping. |
-| `goEnv.mkTestCheck` | Hermetic Nix check derivation running `nixpm go-test` directly against `depsImportcfg` with zero third-party recompilation. |
-| `goEnv.mkLintCheck` | Hermetic Nix check derivation running offline `golangci-lint run --modules-download-mode=vendor` via `goEnv.vendor`. |
+| `goEnv.buildApplication` | Builds Go binaries with reachable-package pruning, `env`, `doCheck`/`checkFlags`, `targetSystem`, `autoScope` (`passthru.localDirs`), native-vs-cross `cgoEnabled` default, and toolchain ref stripping. |
+| `goEnv.mkTestCheck` | Hermetic Nix check derivation running `nixpm go-test` directly against `depsImportcfg` with zero third-party recompilation (supports `autoScope`, `scopeTargets`, `excludeTestDirs`, `compileOnlyTargets`). |
+| `goEnv.mkLintCheck` | Hermetic Nix check derivation running offline `golangci-lint`, optional `gofmt -l` (`checkGofmt = true`), and optional `go build` (`runGoBuild = true`) via `goEnv.vendor` (supports `autoScope = true`). |
+| `goEnv.mkDevShellHook` / `goEnv.devShellPackages` | Zero-config `devShell` wiring for offline local `go build`, `go test`, and `gopls` without checked-in `go.mod` / `go.sum`. |
 | `goEnv.lockedPackages` / `goEnv.hasCgoDeps` | Resolved locked Go package metadata and CGO detection. |
 
 ---
@@ -242,26 +244,29 @@ api = goEnv.buildApplication {
   extraSrcPaths = [ "migrations" ];
 };
 
-test-auth = goEnv.mkTestCheck {
-  name = "go-test-auth";
-  packages = [ "./internal/auth/..." ];
-  autoScope = true;
+test-api = goEnv.mkTestCheck {
+  name = "go-test-api";
+  scopeTargets = [ "cmd/api" ];
+  packages = [ "./..." ];
+  excludeTestDirs = [ "pkg/shared-with-external-fixtures" ];
+  compileOnlyTargets = [ "pkg/test-helper-dep" ];
 };
 ```
 
 How `autoScope = true` works:
-- **100% pure Nix, zero IFD** (`--option allow-import-from-derivation false` compatible): reads `go.mod` and parses only the import header + `//go:embed` directives of reachable `.go` files via C++ `builtins.genericClosure`.
+- **100% pure Nix, zero IFD** (`--option allow-import-from-derivation false` compatible): reads `go.mod` (or `module` passed to `mkEnv`) and parses only the import header + `//go:embed` directives of reachable `.go` files via C++ `builtins.genericClosure`.
 - **Zero checked-in graph file**: changing Go imports immediately updates the binary's scoped input closure with zero maintenance or drift checks.
 - **Fast & lazily memoized**: building one service only reads its reachable packages (~15 ms); evaluating 35 services across 400 packages reads each local directory at most once (~65 ms total).
-- **Test-aware & embed-safe**: production binaries (`doCheck = false`) exclude `*_test.go` and test-only local imports, while `doCheck = true` / `mkTestCheck` automatically include them. Non-`.go` assets referenced by `//go:embed` are always preserved (even in subdirectories containing `*_test.go` files).
+- **Exposes `passthru.localDirs` & `passthru.embedDirs`**: downstream CI checks can read `api.passthru.localDirs` directly without recomputing the closure.
+- **Test-aware, `testdata`-safe & embed-safe**: production binaries (`doCheck = false`) exclude `*_test.go` and test-only local imports, while `doCheck = true` / `mkTestCheck` include them + `<pkg>/testdata/**` automatically. Directories listed in `excludeTestDirs` or only reachable via `compileOnlyTargets` keep their non-test `.go` files and embeds while excluding their `*_test.go` files.
 
 *(If you ever prefer a pre-computed JSON graph, `nixpm go-closures -src ./go -out ./go/local-closures.json` and `closures = ./go/local-closures.json;` also remain supported.)*
 
 ---
 
-## 6. Hermetic `golangci-lint`, `go vet`, and Sharded `go test`
+## 6. Hermetic `golangci-lint`, `gofmt`, `go test`, and Zero-`go.mod` DevShells
 
-### Sharded Hermetic `go test` (Zero Third-Party Recompilation)
+### Per-Service Closure Lint & Sharded Tests
 
 ```nix
 checks = forAllSystems (system:
@@ -271,14 +276,15 @@ checks = forAllSystems (system:
       inherit pkgs;
       registry = nixpm-registry;
       lockfile = ./nixpm.lock;
-      srcGoMod = ./go/go.mod;
+      src = ./go;
+      module = "example.com/monorepo"; # optional when go.mod is omitted from git
     };
   in
   {
     test-pkg = goEnv.mkTestCheck {
       name = "go-test-pkg";
-      src = ./go;
       packages = [ "./pkg/..." ];
+      autoScope = true;
       timeout = "5m";
       skip = "TestIntegration";
       jobs = 4;
@@ -286,20 +292,49 @@ checks = forAllSystems (system:
 
     test-race-core = goEnv.mkTestCheck {
       name = "go-test-race-core";
-      src = ./go;
       packages = [ "./pkg/core/..." ];
+      autoScope = true;
       race = true;
     };
 
-    lint = goEnv.mkLintCheck {
-      name = "golangci-lint";
-      src = ./go;
-      configFile = ./go/.golangci.yml;
+    lint-api = goEnv.mkLintCheck {
+      name = "api-closure-lint";
+      packages = [ "./cmd/api" ];
+      autoScope = true;
+      config = ./go/.golangci.yml;
+      checkGofmt = true;
+      runGoBuild = true;
       golangciLint = pkgs.golangci-lint;
+      extraFlags = [ "--timeout=20m" ];
     };
   }
 );
 ```
+
+### Offline Local DevShell Without Checked-In `go.mod` / `go.sum`
+
+```nix
+devShells = forAllSystems (system:
+  let
+    pkgs = nixpkgs.legacyPackages.${system};
+    goEnv = nixpm.lib.go.mkEnv {
+      inherit pkgs;
+      registry = nixpm-registry;
+      lockfile = ./nixpm.lock;
+      src = ./go;
+      module = "example.com/monorepo";
+    };
+  in
+  {
+    default = pkgs.mkShell {
+      packages = goEnv.devShellPackages ++ [ pkgs.gopls ];
+      shellHook = goEnv.mkDevShellHook { goDir = "go"; };
+    };
+  }
+);
+```
+
+`mkDevShellHook` symlinks `go/vendor` and `go/go.mod` from `${goEnv.vendor}` and exports `GOFLAGS=-mod=vendor`, `GOPROXY=off`, and `GOTOOLCHAIN=local` so `go build`, `go test`, and `gopls` work completely offline with zero checked-in `go.mod`/`go.sum`.
 
 For custom vendor-based checks (e.g. `go vet` or custom generators), reuse `goEnv.mkVendorShellSetup`:
 

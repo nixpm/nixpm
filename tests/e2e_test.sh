@@ -1477,7 +1477,7 @@ pass "Production Go suite (multi-pkg test, vendor+modfile+go vet, library-only G
 
 step "15. Pure-Nix Flake CI (nixpm.lock/v3 storeless, [go].dir, go-closures + scopeSrc + embed, buildApplication env/doCheck/forTarget, mkVendorShellSetup + mkLintCheck, mkTestCheck, rev guard & lock --check-flake)"
 PURE_CI="$TMP/pure-nix-ci-go"
-mkdir -p "$PURE_CI/go/cmd/svc" "$PURE_CI/go/cmd/sqltool" "$PURE_CI/go/internal/greeting/assets" "$PURE_CI/go/internal/unused_broken"
+mkdir -p "$PURE_CI/go/cmd/svc" "$PURE_CI/go/cmd/sqltool" "$PURE_CI/go/internal/greeting/assets" "$PURE_CI/go/internal/greeting/testdata" "$PURE_CI/go/internal/sharedexcl" "$PURE_CI/go/internal/compileonly" "$PURE_CI/go/internal/unused_broken"
 cat > "$PURE_CI/nixpm.toml" <<EOF
 [project]
 name = "pureci"
@@ -1507,6 +1507,39 @@ EOF
 cat > "$PURE_CI/go/internal/greeting/assets/banner.txt" <<'EOF'
 emb-ok
 EOF
+cat > "$PURE_CI/go/internal/greeting/testdata/fixture.txt" <<'EOF'
+testdata-ok
+EOF
+# Shared package whose tests fail if not excluded via excludeTestDirs
+cat > "$PURE_CI/go/internal/sharedexcl/sharedexcl.go" <<'EOF'
+package sharedexcl
+
+func Tag() string { return "shared" }
+EOF
+cat > "$PURE_CI/go/internal/sharedexcl/sharedexcl_test.go" <<'EOF'
+package sharedexcl
+
+import "testing"
+
+func TestNeedsExternalFixture(t *testing.T) {
+	t.Fatal("sharedexcl_test.go must be excluded by excludeTestDirs")
+}
+EOF
+# Compile-only target whose non-test file compiles, while its test must NOT run
+cat > "$PURE_CI/go/internal/compileonly/compileonly.go" <<'EOF'
+package compileonly
+
+func Value() int { return 7 }
+EOF
+cat > "$PURE_CI/go/internal/compileonly/compileonly_test.go" <<'EOF'
+package compileonly
+
+import "testing"
+
+func TestMustNotRun(t *testing.T) {
+	t.Fatal("compileonly_test.go must be excluded for compileOnlyTargets")
+}
+EOF
 # Test file inside an embed asset subdir: proves scopeSrc preserves non-.go assets even when *_test.go is present!
 cat > "$PURE_CI/go/internal/greeting/assets/dummy_test.go" <<'EOF'
 package assets
@@ -1517,6 +1550,8 @@ package greeting
 import (
 	_ "embed"
 	"strings"
+
+	"example.com/pureci/internal/sharedexcl"
 	"nixpm.dev/strutil"
 )
 
@@ -1524,7 +1559,7 @@ import (
 var banner string
 
 func Hello(name string) string {
-	return "hi:" + strutil.Slugify(name) + ":" + strings.TrimSpace(banner)
+	return "hi:" + strutil.Slugify(name) + ":" + strings.TrimSpace(banner) + ":" + sharedexcl.Tag()
 }
 EOF
 cat > "$PURE_CI/go/internal/greeting/greeting_test.go" <<'EOF'
@@ -1532,15 +1567,20 @@ package greeting
 
 import (
 	"os"
+	"strings"
 	"testing"
 )
 
 func TestHello(t *testing.T) {
-	if got := Hello("Pure Nix"); got != "hi:pure-nix:emb-ok" {
-		t.Fatalf("got %q, want hi:pure-nix:emb-ok", got)
+	if got := Hello("Pure Nix"); got != "hi:pure-nix:emb-ok:shared" {
+		t.Fatalf("got %q, want hi:pure-nix:emb-ok:shared", got)
 	}
 	if v := os.Getenv("GREET_ENV"); v != "" && v != "ok-env" {
 		t.Fatalf("unexpected GREET_ENV=%q", v)
+	}
+	data, err := os.ReadFile("testdata/fixture.txt")
+	if err != nil || strings.TrimSpace(string(data)) != "testdata-ok" {
+		t.Fatalf("testdata fixture missing or wrong: %q, err=%v", string(data), err)
 	}
 }
 
@@ -1558,8 +1598,8 @@ cat > "$PURE_CI/go/cmd/svc/main.go" <<'EOF'
 package main
 
 import (
-	"fmt"
 	"example.com/pureci/internal/greeting"
+	"fmt"
 )
 
 var Version = "dev"
@@ -1628,7 +1668,6 @@ fi
         registry = nixpm-registry;
         lockfile = ./nixpm.lock;
         src = ./go;
-        defaultCgoEnabled = "auto";
       };
       crossEnv = goEnv.forTarget "$CROSS_SYS";
       # Lightweight hermetic golangci-lint stub that runs real go vet inside mkLintCheck
@@ -1663,7 +1702,7 @@ fi
           subPackages = [ ];
           extraBinaries = { sqltool = "cmd/sqltool"; };
           closures = ./go/local-closures.json;
-          cgoEnabled = true;
+          # cgoEnabled omitted (null) -> defaults to true on native builds!
         };
         svcCross = goEnv.buildApplication {
           pname = "svc-cross";
@@ -1677,8 +1716,10 @@ fi
       checks.\${system} = {
         test-greeting = goEnv.mkTestCheck {
           name = "pure-ci-test-greeting";
-          packages = [ "./internal/greeting" ];
-          autoScope = true;
+          scopeTargets = [ "cmd/svc" ];
+          packages = [ "./..." ];
+          excludeTestDirs = [ "internal/sharedexcl" ];
+          compileOnlyTargets = [ "internal/compileonly" ];
           cgoEnabled = false;
           skip = "TestSkipMe";
           timeout = "30s";
@@ -1687,11 +1728,16 @@ fi
         lint = goEnv.mkLintCheck {
           name = "pure-ci-lint";
           golangciLint = fakeGolangciLint;
-          packages = [ "./internal/greeting" "./cmd/svc" ];
+          packages = [ "./cmd/svc" ];
+          autoScope = true;
+          excludeTestDirs = [ "internal/sharedexcl" ];
+          checkGofmt = true;
+          runGoBuild = true;
+          extraFlags = [ "--timeout=5m" ];
         };
         go-vet = pkgs.runCommand "pure-ci-go-vet"
           {
-            src = ./go;
+            src = goEnv.cleanSrc;
             nativeBuildInputs = [ goEnv.toolchain.go goEnv.toolchain.goCC ];
           }
           ''
@@ -1711,6 +1757,9 @@ fi
         toolGoSys = crossEnv.toolchain.go.system;
         stdlibSys = crossEnv.stdlibCache.system;
         svcCrossDrv = self.packages.\${system}.svcCross.drvPath;
+        svcLocalDirs = self.packages.\${system}.svc.passthru.localDirs;
+        devShellPkgCount = builtins.length goEnv.devShellPackages;
+        devShellHook = goEnv.mkDevShellHook { goDir = "go"; };
       };
       revMismatchCheck = nixpm.lib.go.mkEnv {
         inherit pkgs;
@@ -1732,16 +1781,18 @@ EOF
   echo "$REV_ERR" | grep -q "registry revision mismatch"
   echo "$REV_ERR" | grep -q "nixpm lock --sync-flake"
 
-  # 15b. Verify goEnv.forTarget + buildApplication targetSystem separation
+  # 15b. Verify goEnv.forTarget, passthru.localDirs, devShellPackages, and mkDevShellHook
   CROSS_JSON="$(nix eval --json "path:$PURE_CI#crossMeta")"
   echo "$CROSS_JSON" | jq -e ".buildSystem == \"$HOST_SYS\" and .targetSystem == \"$CROSS_SYS\" and .toolGoSys == \"$HOST_SYS\" and .stdlibSys == \"$CROSS_SYS\"" >/dev/null
+  echo "$CROSS_JSON" | jq -e '(.svcLocalDirs | index("cmd/svc") != null) and (.svcLocalDirs | index("internal/greeting") != null) and (.svcLocalDirs | index("internal/sharedexcl") != null) and (.svcLocalDirs | index("internal/unused_broken") == null)' >/dev/null
+  echo "$CROSS_JSON" | jq -e '.devShellPkgCount == 2 and (.devShellHook | contains("-mod=vendor")) and (.devShellHook | contains("GOPROXY=off"))' >/dev/null
 
   # 15c. Build & run pure-Go binary via goEnv.buildApplication with pure-Nix autoScope = true (ZERO IFD, ZERO closures file!)
   SVC_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
   TEST_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$PURE_CI#checks.$HOST_SYS.test-greeting.drvPath")"
   nix build --option allow-import-from-derivation false "path:$PURE_CI#packages.$HOST_SYS.svc" -o "$PURE_CI/res-svc"
   SVC_OUT="$("$PURE_CI/res-svc/bin/svc")"
-  echo "$SVC_OUT" | grep -q "hi:flake-ci:emb-ok v=ci-1.2.3"
+  echo "$SVC_OUT" | grep -q "hi:flake-ci:emb-ok:shared v=ci-1.2.3"
   if nix path-info -r "$PURE_CI/res-svc" | grep -q -- "-go-1\."; then
     echo "ERROR: pure-Go binary retained a reference to the Go toolchain!" >&2
     exit 1
@@ -1760,10 +1811,10 @@ EOF
     exit 1
   fi
 
-  # 15d. Build & run CGO binary (github.com/mattn/go-sqlite3) via goEnv.buildApplication + closures
+  # 15d. Build & run CGO binary (github.com/mattn/go-sqlite3) via default native cgoEnabled=null!
   nix build "path:$PURE_CI#packages.$HOST_SYS.sqltool" -o "$PURE_CI/res-sqltool"
   SQL_OUT="$("$PURE_CI/res-sqltool/bin/sqltool")"
-  echo "$SQL_OUT" | grep -q "hi:cgo:emb-ok sql=42"
+  echo "$SQL_OUT" | grep -q "hi:cgo:emb-ok:shared sql=42"
 
   # 15e. Build goEnv.vendor, mkVendorShellSetup (go-vet), and mkLintCheck!
   nix build "path:$PURE_CI#packages.$HOST_SYS.vendor" -o "$PURE_CI/res-vendor"

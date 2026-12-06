@@ -238,3 +238,110 @@ func TestSkipped(t *testing.T) {
 		t.Fatalf("cmdGoTest failed: %v", err)
 	}
 }
+
+func TestCmdGoTestPackageMainAndExternalTestDiamond(t *testing.T) {
+	goBin, err := exec.LookPath("go")
+	if err != nil {
+		t.Skip("go binary not in PATH")
+	}
+
+	tmp := t.TempDir()
+	cmdDeps := exec.Command(goBin, "list", "-deps", "-export", "-f", "{{if .Export}}packagefile {{.ImportPath}}={{.Export}}{{end}}", "testing", "testing/internal/testdeps", "fmt", "strings", "os")
+	cmdDeps.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOCACHE="+filepath.Join(tmp, "gocache"))
+	out, err := cmdDeps.Output()
+	if err != nil || len(out) == 0 {
+		t.Fatalf("could not build stdlib importcfg: %v", err)
+	}
+	cfgPath := filepath.Join(tmp, "stdlib.importcfg")
+	if err := os.WriteFile(cfgPath, out, 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	srcDir := filepath.Join(tmp, "mod")
+	write := func(rel, content string) {
+		full := filepath.Join(srcDir, rel)
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	write("go.mod", "module example.com/gotestfixes\n\ngo 1.24\n")
+
+	// Bug 1 repro: `package main` where main_test.go directly invokes `main()`
+	// (previously caused BOTH init cycle with var _nixpmTests AND infinite recursion into test-runner main()!).
+	write("cmd/cli/main.go", `package main
+
+var runCount int
+var entry = main
+
+func main() {
+	runCount++
+}
+`)
+	write("cmd/cli/main_test.go", `package main
+
+import "testing"
+
+func TestInvokeMainDirectly(t *testing.T) {
+	runCount = 0
+	main()
+	entry()
+	if runCount != 2 {
+		t.Fatalf("expected runCount=2, got %d", runCount)
+	}
+}
+`)
+
+	// Bug 2 repro: `package foo` has BOTH internal foo_test.go (export_test.go / internal test)
+	// AND external `package foo_test` importing `foo/sub` which itself imports `foo`!
+	// Previously failed `go tool link` with export-data fingerprint mismatch for `foo`!
+	write("pkg/foo/foo.go", `package foo
+
+func Base() string { return "base" }
+`)
+	write("pkg/foo/foo_test.go", `package foo
+
+import "testing"
+
+var ExportedForTest = "internal-helper"
+
+func TestInternalFoo(t *testing.T) {
+	if Base() != "base" {
+		t.Fatalf("unexpected Base()")
+	}
+}
+`)
+	write("pkg/foo/sub/sub.go", `package sub
+
+import "example.com/gotestfixes/pkg/foo"
+
+func Wrapped() string { return "sub:" + foo.Base() }
+`)
+	write("pkg/foo/ext_test.go", `package foo_test
+
+import (
+	"testing"
+	"example.com/gotestfixes/pkg/foo"
+	"example.com/gotestfixes/pkg/foo/sub"
+)
+
+func TestExternalDiamond(t *testing.T) {
+	if got := sub.Wrapped() + ":" + foo.ExportedForTest; got != "sub:base:internal-helper" {
+		t.Fatalf("got %q", got)
+	}
+}
+`)
+
+	if err := cmdGoTest([]string{
+		"-go", goBin,
+		"-importcfg", cfgPath,
+		"-src", srcDir,
+		"-v",
+		"./...",
+	}); err != nil {
+		t.Fatalf("cmdGoTest failed on package main / external diamond repro: %v", err)
+	}
+}

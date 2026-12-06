@@ -53,6 +53,43 @@ let
 
   toSet = xs: builtins.listToAttrs (map (x: { name = x; value = true; }) xs);
 
+  # Clean Go source tree filter dropping `.git`, `.nixpm`, `vendor`, `node_modules`, and `result*`.
+  mkCleanSrc =
+    rawArg:
+    let
+      cleanArgs = if builtins.isAttrs rawArg then rawArg else { src = rawArg; };
+      src = cleanArgs.src;
+      name = cleanArgs.name or "go-clean-src";
+      extraExclude = cleanArgs.extraExclude or [ ];
+      extraSet = toSet (map cleanRelPath extraExclude);
+      srcRootStr = toString src;
+      srcPrefix = "${srcRootStr}/";
+    in
+    builtins.path {
+      inherit name;
+      path = src;
+      filter =
+        path: type:
+        let
+          rel = lib.removePrefix srcPrefix (toString path);
+          base = builtins.baseNameOf rel;
+        in
+        if rel == srcRootStr || rel == "" then
+          true
+        else if extraSet ? ${rel} then
+          false
+        else if type == "directory" then
+          !(
+            base == ".git"
+            || base == ".nixpm"
+            || base == "vendor"
+            || base == "node_modules"
+            || lib.hasPrefix "result" base
+          )
+        else
+          !(base == ".DS_Store");
+    };
+
   # Pure-Nix per-binary source scoping helper for large Go monorepos.
   # Keeps ONLY the transitive local package dirs (and their //go:embed asset dirs)
   # so editing an unrelated service or package does not invalidate unchanged binaries.
@@ -66,6 +103,8 @@ let
       targets ? null,
       extraPaths ? [ ],
       includeTests ? false,
+      excludeTestDirs ? [ ],
+      testAllowedDirs ? null,
       name ? "go-scoped-src",
     }:
     let
@@ -114,8 +153,31 @@ let
       pkgDirSet = toSet allPkgDirs;
       embedDirSet = toSet allEmbedDirs;
       extraSet = toSet allExtraPaths;
+      excludeTestDirSet = toSet (map cleanRelPath excludeTestDirs);
+      testAllowedSet =
+        if testAllowedDirs == null then
+          null
+        else
+          toSet (map cleanRelPath testAllowedDirs);
+
+      isTestAllowedInDir =
+        dir:
+        includeTests
+        && !(excludeTestDirSet ? ${dir})
+        && (testAllowedSet == null || testAllowedSet ? ${dir});
+
+      # When includeTests = true, automatically keep `<pkgDir>/testdata/**` for every
+      # test-enabled package directory!
+      testdataDirs =
+        if includeTests then
+          map (d: if d == "." then "testdata" else "${d}/testdata") (
+            builtins.filter isTestAllowedInDir allPkgDirs
+          )
+        else
+          [ ];
+
       traverseDirSet = toSet (
-        lib.concatMap ancestorsOf (allPkgDirs ++ allEmbedDirs ++ allExtraPaths)
+        lib.concatMap ancestorsOf (allPkgDirs ++ allEmbedDirs ++ allExtraPaths ++ testdataDirs)
       );
 
       hasPrefixIn =
@@ -145,15 +207,18 @@ let
             (traverseDirSet ? ${rel})
             || (hasPrefixIn allEmbedDirs rel)
             || (hasPrefixIn allExtraPaths rel)
+            || (includeTests && hasPrefixIn testdataDirs rel)
         else if rel == "go.mod" || rel == "go.sum" then
           true
         else if (extraSet ? ${rel}) || (hasPrefixIn allExtraPaths rel) then
           true
+        else if includeTests && hasPrefixIn testdataDirs parentDir then
+          true
         else if pkgDirSet ? ${parentDir} then
-          if lib.hasSuffix "_test.go" base then includeTests else true
+          if lib.hasSuffix "_test.go" base then isTestAllowedInDir parentDir else true
         else if (embedDirSet ? ${parentDir}) || (hasPrefixIn allEmbedDirs parentDir) then
           if lib.hasSuffix "_test.go" base then
-            includeTests
+            isTestAllowedInDir parentDir
           else if lib.hasSuffix ".go" base then
             pkgDirSet ? ${parentDir}
           else
@@ -413,29 +478,60 @@ let
         {
           targets,
           includeTests ? false,
+          excludeTestDirs ? [ ],
+          compileOnlyTargets ? [ ],
+          extraTestTargets ? [ ],
         }:
         let
-          cleanTargets = lib.unique (map cleanRelPath targets);
-          nodes = builtins.genericClosure {
-            startSet = map (t: { key = t; }) cleanTargets;
+          excludeSet = toSet (map cleanRelPath excludeTestDirs);
+          cleanPrimaryTargets = lib.unique (map cleanRelPath (targets ++ extraTestTargets));
+          cleanCompileOnly = lib.unique (map cleanRelPath compileOnlyTargets);
+
+          primaryNodes = builtins.genericClosure {
+            startSet = map (t: { key = t; }) cleanPrimaryTargets;
             operator =
               item:
               let
                 node = lookupNode item.key;
+                useTests = includeTests && !(excludeSet ? ${item.key});
                 scan =
                   if node == null then
                     {
                       localDeps = [ ];
                       embedDirs = [ ];
                     }
-                  else if includeTests then
+                  else if useTests then
                     node.allScan
                   else
                     node.prodScan;
               in
               map (d: { key = d; }) scan.localDeps;
           };
-          dirs = map (n: n.key) nodes;
+          primaryDirs = map (n: n.key) primaryNodes;
+
+          compileOnlyNodes =
+            if cleanCompileOnly == [ ] then
+              [ ]
+            else
+              builtins.genericClosure {
+                startSet = map (t: { key = t; }) cleanCompileOnly;
+                operator =
+                  item:
+                  let
+                    node = lookupNode item.key;
+                  in
+                  if node == null then [ ] else map (d: { key = d; }) node.prodScan.localDeps;
+              };
+          compileOnlyDirs = map (n: n.key) compileOnlyNodes;
+
+          dirs = lib.unique (primaryDirs ++ compileOnlyDirs);
+          testAllowedDirs =
+            if includeTests then
+              builtins.filter (d: !(excludeSet ? ${d})) primaryDirs
+            else
+              [ ];
+          testAllowedSet = toSet testAllowedDirs;
+
           embedDirs = lib.unique (
             lib.concatMap (
               d:
@@ -444,7 +540,7 @@ let
               in
               if node == null then
                 [ ]
-              else if includeTests then
+              else if testAllowedSet ? ${d} then
                 node.allScan.embedDirs
               else
                 node.prodScan.embedDirs
@@ -452,7 +548,11 @@ let
           );
         in
         {
-          inherit dirs embedDirs;
+          inherit
+            dirs
+            embedDirs
+            testAllowedDirs
+            ;
         };
 
       scopeFor =
@@ -460,10 +560,21 @@ let
           targets,
           extraPaths ? [ ],
           includeTests ? false,
+          excludeTestDirs ? [ ],
+          compileOnlyTargets ? [ ],
+          extraTestTargets ? [ ],
           name ? "go-scoped-src",
         }:
         let
-          c = closureFor { inherit targets includeTests; };
+          c = closureFor {
+            inherit
+              targets
+              includeTests
+              excludeTestDirs
+              compileOnlyTargets
+              extraTestTargets
+              ;
+          };
         in
         scopeSrc {
           inherit
@@ -471,8 +582,10 @@ let
             name
             extraPaths
             includeTests
+            excludeTestDirs
             ;
           inherit (c) dirs embedDirs;
+          testAllowedDirs = if includeTests then c.testAllowedDirs else null;
         };
     in
     {
@@ -497,7 +610,7 @@ let
       src ? null,
       srcGoMod ? null,
       goVersion ? null,
-      defaultCgoEnabled ? false,
+      defaultCgoEnabled ? "native",
       nixpm ? null,
       _sharedAutoScoper ? null,
     }:
@@ -768,7 +881,9 @@ let
 
       resolveCgoSetting =
         raw:
-        if raw == "auto" then
+        if raw == "native" then
+          buildSystem == targetSystem
+        else if raw == "auto" then
           (buildSystem == targetSystem) && hasCgoDeps
         else if raw == null then
           if buildSystem == targetSystem then
@@ -986,7 +1101,7 @@ let
 
             allBinEntries = subPkgEntries ++ extraBinEntries;
 
-            effectiveSrc =
+            scopedResult =
               let
                 baseSrc =
                   if src != null then
@@ -1008,24 +1123,57 @@ let
                       };
                   binTargets = map (b: b.dir) allBinEntries;
                   testTargets = if doCheck then scoper.expandPatterns checkPackages else [ ];
+                  c = scoper.closureFor {
+                    targets = binTargets ++ testTargets;
+                    includeTests = doCheck;
+                  };
                 in
-                scoper.scopeFor {
-                  name = "${pname}-src";
-                  targets = binTargets ++ testTargets;
-                  extraPaths = extraSrcPaths;
-                  includeTests = doCheck;
+                {
+                  src = scopeSrc {
+                    src = baseSrc;
+                    name = "${pname}-src";
+                    inherit (c) dirs embedDirs;
+                    extraPaths = extraSrcPaths;
+                    includeTests = doCheck;
+                  };
+                  localDirs = c.dirs;
+                  embedDirs = c.embedDirs;
                 }
               else if closures != null then
-                scopeSrc {
-                  src = baseSrc;
-                  inherit closures;
-                  name = "${pname}-src";
-                  targets = map (b: b.dir) allBinEntries;
-                  extraPaths = extraSrcPaths;
-                  includeTests = doCheck;
+                let
+                  parsedClosures =
+                    if builtins.isAttrs closures then
+                      closures
+                    else
+                      builtins.fromJSON (builtins.readFile closures);
+                  tList = map (b: b.dir) allBinEntries;
+                  dirs = lib.unique (
+                    lib.concatMap (t: (parsedClosures.targets or { }).${t} or [ ]) tList
+                  );
+                  embedDirs = lib.unique (
+                    lib.concatMap (d: (parsedClosures.embedDirs or { }).${d} or [ ]) dirs
+                  );
+                in
+                {
+                  src = scopeSrc {
+                    src = baseSrc;
+                    closures = parsedClosures;
+                    name = "${pname}-src";
+                    targets = tList;
+                    extraPaths = extraSrcPaths;
+                    includeTests = doCheck;
+                  };
+                  localDirs = dirs;
+                  inherit embedDirs;
                 }
               else
-                baseSrc;
+                {
+                  src = baseSrc;
+                  localDirs = null;
+                  embedDirs = null;
+                };
+
+            effectiveSrc = scopedResult.src;
 
             compileAllScript = lib.concatMapStringsSep "\n" (
               b:
@@ -1144,6 +1292,10 @@ let
               ${postInstall}
               runHook postInstall
             '';
+
+            passthru = {
+              inherit (scopedResult) localDirs embedDirs;
+            };
           };
 
       targetSystemCurrent = targetSystem;
@@ -1157,6 +1309,10 @@ let
           cgoEnabled ? hasCgoDeps,
           autoScope ? false,
           autoScoper ? null,
+          scopeTargets ? null,
+          excludeTestDirs ? [ ],
+          compileOnlyTargets ? [ ],
+          extraTestTargets ? [ ],
           extraSrcPaths ? [ ],
           tags ? [ ],
           run ? "",
@@ -1186,7 +1342,7 @@ let
             else
               throw "nixpm.lib.go.mkTestCheck (${name}): `src` is required (pass `src = ./go;` here or on `mkEnv`)";
           effectiveTestSrc =
-            if autoScope || autoScoper != null then
+            if autoScope || autoScoper != null || scopeTargets != null then
               let
                 scoper =
                   if autoScoper != null then
@@ -1198,10 +1354,20 @@ let
                       src = baseSrc;
                       inherit module;
                     };
+                rawTargets =
+                  if scopeTargets != null then
+                    scoper.expandPatterns scopeTargets
+                  else
+                    scoper.expandPatterns packages;
               in
               scoper.scopeFor {
                 name = "${name}-src";
-                targets = scoper.expandPatterns packages;
+                targets = rawTargets;
+                inherit
+                  excludeTestDirs
+                  compileOnlyTargets
+                  extraTestTargets
+                  ;
                 extraPaths = extraSrcPaths;
                 includeTests = true;
               }
@@ -1266,12 +1432,25 @@ let
         {
           name ? "golangci-lint",
           src ? defaultSrc,
+          module ? defaultModule,
           packages ? [ "./..." ],
+          lintPackages ? null,
+          autoScope ? false,
+          autoScoper ? null,
+          scopeTargets ? null,
+          excludeTestDirs ? [ ],
+          compileOnlyTargets ? [ ],
+          extraTestTargets ? [ ],
+          extraSrcPaths ? [ ],
           golangciLint ? pkgs.golangci-lint,
+          config ? null,
           configFile ? null,
+          checkGofmt ? false,
+          runGoBuild ? false,
+          extraFlags ? [ ],
           extraArgs ? [ ],
           vendor ? null,
-          cgoEnabled ? true,
+          cgoEnabled ? (buildSystem == targetSystem),
           cc ? null,
           nativeBuildInputs ? [ ],
           buildInputs ? [ ],
@@ -1281,22 +1460,70 @@ let
         }:
         let
           ccPkg = resolveCCPkg cc;
-          lintSrc =
+          baseSrc =
             if src != null then
               src
             else
               throw "nixpm.lib.go.mkLintCheck (${name}): `src` is required (pass `src = ./go;` here or on `mkEnv`)";
+          useAutoScope = autoScope || autoScoper != null || scopeTargets != null;
+          lintSrc =
+            if useAutoScope then
+              let
+                scoper =
+                  if autoScoper != null then
+                    autoScoper
+                  else if defaultAutoScoper != null && baseSrc == defaultSrc then
+                    defaultAutoScoper
+                  else
+                    mkAutoScoper {
+                      src = baseSrc;
+                      inherit module;
+                    };
+                rawTargets =
+                  if scopeTargets != null then
+                    scoper.expandPatterns scopeTargets
+                  else
+                    scoper.expandPatterns packages;
+              in
+              scoper.scopeFor {
+                name = "${name}-src";
+                targets = rawTargets;
+                inherit
+                  excludeTestDirs
+                  compileOnlyTargets
+                  extraTestTargets
+                  ;
+                extraPaths = extraSrcPaths;
+                includeTests = true;
+              }
+            else if defaultCleanSrc != null && baseSrc == defaultSrc then
+              defaultCleanSrc
+            else
+              mkCleanSrc {
+                src = baseSrc;
+                name = "${name}-src";
+              };
+          effectiveConfig = if config != null then config else configFile;
+          effectiveLintPackages =
+            if lintPackages != null then
+              lintPackages
+            else if useAutoScope then
+              [ "./..." ]
+            else
+              packages;
           lintArgs =
             [
               "run"
               "--modules-download-mode=vendor"
             ]
-            ++ lib.optionals (configFile != null) [
+            ++ lib.optionals (effectiveConfig != null) [
               "-c"
-              "${configFile}"
+              "${effectiveConfig}"
             ]
+            ++ extraFlags
             ++ extraArgs
-            ++ packages;
+            ++ effectiveLintPackages;
+          goBuildArgs = lib.concatMapStringsSep " " lib.escapeShellArg effectiveLintPackages;
         in
         pkgs.stdenvNoCC.mkDerivation {
           inherit
@@ -1324,11 +1551,94 @@ let
               copyGoMod = true;
             }}
             ${preCheck}
+            ${lib.optionalString checkGofmt ''
+              _nixpm_unformatted="$(find . -name '*.go' -not -path './vendor/*' -not -path './.git/*' -exec "${buildTc.go}/bin/gofmt" -l {} +)"
+              if [ -n "$_nixpm_unformatted" ]; then
+                echo "gofmt check failed on the following file(s):" >&2
+                echo "$_nixpm_unformatted" >&2
+                exit 1
+              fi
+            ''}
             golangci-lint ${lib.concatMapStringsSep " " lib.escapeShellArg lintArgs}
+            ${lib.optionalString runGoBuild ''
+              go build ${goBuildArgs}
+            ''}
             ${postCheck}
             echo "passed" > "$out"
           '';
         };
+
+      defaultCleanSrc =
+        if defaultSrc != null then
+          mkCleanSrc {
+            src = defaultSrc;
+            name = "go-clean-src";
+          }
+        else
+          null;
+
+      mkEnvCleanSrc =
+        rawArg:
+        if builtins.isString rawArg then
+          if defaultSrc != null then
+            mkCleanSrc {
+              src = defaultSrc;
+              name = rawArg;
+            }
+          else
+            throw "nixpm.lib.go.mkCleanSrc: pass `src = ./go;` on mkEnv or pass an attrset `{ src = ./go; name = \"...\"; }`"
+        else
+          mkCleanSrc (
+            (lib.optionalAttrs (defaultSrc != null) { src = defaultSrc; }) // rawArg
+          );
+
+      devShellPackages = [
+        nixpmPkg
+        buildTc.go
+      ];
+
+      # Zero-config shellHook for offline local `go build`, `go test`, and `gopls`
+      # without checked-in `go.mod` / `go.sum`!
+      mkDevShellHook =
+        rawArg:
+        let
+          hookArgs =
+            if rawArg == null then
+              { }
+            else if builtins.isAttrs rawArg then
+              rawArg
+            else
+              { goDir = rawArg; };
+          goDir = cleanRelPath (hookArgs.goDir or ".");
+          vendorTree = hookArgs.vendor or defaultVendor;
+          exportGoFlags = hookArgs.exportGoFlags or true;
+          exportGoproxyOff = hookArgs.exportGoproxyOff or true;
+        in
+        ''
+          _nixpm_repo_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+          _nixpm_go_dir="$_nixpm_repo_root${lib.optionalString (goDir != ".") "/${goDir}"}"
+          if [ -d "$_nixpm_go_dir" ]; then
+            if [ -L "$_nixpm_go_dir/vendor" ] || [ ! -e "$_nixpm_go_dir/vendor" ]; then
+              rm -f "$_nixpm_go_dir/vendor"
+              ln -s "${vendorTree}/vendor" "$_nixpm_go_dir/vendor"
+            fi
+            if [ -L "$_nixpm_go_dir/go.mod" ] || [ ! -e "$_nixpm_go_dir/go.mod" ]; then
+              rm -f "$_nixpm_go_dir/go.mod"
+              ln -s "${vendorTree}/go.mod" "$_nixpm_go_dir/go.mod"
+            fi
+          fi
+          ${lib.optionalString exportGoFlags ''
+            case " ''${GOFLAGS:-} " in
+              *" -mod=vendor "*) ;;
+              *) export GOFLAGS="-mod=vendor''${GOFLAGS:+ $GOFLAGS}" ;;
+            esac
+          ''}
+          ${lib.optionalString exportGoproxyOff ''
+            export GOPROXY=off
+            export GOTOOLCHAIN=local
+          ''}
+          unset _nixpm_repo_root _nixpm_go_dir
+        '';
 
       selfEnv = {
         inherit
@@ -1352,15 +1662,24 @@ let
           buildApplication
           mkTestCheck
           mkLintCheck
+          devShellPackages
+          mkDevShellHook
           ;
         inherit (targetPlat) goos goarch;
         lockfile = lock;
         vendor = defaultVendor;
         autoScoper = defaultAutoScoper;
+        cleanSrc = defaultCleanSrc;
+        mkCleanSrc = mkEnvCleanSrc;
       };
     in
     selfEnv;
 in
 {
-  inherit mkEnv mkAutoScoper scopeSrc;
+  inherit
+    mkEnv
+    mkAutoScoper
+    mkCleanSrc
+    scopeSrc
+    ;
 }

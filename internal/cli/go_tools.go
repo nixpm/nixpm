@@ -508,9 +508,9 @@ func cmdGoTest(args []string) error {
 		for idx, td := range testDirs {
 			n, ran, err := runSingleGoTestPkg(
 				&ctx, goBin, goroot, compileTool, linkTool, asmTool, packTool,
-				activeCfg, td.dir, td.importPath, td.goLang,
+				activeCfg, absSrc, modPath, td.dir, td.importPath, td.goLang,
 				filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", idx)),
-				env, *useCgo, ccBin, *extLdFlags, goOpts,
+				env, allTags, *useCgo, ccBin, *extLdFlags, goOpts,
 			)
 			results[idx] = pkgRunResult{importPath: td.importPath, funcs: n, ran: ran, err: err}
 			if err != nil {
@@ -529,9 +529,9 @@ func cmdGoTest(args []string) error {
 				localCtx := ctx
 				n, ran, err := runSingleGoTestPkg(
 					&localCtx, goBin, goroot, compileTool, linkTool, asmTool, packTool,
-					activeCfg, item.dir, item.importPath, item.goLang,
+					activeCfg, absSrc, modPath, item.dir, item.importPath, item.goLang,
 					filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", i)),
-					env, *useCgo, ccBin, *extLdFlags, goOpts,
+					env, allTags, *useCgo, ccBin, *extLdFlags, goOpts,
 				)
 				results[i] = pkgRunResult{importPath: item.importPath, funcs: n, ran: ran, err: err}
 			}(idx, td)

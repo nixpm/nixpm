@@ -344,6 +344,8 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 		rel        string
 		importPath string
 		goLang     string
+		modRoot    string
+		modPath    string
 	}
 	var testDirs []goTestDir
 	seenDirs := make(map[string]bool)
@@ -404,6 +406,8 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 						rel:        relSlash,
 						importPath: imp,
 						goLang:     goLang,
+						modRoot:    root,
+						modPath:    baseMod,
 					})
 				}
 			}
@@ -511,9 +515,9 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	for idx, td := range testDirs {
 		n, ran, err := runSingleGoTestPkg(
 			&ctx, goBin, goroot, compileTool, linkTool, asmTool, packTool,
-			activeCfg, td.dir, td.importPath, td.goLang,
+			activeCfg, td.modRoot, td.modPath, td.dir, td.importPath, td.goLang,
 			filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", idx)),
-			env, useCgo, cgoCC, cgoExtLdFlags, goOpts,
+			env, allTags, useCgo, cgoCC, cgoExtLdFlags, goOpts,
 		)
 		if err != nil {
 			return fmt.Errorf("go test %s: %w", td.importPath, err)
@@ -875,8 +879,9 @@ func rewriteMainFuncAST(srcPath, workTmp string) (string, error) {
 func runSingleGoTestPkg(
 	ctx *build.Context,
 	goBin, goroot, compileTool, linkTool, asmTool, packTool string,
-	importCfg, pkgDir, importPath, goLang, workTmp string,
+	importCfg, modRoot, modPath, pkgDir, importPath, goLang, workTmp string,
 	env []string,
+	allTags []string,
 	useCgo bool,
 	cgoCC, cgoExtLdFlags string,
 	goOpts goTestOptions,
@@ -1066,51 +1071,15 @@ func runSingleGoTestPkg(
 	xtestImp := importPath + "_test"
 	hasXTest := len(bpkg.XTestGoFiles) > 0 && (len(extDisc.tests) > 0 || len(extDisc.benchmarks) > 0 || extDisc.hasTestMain)
 
-	// Case 1: `package main` tests
-	if bpkg.Name == "main" {
-		if hasXTest {
-			xFiles := make([]string, len(bpkg.XTestGoFiles))
-			for i, f := range bpkg.XTestGoFiles {
-				xFiles[i] = filepath.Join(pkgDir, f)
-			}
-			xObj := filepath.Join(workTmp, "xtest.a")
-			if err := compileArchive(xtestImp, xFiles, nil, bpkg.XTestEmbedPatterns, testCfgPath, xObj); err != nil {
-				return 0, false, err
-			}
-			if err := mergeImportCfgs(testCfgPath, fmt.Sprintf("packagefile %s=%s\n", xtestImp, xObj), testCfgPath); err != nil {
-				return 0, false, err
-			}
-		}
-
-		var mainFiles []string
-		for _, f := range append(append([]string{}, bpkg.GoFiles...), bpkg.TestGoFiles...) {
-			rewritten, err := rewriteMainFuncAST(filepath.Join(pkgDir, f), workTmp)
-			if err != nil {
-				return 0, false, err
-			}
-			mainFiles = append(mainFiles, rewritten)
-		}
-		tmSrc := generateTestMainSource(importPath, "", intDisc, func() string {
-			if hasXTest {
-				return xtestImp
-			}
-			return ""
-		}(), extDisc)
-		tmPath := filepath.Join(workTmp, "zz_nixpm_testmain.go")
-		if err := os.WriteFile(tmPath, []byte(tmSrc), 0o644); err != nil {
-			return 0, false, err
-		}
-		mainFiles = append(mainFiles, tmPath)
-
-		allEmbeds := append(append([]string{}, bpkg.EmbedPatterns...), bpkg.TestEmbedPatterns...)
-		mainObj := filepath.Join(workTmp, "testmain.a")
-		if err := compileArchive("main", mainFiles, sFiles, allEmbeds, testCfgPath, mainObj); err != nil {
-			return 0, false, err
-		}
-		return totalFound, true, linkAndRun(mainObj, testCfgPath)
-	}
-
-	// Case 2: Non-main library package (supports internal tests, external `_test` tests, or both!)
+	// Compile the package under test (both library packages AND `package main`!)
+	// into an importable archive using `-p <importPath>` — matching upstream `cmd/go`:
+	//   - `package main` files (including user's `func main()`) are NEVER rewritten or
+	//     merged with testmain.go, preventing both init cycles and recursive `main()` calls!
+	//   - When `len(bpkg.TestGoFiles) > 0` and an external `package foo_test` imports a local
+	//     package that transitively imports `importPath` (e.g. `foo_test -> foo/sub -> foo`),
+	//     we recompile ONLY those stale local dependents against `pkg.a` so `go tool link`
+	//     never sees an export-data fingerprint mismatch!
+	recompiledTestedPkg := false
 	if len(bpkg.TestGoFiles) > 0 {
 		var pkgFiles []string
 		for _, f := range bpkg.GoFiles {
@@ -1127,7 +1096,8 @@ func runSingleGoTestPkg(
 		if err := mergeImportCfgs(testCfgPath, fmt.Sprintf("packagefile %s=%s\n", importPath, pkgObj), testCfgPath); err != nil {
 			return 0, false, err
 		}
-	} else if len(bpkg.GoFiles) > 0 {
+		recompiledTestedPkg = true
+	} else if len(bpkg.GoFiles) > 0 && bpkg.Name != "main" {
 		// Ensure the package itself is in test.importcfg for external `_test` packages even if
 		// modPath wasn't set or pre-compile didn't emit it
 		if !strings.Contains(string(baseBytes), "packagefile "+importPath+"=") {
@@ -1146,6 +1116,14 @@ func runSingleGoTestPkg(
 	}
 
 	if hasXTest {
+		if recompiledTestedPkg {
+			if err := recompileStaleLocalDependents(
+				ctx, goBin, modRoot, modPath, importPath, testCfgPath, workTmp,
+				allTags, useCgo, cgoCC, cgoExtLdFlags, bpkg.XTestImports,
+			); err != nil {
+				return 0, false, err
+			}
+		}
 		xFiles := make([]string, len(bpkg.XTestGoFiles))
 		for i, f := range bpkg.XTestGoFiles {
 			xFiles[i] = filepath.Join(pkgDir, f)
@@ -1178,6 +1156,165 @@ func runSingleGoTestPkg(
 		return 0, false, err
 	}
 	return totalFound, true, linkAndRun(mainObj, testCfgPath)
+}
+
+// recompileStaleLocalDependents finds any local package Q in `modPath` reachable from
+// `xtestImports` that transitively depends on `testedImportPath` (e.g. `foo_test -> foo/sub -> foo`)
+// and recompiles ONLY those Qs against the newly compiled test archive of `testedImportPath`
+// so `go tool link` never hits a fingerprint mismatch.
+func recompileStaleLocalDependents(
+	ctx *build.Context,
+	goBin, modRoot, modPath, testedImportPath, testCfgPath, workTmp string,
+	allTags []string,
+	useCgo bool,
+	cgoCC, cgoExtLdFlags string,
+	xtestImports []string,
+) error {
+	if modPath == "" || modRoot == "" || len(xtestImports) == 0 {
+		return nil
+	}
+	modPrefix := strings.TrimSuffix(modPath, "/") + "/"
+	toRelDir := func(imp string) (string, bool) {
+		if imp == modPath {
+			return ".", true
+		}
+		if strings.HasPrefix(imp, modPrefix) {
+			return strings.TrimPrefix(imp, modPrefix), true
+		}
+		return "", false
+	}
+
+	// BFS local imports reachable from xtestImports
+	localAdj := make(map[string][]string)
+	visited := make(map[string]bool)
+	var queue []string
+	for _, imp := range xtestImports {
+		if imp == testedImportPath {
+			continue
+		}
+		if _, ok := toRelDir(imp); ok && !visited[imp] {
+			visited[imp] = true
+			queue = append(queue, imp)
+		}
+	}
+	for len(queue) > 0 {
+		cur := queue[0]
+		queue = queue[1:]
+		rel, ok := toRelDir(cur)
+		if !ok {
+			continue
+		}
+		dir := modRoot
+		if rel != "." {
+			dir = filepath.Join(modRoot, filepath.FromSlash(rel))
+		}
+		bpkg, err := ctx.ImportDir(dir, 0)
+		if err != nil {
+			continue
+		}
+		for _, dep := range bpkg.Imports {
+			if dep == testedImportPath {
+				localAdj[cur] = append(localAdj[cur], dep)
+				continue
+			}
+			if _, isLocal := toRelDir(dep); isLocal {
+				localAdj[cur] = append(localAdj[cur], dep)
+				if !visited[dep] {
+					visited[dep] = true
+					queue = append(queue, dep)
+				}
+			}
+		}
+	}
+
+	// Determine which visited local packages transitively reach testedImportPath
+	memo := make(map[string]bool)
+	inStack := make(map[string]bool)
+	var reachesTested func(imp string) bool
+	reachesTested = func(imp string) bool {
+		if imp == testedImportPath {
+			return true
+		}
+		if v, done := memo[imp]; done {
+			return v
+		}
+		if inStack[imp] {
+			return false
+		}
+		inStack[imp] = true
+		found := false
+		for _, dep := range localAdj[imp] {
+			if reachesTested(dep) {
+				found = true
+				break
+			}
+		}
+		inStack[imp] = false
+		memo[imp] = found
+		return found
+	}
+
+	staleImps := make(map[string]bool)
+	var staleRelDirs []string
+	for imp := range visited {
+		if reachesTested(imp) {
+			staleImps[imp] = true
+			if rel, ok := toRelDir(imp); ok {
+				staleRelDirs = append(staleRelDirs, rel)
+			}
+		}
+	}
+	if len(staleRelDirs) == 0 {
+		return nil
+	}
+	sort.Strings(staleRelDirs)
+
+	// Strip stale packagefile entries from testCfgPath (preserving testedImportPath=pkg.a and all unaffected deps)
+	rawCfg, err := os.ReadFile(testCfgPath)
+	if err != nil {
+		return err
+	}
+	var keptLines []string
+	for _, line := range strings.Split(string(rawCfg), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "packagefile ") {
+			rest := strings.TrimPrefix(trimmed, "packagefile ")
+			if eq := strings.IndexByte(rest, '='); eq > 0 && staleImps[rest[:eq]] {
+				continue
+			}
+		}
+		if line != "" {
+			keptLines = append(keptLines, line)
+		}
+	}
+	strippedCfg := filepath.Join(workTmp, "xdeps-base.importcfg")
+	if err := os.WriteFile(strippedCfg, []byte(strings.Join(keptLines, "\n")+"\n"), 0o644); err != nil {
+		return err
+	}
+
+	xdepsLibDir := filepath.Join(workTmp, "xdeps-lib")
+	if _, err := gocompile.Run(gocompile.Options{
+		GoBin:           goBin,
+		Module:          modPath,
+		SrcDir:          modRoot,
+		OutLibDir:       xdepsLibDir,
+		BaseImportCfg:   strippedCfg,
+		Pkgs:            staleRelDirs,
+		BuildTags:       allTags,
+		EmitDwarf:       false,
+		AllowIncomplete: false,
+		AllowZero:       true,
+		CgoEnabled:      useCgo,
+		CC:              cgoCC,
+		ExtLdFlags:      cgoExtLdFlags,
+	}); err != nil {
+		return fmt.Errorf("recompiling local dependents of %s for external tests: %w", testedImportPath, err)
+	}
+	xdepsCfgBytes, err := os.ReadFile(filepath.Join(xdepsLibDir, "importcfg"))
+	if err != nil {
+		return err
+	}
+	return mergeImportCfgs(strippedCfg, string(xdepsCfgBytes), testCfgPath)
 }
 
 func generateTestMainSource(importPath, intImport string, intDisc *discoveredTests, extImport string, extDisc *discoveredTests) string {
