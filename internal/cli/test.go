@@ -285,7 +285,7 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 
 	// If -race is requested, run pinned `go test -race` offline against generated vendor/
 	if goOpts.Race {
-		return runGoRaceTest(projectDir, workDir, nixpmDir, goBin, allTags, goOpts, tag, start)
+		return runGoRaceTest(projectDir, workDir, nixpmDir, goBin, cfg, allTags, goOpts, tag, start)
 	}
 
 	useCgo, cgoCC, cgoExtLdFlags := resolveGoCgoSettings(nixpmDir, cfg)
@@ -490,12 +490,34 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	return nil
 }
 
-func runGoRaceTest(projectDir, workDir, nixpmDir, goBin string, tags []string, goOpts goTestOptions, tag string, start time.Time) error {
+func runGoRaceTest(projectDir, workDir, nixpmDir, goBin string, cfg manifest.GoBuildConfig, tags []string, goOpts goTestOptions, tag string, start time.Time) error {
 	vendorModulesTxt := filepath.Join(workDir, "vendor", "modules.txt")
 	hasVendor := fileExists(vendorModulesTxt)
 	// Require vendor/ only when the project actually has external Go dependencies.
 	if !hasVendor && hasExternalGoDeps(nixpmDir) {
 		return fmt.Errorf("-race requires offline vendor/ (enable `generate_vendor = true` in [build.go] or run `nixpm install --with-src`)")
+	}
+
+	// `go test -race ./...` requires a `go.mod` in the module root (even for 0-dep libraries,
+	// because Go's `-modfile` flag cannot locate a module root without a `go.mod` on disk).
+	// If the project has no `go.mod`, materialize a temporary one from `.nixpm/.../go/go.mod`
+	// and remove it on return so the working tree stays untouched.
+	if !hasGoModInTree(workDir, projectDir) {
+		tempGoMod := filepath.Join(workDir, "go.mod")
+		var content []byte
+		if synthBytes, err := os.ReadFile(filepath.Join(nixpmDir, "go", "go.mod")); err == nil && len(synthBytes) > 0 {
+			content = synthBytes
+		} else {
+			modPath := cfg.Module
+			if modPath == "" {
+				modPath = "nixpm.local/" + filepath.Base(workDir)
+			}
+			content = []byte(fmt.Sprintf("module %s\n\ngo 1.24\n", modPath))
+		}
+		if err := os.WriteFile(tempGoMod, content, 0o644); err != nil {
+			return fmt.Errorf("writing temporary go.mod for -race: %w", err)
+		}
+		defer os.Remove(tempGoMod)
 	}
 
 	args := []string{"test"}
@@ -557,6 +579,24 @@ func hasExternalGoDeps(nixpmDir string) bool {
 		return false
 	}
 	return strings.TrimSpace(string(data)) != ""
+}
+
+func hasGoModInTree(workDir, stopDir string) bool {
+	cur := filepath.Clean(workDir)
+	stop := filepath.Clean(stopDir)
+	for {
+		if fileExists(filepath.Join(cur, "go.mod")) {
+			return true
+		}
+		if cur == stop {
+			return false
+		}
+		parent := filepath.Dir(cur)
+		if parent == cur {
+			return false
+		}
+		cur = parent
+	}
 }
 
 // ensureGoRaceCC returns a pinned C compiler path for `go test -race` (which always needs CGO).

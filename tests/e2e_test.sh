@@ -1172,6 +1172,7 @@ version = "0.2.0"
 url = "path:$ROOT/registry"
 
 [deps.go]
+"cloud.google.com/go/secretmanager" = "*"
 "github.com/mattn/go-sqlite3" = "*"
 "github.com/google/go-containerregistry" = "*"
 
@@ -1306,6 +1307,7 @@ import (
 	"log"
 
 	"example.com/goprod/pkg/foo"
+	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	"github.com/google/go-containerregistry/pkg/authn"
 	"github.com/google/go-containerregistry/pkg/v1/google"
 	"github.com/google/go-containerregistry/pkg/v1/remote"
@@ -1317,6 +1319,7 @@ var buildStamp = "dev"
 
 // Comment mentioning func main() to verify AST-only rewriting during tests
 func main() {
+	var _ *secretmanager.Client
 	_ = authn.DefaultKeychain
 	_ = google.Keychain
 	_ = remote.DefaultTransport
@@ -1366,6 +1369,8 @@ EOF
   fi
   grep -q "github.com/google/go-containerregistry/pkg/v1/remote" vendor/modules.txt
   grep -q "github.com/opencontainers/go-digest" vendor/modules.txt
+  grep -q "google.golang.org/genproto/googleapis/api/annotations" vendor/modules.txt
+  grep -q "google.golang.org/genproto/googleapis/rpc/status" vendor/modules.txt
   "$NIXPM" exec -- go vet -mod=vendor ./...
 
   # Verify --frozen works cleanly with multi-system lockfile
@@ -1396,14 +1401,9 @@ EOF
   jq -e '.["image-config"].Env | index("TZDIR=/share/zoneinfo") != null' "$GO_PROD/oci-spec.json" >/dev/null
 )
 
-# Verify library-only Go module (no entry, no [deps.go]) + `nixpm test -race` without host gcc + array ldflags!
+# Verify library-only Go module (no entry, no [deps.go], AND no go.mod!) + `nixpm test -race` without host gcc + array ldflags!
 GO_LIB="$TMP/go-lib-only"
 mkdir -p "$GO_LIB/mathx"
-cat > "$GO_LIB/go.mod" <<'EOF'
-module example.com/golib
-
-go 1.27
-EOF
 cat > "$GO_LIB/nixpm.toml" <<EOF
 [project]
 name = "golib"
@@ -1450,6 +1450,8 @@ EOF
   RACE_OUT="$(PATH="$NO_GCC_BIN" "$NIXPM" test -race -v ./...)"
   echo "$RACE_OUT" | grep -q "PASS: TestDouble"
   test -L .nixpm/bin/go-cc
+  # Ensure temporary go.mod synthesized for -race was cleaned up cleanly
+  test ! -e go.mod
 )
 pass "Production Go suite (multi-pkg test, vendor+modfile+go vet, library-only Go, race w/o host gcc, ldflags/tags, OCI config, real CGO go-sqlite3, strict go-containerregistry & multi-system lockfile) passed"
 

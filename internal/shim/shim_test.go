@@ -308,3 +308,139 @@ func TestGoVendorModulesTxtAndGenerateVendor(t *testing.T) {
 		t.Fatalf("unexpected synthetic .nixpm/go/go.mod:\n%s", synthMod)
 	}
 }
+
+func TestGoVendorMultiLevelNestedSubmodules(t *testing.T) {
+	tmp := t.TempDir()
+	fakeStore := filepath.Join(tmp, "fake-store")
+	projDir := filepath.Join(tmp, "project")
+	_ = os.MkdirAll(projDir, 0o755)
+
+	stdlibDir := filepath.Join(fakeStore, "go-stdlib")
+	_ = os.MkdirAll(stdlibDir, 0o755)
+	_ = os.WriteFile(filepath.Join(stdlibDir, "stdlib.importcfg"), []byte("packagefile fmt=/fake/fmt.a\n"), 0o644)
+
+	mkMod := func(dirName, imp, ver string, subPkgs []string, files map[string]string) (*nix.PkgManifest, string) {
+		pkgDir := filepath.Join(fakeStore, dirName)
+		srcDir := filepath.Join(fakeStore, dirName+"-source")
+		_ = os.MkdirAll(filepath.Join(pkgDir, "lib"), 0o755)
+		_ = os.MkdirAll(srcDir, 0o755)
+		var cfg strings.Builder
+		for _, sp := range subPkgs {
+			cfg.WriteString("packagefile " + sp + "=" + filepath.Join(pkgDir, "lib", "pkg.a") + "\n")
+		}
+		_ = os.WriteFile(filepath.Join(pkgDir, "lib", "importcfg"), []byte(cfg.String()), 0o644)
+		for rel, content := range files {
+			full := filepath.Join(srcDir, filepath.FromSlash(rel))
+			_ = os.MkdirAll(filepath.Dir(full), 0o755)
+			_ = os.WriteFile(full, []byte(content), 0o644)
+		}
+		pm := &nix.PkgManifest{
+			Schema:        nix.PkgABISchema,
+			ID:            "go/" + imp + "@" + ver,
+			Ecosystem:     "go",
+			Name:          imp,
+			Version:       ver,
+			StorePath:     pkgDir,
+			Toolchain:     map[string]any{"compiler": "go", "version": "1.27.3", "abi": "linux/amd64"},
+			Artifacts:     nix.PkgArtifacts{Lib: "lib/importcfg"},
+			EcosystemMeta: map[string]any{"importPath": imp},
+		}
+		return pm, srcDir
+	}
+
+	parentPM, parentSrc := mkMod(
+		"genproto", "google.golang.org/genproto", "v0.0.0-20260319",
+		[]string{"google.golang.org/genproto/googleapis/cloud/audit"},
+		map[string]string{
+			"googleapis/cloud/audit/audit.go": "package audit\n",
+			"googleapis/api/placeholder.txt":  "should be shadowed by child module\n",
+		},
+	)
+	apiPM, apiSrc := mkMod(
+		"genproto-api", "google.golang.org/genproto/googleapis/api", "v0.0.0-20260511",
+		[]string{"google.golang.org/genproto/googleapis/api/annotations"},
+		map[string]string{"annotations/annotations.go": "package annotations\n"},
+	)
+	rpcPM, rpcSrc := mkMod(
+		"genproto-rpc", "google.golang.org/genproto/googleapis/rpc", "v0.0.0-20261026",
+		[]string{"google.golang.org/genproto/googleapis/rpc/status"},
+		map[string]string{"status/status.go": "package status\n"},
+	)
+
+	// Make parent source dir read-only (0555) like /nix/store to prove intermediate dirs
+	// are materialized as real writable directories rather than read-only symlinks!
+	_ = os.Chmod(filepath.Join(parentSrc, "googleapis"), 0o555)
+	_ = os.Chmod(parentSrc, 0o555)
+	t.Cleanup(func() {
+		_ = os.Chmod(parentSrc, 0o755)
+		_ = os.Chmod(filepath.Join(parentSrc, "googleapis"), 0o755)
+	})
+
+	graph := &nix.ResolvedGraph{
+		Direct: []nix.DirectSelection{{Ecosystem: "go", Manifest: parentPM}},
+		ByPath: map[string]*nix.PkgManifest{
+			parentPM.StorePath: parentPM,
+			apiPM.StorePath:    apiPM,
+			rpcPM.StorePath:    rpcPM,
+		},
+		Ordered: []*nix.PkgManifest{parentPM, apiPM, rpcPM},
+	}
+
+	m := manifest.NewDefault("nested-vendor", "path:./registry")
+	m.Build.Go.Module = "example.com/nested"
+	m.Build.Go.GenerateVendor = true
+	lf := &manifest.Lockfile{
+		Schema: manifest.LockfileSchema,
+		Toolchains: map[string]manifest.LockedToolchains{
+			"x86_64-linux": {GoStdlibCache: stdlibDir},
+		},
+	}
+
+	_, err := AssembleAll(&Context{
+		ProjectDir: projDir,
+		System:     "x86_64-linux",
+		Manifest:   m,
+		Lockfile:   lf,
+		Graph:      graph,
+		SrcPaths: map[string]string{
+			parentPM.StorePath: parentSrc,
+			apiPM.StorePath:    apiSrc,
+			rpcPM.StorePath:    rpcSrc,
+		},
+	})
+	if err != nil {
+		t.Fatalf("AssembleAll failed on multi-level nested submodules: %v", err)
+	}
+
+	vendorBase := filepath.Join(projDir, ".nixpm", "go", "vendor", "google.golang.org", "genproto", "googleapis")
+	fi, err := os.Lstat(vendorBase)
+	if err != nil || !fi.IsDir() || fi.Mode()&os.ModeSymlink != 0 {
+		t.Fatalf("expected %s to be a real directory, got fi=%v err=%v", vendorBase, fi, err)
+	}
+	for _, rel := range []string{
+		"cloud/audit/audit.go",
+		"api/annotations/annotations.go",
+		"rpc/status/status.go",
+	} {
+		if _, err := os.Stat(filepath.Join(vendorBase, filepath.FromSlash(rel))); err != nil {
+			t.Fatalf("expected vendored file %s to exist: %v", rel, err)
+		}
+	}
+
+	modTxtBytes, err := os.ReadFile(filepath.Join(projDir, ".nixpm", "go", "vendor", "modules.txt"))
+	if err != nil {
+		t.Fatalf("reading modules.txt: %v", err)
+	}
+	modTxt := string(modTxtBytes)
+	for _, want := range []string{
+		"# google.golang.org/genproto v0.0.0-20260319",
+		"# google.golang.org/genproto/googleapis/api v0.0.0-20260511",
+		"google.golang.org/genproto/googleapis/api/annotations",
+		"# google.golang.org/genproto/googleapis/rpc v0.0.0-20261026",
+		"google.golang.org/genproto/googleapis/rpc/status",
+	} {
+		if !strings.Contains(modTxt, want) {
+			t.Fatalf("modules.txt missing %q:\n%s", want, modTxt)
+		}
+	}
+}
