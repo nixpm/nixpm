@@ -1,3 +1,3 @@
 {
-  "github.com/richardartoul/molecule": ["v1.0.0","gomod:github.com/richardartoul/molecule@v1.0.0","sha256-mGZ46SVqYvlO5x0jYLp7ryOJ8Sce5oPvnZQyLchqXdU=",1639755560,["github.com/golang/protobuf"]]
+  "github.com/richardartoul/molecule": ["v1.0.1-0.20240531184615-7ca0df43c0b3","gomod:github.com/richardartoul/molecule@v1.0.1-0.20240531184615-7ca0df43c0b3","sha256-MTde2V0+WfQMuRcXKHTZRPp5qOVvVFWp3HEAZ5V3aO0=",1717181175,["google.golang.org/protobuf"]]
 }

@@ -1,7 +1,7 @@
 {
   "github.com/DATA-DOG/go-sqlmock": ["v1.5.2","gomod:github.com/DATA-DOG/go-sqlmock@v1.5.2","sha256-69q5F4gSegHfl0b3T9ItNIydcWu2xIPVsHQXe6GEqXg=",1704576805],
   "github.com/DataDog/go-libddwaf/v4": ["v4.3.2","gomod:github.com/DataDog/go-libddwaf/v4@v4.3.2","sha256-5OVkTFmFOM0vHlw8lgdWupVg8GpOM0lm8y6mYRvr0Vc=",1754584945,["github.com/ebitengine/purego","github.com/pkg/errors","github.com/stretchr/testify","golang.org/x/sys"]],
-  "github.com/DataDog/go-runtime-metrics-internal": ["v0.0.3","gomod:github.com/DataDog/go-runtime-metrics-internal@v0.0.3","sha256-0R6FU8li7s1v2qObNXl2Mp0SoM2Ixb/wtBTxXb+FbqY=",1730908317],
+  "github.com/DataDog/go-runtime-metrics-internal": ["v0.0.4-0.20250721125240-fdf1ef85b633","gomod:github.com/DataDog/go-runtime-metrics-internal@v0.0.4-0.20250721125240-fdf1ef85b633","sha256-oC+a/Hiu04fLmMtXl4Dh2Xr7j97uZkPQAjPTvoPKBlI=",1753102360],
   "github.com/DataDog/go-sqllexer": ["v0.2.7","gomod:github.com/DataDog/go-sqllexer@v0.2.7","sha256-wEJMc44AxrJZo0WWAhL2aYSxxsI89EOSREJdvyUslQc=",1795209079],
   "github.com/DataDog/go-tuf": ["v1.1.0-0.5.2","gomod:github.com/DataDog/go-tuf@v1.1.0-0.5.2","sha256-eO2EtNgFIdWrHeIP+ZRV9IzqNhywcdCIkEPPNn7jqBo=",1710589192,["github.com/dustin/go-humanize","github.com/google/gofuzz","github.com/secure-systems-lab/go-securesystemslib","github.com/stretchr/testify","golang.org/x/crypto","golang.org/x/term","gopkg.in/check.v1"],{"skip":["client/leveldbstore"]}],
   "github.com/DataDog/gostackparse": ["v0.7.0","gomod:github.com/DataDog/gostackparse@v0.7.0","sha256-M7x6KpJfowiCqNHQvc6EmAHvaLtWEaCZhlzDEWUHL1I=",1677767618],

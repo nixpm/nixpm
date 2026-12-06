@@ -338,7 +338,7 @@ func extractTupleDeps(eco string, tuple []any) []string {
 }
 
 // cmdRegistryUpdate checks upstream registries for compatible minor/patch updates
-// respecting major-version slots and the 5-day minimum release age policy,
+// respecting major-version slots (and an optional --min-age gate),
 // computes verified Nix SRI hashes, and (with --verify) hermetically builds updated
 // packages + their reverse-dependency cone, rolling back any individual broken update.
 func cmdRegistryUpdate(args []string) error {
@@ -347,8 +347,8 @@ func cmdRegistryUpdate(args []string) error {
 	ecoFilter := fs.String("eco", "", "Optional ecosystem filter: js, go, or rust")
 	pkgsCSV := fs.String("packages", "", "Optional comma-separated package IDs (e.g. js/express,rust/tokio)")
 	securityOnly := fs.Bool("security-only", false, "Only update packages currently marked with extra.insecure advisories")
-	minAgeFlag := fs.String("min-age", "", "Minimum upstream release age (default 5d; set 0 with --allow-young for urgent CVE fixes)")
-	allowYoung := fs.Bool("allow-young", false, "Bypass minimum release age cooldown (e.g. for emergency CVE patches)")
+	minAgeFlag := fs.String("min-age", "0", "Optional minimum upstream release age (default 0; release age policy is enforced client-side on install)")
+	allowYoung := fs.Bool("allow-young", false, "Bypass explicit --min-age cooldown")
 	limit := fs.Int("limit", 50, "Maximum number of packages to update in one run (0 = unlimited)")
 	concurrency := fs.Int("concurrency", 12, "Number of parallel upstream version check workers")
 	verify := fs.Bool("verify", true, "Hermetically build updated packages + reverse dependents via Nix and roll back any broken update")

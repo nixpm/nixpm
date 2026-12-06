@@ -63,7 +63,7 @@ Every standard package is a 4-to-6 element compact JSON tuple:
   - `url:<https://...>` -> `fetchzip`
   - `local:<relpath>` -> self-contained local path under `src/<relpath>`
 - `[2]` `hash`: Content-addressed SRI hash (`sha256-...`)
-- `[3]` `publishedAt`: Upstream release publish timestamp in Unix epoch seconds (`0` for local fixtures / unknown). Automatically extracted by `nixpm ingest` and enforced against the **5-day default minimum release age** policy (`--min-age`, `[security].min_release_age`, `[security].min_release_age_exclude`, `--ignore-min-age`).
+- `[3]` `publishedAt`: Upstream release publish timestamp in Unix epoch seconds (`0` for local fixtures / unknown). Automatically recorded by `nixpm ingest` and `nixpm registry update` (which ingest latest compatible releases by default without blocking on age) and enforced client-side on `install`/`update`/`doctor` against the **5-day default minimum release age** policy (`--min-age`, `[security].min_release_age`, `[security].min_release_age_exclude`, `--ignore-min-age`).
 - `[4]` `deps` *(optional)*: Sorted list of dependency names (`"strcase"`) or `[slot, alias]` pairs (`["ansi-colors@2","ansi-colors"]`)
 - `[5]` `extra` *(optional)*: Extensible object (unknown keys preserved for forward compatibility) including native C libraries, cross-platform rules, and advisories:
   - `native`: list of `nixpkgs` attribute paths (e.g. `["zlib"]`, `["openssl", "sqlite"]`, `["xorg.libX11"]`)

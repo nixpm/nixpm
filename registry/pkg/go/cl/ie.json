@@ -1,0 +1,3 @@
+{
+  "k8s.io/client-go": ["v0.37.3","gomod:k8s.io/client-go@v0.37.3","sha256-N1ygGOWn0jf3p/PhAVigPLC6pH2iHb4s/XE0TW8KFJo=",1795627158,["github.com/go-logr/logr","github.com/google/gnostic-models","github.com/google/uuid","github.com/gorilla/websocket","github.com/munnerz/goautoneg","github.com/peterbourgon/diskv","github.com/spf13/pflag","golang.org/x/net","golang.org/x/oauth2","golang.org/x/term","golang.org/x/time","google.golang.org/protobuf","gopkg.in/evanphx/json-patch.v4","k8s.io/api","k8s.io/apimachinery","k8s.io/klog/v2","k8s.io/kube-openapi","k8s.io/streaming","k8s.io/utils","sigs.k8s.io/structured-merge-diff/v6","sigs.k8s.io/yaml"]]
+}

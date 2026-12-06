@@ -150,6 +150,7 @@ let
       onlyPkgs = config.pkgs or [ ];
       skipPkgs = config.skip or [ ];
       allowIncomplete = config.allowIncomplete or false;
+      sourceOnly = config.sourceOnly or false;
       bins = config.bins or [ ];
       useCgo = config.cgo or false;
       directNativeLibs = config.nativeLibs or [ ];
@@ -307,7 +308,12 @@ let
         ${depImportCfgLines}
 
         ${
-          if useCgo then
+          if sourceOnly then
+            ''
+              : > "$out/lib/importcfg"
+              : > "$pkgdef/lib/importcfg"
+            ''
+          else if useCgo then
             ''
               # CGO-enabled Go module: assemble offline vendor from transitive deps' $source
               # and run `go list -export` with CGO_ENABLED=1 to produce pre-compiled .a archives!

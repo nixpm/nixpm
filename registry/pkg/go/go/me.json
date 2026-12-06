@@ -1,3 +1,4 @@
 {
-  "cloud.google.com/go/compute/metadata": ["v0.10.0","gomod:cloud.google.com/go/compute/metadata@v0.10.0","sha256-VSdSySEzeRFoPDaI2QnUjbuUM/D2E2HIkdDXb8IUZUs=",1790278614]
+  "cloud.google.com/go/compute/metadata": ["v0.10.0","gomod:cloud.google.com/go/compute/metadata@v0.10.0","sha256-VSdSySEzeRFoPDaI2QnUjbuUM/D2E2HIkdDXb8IUZUs=",1790278614],
+  "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric": ["v0.61.0","gomod:github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric@v0.61.0","sha256-4l8qMmEwh+IzZp4cD9cVqB6P4eehj/UYvhRqdSk2ADM=",1788196023,["cloud.google.com/go/monitoring","github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping","github.com/googleapis/gax-go/v2","go.opentelemetry.io/otel","go.opentelemetry.io/otel/sdk","go.opentelemetry.io/otel/sdk/metric","go.opentelemetry.io/otel/trace","golang.org/x/oauth2","google.golang.org/api","google.golang.org/genproto/googleapis/api","google.golang.org/grpc","google.golang.org/protobuf"]]
 }

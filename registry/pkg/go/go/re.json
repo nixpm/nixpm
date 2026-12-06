@@ -1,4 +1,5 @@
 {
+  "github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping": ["v0.61.0","gomod:github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping@v0.61.0","sha256-Y67se8w+N4g45RxPusa0/z85Wb/JFFyzgIQg4z8ApNM=",1788196023,["go.opentelemetry.io/otel","google.golang.org/genproto/googleapis/api"]],
   "github.com/go-chi/render": ["v1.0.3","gomod:github.com/go-chi/render@v1.0.3","sha256-9Bw9CcBH7M7ZqkHsF6B9TyfoB+pv+wqRmpFUJQ63f8g=",1678721849,["github.com/ajg/form"]],
   "github.com/go-redis/redis": ["v6.15.9+incompatible","gomod:github.com/go-redis/redis@v6.15.9+incompatible","sha256-vYnOXOXxZOpRMpzLmtB9QzheDlOyZrZ0lOBCE2ydnE0=",1596783151],
   "github.com/go-redis/redis/v7": ["v7.4.1","gomod:github.com/go-redis/redis/v7@v7.4.1","sha256-akCoidI14vhUmAvuASUjxLi0Emf+KUz01r5nV1ha5es=",1626421277],

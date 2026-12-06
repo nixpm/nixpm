@@ -1,0 +1,3 @@
+{
+  "github.com/aws/aws-sdk-go-v2/service/eks": ["v1.105.2","gomod:github.com/aws/aws-sdk-go-v2/service/eks@v1.105.2","sha256-Zgt1L3Kb8lXGDHYB4lrNr+aCW8zKX/B3HAYf3elR7n0=",1793386357,["github.com/aws/aws-sdk-go-v2","github.com/aws/aws-sdk-go-v2/internal/configsources","github.com/aws/aws-sdk-go-v2/internal/endpoints/v2","github.com/aws/smithy-go"]]
+}

@@ -1,0 +1,4 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/google.golang.org/grpc/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/google.golang.org/grpc/v2@v2.3.0","sha256-V8vruzymPuqF3PC0NstjwC5y7QR7BDpp+K0fdqdwEKI=",1760968826,["github.com/DataDog/dd-trace-go/v2","google.golang.org/grpc","google.golang.org/protobuf"]],
+  "github.com/DataDog/dd-trace-go/instrumentation/testutils/grpc/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/instrumentation/testutils/grpc/v2@v2.3.0","sha256-6F28KxUhvb2xnZuk47w6gmNQfE3dKZQS1u5hKFc9W9M=",1760968570,["github.com/DataDog/dd-trace-go/v2","google.golang.org/grpc","google.golang.org/protobuf"]]
+}

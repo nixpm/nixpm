@@ -1,4 +1,4 @@
 {
   "smart-default": ["0.7.1","crate:smart-default@0.7.1","sha256-wcCaunfEDpOzmB40SrNAMlEQz1JPVA0u+78Uxqy+N6M=",1682351480,["proc-macro2","quote",["syn@2","syn"]],{"desc":"Rust custom-derive macro for Default with more control on the fields","license":"MIT","type":"proc-macro"}],
-  "smartstring": ["2.0.0","crate:smartstring@2.0.0","sha256-wRW09dgfrf2Zc0y1R4WOdW0tv7LD56ncmyudCX4JRic=",1793568833,["static_assertions"],{"buildDeps":["autocfg","version_check"],"desc":"Compact inlined strings","edition":"2024","features":["default","std"],"insecure":["RUSTSEC-2026-0249: smartstring is unmaintained"],"license":"MPL-2.0+"}]
+  "smartstring": ["2.0.0","crate:smartstring@2.0.0","sha256-wRW09dgfrf2Zc0y1R4WOdW0tv7LD56ncmyudCX4JRic=",1793568833,["static_assertions"],{"buildDeps":["autocfg","version_check"],"desc":"Compact inlined strings","edition":"2024","features":["default","std"],"license":"MPL-2.0+"}]
 }

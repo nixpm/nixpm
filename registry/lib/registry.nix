@@ -317,6 +317,7 @@ let
           // (lib.optionalAttrs (extra ? pkgs) { pkgs = extra.pkgs; })
           // (lib.optionalAttrs (extra ? skip) { skip = extra.skip; })
           // (lib.optionalAttrs (extra ? allowIncomplete) { allowIncomplete = extra.allowIncomplete; })
+          // (lib.optionalAttrs (extra ? sourceOnly) { sourceOnly = extra.sourceOnly; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
           // (lib.optionalAttrs (extra ? cgo) { cgo = extra.cgo; })
           // (lib.optionalAttrs (extra ? srcSubdir) { srcSubdir = extra.srcSubdir; })

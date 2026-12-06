@@ -75,7 +75,7 @@ jobs:
             --markdown-out /tmp/sec-updates.md \
             "${EXTRA_ARGS[@]}"
 
-      - name: Priority 2 — Routine slot-compatible minor/patch updates (5d cooldown)
+      - name: Priority 2 — Routine slot-compatible minor/patch updates (seasoning enforced client-side)
         if: github.event.inputs.security_only != 'true'
         run: |
           set -euo pipefail
@@ -86,7 +86,6 @@ jobs:
           LIMIT="${{ github.event.inputs.limit || '50' }}"
           /tmp/nixpm-cli/bin/nixpm registry update \
             --registry . \
-            --min-age 5d \
             --limit "$LIMIT" \
             --verify \
             --markdown-out /tmp/routine-updates.md \

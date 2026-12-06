@@ -50,6 +50,6 @@
   "parse5@7": ["7.3.0","npm:parse5@7.3.0","sha256-Ybzbs35pZs7hly65lBKZ0hRGbmaC8ygUU6IFmS3HMSc=",1745341473,[["entities@6","entities"]],{"desc":"HTML parser and serializer.","license":"MIT","pkg":"parse5"}],
   "parseley": ["0.13.1","npm:parseley@0.13.1","sha256-+pI63GDzVVwTxWCoITudc9uGDNun17oB9uEgXzmjoj0=",1766403982,["leac","peberminta"],{"desc":"CSS selectors parser","license":"MIT"}],
   "parseqs": ["0.0.6","npm:parseqs@0.0.6","sha256-5pCtkk/K7fewYA1egIl8kEYXrJxuzY9N9wPbH85xTyw=",1599419228,[],{"desc":"Provides methods for parsing a query string into an object, and vice versa.","license":"MIT"}],
-  "parseuri": ["0.0.6","npm:parseuri@0.0.6","sha256-RzjZpc4HdHUG8UVZAx05mJrLkECrO/ylyhUTzsDbilg=",1568820986,[],{"desc":"Method that parses a URI and returns an array of its components","license":"MIT"}],
+  "parseuri": ["0.0.6","npm:parseuri@0.0.6","sha256-RzjZpc4HdHUG8UVZAx05mJrLkECrO/ylyhUTzsDbilg=",1568820986,[],{"desc":"Method that parses a URI and returns an array of its components","insecure":["GHSA-6fx8-h7jm-663j (CVE-2024-36751): parse-uri Regular expression Denial of Service (ReDoS)"],"license":"MIT"}],
   "parseurl": ["1.3.3","npm:parseurl@1.3.3","sha256-p7OaK8elbWQP8uIQjum9DmZXJmQ3Z8Md4s+a/pYfVD4=",1555388186,[],{"desc":"parse a url with memoization","license":"MIT"}]
 }

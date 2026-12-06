@@ -1,5 +1,5 @@
 {
   "player.style": ["0.3.1","npm:player.style@0.3.1","sha256-S1NE1U58SSRot/Y5gI7txwl9c/IWG1/sqy6dUg9moyg=",1764871125,["media-chrome"],{"desc":"A fresh collection of media player themes for every use case!","license":"MIT"}],
-  "playwright": ["1.55.0-alpha-2025-08-13","npm:playwright@1.55.0-alpha-2025-08-13","sha256-ifrf5wNzP9kh+Zv3PmTr7cyIRTmSdhE3JaBRevintxQ=",1755062171,["playwright-core"],{"bin":{"playwright":"cli.js"},"desc":"A high-level API to automate web browsers","license":"Apache-2.0"}],
+  "playwright": ["1.55.0-alpha-2025-08-13","npm:playwright@1.55.0-alpha-2025-08-13","sha256-ifrf5wNzP9kh+Zv3PmTr7cyIRTmSdhE3JaBRevintxQ=",1755062171,["playwright-core"],{"bin":{"playwright":"cli.js"},"desc":"A high-level API to automate web browsers","insecure":["GHSA-7mvr-c777-76hp (CVE-2025-59288): Playwright downloads and installs browsers without verifying the authenticity of the SSL certificate"],"license":"Apache-2.0"}],
   "playwright-core": ["1.55.0-alpha-2025-08-13","npm:playwright-core@1.55.0-alpha-2025-08-13","sha256-B4TarRZVMmSxoQYp3YEWvK32Z5B2GFXpnAZ13ioGaIA=",1755062177,[],{"bin":{"playwright-core":"cli.js"},"desc":"A high-level API to automate web browsers","license":"Apache-2.0"}]
 }

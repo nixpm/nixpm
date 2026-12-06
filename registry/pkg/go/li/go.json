@@ -13,6 +13,7 @@
   "github.com/libp2p/go-yamux/v3": ["v3.1.2","gomod:github.com/libp2p/go-yamux/v3@v3.1.2","sha256-rpndnF6SB7uu6zim3gre7Gu4SwLqU9vMfN71alLg4G8=",1654180070,["github.com/libp2p/go-buffer-pool"]],
   "github.com/libp2p/go-yamux/v4": ["v4.0.2","gomod:github.com/libp2p/go-yamux/v4@v4.0.2","sha256-++YyY8EVOsJr8CYRKRFQ33nfSeMdIh3bAEm3rRu3dqI=",1738675061,["github.com/libp2p/go-buffer-pool"]],
   "github.com/libp2p/go-yamux/v5": ["v5.1.0","gomod:github.com/libp2p/go-yamux/v5@v5.1.0","sha256-9anrKnyhthkgs1+oQ2UrRC9bv3ww6IpNXa3YP7FcReo=",1753814990,["github.com/libp2p/go-buffer-pool"]],
+  "github.com/limrun-inc/go-sdk": ["v0.20.0","gomod:github.com/limrun-inc/go-sdk@v0.20.0","sha256-WULguIMoRidzkkmGb29IQwHEa4qaxq18avIaw5d4bd4=",1796504898,["github.com/andybalholm/brotli","github.com/fsnotify/fsnotify","github.com/google/uuid","github.com/gorilla/websocket","github.com/klauspost/compress","github.com/tetratelabs/wazero","github.com/tidwall/gjson","github.com/tidwall/sjson","golang.org/x/net"]],
   "github.com/linkedin/goavro/v2": ["v2.15.0","gomod:github.com/linkedin/goavro/v2@v2.15.0","sha256-Wv7iBRP8eMksmt6TNbxg1I0qq4Uaj0PrtkVTdxwstJA=",1768366549,["github.com/golang/snappy"]],
   "github.com/liquidweb/go-lwApi": ["v0.0.5","gomod:github.com/liquidweb/go-lwApi@v0.0.5","sha256-TqT4Wskl2be6gzGjPILu2Yo12YehW54D36jn8dpMYb4=",1611549994]
 }

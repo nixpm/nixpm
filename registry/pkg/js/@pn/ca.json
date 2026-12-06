@@ -1,4 +1,4 @@
 {
-  "@pnpm/cafs": ["4.3.2","npm:@pnpm/cafs@4.3.2","sha256-mvHKTn2FGqf1As27WD7b8xRWdbauSN2ED7x+g0q/OBA=",1664758493,["@pnpm/fetcher-base","@pnpm/graceful-fs","@pnpm/store-controller-types","@zkochan/rimraf","concat-stream","decompress-maybe","get-stream","p-limit","path-temp","rename-overwrite","ssri","strip-bom","tar-stream"],{"desc":"A content-addressable filesystem for the packages storage","license":"MIT"}],
+  "@pnpm/cafs": ["4.3.2","npm:@pnpm/cafs@4.3.2","sha256-mvHKTn2FGqf1As27WD7b8xRWdbauSN2ED7x+g0q/OBA=",1664758493,["@pnpm/fetcher-base","@pnpm/graceful-fs","@pnpm/store-controller-types","@zkochan/rimraf","concat-stream","decompress-maybe","get-stream","p-limit","path-temp","rename-overwrite","ssri","strip-bom","tar-stream"],{"desc":"A content-addressable filesystem for the packages storage","insecure":["GHSA-5r98-f33j-g8h7 (CVE-2023-37478): pnpm incorrectly parses tar archives relative to specification"],"license":"MIT"}],
   "@pnpm/calc-dep-state": ["3.0.1","npm:@pnpm/calc-dep-state@3.0.1","sha256-1prwIDhtwHRvaR0yVM8pxSIENovQLcF5nAi6BY9MNAc=",1656097100,["@pnpm/constants","sort-keys"],{"desc":"Calculates the state of a dependency","license":"MIT"}]
 }

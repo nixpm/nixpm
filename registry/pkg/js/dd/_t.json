@@ -1,3 +1,3 @@
 {
-  "dd-trace": ["5.127.0","npm:dd-trace@5.127.0","sha256-I3RlWvGkY5yYt8HlJ9Dv8yea0bLsFa0j6dHfJfLgH4E=",1789161678,["dc-polyfill","import-in-the-middle","opentracing"],{"desc":"Datadog APM tracing client for JavaScript","license":"(Apache-2.0 OR BSD-3-Clause)"}]
+  "dd-trace": ["5.127.0","npm:dd-trace@5.127.0","sha256-I3RlWvGkY5yYt8HlJ9Dv8yea0bLsFa0j6dHfJfLgH4E=",1789161678,["dc-polyfill","import-in-the-middle","opentracing"],{"desc":"Datadog APM tracing client for JavaScript","insecure":["GHSA-x94g-w73q-hpcw (CVE-2026-116693): dd-trace: ReDOS in URL query string obfuscation"],"license":"(Apache-2.0 OR BSD-3-Clause)"}]
 }

@@ -1,0 +1,3 @@
+{
+  "github.com/DataDog/dd-trace-go/contrib/net/http/v2": ["v2.3.0","gomod:github.com/DataDog/dd-trace-go/contrib/net/http/v2@v2.3.0","sha256-H4d9Tw3uCu+wVSXDMKHpB7o+H4WSDi6dm0KcX96XLRM=",1760968734,["github.com/DataDog/dd-trace-go/v2","github.com/puzpuzpuz/xsync/v3"]]
+}
