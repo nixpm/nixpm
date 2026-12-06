@@ -75,7 +75,7 @@ func cmdBuild(args []string) error {
 		if m.Build.Go.Entry == "" {
 			return fmt.Errorf("[build.go].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildGoWith(dir, dir, filepath.Join(dir, shim.NixpmDir), m.Project.Name, m.Build.Go, m.Workspace.Go, ""); err != nil {
+		if err := buildGoWith(dir, m.GoWorkDir(dir), filepath.Join(dir, shim.NixpmDir), m.Project.Name, m.Build.Go, m.Workspace.Go, ""); err != nil {
 			return err
 		}
 		builtAny = true

@@ -405,7 +405,7 @@ func runAppsInstall(
 	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, needSrc, needJSTypes, lf); err != nil {
 		return err
 	}
-	if err := lf.Save(projectDir); err != nil {
+	if err := lf.SaveWithOptions(projectDir, m.Lockfile.SaveOptions()); err != nil {
 		return fmt.Errorf("writing %s: %w", manifest.LockfileFilename, err)
 	}
 
@@ -444,6 +444,7 @@ func runAppsInstall(
 		}
 		totalSymlinks += report.SymlinksCreated
 	}
+	manifest.SaveStoreIndex(projectDir, lf)
 
 	elapsed := time.Since(start)
 	scopeLabel := fmt.Sprintf("apps: %s", strings.Join(appNames, ", "))
@@ -518,6 +519,9 @@ func runFrozenAppsInstall(
 	system, err := runner.CurrentSystem()
 	if err != nil {
 		return fmt.Errorf("detecting Nix system: %w", err)
+	}
+	if !lf.HasSystem(system) {
+		manifest.HydrateStorePathsFromIndex(projectDir, lf, system)
 	}
 	if !lf.HasSystem(system) {
 		return fmt.Errorf("--frozen: %s has no locked entries for %s (locked systems: %s) — run 'nixpm install --systems %s'",
@@ -660,6 +664,7 @@ func runFrozenAppsInstall(
 		}
 		totalSymlinks += report.SymlinksCreated
 	}
+	manifest.SaveStoreIndex(projectDir, lf)
 
 	skippedNote := ""
 	if isScoped {

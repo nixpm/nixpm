@@ -89,8 +89,8 @@ func loadVendorModulesFromLockAndPaths(lockfilePath, pathsPath string) ([]shim.G
 	if err != nil {
 		return nil, fmt.Errorf("reading -lockfile %s: %w", lockfilePath, err)
 	}
-	var lf manifest.Lockfile
-	if err := json.Unmarshal(lockBytes, &lf); err != nil {
+	lf, err := manifest.ParseLockfileBytes(lockBytes)
+	if err != nil {
 		return nil, fmt.Errorf("parsing -lockfile %s: %w", lockfilePath, err)
 	}
 

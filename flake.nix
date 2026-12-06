@@ -70,6 +70,9 @@
           nixpm-go-compile = pkgs.writeShellScriptBin "nixpm-go-compile" ''
             exec ${nixpm}/bin/nixpm go-compile "$@"
           '';
+          nixpm-go-closures = pkgs.writeShellScriptBin "nixpm-go-closures" ''
+            exec ${nixpm}/bin/nixpm go-closures "$@"
+          '';
         }
       );
 

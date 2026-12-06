@@ -113,8 +113,8 @@ func cmdTest(args []string) error {
 		}
 		testedAny = true
 	}
-	if (!explicit && (m.Build.Go.Entry != "" || m.Build.Go.Module != "")) || *onlyGo {
-		if err := testGoWith(dir, dir, nixpmDir, m.Build.Go, m.Workspace.Go, "", goOpts); err != nil {
+	if (!explicit && (m.Build.Go.Entry != "" || m.Build.Go.Module != "" || m.Build.Go.Dir != "")) || *onlyGo {
+		if err := testGoWith(dir, m.GoWorkDir(dir), nixpmDir, m.Build.Go, m.Workspace.Go, "", goOpts); err != nil {
 			return err
 		}
 		testedAny = true

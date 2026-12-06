@@ -1,5 +1,14 @@
 { self, nixpkgs }:
 let
+  inherit (nixpkgs) lib;
+
+  supportedSystems = [
+    "x86_64-linux"
+    "aarch64-linux"
+    "x86_64-darwin"
+    "aarch64-darwin"
+  ];
+
   platformForSystem =
     system:
     {
@@ -22,8 +31,143 @@ let
     }
     .${system} or (throw "nixpm.lib.go.mkEnv: unsupported targetSystem `${system}`");
 
-  mkEnv =
+  cleanRelPath =
+    raw:
+    let
+      s1 = lib.removePrefix "./" (lib.removePrefix "/" raw);
+      s2 = lib.removeSuffix "/" s1;
+    in
+    if s2 == "" then "." else s2;
+
+  # Compute all ancestor directory paths for a relative path (e.g. "a/b/c" -> [ "a" "a/b" "a/b/c" ]).
+  ancestorsOf =
+    rel:
+    let
+      clean = cleanRelPath rel;
+      parts = lib.splitString "/" clean;
+    in
+    if clean == "." then
+      [ ]
+    else
+      lib.imap1 (i: _: lib.concatStringsSep "/" (lib.take i parts)) parts;
+
+  toSet = xs: builtins.listToAttrs (map (x: { name = x; value = true; }) xs);
+
+  # Pure-Nix per-binary source scoping helper for large Go monorepos.
+  # Keeps ONLY the transitive local package dirs (and their //go:embed asset dirs)
+  # so editing an unrelated service or package does not invalidate unchanged binaries.
+  scopeSrc =
     {
+      src,
+      dirs ? [ ],
+      embedDirs ? [ ],
+      closures ? null,
+      target ? null,
+      targets ? null,
+      extraPaths ? [ ],
+      includeTests ? false,
+      name ? "go-scoped-src",
+    }:
+    let
+      parsedClosures =
+        if closures == null then
+          null
+        else if builtins.isAttrs closures then
+          closures
+        else
+          builtins.fromJSON (builtins.readFile closures);
+
+      targetList =
+        if targets != null then
+          map cleanRelPath targets
+        else if target != null then
+          [ (cleanRelPath target) ]
+        else
+          [ ];
+
+      closureTargetDirs =
+        if parsedClosures != null && targetList != [ ] then
+          lib.unique (
+            lib.concatMap (
+              t:
+              if (parsedClosures.targets or { }) ? ${t} then
+                parsedClosures.targets.${t}
+              else
+                throw ''
+                  nixpm.lib.go.scopeSrc: target `${t}` not found in closures graph.
+                  Regenerate with: nixpm go-closures -out <closures.json>
+                ''
+            ) targetList
+          )
+        else
+          [ ];
+
+      closureEmbedMap = if parsedClosures != null then (parsedClosures.embedDirs or { }) else { };
+      allPkgDirs = lib.unique (map cleanRelPath (dirs ++ closureTargetDirs));
+      allEmbedDirs = lib.unique (
+        map cleanRelPath (
+          embedDirs ++ lib.concatMap (d: closureEmbedMap.${d} or [ ]) allPkgDirs
+        )
+      );
+      allExtraPaths = lib.unique (map cleanRelPath extraPaths);
+
+      pkgDirSet = toSet allPkgDirs;
+      embedDirSet = toSet allEmbedDirs;
+      extraSet = toSet allExtraPaths;
+      traverseDirSet = toSet (
+        lib.concatMap ancestorsOf (allPkgDirs ++ allEmbedDirs ++ allExtraPaths)
+      );
+
+      hasPrefixIn =
+        prefixes: rel:
+        lib.any (p: p == "." || rel == p || lib.hasPrefix "${p}/" rel) prefixes;
+
+      srcRootStr = toString src;
+      srcPrefix = "${srcRootStr}/";
+
+      filter =
+        path: type:
+        let
+          rel = lib.removePrefix srcPrefix (toString path);
+          base = builtins.baseNameOf rel;
+          parentDir =
+            let
+              d = builtins.dirOf rel;
+            in
+            if d == "" then "." else d;
+        in
+        if rel == srcRootStr || rel == "" then
+          true
+        else if type == "directory" then
+          if base == ".git" || base == ".nixpm" || base == "vendor" || base == "node_modules" || lib.hasPrefix "result" base then
+            false
+          else
+            (traverseDirSet ? ${rel})
+            || (hasPrefixIn allEmbedDirs rel)
+            || (hasPrefixIn allExtraPaths rel)
+        else if rel == "go.mod" || rel == "go.sum" then
+          true
+        else if (extraSet ? ${rel}) || (hasPrefixIn allExtraPaths rel) then
+          true
+        else if pkgDirSet ? ${parentDir} then
+          if lib.hasSuffix "_test.go" base then includeTests else true
+        else if (embedDirSet ? ${parentDir}) || (hasPrefixIn allEmbedDirs parentDir) then
+          if lib.hasSuffix "_test.go" base then
+            includeTests
+          else if lib.hasSuffix ".go" base then
+            pkgDirSet ? ${parentDir}
+          else
+            true
+        else
+          false;
+    in
+    builtins.path {
+      inherit name filter;
+      path = src;
+    };
+
+  mkEnv =
+    args@{
       pkgs,
       registry,
       lockfile,
@@ -33,10 +177,10 @@ let
       module ? null,
       srcGoMod ? null,
       goVersion ? null,
+      defaultCgoEnabled ? false,
       nixpm ? null,
     }:
     let
-      inherit (pkgs) lib;
       buildSystem = pkgs.stdenv.buildPlatform.system;
       targetPlat = platformForSystem targetSystem;
       nixpmPkg = if nixpm != null then nixpm else self.packages.${buildSystem}.nixpm;
@@ -98,7 +242,25 @@ let
         targetGo = targetTc.go;
       };
 
-      rawGoPkgs = builtins.filter (p: (p.ecosystem or "") == "go") (lock.packages or [ ]);
+      # Support both compact nixpm.lock/v3 (`lock.go = { "name@ver" = ...; }`)
+      # and legacy nixpm.lock/v2 (`lock.packages = [ { ecosystem = "go"; name = ...; } ]`).
+      rawGoPkgs =
+        if lock ? go && builtins.isAttrs lock.go then
+          lib.mapAttrsToList (
+            key: _:
+            let
+              parts = lib.splitString "@" key;
+              hasAt = builtins.length parts >= 2;
+              ver = if hasAt then lib.last parts else "0.0.0";
+              name = if hasAt then lib.concatStringsSep "@" (lib.init parts) else key;
+            in
+            {
+              inherit name;
+              version = ver;
+            }
+          ) lock.go
+        else
+          builtins.filter (p: (p.ecosystem or "") == "go") (lock.packages or [ ]);
 
       lockedPackages = map (
         p:
@@ -238,14 +400,157 @@ let
 
       defaultModule = module;
 
-      buildApplication =
+      # Memoized per-target environments so a single `goEnv` serves native + Linux cross-builds
+      # without each monorepo writing its own `mkGoEnvFor` cache!
+      envByTarget = lib.genAttrs supportedSystems (
+        sys:
+        if sys == targetSystem then
+          selfEnv
+        else
+          mkEnv (args // { targetSystem = sys; })
+      );
+
+      forTarget =
+        sys:
+        if envByTarget ? ${sys} then
+          envByTarget.${sys}
+        else
+          mkEnv (args // { targetSystem = sys; });
+
+      resolveCgoSetting =
+        raw:
+        if raw == "auto" then
+          (buildSystem == targetSystem) && hasCgoDeps
+        else if raw == null then
+          if buildSystem == targetSystem then
+            resolveCgoSetting defaultCgoEnabled
+          else
+            false
+        else
+          raw;
+
+      resolveCCPkg =
+        cc:
+        if cc != null then
+          cc
+        else if buildSystem == targetSystem then
+          defaultGoCC
+        else
+          pkgs.stdenv.cc;
+
+      resolveCCBin =
+        cc:
+        if builtins.isString cc then
+          cc
+        else
+          "${resolveCCPkg cc}/bin/cc";
+
+      mkExtLdFlagsStr =
+        extraExtLdFlags:
+        lib.concatStringsSep " " (
+          (lib.concatMap (d: [
+            "-L${d}"
+            "-Wl,-rpath,${d}"
+          ]) nativeLibDirs)
+          ++ (map (l: "-l${l}") nativeLibs)
+          ++ extraExtLdFlags
+        );
+
+      # Shared `nixpm go-test` invocation used by both `mkTestCheck` and `buildApplication` (`doCheck = true`).
+      mkGoTestCommand =
         {
+          module ? defaultModule,
+          packages ? [ "./..." ],
+          cgoEnabled ? hasCgoDeps,
+          tags ? [ ],
+          run ? "",
+          skip ? "",
+          timeout ? "",
+          count ? "1",
+          short ? false,
+          verbose ? false,
+          race ? false,
+          jobs ? 1,
+          vendor ? null,
+          cc ? null,
+          extraExtLdFlags ? [ ],
+          extraFlags ? [ ],
+        }:
+        let
+          needCgo = cgoEnabled || race;
+          importCfg = if cgoEnabled then depsImportcfg else depsImportcfgNocgo;
+          vendorTree = if vendor != null then vendor else defaultVendor;
+          tagsStr = if builtins.isList tags then lib.concatStringsSep "," tags else tags;
+          ccBin = resolveCCBin cc;
+          extLdFlagsStr = mkExtLdFlagsStr extraExtLdFlags;
+          extraFlagArgs = lib.concatMapStringsSep " " lib.escapeShellArg extraFlags;
+          pkgArgs = lib.concatMapStringsSep " " lib.escapeShellArg packages;
+        in
+        ''
+          ${nixpmPkg}/bin/nixpm go-test \
+            -go "${buildTc.go}/bin/go" \
+            -src "$PWD" \
+            -j "${toString jobs}" \
+            ${lib.optionalString (!race) "-importcfg ${lib.escapeShellArg "${importCfg}"}"} \
+            ${lib.optionalString (module != null) "-module ${lib.escapeShellArg module}"} \
+            ${lib.optionalString needCgo "-cc ${lib.escapeShellArg ccBin}"} \
+            ${lib.optionalString cgoEnabled "-cgo"} \
+            ${lib.optionalString (cgoEnabled && extLdFlagsStr != "") "-extldflags ${lib.escapeShellArg extLdFlagsStr}"} \
+            ${lib.optionalString (tagsStr != "") "-tags ${lib.escapeShellArg tagsStr}"} \
+            ${lib.optionalString (run != "") "-run ${lib.escapeShellArg run}"} \
+            ${lib.optionalString (skip != "") "-skip ${lib.escapeShellArg skip}"} \
+            ${lib.optionalString (timeout != "") "-timeout ${lib.escapeShellArg timeout}"} \
+            ${lib.optionalString (count != "") "-count ${lib.escapeShellArg count}"} \
+            ${lib.optionalString short "-short"} \
+            ${lib.optionalString verbose "-v"} \
+            ${lib.optionalString race "-race -vendor ${lib.escapeShellArg "${vendorTree}"}"} \
+            ${extraFlagArgs} \
+            ${pkgArgs}
+        '';
+
+      # Reusable shell setup snippet for offline vendor-based Go tooling (golangci-lint, go vet, go build).
+      mkVendorShellSetup =
+        {
+          vendor ? null,
+          cc ? null,
+          cgoEnabled ? true,
+          copyGoMod ? true,
+          workDir ? "work",
+        }:
+        let
+          vendorTree = if vendor != null then vendor else defaultVendor;
+          ccBin = resolveCCBin cc;
+        in
+        ''
+          cp -r "$src" ${lib.escapeShellArg workDir}
+          chmod -R u+w ${lib.escapeShellArg workDir}
+          cd ${lib.escapeShellArg workDir}
+          rm -rf vendor
+          ln -s "${vendorTree}/vendor" vendor
+          ${lib.optionalString copyGoMod ''cp "${vendorTree}/go.mod" go.mod''}
+          export HOME="$TMPDIR/home"
+          export GOCACHE="$TMPDIR/go-build"
+          export GOPATH="$TMPDIR/gopath"
+          export GOLANGCI_LINT_CACHE="$TMPDIR/golangci-lint-cache"
+          export GOPROXY=off
+          export GOWORK=off
+          export GOTOOLCHAIN=local
+          export GOTELEMETRY=off
+          export GOFLAGS="-mod=vendor"
+          export CGO_ENABLED=${if cgoEnabled then "1" else "0"}
+          ${lib.optionalString cgoEnabled ''export CC="${ccBin}"''}
+          mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$GOLANGCI_LINT_CACHE"
+        '';
+
+      buildApplication =
+        appArgs@{
           pname,
           version ? "0.0.0",
           src,
           module ? defaultModule,
           subPackages ? [ "." ],
-          cgoEnabled ? false,
+          targetSystem ? null,
+          cgoEnabled ? null,
           ldflags ? [
             "-s"
             "-w"
@@ -253,155 +558,215 @@ let
           tags ? [ ],
           extraBinaries ? { },
           skip ? [ ],
+          closures ? null,
+          extraSrcPaths ? [ ],
           cc ? null,
           extraExtLdFlags ? [ ],
           stripToolchainRefs ? true,
           nativeBuildInputs ? [ ],
           buildInputs ? [ ],
+          env ? { },
+          doCheck ? false,
+          nativeCheckInputs ? [ ],
+          checkFlags ? [ ],
+          checkPackages ? [ "./..." ],
+          checkTags ? null,
+          checkTimeout ? "",
+          checkSkip ? "",
+          checkRun ? "",
+          checkCount ? "1",
+          checkShort ? false,
+          checkVerbose ? false,
+          checkRace ? false,
+          checkJobs ? 1,
+          checkVendor ? null,
           preBuild ? "",
           postBuild ? "",
+          preCheck ? "",
+          postCheck ? "",
           postInstall ? "",
           meta ? { },
         }:
-        let
-          importCfg = if cgoEnabled then depsImportcfg else depsImportcfgNocgo;
-          ldflagsStr =
-            if builtins.isList ldflags then
-              lib.concatStringsSep " " ldflags
-            else
-              ldflags;
-          tagsStr =
-            if builtins.isList tags then
-              lib.concatStringsSep "," tags
-            else
-              tags;
-          skipStr =
-            if builtins.isList skip then
-              lib.concatStringsSep "," skip
-            else
-              skip;
-          ccPkg =
-            if cc != null then
-              cc
-            else if buildSystem == targetSystem then
-              defaultGoCC
-            else
-              pkgs.stdenv.cc;
-          ccBin =
-            if builtins.isString cc then
-              cc
-            else
-              "${ccPkg}/bin/cc";
-          extLdFlagList =
-            (lib.concatMap (d: [
-              "-L${d}"
-              "-Wl,-rpath,${d}"
-            ]) nativeLibDirs)
-            ++ (map (l: "-l${l}") nativeLibs)
-            ++ extraExtLdFlags;
-          extLdFlagsStr = lib.concatStringsSep " " extLdFlagList;
+        if targetSystem != null && targetSystem != targetSystemCurrent then
+          (forTarget targetSystem).buildApplication (builtins.removeAttrs appArgs [ "targetSystem" ])
+        else
+          let
+            effectiveCgo = resolveCgoSetting cgoEnabled;
+            importCfg = if effectiveCgo then depsImportcfg else depsImportcfgNocgo;
+            ldflagsStr =
+              if builtins.isList ldflags then
+                lib.concatStringsSep " " ldflags
+              else
+                ldflags;
+            tagsStr =
+              if builtins.isList tags then
+                lib.concatStringsSep "," tags
+              else
+                tags;
+            skipStr =
+              if builtins.isList skip then
+                lib.concatStringsSep "," skip
+              else
+                skip;
+            ccPkg = resolveCCPkg cc;
+            ccBin = resolveCCBin cc;
+            extLdFlagsStr = mkExtLdFlagsStr extraExtLdFlags;
 
-          subPkgEntries = map (
-            sp:
-            let
-              cleanSp = lib.removePrefix "./" sp;
-              binName =
-                if cleanSp == "" || cleanSp == "." then
-                  pname
-                else
-                  builtins.baseNameOf cleanSp;
-            in
-            {
-              dir = if cleanSp == "" then "." else cleanSp;
-              name = binName;
-            }
-          ) subPackages;
-
-          extraBinEntries = lib.mapAttrsToList (name: dir: {
-            inherit name;
-            dir =
+            subPkgEntries = map (
+              sp:
               let
-                c = lib.removePrefix "./" dir;
+                cleanSp = cleanRelPath sp;
+                binName =
+                  if cleanSp == "." then
+                    pname
+                  else
+                    builtins.baseNameOf cleanSp;
               in
-              if c == "" then "." else c;
-          }) extraBinaries;
+              {
+                dir = cleanSp;
+                name = binName;
+              }
+            ) subPackages;
 
-          allBinEntries = subPkgEntries ++ extraBinEntries;
+            extraBinEntries = lib.mapAttrsToList (name: dir: {
+              inherit name;
+              dir = cleanRelPath dir;
+            }) extraBinaries;
 
-          compileAllScript = lib.concatMapStringsSep "\n" (
-            b:
-            let
-              safeId = builtins.replaceStrings [ "/" "." "@" ":" " " ] [ "_" "_" "_" "_" "_" ] b.name;
-            in
-            ''
-              ${nixpmPkg}/bin/nixpm go-compile \
-                -go "${buildTc.go}/bin/go" \
-                -src "$PWD" \
-                -out-lib "$TMPDIR/obj-${safeId}" \
-                -importcfg "${importCfg}" \
-                -goos "${targetPlat.goos}" \
-                -goarch "${targetPlat.goarch}" \
-                -ldflags ${lib.escapeShellArg ldflagsStr} \
-                ${lib.optionalString (module != null) "-module ${lib.escapeShellArg module}"} \
-                ${lib.optionalString (tagsStr != "") "-tags ${lib.escapeShellArg tagsStr}"} \
-                ${lib.optionalString (skipStr != "") "-skip ${lib.escapeShellArg skipStr}"} \
-                ${lib.optionalString cgoEnabled ''-cgo -extld ${lib.escapeShellArg ccBin}''} \
-                ${lib.optionalString (cgoEnabled && extLdFlagsStr != "") "-extldflags ${lib.escapeShellArg extLdFlagsStr}"} \
-                -link-main ${lib.escapeShellArg b.dir} \
-                -link-out "$out/bin/${b.name}"
-              ${lib.optionalString stripToolchainRefs ''
-                remove-references-to -t "${buildTc.go}" "$out/bin/${b.name}"
-                remove-references-to -t "${nixpmPkg}" "$out/bin/${b.name}"
-              ''}
-            ''
-          ) allBinEntries;
-        in
-        pkgs.stdenvNoCC.mkDerivation {
-          inherit pname version src;
-          meta =
-            (lib.optionalAttrs (builtins.length allBinEntries == 1) {
-              mainProgram = (builtins.head allBinEntries).name;
-            })
-            // meta;
-          dontConfigure = true;
-          dontFixup = (buildSystem != targetSystem) || (stripToolchainRefs && !cgoEnabled);
+            allBinEntries = subPkgEntries ++ extraBinEntries;
 
-          nativeBuildInputs =
-            [
-              buildTc.go
-              nixpmPkg
-            ]
-            ++ lib.optional stripToolchainRefs pkgs.removeReferencesTo
-            ++ lib.optional (cgoEnabled && !builtins.isString cc) ccPkg
-            ++ nativeBuildInputs;
+            effectiveSrc =
+              if closures != null then
+                scopeSrc {
+                  inherit src closures;
+                  name = "${pname}-src";
+                  targets = map (b: b.dir) allBinEntries;
+                  extraPaths = extraSrcPaths;
+                  includeTests = doCheck;
+                }
+              else
+                src;
 
-          buildInputs = lib.optionals cgoEnabled nativeDeps ++ buildInputs;
+            compileAllScript = lib.concatMapStringsSep "\n" (
+              b:
+              let
+                safeId = builtins.replaceStrings [ "/" "." "@" ":" " " ] [ "_" "_" "_" "_" "_" ] b.name;
+              in
+              ''
+                ${nixpmPkg}/bin/nixpm go-compile \
+                  -go "${buildTc.go}/bin/go" \
+                  -src "$PWD" \
+                  -out-lib "$TMPDIR/obj-${safeId}" \
+                  -importcfg "${importCfg}" \
+                  -goos "${targetPlat.goos}" \
+                  -goarch "${targetPlat.goarch}" \
+                  -ldflags ${lib.escapeShellArg ldflagsStr} \
+                  ${lib.optionalString (module != null) "-module ${lib.escapeShellArg module}"} \
+                  ${lib.optionalString (tagsStr != "") "-tags ${lib.escapeShellArg tagsStr}"} \
+                  ${lib.optionalString (skipStr != "") "-skip ${lib.escapeShellArg skipStr}"} \
+                  ${lib.optionalString effectiveCgo ''-cgo -extld ${lib.escapeShellArg ccBin}''} \
+                  ${lib.optionalString (effectiveCgo && extLdFlagsStr != "") "-extldflags ${lib.escapeShellArg extLdFlagsStr}"} \
+                  -link-main ${lib.escapeShellArg b.dir} \
+                  -link-out "$out/bin/${b.name}"
+                ${lib.optionalString stripToolchainRefs ''
+                  remove-references-to -t "${buildTc.go}" "$out/bin/${b.name}"
+                  remove-references-to -t "${nixpmPkg}" "$out/bin/${b.name}"
+                ''}
+              ''
+            ) allBinEntries;
 
-          buildPhase = ''
-            runHook preBuild
-            export HOME="$TMPDIR/home"
-            export GOCACHE="$TMPDIR/go-build"
-            export GOPATH="$TMPDIR/gopath"
-            export GOPROXY=off
-            export GOWORK=off
-            export GOTELEMETRY=off
-            export CGO_ENABLED=${if cgoEnabled then "1" else "0"}
-            export GOOS="${targetPlat.goos}"
-            export GOARCH="${targetPlat.goarch}"
-            mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/bin"
-            ${preBuild}
-            ${compileAllScript}
-            ${postBuild}
-            runHook postBuild
-          '';
+            effectiveCheckTags = if checkTags != null then checkTags else tags;
+            needCheckCgo = effectiveCgo || checkRace;
+          in
+          pkgs.stdenvNoCC.mkDerivation {
+            inherit
+              pname
+              version
+              env
+              doCheck
+              ;
+            src = effectiveSrc;
+            meta =
+              (lib.optionalAttrs (builtins.length allBinEntries == 1) {
+                mainProgram = (builtins.head allBinEntries).name;
+              })
+              // meta;
+            dontConfigure = true;
+            dontFixup = (buildSystem != targetSystemCurrent) || (stripToolchainRefs && !effectiveCgo);
 
-          installPhase = ''
-            runHook preInstall
-            ${lib.concatMapStringsSep "\n" (b: ''test -x "$out/bin/${b.name}"'') allBinEntries}
-            ${postInstall}
-            runHook postInstall
-          '';
-        };
+            nativeBuildInputs =
+              [
+                buildTc.go
+                nixpmPkg
+              ]
+              ++ lib.optional stripToolchainRefs pkgs.removeReferencesTo
+              ++ lib.optional (effectiveCgo && !builtins.isString cc) ccPkg
+              ++ nativeBuildInputs;
+
+            nativeCheckInputs =
+              lib.optional (doCheck && needCheckCgo && !effectiveCgo && !builtins.isString cc) ccPkg
+              ++ nativeCheckInputs;
+
+            buildInputs = lib.optionals (effectiveCgo || (doCheck && needCheckCgo)) nativeDeps ++ buildInputs;
+
+            buildPhase = ''
+              runHook preBuild
+              export HOME="$TMPDIR/home"
+              export GOCACHE="$TMPDIR/go-build"
+              export GOPATH="$TMPDIR/gopath"
+              export GOPROXY=off
+              export GOWORK=off
+              export GOTELEMETRY=off
+              export CGO_ENABLED=${if effectiveCgo then "1" else "0"}
+              export GOOS="${targetPlat.goos}"
+              export GOARCH="${targetPlat.goarch}"
+              mkdir -p "$HOME" "$GOCACHE" "$GOPATH" "$out/bin"
+              ${preBuild}
+              ${compileAllScript}
+              ${postBuild}
+              runHook postBuild
+            '';
+
+            checkPhase = ''
+              runHook preCheck
+              export HOME="$TMPDIR/home"
+              export GOCACHE="$TMPDIR/go-build"
+              export GOPATH="$TMPDIR/gopath"
+              export GOPROXY=off
+              export GOWORK=off
+              export GOTELEMETRY=off
+              export CGO_ENABLED=${if needCheckCgo then "1" else "0"}
+              mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
+              ${preCheck}
+              ${mkGoTestCommand {
+                inherit module cc extraExtLdFlags;
+                packages = checkPackages;
+                cgoEnabled = effectiveCgo;
+                tags = effectiveCheckTags;
+                run = checkRun;
+                skip = checkSkip;
+                timeout = checkTimeout;
+                count = checkCount;
+                short = checkShort;
+                verbose = checkVerbose;
+                race = checkRace;
+                jobs = checkJobs;
+                vendor = checkVendor;
+                extraFlags = checkFlags;
+              }}
+              ${postCheck}
+              runHook postCheck
+            '';
+
+            installPhase = ''
+              runHook preInstall
+              ${lib.concatMapStringsSep "\n" (b: ''test -x "$out/bin/${b.name}"'') allBinEntries}
+              ${postInstall}
+              runHook postInstall
+            '';
+          };
+
+      targetSystemCurrent = targetSystem;
 
       mkTestCheck =
         {
@@ -422,6 +787,7 @@ let
           vendor ? null,
           cc ? null,
           extraExtLdFlags ? [ ],
+          extraFlags ? [ ],
           nativeBuildInputs ? [ ],
           buildInputs ? [ ],
           env ? { },
@@ -430,109 +796,154 @@ let
         }:
         let
           needCgo = cgoEnabled || race;
-          importCfg = if cgoEnabled then depsImportcfg else depsImportcfgNocgo;
-          vendorTree = if vendor != null then vendor else defaultVendor;
-          tagsStr =
-            if builtins.isList tags then
-              lib.concatStringsSep "," tags
-            else
-              tags;
-          ccPkg =
-            if cc != null then
-              cc
-            else if buildSystem == targetSystem then
-              defaultGoCC
-            else
-              pkgs.stdenv.cc;
-          ccBin =
-            if builtins.isString cc then
-              cc
-            else
-              "${ccPkg}/bin/cc";
-          extLdFlagList =
-            (lib.concatMap (d: [
-              "-L${d}"
-              "-Wl,-rpath,${d}"
-            ]) nativeLibDirs)
-            ++ (map (l: "-l${l}") nativeLibs)
-            ++ extraExtLdFlags;
-          extLdFlagsStr = lib.concatStringsSep " " extLdFlagList;
-          pkgArgs = lib.concatMapStringsSep " " lib.escapeShellArg packages;
+          ccPkg = resolveCCPkg cc;
         in
-        pkgs.stdenvNoCC.mkDerivation (
-          {
-            inherit name src;
-            dontConfigure = true;
-            dontInstall = true;
+        pkgs.stdenvNoCC.mkDerivation {
+          inherit
+            name
+            src
+            env
+            ;
+          dontConfigure = true;
+          dontInstall = true;
 
-            nativeBuildInputs =
-              [
-                buildTc.go
-                nixpmPkg
-              ]
-              ++ lib.optional (needCgo && !builtins.isString cc) ccPkg
-              ++ nativeBuildInputs;
+          nativeBuildInputs =
+            [
+              buildTc.go
+              nixpmPkg
+            ]
+            ++ lib.optional (needCgo && !builtins.isString cc) ccPkg
+            ++ nativeBuildInputs;
 
-            buildInputs = lib.optionals needCgo nativeDeps ++ buildInputs;
+          buildInputs = lib.optionals needCgo nativeDeps ++ buildInputs;
 
-            buildPhase = ''
-              export HOME="$TMPDIR/home"
-              export GOCACHE="$TMPDIR/go-build"
-              export GOPATH="$TMPDIR/gopath"
-              export GOPROXY=off
-              export GOWORK=off
-              export GOTELEMETRY=off
-              export CGO_ENABLED=${if needCgo then "1" else "0"}
-              mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
-              ${preCheck}
-              ${nixpmPkg}/bin/nixpm go-test \
-                -go "${buildTc.go}/bin/go" \
-                -src "$PWD" \
-                -j "${toString jobs}" \
-                ${lib.optionalString (!race) "-importcfg ${lib.escapeShellArg "${importCfg}"}"} \
-                ${lib.optionalString (module != null) "-module ${lib.escapeShellArg module}"} \
-                ${lib.optionalString needCgo "-cc ${lib.escapeShellArg ccBin}"} \
-                ${lib.optionalString cgoEnabled "-cgo"} \
-                ${lib.optionalString (cgoEnabled && extLdFlagsStr != "") "-extldflags ${lib.escapeShellArg extLdFlagsStr}"} \
-                ${lib.optionalString (tagsStr != "") "-tags ${lib.escapeShellArg tagsStr}"} \
-                ${lib.optionalString (run != "") "-run ${lib.escapeShellArg run}"} \
-                ${lib.optionalString (skip != "") "-skip ${lib.escapeShellArg skip}"} \
-                ${lib.optionalString (timeout != "") "-timeout ${lib.escapeShellArg timeout}"} \
-                ${lib.optionalString (count != "") "-count ${lib.escapeShellArg count}"} \
-                ${lib.optionalString short "-short"} \
-                ${lib.optionalString verbose "-v"} \
-                ${lib.optionalString race "-race -vendor ${lib.escapeShellArg "${vendorTree}"}"} \
-                ${pkgArgs}
-              ${postCheck}
-              echo "passed" > "$out"
-            '';
-          }
-          // env
-        );
+          buildPhase = ''
+            export HOME="$TMPDIR/home"
+            export GOCACHE="$TMPDIR/go-build"
+            export GOPATH="$TMPDIR/gopath"
+            export GOPROXY=off
+            export GOWORK=off
+            export GOTELEMETRY=off
+            export CGO_ENABLED=${if needCgo then "1" else "0"}
+            mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
+            ${preCheck}
+            ${mkGoTestCommand {
+              inherit
+                module
+                packages
+                cgoEnabled
+                tags
+                run
+                skip
+                timeout
+                count
+                short
+                verbose
+                race
+                jobs
+                vendor
+                cc
+                extraExtLdFlags
+                extraFlags
+                ;
+            }}
+            ${postCheck}
+            echo "passed" > "$out"
+          '';
+        };
+
+      mkLintCheck =
+        {
+          name ? "golangci-lint",
+          src,
+          packages ? [ "./..." ],
+          golangciLint ? pkgs.golangci-lint,
+          configFile ? null,
+          extraArgs ? [ ],
+          vendor ? null,
+          cgoEnabled ? true,
+          cc ? null,
+          nativeBuildInputs ? [ ],
+          buildInputs ? [ ],
+          env ? { },
+          preCheck ? "",
+          postCheck ? "",
+        }:
+        let
+          ccPkg = resolveCCPkg cc;
+          lintArgs =
+            [
+              "run"
+              "--modules-download-mode=vendor"
+            ]
+            ++ lib.optionals (configFile != null) [
+              "-c"
+              "${configFile}"
+            ]
+            ++ extraArgs
+            ++ packages;
+        in
+        pkgs.stdenvNoCC.mkDerivation {
+          inherit
+            name
+            src
+            env
+            ;
+          dontConfigure = true;
+          dontUnpack = true;
+          dontInstall = true;
+
+          nativeBuildInputs =
+            [
+              buildTc.go
+              golangciLint
+            ]
+            ++ lib.optional (cgoEnabled && !builtins.isString cc) ccPkg
+            ++ nativeBuildInputs;
+
+          buildInputs = lib.optionals cgoEnabled nativeDeps ++ buildInputs;
+
+          buildPhase = ''
+            ${mkVendorShellSetup {
+              inherit vendor cc cgoEnabled;
+              copyGoMod = true;
+            }}
+            ${preCheck}
+            golangci-lint ${lib.concatMapStringsSep " " lib.escapeShellArg lintArgs}
+            ${postCheck}
+            echo "passed" > "$out"
+          '';
+        };
+
+      selfEnv = {
+        inherit
+          buildSystem
+          targetSystem
+          stdlibCache
+          stdlibCacheCgo
+          toolchain
+          lockedPackages
+          hasCgoDeps
+          nativeDeps
+          nativeLibDirs
+          nativeLibs
+          depsImportcfg
+          depsImportcfgNocgo
+          mkVendor
+          mkVendorShellSetup
+          scopeSrc
+          forTarget
+          buildApplication
+          mkTestCheck
+          mkLintCheck
+          ;
+        inherit (targetPlat) goos goarch;
+        lockfile = lock;
+        vendor = defaultVendor;
+      };
     in
-    {
-      inherit
-        buildSystem
-        targetSystem
-        stdlibCache
-        stdlibCacheCgo
-        toolchain
-        lockedPackages
-        hasCgoDeps
-        nativeDeps
-        nativeLibDirs
-        nativeLibs
-        depsImportcfg
-        depsImportcfgNocgo
-        mkVendor
-        buildApplication
-        mkTestCheck
-        ;
-      inherit (targetPlat) goos goarch;
-      lockfile = lock;
-      vendor = defaultVendor;
-    };
+    selfEnv;
 in
 {
-  inherit mkEnv;
+  inherit mkEnv scopeSrc;
 }

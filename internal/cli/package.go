@@ -113,6 +113,9 @@ func cmdPackage(args []string) error {
 			tgtSys = hostSys
 		}
 	}
+	if tgtSys != "" && !lf.HasSystem(tgtSys) {
+		manifest.HydrateStorePathsFromIndex(dir, lf, tgtSys)
+	}
 
 	nixExpr, err := generatePackageNixExpr(dir, m, lf, app, regRef, pkgName, wantOCI, imgName, imgTag, tgtSys, ociCfg)
 	if err != nil {

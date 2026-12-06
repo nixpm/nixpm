@@ -97,6 +97,7 @@ type JSBuildConfig struct {
 }
 
 type GoBuildConfig struct {
+	Dir            string // Optional subdirectory containing the Go module (e.g. "go" in a root polyglot nixpm.toml)
 	Module         string
 	Entry          string
 	Output         string
@@ -104,6 +105,23 @@ type GoBuildConfig struct {
 	Tags           []string
 	LDFlags        string
 	CgoEnabled     bool
+}
+
+// LockfileConfig configures how nixpm writes nixpm.lock under [lockfile].
+type LockfileConfig struct {
+	IncludeStorePaths *bool // default true; false omits per-platform Nix store paths & toolchains (uses local store-index cache)
+	IncludeDeps       *bool // default true; false omits per-package transitive deps arrays
+}
+
+func (lc LockfileConfig) SaveOptions() LockfileSaveOptions {
+	opts := DefaultLockfileSaveOptions()
+	if lc.IncludeStorePaths != nil {
+		opts.IncludeStorePaths = *lc.IncludeStorePaths
+	}
+	if lc.IncludeDeps != nil {
+		opts.IncludeDeps = *lc.IncludeDeps
+	}
+	return opts
 }
 
 // OCIConfig customizes `nixpm package --oci` container image generation.
@@ -200,6 +218,7 @@ type Manifest struct {
 	Registry   RegistryConfig            // backwards-compatible single [registry] url
 	Registries map[string]string         // named multi-snapshot pins under [registries]
 	Cache      CacheConfig
+	Lockfile   LockfileConfig            // lockfile serialization options under [lockfile]
 	Security   SecurityConfig            // supply-chain policies under [security] (min_release_age default 5d)
 	Deps       map[string][]DepSpec      // ecosystem -> sorted list of DepSpec
 	Overrides  map[string][]OverrideSpec // ecosystem -> sorted list of OverrideSpec
@@ -398,24 +417,54 @@ func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
 }
 
 // IsConfigured reports whether any Go build option is set, enabling Go toolchain
-// setup even for library-only Go modules that declare `module` without `entry` or `[deps.go]`.
+// setup even for library-only Go modules that declare `module` or `dir` without `entry` or `[deps.go]`.
 func (g GoBuildConfig) IsConfigured() bool {
-	return g.Module != "" || g.Entry != "" || g.Output != "" || g.GenerateVendor ||
+	return g.Dir != "" || g.Module != "" || g.Entry != "" || g.Output != "" || g.GenerateVendor ||
 		len(g.Tags) > 0 || g.LDFlags != "" || g.CgoEnabled
 }
 
-func parseGoBuildSection(dst *GoBuildConfig, sec map[string]any, sectionLabel string) error {
-	dst.Module = asString(sec["module"])
-	dst.Entry = asString(sec["entry"])
-	dst.Output = asString(sec["output"])
-	dst.GenerateVendor = asBool(sec["generate_vendor"])
-	dst.Tags = asStringSlice(sec["tags"])
-	ld, err := parseGoLDFlags(sec["ldflags"], sectionLabel+".ldflags")
-	if err != nil {
-		return err
+// GoWorkDir returns the root directory of the Go module (projectDir or projectDir/<dir>).
+func (m *Manifest) GoWorkDir(projectDir string) string {
+	if m != nil && m.Build.Go.Dir != "" && m.Build.Go.Dir != "." {
+		return filepath.Join(projectDir, filepath.FromSlash(m.Build.Go.Dir))
 	}
-	dst.LDFlags = ld
-	dst.CgoEnabled = asBool(sec["cgo_enabled"])
+	return projectDir
+}
+
+func parseGoBuildSection(dst *GoBuildConfig, sec map[string]any, sectionLabel string) error {
+	if d := strings.TrimSpace(asString(sec["dir"])); d != "" {
+		dst.Dir = filepath.ToSlash(filepath.Clean(d))
+	} else if gm := strings.TrimSpace(asString(sec["go_mod"])); gm != "" {
+		dir := filepath.ToSlash(filepath.Dir(filepath.Clean(gm)))
+		if dir != "." && dir != "" {
+			dst.Dir = dir
+		}
+	}
+	if mod := asString(sec["module"]); mod != "" {
+		dst.Module = mod
+	}
+	if entry := asString(sec["entry"]); entry != "" {
+		dst.Entry = entry
+	}
+	if out := asString(sec["output"]); out != "" {
+		dst.Output = out
+	}
+	if _, ok := sec["generate_vendor"]; ok {
+		dst.GenerateVendor = asBool(sec["generate_vendor"])
+	}
+	if tags := asStringSlice(sec["tags"]); len(tags) > 0 {
+		dst.Tags = tags
+	}
+	if _, ok := sec["ldflags"]; ok {
+		ld, err := parseGoLDFlags(sec["ldflags"], sectionLabel+".ldflags")
+		if err != nil {
+			return err
+		}
+		dst.LDFlags = ld
+	}
+	if _, ok := sec["cgo_enabled"]; ok {
+		dst.CgoEnabled = asBool(sec["cgo_enabled"])
+	}
 	return nil
 }
 
@@ -641,6 +690,16 @@ func ParseManifest(content string) (*Manifest, error) {
 			m.Cache.UsePublicCache = &b
 		}
 	}
+	if lfSec, ok := doc.Sections["lockfile"]; ok {
+		if rawStore, exists := lfSec["include_store_paths"]; exists {
+			b := asBool(rawStore)
+			m.Lockfile.IncludeStorePaths = &b
+		}
+		if rawDeps, exists := lfSec["include_deps"]; exists {
+			b := asBool(rawDeps)
+			m.Lockfile.IncludeDeps = &b
+		}
+	}
 	if sec, ok := doc.Sections["security"]; ok {
 		m.Security.MinReleaseAge = asString(sec["min_release_age"])
 		m.Security.MinReleaseAgeExclude = asStringSlice(sec["min_release_age_exclude"])
@@ -708,6 +767,11 @@ func ParseManifest(content string) (*Manifest, error) {
 		m.Build.JS.Entry = asString(bjs["entry"])
 		m.Build.JS.TypeScript = asBool(bjs["typescript"])
 		m.Build.JS.OutDir = asString(bjs["out_dir"])
+	}
+	if goSec, ok := doc.Sections["go"]; ok {
+		if err := parseGoBuildSection(&m.Build.Go, goSec, "[go]"); err != nil {
+			return nil, err
+		}
 	}
 	if bgo, ok := doc.Sections["build.go"]; ok {
 		if err := parseGoBuildSection(&m.Build.Go, bgo, "[build.go]"); err != nil {
@@ -1802,6 +1866,16 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
+	if m.Lockfile.IncludeStorePaths != nil || m.Lockfile.IncludeDeps != nil {
+		b.WriteString("\n[lockfile]\n")
+		if m.Lockfile.IncludeStorePaths != nil {
+			fmt.Fprintf(&b, "include_store_paths = %t\n", *m.Lockfile.IncludeStorePaths)
+		}
+		if m.Lockfile.IncludeDeps != nil {
+			fmt.Fprintf(&b, "include_deps = %t\n", *m.Lockfile.IncludeDeps)
+		}
+	}
+
 	if m.Security.MinReleaseAge != "" || len(m.Security.MinReleaseAgeExclude) > 0 {
 		b.WriteString("\n[security]\n")
 		if m.Security.MinReleaseAge != "" {
@@ -1984,9 +2058,12 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
-	if m.Build.Go.Module != "" || m.Build.Go.Entry != "" || m.Build.Go.Output != "" ||
+	if m.Build.Go.Dir != "" || m.Build.Go.Module != "" || m.Build.Go.Entry != "" || m.Build.Go.Output != "" ||
 		m.Build.Go.GenerateVendor || len(m.Build.Go.Tags) > 0 || m.Build.Go.LDFlags != "" || m.Build.Go.CgoEnabled {
 		b.WriteString("\n[build.go]\n")
+		if m.Build.Go.Dir != "" {
+			fmt.Fprintf(&b, "dir = %s\n", formatValue(m.Build.Go.Dir))
+		}
 		if m.Build.Go.Module != "" {
 			fmt.Fprintf(&b, "module = %s\n", formatValue(m.Build.Go.Module))
 		}

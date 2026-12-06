@@ -4,13 +4,13 @@ This guide explains how to build Go binaries, OCI containers, linters (`golangci
 
 ---
 
-## 1. Flake Inputs & Binary Cache Configuration
+## 1. Flake Inputs, Binary Cache & Lean `nixpm.lock/v3`
 
 Add both `nixpm` and `nixpm-registry` to your `flake.nix`, and configure `nixConfig` (or your CI runner's `/etc/nix/nix.conf`) to pull precompiled `.a` archives from `https://cache.nixpm.org`:
 
 ```nix
 {
-  description = "Go monorepo built hermetically with nixpm";
+  description = "Polyglot monorepo built hermetically with nixpm";
 
   nixConfig = {
     extra-substituters = [ "https://cache.nixpm.org" ];
@@ -42,8 +42,8 @@ Add both `nixpm` and `nixpm-registry` to your `flake.nix`, and configure `nixCon
           goEnv = nixpm.lib.go.mkEnv {
             inherit pkgs;
             registry = nixpm-registry;
-            lockfile = ./go/nixpm.lock;
-            srcGoMod = ./go/go.mod; # optional: preserves module path & local replace directives
+            lockfile = ./nixpm.lock;
+            srcGoMod = ./go/go.mod; # preserves module path & local replace directives
           };
         in
         {
@@ -51,6 +51,7 @@ Add both `nixpm` and `nixpm-registry` to your `flake.nix`, and configure `nixCon
             pname = "api";
             src = ./go;
             subPackages = [ "cmd/api" ];
+            closures = ./go/local-closures.json; # optional: automatic per-binary source scoping
             ldflags = [ "-s" "-w" "-X main.version=${self.shortRev or "dev"}" ];
           };
         }
@@ -59,7 +60,31 @@ Add both `nixpm` and `nixpm-registry` to your `flake.nix`, and configure `nixCon
 }
 ```
 
-On CI machines (GitHub Actions, Buildkite, self-hosted runners), add the cache globally in `/etc/nix/nix.conf` (or via `nix.settings` on NixOS) so untrusted builds also fetch precompiled derivations without `--accept-flake-config`:
+### Root Polyglot `nixpm.toml` & Storeless `nixpm.lock/v3`
+
+`nixpm.lock/v3` groups packages by ecosystem (`"go"`, `"js"`, `"rust"`) keyed by `"<name>@<version>"` on one compact line per package. For pure-Nix monorepos targeting multiple platforms (`x86_64-linux`, `aarch64-linux`, `aarch64-darwin`), set `[lockfile] include_store_paths = false` so `nixpm.lock` stays **platform-independent and ~85% smaller** (local CLI installs automatically cache per-platform store paths under `~/.cache/nixpm/store-index/<rev>/<system>.json` so `nixpm install --frozen` stays O(1)):
+
+```toml
+[project]
+name = "monorepo"
+version = "0.1.0"
+
+[registry]
+url = "github:nixpm/registry"
+
+[lockfile]
+include_store_paths = false   # Omit per-platform /nix/store paths & toolchains (platform-independent)
+# include_deps = false        # Optional: also omit transitive dep edges (not needed by nixpm.lib.go)
+
+[go]
+dir = "go"                    # Subdirectory containing go.mod; allows running `nixpm install`/`lock` at repo root
+generate_vendor = true
+
+[deps.go]
+"github.com/gorilla/mux" = "*"
+```
+
+On CI machines (GitHub Actions, Buildkite, self-hosted runners), trust the public binary cache globally in `/etc/nix/nix.conf` (or via `nix.settings` on NixOS):
 
 ```ini
 extra-substituters = https://cache.nixpm.org
@@ -70,7 +95,7 @@ extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gb
 
 ## 2. What `nixpm.lib.go.mkEnv` Exposes
 
-`nixpm.lib.go.mkEnv` parses `nixpm.lock` in pure Nix, verifies that `nixpm-registry`'s revision matches `nixpm.lock`, separates build-platform tools from target-platform archives, and returns an environment attrset containing:
+`nixpm.lib.go.mkEnv` parses both `nixpm.lock/v3` and legacy `nixpm.lock/v2` in pure Nix, verifies that `nixpm-registry`'s revision matches `nixpm.lock`, separates build-platform tools from target-platform archives, and returns:
 
 | Attribute | Description |
 |---|---|
@@ -78,21 +103,23 @@ extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gb
 | `goEnv.depsImportcfg` | Hybrid CGO `importcfg` combining pure-Go `go-stdlib-cache` + CGO-only stdlib packages (e.g. `runtime/cgo`) from `go-stdlib-cache-cgo` + every locked Go package's `lib/importcfg`. |
 | `goEnv.stdlibCache` / `goEnv.stdlibCacheCgo` | Target-system cached Go standard library derivations. |
 | `goEnv.toolchain` | Build-platform tools: `{ go, goCompile, goCC, nixpm, targetGo }`. |
-| `goEnv.vendor` | Store path containing zero-copy symlinked `vendor/`, `vendor/modules.txt`, and synthetic `go.mod` matching `nixpm.lock` (exact parity with `nixpm install`). |
-| `goEnv.mkVendor` | Function `{ module ? null, srcGoMod ? null, goVersion ? null }` to build customized vendor trees. |
-| `goEnv.buildApplication` | Builds one or more Go binaries with automatic reachable-package pruning and toolchain reference stripping. |
+| `goEnv.vendor` / `goEnv.mkVendor` | Store path containing zero-copy symlinked `vendor/`, `vendor/modules.txt`, and synthetic `go.mod` matching `nixpm.lock` (exact parity with `nixpm install`). |
+| `goEnv.mkVendorShellSetup` | Reusable shell snippet for custom offline `-mod=vendor` checks (`go vet`, `go build`, `golangci-lint`). |
+| `goEnv.scopeSrc` / `nixpm.lib.go.scopeSrc` | Pure-Nix `builtins.path` source filter using `nixpm go-closures` output (safely preserving `//go:embed` assets). |
+| `goEnv.forTarget` | Memoized function `targetSystem -> goEnv` for multi-platform native + Linux container builds. |
+| `goEnv.buildApplication` | Builds Go binaries with reachable-package pruning, `env`, `doCheck`/`checkFlags`, `targetSystem`, `closures`, and toolchain ref stripping. |
 | `goEnv.mkTestCheck` | Hermetic Nix check derivation running `nixpm go-test` directly against `depsImportcfg` with zero third-party recompilation. |
-| `goEnv.lockedPackages` | List of resolved locked Go packages (`{ name, version, drv, importPath, cgo, nativeDeps, nativeLibs }`). |
-| `goEnv.hasCgoDeps` | Boolean indicating whether any locked Go dependency uses CGO. |
+| `goEnv.mkLintCheck` | Hermetic Nix check derivation running offline `golangci-lint run --modules-download-mode=vendor` via `goEnv.vendor`. |
+| `goEnv.lockedPackages` / `goEnv.hasCgoDeps` | Resolved locked Go package metadata and CGO detection. |
 
 ---
 
-## 3. CGO vs `CGO_ENABLED=0` and Custom `-ldflags`
+## 3. `buildApplication`: CGO, `env`, `doCheck`, and Custom `-ldflags`
 
-`buildApplication` handles both pure-Go static binaries and CGO-linked binaries through a single interface:
+`buildApplication` always initializes `env = { };` (so `drv.overrideAttrs (old: { env = old.env // { ... }; })` works cleanly) and natively supports `doCheck`, `nativeCheckInputs`, `checkFlags`, and `cgoEnabled`:
 
 ```nix
-# Pure-Go static binary (default: cgoEnabled = false)
+# Pure-Go static binary with inline tests enabled
 worker = goEnv.buildApplication {
   pname = "worker";
   src = ./go;
@@ -104,6 +131,12 @@ worker = goEnv.buildApplication {
     "-w"
     "-X example.com/repo/internal/buildinfo.Commit=${self.shortRev or "dirty"}"
   ];
+  env = {
+    APP_ENV = "test";
+  };
+  doCheck = true;
+  checkPackages = [ "./cmd/worker/..." "./internal/worker/..." ];
+  checkFlags = [ "-skip=TestIntegration" "-timeout=2m" ];
 };
 
 # CGO-enabled binary (e.g. imports github.com/mattn/go-sqlite3)
@@ -113,8 +146,7 @@ sqliteSvc = goEnv.buildApplication {
   pname = "sqlite-svc";
   src = ./go;
   subPackages = [ "cmd/sqlite-svc" ];
-  cgoEnabled = true;
-  ldflags = [ "-s" "-w" ];
+  cgoEnabled = true; # or "auto" (true on native when hasCgoDeps, false on cross)
 };
 ```
 
@@ -134,32 +166,30 @@ suite = goEnv.buildApplication {
 };
 ```
 
-Under the hood, `buildApplication` invokes `nixpm go-compile`, which performs BFS reachability pruning from each `main` package — so even when `src = ./go` contains hundreds of packages in a monorepo, only the local packages transitively imported by that binary are compiled, and Go/nixpm store references are stripped via `remove-references-to`.
-
 ---
 
-## 4. Cross-Building Linux Binaries & OCI Images on macOS
+## 4. Multi-Target & Cross-Building Linux Binaries / OCI Images on macOS
 
-Because `nixpm.lib.go.mkEnv` resolves compiler binaries from `pkgs.stdenv.buildPlatform.system` (`buildSystem`) and precompiled `.a` archives + `go-stdlib-cache` from `targetSystem`, you can build Linux binaries and layered `nix2container` OCI images directly on Apple Silicon macOS with no Linux VM for pure-Go services (`cgoEnabled = false`):
+Use `goEnv.forTarget` (memoized across all 4 supported systems) or pass `targetSystem` directly to `buildApplication` — no manual `mkGoEnvFor` wrapper needed. If you pass `defaultCgoEnabled = "auto";` to `mkEnv`, native host builds enable CGO when needed while cross-builds automatically default to `cgoEnabled = false`:
 
 ```nix
 packages = forAllSystems (system:
   let
     pkgs = nixpkgs.legacyPackages.${system};
-    # Build tools run natively on `system` (e.g. aarch64-darwin);
-    # stdlib + third-party .a archives come from aarch64-linux!
-    linuxGoEnv = nixpm.lib.go.mkEnv {
+    goEnv = nixpm.lib.go.mkEnv {
       inherit pkgs;
       registry = nixpm-registry;
-      lockfile = ./go/nixpm.lock;
-      targetSystem = "aarch64-linux"; # or "x86_64-linux"
+      lockfile = ./nixpm.lock;
+      srcGoMod = ./go/go.mod;
+      defaultCgoEnabled = "auto";
     };
 
-    apiLinux = linuxGoEnv.buildApplication {
+    # Cross-compile Linux binary directly on macOS with zero Linux VM!
+    apiLinux = goEnv.buildApplication {
       pname = "api";
       src = ./go;
       subPackages = [ "cmd/api" ];
-      cgoEnabled = false;
+      targetSystem = "aarch64-linux"; # or use (goEnv.forTarget "aarch64-linux").buildApplication { ... }
     };
 
     n2c = nixpm-registry.nix2container.${system};
@@ -186,54 +216,42 @@ packages = forAllSystems (system:
 );
 ```
 
-> **Note on CGO cross-builds**: Pure-Go (`cgoEnabled = false`) cross-compiles natively from Darwin to Linux with zero extra setup. Services requiring `cgoEnabled = true` need either a Linux builder (recommended for CI) or a cross C compiler passed via `cc = pkgs.pkgsCross.aarch64-multiplatform.stdenv.cc`.
+> **Note on CGO cross-builds**: Pure-Go (`cgoEnabled = false`) cross-compiles natively from Darwin to Linux with zero extra setup. Services requiring `cgoEnabled = true` need either a Linux builder or a cross C compiler passed via `cc = pkgs.pkgsCross.aarch64-multiplatform.stdenv.cc`.
 
 ---
 
-## 5. Per-Binary Source Filtering in a Go Monorepo
+## 5. Per-Binary Local Source Scoping (`nixpm go-closures` + `scopeSrc`)
 
-Even though `nixpm go-compile` prunes compilation to a binary's reachable packages, passing the entire `./go` tree as `src` changes the Nix derivation input hash whenever *any* file in `./go` changes. Use `lib.fileset` to scope each service's `src` to its own `cmd/` + shared `pkg/` / `internal/` directories so unrelated edits remain Nix cache hits:
+In a large Go monorepo with dozens of binaries, passing the entire `./go` tree as `src` invalidates every binary derivation whenever any unrelated local package changes. Generate a compact per-binary local closure map once with `nixpm go-closures` (takes milliseconds in pure Go, unions imports & `//go:embed` asset dirs across all 4 Nix platforms):
+
+```bash
+# Generate (or refresh) per-binary local package & //go:embed closures
+nixpm go-closures -src ./go -out ./go/local-closures.json
+
+# Verify in CI that local-closures.json is up to date
+nixpm go-closures --check -src ./go -out ./go/local-closures.json
+```
+
+Then pass `closures = ./go/local-closures.json;` directly to `buildApplication` (or call `goEnv.scopeSrc` explicitly):
 
 ```nix
-let
-  fs = pkgs.lib.fileset;
-  mkServiceSrc = paths: fs.toSource {
-    root = ./go;
-    fileset = fs.unions (
-      [ ./go/go.mod ]
-      ++ paths
-    );
-  };
-in
-{
-  service-a = goEnv.buildApplication {
-    pname = "service-a";
-    src = mkServiceSrc [
-      ./go/cmd/service-a
-      ./go/pkg/logging
-      ./go/pkg/metrics
-    ];
-    subPackages = [ "cmd/service-a" ];
-  };
-
-  service-b = goEnv.buildApplication {
-    pname = "service-b";
-    src = mkServiceSrc [
-      ./go/cmd/service-b
-      ./go/pkg/logging
-    ];
-    subPackages = [ "cmd/service-b" ];
-  };
-}
+api = goEnv.buildApplication {
+  pname = "api";
+  src = ./go;
+  subPackages = [ "cmd/api" ];
+  closures = ./go/local-closures.json;
+  # Optional extra files/dirs outside Go imports or //go:embed:
+  extraSrcPaths = [ "migrations" ];
+};
 ```
+
+`scopeSrc` safely keeps `go.mod`, every reachable local package's `.go`/`.s` files (stripping `*_test.go` when `doCheck = false`), and all non-`.go` assets inside both package directories and `//go:embed` subdirectories (even when an embed directory also contains `*_test.go` files).
 
 ---
 
 ## 6. Hermetic `golangci-lint`, `go vet`, and Sharded `go test`
 
 ### Sharded Hermetic `go test` (Zero Third-Party Recompilation)
-
-Use `goEnv.mkTestCheck` to run sharded test checks inside `flake.checks` directly against precompiled `depsImportcfg` archives — compiling only the local packages reachable by that shard:
 
 ```nix
 checks = forAllSystems (system:
@@ -242,7 +260,7 @@ checks = forAllSystems (system:
     goEnv = nixpm.lib.go.mkEnv {
       inherit pkgs;
       registry = nixpm-registry;
-      lockfile = ./go/nixpm.lock;
+      lockfile = ./nixpm.lock;
       srcGoMod = ./go/go.mod;
     };
   in
@@ -256,119 +274,65 @@ checks = forAllSystems (system:
       jobs = 4;
     };
 
-    test-services = goEnv.mkTestCheck {
-      name = "go-test-services";
-      src = ./go;
-      packages = [ "./cmd/..." "./internal/..." ];
-      timeout = "10m";
-    };
-
-    # Race-detector shard using goEnv.vendor (runs offline `go test -race -mod=vendor`)
     test-race-core = goEnv.mkTestCheck {
       name = "go-test-race-core";
       src = ./go;
       packages = [ "./pkg/core/..." ];
       race = true;
     };
+
+    lint = goEnv.mkLintCheck {
+      name = "golangci-lint";
+      src = ./go;
+      configFile = ./go/.golangci.yml;
+      golangciLint = pkgs.golangci-lint;
+    };
   }
 );
 ```
 
-You can also invoke `nixpm go-test` (or `nixpm.packages.${system}.nixpm-go-test`) directly inside custom Nix derivations:
-
-```bash
-nixpm go-test \
-  -go "${goEnv.toolchain.go}/bin/go" \
-  -importcfg "${goEnv.depsImportcfg}" \
-  -src "$PWD" \
-  -timeout 5m \
-  -skip TestSlow \
-  ./pkg/...
-```
-
-### Hermetic `golangci-lint` and `go vet` via `goEnv.vendor`
-
-`goEnv.vendor` produces a store path containing `vendor/`, `vendor/modules.txt` (with multi-level nested Go submodule symlinks handled identically to `nixpm install`), and a synthetic `go.mod` whose `require` versions match `nixpm.lock` byte-for-byte:
+For custom vendor-based checks (e.g. `go vet` or custom generators), reuse `goEnv.mkVendorShellSetup`:
 
 ```nix
-checks = forAllSystems (system:
-  let
-    pkgs = nixpkgs.legacyPackages.${system};
-    goEnv = nixpm.lib.go.mkEnv {
-      inherit pkgs;
-      registry = nixpm-registry;
-      lockfile = ./go/nixpm.lock;
-      srcGoMod = ./go/go.mod;
-    };
-  in
+go-vet = pkgs.runCommand "go-vet"
   {
-    go-vet = pkgs.runCommand "go-vet"
-      {
-        src = ./go;
-        nativeBuildInputs = [ goEnv.toolchain.go goEnv.toolchain.goCC ];
-      }
-      ''
-        cp -r "$src" work && chmod -R u+w work
-        cd work
-        rm -rf vendor
-        ln -s "${goEnv.vendor}/vendor" vendor
-
-        export HOME="$TMPDIR/home"
-        export GOCACHE="$TMPDIR/go-build"
-        export GOPATH="$TMPDIR/gopath"
-        export GOPROXY=off
-        export GOWORK=off
-        export CC="${goEnv.toolchain.goCC}/bin/cc"
-        mkdir -p "$HOME" "$GOCACHE" "$GOPATH"
-
-        go vet -mod=vendor -modfile="${goEnv.vendor}/go.mod" ./...
-        echo "ok" > "$out"
-      '';
-
-    golangci-lint = pkgs.runCommand "golangci-lint"
-      {
-        src = ./go;
-        nativeBuildInputs = [ goEnv.toolchain.go goEnv.toolchain.goCC pkgs.golangci-lint ];
-      }
-      ''
-        cp -r "$src" work && chmod -R u+w work
-        cd work
-        rm -rf vendor
-        ln -s "${goEnv.vendor}/vendor" vendor
-        cp "${goEnv.vendor}/go.mod" go.mod
-
-        export HOME="$TMPDIR/home"
-        export GOCACHE="$TMPDIR/go-build"
-        export GOLANGCI_LINT_CACHE="$TMPDIR/golangci-lint-cache"
-        export GOPATH="$TMPDIR/gopath"
-        export GOPROXY=off
-        export GOWORK=off
-        export CC="${goEnv.toolchain.goCC}/bin/cc"
-        mkdir -p "$HOME" "$GOCACHE" "$GOLANGCI_LINT_CACHE" "$GOPATH"
-
-        golangci-lint run --modules-download-mode=vendor ./...
-        echo "ok" > "$out"
-      '';
+    src = ./go;
+    nativeBuildInputs = [ goEnv.toolchain.go goEnv.toolchain.goCC ];
   }
-);
+  ''
+    ${goEnv.mkVendorShellSetup { }}
+    go vet ./...
+    echo "ok" > "$out"
+  '';
 ```
 
 ---
 
-## 7. Keeping `nixpm.lock` and `flake.lock` Synchronized
+## 7. Go Toolchain Version Alignment (`gofmt`, `golangci-lint`, and Dep Versions)
+
+`nixpm-registry` pins a single Go toolchain per registry snapshot (`goEnv.toolchain.go`) so every precompiled `.a` archive in `https://cache.nixpm.org` matches the exact Go compiler ABI. Keep two migration details in mind:
+
+1. **`gofmt` consistency between devShell and CI**: Because newer Go releases occasionally refine `gofmt` formatting rules (e.g. Go 1.27 vs Go 1.26), either expose `goEnv.toolchain.go` in your repo's `devShell` so local editors and CI run the exact same `gofmt`, or keep your formatting check pinned to your `devShell`'s `pkgs.go` until you upgrade `devShell` to match `goEnv.toolchain.go`.
+2. **Third-party minor version alignment (`SA1019` deprecation lints)**: `nixpm/registry` resolves each Go module to the registry's latest ABI-compatible version in its major version slot, which may be slightly newer than an older `go.mod` pin and occasionally introduce newly deprecated symbols flagged by `golangci-lint`'s `staticcheck` (`SA1019`). During migration you can:
+   - Pin an exact older version via a surgical `[overrides.go]` entry (either from an earlier registry snapshot or a local override), OR
+   - Exclude or update the newly deprecated calls in `.golangci.yml` once as part of adopting the newer registry snapshot.
+
+---
+
+## 8. Keeping `nixpm.lock` and `flake.lock` Synchronized
 
 Both `nixpm.lock` and `flake.lock` pin a specific `github:nixpm/registry` commit SHA. To prevent silent drift between local `nixpm install` and pure-Nix CI:
 
 1. **Automatic evaluation guard**: `nixpm.lib.go.mkEnv` compares `registry.rev` against `nixpm.lock`'s pinned registry `rev` and fails fast with an actionable error if they diverge (pass `checkRegistryRev = false` only for temporary local path development).
 2. **One-command sync**: Whenever you update `flake.lock` (e.g. `nix flake update nixpm-registry`), sync `nixpm.lock` to the exact same commit in one command:
    ```bash
-   # Sync nixpm.lock to the nixpm-registry rev pinned in ../flake.lock
-   nixpm lock --sync-flake ../flake.lock
+   # Sync nixpm.lock to the nixpm-registry rev pinned in ./flake.lock
+   nixpm lock --sync-flake ./flake.lock
 
    # Or pin to a specific commit SHA directly
    nixpm lock --registry-rev <40-char-sha>
 
    # Fast zero-Nix CI check (exits non-zero if nixpm.lock and flake.lock diverge)
-   nixpm lock --check-flake ../flake.lock
+   nixpm lock --check-flake ./flake.lock
    ```
    If your flake names the registry input something other than `nixpm-registry`, pass `--flake-input <input-name>`.

@@ -286,7 +286,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 				return err
 			}
 		}
-		directReqs, regClusters, localGoImports = expandGoClusterReqs(projectDir, directReqs, regPaths)
+		directReqs, regClusters, localGoImports = expandGoClusterReqs(m.GoWorkDir(projectDir), directReqs, regPaths)
 	}
 
 	// Realize toolchains + direct packages via Nix!
@@ -550,7 +550,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		return err
 	}
 
-	if err := lf.Save(projectDir); err != nil {
+	if err := lf.SaveWithOptions(projectDir, m.Lockfile.SaveOptions()); err != nil {
 		return fmt.Errorf("writing %s: %w", manifest.LockfileFilename, err)
 	}
 
@@ -566,6 +566,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	if err != nil {
 		return fmt.Errorf("assembling local shims: %w", err)
 	}
+	manifest.SaveStoreIndex(projectDir, lf)
 	if len(regClusters) > 0 {
 		writeShimGoClustersIndex(filepath.Join(projectDir, shim.NixpmDir), regClusters)
 	}
@@ -1219,6 +1220,9 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 		return fmt.Errorf("detecting Nix system: %w", err)
 	}
 	if !lf.HasSystem(system) {
+		manifest.HydrateStorePathsFromIndex(projectDir, lf, system)
+	}
+	if !lf.HasSystem(system) {
 		return fmt.Errorf("--frozen: %s has no locked entries for %s (locked systems: %s) — run 'nixpm install --systems %s'",
 			manifest.LockfileFilename, system, strings.Join(lf.Systems(), ", "), strings.Join(append(lf.Systems(), system), ","))
 	}
@@ -1299,6 +1303,7 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 	if err != nil {
 		return err
 	}
+	manifest.SaveStoreIndex(projectDir, lf)
 
 	fmt.Printf("nixpm: [frozen] assembled %d locked packages across [%s] in %s (%d symlinks, 0 evals, 0 builds)\n",
 		len(graph.Ordered), strings.Join(report.Ecosystems, ", "), time.Since(start).Round(time.Millisecond), report.SymlinksCreated)

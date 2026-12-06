@@ -84,6 +84,8 @@ func Run(args []string) int {
 		err = cmdGoTest(rest)
 	case "go-compile":
 		err = cmdGoCompile(rest)
+	case "go-closures":
+		err = cmdGoClosures(rest)
 	default:
 		fmt.Fprintf(os.Stderr, "nixpm: unknown command %q\n\n", cmd)
 		printUsage()
@@ -139,9 +141,10 @@ BINARY CACHE & PUBLISHING:
   publish    Scaffold, verify hermetically, and prepare a compact shard PR for the shared registry
 
 PURE-NIX CI / SANDBOX HELPERS:
-  go-compile Compile & link Go targets against a precompiled -importcfg (pruned to reachable closure)
-  go-test    Run hermetic Go tests against a precompiled -importcfg with 0 external recompilation
-  go-vendor  Materialize zero-copy vendor/, vendor/modules.txt, and synthetic go.mod outside .nixpm/
+  go-closures Compute per-binary local package & //go:embed closures JSON for nixpm.lib.go.scopeSrc
+  go-compile  Compile & link Go targets against a precompiled -importcfg (pruned to reachable closure)
+  go-test     Run hermetic Go tests against a precompiled -importcfg with 0 external recompilation
+  go-vendor   Materialize zero-copy vendor/, vendor/modules.txt, and synthetic go.mod outside .nixpm/
 
 Run 'nixpm <command> --help' for details on any command.
 `)

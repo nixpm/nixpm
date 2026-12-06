@@ -240,9 +240,9 @@ EOF
   "$NIXPM" add rust/slugify rust/badge
 
   # Record baseline store paths before surgical override
-  STRCASE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
-  BADGE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
-  SLUGIFY_BEFORE="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  STRCASE_BEFORE="$(jq -r '.rust["strcase@1.0.0"].p | to_entries[0].value[0]' nixpm.lock)"
+  BADGE_BEFORE="$(jq -r '.rust["badge@1.0.0"].p | to_entries[0].value[0]' nixpm.lock)"
+  SLUGIFY_BEFORE="$(jq -r '.rust["slugify@1.2.0"].p | to_entries[0].value[0]' nixpm.lock)"
 
   # Pin secondary hotfix registry and apply surgical transitive CVE override on rust/hexutil!
   "$NIXPM" registry add hotfix "path:$HOTFIX_REG"
@@ -250,10 +250,10 @@ EOF
   "$NIXPM" override rust/hexutil --registry hotfix
 
   # Verify ONLY hexutil + slugify (reverse-dep cone) changed; strcase & badge kept IDENTICAL store hashes!
-  HEXUTIL_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
-  STRCASE_AFTER="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
-  BADGE_AFTER="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
-  SLUGIFY_AFTER="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  HEXUTIL_VER="$(jq -r '.rust | keys[] | select(startswith("hexutil@")) | sub("^hexutil@"; "")' nixpm.lock)"
+  STRCASE_AFTER="$(jq -r '.rust["strcase@1.0.0"].p | to_entries[0].value[0]' nixpm.lock)"
+  BADGE_AFTER="$(jq -r '.rust["badge@1.0.0"].p | to_entries[0].value[0]' nixpm.lock)"
+  SLUGIFY_AFTER="$(jq -r '.rust["slugify@1.2.0"].p | to_entries[0].value[0]' nixpm.lock)"
 
   [ "$HEXUTIL_VER" = "1.0.1" ] || { echo "expected hexutil 1.0.1, got $HEXUTIL_VER" >&2; exit 1; }
   [ "$STRCASE_BEFORE" = "$STRCASE_AFTER" ] || { echo "strcase unexpectedly rebuilt!" >&2; exit 1; }
@@ -266,7 +266,7 @@ EOF
 
   # Also test direct surgical package pick from hotfix registry (go/hashutil@1.1.1)
   "$NIXPM" add go/hashutil --registry hotfix
-  GO_HASH_VER="$(jq -r '.packages[] | select(.ecosystem == "go" and .name == "hashutil") | .version' nixpm.lock)"
+  GO_HASH_VER="$(jq -r '.go | keys[] | select(startswith("hashutil@")) | sub("^hashutil@"; "")' nixpm.lock)"
   [ "$GO_HASH_VER" = "1.1.1" ] || { echo "expected go/hashutil 1.1.1, got $GO_HASH_VER" >&2; exit 1; }
   "$NIXPM" graph | grep -q '\[registry: hotfix\]'
 
@@ -285,11 +285,11 @@ mkPackage {
 }
 EOF
   "$NIXPM" override rust/hexutil --path "$LOCAL_PATCH"
-  LOCAL_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
+  LOCAL_VER="$(jq -r '.rust | keys[] | select(startswith("hexutil@")) | sub("^hexutil@"; "")' nixpm.lock)"
   [ "$LOCAL_VER" = "1.0.2-local" ] || { echo "expected hexutil 1.0.2-local, got $LOCAL_VER" >&2; exit 1; }
 
   "$NIXPM" override --remove rust/hexutil
-  REVERT_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
+  REVERT_VER="$(jq -r '.rust | keys[] | select(startswith("hexutil@")) | sub("^hexutil@"; "")' nixpm.lock)"
   [ "$REVERT_VER" = "1.0.0" ] || { echo "expected reverted hexutil 1.0.0, got $REVERT_VER" >&2; exit 1; }
 )
 pass "Multi-snapshot pinning, surgical transitive CVE override (100% cache hit outside cone), local hot-patch, and removal passed"
@@ -388,7 +388,7 @@ EOF
 
   # Declarative Rust feature override without writing a single .nix file!
   "$NIXPM" override rust/simdutf8 --features public_imp,std
-  SIMD_STORE="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "simdutf8") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  SIMD_STORE="/nix/store/$(jq -r '.rust | to_entries[] | select(.key | startswith("simdutf8@")) | (.value.p | to_entries[0].value[0])' nixpm.lock)"
   jq -e '.ecosystemMeta.features == ["public_imp", "std"]' "$SIMD_STORE/nixpm-pkg.json" >/dev/null
 )
 pass "Go & Rust monorepo workspaces, --with-src IDE sources, and declarative Rust --features override passed"
@@ -530,7 +530,7 @@ EOF
   test ! -e .nixpm/apps/api
   test ! -e .nixpm/apps/worker
   test ! -e .nixpm/apps/admin-cli
-  jq -e '(.packages | map(select(.ecosystem != "js")) | length) == 0' nixpm.lock >/dev/null
+  jq -e '((.go // {}) | length) == 0 and ((.rust // {}) | length) == 0' nixpm.lock >/dev/null
   jq -e '((.toolchains | to_entries[0].value.go) // "") == "" and ((.toolchains | to_entries[0].value.rustc) // "") == ""' nixpm.lock >/dev/null
   "$NIXPM" apps | grep -E '^web[[:space:]].*yes' >/dev/null
   "$NIXPM" run --app web | grep -q "app=web scoped=true"
@@ -546,7 +546,7 @@ EOF
   test -d .nixpm/apps/web
   test -d .nixpm/apps/api
   test ! -e .nixpm/apps/worker
-  jq -e '(.packages | map(select(.ecosystem == "rust")) | length) == 0' nixpm.lock >/dev/null
+  jq -e '((.rust // {}) | length) == 0' nixpm.lock >/dev/null
   jq -e '((.toolchains | to_entries[0].value.rustc) // "") == ""' nixpm.lock >/dev/null
 
   # 3. Install & run `worker`: proves workspace pruning skips `broken_unused`!
@@ -933,7 +933,7 @@ mkdir -p "$ADV_WORK"
   echo "$INST_OUT" | grep -q "ADVISORY.*deprecated: use strutil@2 instead"
   echo "$INST_OUT" | grep -q "ADVISORY.*CVE-2026-9999: demo advisory"
   # Platform-conditional dep go/hashutil MUST be pulled transitively on linux/darwin!
-  jq -e '.packages | map(.name) | index("hashutil") != null' nixpm.lock >/dev/null
+  jq -e '(.go | keys | map(select(startswith("hashutil@"))) | length) > 0' nixpm.lock >/dev/null
   DOC_OUT="$("$NIXPM" doctor)"
   echo "$DOC_OUT" | grep -q "CVE-2026-9999: demo advisory"
   INFO_OUT="$("$NIXPM" info --registry "path:$ADV_REG" go/strutil)"
@@ -1358,9 +1358,9 @@ EOF
 
 (
   cd "$GO_PROD"
-  # Multi-system install locking both host + aarch64-darwin in nixpm.lock/v2!
+  # Multi-system install locking both host + aarch64-darwin in compact nixpm.lock/v3!
   "$NIXPM" install --systems x86_64-linux,aarch64-darwin
-  jq -e '.schema == "nixpm.lock/v2"' nixpm.lock >/dev/null
+  jq -e '.schema == "nixpm.lock/v3"' nixpm.lock >/dev/null
   jq -e '(.toolchains | has("x86_64-linux")) and (.toolchains | has("aarch64-darwin"))' nixpm.lock >/dev/null
 
   # Verify generate_vendor created ./vendor + canonical modules.txt (no double-v, has ALL transitive subpackages)
@@ -1475,9 +1475,9 @@ EOF
 )
 pass "Production Go suite (multi-pkg test, vendor+modfile+go vet, library-only Go, race w/o host gcc, ldflags/tags, OCI config, real CGO go-sqlite3, strict go-containerregistry & multi-system lockfile) passed"
 
-step "15. Pure-Nix Flake CI (nixpm.lib.go.mkEnv, buildApplication, CGO, BFS pruning, goEnv.vendor, mkTestCheck, cross-platform separation, rev guard & nixpm lock)"
+step "15. Pure-Nix Flake CI (nixpm.lock/v3 storeless, [go].dir, go-closures + scopeSrc + embed, buildApplication env/doCheck/forTarget, mkVendorShellSetup + mkLintCheck, mkTestCheck, rev guard & lock --check-flake)"
 PURE_CI="$TMP/pure-nix-ci-go"
-mkdir -p "$PURE_CI/cmd/svc" "$PURE_CI/cmd/sqltool" "$PURE_CI/internal/greeting" "$PURE_CI/internal/unused_broken"
+mkdir -p "$PURE_CI/go/cmd/svc" "$PURE_CI/go/cmd/sqltool" "$PURE_CI/go/internal/greeting/assets" "$PURE_CI/go/internal/unused_broken"
 cat > "$PURE_CI/nixpm.toml" <<EOF
 [project]
 name = "pureci"
@@ -1486,7 +1486,11 @@ version = "0.1.0"
 [registry]
 url = "path:$ROOT/registry"
 
-[build.go]
+[lockfile]
+include_store_paths = false
+
+[go]
+dir = "go"
 module = "example.com/pureci"
 entry = "./cmd/svc"
 
@@ -1495,42 +1499,62 @@ strutil = "*"
 hashutil = "*"
 "github.com/mattn/go-sqlite3" = "*"
 EOF
-cat > "$PURE_CI/go.mod" <<'EOF'
+cat > "$PURE_CI/go/go.mod" <<'EOF'
 module example.com/pureci
 
 go 1.24
 EOF
-cat > "$PURE_CI/internal/greeting/greeting.go" <<'EOF'
+cat > "$PURE_CI/go/internal/greeting/assets/banner.txt" <<'EOF'
+emb-ok
+EOF
+# Test file inside an embed asset subdir: proves scopeSrc preserves non-.go assets even when *_test.go is present!
+cat > "$PURE_CI/go/internal/greeting/assets/dummy_test.go" <<'EOF'
+package assets
+EOF
+cat > "$PURE_CI/go/internal/greeting/greeting.go" <<'EOF'
 package greeting
 
-import "nixpm.dev/strutil"
+import (
+	_ "embed"
+	"strings"
+	"nixpm.dev/strutil"
+)
+
+//go:embed assets/banner.txt
+var banner string
 
 func Hello(name string) string {
-	return "hi:" + strutil.Slugify(name)
+	return "hi:" + strutil.Slugify(name) + ":" + strings.TrimSpace(banner)
 }
 EOF
-cat > "$PURE_CI/internal/greeting/greeting_test.go" <<'EOF'
+cat > "$PURE_CI/go/internal/greeting/greeting_test.go" <<'EOF'
 package greeting
 
-import "testing"
+import (
+	"os"
+	"testing"
+)
 
 func TestHello(t *testing.T) {
-	if got := Hello("Pure Nix"); got != "hi:pure-nix" {
-		t.Fatalf("got %q, want hi:pure-nix", got)
+	if got := Hello("Pure Nix"); got != "hi:pure-nix:emb-ok" {
+		t.Fatalf("got %q, want hi:pure-nix:emb-ok", got)
+	}
+	if v := os.Getenv("GREET_ENV"); v != "" && v != "ok-env" {
+		t.Fatalf("unexpected GREET_ENV=%q", v)
 	}
 }
 
 func TestSkipMe(t *testing.T) {
-	t.Fatal("TestSkipMe must be skipped by mkTestCheck skip flag")
+	t.Fatal("TestSkipMe must be skipped by skip flag")
 }
 EOF
-# Intentionally unbuildable unused package: proves buildApplication & mkTestCheck prune to reachable closure!
-cat > "$PURE_CI/internal/unused_broken/broken.go" <<'EOF'
+# Intentionally unbuildable unused package: proves closures + scopeSrc + BFS pruning ignore it!
+cat > "$PURE_CI/go/internal/unused_broken/broken.go" <<'EOF'
 package unused_broken
 
 import _ "nonexistent.example.com/not/in/importcfg"
 EOF
-cat > "$PURE_CI/cmd/svc/main.go" <<'EOF'
+cat > "$PURE_CI/go/cmd/svc/main.go" <<'EOF'
 package main
 
 import (
@@ -1544,7 +1568,7 @@ func main() {
 	fmt.Printf("%s v=%s\n", greeting.Hello("Flake CI"), Version)
 }
 EOF
-cat > "$PURE_CI/cmd/sqltool/main.go" <<'EOF'
+cat > "$PURE_CI/go/cmd/sqltool/main.go" <<'EOF'
 package main
 
 import (
@@ -1576,7 +1600,17 @@ fi
 
 (
   cd "$PURE_CI"
+  # Root-level install with [lockfile] include_store_paths = false and [go] dir = "go"!
   "$NIXPM" install
+  jq -e '.schema == "nixpm.lock/v3"' nixpm.lock >/dev/null
+  jq -e '(has("toolchains") | not) and (.go | to_entries | all(.value | has("p") | not))' nixpm.lock >/dev/null
+  # Frozen install MUST still work in O(1) via local store-index cache!
+  "$NIXPM" install --frozen --offline
+  # Root-level `nixpm build` & `nixpm test` work automatically against [go].dir = "go"!
+  "$NIXPM" test -skip TestSkipMe ./internal/greeting
+  # Generate & verify per-binary local closures JSON!
+  "$NIXPM" go-closures -out "$PURE_CI/go/local-closures.json"
+  "$NIXPM" go-closures --check -out "$PURE_CI/go/local-closures.json"
 
   cat > "$PURE_CI/flake.nix" <<EOF
 {
@@ -1593,30 +1627,51 @@ fi
         inherit pkgs;
         registry = nixpm-registry;
         lockfile = ./nixpm.lock;
-        srcGoMod = ./go.mod;
+        srcGoMod = ./go/go.mod;
+        defaultCgoEnabled = "auto";
       };
-      crossEnv = nixpm.lib.go.mkEnv {
-        inherit pkgs;
-        registry = nixpm-registry;
-        lockfile = ./nixpm.lock;
-        targetSystem = "$CROSS_SYS";
-      };
+      crossEnv = goEnv.forTarget "$CROSS_SYS";
+      # Lightweight hermetic golangci-lint stub that runs real go vet inside mkLintCheck
+      fakeGolangciLint = pkgs.writeShellScriptBin "golangci-lint" ''
+        set -euo pipefail
+        echo "golangci-lint args: \$*"
+        test -L vendor
+        test -f go.mod
+        test "''\${GOPROXY:-}" = "off"
+        test "''\${GOFLAGS:-}" = "-mod=vendor"
+        go vet ./internal/greeting ./cmd/svc
+      '';
     in
     {
       packages.\${system} = {
-        svc = goEnv.buildApplication {
+        svc = (goEnv.buildApplication {
           pname = "svc";
-          src = ./.;
+          src = ./go;
           subPackages = [ "cmd/svc" ];
+          closures = ./go/local-closures.json;
           cgoEnabled = false;
           ldflags = [ "-s" "-w" "-X main.Version=ci-1.2.3" ];
-        };
+          env = { GREET_ENV = "ok-env"; };
+          doCheck = true;
+          checkPackages = [ "./internal/greeting" ];
+          checkFlags = [ "-skip=TestSkipMe" "-timeout=30s" ];
+        }).overrideAttrs (old: {
+          # Proves buildApplication initializes env so old.env // { ... } works!
+          env = old.env // { EXTRA_OVERRIDE_ENV = "works"; };
+        });
         sqltool = goEnv.buildApplication {
           pname = "sqltool";
-          src = ./.;
+          src = ./go;
           subPackages = [ ];
           extraBinaries = { sqltool = "cmd/sqltool"; };
+          closures = ./go/local-closures.json;
           cgoEnabled = true;
+        };
+        svcCross = goEnv.buildApplication {
+          pname = "svc-cross";
+          src = ./go;
+          subPackages = [ "cmd/svc" ];
+          targetSystem = "$CROSS_SYS";
         };
         vendor = goEnv.vendor;
       };
@@ -1624,27 +1679,28 @@ fi
       checks.\${system} = {
         test-greeting = goEnv.mkTestCheck {
           name = "pure-ci-test-greeting";
-          src = ./.;
+          src = ./go;
           packages = [ "./internal/greeting" ];
           cgoEnabled = false;
           skip = "TestSkipMe";
           timeout = "30s";
           verbose = true;
         };
+        lint = goEnv.mkLintCheck {
+          name = "pure-ci-lint";
+          src = ./go;
+          golangciLint = fakeGolangciLint;
+          packages = [ "./internal/greeting" "./cmd/svc" ];
+        };
         go-vet = pkgs.runCommand "pure-ci-go-vet"
           {
-            src = ./.;
+            src = ./go;
             nativeBuildInputs = [ goEnv.toolchain.go goEnv.toolchain.goCC ];
           }
           ''
-            cp -r "\$src" work && chmod -R u+w work
-            cd work
-            rm -rf vendor internal/unused_broken
-            ln -s "\${goEnv.vendor}/vendor" vendor
-            export HOME="\$TMPDIR/home" GOCACHE="\$TMPDIR/go-build" GOPATH="\$TMPDIR/gopath" GOPROXY=off GOWORK=off
-            export CC="\${goEnv.toolchain.goCC}/bin/cc"
-            mkdir -p "\$HOME" "\$GOCACHE" "\$GOPATH"
-            go vet -mod=vendor -modfile="\${goEnv.vendor}/go.mod" ./internal/greeting ./cmd/svc
+            \${goEnv.mkVendorShellSetup { }}
+            rm -rf internal/unused_broken
+            go vet ./internal/greeting ./cmd/svc
             echo ok > "\$out"
           '';
       };
@@ -1657,6 +1713,7 @@ fi
         goarch = crossEnv.goarch;
         toolGoSys = crossEnv.toolchain.go.system;
         stdlibSys = crossEnv.stdlibCache.system;
+        svcCrossDrv = self.packages.\${system}.svcCross.drvPath;
       };
       revMismatchCheck = nixpm.lib.go.mkEnv {
         inherit pkgs;
@@ -1678,30 +1735,41 @@ EOF
   echo "$REV_ERR" | grep -q "registry revision mismatch"
   echo "$REV_ERR" | grep -q "nixpm lock --sync-flake"
 
-  # 15b. Verify build-platform vs target-platform separation in cross-system mkEnv
+  # 15b. Verify goEnv.forTarget + buildApplication targetSystem separation
   CROSS_JSON="$(nix eval --json "path:$PURE_CI#crossMeta")"
   echo "$CROSS_JSON" | jq -e ".buildSystem == \"$HOST_SYS\" and .targetSystem == \"$CROSS_SYS\" and .toolGoSys == \"$HOST_SYS\" and .stdlibSys == \"$CROSS_SYS\"" >/dev/null
 
-  # 15c. Build & run pure-Go binary via goEnv.buildApplication (prunes unused_broken + injects ldflags + strips Go ref!)
+  # 15c. Build & run pure-Go binary via goEnv.buildApplication (closures + scopeSrc + embed + doCheck + env override + strips Go ref!)
+  SVC_DRV_BEFORE="$(nix eval --raw "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
   nix build "path:$PURE_CI#packages.$HOST_SYS.svc" -o "$PURE_CI/res-svc"
   SVC_OUT="$("$PURE_CI/res-svc/bin/svc")"
-  echo "$SVC_OUT" | grep -q "hi:flake-ci v=ci-1.2.3"
+  echo "$SVC_OUT" | grep -q "hi:flake-ci:emb-ok v=ci-1.2.3"
   if nix path-info -r "$PURE_CI/res-svc" | grep -q -- "-go-1\."; then
     echo "ERROR: pure-Go binary retained a reference to the Go toolchain!" >&2
     exit 1
   fi
 
-  # 15d. Build & run CGO binary (github.com/mattn/go-sqlite3) via goEnv.buildApplication
+  # Prove per-binary source scoping: editing unrelated local package MUST NOT change svc's drvPath!
+  echo "// unrelated edit" >> "$PURE_CI/go/internal/unused_broken/broken.go"
+  SVC_DRV_AFTER="$(nix eval --raw "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
+  if [ "$SVC_DRV_BEFORE" != "$SVC_DRV_AFTER" ]; then
+    echo "ERROR: scopeSrc failed to isolate svc from unrelated local package edit ($SVC_DRV_BEFORE != $SVC_DRV_AFTER)!" >&2
+    exit 1
+  fi
+
+  # 15d. Build & run CGO binary (github.com/mattn/go-sqlite3) via goEnv.buildApplication + closures
   nix build "path:$PURE_CI#packages.$HOST_SYS.sqltool" -o "$PURE_CI/res-sqltool"
   SQL_OUT="$("$PURE_CI/res-sqltool/bin/sqltool")"
-  echo "$SQL_OUT" | grep -q "hi:cgo sql=42"
+  echo "$SQL_OUT" | grep -q "hi:cgo:emb-ok sql=42"
 
-  # 15e. Build goEnv.vendor and verify hermetic go vet check
+  # 15e. Build goEnv.vendor, mkVendorShellSetup (go-vet), and mkLintCheck!
   nix build "path:$PURE_CI#packages.$HOST_SYS.vendor" -o "$PURE_CI/res-vendor"
   test -f "$PURE_CI/res-vendor/go.mod"
   test -f "$PURE_CI/res-vendor/vendor/modules.txt"
   test -e "$PURE_CI/res-vendor/vendor/nixpm.dev/strutil"
   nix build "path:$PURE_CI#checks.$HOST_SYS.go-vet" -o "$PURE_CI/res-vet"
+  nix build "path:$PURE_CI#checks.$HOST_SYS.lint" -o "$PURE_CI/res-lint"
+  grep -q "passed" "$PURE_CI/res-lint"
 
   # 15f. Run hermetic goEnv.mkTestCheck (pruned to ./internal/greeting, skipping TestSkipMe, 0 external recompilation)
   nix build "path:$PURE_CI#checks.$HOST_SYS.test-greeting" -o "$PURE_CI/res-test"
@@ -1719,16 +1787,16 @@ EOF
   "version": 7
 }
 EOF
-  jq '.registry.rev = "1234567890abcdef1234567890abcdef12345678" | .registries.default.rev = "1234567890abcdef1234567890abcdef12345678"' \
+  jq '.registry.rev = "1234567890abcdef1234567890abcdef12345678"' \
     "$PURE_CI/nixpm.lock" > "$PURE_CI/nixpm.lock.tmp" && mv "$PURE_CI/nixpm.lock.tmp" "$PURE_CI/nixpm.lock"
   "$NIXPM" lock --check-flake "$FAKE_FL" | grep -q "nixpm lock: OK"
-  jq '.registry.rev = "ffffffffffffffffffffffffffffffffffffffff" | .registries.default.rev = "ffffffffffffffffffffffffffffffffffffffff"' \
+  jq '.registry.rev = "ffffffffffffffffffffffffffffffffffffffff"' \
     "$PURE_CI/nixpm.lock" > "$PURE_CI/nixpm.lock.tmp" && mv "$PURE_CI/nixpm.lock.tmp" "$PURE_CI/nixpm.lock"
   if "$NIXPM" lock --check-flake "$FAKE_FL" >/dev/null 2>&1; then
     echo "ERROR: nixpm lock --check-flake failed to detect revision drift!" >&2
     exit 1
   fi
 )
-pass "Pure-Nix Flake CI suite (nixpm.lib.go.mkEnv, pure-Go & CGO buildApplication, BFS pruning, goEnv.vendor + go vet, mkTestCheck, cross-platform separation, rev guard & lock --check-flake) passed"
+pass "Pure-Nix Flake CI suite (nixpm.lock/v3 storeless + store-index, [go].dir, go-closures + scopeSrc + embed isolation, buildApplication env/doCheck/forTarget, mkVendorShellSetup + mkLintCheck, mkTestCheck, rev guard & lock --check-flake) passed"
 
 printf "\n\033[1;32mALL 15 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

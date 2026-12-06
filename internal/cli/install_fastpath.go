@@ -215,7 +215,7 @@ func computeInstallInputDigest(
 			}
 			goReqs = append(goReqs, directReq{eco: "go", spec: dep, registry: regName})
 		}
-		expanded, _, _ := expandGoClusterReqs(projectDir, goReqs, localRegPaths)
+		expanded, _, _ := expandGoClusterReqs(m.GoWorkDir(projectDir), goReqs, localRegPaths)
 		if len(expanded) > len(goReqs) {
 			var cids []string
 			for _, r := range expanded[len(goReqs):] {
@@ -288,7 +288,13 @@ func tryWarmInstallFastPath(
 		return false
 	}
 	lf, err := manifest.LoadLockfile(projectDir)
-	if err != nil || !lf.HasSystem(system) {
+	if err != nil {
+		return false
+	}
+	if !lf.HasSystem(system) {
+		manifest.HydrateStorePathsFromIndex(projectDir, lf, system)
+	}
+	if !lf.HasSystem(system) {
 		return false
 	}
 	for _, extraSys := range opts.Systems {

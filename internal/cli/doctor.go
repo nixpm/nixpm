@@ -31,6 +31,9 @@ func cmdDoctor(args []string) error {
 	if err != nil {
 		return fmt.Errorf("missing %s — run 'nixpm install' first: %w", manifest.LockfileFilename, err)
 	}
+	if curSys, sysErr := nix.NewRunner(nil, nil).CurrentSystem(); sysErr == nil && !lf.HasSystem(curSys) {
+		manifest.HydrateStorePathsFromIndex(dir, lf, curSys)
+	}
 
 	effectiveAppFlag := *appFlag
 	if effectiveAppFlag == "" && m.HasApps() {

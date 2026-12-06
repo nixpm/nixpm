@@ -199,6 +199,9 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 
 	// Assemble zero-copy offline vendor symlink tree in .nixpm/go/vendor/ for IDEs (gopls) & `go vet`
 	workDir := ctx.nodeModulesLinkDir()
+	if ctx.App == nil && ctx.Manifest != nil {
+		workDir = ctx.Manifest.GoWorkDir(ctx.ProjectDir)
+	}
 	vendorInputs := make([]GoVendorModule, 0, len(goMods))
 	for _, gm := range goMods {
 		vendorInputs = append(vendorInputs, GoVendorModule{
