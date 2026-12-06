@@ -1627,7 +1627,7 @@ fi
         inherit pkgs;
         registry = nixpm-registry;
         lockfile = ./nixpm.lock;
-        srcGoMod = ./go/go.mod;
+        src = ./go;
         defaultCgoEnabled = "auto";
       };
       crossEnv = goEnv.forTarget "$CROSS_SYS";
@@ -1646,9 +1646,8 @@ fi
       packages.\${system} = {
         svc = (goEnv.buildApplication {
           pname = "svc";
-          src = ./go;
           subPackages = [ "cmd/svc" ];
-          closures = ./go/local-closures.json;
+          autoScope = true;
           cgoEnabled = false;
           ldflags = [ "-s" "-w" "-X main.Version=ci-1.2.3" ];
           env = { GREET_ENV = "ok-env"; };
@@ -1661,7 +1660,6 @@ fi
         });
         sqltool = goEnv.buildApplication {
           pname = "sqltool";
-          src = ./go;
           subPackages = [ ];
           extraBinaries = { sqltool = "cmd/sqltool"; };
           closures = ./go/local-closures.json;
@@ -1669,8 +1667,8 @@ fi
         };
         svcCross = goEnv.buildApplication {
           pname = "svc-cross";
-          src = ./go;
           subPackages = [ "cmd/svc" ];
+          autoScope = true;
           targetSystem = "$CROSS_SYS";
         };
         vendor = goEnv.vendor;
@@ -1679,8 +1677,8 @@ fi
       checks.\${system} = {
         test-greeting = goEnv.mkTestCheck {
           name = "pure-ci-test-greeting";
-          src = ./go;
           packages = [ "./internal/greeting" ];
+          autoScope = true;
           cgoEnabled = false;
           skip = "TestSkipMe";
           timeout = "30s";
@@ -1688,7 +1686,6 @@ fi
         };
         lint = goEnv.mkLintCheck {
           name = "pure-ci-lint";
-          src = ./go;
           golangciLint = fakeGolangciLint;
           packages = [ "./internal/greeting" "./cmd/svc" ];
         };
@@ -1739,9 +1736,10 @@ EOF
   CROSS_JSON="$(nix eval --json "path:$PURE_CI#crossMeta")"
   echo "$CROSS_JSON" | jq -e ".buildSystem == \"$HOST_SYS\" and .targetSystem == \"$CROSS_SYS\" and .toolGoSys == \"$HOST_SYS\" and .stdlibSys == \"$CROSS_SYS\"" >/dev/null
 
-  # 15c. Build & run pure-Go binary via goEnv.buildApplication (closures + scopeSrc + embed + doCheck + env override + strips Go ref!)
-  SVC_DRV_BEFORE="$(nix eval --raw "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
-  nix build "path:$PURE_CI#packages.$HOST_SYS.svc" -o "$PURE_CI/res-svc"
+  # 15c. Build & run pure-Go binary via goEnv.buildApplication with pure-Nix autoScope = true (ZERO IFD, ZERO closures file!)
+  SVC_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
+  TEST_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$PURE_CI#checks.$HOST_SYS.test-greeting.drvPath")"
+  nix build --option allow-import-from-derivation false "path:$PURE_CI#packages.$HOST_SYS.svc" -o "$PURE_CI/res-svc"
   SVC_OUT="$("$PURE_CI/res-svc/bin/svc")"
   echo "$SVC_OUT" | grep -q "hi:flake-ci:emb-ok v=ci-1.2.3"
   if nix path-info -r "$PURE_CI/res-svc" | grep -q -- "-go-1\."; then
@@ -1749,11 +1747,16 @@ EOF
     exit 1
   fi
 
-  # Prove per-binary source scoping: editing unrelated local package MUST NOT change svc's drvPath!
+  # Prove zero-IFD autoScope isolation: editing unrelated local package MUST NOT change svc OR test-greeting drvPath!
   echo "// unrelated edit" >> "$PURE_CI/go/internal/unused_broken/broken.go"
-  SVC_DRV_AFTER="$(nix eval --raw "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
+  SVC_DRV_AFTER="$(nix eval --raw --option allow-import-from-derivation false "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
+  TEST_DRV_AFTER="$(nix eval --raw --option allow-import-from-derivation false "path:$PURE_CI#checks.$HOST_SYS.test-greeting.drvPath")"
   if [ "$SVC_DRV_BEFORE" != "$SVC_DRV_AFTER" ]; then
-    echo "ERROR: scopeSrc failed to isolate svc from unrelated local package edit ($SVC_DRV_BEFORE != $SVC_DRV_AFTER)!" >&2
+    echo "ERROR: autoScope failed to isolate svc from unrelated local package edit ($SVC_DRV_BEFORE != $SVC_DRV_AFTER)!" >&2
+    exit 1
+  fi
+  if [ "$TEST_DRV_BEFORE" != "$TEST_DRV_AFTER" ]; then
+    echo "ERROR: autoScope failed to isolate test-greeting from unrelated local package edit ($TEST_DRV_BEFORE != $TEST_DRV_AFTER)!" >&2
     exit 1
   fi
 

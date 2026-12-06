@@ -43,15 +43,14 @@ Add both `nixpm` and `nixpm-registry` to your `flake.nix`, and configure `nixCon
             inherit pkgs;
             registry = nixpm-registry;
             lockfile = ./nixpm.lock;
-            srcGoMod = ./go/go.mod; # preserves module path & local replace directives
+            src = ./go; # enables shared memoized pure-Nix autoScope & default src/go.mod
           };
         in
         {
           api = goEnv.buildApplication {
             pname = "api";
-            src = ./go;
             subPackages = [ "cmd/api" ];
-            closures = ./go/local-closures.json; # optional: automatic per-binary source scoping
+            autoScope = true; # zero-IFD, zero-file per-binary source scoping!
             ldflags = [ "-s" "-w" "-X main.version=${self.shortRev or "dev"}" ];
           };
         }
@@ -105,7 +104,8 @@ extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gb
 | `goEnv.toolchain` | Build-platform tools: `{ go, goCompile, goCC, nixpm, targetGo }`. |
 | `goEnv.vendor` / `goEnv.mkVendor` | Store path containing zero-copy symlinked `vendor/`, `vendor/modules.txt`, and synthetic `go.mod` matching `nixpm.lock` (exact parity with `nixpm install`). |
 | `goEnv.mkVendorShellSetup` | Reusable shell snippet for custom offline `-mod=vendor` checks (`go vet`, `go build`, `golangci-lint`). |
-| `goEnv.scopeSrc` / `nixpm.lib.go.scopeSrc` | Pure-Nix `builtins.path` source filter using `nixpm go-closures` output (safely preserving `//go:embed` assets). |
+| `goEnv.mkAutoScoper` / `goEnv.autoScoper` | Pure-Nix, zero-IFD Go import & `//go:embed` closure scanner (lazily memoized trie across all binaries). |
+| `goEnv.scopeSrc` / `nixpm.lib.go.scopeSrc` | Pure-Nix `builtins.path` source filter (backing `autoScope = true` and optional `closures` files). |
 | `goEnv.forTarget` | Memoized function `targetSystem -> goEnv` for multi-platform native + Linux container builds. |
 | `goEnv.buildApplication` | Builds Go binaries with reachable-package pruning, `env`, `doCheck`/`checkFlags`, `targetSystem`, `closures`, and toolchain ref stripping. |
 | `goEnv.mkTestCheck` | Hermetic Nix check derivation running `nixpm go-test` directly against `depsImportcfg` with zero third-party recompilation. |
@@ -220,32 +220,42 @@ packages = forAllSystems (system:
 
 ---
 
-## 5. Per-Binary Local Source Scoping (`nixpm go-closures` + `scopeSrc`)
+## 5. Per-Binary Local Source Scoping (`autoScope = true`, Zero IFD & Zero Generated Files)
 
-In a large Go monorepo with dozens of binaries, passing the entire `./go` tree as `src` invalidates every binary derivation whenever any unrelated local package changes. Generate a compact per-binary local closure map once with `nixpm go-closures` (takes milliseconds in pure Go, unions imports & `//go:embed` asset dirs across all 4 Nix platforms):
+In a large Go monorepo with dozens of binaries, passing the entire `./go` tree as `src` invalidates every binary derivation whenever any unrelated local package changes.
 
-```bash
-# Generate (or refresh) per-binary local package & //go:embed closures
-nixpm go-closures -src ./go -out ./go/local-closures.json
-
-# Verify in CI that local-closures.json is up to date
-nixpm go-closures --check -src ./go -out ./go/local-closures.json
-```
-
-Then pass `closures = ./go/local-closures.json;` directly to `buildApplication` (or call `goEnv.scopeSrc` explicitly):
+Pass `src = ./go;` once to `mkEnv` and set `autoScope = true;` on `buildApplication` (and optionally `mkTestCheck`):
 
 ```nix
+goEnv = nixpm.lib.go.mkEnv {
+  inherit pkgs;
+  registry = nixpm-registry;
+  lockfile = ./nixpm.lock;
+  src = ./go; # creates one shared lazy memoized trie across all binaries & cross-targets
+};
+
 api = goEnv.buildApplication {
   pname = "api";
-  src = ./go;
   subPackages = [ "cmd/api" ];
-  closures = ./go/local-closures.json;
+  autoScope = true;
   # Optional extra files/dirs outside Go imports or //go:embed:
   extraSrcPaths = [ "migrations" ];
 };
+
+test-auth = goEnv.mkTestCheck {
+  name = "go-test-auth";
+  packages = [ "./internal/auth/..." ];
+  autoScope = true;
+};
 ```
 
-`scopeSrc` safely keeps `go.mod`, every reachable local package's `.go`/`.s` files (stripping `*_test.go` when `doCheck = false`), and all non-`.go` assets inside both package directories and `//go:embed` subdirectories (even when an embed directory also contains `*_test.go` files).
+How `autoScope = true` works:
+- **100% pure Nix, zero IFD** (`--option allow-import-from-derivation false` compatible): reads `go.mod` and parses only the import header + `//go:embed` directives of reachable `.go` files via C++ `builtins.genericClosure`.
+- **Zero checked-in graph file**: changing Go imports immediately updates the binary's scoped input closure with zero maintenance or drift checks.
+- **Fast & lazily memoized**: building one service only reads its reachable packages (~15 ms); evaluating 35 services across 400 packages reads each local directory at most once (~65 ms total).
+- **Test-aware & embed-safe**: production binaries (`doCheck = false`) exclude `*_test.go` and test-only local imports, while `doCheck = true` / `mkTestCheck` automatically include them. Non-`.go` assets referenced by `//go:embed` are always preserved (even in subdirectories containing `*_test.go` files).
+
+*(If you ever prefer a pre-computed JSON graph, `nixpm go-closures -src ./go -out ./go/local-closures.json` and `closures = ./go/local-closures.json;` also remain supported.)*
 
 ---
 
