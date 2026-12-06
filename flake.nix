@@ -78,6 +78,8 @@
 
       lib = {
         go = import ./nix/go.nix { inherit self nixpkgs; };
+        rust = import ./nix/rust.nix { inherit self nixpkgs; };
+        js = import ./nix/js.nix { inherit self nixpkgs; };
       };
 
       devShells = forAllSystems (

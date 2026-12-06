@@ -65,7 +65,7 @@ func cmdBuild(args []string) error {
 		if m.Build.JS.Entry == "" {
 			return fmt.Errorf("[build.js].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildJSWith(dir, dir, filepath.Join(dir, shim.NixpmDir), m.Build.JS, m.Workspace.JS, ""); err != nil {
+		if err := buildJSWith(dir, m.JSWorkDir(dir), filepath.Join(dir, shim.NixpmDir), m.Build.JS, m.Workspace.JS, ""); err != nil {
 			return err
 		}
 		builtAny = true
@@ -85,7 +85,7 @@ func cmdBuild(args []string) error {
 		if m.Build.Rust.Entry == "" {
 			return fmt.Errorf("[build.rust].entry is not configured in %s", manifest.ManifestFilename)
 		}
-		if err := buildRustWith(dir, dir, filepath.Join(dir, shim.NixpmDir), m.Project.Name, m.Build.Rust, m.Workspace.Rust, ""); err != nil {
+		if err := buildRustWith(dir, m.RustWorkDir(dir), filepath.Join(dir, shim.NixpmDir), m.Project.Name, m.Build.Rust, m.Workspace.Rust, ""); err != nil {
 			return err
 		}
 		builtAny = true

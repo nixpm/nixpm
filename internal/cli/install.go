@@ -628,6 +628,11 @@ func projectNeedsJSTypes(projectDir string, m *manifest.Manifest) bool {
 	if _, err := os.Stat(filepath.Join(projectDir, "tsconfig.json")); err == nil {
 		return true
 	}
+	if jsDir := m.JSWorkDir(projectDir); jsDir != projectDir {
+		if _, err := os.Stat(filepath.Join(jsDir, "tsconfig.json")); err == nil {
+			return true
+		}
+	}
 	for _, d := range m.Deps["js"] {
 		if strings.HasPrefix(d.Package, "@types/") {
 			return true

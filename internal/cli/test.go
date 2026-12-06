@@ -107,8 +107,8 @@ func cmdTest(args []string) error {
 
 	explicit := *onlyJS || *onlyGo || *onlyRust
 	testedAny := false
-	if (!explicit && m.Build.JS.Entry != "") || *onlyJS {
-		if err := testJSWith(dir, dir, nixpmDir, m.Build.JS, m.Workspace.JS, ""); err != nil {
+	if (!explicit && (m.Build.JS.Entry != "" || m.Build.JS.Dir != "")) || *onlyJS {
+		if err := testJSWith(dir, m.JSWorkDir(dir), nixpmDir, m.Build.JS, m.Workspace.JS, ""); err != nil {
 			return err
 		}
 		testedAny = true
@@ -119,8 +119,8 @@ func cmdTest(args []string) error {
 		}
 		testedAny = true
 	}
-	if (!explicit && m.Build.Rust.Entry != "") || *onlyRust {
-		if err := testRustWith(dir, dir, nixpmDir, m.Build.Rust, m.Workspace.Rust, ""); err != nil {
+	if (!explicit && (m.Build.Rust.Entry != "" || m.Build.Rust.Dir != "")) || *onlyRust {
+		if err := testRustWith(dir, m.RustWorkDir(dir), nixpmDir, m.Build.Rust, m.Workspace.Rust, ""); err != nil {
 			return err
 		}
 		testedAny = true

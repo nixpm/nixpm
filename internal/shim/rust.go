@@ -238,6 +238,8 @@ func writeRustProjectJSON(ctx *Context, rustRoot string) error {
 			entryBaseDir = filepath.Join(ctx.ProjectDir, ctx.App.Dir)
 		}
 		defaultCrateName = ctx.App.Name
+	} else if ctx.Manifest != nil {
+		entryBaseDir = ctx.Manifest.RustWorkDir(ctx.ProjectDir)
 	}
 
 	wsIdx := make(map[string]int, len(wsMembers))

@@ -72,6 +72,9 @@ func (c *Context) nodeModulesLinkDir() string {
 	if c.App != nil && c.App.Dir != "" && c.App.Dir != "." {
 		return filepath.Join(c.ProjectDir, c.App.Dir)
 	}
+	if c.App == nil && c.Manifest != nil {
+		return c.Manifest.JSWorkDir(c.ProjectDir)
+	}
 	return c.ProjectDir
 }
 

@@ -368,7 +368,7 @@ go-vet = pkgs.runCommand "go-vet"
 
 Both `nixpm.lock` and `flake.lock` pin a specific `github:nixpm/registry` commit SHA. To prevent silent drift between local `nixpm install` and pure-Nix CI:
 
-1. **Automatic evaluation guard**: `nixpm.lib.go.mkEnv` compares `registry.rev` against `nixpm.lock`'s pinned registry `rev` and fails fast with an actionable error if they diverge (pass `checkRegistryRev = false` only for temporary local path development).
+1. **Automatic evaluation guard**: `nixpm.lib.{go,rust,js}.mkEnv` compares `registry.rev` against `nixpm.lock`'s pinned registry `rev` and fails fast with an actionable error if they diverge (pass `checkRegistryRev = false` only for temporary local path development).
 2. **One-command sync**: Whenever you update `flake.lock` (e.g. `nix flake update nixpm-registry`), sync `nixpm.lock` to the exact same commit in one command:
    ```bash
    # Sync nixpm.lock to the nixpm-registry rev pinned in ./flake.lock
@@ -381,3 +381,168 @@ Both `nixpm.lock` and `flake.lock` pin a specific `github:nixpm/registry` commit
    nixpm lock --check-flake ./flake.lock
    ```
    If your flake names the registry input something other than `nixpm-registry`, pass `--flake-input <input-name>`.
+
+---
+
+## 9. Pure-Nix Rust CI (`nixpm.lib.rust`)
+
+`nixpm.lib.rust` brings the same zero-Cargo, zero-IFD pure-Nix workflow to Rust projects and multi-crate workspaces:
+
+```nix
+let
+  rustEnv = nixpm.lib.rust.mkEnv {
+    inherit pkgs;
+    registry = nixpm-registry;
+    lockfile = ./nixpm.lock;
+    src = ./rust;
+    edition = "2021";
+    workspace = [
+      { name = "core"; path = "crates/core"; }
+      { name = "macros"; path = "crates/macros"; crateType = "proc-macro"; }
+    ];
+  };
+in
+{
+  packages.my-service = rustEnv.buildApplication {
+    pname = "my-service";
+    entry = "apps/service/src/main.rs";
+    autoScope = true; # Pure-Nix zero-IFD workspace crate pruning!
+    doCheck = true;
+    env = { BUILD_PROFILE = "ci"; };
+  };
+
+  checks.rust-test = rustEnv.mkTestCheck {
+    name = "rust-unit-tests";
+    entry = "apps/service/src/main.rs";
+    autoScope = true;
+  };
+
+  checks.rust-lint = rustEnv.mkLintCheck {
+    name = "rust-lint";
+    entry = "apps/service/src/main.rs";
+    autoScope = true;
+    checkWarnings = true; # rustc -D warnings --emit=metadata (skips codegen)
+    checkRustfmt = true;  # optional rustfmt --check
+  };
+
+  devShells.default = pkgs.mkShell {
+    packages = rustEnv.devShellPackages ++ [ pkgs.rust-analyzer ];
+    shellHook = rustEnv.mkDevShellHook {
+      rustDir = "rust";
+      crates = [ { name = "my-service"; rootModule = "apps/service/src/main.rs"; } ];
+    };
+  };
+}
+```
+
+Key primitives on `rustEnv`:
+- **`depsFarm` & `rustcArgs`**: Flat O(1) symlink farm of all precompiled `.rlib`/`.rmeta`/`.so` crates + a native `rustc @rustc.args` response file (with mold-accelerated `cc`, `--extern`, `-L dependency=`, `-L native=`, `-l`, and `-Wl,-rpath`). Zero Cargo, zero third-party crate recompilation.
+- **`buildApplication`**: Compiles reachable local `workspace` crates in topological order, builds `entry` (+ optional `extraBins`), Shrinkwraps ELF `DT_NEEDED` on Linux, strips `rustc`/`cc` references from runtime closures, supports `env = {}`, `doCheck = true`, and pure-Nix zero-IFD `autoScope = true` (`passthru.localDirs`).
+- **`mkTestCheck` / `mkLintCheck`**: Hermetic `rustc --test` runner (auto-discovering `src/lib.rs`, `src/main.rs`, `tests/*.rs`, and workspace library crates) and fast metadata-only `-D warnings` / `rustfmt` / optional `clippy-driver` checks.
+- **`rustProjectJson` / `mkRustProjectJson` & `mkDevShellHook`**: Generates `rust-project.json` pointing into `/nix/store/...-source` + precompiled proc-macro `.so` libraries so `rust-analyzer` works offline with zero `Cargo.toml`.
+
+---
+
+## 10. Pure-Nix JS/TS CI (`nixpm.lib.js`)
+
+`nixpm.lib.js` provides hermetic, zero-npm pure-Nix builds, bundling, typechecking, and tests for JavaScript and TypeScript monorepos:
+
+```nix
+let
+  jsEnv = nixpm.lib.js.mkEnv {
+    inherit pkgs;
+    registry = nixpm-registry;
+    lockfile = ./nixpm.lock;
+    src = ./web;
+    typescript = true;
+    workspace = [
+      { name = "@repo/shared"; path = "packages/shared"; }
+    ];
+  };
+in
+{
+  # Option A: Compiled with tsc + runtime-only node_modules
+  packages.web-cli = jsEnv.buildApplication {
+    pname = "web-cli";
+    entry = "apps/cli/src/index.ts";
+    autoScope = true; # Pure-Nix zero-IFD workspace import closure!
+    doCheck = true;
+  };
+
+  # Option B: Single-file esbuild bundle (zero runtime node_modules!)
+  packages.web-worker = jsEnv.buildApplication {
+    pname = "web-worker";
+    entry = "apps/worker/src/index.ts";
+    bundle = true;
+    autoScope = true;
+  };
+
+  checks.js-test = jsEnv.mkTestCheck {
+    name = "js-unit-tests";
+    scopeTargets = [ "apps/cli" ];
+    autoScope = true;
+  };
+
+  checks.js-lint = jsEnv.mkLintCheck {
+    name = "js-typecheck";
+    entry = "apps/cli/src/index.ts";
+    autoScope = true;
+    checkTypecheck = true; # tsc --noEmit
+  };
+
+  devShells.default = pkgs.mkShell {
+    packages = jsEnv.devShellPackages;
+    shellHook = jsEnv.mkDevShellHook { jsDir = "web"; };
+  };
+}
+```
+
+Key primitives on `jsEnv`:
+- **`nodeModules` & `nodeModulesRuntime`**: Zero-copy symlinked `node_modules/` for direct deps (merging `${drv}/lib` and `${drv.types}/lib` `.d.ts` files for TypeScript, plus `.bin/*` links). `nodeModulesRuntime` omits `.types` to keep runtime closures small.
+- **Pure-Nix zero-IFD `autoScope = true` (`mkAutoScoper`)**: Scans static `import`/`export`/`require` statements across local `.ts`/`.tsx`/`.js`/`.mjs` files (and auto-discovers `packages/*`, `libs/*`, `apps/*`, `services/*` `package.json` names when `workspace` is omitted) via `builtins.genericClosure` so editing an unrelated workspace package does not invalidate unchanged services.
+- **`buildApplication`**: Compiles reachable local `workspace` packages, builds via `tsc` OR bundles into a standalone single-file executable via `esbuild` (`bundle = true`), supports `env = {}`, `doCheck = true` (`node --test`), and `passthru.localDirs`.
+- **`mkNodeModulesShellSetup`, `mkTestCheck`, `mkLintCheck`, `mkDevShellHook`**: Hermetic `node --test`, `tsc --noEmit` (+ optional `eslint`), and offline `devShell` symlinking `<jsDir>/node_modules` with zero `npm install`.
+
+---
+
+## 11. Single-Lockfile Polyglot Monorepos (Go + Rust + JS)
+
+A polyglot repository can share **one** root `nixpm.toml` and **one** compact `nixpm.lock/v3` across all three ecosystems:
+
+```toml
+[project]
+name = "polyglot-monorepo"
+version = "0.1.0"
+
+[registry]
+url = "github:nixpm/registry"
+
+[lockfile]
+include_store_paths = false
+include_deps = false
+
+[go]
+dir = "go"
+generate_vendor = true
+
+[rust]
+dir = "rust"
+edition = "2021"
+
+[js]
+dir = "web"
+typescript = true
+```
+
+In your root `flake.nix`, pass the same `./nixpm.lock` to `nixpm.lib.go.mkEnv`, `nixpm.lib.rust.mkEnv`, and `nixpm.lib.js.mkEnv`, and compose their `devShellPackages` and `mkDevShellHook` snippets in a single `pkgs.mkShell`:
+
+```nix
+devShells.default = pkgs.mkShell {
+  packages = goEnv.devShellPackages ++ rustEnv.devShellPackages ++ jsEnv.devShellPackages;
+  shellHook = ''
+    ${goEnv.mkDevShellHook { goDir = "go"; }}
+    ${rustEnv.mkDevShellHook { rustDir = "rust"; }}
+    ${jsEnv.mkDevShellHook { jsDir = "web"; }}
+  '';
+};
+```

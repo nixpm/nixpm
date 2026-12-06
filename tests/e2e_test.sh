@@ -1853,4 +1853,402 @@ EOF
 )
 pass "Pure-Nix Flake CI suite (nixpm.lock/v3 storeless + store-index, [go].dir, go-closures + scopeSrc + embed isolation, buildApplication env/doCheck/forTarget, mkVendorShellSetup + mkLintCheck, mkTestCheck, rev guard & lock --check-flake) passed"
 
-printf "\n\033[1;32mALL 15 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "16. Pure-Nix Flake CI for Rust & JS/TS (polyglot root [rust].dir + [js].dir, nixpm.lib.rust & nixpm.lib.js, zero-IFD autoScope, tsc + esbuild bundle, proc-macro + C FFI + diamond deps, mkTestCheck, mkLintCheck, devShellHook)"
+POLY_CI="$TMP/pure-nix-ci-polyglot"
+mkdir -p \
+  "$POLY_CI/rust/apps/svc/src" \
+  "$POLY_CI/rust/crates/core/src" \
+  "$POLY_CI/rust/crates/unused/src" \
+  "$POLY_CI/web/apps/cli/src" \
+  "$POLY_CI/web/packages/shared/src" \
+  "$POLY_CI/web/packages/unused/src"
+
+cat > "$POLY_CI/nixpm.toml" <<EOF
+[project]
+name = "polyci"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[lockfile]
+include_store_paths = false
+include_deps = false
+
+[rust]
+dir = "rust"
+entry = "apps/svc/src/main.rs"
+edition = "2021"
+output = "bin/svc"
+
+[js]
+dir = "web"
+entry = "apps/cli/src/index.ts"
+typescript = true
+out_dir = "dist"
+
+[deps.rust]
+badge = "*"
+derive-greet = "*"
+slugify = "*"
+zlib-ffi = "*"
+
+[deps.js]
+cli-banner = "*"
+logfmt = "*"
+pretty-table = "*"
+validate = "*"
+
+[workspace.rust]
+core = { path = "rust/crates/core" }
+
+[workspace.js]
+"@poly/shared" = { path = "web/packages/shared", typescript = true }
+EOF
+
+# Rust local workspace crate `core` + intentionally broken `unused` crate + app `svc`
+cat > "$POLY_CI/rust/crates/core/src/lib.rs" <<'EOF'
+pub fn label(name: &str) -> String {
+    format!("core:{}", slugify::slug_with_hash(name))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn core_label_works() {
+        assert!(label("Pure Rust CI").starts_with("core:pure-rust-ci-"));
+    }
+}
+EOF
+
+cat > "$POLY_CI/rust/crates/unused/src/lib.rs" <<'EOF'
+// Intentionally broken crate to prove zero-IFD autoScope ignores unreachable workspace crates!
+pub fn broken() -> NonExistentType { compile_error!("unused crate must be pruned by autoScope") }
+EOF
+
+cat > "$POLY_CI/rust/apps/svc/src/main.rs" <<'EOF'
+use derive_greet::{shout_banner, Greetable};
+
+#[derive(Greetable)]
+struct PolyEngine;
+
+fn main() {
+    let engine = PolyEngine;
+    let lbl = core::label("Polyglot Nix");
+    let zver = zlib_ffi::version();
+    println!(
+        "{} | {} | {} | diamond={}/{} | zlib={}",
+        shout_banner!("pure rust"),
+        engine.greet(),
+        lbl,
+        slugify::strcase_version(),
+        badge::strcase_version(),
+        zver,
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn svc_check_env_and_diamond() {
+        if let Ok(v) = std::env::var("RUST_CI_ENV") {
+            assert_eq!(v, "ok-rust");
+        }
+        assert_eq!(slugify::strcase_version(), "1.0.0");
+        assert_eq!(badge::strcase_version(), "2.0.0");
+        assert!(core::label("Hello World").starts_with("core:hello-world-"));
+    }
+}
+EOF
+
+# JS/TS local workspace package `@poly/shared` + intentionally broken `unused` pkg + app `cli`
+cat > "$POLY_CI/web/package.json" <<'EOF'
+{
+  "name": "polyci-web",
+  "version": "0.1.0",
+  "type": "module"
+}
+EOF
+
+cat > "$POLY_CI/web/packages/shared/package.json" <<'EOF'
+{
+  "name": "@poly/shared",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js",
+      "default": "./index.js"
+    }
+  }
+}
+EOF
+
+cat > "$POLY_CI/web/packages/shared/src/index.ts" <<'EOF'
+import { banner } from "cli-banner";
+
+export function formatTag(label: string): string {
+  return `shared:${label.toLowerCase().replace(/\s+/g, "-")}:${banner("OK").includes("OK")}`;
+}
+EOF
+
+cat > "$POLY_CI/web/packages/unused/package.json" <<'EOF'
+{
+  "name": "@poly/unused",
+  "version": "0.1.0",
+  "type": "module"
+}
+EOF
+
+cat > "$POLY_CI/web/packages/unused/src/index.ts" <<'EOF'
+// Intentionally broken TS package to prove zero-IFD autoScope ignores unreachable workspace pkgs!
+import { nope } from "does-not-exist-pkg";
+export const broken: DoesNotExistType = nope();
+EOF
+
+cat > "$POLY_CI/web/apps/cli/src/index.ts" <<'EOF'
+import { object, string } from "@nixpm/validate";
+import { colorLibVersion as logfmtAnsi } from "logfmt";
+import { colorLibVersion as tableAnsi } from "pretty-table";
+import { formatTag } from "@poly/shared";
+
+const Cfg = object({ name: string({ minLength: 2 }) });
+const parsed = Cfg.parse({ name: "poly-cli" });
+console.log(
+  `js-ok name=${parsed.name} tag=${formatTag("Pure JS")} diamond=${logfmtAnsi()}/${tableAnsi()}`
+);
+EOF
+
+cat > "$POLY_CI/web/apps/cli/src/index.test.ts" <<'EOF'
+import test from "node:test";
+import assert from "node:assert/strict";
+import { colorLibVersion as logfmtAnsi } from "logfmt";
+import { colorLibVersion as tableAnsi } from "pretty-table";
+import { formatTag } from "@poly/shared";
+
+test("diamond deps and workspace package work hermetically", () => {
+  if (process.env.JS_CI_ENV) {
+    assert.equal(process.env.JS_CI_ENV, "ok-js");
+  }
+  assert.equal(logfmtAnsi(), "1.2.0");
+  assert.equal(tableAnsi(), "2.0.0");
+  assert.equal(formatTag("Unit Test"), "shared:unit-test:true");
+});
+EOF
+
+(
+  cd "$POLY_CI"
+  # 16a. Verify single root polyglot `nixpm install`, `nixpm build`, and `nixpm test` with `[rust].dir` and `[js].dir`!
+  "$NIXPM" install
+  jq -e '.schema == "nixpm.lock/v3" and (.rust | length > 0) and (.js | length > 0)' nixpm.lock >/dev/null
+  test -L "$POLY_CI/web/node_modules"
+  "$NIXPM" build
+  "$POLY_CI/rust/bin/svc" | grep -q "core:polyglot-nix-"
+  "$POLY_CI/rust/bin/svc" | grep -q "diamond=1.0.0/2.0.0"
+  "$NIXPM" test
+
+  cat > "$POLY_CI/flake.nix" <<EOF
+{
+  inputs = {
+    nixpm.url = "git+file://$ROOT";
+    nixpm-registry.url = "path:$ROOT/registry";
+  };
+
+  outputs = { self, nixpm, nixpm-registry }:
+    let
+      system = "$HOST_SYS";
+      pkgs = nixpm-registry.pkgs.\${system};
+
+      rustEnv = nixpm.lib.rust.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        src = ./rust;
+        edition = "2021";
+        workspace = [
+          { name = "core"; path = "crates/core"; }
+          { name = "unused"; path = "crates/unused"; }
+        ];
+      };
+
+      jsEnv = nixpm.lib.js.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        src = ./web;
+        typescript = true;
+        workspace = [
+          { name = "@poly/shared"; path = "packages/shared"; typescript = true; }
+          { name = "@poly/unused"; path = "packages/unused"; typescript = true; }
+        ];
+      };
+    in
+    {
+      packages.\${system} = {
+        rust-svc = (rustEnv.buildApplication {
+          pname = "rust-svc";
+          entry = "apps/svc/src/main.rs";
+          autoScope = true;
+          env = { RUST_CI_ENV = "ok-rust"; };
+          doCheck = true;
+        }).overrideAttrs (old: {
+          env = old.env // { EXTRA_RUST_ENV = "works"; };
+        });
+
+        rust-project-json = rustEnv.mkRustProjectJson {
+          crates = [ { name = "svc"; rootModule = "apps/svc/src/main.rs"; } ];
+        };
+
+        js-cli = (jsEnv.buildApplication {
+          pname = "js-cli";
+          entry = "apps/cli/src/index.ts";
+          autoScope = true;
+          env = { JS_CI_ENV = "ok-js"; };
+          doCheck = true;
+        }).overrideAttrs (old: {
+          env = old.env // { EXTRA_JS_ENV = "works"; };
+        });
+
+        js-cli-bundled = jsEnv.buildApplication {
+          pname = "js-cli-bundled";
+          entry = "apps/cli/src/index.ts";
+          bundle = true;
+          autoScope = true;
+        };
+
+        js-node-modules = jsEnv.nodeModules;
+      };
+
+      checks.\${system} = {
+        rust-test = rustEnv.mkTestCheck {
+          name = "poly-rust-test";
+          entry = "apps/svc/src/main.rs";
+          autoScope = true;
+        };
+        rust-lint = rustEnv.mkLintCheck {
+          name = "poly-rust-lint";
+          entry = "apps/svc/src/main.rs";
+          autoScope = true;
+          checkWarnings = true;
+        };
+        js-test = jsEnv.mkTestCheck {
+          name = "poly-js-test";
+          scopeTargets = [ "apps/cli" ];
+          autoScope = true;
+        };
+        js-lint = jsEnv.mkLintCheck {
+          name = "poly-js-lint";
+          entry = "apps/cli/src/index.ts";
+          autoScope = true;
+          checkTypecheck = true;
+        };
+      };
+
+      meta = {
+        rustLocalDirs = self.packages.\${system}.rust-svc.passthru.localDirs;
+        rustDevShellCount = builtins.length rustEnv.devShellPackages;
+        rustDevShellHook = rustEnv.mkDevShellHook { rustDir = "rust"; };
+        jsLocalDirs = self.packages.\${system}.js-cli.passthru.localDirs;
+        jsDevShellCount = builtins.length jsEnv.devShellPackages;
+        jsDevShellHook = jsEnv.mkDevShellHook { jsDir = "web"; };
+      };
+
+      rustRevMismatch = nixpm.lib.rust.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry // { rev = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; };
+        lockfile = (builtins.fromJSON (builtins.readFile ./nixpm.lock)) // {
+          registry = { url = "github:nixpm/registry"; rev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"; };
+          registries = { default = { url = "github:nixpm/registry"; rev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"; }; };
+        };
+      };
+
+      jsRevMismatch = nixpm.lib.js.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry // { rev = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; };
+        lockfile = (builtins.fromJSON (builtins.readFile ./nixpm.lock)) // {
+          registry = { url = "github:nixpm/registry"; rev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"; };
+          registries = { default = { url = "github:nixpm/registry"; rev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"; }; };
+        };
+      };
+    };
+}
+EOF
+
+  # 16b. Verify rev-mismatch assertions fail fast for BOTH rust and js!
+  if RUST_REV_ERR="$(nix eval --raw "path:$POLY_CI#rustRevMismatch.rustcArgs.outPath" 2>&1)"; then
+    echo "ERROR: nixpm.lib.rust.mkEnv failed to catch registry revision mismatch!" >&2
+    exit 1
+  fi
+  echo "$RUST_REV_ERR" | grep -q "registry revision mismatch"
+
+  if JS_REV_ERR="$(nix eval --raw "path:$POLY_CI#jsRevMismatch.nodeModules.outPath" 2>&1)"; then
+    echo "ERROR: nixpm.lib.js.mkEnv failed to catch registry revision mismatch!" >&2
+    exit 1
+  fi
+  echo "$JS_REV_ERR" | grep -q "registry revision mismatch"
+
+  # 16c. Verify pure-Nix metadata (passthru.localDirs pruning + devShell helpers) with ZERO IFD!
+  META_JSON="$(nix eval --json --option allow-import-from-derivation false "path:$POLY_CI#meta")"
+  echo "$META_JSON" | jq -e '(.rustLocalDirs | index("apps/svc") != null) and (.rustLocalDirs | index("crates/core") != null) and (.rustLocalDirs | index("crates/unused") == null)' >/dev/null
+  echo "$META_JSON" | jq -e '(.jsLocalDirs | index("apps/cli") != null) and (.jsLocalDirs | index("packages/shared") != null) and (.jsLocalDirs | index("packages/unused") == null)' >/dev/null
+  echo "$META_JSON" | jq -e '.rustDevShellCount == 3 and (.rustDevShellHook | contains("NIXPM_RUSTC_ARGS")) and .jsDevShellCount == 4 and (.jsDevShellHook | contains("node_modules"))' >/dev/null
+
+  # Record drvPaths before unrelated workspace edits (zero IFD!)
+  RS_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.rust-svc.drvPath")"
+  JS_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli.drvPath")"
+  JSB_DRV_BEFORE="$(nix eval --raw --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli-bundled.drvPath")"
+
+  # 16d. Build & run Rust app (proc-macro + diamond deps + native C zlib FFI + local crate + doCheck + Shrinkwrap + strip toolchain refs)
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.rust-svc" -o "$POLY_CI/res-rust-svc"
+  "$POLY_CI/res-rust-svc/bin/rust-svc" | grep -q "<<< PURE RUST >>> | Hello from PolyEngine"
+  "$POLY_CI/res-rust-svc/bin/rust-svc" | grep -q "core:polyglot-nix-"
+  "$POLY_CI/res-rust-svc/bin/rust-svc" | grep -q "diamond=1.0.0/2.0.0 | zlib=1.3"
+  if nix path-info -r "$POLY_CI/res-rust-svc" | grep -q -- "-rustc-"; then
+    echo "ERROR: Rust binary retained a reference to rustc!" >&2
+    exit 1
+  fi
+
+  # Build rust-project.json + rust-test + rust-lint
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.rust-project-json" -o "$POLY_CI/res-rust-project.json"
+  jq -e '(.crates | length >= 8) and ([.crates[] | select(.is_proc_macro == true)] | length >= 1)' "$POLY_CI/res-rust-project.json" >/dev/null
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#checks.$HOST_SYS.rust-test" -o "$POLY_CI/res-rust-test"
+  grep -q "passed" "$POLY_CI/res-rust-test"
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#checks.$HOST_SYS.rust-lint" -o "$POLY_CI/res-rust-lint"
+  grep -q "passed" "$POLY_CI/res-rust-lint"
+
+  # 16e. Build & run JS/TS apps (tsc mode + esbuild bundle mode + doCheck + diamond deps + scoped @nixpm/validate + local @poly/shared)
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli" -o "$POLY_CI/res-js-cli"
+  "$POLY_CI/res-js-cli/bin/js-cli" | grep -q "js-ok name=poly-cli tag=shared:pure-js:true diamond=1.2.0/2.0.0"
+
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli-bundled" -o "$POLY_CI/res-js-cli-bundled"
+  "$POLY_CI/res-js-cli-bundled/bin/js-cli-bundled" | grep -q "js-ok name=poly-cli tag=shared:pure-js:true diamond=1.2.0/2.0.0"
+  # Bundled app must NOT need node_modules at runtime!
+  test ! -e "$POLY_CI/res-js-cli-bundled/lib/node_modules"
+
+  # Verify nodeModules (.d.ts merged + .bin/nixpm-banner) + js-test + js-lint
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-node-modules" -o "$POLY_CI/res-js-nm"
+  test -e "$POLY_CI/res-js-nm/@nixpm/validate/index.d.ts"
+  test -x "$POLY_CI/res-js-nm/.bin/nixpm-banner"
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#checks.$HOST_SYS.js-test" -o "$POLY_CI/res-js-test"
+  grep -q "passed" "$POLY_CI/res-js-test"
+  nix build --option allow-import-from-derivation false "path:$POLY_CI#checks.$HOST_SYS.js-lint" -o "$POLY_CI/res-js-lint"
+  grep -q "passed" "$POLY_CI/res-js-lint"
+
+  # 16f. Prove zero-IFD autoScope isolation: editing unrelated Rust & JS workspace packages MUST NOT change drvPaths!
+  echo "// unrelated rust edit" >> "$POLY_CI/rust/crates/unused/src/lib.rs"
+  echo "// unrelated js edit" >> "$POLY_CI/web/packages/unused/src/index.ts"
+  RS_DRV_AFTER="$(nix eval --raw --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.rust-svc.drvPath")"
+  JS_DRV_AFTER="$(nix eval --raw --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli.drvPath")"
+  JSB_DRV_AFTER="$(nix eval --raw --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli-bundled.drvPath")"
+  [ "$RS_DRV_BEFORE" = "$RS_DRV_AFTER" ] || { echo "ERROR: Rust autoScope failed to isolate rust-svc ($RS_DRV_BEFORE != $RS_DRV_AFTER)" >&2; exit 1; }
+  [ "$JS_DRV_BEFORE" = "$JS_DRV_AFTER" ] || { echo "ERROR: JS autoScope failed to isolate js-cli ($JS_DRV_BEFORE != $JS_DRV_AFTER)" >&2; exit 1; }
+  [ "$JSB_DRV_BEFORE" = "$JSB_DRV_AFTER" ] || { echo "ERROR: JS autoScope failed to isolate js-cli-bundled ($JSB_DRV_BEFORE != $JSB_DRV_AFTER)" >&2; exit 1; }
+)
+pass "Pure-Nix Flake CI for Rust & JS/TS suite (polyglot [rust].dir + [js].dir, nixpm.lib.rust & nixpm.lib.js, zero-IFD autoScope, tsc + esbuild bundle, proc-macro + C FFI + diamond deps, mkTestCheck, mkLintCheck, devShellHook) passed"
+
+printf "\n\033[1;32mALL 16 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

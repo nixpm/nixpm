@@ -242,6 +242,14 @@ include_deps = false
 go_mod = "go/go.mod"
 generate_vendor = true
 
+[rust]
+cargo_toml = "rust/Cargo.toml"
+edition = "2021"
+
+[js]
+package_json = "web/package.json"
+typescript = true
+
 [deps.go]
 strutil = "*"
 `
@@ -259,8 +267,20 @@ strutil = "*"
 	if got := m.GoWorkDir("/repo"); got != "/repo/go" {
 		t.Fatalf("GoWorkDir = %q, want /repo/go", got)
 	}
+	if m.Build.Rust.Dir != "rust" || m.Build.Rust.Edition != "2021" {
+		t.Fatalf("expected Rust dir 'rust' + edition '2021', got %+v", m.Build.Rust)
+	}
+	if got := m.RustWorkDir("/repo"); got != "/repo/rust" {
+		t.Fatalf("RustWorkDir = %q, want /repo/rust", got)
+	}
+	if m.Build.JS.Dir != "web" || !m.Build.JS.TypeScript {
+		t.Fatalf("expected JS dir 'web' + typescript=true, got %+v", m.Build.JS)
+	}
+	if got := m.JSWorkDir("/repo"); got != "/repo/web" {
+		t.Fatalf("JSWorkDir = %q, want /repo/web", got)
+	}
 
-	// Verify round-trip Save/Load preserves [lockfile] and [build.go].dir
+	// Verify round-trip Save/Load preserves [lockfile] and [build.{go,rust,js}].dir
 	tmp := t.TempDir()
 	if err := m.Save(tmp); err != nil {
 		t.Fatalf("Save failed: %v", err)
@@ -269,7 +289,11 @@ strutil = "*"
 	if err != nil {
 		t.Fatalf("Load failed: %v", err)
 	}
-	if reloaded.Lockfile.SaveOptions() != opts || reloaded.Build.Go.Dir != "go" {
-		t.Fatalf("round-trip mismatch: lockfile=%+v goDir=%q", reloaded.Lockfile.SaveOptions(), reloaded.Build.Go.Dir)
+	if reloaded.Lockfile.SaveOptions() != opts ||
+		reloaded.Build.Go.Dir != "go" ||
+		reloaded.Build.Rust.Dir != "rust" ||
+		reloaded.Build.JS.Dir != "web" {
+		t.Fatalf("round-trip mismatch: lockfile=%+v goDir=%q rustDir=%q jsDir=%q",
+			reloaded.Lockfile.SaveOptions(), reloaded.Build.Go.Dir, reloaded.Build.Rust.Dir, reloaded.Build.JS.Dir)
 	}
 }

@@ -91,6 +91,7 @@ type OverrideSpec struct {
 }
 
 type JSBuildConfig struct {
+	Dir        string // Optional subdirectory containing the JS/TS project (e.g. "web" in a root polyglot nixpm.toml)
 	Entry      string
 	TypeScript bool
 	OutDir     string
@@ -148,6 +149,7 @@ func (o OCIConfig) IsEmpty() bool {
 }
 
 type RustBuildConfig struct {
+	Dir       string // Optional subdirectory containing the Rust project/workspace (e.g. "crates" in a root polyglot nixpm.toml)
 	Entry     string
 	Edition   string
 	Output    string
@@ -429,6 +431,68 @@ func (m *Manifest) GoWorkDir(projectDir string) string {
 		return filepath.Join(projectDir, filepath.FromSlash(m.Build.Go.Dir))
 	}
 	return projectDir
+}
+
+// RustWorkDir returns the root directory of the Rust crate/workspace (projectDir or projectDir/<dir>).
+func (m *Manifest) RustWorkDir(projectDir string) string {
+	if m != nil && m.Build.Rust.Dir != "" && m.Build.Rust.Dir != "." {
+		return filepath.Join(projectDir, filepath.FromSlash(m.Build.Rust.Dir))
+	}
+	return projectDir
+}
+
+// JSWorkDir returns the root directory of the JS/TS project (projectDir or projectDir/<dir>).
+func (m *Manifest) JSWorkDir(projectDir string) string {
+	if m != nil && m.Build.JS.Dir != "" && m.Build.JS.Dir != "." {
+		return filepath.Join(projectDir, filepath.FromSlash(m.Build.JS.Dir))
+	}
+	return projectDir
+}
+
+func parseJSBuildSection(dst *JSBuildConfig, sec map[string]any) {
+	if d := strings.TrimSpace(asString(sec["dir"])); d != "" {
+		dst.Dir = filepath.ToSlash(filepath.Clean(d))
+	} else if pj := strings.TrimSpace(asString(sec["package_json"])); pj != "" {
+		dir := filepath.ToSlash(filepath.Dir(filepath.Clean(pj)))
+		if dir != "." && dir != "" {
+			dst.Dir = dir
+		}
+	}
+	if entry := asString(sec["entry"]); entry != "" {
+		dst.Entry = entry
+	}
+	if _, ok := sec["typescript"]; ok {
+		dst.TypeScript = asBool(sec["typescript"])
+	}
+	if outDir := asString(sec["out_dir"]); outDir != "" {
+		dst.OutDir = outDir
+	}
+}
+
+func parseRustBuildSection(dst *RustBuildConfig, sec map[string]any) {
+	if d := strings.TrimSpace(asString(sec["dir"])); d != "" {
+		dst.Dir = filepath.ToSlash(filepath.Clean(d))
+	} else if ct := strings.TrimSpace(asString(sec["cargo_toml"])); ct != "" {
+		dir := filepath.ToSlash(filepath.Dir(filepath.Clean(ct)))
+		if dir != "." && dir != "" {
+			dst.Dir = dir
+		}
+	}
+	if entry := asString(sec["entry"]); entry != "" {
+		dst.Entry = entry
+	}
+	if ed := asString(sec["edition"]); ed != "" {
+		dst.Edition = ed
+	}
+	if out := asString(sec["output"]); out != "" {
+		dst.Output = out
+	}
+	if cn := asString(sec["crate_name"]); cn != "" {
+		dst.CrateName = cn
+	}
+	if opt := asString(sec["opt_level"]); opt != "" {
+		dst.OptLevel = opt
+	}
 }
 
 func parseGoBuildSection(dst *GoBuildConfig, sec map[string]any, sectionLabel string) error {
@@ -763,10 +827,11 @@ func ParseManifest(content string) (*Manifest, error) {
 		}
 	}
 
+	if jsSec, ok := doc.Sections["js"]; ok {
+		parseJSBuildSection(&m.Build.JS, jsSec)
+	}
 	if bjs, ok := doc.Sections["build.js"]; ok {
-		m.Build.JS.Entry = asString(bjs["entry"])
-		m.Build.JS.TypeScript = asBool(bjs["typescript"])
-		m.Build.JS.OutDir = asString(bjs["out_dir"])
+		parseJSBuildSection(&m.Build.JS, bjs)
 	}
 	if goSec, ok := doc.Sections["go"]; ok {
 		if err := parseGoBuildSection(&m.Build.Go, goSec, "[go]"); err != nil {
@@ -778,12 +843,11 @@ func ParseManifest(content string) (*Manifest, error) {
 			return nil, err
 		}
 	}
+	if rustSec, ok := doc.Sections["rust"]; ok {
+		parseRustBuildSection(&m.Build.Rust, rustSec)
+	}
 	if brs, ok := doc.Sections["build.rust"]; ok {
-		m.Build.Rust.Entry = asString(brs["entry"])
-		m.Build.Rust.Edition = asString(brs["edition"])
-		m.Build.Rust.Output = asString(brs["output"])
-		m.Build.Rust.CrateName = asString(brs["crate_name"])
-		m.Build.Rust.OptLevel = asString(brs["opt_level"])
+		parseRustBuildSection(&m.Build.Rust, brs)
 	}
 	if err := parseOCISections(doc, "oci", &m.OCI); err != nil {
 		return nil, err
@@ -2045,8 +2109,11 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
-	if m.Build.JS.Entry != "" || m.Build.JS.TypeScript || m.Build.JS.OutDir != "" {
+	if m.Build.JS.Dir != "" || m.Build.JS.Entry != "" || m.Build.JS.TypeScript || m.Build.JS.OutDir != "" {
 		b.WriteString("\n[build.js]\n")
+		if m.Build.JS.Dir != "" {
+			fmt.Fprintf(&b, "dir = %s\n", formatValue(m.Build.JS.Dir))
+		}
 		if m.Build.JS.Entry != "" {
 			fmt.Fprintf(&b, "entry = %s\n", formatValue(m.Build.JS.Entry))
 		}
@@ -2091,8 +2158,11 @@ func (m *Manifest) Serialize() string {
 		writeOCISection(&b, "oci", m.OCI)
 	}
 
-	if m.Build.Rust.Entry != "" || m.Build.Rust.Output != "" || m.Build.Rust.Edition != "" {
+	if m.Build.Rust.Dir != "" || m.Build.Rust.Entry != "" || m.Build.Rust.Output != "" || m.Build.Rust.Edition != "" || m.Build.Rust.CrateName != "" || m.Build.Rust.OptLevel != "" {
 		b.WriteString("\n[build.rust]\n")
+		if m.Build.Rust.Dir != "" {
+			fmt.Fprintf(&b, "dir = %s\n", formatValue(m.Build.Rust.Dir))
+		}
 		if m.Build.Rust.Entry != "" {
 			fmt.Fprintf(&b, "entry = %s\n", formatValue(m.Build.Rust.Entry))
 		}
