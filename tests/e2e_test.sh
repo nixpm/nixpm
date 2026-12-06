@@ -1191,6 +1191,9 @@ exposed_ports = ["8080/tcp"]
 env = ["APP_MODE=prod"]
 extra_packages = ["ca-certificates", "tzdata"]
 
+[oci.env]
+PORT = "8080"
+
 [oci.labels]
 "org.opencontainers.image.title" = "goprod"
 
@@ -1413,6 +1416,7 @@ EOF
   jq -e '.["image-config"].ExposedPorts["8080/tcp"] != null' "$GO_PROD/oci-spec.json" >/dev/null
   jq -e '.["image-config"].Labels["org.opencontainers.image.title"] == "goprod"' "$GO_PROD/oci-spec.json" >/dev/null
   jq -e '.["image-config"].Env | index("APP_MODE=prod") != null' "$GO_PROD/oci-spec.json" >/dev/null
+  jq -e '.["image-config"].Env | index("PORT=8080") != null' "$GO_PROD/oci-spec.json" >/dev/null
   jq -e '.["image-config"].Env | index("SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt") != null' "$GO_PROD/oci-spec.json" >/dev/null
   jq -e '.["image-config"].Env | index("TZDIR=/share/zoneinfo") != null' "$GO_PROD/oci-spec.json" >/dev/null
 )

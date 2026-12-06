@@ -45,7 +45,8 @@ func computeWorkspaceFingerprint(srcDir string, extraInputs ...string) (string, 
 	var relFiles []string
 	err := filepath.Walk(srcDir, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
-			return err
+			// Skip dangling symlinks or unreadable build artifacts rather than aborting fingerprinting
+			return nil
 		}
 		rel, err := filepath.Rel(srcDir, path)
 		if err != nil {
@@ -57,7 +58,7 @@ func computeWorkspaceFingerprint(srcDir string, extraInputs ...string) (string, 
 		base := filepath.Base(path)
 		if info.IsDir() {
 			switch base {
-			case ".git", "node_modules", ".nixpm", "dist", "bin", "target":
+			case ".git", "node_modules", ".nixpm", "vendor", "dist", "bin", "target":
 				return filepath.SkipDir
 			}
 			return nil

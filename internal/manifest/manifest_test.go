@@ -805,3 +805,82 @@ ldflags = 42
 		t.Fatalf("expected parse error for integer [build.go].ldflags, got nil")
 	}
 }
+
+func TestOCIEnvTableAndStrictTyping(t *testing.T) {
+	// 1. [oci.env] subtable syntax (and [apps.<name>.oci.env])
+	tableManifest := `
+[project]
+name = "ocitable"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[oci]
+exposed_ports = ["8080/tcp"]
+
+[oci.env]
+PORT = "8080"
+APP_MODE = "prod"
+`
+	m, err := ParseManifest(tableManifest)
+	if err != nil {
+		t.Fatalf("ParseManifest [oci.env] failed: %v", err)
+	}
+	want := "APP_MODE=prod,PORT=8080"
+	if got := strings.Join(m.OCI.Env, ","); got != want {
+		t.Fatalf("expected OCI.Env=%q, got %q", want, got)
+	}
+
+	// 2. Inline table `env = { ... }` under [oci]
+	inlineManifest := `
+[project]
+name = "ociinline"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[oci]
+env = { Z_VAR = "last", A_VAR = "first" }
+`
+	m2, err := ParseManifest(inlineManifest)
+	if err != nil {
+		t.Fatalf("ParseManifest inline [oci].env table failed: %v", err)
+	}
+	if got := strings.Join(m2.OCI.Env, ","); got != "A_VAR=first,Z_VAR=last" {
+		t.Fatalf("expected inline OCI.Env sorted, got %q", got)
+	}
+
+	// 3. Invalid TOML type under [oci.env] (integer value) must return an error
+	badTable := `
+[project]
+name = "ocibad"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[oci.env]
+PORT = 8080
+`
+	if _, err := ParseManifest(badTable); err == nil {
+		t.Fatalf("expected parse error for non-string [oci.env].PORT = 8080, got nil")
+	}
+
+	// 4. Invalid TOML type for [oci].env (bare string instead of array/table) must return an error
+	badScalar := `
+[project]
+name = "ocibad2"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[oci]
+env = "PORT=8080"
+`
+	if _, err := ParseManifest(badScalar); err == nil {
+		t.Fatalf("expected parse error for scalar [oci].env string, got nil")
+	}
+}

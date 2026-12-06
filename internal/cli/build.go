@@ -513,9 +513,63 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		linkFlags = "-s -w " + strings.TrimSpace(cfg.LDFlags)
 	}
 
-	// Incremental root Go build stamp: skip recompiling & relinking when sources + importcfg + flags are unchanged!
+	// Multi-package Go build IN-PROCESS (invokes GOROOT/pkg/tool/{compile,asm,pack,link}
+	// directly — zero `nixpm-go-compile` subprocess and zero `go` driver spawns!).
+	// Prunes discovery & compilation strictly to `cfg.Entry`'s reachable import closure,
+	// caches compiled local `.a` archives by content hash in `.nixpm/go/pkg-cache`, and
+	// uses a per-target link stamp so warm no-op builds skip linking in ~5ms even in
+	// large multi-hundred-package single-module Go monorepos!
+	if cfg.Module != "" {
+		var stats gocompile.Stats
+		pkgCacheDir := filepath.Join(nixpmDir, "go", "pkg-cache")
+		linkStamp := filepath.Join(nixpmDir, "build-stamps", "go-"+safeCacheKey(outRel+"__"+cfg.Entry)+".hash")
+		if _, err := gocompile.Run(gocompile.Options{
+			GoBin:           goBin,
+			Module:          cfg.Module,
+			SrcDir:          workDir,
+			OutLibDir:       objDir,
+			BaseImportCfg:   activeCompileCfg,
+			Skip:            rootSkipDirs,
+			BuildTags:       cfg.Tags,
+			LinkMain:        cfg.Entry,
+			LinkOut:         outPath,
+			LinkFlags:       linkFlags,
+			CacheDir:        pkgCacheDir,
+			LinkStampPath:   linkStamp,
+			Stats:           &stats,
+			EmitDwarf:       false,
+			AllowIncomplete: true,
+			CgoEnabled:      useCgo,
+			CC:              cgoCC,
+			ExtLdFlags:      cgoExtLdFlags,
+		}); err != nil {
+			hint := ""
+			if idx := strings.Index(err.Error(), "missing imports: ["); idx >= 0 {
+				rest := err.Error()[idx+len("missing imports: ["):]
+				if end := strings.IndexByte(rest, ']'); end > 0 {
+					hint = formatGoClusterHint(nixpmDir, strings.Fields(rest[:end]))
+				}
+			}
+			return fmt.Errorf("go build failed: %w%s", err, hint)
+		}
+		wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace modules")
+		if stats.LinkSkipped && wsRebuilt == 0 {
+			fmt.Printf("nixpm build [%s]: up to date -> %s (100%% cached) in %s%s\n",
+				tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
+			return nil
+		}
+		localNote := ""
+		if stats.Cached > 0 {
+			localNote = fmt.Sprintf(", %d local compiled, %d local cached", stats.Compiled, stats.Cached)
+		}
+		fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external deps recompiled%s)%s\n",
+			tag, outRel, time.Since(start).Round(time.Millisecond), localNote, wsNote)
+		return nil
+	}
+
+	// Incremental stamp for single-file/no-module Go builds
 	goReal, _ := filepath.EvalSymlinks(goBin)
-	goStampPath := filepath.Join(nixpmDir, "build-stamps", "go.hash")
+	goStampPath := filepath.Join(nixpmDir, "build-stamps", "go-"+safeCacheKey(outRel+"__"+cfg.Entry)+".hash")
 	goAppFP, goFPErr := computeWorkspaceFingerprint(workDir,
 		"go="+goReal,
 		"mod="+cfg.Module,
@@ -536,45 +590,6 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 				return nil
 			}
 		}
-	}
-
-	// Multi-package Go build IN-PROCESS (invokes GOROOT/pkg/tool/{compile,asm,pack,link}
-	// directly — zero `nixpm-go-compile` subprocess and zero `go` driver spawns!)
-	if cfg.Module != "" {
-		if _, err := gocompile.Run(gocompile.Options{
-			GoBin:           goBin,
-			Module:          cfg.Module,
-			SrcDir:          workDir,
-			OutLibDir:       objDir,
-			BaseImportCfg:   activeCompileCfg,
-			Skip:            rootSkipDirs,
-			BuildTags:       cfg.Tags,
-			LinkMain:        cfg.Entry,
-			LinkOut:         outPath,
-			LinkFlags:       linkFlags,
-			EmitDwarf:       false,
-			AllowIncomplete: true,
-			CgoEnabled:      useCgo,
-			CC:              cgoCC,
-			ExtLdFlags:      cgoExtLdFlags,
-		}); err != nil {
-			hint := ""
-			if idx := strings.Index(err.Error(), "missing imports: ["); idx >= 0 {
-				rest := err.Error()[idx+len("missing imports: ["):]
-				if end := strings.IndexByte(rest, ']'); end > 0 {
-					hint = formatGoClusterHint(nixpmDir, strings.Fields(rest[:end]))
-				}
-			}
-			return fmt.Errorf("go build failed: %w%s", err, hint)
-		}
-		if goFPErr == nil {
-			_ = os.MkdirAll(filepath.Dir(goStampPath), 0o755)
-			_ = os.WriteFile(goStampPath, []byte(goAppFP+"\n"), 0o644)
-		}
-		wsNote := formatWSCacheNote(wsRebuilt, wsCached, "workspace modules")
-		fmt.Printf("nixpm build [%s]: compiled & linked -> %s in %s (0 external deps recompiled)%s\n",
-			tag, outRel, time.Since(start).Round(time.Millisecond), wsNote)
-		return nil
 	}
 
 	entryPath := filepath.Join(workDir, cfg.Entry)

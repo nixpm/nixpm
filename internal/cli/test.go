@@ -335,35 +335,6 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 		modPath = readModulePathFromGoMod(workDir)
 	}
 
-	// Pre-compile all intra-module sibling library packages in topological order so any
-	// package test or external `_test` package can import sibling packages seamlessly!
-	if modPath != "" {
-		modLibDir := filepath.Join(tmpDir, "mod-lib")
-		if _, err := gocompile.Run(gocompile.Options{
-			GoBin:           goBin,
-			Module:          modPath,
-			SrcDir:          workDir,
-			OutLibDir:       modLibDir,
-			BaseImportCfg:   activeCfg,
-			Skip:            rootSkipDirs,
-			BuildTags:       allTags,
-			EmitDwarf:       false,
-			AllowIncomplete: true,
-			AllowZero:       true,
-			CgoEnabled:      useCgo,
-		}); err != nil {
-			return fmt.Errorf("pre-compiling intra-module Go packages for tests: %w", err)
-		}
-		modCfgPath := filepath.Join(modLibDir, "importcfg")
-		if modCfgBytes, err := os.ReadFile(modCfgPath); err == nil && len(strings.TrimSpace(string(modCfgBytes))) > 0 {
-			mergedCfg := filepath.Join(tmpDir, "merged.importcfg")
-			if err := mergeImportCfgs(activeCfg, string(modCfgBytes), mergedCfg); err != nil {
-				return err
-			}
-			activeCfg = mergedCfg
-		}
-	}
-
 	// Collect directories containing *_test.go across workspace members & workDir
 	type goTestDir struct {
 		dir        string
@@ -467,6 +438,70 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	ctx.GOPATH = ""
 	ctx.UseAllFiles = false
 	ctx.BuildTags = allTags
+
+	// Pre-compile ONLY the intra-module sibling library packages reachable by the matched
+	// test directories, reusing the shared content-addressed `.a` cache in `.nixpm/go/pkg-cache`!
+	if modPath != "" {
+		rootSet := make(map[string]bool)
+		addLocalImp := func(imp string) {
+			if imp == modPath {
+				rootSet["."] = true
+			} else if strings.HasPrefix(imp, modPath+"/") {
+				rootSet[strings.TrimPrefix(imp, modPath+"/")] = true
+			}
+		}
+		for _, td := range testDirs {
+			bpkg, err := ctx.ImportDir(td.dir, 0)
+			if err != nil {
+				continue
+			}
+			for _, imp := range bpkg.Imports {
+				addLocalImp(imp)
+			}
+			for _, imp := range bpkg.TestImports {
+				addLocalImp(imp)
+			}
+			for _, imp := range bpkg.XTestImports {
+				addLocalImp(imp)
+			}
+			if len(bpkg.XTestGoFiles) > 0 && bpkg.Name != "main" {
+				addLocalImp(td.importPath)
+			}
+		}
+		if len(rootSet) > 0 {
+			localRoots := make([]string, 0, len(rootSet))
+			for r := range rootSet {
+				localRoots = append(localRoots, r)
+			}
+			sort.Strings(localRoots)
+			modLibDir := filepath.Join(tmpDir, "mod-lib")
+			if _, err := gocompile.Run(gocompile.Options{
+				GoBin:           goBin,
+				Module:          modPath,
+				SrcDir:          workDir,
+				OutLibDir:       modLibDir,
+				BaseImportCfg:   activeCfg,
+				Roots:           localRoots,
+				Skip:            rootSkipDirs,
+				BuildTags:       allTags,
+				CacheDir:        filepath.Join(nixpmDir, "go", "pkg-cache"),
+				EmitDwarf:       false,
+				AllowIncomplete: true,
+				AllowZero:       true,
+				CgoEnabled:      useCgo,
+			}); err != nil {
+				return fmt.Errorf("pre-compiling intra-module Go packages for tests: %w", err)
+			}
+			modCfgPath := filepath.Join(modLibDir, "importcfg")
+			if modCfgBytes, err := os.ReadFile(modCfgPath); err == nil && len(strings.TrimSpace(string(modCfgBytes))) > 0 {
+				mergedCfg := filepath.Join(tmpDir, "merged.importcfg")
+				if err := mergeImportCfgs(activeCfg, string(modCfgBytes), mergedCfg); err != nil {
+					return err
+				}
+				activeCfg = mergedCfg
+			}
+		}
+	}
 
 	totalFuncs := 0
 	ranPkgs := 0

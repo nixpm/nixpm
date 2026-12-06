@@ -4,9 +4,12 @@
 package gocompile
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"go/build"
+	"io"
 	"io/fs"
 	"os"
 	"os/exec"
@@ -18,6 +21,13 @@ import (
 	"sync"
 )
 
+type Stats struct {
+	Discovered  int
+	Compiled    int
+	Cached      int
+	LinkSkipped bool
+}
+
 type Options struct {
 	GoBin           string
 	Module          string
@@ -25,11 +35,15 @@ type Options struct {
 	OutLibDir       string
 	BaseImportCfg   string
 	Pkgs            []string
+	Roots           []string // optional relative package dirs to prune discovery to their reachable local import closure
 	Skip            []string
 	BuildTags       []string
 	LinkMain        string
 	LinkOut         string
 	LinkFlags       string // defaults to "-s -w"
+	CacheDir        string // optional content-addressed local .a cache dir (reuses unchanged local packages across builds)
+	LinkStampPath   string // optional per-target link stamp file to skip relinking on warm no-op builds
+	Stats           *Stats // optional output stats (discovered, compiled, cached, linkSkipped)
 	EmitDwarf       bool
 	AllowIncomplete bool
 	AllowZero       bool   // allow 0 library packages (e.g. pre-compiling intra-module libs before testing a main-only module)
@@ -120,9 +134,47 @@ func Run(opts Options) (int, error) {
 	onlyPkgs := toSet(opts.Pkgs)
 	skipPkgs := toSet(opts.Skip)
 
-	discovered, err := discoverPackages(&ctx, absSrc, opts.Module, opts.LinkMain != "", onlyPkgs, skipPkgs)
+	var discovered []*pkgTask
+	var bfsRoots []string
+	if len(onlyPkgs) == 0 {
+		if opts.LinkMain != "" {
+			bfsRoots = append(bfsRoots, cleanRel(opts.LinkMain))
+		}
+		for _, r := range opts.Roots {
+			cr := cleanRel(r)
+			if cr != "" {
+				bfsRoots = append(bfsRoots, cr)
+			}
+		}
+	}
+	if len(bfsRoots) > 0 {
+		discovered, err = discoverReachablePackages(&ctx, absSrc, opts.Module, opts.LinkMain, bfsRoots, skipPkgs, available)
+	} else {
+		discovered, err = discoverPackages(&ctx, absSrc, opts.Module, opts.LinkMain != "", onlyPkgs, skipPkgs)
+	}
 	if err != nil {
 		return 0, fmt.Errorf("discover packages: %w", err)
+	}
+
+	var stats Stats
+	stats.Discovered = len(discovered)
+
+	goBinReal, _ := filepath.EvalSymlinks(goBinPath)
+	if goBinReal == "" {
+		goBinReal = goBinPath
+	}
+	baseCfgSum := sha256.Sum256(baseBytes)
+	baseCfgHash := hex.EncodeToString(baseCfgSum[:])
+
+	var absCacheDir string
+	if opts.CacheDir != "" {
+		absCacheDir, err = filepath.Abs(opts.CacheDir)
+		if err != nil {
+			return 0, fmt.Errorf("abs cache-dir: %w", err)
+		}
+		if err := os.MkdirAll(absCacheDir, 0o755); err != nil {
+			return 0, fmt.Errorf("mkdir cache-dir: %w", err)
+		}
 	}
 
 	tmpDir, err := os.MkdirTemp("", "nixpm-go-compile-*")
@@ -142,6 +194,35 @@ func Run(opts Options) (int, error) {
 	}
 
 	compiled := make(map[string]string)
+	pkgActionKeys := make(map[string]string, len(discovered))
+	var depHashMu sync.Mutex
+	depFileHashes := make(map[string]string)
+	depKeyFor := func(imp string) string {
+		if k, ok := pkgActionKeys[imp]; ok {
+			return "local:" + k
+		}
+		p := available[imp]
+		if p == "" || p == "<builtin>" || strings.HasPrefix(p, "/nix/store/") {
+			return "store:" + p
+		}
+		depHashMu.Lock()
+		if cached, ok := depFileHashes[p]; ok {
+			depHashMu.Unlock()
+			return cached
+		}
+		depHashMu.Unlock()
+		h := sha256.New()
+		if f, err := os.Open(p); err == nil {
+			_, _ = io.Copy(h, f)
+			_ = f.Close()
+		}
+		val := "file:" + hex.EncodeToString(h.Sum(nil))
+		depHashMu.Lock()
+		depFileHashes[p] = val
+		depHashMu.Unlock()
+		return val
+	}
+
 	var exportedLines []string
 
 	maxWorkers := runtime.GOMAXPROCS(0)
@@ -153,7 +234,66 @@ func Run(opts Options) (int, error) {
 		task         *pkgTask
 		isMainTarget bool
 		archivePath  string
+		actionKey    string
+		cacheHit     bool
 		err          error
+	}
+
+	runTask := func(task *pkgTask) waveResult {
+		isMainTarget := opts.LinkMain != "" && cleanRel(task.relDir) == cleanRel(opts.LinkMain)
+		compilePkgPath := task.importPath
+		if isMainTarget {
+			compilePkgPath = "main"
+		}
+		actionKey, keyErr := computePkgActionKey(
+			goBinReal, goLang, goos, goarch, cgoVal, opts.EmitDwarf,
+			ctx.BuildTags, opts.CC, opts.ExtLdFlags, compilePkgPath, task, depKeyFor,
+		)
+		if keyErr == nil && absCacheDir != "" {
+			cachePath := filepath.Join(absCacheDir, actionKey[:2], actionKey+".a")
+			if fi, statErr := os.Stat(cachePath); statErr == nil && fi.Mode().IsRegular() && fi.Size() > 0 {
+				return waveResult{
+					task:         task,
+					isMainTarget: isMainTarget,
+					archivePath:  cachePath,
+					actionKey:    actionKey,
+					cacheHit:     true,
+				}
+			}
+			// Cache miss: compile into temp file in same cache bucket dir and atomically rename!
+			bucketDir := filepath.Dir(cachePath)
+			if err := os.MkdirAll(bucketDir, 0o755); err == nil {
+				tf, tfErr := os.CreateTemp(bucketDir, actionKey+".*.tmp")
+				if tfErr == nil {
+					tmpArchive := tf.Name()
+					_ = tf.Close()
+					if err := compileOne(goBinPath, goroot, goLang, goos, goarch, cgoVal, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, task, tmpArchive); err != nil {
+						_ = os.Remove(tmpArchive)
+						return waveResult{task: task, isMainTarget: isMainTarget, actionKey: actionKey, err: err}
+					}
+					if err := os.Rename(tmpArchive, cachePath); err != nil {
+						_ = os.Remove(tmpArchive)
+						// Another concurrent build may have won the race
+						if fi, statErr := os.Stat(cachePath); statErr == nil && fi.Size() > 0 {
+							return waveResult{task: task, isMainTarget: isMainTarget, archivePath: cachePath, actionKey: actionKey}
+						}
+						return waveResult{task: task, isMainTarget: isMainTarget, actionKey: actionKey, err: err}
+					}
+					return waveResult{
+						task:         task,
+						isMainTarget: isMainTarget,
+						archivePath:  cachePath,
+						actionKey:    actionKey,
+					}
+				}
+			}
+		}
+		archivePath := filepath.Join(absOutLib, encodeArchiveName(task.importPath)+".a")
+		if isMainTarget {
+			archivePath = filepath.Join(tmpDir, "main.a")
+		}
+		err := compileOne(goBinPath, goroot, goLang, goos, goarch, cgoVal, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
+		return waveResult{task: task, isMainTarget: isMainTarget, archivePath: archivePath, actionKey: actionKey, err: err}
 	}
 
 	for {
@@ -177,15 +317,7 @@ func Run(opts Options) (int, error) {
 		results := make([]waveResult, len(ready))
 		if len(ready) == 1 || maxWorkers == 1 {
 			for i, t := range ready {
-				isMainTarget := opts.LinkMain != "" && cleanRel(t.relDir) == cleanRel(opts.LinkMain)
-				compilePkgPath := t.importPath
-				archivePath := filepath.Join(absOutLib, encodeArchiveName(t.importPath)+".a")
-				if isMainTarget {
-					compilePkgPath = "main"
-					archivePath = filepath.Join(tmpDir, "main.a")
-				}
-				err := compileOne(goBinPath, goroot, goLang, goos, goarch, cgoVal, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, t, archivePath)
-				results[i] = waveResult{task: t, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
+				results[i] = runTask(t)
 			}
 		} else {
 			sem := make(chan struct{}, maxWorkers)
@@ -196,15 +328,7 @@ func Run(opts Options) (int, error) {
 					defer wg.Done()
 					sem <- struct{}{}
 					defer func() { <-sem }()
-					isMainTarget := opts.LinkMain != "" && cleanRel(task.relDir) == cleanRel(opts.LinkMain)
-					compilePkgPath := task.importPath
-					archivePath := filepath.Join(absOutLib, encodeArchiveName(task.importPath)+".a")
-					if isMainTarget {
-						compilePkgPath = "main"
-						archivePath = filepath.Join(tmpDir, "main.a")
-					}
-					err := compileOne(goBinPath, goroot, goLang, goos, goarch, cgoVal, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
-					results[idx] = waveResult{task: task, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
+					results[idx] = runTask(task)
 				}(i, t)
 			}
 			wg.Wait()
@@ -213,9 +337,20 @@ func Run(opts Options) (int, error) {
 		var waveCfgLines strings.Builder
 		for _, r := range results {
 			if r.err != nil {
+				if opts.Stats != nil {
+					*opts.Stats = stats
+				}
 				return len(compiled), fmt.Errorf("compiling %s: %w", r.task.importPath, r.err)
 			}
+			if r.cacheHit {
+				stats.Cached++
+			} else {
+				stats.Compiled++
+			}
 			compiled[r.task.importPath] = r.archivePath
+			if r.actionKey != "" {
+				pkgActionKeys[r.task.importPath] = r.actionKey
+			}
 			if !r.isMainTarget {
 				available[r.task.importPath] = r.archivePath
 				line := fmt.Sprintf("packagefile %s=%s\n", r.task.importPath, r.archivePath)
@@ -241,11 +376,43 @@ func Run(opts Options) (int, error) {
 			if t, exists := byImport[mainImp]; exists {
 				missing = findMissingDeps(t, byImport, available, map[string]bool{})
 			}
+			if opts.Stats != nil {
+				*opts.Stats = stats
+			}
 			return len(compiled), fmt.Errorf("main target %s (%s) could not be compiled; missing imports: %v", opts.LinkMain, mainImp, missing)
 		}
 		if opts.LinkOut == "" {
 			return len(compiled), fmt.Errorf("LinkOut is required with LinkMain")
 		}
+
+		// Compute per-target link stamp over main's transitive action key + base importcfg + linker flags!
+		linkKey := ""
+		if opts.LinkStampPath != "" && pkgActionKeys[mainImp] != "" {
+			lh := sha256.New()
+			_, _ = io.WriteString(lh, "go="+goBinReal+"\n")
+			_, _ = io.WriteString(lh, "goos="+goos+"\n")
+			_, _ = io.WriteString(lh, "goarch="+goarch+"\n")
+			_, _ = io.WriteString(lh, "cgo="+cgoVal+"\n")
+			_, _ = io.WriteString(lh, "cc="+opts.CC+"\n")
+			_, _ = io.WriteString(lh, "extldflags="+opts.ExtLdFlags+"\n")
+			_, _ = io.WriteString(lh, "ldflags="+opts.LinkFlags+"\n")
+			_, _ = io.WriteString(lh, "out="+opts.LinkOut+"\n")
+			_, _ = io.WriteString(lh, "basecfg="+baseCfgHash+"\n")
+			_, _ = io.WriteString(lh, "main="+pkgActionKeys[mainImp]+"\n")
+			linkKey = hex.EncodeToString(lh.Sum(nil))
+			if stats.Compiled == 0 {
+				if fi, statErr := os.Stat(opts.LinkOut); statErr == nil && fi.Mode().IsRegular() && fi.Size() > 0 {
+					if prev, err := os.ReadFile(opts.LinkStampPath); err == nil && strings.TrimSpace(string(prev)) == linkKey {
+						stats.LinkSkipped = true
+						if opts.Stats != nil {
+							*opts.Stats = stats
+						}
+						return len(compiled), nil
+					}
+				}
+			}
+		}
+
 		if err := os.MkdirAll(filepath.Dir(opts.LinkOut), 0o755); err != nil {
 			return len(compiled), fmt.Errorf("mkdir link-out parent: %w", err)
 		}
@@ -274,9 +441,23 @@ func Run(opts Options) (int, error) {
 			cmd.Env = append(cmd.Env, "CC="+opts.CC)
 		}
 		if out, err := cmd.CombinedOutput(); err != nil {
+			if opts.Stats != nil {
+				*opts.Stats = stats
+			}
 			return len(compiled), fmt.Errorf("go tool link %s failed: %w\n%s", opts.LinkOut, err, string(out))
 		}
+		if linkKey != "" && opts.LinkStampPath != "" {
+			_ = os.MkdirAll(filepath.Dir(opts.LinkStampPath), 0o755)
+			_ = os.WriteFile(opts.LinkStampPath, []byte(linkKey+"\n"), 0o644)
+		}
+		if opts.Stats != nil {
+			*opts.Stats = stats
+		}
 		return len(compiled), nil
+	}
+
+	if opts.Stats != nil {
+		*opts.Stats = stats
 	}
 
 	if !opts.AllowIncomplete || len(onlyPkgs) > 0 {
@@ -356,6 +537,229 @@ func discoverPackages(ctx *build.Context, absSrc, modPath string, includeMain bo
 		return nil
 	})
 	return tasks, err
+}
+
+// discoverReachablePackages performs a fast BFS starting from `roots` and inspects ONLY
+// local packages transitively imported within `modPath` — avoiding walking/compiling hundreds
+// of unrelated packages in large single-module Go monorepos!
+func discoverReachablePackages(
+	ctx *build.Context,
+	absSrc, modPath, linkMain string,
+	roots []string,
+	skipPkgs map[string]bool,
+	available map[string]string,
+) ([]*pkgTask, error) {
+	isSkipped := func(rel string) bool {
+		if len(skipPkgs) == 0 {
+			return false
+		}
+		if skipPkgs[rel] {
+			return true
+		}
+		cur := rel
+		for cur != "." && cur != "" {
+			if skipPkgs[cur] {
+				return true
+			}
+			next := path.Dir(cur)
+			if next == cur {
+				break
+			}
+			cur = next
+		}
+		return false
+	}
+
+	hasNestedGoMod := func(rel string) bool {
+		if rel == "." || rel == "" {
+			return false
+		}
+		cur := rel
+		for cur != "." && cur != "" {
+			if _, err := os.Stat(filepath.Join(absSrc, filepath.FromSlash(cur), "go.mod")); err == nil {
+				return true
+			}
+			next := path.Dir(cur)
+			if next == cur {
+				break
+			}
+			cur = next
+		}
+		return false
+	}
+
+	linkMainRel := ""
+	if linkMain != "" {
+		linkMainRel = cleanRel(linkMain)
+	}
+
+	visited := make(map[string]bool, len(roots)*4)
+	queue := make([]string, 0, len(roots)*4)
+	for _, r := range roots {
+		cr := cleanRel(r)
+		if !visited[cr] {
+			visited[cr] = true
+			queue = append(queue, cr)
+		}
+	}
+
+	var tasks []*pkgTask
+	for len(queue) > 0 {
+		rel := queue[0]
+		queue = queue[1:]
+
+		if isSkipped(rel) || hasNestedGoMod(rel) {
+			continue
+		}
+		absDir := absSrc
+		if rel != "." {
+			absDir = filepath.Join(absSrc, filepath.FromSlash(rel))
+		}
+		fi, err := os.Stat(absDir)
+		if err != nil || !fi.IsDir() {
+			continue
+		}
+		bpkg, err := ctx.ImportDir(absDir, 0)
+		if err != nil || len(bpkg.GoFiles) == 0 {
+			continue
+		}
+		if bpkg.Name == "main" && (linkMainRel == "" || rel != linkMainRel) {
+			continue
+		}
+		impPath := joinImport(modPath, rel)
+		tasks = append(tasks, &pkgTask{
+			importPath: impPath,
+			relDir:     rel,
+			absDir:     absDir,
+			bpkg:       bpkg,
+		})
+
+		for _, imp := range bpkg.Imports {
+			if _, ok := available[imp]; ok {
+				continue
+			}
+			var childRel string
+			if imp == modPath {
+				childRel = "."
+			} else if strings.HasPrefix(imp, modPath+"/") {
+				childRel = cleanRel(strings.TrimPrefix(imp, modPath+"/"))
+			} else {
+				continue
+			}
+			if !visited[childRel] {
+				visited[childRel] = true
+				queue = append(queue, childRel)
+			}
+		}
+	}
+	return tasks, nil
+}
+
+// computePkgActionKey computes a deterministic SHA-256 cache key for a single local Go package
+// from toolchain/build flags, all source/asm/header/embed file contents, and direct dependency keys.
+func computePkgActionKey(
+	goBinReal, goLang, goos, goarch, cgoVal string,
+	emitDwarf bool,
+	buildTags []string,
+	cc, extLdFlags, compilePkgPath string,
+	t *pkgTask,
+	depKeyFor func(imp string) string,
+) (string, error) {
+	h := sha256.New()
+	writeKV := func(k, v string) {
+		_, _ = io.WriteString(h, k)
+		_, _ = io.WriteString(h, "=")
+		_, _ = io.WriteString(h, v)
+		_, _ = io.WriteString(h, "\n")
+	}
+	writeKV("v", "gocompile-cache-v1")
+	writeKV("go", goBinReal)
+	writeKV("lang", goLang)
+	writeKV("goos", goos)
+	writeKV("goarch", goarch)
+	writeKV("cgo", cgoVal)
+	writeKV("dwarf", fmt.Sprintf("%v", emitDwarf))
+	writeKV("tags", strings.Join(buildTags, ","))
+	writeKV("pkgpath", compilePkgPath)
+	writeKV("imp", t.importPath)
+
+	// Collect all input files of this package (Go, asm, headers, C/C++, syso, embeds)
+	fileSet := make(map[string]bool)
+	addFiles := func(list []string) {
+		for _, f := range list {
+			if f != "" {
+				fileSet[f] = true
+			}
+		}
+	}
+	addFiles(t.bpkg.GoFiles)
+	addFiles(t.bpkg.CgoFiles)
+	addFiles(t.bpkg.SFiles)
+	addFiles(t.bpkg.HFiles)
+	addFiles(t.bpkg.CFiles)
+	addFiles(t.bpkg.CXXFiles)
+	addFiles(t.bpkg.MFiles)
+	addFiles(t.bpkg.FFiles)
+	addFiles(t.bpkg.SwigFiles)
+	addFiles(t.bpkg.SwigCXXFiles)
+	addFiles(t.bpkg.SysoFiles)
+
+	if len(t.bpkg.CgoFiles) > 0 {
+		writeKV("cc", cc)
+		writeKV("extldflags", extLdFlags)
+		writeKV("cgo_cflags", strings.Join(t.bpkg.CgoCFLAGS, " ")+"|"+os.Getenv("CGO_CFLAGS"))
+		writeKV("cgo_ldflags", strings.Join(t.bpkg.CgoLDFLAGS, " ")+"|"+os.Getenv("CGO_LDFLAGS"))
+	}
+
+	if len(t.bpkg.EmbedPatterns) > 0 {
+		ecfg, err := buildEmbedCfg(t.absDir, t.bpkg.EmbedPatterns)
+		if err != nil {
+			return "", err
+		}
+		pats := make([]string, 0, len(ecfg.Patterns))
+		for pat := range ecfg.Patterns {
+			pats = append(pats, pat)
+		}
+		sort.Strings(pats)
+		for _, pat := range pats {
+			writeKV("embedpat:"+pat, strings.Join(ecfg.Patterns[pat], ","))
+		}
+		for rel := range ecfg.Files {
+			fileSet[filepath.FromSlash(rel)] = true
+		}
+	}
+
+	files := make([]string, 0, len(fileSet))
+	for f := range fileSet {
+		files = append(files, f)
+	}
+	sort.Strings(files)
+	for _, rel := range files {
+		_, _ = io.WriteString(h, "file:")
+		_, _ = io.WriteString(h, filepath.ToSlash(rel))
+		_, _ = io.WriteString(h, "\x00")
+		f, err := os.Open(filepath.Join(t.absDir, rel))
+		if err != nil {
+			return "", err
+		}
+		_, cpErr := io.Copy(h, f)
+		_ = f.Close()
+		if cpErr != nil {
+			return "", cpErr
+		}
+		_, _ = io.WriteString(h, "\n")
+	}
+
+	imps := append([]string(nil), t.bpkg.Imports...)
+	sort.Strings(imps)
+	for _, imp := range imps {
+		if imp == "unsafe" || imp == "C" {
+			writeKV("imp:"+imp, "<builtin>")
+			continue
+		}
+		writeKV("imp:"+imp, depKeyFor(imp))
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
 func compileOne(goBin, goroot, goLang, goos, goarch, cgoVal, absSrc, modPath string, emitDwarf bool, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {

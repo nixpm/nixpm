@@ -385,7 +385,9 @@ func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
 		app.Build.Rust.CrateName = asString(brs["crate_name"])
 		app.Build.Rust.OptLevel = asString(brs["opt_level"])
 	}
-	parseOCISections(doc, "oci", &app.OCI)
+	if err := parseOCISections(doc, "oci", &app.OCI); err != nil {
+		return nil, err
+	}
 	if app.Lang == "" {
 		app.Lang = inferAppLang(app, appSec)
 	}
@@ -478,13 +480,57 @@ func asStringMap(v any) map[string]string {
 	return out
 }
 
-func parseOCISections(doc *Document, prefix string, dst *OCIConfig) {
+func parseOCIEnvValue(val any, ctxLabel string) ([]string, error) {
+	if val == nil {
+		return nil, nil
+	}
+	switch v := val.(type) {
+	case []any:
+		out := make([]string, 0, len(v))
+		for i, item := range v {
+			s, ok := item.(string)
+			if !ok {
+				return nil, fmt.Errorf("%s[%d]: expected string \"KEY=VALUE\", got %T", ctxLabel, i, item)
+			}
+			out = append(out, s)
+		}
+		return out, nil
+	case []string:
+		return append([]string(nil), v...), nil
+	case map[string]any:
+		keys := make([]string, 0, len(v))
+		for k := range v {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		out := make([]string, 0, len(keys))
+		for _, k := range keys {
+			s, ok := v[k].(string)
+			if !ok {
+				return nil, fmt.Errorf("%s.%s: expected string value, got %T", ctxLabel, k, v[k])
+			}
+			out = append(out, k+"="+s)
+		}
+		return out, nil
+	default:
+		return nil, fmt.Errorf("%s: expected array of \"KEY=VALUE\" strings or key-value table, got %T", ctxLabel, val)
+	}
+}
+
+func parseOCISections(doc *Document, prefix string, dst *OCIConfig) error {
+	var envList []string
 	if sec, ok := doc.Sections[prefix]; ok {
 		dst.ImageName = asString(sec["image_name"])
 		dst.Tag = asString(sec["tag"])
 		dst.Entrypoint = asStringSlice(sec["entrypoint"])
 		dst.Cmd = asStringSlice(sec["cmd"])
-		dst.Env = asStringSlice(sec["env"])
+		if rawEnv, hasEnv := sec["env"]; hasEnv {
+			parsedEnv, err := parseOCIEnvValue(rawEnv, fmt.Sprintf("[%s].env", prefix))
+			if err != nil {
+				return err
+			}
+			envList = append(envList, parsedEnv...)
+		}
 		dst.ExposedPorts = asStringSlice(sec["exposed_ports"])
 		dst.ExtraPackages = asStringSlice(sec["extra_packages"])
 		dst.TargetSystem = asString(sec["target_system"])
@@ -507,6 +553,16 @@ func parseOCISections(doc *Document, prefix string, dst *OCIConfig) {
 			}
 		}
 	}
+	if sec, ok := doc.Sections[prefix+".env"]; ok {
+		parsedEnv, err := parseOCIEnvValue(sec, fmt.Sprintf("[%s.env]", prefix))
+		if err != nil {
+			return err
+		}
+		envList = append(envList, parsedEnv...)
+	}
+	if len(envList) > 0 {
+		dst.Env = envList
+	}
 	if sec, ok := doc.Sections[prefix+".labels"]; ok {
 		if dst.Labels == nil {
 			dst.Labels = map[string]string{}
@@ -527,6 +583,7 @@ func parseOCISections(doc *Document, prefix string, dst *OCIConfig) {
 			}
 		}
 	}
+	return nil
 }
 
 func ParseManifest(content string) (*Manifest, error) {
@@ -664,7 +721,9 @@ func ParseManifest(content string) (*Manifest, error) {
 		m.Build.Rust.CrateName = asString(brs["crate_name"])
 		m.Build.Rust.OptLevel = asString(brs["opt_level"])
 	}
-	parseOCISections(doc, "oci", &m.OCI)
+	if err := parseOCISections(doc, "oci", &m.OCI); err != nil {
+		return nil, err
+	}
 
 	if tasksSec, ok := doc.Sections["tasks"]; ok {
 		for _, k := range sortedKeys(tasksSec) {
@@ -755,7 +814,9 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 					app.Tasks[k] = cmd
 				}
 			case "oci":
-				parseOCISections(doc, "apps."+appName+".oci", &app.OCI)
+				if err := parseOCISections(doc, "apps."+appName+".oci", &app.OCI); err != nil {
+					return err
+				}
 			default:
 				return fmt.Errorf("[%s]: unsupported app subsection %q", secName, parts[1])
 			}
@@ -763,8 +824,10 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 		case 3:
 			switch parts[1] {
 			case "oci":
-				if parts[2] == "labels" || parts[2] == "extra_binaries" {
-					parseOCISections(doc, "apps."+appName+".oci", &app.OCI)
+				if parts[2] == "labels" || parts[2] == "extra_binaries" || parts[2] == "env" {
+					if err := parseOCISections(doc, "apps."+appName+".oci", &app.OCI); err != nil {
+						return err
+					}
 				} else {
 					return fmt.Errorf("[%s]: unsupported oci subsection %q", secName, parts[2])
 				}
