@@ -32,8 +32,9 @@ func cmdPackage(args []string) error {
 	fs := flag.NewFlagSet("package", flag.ContinueOnError)
 	appFlag := fs.String("app", "", "Monorepo app name under [apps.<name>] (auto-detected from cwd)")
 	oci := fs.Bool("oci", false, "Build a layered OCI container image using nix2container")
-	imageName := fs.String("image-name", "", "OCI image repository name (defaults to <project>-<app> or <project>)")
-	tag := fs.String("tag", "latest", "OCI image tag (default: latest)")
+	imageName := fs.String("image-name", "", "OCI image repository name (defaults to [oci].image_name, <project>-<app>, or <project>)")
+	tag := fs.String("tag", "", "OCI image tag (defaults to [oci].tag or latest)")
+	targetSystem := fs.String("target-system", "", "Target Nix system for packaging/OCI (defaults to [oci].target_system or host system)")
 	ociArchive := fs.String("oci-archive", "", "Export the nix2container OCI image directly to an oci-archive tarball path")
 	copyTo := fs.String("copy-to", "", "Copy the nix2container OCI image via skopeo transport (e.g. docker-daemon:app:latest, oci-archive:./img.tar, dir:./oci)")
 	loadDocker := fs.Bool("load-docker", false, "Load the nix2container OCI image directly into the local Docker daemon")
@@ -67,11 +68,20 @@ func cmdPackage(args []string) error {
 
 	wantOCI := *oci || *ociArchive != "" || *copyTo != "" || *loadDocker
 
+	// Merge root [oci] with per-app [apps.<name>.oci]
+	ociCfg := m.OCI
+	if app != nil && !app.OCI.IsEmpty() {
+		ociCfg = mergeOCIConfigs(m.OCI, app.OCI)
+	}
+
 	pkgName := m.Project.Name
 	if app != nil {
 		pkgName = app.Name
 	}
 	imgName := *imageName
+	if imgName == "" {
+		imgName = ociCfg.ImageName
+	}
 	if imgName == "" {
 		if app != nil {
 			imgName = strings.ToLower(m.Project.Name + "-" + app.Name)
@@ -79,13 +89,32 @@ func cmdPackage(args []string) error {
 			imgName = strings.ToLower(m.Project.Name)
 		}
 	}
+	imgTag := *tag
+	if imgTag == "" {
+		imgTag = ociCfg.Tag
+	}
+	if imgTag == "" {
+		imgTag = "latest"
+	}
+	tgtSys := *targetSystem
+	if tgtSys == "" {
+		tgtSys = ociCfg.TargetSystem
+	}
 
 	regRef, err := m.ResolveNamedRegistryRef(dir, "default")
 	if err != nil {
 		return err
 	}
 
-	nixExpr, err := generatePackageNixExpr(dir, m, lf, app, regRef, pkgName, wantOCI, imgName, *tag)
+	runner := nix.NewRunner(m.Cache.Substituters, m.Cache.TrustedPublicKeys)
+	runner.UsePublicCache = m.Cache.UsePublicCacheEnabled()
+	if tgtSys == "" {
+		if hostSys, err := runner.CurrentSystem(); err == nil {
+			tgtSys = hostSys
+		}
+	}
+
+	nixExpr, err := generatePackageNixExpr(dir, m, lf, app, regRef, pkgName, wantOCI, imgName, imgTag, tgtSys, ociCfg)
 	if err != nil {
 		return err
 	}
@@ -96,8 +125,6 @@ func cmdPackage(args []string) error {
 		fmt.Printf("Wrote generated Nix packaging expression to %s\n", *emitNix)
 	}
 
-	runner := nix.NewRunner(m.Cache.Substituters, m.Cache.TrustedPublicKeys)
-	runner.UsePublicCache = m.Cache.UsePublicCacheEnabled()
 	planPath, err := runner.BuildExprOutPath(nixExpr)
 	if err != nil {
 		return fmt.Errorf("hermetic Nix package build failed: %w", err)
@@ -162,6 +189,72 @@ func cmdPackage(args []string) error {
 	return nil
 }
 
+func mergeOCIConfigs(base, over manifest.OCIConfig) manifest.OCIConfig {
+	out := base
+	if over.ImageName != "" {
+		out.ImageName = over.ImageName
+	}
+	if over.Tag != "" {
+		out.Tag = over.Tag
+	}
+	if len(over.Entrypoint) > 0 {
+		out.Entrypoint = over.Entrypoint
+	}
+	if len(over.Cmd) > 0 {
+		out.Cmd = over.Cmd
+	}
+	if len(over.Env) > 0 {
+		out.Env = append(append([]string{}, base.Env...), over.Env...)
+	}
+	if len(over.ExposedPorts) > 0 {
+		out.ExposedPorts = over.ExposedPorts
+	}
+	if len(over.ExtraPackages) > 0 {
+		out.ExtraPackages = append(append([]string{}, base.ExtraPackages...), over.ExtraPackages...)
+	}
+	if over.TargetSystem != "" {
+		out.TargetSystem = over.TargetSystem
+	}
+	if over.User != "" {
+		out.User = over.User
+	}
+	if over.WorkingDir != "" {
+		out.WorkingDir = over.WorkingDir
+	}
+	if len(base.Labels) > 0 || len(over.Labels) > 0 {
+		out.Labels = make(map[string]string, len(base.Labels)+len(over.Labels))
+		for k, v := range base.Labels {
+			out.Labels[k] = v
+		}
+		for k, v := range over.Labels {
+			out.Labels[k] = v
+		}
+	}
+	if len(base.ExtraBinaries) > 0 || len(over.ExtraBinaries) > 0 {
+		out.ExtraBinaries = make(map[string]string, len(base.ExtraBinaries)+len(over.ExtraBinaries))
+		for k, v := range base.ExtraBinaries {
+			out.ExtraBinaries[k] = v
+		}
+		for k, v := range over.ExtraBinaries {
+			out.ExtraBinaries[k] = v
+		}
+	}
+	return out
+}
+
+func resolveOCIExtraPkgAttr(name string) string {
+	switch strings.ToLower(strings.TrimSpace(name)) {
+	case "ca-certificates", "cacert", "certs":
+		return "cacert"
+	case "tzdata", "timezone":
+		return "tzdata"
+	case "bash":
+		return "bashInteractive"
+	default:
+		return strings.TrimSpace(name)
+	}
+}
+
 func generatePackageNixExpr(
 	projectDir string,
 	m *manifest.Manifest,
@@ -172,6 +265,8 @@ func generatePackageNixExpr(
 	wantOCI bool,
 	imageName string,
 	imageTag string,
+	targetSystem string,
+	ociCfg manifest.OCIConfig,
 ) (string, error) {
 	// Resolve lang, workDir, buildConfig, and locked direct/transitive packages for this target
 	lang := ""
@@ -202,6 +297,14 @@ func generatePackageNixExpr(
 		pkgByID[p.ID] = p
 	}
 
+	if targetSystem == "" {
+		targetSystem = lf.DefaultSystem()
+	}
+	if !lf.HasSystem(targetSystem) {
+		return "", fmt.Errorf("%s does not contain locked store paths for %s (locked systems: %s) — run 'nixpm install --systems %s'",
+			manifest.LockfileFilename, targetSystem, strings.Join(lf.Systems(), ", "), targetSystem)
+	}
+
 	var targetPkgs []manifest.LockedPackage
 	var directEntries []manifest.LockedAppDirect
 	if app != nil {
@@ -222,7 +325,6 @@ func generatePackageNixExpr(
 				directEntries = append(directEntries, manifest.LockedAppDirect{
 					ID:        lp.ID,
 					Ecosystem: lp.Ecosystem,
-					StorePath: lp.StorePath,
 					Alias:     lp.Alias,
 				})
 			}
@@ -239,10 +341,7 @@ func generatePackageNixExpr(
 		if d.Ecosystem != lang {
 			continue
 		}
-		sp := d.StorePath
-		if sp == "" {
-			sp = pkgByID[d.ID].StorePath
-		}
+		sp := pkgByID[d.ID].StorePathFor(targetSystem)
 		pm, err := nix.LoadPkgManifest(sp)
 		if err != nil {
 			return "", fmt.Errorf("loading ABI manifest for %s: %w", d.ID, err)
@@ -259,7 +358,7 @@ func generatePackageNixExpr(
 		if lp.Ecosystem != lang {
 			continue
 		}
-		pm, err := nix.LoadPkgManifest(lp.StorePath)
+		pm, err := nix.LoadPkgManifest(lp.StorePathFor(targetSystem))
 		if err != nil {
 			return "", fmt.Errorf("loading ABI manifest for %s: %w", lp.ID, err)
 		}
@@ -268,7 +367,7 @@ func generatePackageNixExpr(
 
 	var b strings.Builder
 	b.WriteString("let\n")
-	fmt.Fprintf(&b, "  system = %s;\n", strconv.Quote(lf.System))
+	fmt.Fprintf(&b, "  system = %s;\n", strconv.Quote(targetSystem))
 	fmt.Fprintf(&b, "  reg = builtins.getFlake %s;\n", strconv.Quote(regRef))
 	b.WriteString("  pkgs = reg.pkgs.${system};\n")
 	b.WriteString("  tc = reg.toolchainPackages.${system};\n")
@@ -292,15 +391,18 @@ func generatePackageNixExpr(
 	depTypesVarByPath := make(map[string]string)
 	if lang == "js" {
 		for i, lp := range targetPkgs {
-			if lp.Ecosystem == "js" && lp.TypesPath != "" {
-				tv := fmt.Sprintf("depTypes_%d", i)
-				depTypesVarByPath[lp.StorePath] = tv
-				fmt.Fprintf(&b, "  %s = builtins.storePath %s;\n", tv, strconv.Quote(lp.TypesPath))
+			if lp.Ecosystem == "js" {
+				if tp := lp.TypesPathFor(targetSystem); tp != "" {
+					tv := fmt.Sprintf("depTypes_%d", i)
+					depTypesVarByPath[lp.StorePathFor(targetSystem)] = tv
+					fmt.Fprintf(&b, "  %s = builtins.storePath %s;\n", tv, strconv.Quote(tp))
+				}
 			}
 		}
 	}
 
 	jsBundled := false
+	goUsesCgo := false
 
 	switch lang {
 	case "go":
@@ -320,34 +422,120 @@ func generatePackageNixExpr(
 			modPath = "nixpm.local/" + pkgName
 		}
 
+		// Detect CGO requirement (explicit `cgo_enabled = true` or any CGO Go dependency)
+		goUsesCgo = buildCfg.Go.CgoEnabled
+		seenGoNatDirs := map[string]bool{}
+		seenGoNatLibs := map[string]bool{}
+		var goNatDirs, goNatLibs []string
+		for _, pm := range allManifests {
+			if pm.MetaBool("cgo") {
+				goUsesCgo = true
+			}
+			for _, nd := range pm.MetaStringSlice("nativeLibDirs") {
+				if nd != "" && !seenGoNatDirs[nd] {
+					seenGoNatDirs[nd] = true
+					goNatDirs = append(goNatDirs, nd)
+				}
+			}
+			for _, nl := range pm.MetaStringSlice("nativeLibs") {
+				if nl != "" && !seenGoNatLibs[nl] {
+					seenGoNatLibs[nl] = true
+					goNatLibs = append(goNatLibs, nl)
+				}
+			}
+		}
+		sort.Strings(goNatDirs)
+		sort.Strings(goNatLibs)
+		goNatVarByDir := make(map[string]string, len(goNatDirs))
+		for i, nd := range goNatDirs {
+			root := storeRootOf(nd)
+			rel := strings.TrimPrefix(nd, root)
+			v := fmt.Sprintf("goNat_%d", i)
+			goNatVarByDir[nd] = fmt.Sprintf("${%s}%s", v, rel)
+			fmt.Fprintf(&b, "  %s = builtins.storePath %s;\n", v, strconv.Quote(root))
+		}
+
+		linkFlags := "-s -w"
+		if strings.TrimSpace(buildCfg.Go.LDFlags) != "" {
+			linkFlags = "-s -w " + strings.TrimSpace(buildCfg.Go.LDFlags)
+		}
+
 		b.WriteString("  appDrv = pkgs.stdenvNoCC.mkDerivation {\n")
 		fmt.Fprintf(&b, "    pname = %s;\n", strconv.Quote("nixpm-app-"+sanitizeNixIdent(pkgName)))
 		fmt.Fprintf(&b, "    version = %s;\n", strconv.Quote(m.Project.Version))
 		b.WriteString("    src = appSrc;\n")
-		b.WriteString("    nativeBuildInputs = [ tc.go tc.go-compile pkgs.removeReferencesTo ];\n")
+		if goUsesCgo {
+			b.WriteString("    nativeBuildInputs = [ tc.go tc.go-compile pkgs.stdenv.cc pkgs.removeReferencesTo ];\n")
+		} else {
+			b.WriteString("    nativeBuildInputs = [ tc.go tc.go-compile pkgs.removeReferencesTo ];\n")
+		}
 		b.WriteString("    dontConfigure = true;\n")
 		b.WriteString("    buildPhase = ''\n")
-		b.WriteString("      export HOME=\"$TMPDIR/home\" GOCACHE=\"$TMPDIR/gocache\" GOPATH=\"$TMPDIR/gopath\" GOPROXY=off CGO_ENABLED=0\n")
+		cgoEnv := "0"
+		if goUsesCgo {
+			cgoEnv = "1"
+		}
+		fmt.Fprintf(&b, "      export HOME=\"$TMPDIR/home\" GOCACHE=\"$TMPDIR/gocache\" GOPATH=\"$TMPDIR/gopath\" GOPROXY=off CGO_ENABLED=%s\n", cgoEnv)
+		if len(buildCfg.Go.Tags) > 0 {
+			fmt.Fprintf(&b, "      export NIXPM_GO_TAGS=%s\n", strconv.Quote(strings.Join(buildCfg.Go.Tags, ",")))
+		}
 		b.WriteString("      mkdir -p \"$HOME\" \"$GOCACHE\" \"$GOPATH\" \"$TMPDIR/obj\" \"$out/bin\"\n")
 		b.WriteString("      cp \"${tc.go-stdlib-cache}/stdlib.importcfg\" \"$TMPDIR/compile.importcfg\"\n")
 		b.WriteString("      chmod u+w \"$TMPDIR/compile.importcfg\"\n")
+		if goUsesCgo {
+			b.WriteString("      grep '^packagefile runtime/cgo=' \"${tc.go-stdlib-cache-cgo}/stdlib.importcfg\" >> \"$TMPDIR/compile.importcfg\"\n")
+		}
 		for _, pm := range allManifests {
 			v := depVarByPath[pm.StorePath]
 			fmt.Fprintf(&b, "      if [ -f \"${%s}/lib/importcfg\" ]; then cat \"${%s}/lib/importcfg\" >> \"$TMPDIR/compile.importcfg\"; fi\n", v, v)
+		}
+		cgoFlags := ""
+		if goUsesCgo {
+			var extParts []string
+			for _, nd := range goNatDirs {
+				expr := goNatVarByDir[nd]
+				extParts = append(extParts, "-L"+expr, "-Wl,-rpath,"+expr)
+			}
+			for _, nl := range goNatLibs {
+				extParts = append(extParts, "-l"+nl)
+			}
+			cgoFlags = ` -cgo -extld "${pkgs.stdenv.cc}/bin/cc"`
+			if len(extParts) > 0 {
+				cgoFlags += fmt.Sprintf(` -extldflags "%s"`, strings.Join(extParts, " "))
+			}
 		}
 		for i, ws := range orderedWS {
 			skipFlag := ""
 			if len(ws.Skip) > 0 {
 				skipFlag = fmt.Sprintf(" -skip %s", strconv.Quote(strings.Join(ws.Skip, ",")))
 			}
+			wsCgoFlag := ""
+			if goUsesCgo {
+				wsCgoFlag = " -cgo"
+			}
 			fmt.Fprintf(&b, "      mkdir -p \"$TMPDIR/ws-%d\"\n", i)
-			fmt.Fprintf(&b, "      ${tc.go-compile}/bin/nixpm-go-compile -go \"${tc.go}/bin/go\" -module %s -src \"${wsSrc_%d}\" -out-lib \"$TMPDIR/ws-%d\" -importcfg \"$TMPDIR/compile.importcfg\"%s\n",
-				strconv.Quote(ws.Module), i, i, skipFlag)
+			fmt.Fprintf(&b, "      ${tc.go-compile}/bin/nixpm-go-compile -go \"${tc.go}/bin/go\" -module %s -src \"${wsSrc_%d}\" -out-lib \"$TMPDIR/ws-%d\" -importcfg \"$TMPDIR/compile.importcfg\"%s%s\n",
+				strconv.Quote(ws.Module), i, i, skipFlag, wsCgoFlag)
 			fmt.Fprintf(&b, "      cat \"$TMPDIR/ws-%d/importcfg\" >> \"$TMPDIR/compile.importcfg\"\n", i)
 		}
-		fmt.Fprintf(&b, "      ${tc.go-compile}/bin/nixpm-go-compile -go \"${tc.go}/bin/go\" -module %s -src \"$PWD\" -out-lib \"$TMPDIR/obj\" -importcfg \"$TMPDIR/compile.importcfg\" -link-main %s -link-out \"$out/bin/%s\"\n",
-			strconv.Quote(modPath), strconv.Quote(buildCfg.Go.Entry), pkgName)
+		fmt.Fprintf(&b, "      ${tc.go-compile}/bin/nixpm-go-compile -go \"${tc.go}/bin/go\" -module %s -src \"$PWD\" -out-lib \"$TMPDIR/obj\" -importcfg \"$TMPDIR/compile.importcfg\" -ldflags %s%s -link-main %s -link-out \"$out/bin/%s\"\n",
+			strconv.Quote(modPath), strconv.Quote(linkFlags), cgoFlags, strconv.Quote(buildCfg.Go.Entry), pkgName)
 		fmt.Fprintf(&b, "      remove-references-to -t \"${tc.go}\" \"$out/bin/%s\"\n", pkgName)
+
+		// Compile any additional binaries configured under [oci.extra_binaries] into $out/bin/
+		if len(ociCfg.ExtraBinaries) > 0 {
+			extraNames := make([]string, 0, len(ociCfg.ExtraBinaries))
+			for k := range ociCfg.ExtraBinaries {
+				extraNames = append(extraNames, k)
+			}
+			sort.Strings(extraNames)
+			for _, binName := range extraNames {
+				entryDir := ociCfg.ExtraBinaries[binName]
+				fmt.Fprintf(&b, "      ${tc.go-compile}/bin/nixpm-go-compile -go \"${tc.go}/bin/go\" -module %s -src \"$PWD\" -out-lib \"$TMPDIR/obj-%s\" -importcfg \"$TMPDIR/compile.importcfg\" -ldflags %s%s -link-main %s -link-out \"$out/bin/%s\"\n",
+					strconv.Quote(modPath), sanitizeNixIdent(binName), strconv.Quote(linkFlags), cgoFlags, strconv.Quote(entryDir), binName)
+				fmt.Fprintf(&b, "      remove-references-to -t \"${tc.go}\" \"$out/bin/%s\"\n", binName)
+			}
+		}
 		b.WriteString("    '';\n")
 		b.WriteString("    installPhase = ''test -x \"$out/bin/" + pkgName + "\"'';\n")
 		b.WriteString("  };\n")
@@ -793,17 +981,34 @@ func generatePackageNixExpr(
 	}
 
 	if wantOCI {
+		// Resolve extra runtime packages (e.g. ca-certificates -> pkgs.cacert, tzdata -> pkgs.tzdata)
+		var extraPkgExprs []string
+		hasCacert := false
+		hasTzdata := false
+		for _, rawPkg := range ociCfg.ExtraPackages {
+			attr := resolveOCIExtraPkgAttr(rawPkg)
+			if attr == "" {
+				continue
+			}
+			if attr == "cacert" {
+				hasCacert = true
+			}
+			if attr == "tzdata" {
+				hasTzdata = true
+			}
+			extraPkgExprs = append(extraPkgExprs, "pkgs."+attr)
+		}
+
 		b.WriteString("  n2c = reg.nix2container.${system};\n")
 		b.WriteString("  ociImage = n2c.buildImage {\n")
 		fmt.Fprintf(&b, "    name = %s;\n", strconv.Quote(imageName))
 		fmt.Fprintf(&b, "    tag = %s;\n", strconv.Quote(imageTag))
 		b.WriteString("    maxLayers = 100;\n")
-		// Explicit semantic OCI layer grouping: separate stable toolchain runtime and
-		// immutable third-party Nix store deps into lower cached layers so a 1-line edit
-		// to app code only uploads a tiny delta top layer!
-		switch lang {
-		case "js":
-			b.WriteString("    layers = [\n")
+		// Explicit semantic OCI layer grouping: separate stable toolchain runtime,
+		// extra runtime packages (cacert/tzdata), and immutable third-party Nix store
+		// deps into lower cached layers so a 1-line edit to app code only uploads a tiny delta!
+		b.WriteString("    layers = [\n")
+		if lang == "js" {
 			b.WriteString("      (n2c.buildLayer { deps = [ tc.nodejs ]; })\n")
 			if !jsBundled && len(allManifests) > 0 {
 				var depRefs []string
@@ -812,21 +1017,103 @@ func generatePackageNixExpr(
 				}
 				fmt.Fprintf(&b, "      (n2c.buildLayer { deps = [ %s ]; })\n", strings.Join(depRefs, " "))
 			}
-			b.WriteString("    ];\n")
-		case "rust":
-			// Group dynamic native C runtime (glibc + tiny 197 KiB libgcc on Linux) into a lower cached layer
-			b.WriteString("    layers = lib.optionals pkgs.stdenv.hostPlatform.isLinux [\n")
+		}
+		if len(extraPkgExprs) > 0 {
+			fmt.Fprintf(&b, "      (n2c.buildLayer { deps = [ %s ]; })\n", strings.Join(extraPkgExprs, " "))
+		}
+		b.WriteString("    ]")
+		if lang == "rust" || (lang == "go" && goUsesCgo) {
+			b.WriteString(" ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [\n")
 			b.WriteString("      (n2c.buildLayer { deps = [ pkgs.glibc (pkgs.stdenv.cc.cc.libgcc or pkgs.stdenv.cc.cc.lib) ]; })\n")
-			b.WriteString("    ];\n")
+			b.WriteString("    ]")
+		}
+		b.WriteString(";\n")
+
+		copyPaths := append([]string{"appDrv"}, extraPkgExprs...)
+		pathsToLink := []string{`"/bin"`}
+		if len(extraPkgExprs) > 0 {
+			pathsToLink = append(pathsToLink, `"/etc"`, `"/share"`)
 		}
 		b.WriteString("    copyToRoot = pkgs.buildEnv {\n")
 		fmt.Fprintf(&b, "      name = %s;\n", strconv.Quote(pkgName+"-root"))
-		b.WriteString("      paths = [ appDrv ];\n")
-		b.WriteString("      pathsToLink = [ \"/bin\" ];\n")
+		fmt.Fprintf(&b, "      paths = [ %s ];\n", strings.Join(copyPaths, " "))
+		fmt.Fprintf(&b, "      pathsToLink = [ %s ];\n", strings.Join(pathsToLink, " "))
 		b.WriteString("    };\n")
+
+		// Compose OCI config (Entrypoint, Cmd, Env, Labels, ExposedPorts, User, WorkingDir)
+		entrypoint := ociCfg.Entrypoint
+		if len(entrypoint) == 0 {
+			entrypoint = []string{"/bin/" + pkgName}
+		}
+		envList := make([]string, 0, len(ociCfg.Env)+3)
+		hasPath := false
+		hasSSLCert := false
+		hasTZDir := false
+		for _, kv := range ociCfg.Env {
+			if strings.HasPrefix(kv, "PATH=") {
+				hasPath = true
+			}
+			if strings.HasPrefix(kv, "SSL_CERT_FILE=") {
+				hasSSLCert = true
+			}
+			if strings.HasPrefix(kv, "TZDIR=") {
+				hasTZDir = true
+			}
+			envList = append(envList, kv)
+		}
+		if !hasPath {
+			envList = append([]string{"PATH=/bin"}, envList...)
+		}
+		if hasCacert && !hasSSLCert {
+			envList = append(envList, "SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt")
+		}
+		if hasTzdata && !hasTZDir {
+			envList = append(envList, "TZDIR=/share/zoneinfo")
+		}
+
 		b.WriteString("    config = {\n")
-		fmt.Fprintf(&b, "      Entrypoint = [ \"/bin/%s\" ];\n", pkgName)
-		b.WriteString("      Env = [ \"PATH=/bin\" ];\n")
+		quotedEP := make([]string, len(entrypoint))
+		for i, s := range entrypoint {
+			quotedEP[i] = strconv.Quote(s)
+		}
+		fmt.Fprintf(&b, "      Entrypoint = [ %s ];\n", strings.Join(quotedEP, " "))
+		if len(ociCfg.Cmd) > 0 {
+			quotedCmd := make([]string, len(ociCfg.Cmd))
+			for i, s := range ociCfg.Cmd {
+				quotedCmd[i] = strconv.Quote(s)
+			}
+			fmt.Fprintf(&b, "      Cmd = [ %s ];\n", strings.Join(quotedCmd, " "))
+		}
+		quotedEnv := make([]string, len(envList))
+		for i, s := range envList {
+			quotedEnv[i] = nixQuote(s)
+		}
+		fmt.Fprintf(&b, "      Env = [ %s ];\n", strings.Join(quotedEnv, " "))
+		if len(ociCfg.ExposedPorts) > 0 {
+			b.WriteString("      ExposedPorts = {\n")
+			for _, port := range ociCfg.ExposedPorts {
+				fmt.Fprintf(&b, "        %s = {};\n", strconv.Quote(port))
+			}
+			b.WriteString("      };\n")
+		}
+		if len(ociCfg.Labels) > 0 {
+			b.WriteString("      Labels = {\n")
+			labelKeys := make([]string, 0, len(ociCfg.Labels))
+			for k := range ociCfg.Labels {
+				labelKeys = append(labelKeys, k)
+			}
+			sort.Strings(labelKeys)
+			for _, k := range labelKeys {
+				fmt.Fprintf(&b, "        %s = %s;\n", strconv.Quote(k), nixQuote(ociCfg.Labels[k]))
+			}
+			b.WriteString("      };\n")
+		}
+		if ociCfg.User != "" {
+			fmt.Fprintf(&b, "      User = %s;\n", strconv.Quote(ociCfg.User))
+		}
+		if ociCfg.WorkingDir != "" {
+			fmt.Fprintf(&b, "      WorkingDir = %s;\n", strconv.Quote(ociCfg.WorkingDir))
+		}
 		b.WriteString("    };\n")
 		b.WriteString("  };\n")
 	}

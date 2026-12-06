@@ -175,6 +175,11 @@ func cmdGraph(args []string) error {
 		return fmt.Errorf("loading %s (run 'nixpm install' first): %w", manifest.LockfileFilename, err)
 	}
 
+	hostSys, _ := nix.NewRunner(nil, nil).CurrentSystem()
+	if hostSys == "" || !lf.HasSystem(hostSys) {
+		hostSys = lf.DefaultSystem()
+	}
+
 	byID := make(map[string]manifest.LockedPackage)
 	for _, p := range lf.Packages {
 		byID[p.ID] = p
@@ -186,7 +191,7 @@ func cmdGraph(args []string) error {
 		if err != nil {
 			return err
 		}
-		fmt.Printf("%s@%s (monorepo DAG — %s)\n", m.Project.Name, m.Project.Version, lf.System)
+		fmt.Printf("%s@%s (monorepo DAG — %s)\n", m.Project.Name, m.Project.Version, hostSys)
 		for _, app := range targetApps {
 			la, ok := lf.Apps[app.Name]
 			if !ok {
@@ -206,14 +211,14 @@ func cmdGraph(args []string) error {
 				if d.Alias != "" {
 					aliasNote = fmt.Sprintf(" (as %s)", d.Alias)
 				}
-				fmt.Printf("│   %s%s%s%s -> %s\n", branch, p.ID, aliasNote, provenanceTag(p), shortStorePath(p.StorePath))
-				printSubDeps(byID, p.Deps, childPrefix)
+				fmt.Printf("│   %s%s%s%s -> %s\n", branch, p.ID, aliasNote, provenanceTag(p), shortStorePath(p.StorePathFor(hostSys)))
+				printSubDeps(byID, p.Deps, childPrefix, hostSys)
 			}
 		}
 		return nil
 	}
 
-	fmt.Printf("%s@%s (universal nixpm DAG — %s)\n", m.Project.Name, m.Project.Version, lf.System)
+	fmt.Printf("%s@%s (universal nixpm DAG — %s)\n", m.Project.Name, m.Project.Version, hostSys)
 	for _, eco := range []string{"js", "go", "rust"} {
 		var directs []manifest.LockedPackage
 		for _, p := range lf.Packages {
@@ -237,8 +242,8 @@ func cmdGraph(args []string) error {
 				aliasNote = fmt.Sprintf(" (as %s)", d.Alias)
 			}
 			provNote := provenanceTag(d)
-			fmt.Printf("│   %s%s%s%s -> %s\n", branch, d.ID, aliasNote, provNote, shortStorePath(d.StorePath))
-			printSubDeps(byID, d.Deps, childPrefix)
+			fmt.Printf("│   %s%s%s%s -> %s\n", branch, d.ID, aliasNote, provNote, shortStorePath(d.StorePathFor(hostSys)))
+			printSubDeps(byID, d.Deps, childPrefix, hostSys)
 		}
 	}
 	return nil
@@ -257,7 +262,7 @@ func provenanceTag(p manifest.LockedPackage) string {
 	return ""
 }
 
-func printSubDeps(byID map[string]manifest.LockedPackage, deps []string, prefix string) {
+func printSubDeps(byID map[string]manifest.LockedPackage, deps []string, prefix, system string) {
 	for i, depID := range deps {
 		branch := "├── "
 		nextPrefix := prefix + "│   "
@@ -270,8 +275,8 @@ func printSubDeps(byID map[string]manifest.LockedPackage, deps []string, prefix 
 			fmt.Printf("%s%s\n", prefix+branch, depID)
 			continue
 		}
-		fmt.Printf("%s%s%s -> %s\n", prefix+branch, p.ID, provenanceTag(p), shortStorePath(p.StorePath))
-		printSubDeps(byID, p.Deps, nextPrefix)
+		fmt.Printf("%s%s%s -> %s\n", prefix+branch, p.ID, provenanceTag(p), shortStorePath(p.StorePathFor(system)))
+		printSubDeps(byID, p.Deps, nextPrefix, system)
 	}
 }
 

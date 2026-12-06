@@ -1,4 +1,4 @@
 {
   "github.com/gofiber/utils": ["v1.2.0","gomod:github.com/gofiber/utils@v1.2.0","sha256-F+VaHRSk1g77JyvaPEnI+iqt1k2hol8yuHsXEMxdO94=",1765366909],
-  "github.com/gophercloud/utils": ["v0.0.0-20231010081019-80377eca5d56","gomod:github.com/gophercloud/utils@v0.0.0-20231010081019-80377eca5d56","sha256-walTDNoQh96cAiLr/fzS+VvOgpxlOjSUajZVNvWTV/0=",1696925419,["github.com/gophercloud/gophercloud","github.com/hashicorp/go-uuid","github.com/mitchellh/go-homedir","github.com/sirupsen/logrus","gopkg.in/yaml.v2"]]
+  "github.com/gophercloud/utils": ["v0.0.0-20231010081019-80377eca5d56","gomod:github.com/gophercloud/utils@v0.0.0-20231010081019-80377eca5d56","sha256-walTDNoQh96cAiLr/fzS+VvOgpxlOjSUajZVNvWTV/0=",1696925419,["github.com/gophercloud/gophercloud","github.com/hashicorp/go-uuid","github.com/mitchellh/go-homedir","github.com/sirupsen/logrus","gopkg.in/yaml.v2"],{"skip":["acceptance/gnocchi/metric/v1","acceptance/openstack/objectstorage/v1"]}]
 }

@@ -1,3 +1,3 @@
 {
-  "go.einride.tech/aip": ["v0.87.0","gomod:go.einride.tech/aip@v0.87.0","sha256-9J9oGa935y530wpToMYQpZKdMGuYlrPHtsdrKiNHGY8=",1795530288,["github.com/google/uuid","google.golang.org/genproto/googleapis/api","google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"]]
+  "go.einride.tech/aip": ["v0.87.0","gomod:go.einride.tech/aip@v0.87.0","sha256-9J9oGa935y530wpToMYQpZKdMGuYlrPHtsdrKiNHGY8=",1795530288,["github.com/google/uuid","github.com/stoewer/go-strcase","google.golang.org/genproto/googleapis/api","google.golang.org/genproto/googleapis/rpc","google.golang.org/grpc","google.golang.org/protobuf"],{"skip":["examples/examplelibrary","proto/gen/einride/example/freight/v1"]}]
 }

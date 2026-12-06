@@ -139,12 +139,25 @@ func runAppsInstall(
 	}
 
 	// Minimal toolchain slots for ONLY the ecosystems active in targetApps!
+	needCgo := false
+	needVendorSrc := false
+	for _, app := range targetApps {
+		if app.Build.Go.CgoEnabled {
+			needCgo = true
+		}
+		if app.Build.Go.GenerateVendor {
+			needVendorSrc = true
+		}
+	}
 	var tcSlots []string
 	if activeEcoSet["js"] {
 		tcSlots = append(tcSlots, "nodejs", "typescript")
 	}
 	if activeEcoSet["go"] {
 		tcSlots = append(tcSlots, "go", "go-stdlib-cache", "go-compile")
+		if needCgo {
+			tcSlots = append(tcSlots, "go-stdlib-cache-cgo", "go-cc")
+		}
 	}
 	if activeEcoSet["rust"] {
 		tcSlots = append(tcSlots, "rustc", "cc")
@@ -152,42 +165,22 @@ func runAppsInstall(
 
 	// Realize ONLY targetApps' toolchains & unique direct packages via Nix!
 	needJSTypes := projectNeedsJSTypes(projectDir, m)
+	needSrc := opts.WithSrc || needVendorSrc
 	var tcPaths map[string]string
 	var directStorePaths []string
 	var srcPaths map[string]string
 	var typesPaths map[string]string
 
-	if !m.HasOverrides() && !opts.WithSrc && !hasPrivateReqs(uniqueReqs) {
+	if !m.HasOverrides() && !needSrc && !hasPrivateReqs(uniqueReqs) {
 		tcPaths, directStorePaths, typesPaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, uniqueReqs, needJSTypes)
 	} else {
-		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, opts.WithSrc, needJSTypes)
+		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, needSrc, needJSTypes)
 	}
 	if err != nil {
 		return fmt.Errorf("realizing packages via Nix: %w", err)
 	}
 
-	var lockedTC manifest.LockedToolchains
-	if p := tcPaths["nodejs"]; p != "" {
-		lockedTC.NodeJS = filepath.Join(p, "bin", "node")
-	}
-	if p := tcPaths["typescript"]; p != "" {
-		lockedTC.TypeScript = filepath.Join(p, "bin", "tsc")
-	}
-	if p := tcPaths["go"]; p != "" {
-		lockedTC.Go = filepath.Join(p, "bin", "go")
-	}
-	if p := tcPaths["go-stdlib-cache"]; p != "" {
-		lockedTC.GoStdlibCache = p
-	}
-	if p := tcPaths["go-compile"]; p != "" {
-		lockedTC.GoCompile = filepath.Join(p, "bin", "nixpm-go-compile")
-	}
-	if p := tcPaths["rustc"]; p != "" {
-		lockedTC.Rustc = filepath.Join(p, "bin", "rustc")
-	}
-	if p := tcPaths["cc"]; p != "" {
-		lockedTC.LinkerCC = filepath.Join(p, "bin", "cc")
-	}
+	lockedTC := buildLockedToolchains(tcPaths)
 
 	// Load Universal Package ABI v1 manifests for realized direct packages
 	directManifests := make([]*nix.PkgManifest, len(uniqueReqs))
@@ -221,7 +214,6 @@ func runAppsInstall(
 			lockedDirects = append(lockedDirects, manifest.LockedAppDirect{
 				ID:        pm.ID,
 				Ecosystem: b.eco,
-				StorePath: pm.StorePath,
 				Alias:     b.spec.Alias,
 			})
 		}
@@ -261,6 +253,14 @@ func runAppsInstall(
 	orderedForAge := make([]*nix.PkgManifest, 0, len(allStorePaths))
 	for _, sp := range allStorePaths {
 		orderedForAge = append(orderedForAge, allPkgByPath[sp])
+	}
+	if graphHasGoCgo(orderedForAge) {
+		if !needCgo {
+			tcSlots = append(tcSlots, "go-stdlib-cache-cgo", "go-cc")
+		}
+		if err := ensureGoCgoToolchains(runner, system, resolvedRefs["default"], &lockedTC); err != nil {
+			return err
+		}
 	}
 	if err := enforceMinReleaseAge(orderedForAge, m.Security, opts.MinAge, opts.IgnoreMinAge, time.Now()); err != nil {
 		return err
@@ -305,47 +305,54 @@ func runAppsInstall(
 			}
 		}
 
-		newLockedPkgs[sp] = manifest.LockedPackage{
+		newLockedPkgs[pm.ID] = manifest.LockedPackage{
 			ID:         pm.ID,
 			Ecosystem:  pm.Ecosystem,
 			Name:       pm.Name,
 			Version:    pm.Version,
-			StorePath:  pm.StorePath,
-			SrcPath:    srcPaths[pm.StorePath],
-			TypesPath:  typesPaths[pm.StorePath],
-			NarHash:    pi.NarHash,
-			NarSize:    pi.NarSize,
 			Direct:     isDirect,
 			Alias:      req.spec.Alias,
 			Registry:   regLabel,
 			Overridden: isOverridden,
 			Deps:       depIDs,
+			Platforms: map[string]manifest.LockedPlatformArtifact{
+				system: {
+					StorePath: pm.StorePath,
+					SrcPath:   srcPaths[pm.StorePath],
+					TypesPath: typesPaths[pm.StorePath],
+					NarHash:   pi.NarHash,
+					NarSize:   pi.NarSize,
+				},
+			},
 		}
 	}
 
 	lf := &manifest.Lockfile{
 		Schema:     manifest.LockfileSchema,
-		System:     system,
 		Registry:   lockedRegs["default"],
 		Registries: lockedRegs,
 		Overrides:  lockedOverrides,
-		Toolchains: lockedTC,
-		Apps:       lockedApps,
+		Toolchains: map[string]manifest.LockedToolchains{
+			system: lockedTC,
+		},
+		Apps: lockedApps,
 	}
 
+	existingLF, _ := manifest.LoadLockfile(projectDir)
 	// If installing a strict subset of apps, preserve untouched apps' lockfile entries when
-	// compatible with the current system + default registry snapshot!
-	if isScoped {
-		if existing, err := manifest.LoadLockfile(projectDir); err == nil &&
-			existing.System == system &&
-			existing.Registry.LockedURL == lockedRegs["default"].LockedURL &&
-			existing.Registry.Rev == lockedRegs["default"].Rev {
-			mergeUntouchedAppsIntoLockfile(lf, existing, newLockedPkgs)
-		}
+	// compatible with the current default registry snapshot!
+	if isScoped && existingLF != nil &&
+		existingLF.Registry.LockedURL == lockedRegs["default"].LockedURL &&
+		existingLF.Registry.Rev == lockedRegs["default"].Rev {
+		mergeUntouchedAppsIntoLockfile(lf, existingLF, system, newLockedPkgs)
 	}
 
 	for _, lp := range newLockedPkgs {
 		lf.Packages = append(lf.Packages, lp)
+	}
+	lf.MergePreservedSystems(existingLF, system)
+	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, needSrc, needJSTypes, lf); err != nil {
+		return err
 	}
 	if err := lf.Save(projectDir); err != nil {
 		return fmt.Errorf("writing %s: %w", manifest.LockfileFilename, err)
@@ -369,6 +376,7 @@ func runAppsInstall(
 		appNames = append(appNames, app.Name)
 		report, err := shim.AssembleAll(&shim.Context{
 			ProjectDir:       projectDir,
+			System:           system,
 			Manifest:         m,
 			Lockfile:         lf,
 			Graph:            appGraphs[app.Name],
@@ -394,7 +402,7 @@ func runAppsInstall(
 	}
 	fmt.Printf("       %d zero-copy symlinks -> /nix/store (isolated under .nixpm/apps/, 0 files copied)\n",
 		totalSymlinks)
-	orderedAll := make([]*nix.PkgManifest, 0, len(allPkgByPath))
+	orderedAll := make([]*nix.PkgManifest, 0, len(allStorePaths))
 	for _, sp := range allStorePaths {
 		orderedAll = append(orderedAll, allPkgByPath[sp])
 	}
@@ -402,7 +410,7 @@ func runAppsInstall(
 	return nil
 }
 
-func mergeUntouchedAppsIntoLockfile(dst, existing *manifest.Lockfile, pkgsByPath map[string]manifest.LockedPackage) {
+func mergeUntouchedAppsIntoLockfile(dst, existing *manifest.Lockfile, system string, pkgsByID map[string]manifest.LockedPackage) {
 	if dst.Apps == nil {
 		dst.Apps = make(map[string]manifest.LockedApp)
 	}
@@ -416,27 +424,7 @@ func mergeUntouchedAppsIntoLockfile(dst, existing *manifest.Lockfile, pkgsByPath
 	}
 
 	// Preserve toolchain paths for ecosystems not touched by this scoped install
-	if dst.Toolchains.NodeJS == "" {
-		dst.Toolchains.NodeJS = existing.Toolchains.NodeJS
-	}
-	if dst.Toolchains.TypeScript == "" {
-		dst.Toolchains.TypeScript = existing.Toolchains.TypeScript
-	}
-	if dst.Toolchains.Go == "" {
-		dst.Toolchains.Go = existing.Toolchains.Go
-	}
-	if dst.Toolchains.GoStdlibCache == "" {
-		dst.Toolchains.GoStdlibCache = existing.Toolchains.GoStdlibCache
-	}
-	if dst.Toolchains.GoCompile == "" {
-		dst.Toolchains.GoCompile = existing.Toolchains.GoCompile
-	}
-	if dst.Toolchains.Rustc == "" {
-		dst.Toolchains.Rustc = existing.Toolchains.Rustc
-	}
-	if dst.Toolchains.LinkerCC == "" {
-		dst.Toolchains.LinkerCC = existing.Toolchains.LinkerCC
-	}
+	dst.SetToolchains(system, dst.ToolchainsFor(system).MergeFrom(existing.ToolchainsFor(system)))
 
 	// Keep untouched apps and the packages they reference
 	neededIDs := make(map[string]bool)
@@ -450,8 +438,8 @@ func mergeUntouchedAppsIntoLockfile(dst, existing *manifest.Lockfile, pkgsByPath
 	}
 	for _, pkg := range existing.Packages {
 		if neededIDs[pkg.ID] {
-			if _, already := pkgsByPath[pkg.StorePath]; !already {
-				pkgsByPath[pkg.StorePath] = pkg
+			if _, already := pkgsByID[pkg.ID]; !already {
+				pkgsByID[pkg.ID] = pkg
 			}
 		}
 	}
@@ -473,12 +461,18 @@ func runFrozenAppsInstall(
 	if err != nil {
 		return fmt.Errorf("--frozen requires an existing %s: %w", manifest.LockfileFilename, err)
 	}
+	system, err := runner.CurrentSystem()
+	if err != nil {
+		return fmt.Errorf("detecting Nix system: %w", err)
+	}
+	if !lf.HasSystem(system) {
+		return fmt.Errorf("--frozen: %s has no locked entries for %s (locked systems: %s) — run 'nixpm install --systems %s'",
+			manifest.LockfileFilename, system, strings.Join(lf.Systems(), ", "), strings.Join(append(lf.Systems(), system), ","))
+	}
 
 	pkgByID := make(map[string]manifest.LockedPackage, len(lf.Packages))
-	pkgByPath := make(map[string]manifest.LockedPackage, len(lf.Packages))
 	for _, p := range lf.Packages {
 		pkgByID[p.ID] = p
-		pkgByPath[p.StorePath] = p
 	}
 
 	// Determine ONLY the exact store paths & toolchains required by targetApps!
@@ -516,36 +510,43 @@ func runFrozenAppsInstall(
 			if !ok {
 				return fmt.Errorf("--frozen: app %q references locked package %q missing from %s", app.Name, id, manifest.LockfileFilename)
 			}
-			checkPath(lp.StorePath)
-			if lp.SrcPath != "" {
-				checkPath(lp.SrcPath)
-				srcPaths[lp.StorePath] = lp.SrcPath
+			art, ok := lp.ArtifactFor(system)
+			if !ok {
+				return fmt.Errorf("--frozen: locked package %s has no store path for %s", lp.ID, system)
 			}
-			if lp.TypesPath != "" {
-				checkPath(lp.TypesPath)
-				typesPaths[lp.StorePath] = lp.TypesPath
+			checkPath(art.StorePath)
+			if art.SrcPath != "" {
+				checkPath(art.SrcPath)
+				srcPaths[art.StorePath] = art.SrcPath
+			}
+			if art.TypesPath != "" {
+				checkPath(art.TypesPath)
+				typesPaths[art.StorePath] = art.TypesPath
 			}
 		}
 	}
 
 	// Check ONLY toolchains for ecosystems actually used by targetApps!
+	tc := lf.ToolchainsFor(system)
 	if activeEcoSet["js"] {
-		checkPath(lf.Toolchains.NodeJS)
-		checkPath(lf.Toolchains.TypeScript)
+		checkPath(tc.NodeJS)
+		checkPath(tc.TypeScript)
 	}
 	if activeEcoSet["go"] {
-		checkPath(lf.Toolchains.Go)
-		checkPath(lf.Toolchains.GoStdlibCache)
-		checkPath(lf.Toolchains.GoCompile)
+		checkPath(tc.Go)
+		checkPath(tc.GoStdlibCache)
+		checkPath(tc.GoStdlibCacheCgo)
+		checkPath(tc.GoCompile)
+		checkPath(tc.GoCC)
 	}
 	if activeEcoSet["rust"] {
-		checkPath(lf.Toolchains.Rustc)
-		checkPath(lf.Toolchains.LinkerCC)
+		checkPath(tc.Rustc)
+		checkPath(tc.LinkerCC)
 	}
 
 	if len(missing) > 0 {
 		pulled := false
-		for _, sub := range runner.Substituters {
+		for _, sub := range runner.EffectiveSubstituters() {
 			if err := runner.CopyFromCache(sub, missing); err == nil {
 				pulled = true
 				break
@@ -571,10 +572,7 @@ func runFrozenAppsInstall(
 		appNames = append(appNames, app.Name)
 		directs := make([]nix.DirectSelection, 0, len(la.Directs))
 		for _, d := range la.Directs {
-			sp := d.StorePath
-			if sp == "" {
-				sp = pkgByID[d.ID].StorePath
-			}
+			sp := pkgByID[d.ID].StorePathFor(system)
 			pm, err := nix.LoadPkgManifest(sp)
 			if err != nil {
 				return err
@@ -594,6 +592,7 @@ func runFrozenAppsInstall(
 		}
 		report, err := shim.AssembleAll(&shim.Context{
 			ProjectDir:       projectDir,
+			System:           system,
 			Manifest:         m,
 			Lockfile:         lf,
 			Graph:            graph,

@@ -1,6 +1,6 @@
 {
   "github.com/emersion/go-sasl": ["v0.0.0-20241020182733-b788ff22d5a6","gomod:github.com/emersion/go-sasl@v0.0.0-20241020182733-b788ff22d5a6","sha256-um2h7FPUYCXbJhAYclVE356QzJuJX9e+xAO22fE+/gs=",1729448853],
-  "github.com/emicklei/go-restful": ["v2.16.0+incompatible","gomod:github.com/emicklei/go-restful@v2.16.0+incompatible","sha256-lvatxAI87ud8+lBtrEdyyseNAVIFG9NMLSk9rGFug3A=",1657566896,["github.com/json-iterator/go"]],
+  "github.com/emicklei/go-restful": ["v2.16.0+incompatible","gomod:github.com/emicklei/go-restful@v2.16.0+incompatible","sha256-lvatxAI87ud8+lBtrEdyyseNAVIFG9NMLSk9rGFug3A=",1657566896,["github.com/json-iterator/go"],{"skip":["examples/msgpack"]}],
   "github.com/emicklei/go-restful/v3": ["v3.14.0","gomod:github.com/emicklei/go-restful/v3@v3.14.0","sha256-yREF11rtQ4grN1Hk8hHN8O3NqjRCJ/OaQFpyAkKAOto=",1791493877],
   "github.com/emirpasic/gods": ["v1.18.1","gomod:github.com/emirpasic/gods@v1.18.1","sha256-WFnd926j8E3OA9KclvaG6iLIk7rQkcgym5sISUx8U1o=",1650305728],
   "github.com/emirpasic/gods/v2": ["v2.0.0-alpha","gomod:github.com/emirpasic/gods/v2@v2.0.0-alpha","sha256-ZLS7/Sc+ubdcHn+iMOwnbRSlyTP483L/FgoHg6/7Xqw=",1704585977]

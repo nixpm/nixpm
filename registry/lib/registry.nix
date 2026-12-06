@@ -316,6 +316,7 @@ let
           // (lib.optionalAttrs (extra ? pkg) { packageName = extra.pkg; })
           // (lib.optionalAttrs (extra ? pkgs) { pkgs = extra.pkgs; })
           // (lib.optionalAttrs (extra ? skip) { skip = extra.skip; })
+          // (lib.optionalAttrs (extra ? allowIncomplete) { allowIncomplete = extra.allowIncomplete; })
           // (lib.optionalAttrs (extra ? bins) { bins = extra.bins; })
           // (lib.optionalAttrs (extra ? cgo) { cgo = extra.cgo; })
           // (lib.optionalAttrs (extra ? srcSubdir) { srcSubdir = extra.srcSubdir; })
@@ -717,7 +718,9 @@ let
     esbuild = ecosystems.js.esbuildPackage;
     go = pkgs.go;
     go-stdlib-cache = ecosystems.go.stdlibCache;
+    go-stdlib-cache-cgo = ecosystems.go.stdlibCacheCgo;
     go-compile = ecosystems.go.goCompileHelper;
+    go-cc = pkgs.stdenv.cc;
     rustc = ecosystems.rust.rustc;
     cc = ecosystems.rust.moldLinker;
   };

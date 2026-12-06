@@ -29,7 +29,7 @@ fi
 R2_BUCKET="${R2_BUCKET:-nixpm-cache-prod}"
 SKIP_SUBSTITUTER="${SKIP_SUBSTITUTER:-https://cache.nixos.org}"
 DEDUPE_JOBS="${DEDUPE_JOBS:-32}"
-S3_URI="s3://${R2_BUCKET}?endpoint=https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com&region=auto&compression=zstd&compression-level=9&parallel-compression=true&write-nar-listing=1&ls-compression=br"
+S3_URI="s3://${R2_BUCKET}?endpoint=https://${CF_ACCOUNT_ID}.r2.cloudflarestorage.com&region=auto&compression=zstd&compression-level=9&parallel-compression=true"
 
 echo "==> Computing topologically ordered runtime closure for $# root store path(s)..."
 ALL_PATHS=()

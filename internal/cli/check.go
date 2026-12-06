@@ -251,9 +251,18 @@ func cmdCheck(args []string) error {
 		}
 
 		if *verifyStore {
+			hostSys, _ := nix.NewRunner(nil, nil).CurrentSystem()
+			if hostSys == "" {
+				hostSys = lf.DefaultSystem()
+			}
 			for _, p := range lf.Packages {
-				if _, err := nix.LoadPkgManifest(p.StorePath); err != nil {
-					addErr("store integrity: %s (%s): %v", p.ID, p.StorePath, err)
+				sp := p.StorePathFor(hostSys)
+				if sp == "" {
+					addErr("store integrity: %s has no locked store path for %s", p.ID, hostSys)
+					continue
+				}
+				if _, err := nix.LoadPkgManifest(sp); err != nil {
+					addErr("store integrity: %s (%s): %v", p.ID, sp, err)
 				}
 			}
 		}

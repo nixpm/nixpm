@@ -1,5 +1,5 @@
 {
-  "github.com/francoispqt/gojay": ["v1.2.13","gomod:github.com/francoispqt/gojay@v1.2.13","sha256-CyOitc5byCMgLisuoFk1zs8hAVcgOxOYUmR4iDjATFA=",1560235351],
+  "github.com/francoispqt/gojay": ["v1.2.13","gomod:github.com/francoispqt/gojay@v1.2.13","sha256-CyOitc5byCMgLisuoFk1zs8hAVcgOxOYUmR4iDjATFA=",1560235351,[],{"skip":["benchmarks","examples/websocket/client","examples/websocket/comm","examples/websocket/server","gojay/codegen"]}],
   "github.com/franela/goblin": ["v0.0.0-20211003143422-0a4f594942bf","gomod:github.com/franela/goblin@v0.0.0-20211003143422-0a4f594942bf","sha256-WVmo9Lhxe6IOr5msRJUtLI435aBR7VmB0IBwCZochp4=",1633271662],
   "github.com/franela/goreq": ["v0.0.0-20171204163338-bcd34c9993f8","gomod:github.com/franela/goreq@v0.0.0-20171204163338-bcd34c9993f8","sha256-KP6AZiqnzS6+CLUAJdDHb3OrlPAqJ/KTvUQ/vLZSt7A=",1512405218],
   "github.com/freddierice/go-losetup": ["v0.0.0-20220711213114-2a14873012db","gomod:github.com/freddierice/go-losetup@v0.0.0-20220711213114-2a14873012db","sha256-lZZqvFitEFVXSIamuN5GgB8Vh3yDIG5l1+katv3fNDE=",1657575074,["golang.org/x/sys"]]

@@ -26,11 +26,18 @@ type Options struct {
 	BaseImportCfg   string
 	Pkgs            []string
 	Skip            []string
+	BuildTags       []string
 	LinkMain        string
 	LinkOut         string
 	LinkFlags       string // defaults to "-s -w"
 	EmitDwarf       bool
 	AllowIncomplete bool
+	AllowZero       bool   // allow 0 library packages (e.g. pre-compiling intra-module libs before testing a main-only module)
+	CgoEnabled      bool   // enable CGO_ENABLED=1 and external C linker when linking
+	CC              string // optional C compiler path for -extld when CgoEnabled=true
+	ExtLdFlags      string // optional -extldflags for external linking (e.g. -Wl,-rpath,...)
+	GOOS            string // optional GOOS override
+	GOARCH          string // optional GOARCH override
 }
 
 type pkgTask struct {
@@ -85,14 +92,30 @@ func Run(opts Options) (int, error) {
 		return 0, fmt.Errorf("detecting GOROOT: %w", err)
 	}
 
+	goos := opts.GOOS
+	if goos == "" {
+		goos = envOr("GOOS", runtime.GOOS)
+	}
+	goarch := opts.GOARCH
+	if goarch == "" {
+		goarch = envOr("GOARCH", runtime.GOARCH)
+	}
+	cgoVal := "0"
+	if opts.CgoEnabled {
+		cgoVal = "1"
+	}
+
 	ctx := build.Default
-	ctx.GOOS = envOr("GOOS", runtime.GOOS)
-	ctx.GOARCH = envOr("GOARCH", runtime.GOARCH)
-	ctx.CgoEnabled = false
+	ctx.GOOS = goos
+	ctx.GOARCH = goarch
+	ctx.CgoEnabled = opts.CgoEnabled
 	ctx.GOROOT = goroot
 	ctx.GOPATH = ""
 	ctx.UseAllFiles = false
-	ctx.BuildTags = splitNonEmpty(os.Getenv("NIXPM_GO_TAGS"), ",")
+	var tags []string
+	tags = append(tags, splitNonEmpty(os.Getenv("NIXPM_GO_TAGS"), ",")...)
+	tags = append(tags, opts.BuildTags...)
+	ctx.BuildTags = tags
 
 	onlyPkgs := toSet(opts.Pkgs)
 	skipPkgs := toSet(opts.Skip)
@@ -161,7 +184,7 @@ func Run(opts Options) (int, error) {
 					compilePkgPath = "main"
 					archivePath = filepath.Join(tmpDir, "main.a")
 				}
-				err := compileOne(goBinPath, goroot, goLang, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, t, archivePath)
+				err := compileOne(goBinPath, goroot, goLang, goos, goarch, cgoVal, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, t, archivePath)
 				results[i] = waveResult{task: t, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
 			}
 		} else {
@@ -180,7 +203,7 @@ func Run(opts Options) (int, error) {
 						compilePkgPath = "main"
 						archivePath = filepath.Join(tmpDir, "main.a")
 					}
-					err := compileOne(goBinPath, goroot, goLang, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
+					err := compileOne(goBinPath, goroot, goLang, goos, goarch, cgoVal, absSrc, opts.Module, opts.EmitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
 					results[idx] = waveResult{task: task, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
 				}(i, t)
 			}
@@ -227,8 +250,16 @@ func Run(opts Options) (int, error) {
 			return len(compiled), fmt.Errorf("mkdir link-out parent: %w", err)
 		}
 		linkArgs := []string{"-buildid=", "-importcfg", workCfgPath}
-		for _, f := range strings.Fields(opts.LinkFlags) {
+		for _, f := range SplitShellArgs(opts.LinkFlags) {
 			linkArgs = append(linkArgs, f)
+		}
+		if opts.CgoEnabled {
+			if opts.CC != "" {
+				linkArgs = append(linkArgs, "-extld", opts.CC)
+			}
+			if opts.ExtLdFlags != "" {
+				linkArgs = append(linkArgs, "-extldflags", opts.ExtLdFlags)
+			}
 		}
 		linkArgs = append(linkArgs, "-o", opts.LinkOut, mainArchive)
 		linkBin := goToolBin(goroot, "link")
@@ -238,7 +269,10 @@ func Run(opts Options) (int, error) {
 		} else {
 			cmd = exec.Command(goBinPath, append([]string{"tool", "link"}, linkArgs...)...)
 		}
-		cmd.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
+		cmd.Env = append(os.Environ(), "CGO_ENABLED="+cgoVal, "GOOS="+goos, "GOARCH="+goarch, "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
+		if opts.CC != "" {
+			cmd.Env = append(cmd.Env, "CC="+opts.CC)
+		}
 		if out, err := cmd.CombinedOutput(); err != nil {
 			return len(compiled), fmt.Errorf("go tool link %s failed: %w\n%s", opts.LinkOut, err, string(out))
 		}
@@ -261,7 +295,7 @@ func Run(opts Options) (int, error) {
 		}
 	}
 
-	if len(exportedLines) == 0 {
+	if len(exportedLines) == 0 && !opts.AllowZero {
 		return 0, fmt.Errorf("module %s produced 0 compiled library packages", opts.Module)
 	}
 
@@ -324,13 +358,13 @@ func discoverPackages(ctx *build.Context, absSrc, modPath string, includeMain bo
 	return tasks, err
 }
 
-func compileOne(goBin, goroot, goLang, absSrc, modPath string, emitDwarf bool, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {
+func compileOne(goBin, goroot, goLang, goos, goarch, cgoVal, absSrc, modPath string, emitDwarf bool, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {
 	pkgWork := filepath.Join(tmpDir, encodeArchiveName(t.importPath))
 	if err := os.MkdirAll(pkgWork, 0o755); err != nil {
 		return err
 	}
 
-	env := append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
+	env := append(os.Environ(), "CGO_ENABLED="+cgoVal, "GOOS="+goos, "GOARCH="+goarch, "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
 
 	var embedCfgPath string
 	if len(t.bpkg.EmbedPatterns) > 0 {
@@ -373,8 +407,8 @@ func compileOne(goBin, goroot, goLang, absSrc, modPath string, emitDwarf bool, t
 			"-I", pkgWork,
 			"-I", t.absDir,
 			"-I", includeDir,
-			"-D", "GOOS_" + envOr("GOOS", runtime.GOOS),
-			"-D", "GOARCH_" + envOr("GOARCH", runtime.GOARCH),
+			"-D", "GOOS_" + goos,
+			"-D", "GOARCH_" + goarch,
 			"-gensymabis",
 			"-o", symabisPath,
 		}
@@ -672,4 +706,66 @@ func toSet(items []string) map[string]bool {
 		m[cleanRel(it)] = true
 	}
 	return m
+}
+
+// WriteEmbedCfg builds and writes a Go `-embedcfg` JSON file for pkgDir + patterns.
+func WriteEmbedCfg(pkgDir string, patterns []string, outPath string) error {
+	ecfg, err := buildEmbedCfg(pkgDir, patterns)
+	if err != nil {
+		return err
+	}
+	data, err := json.Marshal(ecfg)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(outPath, data, 0o644)
+}
+
+// ReadGoModLang returns the `-lang=goX.Y` string parsed from go.mod in srcDir, or "".
+func ReadGoModLang(srcDir string) string {
+	return readGoModLang(srcDir)
+}
+
+// SplitShellArgs splits a flag string like `-s -w -X 'main.ver=1.0 2'` respecting single/double quotes.
+func SplitShellArgs(s string) []string {
+	var args []string
+	var cur strings.Builder
+	inSingle, inDouble, escaped, hasToken := false, false, false, false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if escaped {
+			cur.WriteByte(c)
+			escaped = false
+			hasToken = true
+			continue
+		}
+		if c == '\\' && !inSingle {
+			escaped = true
+			continue
+		}
+		if c == '\'' && !inDouble {
+			inSingle = !inSingle
+			hasToken = true
+			continue
+		}
+		if c == '"' && !inSingle {
+			inDouble = !inDouble
+			hasToken = true
+			continue
+		}
+		if (c == ' ' || c == '\t' || c == '\n' || c == '\r') && !inSingle && !inDouble {
+			if hasToken {
+				args = append(args, cur.String())
+				cur.Reset()
+				hasToken = false
+			}
+			continue
+		}
+		cur.WriteByte(c)
+		hasToken = true
+	}
+	if hasToken {
+		args = append(args, cur.String())
+	}
+	return args
 }

@@ -45,13 +45,17 @@ func cmdDoctor(args []string) error {
 		return err
 	}
 
+	hostSys, _ := nix.NewRunner(nil, nil).CurrentSystem()
+	if hostSys == "" || !lf.HasSystem(hostSys) {
+		hostSys = lf.DefaultSystem()
+	}
 	issues := 0
 	var totalNarBytes int64
 	scopeNote := ""
 	if effectiveAppFlag != "" {
 		scopeNote = fmt.Sprintf(" [app: %s]", effectiveAppFlag)
 	}
-	fmt.Printf("nixpm doctor — %s@%s%s (%s)\n", m.Project.Name, m.Project.Version, scopeNote, lf.System)
+	fmt.Printf("nixpm doctor — %s@%s%s (%s; locked systems: %s)\n", m.Project.Name, m.Project.Version, scopeNote, hostSys, strings.Join(lf.Systems(), ", "))
 	if len(lf.Registries) > 1 {
 		fmt.Printf("Registries (%d pinned snapshots):\n", len(lf.Registries))
 		for name, r := range lf.Registries {
@@ -78,15 +82,21 @@ func cmdDoctor(args []string) error {
 	advisories := 0
 	var loadedManifests []*nix.PkgManifest
 	for _, pkg := range pkgsToCheck {
-		totalNarBytes += pkg.NarSize
-		pm, err := nix.LoadPkgManifest(pkg.StorePath)
+		art, ok := pkg.ArtifactFor(hostSys)
+		if !ok {
+			fmt.Printf("  [FAIL] %s: missing locked platform entry for %s\n", pkg.ID, hostSys)
+			issues++
+			continue
+		}
+		totalNarBytes += art.NarSize
+		pm, err := nix.LoadPkgManifest(art.StorePath)
 		if err != nil {
 			fmt.Printf("  [FAIL] %s: %v\n", pkg.ID, err)
 			issues++
 			continue
 		}
 		loadedManifests = append(loadedManifests, pm)
-		artPath := filepath.Join(pkg.StorePath, pm.Artifacts.Lib)
+		artPath := filepath.Join(art.StorePath, pm.Artifacts.Lib)
 		if _, err := os.Stat(artPath); err != nil {
 			fmt.Printf("  [FAIL] %s: missing artifact %s\n", pkg.ID, artPath)
 			issues++
@@ -123,18 +133,25 @@ func cmdDoctor(args []string) error {
 	}
 
 	// 2. Verify pinned toolchains for active ecosystems in scope
+	tc := lf.ToolchainsFor(hostSys)
 	tcChecks := map[string]string{}
 	if ecosToCheck["js"] {
-		tcChecks["node"] = lf.Toolchains.NodeJS
-		tcChecks["tsc"] = lf.Toolchains.TypeScript
+		tcChecks["node"] = tc.NodeJS
+		tcChecks["tsc"] = tc.TypeScript
 	}
 	if ecosToCheck["go"] {
-		tcChecks["go"] = lf.Toolchains.Go
-		tcChecks["go-stdlib-cache"] = lf.Toolchains.GoStdlibCache
+		tcChecks["go"] = tc.Go
+		tcChecks["go-stdlib-cache"] = tc.GoStdlibCache
+		if tc.GoStdlibCacheCgo != "" {
+			tcChecks["go-stdlib-cache-cgo"] = tc.GoStdlibCacheCgo
+		}
+		if tc.GoCC != "" {
+			tcChecks["go-cc"] = tc.GoCC
+		}
 	}
 	if ecosToCheck["rust"] {
-		tcChecks["rustc"] = lf.Toolchains.Rustc
-		tcChecks["cc"] = lf.Toolchains.LinkerCC
+		tcChecks["rustc"] = tc.Rustc
+		tcChecks["cc"] = tc.LinkerCC
 	}
 	tcOK := 0
 	for name, p := range tcChecks {

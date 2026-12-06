@@ -99,6 +99,32 @@ type GoBuildConfig struct {
 	Entry          string
 	Output         string
 	GenerateVendor bool
+	Tags           []string
+	LDFlags        string
+	CgoEnabled     bool
+}
+
+// OCIConfig customizes `nixpm package --oci` container image generation.
+type OCIConfig struct {
+	ImageName     string            // Optional default image repository name
+	Tag           string            // Optional default image tag
+	Entrypoint    []string          // Custom Entrypoint (defaults to ["/bin/<pkg>"])
+	Cmd           []string          // Optional Cmd arguments
+	Env           []string          // Additional env vars ("KEY=VALUE") merged onto PATH=/bin
+	Labels        map[string]string // OCI image labels
+	ExposedPorts  []string          // Exposed ports (e.g. ["8080/tcp", "9090/tcp"])
+	ExtraPackages []string          // Extra nixpkgs runtime packages (e.g. ["ca-certificates", "tzdata"])
+	ExtraBinaries map[string]string // Extra Go binaries to compile into /bin/<name> (name -> entry dir)
+	TargetSystem  string            // Target Nix system for OCI image (e.g. "x86_64-linux" for Darwin->Linux cross-builds)
+	User          string            // Optional OCI User (e.g. "65532:65532")
+	WorkingDir    string            // Optional OCI WorkingDir (e.g. "/app")
+}
+
+func (o OCIConfig) IsEmpty() bool {
+	return o.ImageName == "" && o.Tag == "" && len(o.Entrypoint) == 0 && len(o.Cmd) == 0 &&
+		len(o.Env) == 0 && len(o.Labels) == 0 && len(o.ExposedPorts) == 0 &&
+		len(o.ExtraPackages) == 0 && len(o.ExtraBinaries) == 0 &&
+		o.TargetSystem == "" && o.User == "" && o.WorkingDir == ""
 }
 
 type RustBuildConfig struct {
@@ -163,6 +189,7 @@ type AppConfig struct {
 	Deps       map[string][]DepSpec // Per-app direct deps ([apps.<name>.deps.<eco>])
 	Tasks      map[string]string    // Per-app named shell tasks ([apps.<name>.tasks])
 	Build      BuildConfig          // Per-app build configuration
+	OCI        OCIConfig            // Per-app OCI container configuration ([apps.<name>.oci])
 	SourceFile string               // Non-empty when loaded from an included child manifest (e.g. "apps/web/nixpm.toml")
 }
 
@@ -178,6 +205,7 @@ type Manifest struct {
 	Apps       map[string]*AppConfig     // named monorepo apps under [apps.<name>] or included child manifests
 	Tasks      map[string]string         // root-level named shell tasks ([tasks])
 	Build      BuildConfig
+	OCI        OCIConfig // OCI container configuration ([oci])
 }
 
 func NewDefault(name, registryURL string) *Manifest {
@@ -344,10 +372,7 @@ func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
 		app.Build.JS.OutDir = asString(bjs["out_dir"])
 	}
 	if bgo, ok := doc.Sections["build.go"]; ok {
-		app.Build.Go.Module = asString(bgo["module"])
-		app.Build.Go.Entry = asString(bgo["entry"])
-		app.Build.Go.Output = asString(bgo["output"])
-		app.Build.Go.GenerateVendor = asBool(bgo["generate_vendor"])
+		parseGoBuildSection(&app.Build.Go, bgo)
 	}
 	if brs, ok := doc.Sections["build.rust"]; ok {
 		app.Build.Rust.Entry = asString(brs["entry"])
@@ -356,11 +381,87 @@ func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
 		app.Build.Rust.CrateName = asString(brs["crate_name"])
 		app.Build.Rust.OptLevel = asString(brs["opt_level"])
 	}
+	parseOCISections(doc, "oci", &app.OCI)
 	if app.Lang == "" {
 		app.Lang = inferAppLang(app, appSec)
 	}
 	applyFlatAppBuildFields(app, appSec)
 	return app, nil
+}
+
+func parseGoBuildSection(dst *GoBuildConfig, sec map[string]any) {
+	dst.Module = asString(sec["module"])
+	dst.Entry = asString(sec["entry"])
+	dst.Output = asString(sec["output"])
+	dst.GenerateVendor = asBool(sec["generate_vendor"])
+	dst.Tags = asStringSlice(sec["tags"])
+	dst.LDFlags = asString(sec["ldflags"])
+	dst.CgoEnabled = asBool(sec["cgo_enabled"])
+}
+
+func asStringMap(v any) map[string]string {
+	m, ok := v.(map[string]any)
+	if !ok || len(m) == 0 {
+		return nil
+	}
+	out := make(map[string]string, len(m))
+	for k, val := range m {
+		if s := asString(val); s != "" {
+			out[k] = s
+		}
+	}
+	return out
+}
+
+func parseOCISections(doc *Document, prefix string, dst *OCIConfig) {
+	if sec, ok := doc.Sections[prefix]; ok {
+		dst.ImageName = asString(sec["image_name"])
+		dst.Tag = asString(sec["tag"])
+		dst.Entrypoint = asStringSlice(sec["entrypoint"])
+		dst.Cmd = asStringSlice(sec["cmd"])
+		dst.Env = asStringSlice(sec["env"])
+		dst.ExposedPorts = asStringSlice(sec["exposed_ports"])
+		dst.ExtraPackages = asStringSlice(sec["extra_packages"])
+		dst.TargetSystem = asString(sec["target_system"])
+		dst.User = asString(sec["user"])
+		dst.WorkingDir = asString(sec["working_dir"])
+		if lm := asStringMap(sec["labels"]); len(lm) > 0 {
+			if dst.Labels == nil {
+				dst.Labels = map[string]string{}
+			}
+			for k, v := range lm {
+				dst.Labels[k] = v
+			}
+		}
+		if eb := asStringMap(sec["extra_binaries"]); len(eb) > 0 {
+			if dst.ExtraBinaries == nil {
+				dst.ExtraBinaries = map[string]string{}
+			}
+			for k, v := range eb {
+				dst.ExtraBinaries[k] = v
+			}
+		}
+	}
+	if sec, ok := doc.Sections[prefix+".labels"]; ok {
+		if dst.Labels == nil {
+			dst.Labels = map[string]string{}
+		}
+		for k, v := range sec {
+			if s := asString(v); s != "" {
+				dst.Labels[k] = s
+			}
+		}
+	}
+	if sec, ok := doc.Sections[prefix+".extra_binaries"]; ok {
+		if dst.ExtraBinaries == nil {
+			dst.ExtraBinaries = map[string]string{}
+		}
+		for k, v := range sec {
+			if s := asString(v); s != "" {
+				dst.ExtraBinaries[k] = s
+			}
+		}
+	}
 }
 
 func ParseManifest(content string) (*Manifest, error) {
@@ -487,10 +588,7 @@ func ParseManifest(content string) (*Manifest, error) {
 		m.Build.JS.OutDir = asString(bjs["out_dir"])
 	}
 	if bgo, ok := doc.Sections["build.go"]; ok {
-		m.Build.Go.Module = asString(bgo["module"])
-		m.Build.Go.Entry = asString(bgo["entry"])
-		m.Build.Go.Output = asString(bgo["output"])
-		m.Build.Go.GenerateVendor = asBool(bgo["generate_vendor"])
+		parseGoBuildSection(&m.Build.Go, bgo)
 	}
 	if brs, ok := doc.Sections["build.rust"]; ok {
 		m.Build.Rust.Entry = asString(brs["entry"])
@@ -499,6 +597,7 @@ func ParseManifest(content string) (*Manifest, error) {
 		m.Build.Rust.CrateName = asString(brs["crate_name"])
 		m.Build.Rust.OptLevel = asString(brs["opt_level"])
 	}
+	parseOCISections(doc, "oci", &m.OCI)
 
 	if tasksSec, ok := doc.Sections["tasks"]; ok {
 		for _, k := range sortedKeys(tasksSec) {
@@ -579,7 +678,8 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 			flatFields[appName] = sec
 
 		case 2:
-			if parts[1] == "tasks" {
+			switch parts[1] {
+			case "tasks":
 				for _, k := range sortedKeys(sec) {
 					cmd := asString(sec[k])
 					if cmd == "" {
@@ -587,12 +687,20 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 					}
 					app.Tasks[k] = cmd
 				}
-			} else {
+			case "oci":
+				parseOCISections(doc, "apps."+appName+".oci", &app.OCI)
+			default:
 				return fmt.Errorf("[%s]: unsupported app subsection %q", secName, parts[1])
 			}
 
 		case 3:
 			switch parts[1] {
+			case "oci":
+				if parts[2] == "labels" || parts[2] == "extra_binaries" {
+					parseOCISections(doc, "apps."+appName+".oci", &app.OCI)
+				} else {
+					return fmt.Errorf("[%s]: unsupported oci subsection %q", secName, parts[2])
+				}
 			case "deps":
 				eco := parts[2]
 				switch eco {
@@ -615,10 +723,7 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 					app.Build.JS.TypeScript = asBool(sec["typescript"])
 					app.Build.JS.OutDir = asString(sec["out_dir"])
 				case "go":
-					app.Build.Go.Module = asString(sec["module"])
-					app.Build.Go.Entry = asString(sec["entry"])
-					app.Build.Go.Output = asString(sec["output"])
-					app.Build.Go.GenerateVendor = asBool(sec["generate_vendor"])
+					parseGoBuildSection(&app.Build.Go, sec)
 				case "rust":
 					app.Build.Rust.Entry = asString(sec["entry"])
 					app.Build.Rust.Edition = asString(sec["edition"])
@@ -675,6 +780,15 @@ func applyFlatAppBuildFields(app *AppConfig, sec map[string]any) {
 		}
 		if !app.Build.Go.GenerateVendor {
 			app.Build.Go.GenerateVendor = asBool(sec["generate_vendor"])
+		}
+		if len(app.Build.Go.Tags) == 0 {
+			app.Build.Go.Tags = asStringSlice(sec["tags"])
+		}
+		if app.Build.Go.LDFlags == "" {
+			app.Build.Go.LDFlags = asString(sec["ldflags"])
+		}
+		if !app.Build.Go.CgoEnabled {
+			app.Build.Go.CgoEnabled = asBool(sec["cgo_enabled"])
 		}
 	case "rust":
 		if app.Build.Rust.Entry == "" {
@@ -1699,6 +1813,9 @@ func (m *Manifest) Serialize() string {
 				fmt.Fprintf(&b, "%s = %s\n", formatKey(k), formatValue(app.Tasks[k]))
 			}
 		}
+		if !app.OCI.IsEmpty() {
+			writeOCISection(&b, "apps."+appName+".oci", app.OCI)
+		}
 	}
 
 	if len(m.Tasks) > 0 {
@@ -1726,7 +1843,8 @@ func (m *Manifest) Serialize() string {
 		}
 	}
 
-	if m.Build.Go.Module != "" || m.Build.Go.Entry != "" || m.Build.Go.Output != "" {
+	if m.Build.Go.Module != "" || m.Build.Go.Entry != "" || m.Build.Go.Output != "" ||
+		m.Build.Go.GenerateVendor || len(m.Build.Go.Tags) > 0 || m.Build.Go.LDFlags != "" || m.Build.Go.CgoEnabled {
 		b.WriteString("\n[build.go]\n")
 		if m.Build.Go.Module != "" {
 			fmt.Fprintf(&b, "module = %s\n", formatValue(m.Build.Go.Module))
@@ -1740,6 +1858,19 @@ func (m *Manifest) Serialize() string {
 		if m.Build.Go.GenerateVendor {
 			fmt.Fprintf(&b, "generate_vendor = true\n")
 		}
+		if len(m.Build.Go.Tags) > 0 {
+			fmt.Fprintf(&b, "tags = %s\n", formatValue(m.Build.Go.Tags))
+		}
+		if m.Build.Go.LDFlags != "" {
+			fmt.Fprintf(&b, "ldflags = %s\n", formatValue(m.Build.Go.LDFlags))
+		}
+		if m.Build.Go.CgoEnabled {
+			fmt.Fprintf(&b, "cgo_enabled = true\n")
+		}
+	}
+
+	if !m.OCI.IsEmpty() {
+		writeOCISection(&b, "oci", m.OCI)
 	}
 
 	if m.Build.Rust.Entry != "" || m.Build.Rust.Output != "" || m.Build.Rust.Edition != "" {
@@ -1762,6 +1893,62 @@ func (m *Manifest) Serialize() string {
 	}
 
 	return b.String()
+}
+
+func writeOCISection(b *strings.Builder, section string, oci OCIConfig) {
+	fmt.Fprintf(b, "\n[%s]\n", section)
+	if oci.ImageName != "" {
+		fmt.Fprintf(b, "image_name = %s\n", formatValue(oci.ImageName))
+	}
+	if oci.Tag != "" {
+		fmt.Fprintf(b, "tag = %s\n", formatValue(oci.Tag))
+	}
+	if len(oci.Entrypoint) > 0 {
+		fmt.Fprintf(b, "entrypoint = %s\n", formatValue(oci.Entrypoint))
+	}
+	if len(oci.Cmd) > 0 {
+		fmt.Fprintf(b, "cmd = %s\n", formatValue(oci.Cmd))
+	}
+	if len(oci.Env) > 0 {
+		fmt.Fprintf(b, "env = %s\n", formatValue(oci.Env))
+	}
+	if len(oci.ExposedPorts) > 0 {
+		fmt.Fprintf(b, "exposed_ports = %s\n", formatValue(oci.ExposedPorts))
+	}
+	if len(oci.ExtraPackages) > 0 {
+		fmt.Fprintf(b, "extra_packages = %s\n", formatValue(oci.ExtraPackages))
+	}
+	if oci.TargetSystem != "" {
+		fmt.Fprintf(b, "target_system = %s\n", formatValue(oci.TargetSystem))
+	}
+	if oci.User != "" {
+		fmt.Fprintf(b, "user = %s\n", formatValue(oci.User))
+	}
+	if oci.WorkingDir != "" {
+		fmt.Fprintf(b, "working_dir = %s\n", formatValue(oci.WorkingDir))
+	}
+	if len(oci.Labels) > 0 {
+		fmt.Fprintf(b, "\n[%s.labels]\n", section)
+		keys := make([]string, 0, len(oci.Labels))
+		for k := range oci.Labels {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			fmt.Fprintf(b, "%s = %s\n", formatKey(k), formatValue(oci.Labels[k]))
+		}
+	}
+	if len(oci.ExtraBinaries) > 0 {
+		fmt.Fprintf(b, "\n[%s.extra_binaries]\n", section)
+		keys := make([]string, 0, len(oci.ExtraBinaries))
+		for k := range oci.ExtraBinaries {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			fmt.Fprintf(b, "%s = %s\n", formatKey(k), formatValue(oci.ExtraBinaries[k]))
+		}
+	}
 }
 
 func writeDepLine(b *strings.Builder, d DepSpec) {
@@ -1835,6 +2022,15 @@ func writeAppBody(b *strings.Builder, app *AppConfig, includeDir bool) {
 		}
 		if app.Build.Go.GenerateVendor {
 			fmt.Fprintf(b, "generate_vendor = true\n")
+		}
+		if len(app.Build.Go.Tags) > 0 {
+			fmt.Fprintf(b, "tags = %s\n", formatValue(app.Build.Go.Tags))
+		}
+		if app.Build.Go.LDFlags != "" {
+			fmt.Fprintf(b, "ldflags = %s\n", formatValue(app.Build.Go.LDFlags))
+		}
+		if app.Build.Go.CgoEnabled {
+			fmt.Fprintf(b, "cgo_enabled = true\n")
 		}
 	case "rust":
 		if app.Build.Rust.Entry != "" {

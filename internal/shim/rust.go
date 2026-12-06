@@ -29,7 +29,8 @@ func assembleRust(ctx *Context, report *AssemblyReport) error {
 	var args []string
 
 	// Pinned C linker from the exact Nix toolchain
-	linker := ctx.Lockfile.Toolchains.LinkerCC
+	tc := ctx.toolchains()
+	linker := tc.LinkerCC
 	if linker == "" {
 		for _, pkg := range ctx.Graph.Ordered {
 			if pkg.Ecosystem == "rust" {
@@ -43,7 +44,7 @@ func assembleRust(ctx *Context, report *AssemblyReport) error {
 	if linker != "" {
 		args = append(args, "-C", "linker="+linker)
 	}
-	if moldBinDir := ctx.Lockfile.Toolchains.LinkerMold; moldBinDir != "" {
+	if moldBinDir := tc.LinkerMold; moldBinDir != "" {
 		args = append(args, "-C", "link-arg=-B"+moldBinDir, "-C", "link-arg=-fuse-ld=mold")
 	}
 

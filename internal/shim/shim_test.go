@@ -95,15 +95,17 @@ func TestAssembleAllShims(t *testing.T) {
 	m.Build.Rust.Entry = "src/main.rs"
 	lf := &manifest.Lockfile{
 		Schema: manifest.LockfileSchema,
-		System: "x86_64-linux",
-		Toolchains: manifest.LockedToolchains{
-			GoStdlibCache: stdlibDir,
-			LinkerCC:      "/fake/bin/cc",
+		Toolchains: map[string]manifest.LockedToolchains{
+			"x86_64-linux": {
+				GoStdlibCache: stdlibDir,
+				LinkerCC:      "/fake/bin/cc",
+			},
 		},
 	}
 
 	report, err := AssembleAll(&Context{
 		ProjectDir: projDir,
+		System:     "x86_64-linux",
 		Manifest:   m,
 		Lockfile:   lf,
 		Graph:      graph,
@@ -202,5 +204,97 @@ func TestAssembleAllShims(t *testing.T) {
 	}
 	if len(rp.Crates) != 2 {
 		t.Fatalf("expected 2 crates in rust-project.json (dep + local bin), got %d", len(rp.Crates))
+	}
+}
+
+func TestGoVendorModulesTxtAndGenerateVendor(t *testing.T) {
+	tmp := t.TempDir()
+	fakeStore := filepath.Join(tmp, "fake-store")
+	projDir := filepath.Join(tmp, "project")
+	_ = os.MkdirAll(projDir, 0o755)
+
+	stdlibDir := filepath.Join(fakeStore, "go-stdlib")
+	_ = os.MkdirAll(stdlibDir, 0o755)
+	_ = os.WriteFile(filepath.Join(stdlibDir, "stdlib.importcfg"), []byte("packagefile fmt=/fake/fmt.a\n"), 0o644)
+
+	// Go module whose version ALREADY starts with "v" and exports multiple subpackages
+	goPkg := filepath.Join(fakeStore, "nixpm-go-connect-v1.21.1")
+	goSrc := filepath.Join(fakeStore, "nixpm-go-connect-v1.21.1-source")
+	_ = os.MkdirAll(filepath.Join(goPkg, "lib"), 0o755)
+	_ = os.MkdirAll(goSrc, 0o755)
+	_ = os.WriteFile(filepath.Join(goPkg, "lib", "importcfg"), []byte(
+		"packagefile connectrpc.com/connect="+filepath.Join(goPkg, "lib", "root.a")+"\n"+
+			"packagefile connectrpc.com/connect/internal/gen="+filepath.Join(goPkg, "lib", "gen.a")+"\n",
+	), 0o644)
+
+	goMan := &nix.PkgManifest{
+		Schema:    nix.PkgABISchema,
+		ID:        "go/connectrpc.com/connect@v1.21.1",
+		Ecosystem: "go",
+		Name:      "connectrpc.com/connect",
+		Version:   "v1.21.1",
+		StorePath: goPkg,
+		Toolchain: map[string]any{"compiler": "go", "version": "1.27.3", "abi": "linux/amd64"},
+		Artifacts: nix.PkgArtifacts{Lib: "lib/importcfg"},
+		EcosystemMeta: map[string]any{
+			"importPath": "connectrpc.com/connect",
+		},
+	}
+
+	graph := &nix.ResolvedGraph{
+		Direct:  []nix.DirectSelection{{Ecosystem: "go", Manifest: goMan}},
+		ByPath:  map[string]*nix.PkgManifest{goPkg: goMan},
+		Ordered: []*nix.PkgManifest{goMan},
+	}
+
+	m := manifest.NewDefault("go-vendor-test", "path:./registry")
+	m.Build.Go.Module = "example.com/app"
+	m.Build.Go.GenerateVendor = true
+
+	lf := &manifest.Lockfile{
+		Schema: manifest.LockfileSchema,
+		Toolchains: map[string]manifest.LockedToolchains{
+			"x86_64-linux": {GoStdlibCache: stdlibDir},
+		},
+	}
+
+	_, err := AssembleAll(&Context{
+		ProjectDir: projDir,
+		System:     "x86_64-linux",
+		Manifest:   m,
+		Lockfile:   lf,
+		Graph:      graph,
+		SrcPaths:   map[string]string{goPkg: goSrc},
+	})
+	if err != nil {
+		t.Fatalf("AssembleAll failed: %v", err)
+	}
+
+	modTxtBytes, err := os.ReadFile(filepath.Join(projDir, ".nixpm", "go", "vendor", "modules.txt"))
+	if err != nil {
+		t.Fatalf("missing modules.txt: %v", err)
+	}
+	modTxt := string(modTxtBytes)
+	if strings.Contains(modTxt, "vv1.21.1") {
+		t.Fatalf("double-v bug in modules.txt:\n%s", modTxt)
+	}
+	for _, want := range []string{
+		"# connectrpc.com/connect v1.21.1",
+		"## explicit; go 1.27",
+		"connectrpc.com/connect\n",
+		"connectrpc.com/connect/internal/gen\n",
+	} {
+		if !strings.Contains(modTxt, want) {
+			t.Fatalf("modules.txt missing %q:\n%s", want, modTxt)
+		}
+	}
+
+	// Verify generate_vendor = true created top-level ./vendor symlink
+	vLink, err := os.Readlink(filepath.Join(projDir, "vendor"))
+	if err != nil {
+		t.Fatalf("expected ./vendor symlink when generate_vendor=true: %v", err)
+	}
+	if !strings.Contains(vLink, ".nixpm/go/vendor") {
+		t.Fatalf("unexpected ./vendor link target: %q", vLink)
 	}
 }

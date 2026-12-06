@@ -1,3 +1,3 @@
 {
-  "github.com/bytedance/sonic": ["v1.15.0","gomod:github.com/bytedance/sonic@v1.15.0","sha256-Ja3YHErwAncuxcrOP23fNEBw65/RdC5LDhii+Zhpj0c=",1769085674,["github.com/bytedance/gopkg","github.com/cloudwego/base64x","github.com/twitchyliquid64/golang-asm"]]
+  "github.com/bytedance/sonic": ["v1.15.5","gomod:github.com/bytedance/sonic@v1.15.5","sha256-ZbDuOB518iWeQhnO1RA/3TSl4W5VF4Dkz/zPtx86kYU=",1792995504,["github.com/bytedance/gopkg","github.com/bytedance/sonic/loader","github.com/cloudwego/base64x","github.com/klauspost/cpuid/v2","github.com/twitchyliquid64/golang-asm","golang.org/x/arch"]]
 }

@@ -4,23 +4,39 @@ import (
 	"flag"
 	"fmt"
 	"go/ast"
+	"go/build"
 	"go/parser"
 	"go/token"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"nixpm.dev/nixpm/internal/gocompile"
 	"nixpm.dev/nixpm/internal/manifest"
 	"nixpm.dev/nixpm/internal/shim"
 )
 
+type goTestOptions struct {
+	Tags    []string
+	Run     string
+	Verbose bool
+	Count   string
+	Timeout string
+	Short   bool
+	Race    bool
+	Filters []string
+}
+
 // cmdTest executes native unit tests across JS/TS (`node --test`), Go (`go tool compile` +
-// `testing.Main` against pre-compiled `.a` archives), and Rust (`rustc --test`) with ZERO
-// npm, Cargo, or GOPROXY! Supports --app, --affected, --all, and -j parallel execution.
+// `testing.MainStart` against pre-compiled `.a` archives), and Rust (`rustc --test`) with ZERO
+// npm, Cargo, or GOPROXY! Supports --app, --affected, --all, -j parallel execution, and
+// standard Go test flags (-tags, -run, -v, -count, -timeout, -short, -race, package filters).
 func cmdTest(args []string) error {
 	fs := flag.NewFlagSet("test", flag.ContinueOnError)
 	onlyJS := fs.Bool("js", false, "Test only JS/TS targets")
@@ -31,8 +47,29 @@ func cmdTest(args []string) error {
 	baseRef := fs.String("base", "HEAD", "Git base ref for --affected")
 	allApps := fs.Bool("all", false, "Test all monorepo apps even when running inside an app subdirectory")
 	jobs := fs.Int("j", 0, "Parallel concurrency across apps (default: NumCPU)")
-	if err := fs.Parse(reorderFlags(args, map[string]bool{"js": true, "go": true, "rust": true, "affected": true, "all": true})); err != nil {
+	tagsFlag := fs.String("tags", "", "Go build tags (comma- or space-separated)")
+	runFlag := fs.String("run", "", "Run only Go tests matching regexp (-test.run)")
+	verboseFlag := fs.Bool("v", false, "Verbose Go test output (-test.v)")
+	countFlag := fs.String("count", "", "Run each Go test N times (-test.count)")
+	timeoutFlag := fs.String("timeout", "", "Go test timeout duration (-test.timeout)")
+	shortFlag := fs.Bool("short", false, "Enable Go short test mode (-test.short)")
+	raceFlag := fs.Bool("race", false, "Enable Go data race detector (requires vendor / --with-src)")
+	if err := fs.Parse(reorderFlags(args, map[string]bool{
+		"js": true, "go": true, "rust": true, "affected": true, "all": true,
+		"v": true, "short": true, "race": true,
+	})); err != nil {
 		return err
+	}
+
+	goOpts := goTestOptions{
+		Tags:    splitTagsFlag(*tagsFlag),
+		Run:     *runFlag,
+		Verbose: *verboseFlag,
+		Count:   *countFlag,
+		Timeout: *timeoutFlag,
+		Short:   *shortFlag,
+		Race:    *raceFlag,
+		Filters: fs.Args(),
 	}
 
 	dir, err := findProjectDir()
@@ -55,7 +92,7 @@ func cmdTest(args []string) error {
 	}
 	if len(targetApps) > 0 {
 		return runAppsConcurrently(targetApps, *jobs, func(app *manifest.AppConfig) error {
-			return testAppTarget(dir, m, app)
+			return testAppTarget(dir, m, app, goOpts)
 		})
 	}
 
@@ -72,8 +109,8 @@ func cmdTest(args []string) error {
 		}
 		testedAny = true
 	}
-	if (!explicit && m.Build.Go.Entry != "") || *onlyGo {
-		if err := testGoWith(dir, dir, nixpmDir, m.Build.Go, m.Workspace.Go, ""); err != nil {
+	if (!explicit && (m.Build.Go.Entry != "" || m.Build.Go.Module != "")) || *onlyGo {
+		if err := testGoWith(dir, dir, nixpmDir, m.Build.Go, m.Workspace.Go, "", goOpts); err != nil {
 			return err
 		}
 		testedAny = true
@@ -90,7 +127,23 @@ func cmdTest(args []string) error {
 	return nil
 }
 
-func testAppTarget(projectDir string, m *manifest.Manifest, app *manifest.AppConfig) error {
+func splitTagsFlag(raw string) []string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return nil
+	}
+	var out []string
+	for _, field := range strings.FieldsFunc(raw, func(r rune) bool {
+		return r == ',' || unicode.IsSpace(r)
+	}) {
+		if field != "" {
+			out = append(out, field)
+		}
+	}
+	return out
+}
+
+func testAppTarget(projectDir string, m *manifest.Manifest, app *manifest.AppConfig, goOpts goTestOptions) error {
 	shimDir := shim.AppShimDir(projectDir, app.Name)
 	if _, err := os.Stat(shimDir); err != nil {
 		return fmt.Errorf("app %q shims not assembled yet — run 'nixpm install --app %s' first", app.Name, app.Name)
@@ -112,7 +165,7 @@ func testAppTarget(projectDir string, m *manifest.Manifest, app *manifest.AppCon
 		if err != nil {
 			return err
 		}
-		return testGoWith(projectDir, appDir, shimDir, app.Build.Go, gws, app.Name)
+		return testGoWith(projectDir, appDir, shimDir, app.Build.Go, gws, app.Name, goOpts)
 	case "rust":
 		rws, err := m.RustWorkspaceForApp(app)
 		if err != nil {
@@ -183,82 +236,91 @@ func testJSWith(projectDir, workDir, nixpmDir string, cfg manifest.JSBuildConfig
 	return nil
 }
 
-func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig, wsMembers []manifest.GoWorkspaceMember, appLabel string) error {
+func readModulePathFromGoMod(dir string) string {
+	data, err := os.ReadFile(filepath.Join(dir, "go.mod"))
+	if err != nil {
+		return ""
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if strings.HasPrefix(line, "module ") {
+			fields := strings.Fields(strings.TrimPrefix(line, "module "))
+			if len(fields) > 0 {
+				return strings.Trim(fields[0], `"`)
+			}
+		}
+	}
+	return ""
+}
+
+func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig, wsMembers []manifest.GoWorkspaceMember, appLabel string, goOpts goTestOptions) error {
 	start := time.Now()
 	goBin := filepath.Join(nixpmDir, "bin", "go")
 	goCompileBin := filepath.Join(nixpmDir, "bin", "nixpm-go-compile")
-	compileCfg := filepath.Join(nixpmDir, "go", "importcfg.compile")
-	goroot, _ := gocompile.GetGoRoot(goBin)
-	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0", "GOTELEMETRY=off")
-	if goroot != "" {
-		env = append(env, "GOROOT="+goroot)
-	}
-	compileTool := ""
-	linkTool := ""
-	if goroot != "" {
-		compileTool = gocompile.GoToolBin(goroot, "compile")
-		linkTool = gocompile.GoToolBin(goroot, "link")
-	}
 	tag := "go"
 	if appLabel != "" {
 		tag = appLabel + ":go"
 	}
 
+	// Merge build tags from [build.go].tags, NIXPM_GO_TAGS, and CLI -tags
+	var allTags []string
+	seenTag := make(map[string]bool)
+	addTag := func(t string) {
+		t = strings.TrimSpace(t)
+		if t != "" && !seenTag[t] {
+			seenTag[t] = true
+			allTags = append(allTags, t)
+		}
+	}
+	for _, t := range cfg.Tags {
+		addTag(t)
+	}
+	for _, t := range splitTagsFlag(os.Getenv("NIXPM_GO_TAGS")) {
+		addTag(t)
+	}
+	for _, t := range goOpts.Tags {
+		addTag(t)
+	}
+
+	// If -race is requested, run pinned `go test -race` offline against generated vendor/
+	if goOpts.Race {
+		return runGoRaceTest(workDir, nixpmDir, goBin, allTags, goOpts, tag, start)
+	}
+
+	useCgo, cgoCC, cgoExtLdFlags := resolveGoCgoSettings(nixpmDir, cfg)
+	compileCfg := selectGoImportCfg(nixpmDir, useCgo)
+
+	goroot, _ := gocompile.GetGoRoot(goBin)
+	cgoVal := "0"
+	if useCgo {
+		cgoVal = "1"
+	}
+	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED="+cgoVal, "GOTELEMETRY=off")
+	if goroot != "" {
+		env = append(env, "GOROOT="+goroot)
+	}
+	if useCgo && cgoCC != "" {
+		env = append(env, "CC="+cgoCC)
+	}
+	compileTool := ""
+	linkTool := ""
+	asmTool := ""
+	packTool := ""
+	if goroot != "" {
+		compileTool = gocompile.GoToolBin(goroot, "compile")
+		linkTool = gocompile.GoToolBin(goroot, "link")
+		asmTool = gocompile.GoToolBin(goroot, "asm")
+		packTool = gocompile.GoToolBin(goroot, "pack")
+	}
+
 	activeCfg := compileCfg
+	var rootSkipDirs []string
 	if len(wsMembers) > 0 {
 		var err error
-		activeCfg, _, _, _, err = buildGoWorkspace(projectDir, workDir, nixpmDir, goBin, goCompileBin, compileCfg, wsMembers, env)
+		activeCfg, rootSkipDirs, _, _, err = buildGoWorkspace(projectDir, workDir, nixpmDir, goBin, goCompileBin, compileCfg, wsMembers, env)
 		if err != nil {
 			return err
 		}
-	}
-
-	// Collect directories containing *_test.go across workspace members & workDir
-	type goTestDir struct {
-		dir        string
-		importPath string
-	}
-	var testDirs []goTestDir
-	seenDirs := make(map[string]bool)
-	scanDir := func(root, baseMod string) {
-		_ = filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
-			if err != nil {
-				return nil
-			}
-			base := filepath.Base(path)
-			if info.IsDir() {
-				switch base {
-				case ".git", ".nixpm", "vendor", "node_modules", "bin":
-					return filepath.SkipDir
-				}
-				return nil
-			}
-			if strings.HasSuffix(base, "_test.go") {
-				d := filepath.Dir(path)
-				if !seenDirs[d] {
-					seenDirs[d] = true
-					rel, _ := filepath.Rel(root, d)
-					imp := baseMod
-					if rel != "" && rel != "." {
-						imp = strings.TrimSuffix(baseMod, "/") + "/" + filepath.ToSlash(rel)
-					}
-					if imp == "" {
-						imp = "nixpm.local/testpkg"
-					}
-					testDirs = append(testDirs, goTestDir{dir: d, importPath: imp})
-				}
-			}
-			return nil
-		})
-	}
-	for _, ws := range wsMembers {
-		scanDir(filepath.Join(projectDir, ws.Path), ws.Module)
-	}
-	scanDir(workDir, cfg.Module)
-
-	if len(testDirs) == 0 {
-		fmt.Printf("nixpm test [%s]: no *_test.go files found\n", tag)
-		return nil
 	}
 
 	tmpDir, err := os.MkdirTemp("", "nixpm-go-test-*")
@@ -267,17 +329,301 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	}
 	defer os.RemoveAll(tmpDir)
 
+	modPath := cfg.Module
+	if modPath == "" {
+		modPath = readModulePathFromGoMod(workDir)
+	}
+
+	// Pre-compile all intra-module sibling library packages in topological order so any
+	// package test or external `_test` package can import sibling packages seamlessly!
+	if modPath != "" {
+		modLibDir := filepath.Join(tmpDir, "mod-lib")
+		if _, err := gocompile.Run(gocompile.Options{
+			GoBin:           goBin,
+			Module:          modPath,
+			SrcDir:          workDir,
+			OutLibDir:       modLibDir,
+			BaseImportCfg:   activeCfg,
+			Skip:            rootSkipDirs,
+			BuildTags:       allTags,
+			EmitDwarf:       false,
+			AllowIncomplete: true,
+			AllowZero:       true,
+			CgoEnabled:      useCgo,
+		}); err != nil {
+			return fmt.Errorf("pre-compiling intra-module Go packages for tests: %w", err)
+		}
+		modCfgPath := filepath.Join(modLibDir, "importcfg")
+		if modCfgBytes, err := os.ReadFile(modCfgPath); err == nil && len(strings.TrimSpace(string(modCfgBytes))) > 0 {
+			mergedCfg := filepath.Join(tmpDir, "merged.importcfg")
+			if err := mergeImportCfgs(activeCfg, string(modCfgBytes), mergedCfg); err != nil {
+				return err
+			}
+			activeCfg = mergedCfg
+		}
+	}
+
+	// Collect directories containing *_test.go across workspace members & workDir
+	type goTestDir struct {
+		dir        string
+		rel        string
+		importPath string
+		goLang     string
+	}
+	var testDirs []goTestDir
+	seenDirs := make(map[string]bool)
+	skipSet := make(map[string]bool, len(rootSkipDirs))
+	for _, s := range rootSkipDirs {
+		skipSet[strings.TrimPrefix(filepath.ToSlash(s), "./")] = true
+	}
+
+	scanDir := func(root, baseMod string, respectRootSkips bool) {
+		goLang := gocompile.ReadGoModLang(root)
+		_ = filepath.Walk(root, func(path string, info os.FileInfo, err error) error {
+			if err != nil {
+				return nil
+			}
+			base := filepath.Base(path)
+			if info.IsDir() {
+				if path != root {
+					switch base {
+					case ".git", ".nixpm", "vendor", "node_modules", "bin", "testdata":
+						return filepath.SkipDir
+					}
+					if strings.HasPrefix(base, ".") || strings.HasPrefix(base, "_") {
+						return filepath.SkipDir
+					}
+					// Skip nested Go submodules (they are scanned via wsMembers if configured)
+					if _, err := os.Stat(filepath.Join(path, "go.mod")); err == nil {
+						return filepath.SkipDir
+					}
+					if respectRootSkips {
+						if rel, err := filepath.Rel(root, path); err == nil {
+							if skipSet[strings.TrimPrefix(filepath.ToSlash(rel), "./")] {
+								return filepath.SkipDir
+							}
+						}
+					}
+				}
+				return nil
+			}
+			if strings.HasSuffix(base, "_test.go") {
+				d := filepath.Dir(path)
+				if !seenDirs[d] {
+					seenDirs[d] = true
+					rel, _ := filepath.Rel(root, d)
+					relSlash := filepath.ToSlash(rel)
+					imp := baseMod
+					if relSlash != "" && relSlash != "." {
+						if imp != "" {
+							imp = strings.TrimSuffix(baseMod, "/") + "/" + relSlash
+						} else {
+							imp = "nixpm.local/" + relSlash
+						}
+					}
+					if imp == "" {
+						imp = "nixpm.local/testpkg"
+					}
+					testDirs = append(testDirs, goTestDir{
+						dir:        d,
+						rel:        relSlash,
+						importPath: imp,
+						goLang:     goLang,
+					})
+				}
+			}
+			return nil
+		})
+	}
+	for _, ws := range wsMembers {
+		scanDir(filepath.Join(projectDir, ws.Path), ws.Module, false)
+	}
+	scanDir(workDir, modPath, true)
+
+	// Apply positional package filters (e.g. `./pkg/foo`, `./pkg/...`, `example.com/app/pkg/foo`)
+	if len(goOpts.Filters) > 0 {
+		var filtered []goTestDir
+		for _, td := range testDirs {
+			if matchGoTestFilters(workDir, td.dir, td.rel, td.importPath, goOpts.Filters) {
+				filtered = append(filtered, td)
+			}
+		}
+		testDirs = filtered
+	}
+
+	if len(testDirs) == 0 {
+		fmt.Printf("nixpm test [%s]: no *_test.go files found\n", tag)
+		return nil
+	}
+
+	sort.Slice(testDirs, func(i, j int) bool { return testDirs[i].importPath < testDirs[j].importPath })
+
+	ctx := build.Default
+	ctx.GOOS = runtime.GOOS
+	ctx.GOARCH = runtime.GOARCH
+	ctx.CgoEnabled = useCgo
+	ctx.GOROOT = goroot
+	ctx.GOPATH = ""
+	ctx.UseAllFiles = false
+	ctx.BuildTags = allTags
+
 	totalFuncs := 0
+	ranPkgs := 0
 	for idx, td := range testDirs {
-		n, err := runSingleGoTestPkg(goBin, compileTool, linkTool, activeCfg, td.dir, td.importPath, filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", idx)), env)
+		n, ran, err := runSingleGoTestPkg(
+			&ctx, goBin, goroot, compileTool, linkTool, asmTool, packTool,
+			activeCfg, td.dir, td.importPath, td.goLang,
+			filepath.Join(tmpDir, fmt.Sprintf("pkg-%d", idx)),
+			env, useCgo, cgoCC, cgoExtLdFlags, goOpts,
+		)
 		if err != nil {
 			return fmt.Errorf("go test %s: %w", td.importPath, err)
 		}
-		totalFuncs += n
+		if ran {
+			ranPkgs++
+			totalFuncs += n
+		}
 	}
 	fmt.Printf("nixpm test [%s]: %d test(s) across %d Go package(s) passed in %s (0 external deps recompiled)\n",
-		tag, totalFuncs, len(testDirs), time.Since(start).Round(time.Millisecond))
+		tag, totalFuncs, ranPkgs, time.Since(start).Round(time.Millisecond))
 	return nil
+}
+
+func runGoRaceTest(workDir, nixpmDir, goBin string, tags []string, goOpts goTestOptions, tag string, start time.Time) error {
+	vendorDir := filepath.Join(workDir, "vendor")
+	if _, err := os.Stat(filepath.Join(vendorDir, "modules.txt")); err != nil {
+		return fmt.Errorf("-race requires offline vendor/ (enable `generate_vendor = true` in [build.go] or run `nixpm install --with-src`)")
+	}
+	args := []string{"test", "-mod=vendor", "-race"}
+	if len(tags) > 0 {
+		args = append(args, "-tags", strings.Join(tags, ","))
+	}
+	if goOpts.Run != "" {
+		args = append(args, "-run", goOpts.Run)
+	}
+	if goOpts.Verbose {
+		args = append(args, "-v")
+	}
+	if goOpts.Count != "" {
+		args = append(args, "-count", goOpts.Count)
+	}
+	if goOpts.Timeout != "" {
+		args = append(args, "-timeout", goOpts.Timeout)
+	}
+	if goOpts.Short {
+		args = append(args, "-short")
+	}
+	if len(goOpts.Filters) > 0 {
+		args = append(args, goOpts.Filters...)
+	} else {
+		args = append(args, "./...")
+	}
+	cmd := exec.Command(goBin, args...)
+	cmd.Dir = workDir
+	env := append(buildShimEnv(nixpmDir), "CGO_ENABLED=1", "GOWORK=off")
+	if ccBin := filepath.Join(nixpmDir, "bin", "cc"); fileExists(ccBin) {
+		env = append(env, "CC="+ccBin)
+	}
+	cmd.Env = env
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	if err := cmd.Run(); err != nil {
+		return fmt.Errorf("go test -race failed: %w", err)
+	}
+	fmt.Printf("nixpm test [%s]: race-detector tests passed in %s\n", tag, time.Since(start).Round(time.Millisecond))
+	return nil
+}
+
+func matchGoTestFilters(workDir, pkgDir, rel, importPath string, filters []string) bool {
+	relClean := strings.TrimPrefix(filepath.ToSlash(rel), "./")
+	if relClean == "" {
+		relClean = "."
+	}
+	cwd, _ := os.Getwd()
+	for _, raw := range filters {
+		f := filepath.ToSlash(strings.TrimSpace(raw))
+		if f == "" {
+			continue
+		}
+		if f == "./..." || f == "..." {
+			return true
+		}
+		// Match by importPath prefix (`...`) or exact importPath
+		if strings.HasSuffix(f, "/...") {
+			prefix := strings.TrimSuffix(f, "/...")
+			prefixRel := strings.TrimPrefix(prefix, "./")
+			if relClean == prefixRel || strings.HasPrefix(relClean, prefixRel+"/") {
+				return true
+			}
+			if importPath == prefix || strings.HasPrefix(importPath, prefix+"/") {
+				return true
+			}
+			if cwd != "" {
+				absPref := filepath.Clean(filepath.Join(cwd, filepath.FromSlash(prefix)))
+				if pkgDir == absPref || strings.HasPrefix(pkgDir, absPref+string(filepath.Separator)) {
+					return true
+				}
+			}
+			continue
+		}
+		fClean := strings.TrimPrefix(f, "./")
+		if fClean == "" {
+			fClean = "."
+		}
+		if relClean == fClean || importPath == f {
+			return true
+		}
+		if cwd != "" {
+			absTarget := filepath.Clean(filepath.Join(cwd, filepath.FromSlash(f)))
+			if pkgDir == absTarget {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// mergeImportCfgs overlays extraLines on top of baseCfgPath, replacing any duplicate packagefile keys.
+func mergeImportCfgs(baseCfgPath, extraLines, outPath string) error {
+	baseBytes, err := os.ReadFile(baseCfgPath)
+	if err != nil {
+		return err
+	}
+	overrides := make(map[string]string)
+	var extraOrder []string
+	for _, line := range strings.Split(extraLines, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if !strings.HasPrefix(trimmed, "packagefile ") {
+			continue
+		}
+		rest := strings.TrimPrefix(trimmed, "packagefile ")
+		if eq := strings.IndexByte(rest, '='); eq > 0 {
+			imp := rest[:eq]
+			if _, seen := overrides[imp]; !seen {
+				extraOrder = append(extraOrder, imp)
+			}
+			overrides[imp] = trimmed
+		}
+	}
+	var outLines []string
+	for _, line := range strings.Split(string(baseBytes), "\n") {
+		trimmed := strings.TrimSpace(line)
+		if strings.HasPrefix(trimmed, "packagefile ") {
+			rest := strings.TrimPrefix(trimmed, "packagefile ")
+			if eq := strings.IndexByte(rest, '='); eq > 0 {
+				if _, shadowed := overrides[rest[:eq]]; shadowed {
+					continue
+				}
+			}
+		}
+		if line != "" {
+			outLines = append(outLines, line)
+		}
+	}
+	for _, imp := range extraOrder {
+		outLines = append(outLines, overrides[imp])
+	}
+	return os.WriteFile(outPath, []byte(strings.Join(outLines, "\n")+"\n"), 0o644)
 }
 
 func goToolCmd(goBin, directBin, tool string, args ...string) *exec.Cmd {
@@ -287,160 +633,457 @@ func goToolCmd(goBin, directBin, tool string, args ...string) *exec.Cmd {
 	return exec.Command(goBin, append([]string{"tool", tool}, args...)...)
 }
 
-func runSingleGoTestPkg(goBin, compileTool, linkTool, importCfg, pkgDir, importPath, workTmp string, env []string) (int, error) {
-	if err := os.MkdirAll(workTmp, 0o755); err != nil {
-		return 0, err
-	}
-	entries, err := os.ReadDir(pkgDir)
-	if err != nil {
-		return 0, err
-	}
-	fset := token.NewFileSet()
-	var srcFiles []string
-	var testFuncs []string
-	pkgName := ""
+type discoveredTests struct {
+	tests       []string
+	benchmarks  []string
+	hasTestMain bool
+}
 
-	for _, e := range entries {
-		if e.IsDir() || !strings.HasSuffix(e.Name(), ".go") {
-			continue
-		}
-		full := filepath.Join(pkgDir, e.Name())
+func isGoTestFuncName(name, prefix string) bool {
+	if !strings.HasPrefix(name, prefix) {
+		return false
+	}
+	if len(name) == len(prefix) {
+		return true
+	}
+	r, _ := utf8.DecodeRuneInString(name[len(prefix):])
+	return !unicode.IsLower(r)
+}
+
+func scanGoTestFuncs(pkgDir string, files []string) (*discoveredTests, error) {
+	fset := token.NewFileSet()
+	res := &discoveredTests{}
+	for _, name := range files {
+		full := filepath.Join(pkgDir, name)
 		f, err := parser.ParseFile(fset, full, nil, 0)
 		if err != nil {
-			return 0, fmt.Errorf("parsing %s: %w", full, err)
+			return nil, fmt.Errorf("parsing %s: %w", full, err)
 		}
-		if pkgName == "" {
-			pkgName = f.Name.Name
-		}
-		srcFiles = append(srcFiles, full)
-		if strings.HasSuffix(e.Name(), "_test.go") {
-			for _, decl := range f.Decls {
-				fn, ok := decl.(*ast.FuncDecl)
-				if ok && fn.Recv == nil && strings.HasPrefix(fn.Name.Name, "Test") && fn.Name.Name != "TestMain" {
-					testFuncs = append(testFuncs, fn.Name.Name)
+		for _, decl := range f.Decls {
+			fn, ok := decl.(*ast.FuncDecl)
+			if !ok || fn.Recv != nil {
+				continue
+			}
+			fname := fn.Name.Name
+			if fname == "TestMain" {
+				if fn.Type.Params != nil && len(fn.Type.Params.List) == 1 {
+					res.hasTestMain = true
 				}
+				continue
+			}
+			if isGoTestFuncName(fname, "Test") {
+				res.tests = append(res.tests, fname)
+			} else if isGoTestFuncName(fname, "Benchmark") {
+				res.benchmarks = append(res.benchmarks, fname)
 			}
 		}
 	}
-	sort.Strings(srcFiles)
-	sort.Strings(testFuncs)
-	if len(testFuncs) == 0 {
-		return 0, nil
+	sort.Strings(res.tests)
+	sort.Strings(res.benchmarks)
+	return res, nil
+}
+
+// rewriteMainFuncAST renames top-level `func main()` to `func _nixpm_orig_main()`
+// using exact AST token byte offsets so comments, string literals, and `//go:embed`
+// directives are never corrupted. Returns (pathToUse, err).
+func rewriteMainFuncAST(srcPath, workTmp string) (string, error) {
+	data, err := os.ReadFile(srcPath)
+	if err != nil {
+		return "", err
+	}
+	fset := token.NewFileSet()
+	f, err := parser.ParseFile(fset, srcPath, data, 0)
+	if err != nil {
+		return "", fmt.Errorf("parsing %s: %w", srcPath, err)
+	}
+	var offsets []int
+	for _, decl := range f.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if ok && fn.Recv == nil && fn.Name.Name == "main" {
+			offsets = append(offsets, fset.Position(fn.Name.Pos()).Offset)
+		}
+	}
+	if len(offsets) == 0 {
+		return srcPath, nil
+	}
+	// Replace from back to front so earlier byte offsets remain valid
+	sort.Sort(sort.Reverse(sort.IntSlice(offsets)))
+	patched := append([]byte(nil), data...)
+	for _, off := range offsets {
+		if off >= 0 && off+4 <= len(patched) && string(patched[off:off+4]) == "main" {
+			patched = append(patched[:off], append([]byte("_nixpm_orig_main"), patched[off+4:]...)...)
+		}
+	}
+	dst := filepath.Join(workTmp, "rewritten_"+filepath.Base(srcPath))
+	if err := os.WriteFile(dst, patched, 0o644); err != nil {
+		return "", err
+	}
+	return dst, nil
+}
+
+func runSingleGoTestPkg(
+	ctx *build.Context,
+	goBin, goroot, compileTool, linkTool, asmTool, packTool string,
+	importCfg, pkgDir, importPath, goLang, workTmp string,
+	env []string,
+	useCgo bool,
+	cgoCC, cgoExtLdFlags string,
+	goOpts goTestOptions,
+) (int, bool, error) {
+	bpkg, err := ctx.ImportDir(pkgDir, 0)
+	if err != nil {
+		if _, isNoGo := err.(*build.NoGoError); isNoGo {
+			return 0, false, nil
+		}
+		return 0, false, fmt.Errorf("loading Go package %s: %w", pkgDir, err)
+	}
+	if len(bpkg.TestGoFiles) == 0 && len(bpkg.XTestGoFiles) == 0 {
+		return 0, false, nil
 	}
 
-	// For `package main` tests, compile everything together with a synthetic testmain runner
-	// (replacing `func main()` in a temp copy so it doesn't collide with our test runner's `main()`).
-	if pkgName == "main" {
-		var rewritten []string
-		for _, sf := range srcFiles {
-			data, err := os.ReadFile(sf)
-			if err != nil {
-				return 0, err
-			}
-			content := strings.ReplaceAll(string(data), "func main()", "func _nixpm_orig_main()")
-			dst := filepath.Join(workTmp, filepath.Base(sf))
-			if err := os.WriteFile(dst, []byte(content), 0o644); err != nil {
-				return 0, err
-			}
-			rewritten = append(rewritten, dst)
-		}
-		var tm strings.Builder
-		tm.WriteString("package main\nimport \"testing\"\nfunc main() {\n\ttesting.Main(func(pat, str string) (bool, error) { return true, nil }, []testing.InternalTest{\n")
-		for _, fn := range testFuncs {
-			fmt.Fprintf(&tm, "\t\t{Name: %q, F: %s},\n", fn, fn)
-		}
-		tm.WriteString("\t}, nil, nil)\n}\n")
-		tmPath := filepath.Join(workTmp, "zz_nixpm_testmain.go")
-		if err := os.WriteFile(tmPath, []byte(tm.String()), 0o644); err != nil {
-			return 0, err
-		}
-		rewritten = append(rewritten, tmPath)
+	intDisc, err := scanGoTestFuncs(pkgDir, bpkg.TestGoFiles)
+	if err != nil {
+		return 0, false, err
+	}
+	extDisc, err := scanGoTestFuncs(pkgDir, bpkg.XTestGoFiles)
+	if err != nil {
+		return 0, false, err
+	}
+	totalFound := len(intDisc.tests) + len(extDisc.tests)
+	if totalFound == 0 && len(intDisc.benchmarks) == 0 && len(extDisc.benchmarks) == 0 && !intDisc.hasTestMain && !extDisc.hasTestMain {
+		return 0, false, nil
+	}
 
-		mainObj := filepath.Join(workTmp, "testmain.a")
-		c1 := goToolCmd(goBin, compileTool, "compile", append([]string{"-p", "main", "-complete", "-pack", "-dwarf=false", "-importcfg", importCfg, "-o", mainObj}, rewritten...)...)
-		c1.Env = env
-		c1.Stdout = os.Stdout
-		c1.Stderr = os.Stderr
-		if err := c1.Run(); err != nil {
-			return 0, fmt.Errorf("go tool compile (main test): %w", err)
+	if err := os.MkdirAll(workTmp, 0o755); err != nil {
+		return 0, false, err
+	}
+
+	testCfgPath := filepath.Join(workTmp, "test.importcfg")
+	baseBytes, err := os.ReadFile(importCfg)
+	if err != nil {
+		return 0, false, err
+	}
+	if err := os.WriteFile(testCfgPath, baseBytes, 0o644); err != nil {
+		return 0, false, err
+	}
+
+	compileArchive := func(pkgPath string, goFiles []string, sFiles []string, embedPatterns []string, cfgPath, outArchive string) error {
+		hasAsm := len(sFiles) > 0
+		includeDir := filepath.Join(goroot, "pkg", "include")
+		var symabisPath, asmHdrPath string
+		if hasAsm {
+			symabisPath = filepath.Join(workTmp, "symabis")
+			asmHdrPath = filepath.Join(workTmp, "go_asm.h")
+			if err := os.WriteFile(asmHdrPath, nil, 0o644); err != nil {
+				return err
+			}
+			asmArgs := []string{
+				"-p", pkgPath,
+				"-I", workTmp,
+				"-I", pkgDir,
+				"-I", includeDir,
+				"-D", "GOOS_" + ctx.GOOS,
+				"-D", "GOARCH_" + ctx.GOARCH,
+				"-gensymabis",
+				"-o", symabisPath,
+			}
+			asmArgs = append(asmArgs, sFiles...)
+			cAsm := goToolCmd(goBin, asmTool, "asm", asmArgs...)
+			cAsm.Dir = pkgDir
+			cAsm.Env = env
+			cAsm.Stdout = os.Stdout
+			cAsm.Stderr = os.Stderr
+			if err := cAsm.Run(); err != nil {
+				return fmt.Errorf("go tool asm -gensymabis (%s): %w", pkgPath, err)
+			}
 		}
+
+		compileArgs := []string{"-p", pkgPath, "-pack", "-dwarf=false", "-importcfg", cfgPath, "-o", outArchive}
+		if goLang != "" {
+			compileArgs = append(compileArgs, "-lang="+goLang)
+		}
+		if !hasAsm {
+			compileArgs = append(compileArgs, "-complete")
+		} else {
+			compileArgs = append(compileArgs, "-symabis", symabisPath, "-asmhdr", asmHdrPath)
+		}
+		if len(embedPatterns) > 0 {
+			embedPath := filepath.Join(workTmp, "embed_"+strings.NewReplacer("/", "_", ".", "_").Replace(pkgPath)+".json")
+			if err := gocompile.WriteEmbedCfg(pkgDir, embedPatterns, embedPath); err != nil {
+				return fmt.Errorf("embedcfg (%s): %w", pkgPath, err)
+			}
+			compileArgs = append(compileArgs, "-embedcfg", embedPath)
+		}
+		compileArgs = append(compileArgs, goFiles...)
+		c := goToolCmd(goBin, compileTool, "compile", compileArgs...)
+		c.Dir = pkgDir
+		c.Env = env
+		c.Stdout = os.Stdout
+		c.Stderr = os.Stderr
+		if err := c.Run(); err != nil {
+			return fmt.Errorf("go tool compile (%s): %w", pkgPath, err)
+		}
+
+		if hasAsm {
+			var objFiles []string
+			for i, sf := range sFiles {
+				obj := filepath.Join(workTmp, fmt.Sprintf("asm_%d.o", i))
+				asmArgs := []string{
+					"-p", pkgPath,
+					"-I", workTmp,
+					"-I", pkgDir,
+					"-I", includeDir,
+					"-D", "GOOS_" + ctx.GOOS,
+					"-D", "GOARCH_" + ctx.GOARCH,
+					"-o", obj,
+					sf,
+				}
+				cAsm := goToolCmd(goBin, asmTool, "asm", asmArgs...)
+				cAsm.Dir = pkgDir
+				cAsm.Env = env
+				cAsm.Stdout = os.Stdout
+				cAsm.Stderr = os.Stderr
+				if err := cAsm.Run(); err != nil {
+					return fmt.Errorf("go tool asm (%s): %w", filepath.Base(sf), err)
+				}
+				objFiles = append(objFiles, obj)
+			}
+			cPack := goToolCmd(goBin, packTool, "pack", append([]string{"r", outArchive}, objFiles...)...)
+			cPack.Dir = pkgDir
+			cPack.Env = env
+			cPack.Stdout = os.Stdout
+			cPack.Stderr = os.Stderr
+			if err := cPack.Run(); err != nil {
+				return fmt.Errorf("go tool pack (%s): %w", pkgPath, err)
+			}
+		}
+		return nil
+	}
+
+	linkAndRun := func(mainObj, cfgPath string) error {
 		binPath := filepath.Join(workTmp, "test.bin")
-		c2 := goToolCmd(goBin, linkTool, "link", "-s", "-w", "-importcfg", importCfg, "-o", binPath, mainObj)
-		c2.Env = env
-		c2.Stdout = os.Stdout
-		c2.Stderr = os.Stderr
-		if err := c2.Run(); err != nil {
-			return 0, fmt.Errorf("go tool link (main test): %w", err)
+		linkArgs := []string{"-s", "-w", "-buildid=", "-importcfg", cfgPath}
+		if useCgo {
+			if cgoCC != "" {
+				linkArgs = append(linkArgs, "-extld", cgoCC)
+			}
+			if cgoExtLdFlags != "" {
+				linkArgs = append(linkArgs, "-extldflags", cgoExtLdFlags)
+			}
 		}
-		run := exec.Command(binPath, "-test.v")
+		linkArgs = append(linkArgs, "-o", binPath, mainObj)
+		cLink := goToolCmd(goBin, linkTool, "link", linkArgs...)
+		cLink.Env = env
+		cLink.Stdout = os.Stdout
+		cLink.Stderr = os.Stderr
+		if err := cLink.Run(); err != nil {
+			return fmt.Errorf("go tool link (%s): %w", importPath, err)
+		}
+
+		var runArgs []string
+		if goOpts.Verbose {
+			runArgs = append(runArgs, "-test.v")
+		}
+		if goOpts.Run != "" {
+			runArgs = append(runArgs, "-test.run="+goOpts.Run)
+		}
+		if goOpts.Count != "" {
+			runArgs = append(runArgs, "-test.count="+goOpts.Count)
+		}
+		if goOpts.Timeout != "" {
+			runArgs = append(runArgs, "-test.timeout="+goOpts.Timeout)
+		}
+		if goOpts.Short {
+			runArgs = append(runArgs, "-test.short")
+		}
+		run := exec.Command(binPath, runArgs...)
 		run.Dir = pkgDir
 		run.Stdout = os.Stdout
 		run.Stderr = os.Stderr
-		return len(testFuncs), run.Run()
+		return run.Run()
 	}
 
-	// Non-main package: compile package + *_test.go into pkg.a, then link a tiny testmain importing it!
-	pkgObj := filepath.Join(workTmp, "pkg.a")
-	c1 := goToolCmd(goBin, compileTool, "compile", append([]string{"-p", importPath, "-complete", "-pack", "-dwarf=false", "-importcfg", importCfg, "-o", pkgObj}, srcFiles...)...)
-	c1.Env = env
-	c1.Stdout = os.Stdout
-	c1.Stderr = os.Stderr
-	if err := c1.Run(); err != nil {
-		return 0, fmt.Errorf("go tool compile (%s): %w", importPath, err)
+	sFiles := make([]string, len(bpkg.SFiles))
+	for i, f := range bpkg.SFiles {
+		sFiles[i] = filepath.Join(pkgDir, f)
 	}
 
-	// Build test importcfg shadowing importPath with our test-enabled pkg.a
-	baseCfgBytes, err := os.ReadFile(importCfg)
-	if err != nil {
-		return 0, err
-	}
-	var cfgLines []string
-	for _, line := range strings.Split(string(baseCfgBytes), "\n") {
-		if strings.HasPrefix(strings.TrimSpace(line), "packagefile "+importPath+"=") {
-			continue
+	// Compile external `_test` package (`package foo_test`) if present
+	xtestImp := importPath + "_test"
+	hasXTest := len(bpkg.XTestGoFiles) > 0 && (len(extDisc.tests) > 0 || len(extDisc.benchmarks) > 0 || extDisc.hasTestMain)
+
+	// Case 1: `package main` tests
+	if bpkg.Name == "main" {
+		if hasXTest {
+			xFiles := make([]string, len(bpkg.XTestGoFiles))
+			for i, f := range bpkg.XTestGoFiles {
+				xFiles[i] = filepath.Join(pkgDir, f)
+			}
+			xObj := filepath.Join(workTmp, "xtest.a")
+			if err := compileArchive(xtestImp, xFiles, nil, bpkg.XTestEmbedPatterns, testCfgPath, xObj); err != nil {
+				return 0, false, err
+			}
+			if err := mergeImportCfgs(testCfgPath, fmt.Sprintf("packagefile %s=%s\n", xtestImp, xObj), testCfgPath); err != nil {
+				return 0, false, err
+			}
 		}
-		cfgLines = append(cfgLines, line)
-	}
-	cfgLines = append(cfgLines, fmt.Sprintf("packagefile %s=%s", importPath, pkgObj))
-	testCfg := filepath.Join(workTmp, "test.importcfg")
-	if err := os.WriteFile(testCfg, []byte(strings.Join(cfgLines, "\n")+"\n"), 0o644); err != nil {
-		return 0, err
+
+		var mainFiles []string
+		for _, f := range append(append([]string{}, bpkg.GoFiles...), bpkg.TestGoFiles...) {
+			rewritten, err := rewriteMainFuncAST(filepath.Join(pkgDir, f), workTmp)
+			if err != nil {
+				return 0, false, err
+			}
+			mainFiles = append(mainFiles, rewritten)
+		}
+		tmSrc := generateTestMainSource(importPath, "", intDisc, func() string {
+			if hasXTest {
+				return xtestImp
+			}
+			return ""
+		}(), extDisc)
+		tmPath := filepath.Join(workTmp, "zz_nixpm_testmain.go")
+		if err := os.WriteFile(tmPath, []byte(tmSrc), 0o644); err != nil {
+			return 0, false, err
+		}
+		mainFiles = append(mainFiles, tmPath)
+
+		allEmbeds := append(append([]string{}, bpkg.EmbedPatterns...), bpkg.TestEmbedPatterns...)
+		mainObj := filepath.Join(workTmp, "testmain.a")
+		if err := compileArchive("main", mainFiles, sFiles, allEmbeds, testCfgPath, mainObj); err != nil {
+			return 0, false, err
+		}
+		return totalFound, true, linkAndRun(mainObj, testCfgPath)
 	}
 
-	var tm strings.Builder
-	fmt.Fprintf(&tm, "package main\nimport (\n\t\"testing\"\n\ttestpkg %q\n)\nfunc main() {\n\ttesting.Main(func(pat, str string) (bool, error) { return true, nil }, []testing.InternalTest{\n", importPath)
-	for _, fn := range testFuncs {
-		fmt.Fprintf(&tm, "\t\t{Name: %q, F: testpkg.%s},\n", fn, fn)
+	// Case 2: Non-main library package (supports internal tests, external `_test` tests, or both!)
+	if len(bpkg.TestGoFiles) > 0 {
+		var pkgFiles []string
+		for _, f := range bpkg.GoFiles {
+			pkgFiles = append(pkgFiles, filepath.Join(pkgDir, f))
+		}
+		for _, f := range bpkg.TestGoFiles {
+			pkgFiles = append(pkgFiles, filepath.Join(pkgDir, f))
+		}
+		allEmbeds := append(append([]string{}, bpkg.EmbedPatterns...), bpkg.TestEmbedPatterns...)
+		pkgObj := filepath.Join(workTmp, "pkg.a")
+		if err := compileArchive(importPath, pkgFiles, sFiles, allEmbeds, testCfgPath, pkgObj); err != nil {
+			return 0, false, err
+		}
+		if err := mergeImportCfgs(testCfgPath, fmt.Sprintf("packagefile %s=%s\n", importPath, pkgObj), testCfgPath); err != nil {
+			return 0, false, err
+		}
+	} else if len(bpkg.GoFiles) > 0 {
+		// Ensure the package itself is in test.importcfg for external `_test` packages even if
+		// modPath wasn't set or pre-compile didn't emit it
+		if !strings.Contains(string(baseBytes), "packagefile "+importPath+"=") {
+			var pkgFiles []string
+			for _, f := range bpkg.GoFiles {
+				pkgFiles = append(pkgFiles, filepath.Join(pkgDir, f))
+			}
+			pkgObj := filepath.Join(workTmp, "pkg.a")
+			if err := compileArchive(importPath, pkgFiles, sFiles, bpkg.EmbedPatterns, testCfgPath, pkgObj); err != nil {
+				return 0, false, err
+			}
+			if err := mergeImportCfgs(testCfgPath, fmt.Sprintf("packagefile %s=%s\n", importPath, pkgObj), testCfgPath); err != nil {
+				return 0, false, err
+			}
+		}
 	}
-	tm.WriteString("\t}, nil, nil)\n}\n")
+
+	if hasXTest {
+		xFiles := make([]string, len(bpkg.XTestGoFiles))
+		for i, f := range bpkg.XTestGoFiles {
+			xFiles[i] = filepath.Join(pkgDir, f)
+		}
+		xObj := filepath.Join(workTmp, "xtest.a")
+		if err := compileArchive(xtestImp, xFiles, nil, bpkg.XTestEmbedPatterns, testCfgPath, xObj); err != nil {
+			return 0, false, err
+		}
+		if err := mergeImportCfgs(testCfgPath, fmt.Sprintf("packagefile %s=%s\n", xtestImp, xObj), testCfgPath); err != nil {
+			return 0, false, err
+		}
+	}
+
+	intImport := ""
+	if len(intDisc.tests) > 0 || len(intDisc.benchmarks) > 0 || intDisc.hasTestMain {
+		intImport = importPath
+	}
+	extImport := ""
+	if hasXTest {
+		extImport = xtestImp
+	}
+
+	tmSrc := generateTestMainSource(importPath, intImport, intDisc, extImport, extDisc)
 	tmPath := filepath.Join(workTmp, "testmain.go")
-	if err := os.WriteFile(tmPath, []byte(tm.String()), 0o644); err != nil {
-		return 0, err
+	if err := os.WriteFile(tmPath, []byte(tmSrc), 0o644); err != nil {
+		return 0, false, err
 	}
-
 	mainObj := filepath.Join(workTmp, "testmain.a")
-	c2 := goToolCmd(goBin, compileTool, "compile", "-p", "main", "-complete", "-pack", "-dwarf=false", "-importcfg", testCfg, "-o", mainObj, tmPath)
-	c2.Env = env
-	c2.Stdout = os.Stdout
-	c2.Stderr = os.Stderr
-	if err := c2.Run(); err != nil {
-		return 0, fmt.Errorf("go tool compile (testmain): %w", err)
+	if err := compileArchive("main", []string{tmPath}, nil, nil, testCfgPath, mainObj); err != nil {
+		return 0, false, err
+	}
+	return totalFound, true, linkAndRun(mainObj, testCfgPath)
+}
+
+func generateTestMainSource(importPath, intImport string, intDisc *discoveredTests, extImport string, extDisc *discoveredTests) string {
+	var tm strings.Builder
+	tm.WriteString("package main\n\nimport (\n")
+	tm.WriteString("\t\"os\"\n")
+	if intDisc.hasTestMain || extDisc.hasTestMain {
+		tm.WriteString("\t\"reflect\"\n")
+	}
+	tm.WriteString("\t\"testing\"\n")
+	tm.WriteString("\t\"testing/internal/testdeps\"\n")
+	if intImport != "" {
+		fmt.Fprintf(&tm, "\t_testpkg %q\n", intImport)
+	}
+	if extImport != "" {
+		fmt.Fprintf(&tm, "\t_xtestpkg %q\n", extImport)
+	}
+	tm.WriteString(")\n\n")
+
+	intPrefix := ""
+	if intImport != "" {
+		intPrefix = "_testpkg."
 	}
 
-	binPath := filepath.Join(workTmp, "test.bin")
-	c3 := goToolCmd(goBin, linkTool, "link", "-s", "-w", "-importcfg", testCfg, "-o", binPath, mainObj)
-	c3.Env = env
-	c3.Stdout = os.Stdout
-	c3.Stderr = os.Stderr
-	if err := c3.Run(); err != nil {
-		return 0, fmt.Errorf("go tool link (testmain): %w", err)
+	tm.WriteString("var _nixpmTests = []testing.InternalTest{\n")
+	for _, fn := range intDisc.tests {
+		fmt.Fprintf(&tm, "\t{Name: %q, F: %s%s},\n", fn, intPrefix, fn)
 	}
+	if extImport != "" {
+		for _, fn := range extDisc.tests {
+			fmt.Fprintf(&tm, "\t{Name: %q, F: _xtestpkg.%s},\n", fn, fn)
+		}
+	}
+	tm.WriteString("}\n\n")
 
-	run := exec.Command(binPath, "-test.v")
-	run.Dir = pkgDir
-	run.Stdout = os.Stdout
-	run.Stderr = os.Stderr
-	return len(testFuncs), run.Run()
+	tm.WriteString("var _nixpmBenchmarks = []testing.InternalBenchmark{\n")
+	for _, fn := range intDisc.benchmarks {
+		fmt.Fprintf(&tm, "\t{Name: %q, F: %s%s},\n", fn, intPrefix, fn)
+	}
+	if extImport != "" {
+		for _, fn := range extDisc.benchmarks {
+			fmt.Fprintf(&tm, "\t{Name: %q, F: _xtestpkg.%s},\n", fn, fn)
+		}
+	}
+	tm.WriteString("}\n\n")
+
+	tm.WriteString("func main() {\n")
+	fmt.Fprintf(&tm, "\ttestdeps.ImportPath = %q\n", importPath)
+	tm.WriteString("\tm := testing.MainStart(testdeps.TestDeps{}, _nixpmTests, _nixpmBenchmarks, nil, nil)\n")
+	if intDisc.hasTestMain {
+		fmt.Fprintf(&tm, "\t%sTestMain(m)\n", intPrefix)
+		tm.WriteString("\tos.Exit(int(reflect.ValueOf(m).Elem().FieldByName(\"exitCode\").Int()))\n")
+	} else if extDisc.hasTestMain && extImport != "" {
+		tm.WriteString("\t_xtestpkg.TestMain(m)\n")
+		tm.WriteString("\tos.Exit(int(reflect.ValueOf(m).Elem().FieldByName(\"exitCode\").Int()))\n")
+	} else {
+		tm.WriteString("\tos.Exit(m.Run())\n")
+	}
+	tm.WriteString("}\n")
+	return tm.String()
 }
 
 func testRustWith(projectDir, workDir, nixpmDir string, cfg manifest.RustBuildConfig, wsMembers []manifest.RustWorkspaceMember, appLabel string) error {

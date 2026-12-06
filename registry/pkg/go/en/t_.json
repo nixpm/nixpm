@@ -1,3 +1,3 @@
 {
-  "entgo.io/ent": ["v0.14.6","gomod:entgo.io/ent@v0.14.6","sha256-lUKqT8dJyV3MsQV8R7UqiQSAybqes4nt4k21pA1GrCw=",1773782742,["ariga.io/atlas","github.com/go-openapi/inflect","github.com/google/uuid","github.com/gorilla/websocket","github.com/json-iterator/go","github.com/mitchellh/mapstructure","github.com/modern-go/reflect2","go.opencensus.io","golang.org/x/sync","golang.org/x/tools"]]
+  "entgo.io/ent": ["v0.14.6","gomod:entgo.io/ent@v0.14.6","sha256-lUKqT8dJyV3MsQV8R7UqiQSAybqes4nt4k21pA1GrCw=",1773782742,["ariga.io/atlas","github.com/go-openapi/inflect","github.com/google/uuid","github.com/gorilla/websocket","github.com/json-iterator/go","github.com/mitchellh/mapstructure","github.com/modern-go/reflect2","github.com/olekukonko/tablewriter","github.com/spf13/cobra","go.opencensus.io","golang.org/x/sync","golang.org/x/tools"],{"skip":["cmd/internal/base","cmd/internal/printer"]}]
 }

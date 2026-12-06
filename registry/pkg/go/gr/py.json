@@ -1,3 +1,3 @@
 {
-  "github.com/grafana/pyroscope-go": ["v1.5.0","gomod:github.com/grafana/pyroscope-go@v1.5.0","sha256-elPaA7AqYwP9yQX6zt8ZvV9nWVfiZy5oSBc/geF67rQ=",1794305711]
+  "github.com/grafana/pyroscope-go": ["v1.5.0","gomod:github.com/grafana/pyroscope-go@v1.5.0","sha256-elPaA7AqYwP9yQX6zt8ZvV9nWVfiZy5oSBc/geF67rQ=",1794305711,[],{"allowIncomplete":true}]
 }

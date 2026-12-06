@@ -113,16 +113,27 @@ func TestResolveRegistryRef(t *testing.T) {
 func TestLockfileRoundTripDeterministicOrder(t *testing.T) {
 	tmp := t.TempDir()
 	lf := &Lockfile{
-		System: "x86_64-linux",
 		Registry: LockedRegistry{
 			URL: "path:./registry",
 		},
-		Toolchains: LockedToolchains{
-			Rustc: "/nix/store/aaa-rustc/bin/rustc",
+		Toolchains: map[string]LockedToolchains{
+			"x86_64-linux": {
+				Rustc: "/nix/store/aaa-rustc/bin/rustc",
+			},
 		},
 		Packages: []LockedPackage{
-			{ID: "rust/slugify@1.2.0", Ecosystem: "rust", Name: "slugify", Version: "1.2.0", StorePath: "/nix/store/bbb-slugify", Direct: true},
-			{ID: "go/strutil@1.0.0", Ecosystem: "go", Name: "strutil", Version: "1.0.0", StorePath: "/nix/store/aaa-strutil", Direct: false},
+			{
+				ID: "rust/slugify@1.2.0", Ecosystem: "rust", Name: "slugify", Version: "1.2.0", Direct: true,
+				Platforms: map[string]LockedPlatformArtifact{
+					"x86_64-linux": {StorePath: "/nix/store/bbb-slugify"},
+				},
+			},
+			{
+				ID: "go/strutil@1.0.0", Ecosystem: "go", Name: "strutil", Version: "1.0.0", Direct: false,
+				Platforms: map[string]LockedPlatformArtifact{
+					"x86_64-linux": {StorePath: "/nix/store/aaa-strutil"},
+				},
+			},
 		},
 	}
 	if err := lf.Save(tmp); err != nil {
@@ -134,6 +145,32 @@ func TestLockfileRoundTripDeterministicOrder(t *testing.T) {
 	}
 	if len(loaded.Packages) != 2 || loaded.Packages[0].Ecosystem != "go" || loaded.Packages[1].Ecosystem != "rust" {
 		t.Fatalf("expected deterministic ecosystem sort, got %+v", loaded.Packages)
+	}
+	if loaded.Packages[0].StorePathFor("x86_64-linux") != "/nix/store/aaa-strutil" {
+		t.Fatalf("unexpected store path: %+v", loaded.Packages[0])
+	}
+
+	// Verify multi-system merge preserves x86_64-linux while adding aarch64-darwin
+	darwinLF := &Lockfile{
+		Registry: LockedRegistry{URL: "path:./registry"},
+		Toolchains: map[string]LockedToolchains{
+			"aarch64-darwin": {Rustc: "/nix/store/ddd-rustc/bin/rustc"},
+		},
+		Packages: []LockedPackage{
+			{
+				ID: "go/strutil@1.0.0", Ecosystem: "go", Name: "strutil", Version: "1.0.0",
+				Platforms: map[string]LockedPlatformArtifact{
+					"aarch64-darwin": {StorePath: "/nix/store/ddd-strutil"},
+				},
+			},
+		},
+	}
+	darwinLF.MergePreservedSystems(loaded, "aarch64-darwin")
+	if !darwinLF.HasSystem("x86_64-linux") || !darwinLF.HasSystem("aarch64-darwin") {
+		t.Fatalf("expected both systems preserved after merge, got %v", darwinLF.Systems())
+	}
+	if darwinLF.Packages[0].StorePathFor("x86_64-linux") != "/nix/store/aaa-strutil" {
+		t.Fatalf("expected x86_64-linux storePath preserved, got %+v", darwinLF.Packages[0].Platforms)
 	}
 
 	// Reject wrong schema
@@ -658,5 +695,70 @@ use_public_cache = false
 	}
 	if reloaded.Cache.UsePublicCacheEnabled() {
 		t.Fatalf("use_public_cache = false did not round-trip")
+	}
+}
+
+func TestGoBuildAndOCIConfigRoundTrip(t *testing.T) {
+	raw := `
+[project]
+name = "svc"
+version = "1.2.3"
+
+[registry]
+url = "path:./registry"
+
+[build.go]
+module = "example.com/svc"
+entry = "./cmd/svc"
+output = "bin/svc"
+generate_vendor = true
+tags = ["prod", "netgo"]
+ldflags = "-X main.version=1.2.3"
+cgo_enabled = true
+
+[oci]
+image_name = "ghcr.io/example/svc"
+tag = "v1.2.3"
+entrypoint = ["/bin/svc", "--serve"]
+cmd = ["--port", "8080"]
+env = ["LOG_LEVEL=info"]
+exposed_ports = ["8080/tcp", "9090/tcp"]
+extra_packages = ["ca-certificates", "tzdata"]
+target_system = "x86_64-linux"
+user = "65532:65532"
+working_dir = "/app"
+
+[oci.labels]
+"org.opencontainers.image.title" = "svc"
+
+[oci.extra_binaries]
+worker = "./cmd/worker"
+`
+	m, err := ParseManifest(raw)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if !m.Build.Go.GenerateVendor || !m.Build.Go.CgoEnabled || m.Build.Go.LDFlags != "-X main.version=1.2.3" || len(m.Build.Go.Tags) != 2 {
+		t.Fatalf("unexpected GoBuildConfig: %+v", m.Build.Go)
+	}
+	if m.OCI.ImageName != "ghcr.io/example/svc" || m.OCI.TargetSystem != "x86_64-linux" ||
+		len(m.OCI.ExposedPorts) != 2 || len(m.OCI.ExtraPackages) != 2 ||
+		m.OCI.Labels["org.opencontainers.image.title"] != "svc" ||
+		m.OCI.ExtraBinaries["worker"] != "./cmd/worker" {
+		t.Fatalf("unexpected OCIConfig: %+v", m.OCI)
+	}
+	tmp := t.TempDir()
+	if err := m.Save(tmp); err != nil {
+		t.Fatalf("Save failed: %v", err)
+	}
+	reloaded, err := Load(tmp)
+	if err != nil {
+		t.Fatalf("Load failed: %v", err)
+	}
+	if !reloaded.Build.Go.CgoEnabled || reloaded.Build.Go.LDFlags != "-X main.version=1.2.3" || len(reloaded.Build.Go.Tags) != 2 {
+		t.Fatalf("GoBuildConfig did not round-trip: %+v", reloaded.Build.Go)
+	}
+	if reloaded.OCI.TargetSystem != "x86_64-linux" || reloaded.OCI.ExtraBinaries["worker"] != "./cmd/worker" || reloaded.OCI.User != "65532:65532" {
+		t.Fatalf("OCIConfig did not round-trip: %+v", reloaded.OCI)
 	}
 }

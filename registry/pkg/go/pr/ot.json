@@ -2,5 +2,5 @@
   "github.com/prometheus/otlptranslator": ["v1.0.0","gomod:github.com/prometheus/otlptranslator@v1.0.0","sha256-zoWMb8P6AOWC2LqLxtJ3AmUyZ7U1wV2A0EFwoR+1Qi8=",1757446754],
   "go.lsp.dev/protocol": ["v1.0.1","gomod:go.lsp.dev/protocol@v1.0.1","sha256-Qaf5o9BhtcGZXl3vOJrfoVlmLy3msNtbbptketQKkpo=",1782574580,["github.com/go-json-experiment/json","go.lsp.dev/jsonrpc2","go.lsp.dev/uri"]],
   "go.opentelemetry.io/proto/otlp": ["v1.11.1","gomod:go.opentelemetry.io/proto/otlp@v1.11.1","sha256-ffu25VqxGrVbMOZcJaj8lyhUwD9+RgjepUgTekEe/KM=",1790785678,["github.com/grpc-ecosystem/grpc-gateway/v2","google.golang.org/grpc","google.golang.org/protobuf"]],
-  "google.golang.org/protobuf": ["v1.36.12","gomod:google.golang.org/protobuf@v1.36.12","sha256-ItTjfhFemklRT67dDG5MllpIVWzn96vZQ+jYyUqD1VU=",1786368585]
+  "google.golang.org/protobuf": ["v1.36.12","gomod:google.golang.org/protobuf@v1.36.12","sha256-ItTjfhFemklRT67dDG5MllpIVWzn96vZQ+jYyUqD1VU=",1786368585,[],{"skip":["testing/protocmp"]}]
 }

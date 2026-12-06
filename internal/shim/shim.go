@@ -23,6 +23,7 @@ type AssemblyReport struct {
 
 type Context struct {
 	ProjectDir string
+	System     string // Target host Nix system (e.g. "x86_64-linux", "aarch64-darwin")
 	Manifest   *manifest.Manifest
 	Lockfile   *manifest.Lockfile
 	Graph      *nix.ResolvedGraph
@@ -35,6 +36,17 @@ type Context struct {
 	App *manifest.AppConfig
 	// Optional subset of active ecosystems to assemble (defaults to all active in Manifest/Graph)
 	ActiveEcosystems []string
+}
+
+func (c *Context) toolchains() manifest.LockedToolchains {
+	if c.Lockfile == nil {
+		return manifest.LockedToolchains{}
+	}
+	sys := c.System
+	if sys == "" {
+		sys = c.Lockfile.DefaultSystem()
+	}
+	return c.Lockfile.ToolchainsFor(sys)
 }
 
 // AppShimDir returns the isolated shim directory for an app inside .nixpm/apps/<name>.
@@ -127,18 +139,22 @@ func AssembleAll(ctx *Context) (*AssemblyReport, error) {
 	hasRust := hasEcosystem(ctx, "rust")
 
 	// 2. Link ONLY this scope's required pinned toolchain binaries into <shimRoot>/bin/
+	tc := ctx.toolchains()
 	tcBins := map[string]string{}
 	if hasJS {
-		tcBins["node"] = ctx.Lockfile.Toolchains.NodeJS
-		tcBins["tsc"] = ctx.Lockfile.Toolchains.TypeScript
+		tcBins["node"] = tc.NodeJS
+		tcBins["tsc"] = tc.TypeScript
 	}
 	if hasGo {
-		tcBins["go"] = ctx.Lockfile.Toolchains.Go
-		tcBins["nixpm-go-compile"] = ctx.Lockfile.Toolchains.GoCompile
+		tcBins["go"] = tc.Go
+		tcBins["nixpm-go-compile"] = tc.GoCompile
+		if tc.GoCC != "" {
+			tcBins["go-cc"] = tc.GoCC
+		}
 	}
 	if hasRust {
-		tcBins["rustc"] = ctx.Lockfile.Toolchains.Rustc
-		tcBins["cc"] = ctx.Lockfile.Toolchains.LinkerCC
+		tcBins["rustc"] = tc.Rustc
+		tcBins["cc"] = tc.LinkerCC
 	}
 	for name, binPath := range tcBins {
 		if binPath == "" {
@@ -256,7 +272,12 @@ func writeEnvScript(ctx *Context, nixpmRoot string, hasJS, hasGo, hasRust bool) 
 	}
 	if hasGo {
 		fmt.Fprintf(&b, "export GOPROXY=off\n")
-		fmt.Fprintf(&b, "export CGO_ENABLED=0\n")
+		fmt.Fprintf(&b, "export GOWORK=off\n")
+		if ctx.toolchains().GoStdlibCacheCgo != "" {
+			fmt.Fprintf(&b, "export CGO_ENABLED=1\n")
+		} else {
+			fmt.Fprintf(&b, "export CGO_ENABLED=0\n")
+		}
 		fmt.Fprintf(&b, "export NIXPM_GO_IMPORTCFG=%q\n", filepath.Join(nixpmRoot, "go", "importcfg.compile"))
 		fmt.Fprintf(&b, "export NIXPM_GO_LINKCFG=%q\n", filepath.Join(nixpmRoot, "go", "importcfg.link"))
 	}

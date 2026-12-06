@@ -4,5 +4,5 @@
   "github.com/go-telegram-bot-api/telegram-bot-api": ["v4.6.4+incompatible","gomod:github.com/go-telegram-bot-api/telegram-bot-api@v4.6.4+incompatible","sha256-0WehUXxo2wUxEMzjt4dlPIpQZH5KPoaQlhZC5rvAc7w=",1539027945,["github.com/technoweenie/multipartstreamer"]],
   "github.com/go-telegram-bot-api/telegram-bot-api/v5": ["v5.5.1","gomod:github.com/go-telegram-bot-api/telegram-bot-api/v5@v5.5.1","sha256-78qgnvLP5+snAjzmsx/2HxpvBGLsG0FbOI6Fagldbgk=",1639403706],
   "github.com/gofiber/template": ["v1.8.3","gomod:github.com/gofiber/template@v1.8.3","sha256-hyXrqrofv9soNI41b/w/P/BUzngkT8Kja0R9seuxEnw=",1708286187],
-  "gotest.tools/gotestsum": ["v1.13.0","gomod:gotest.tools/gotestsum@v1.13.0","sha256-xv1auaqC24pv1E8CIMx3rY21RQvoB5ovOePyyaRsUCA=",1757560396,["github.com/bitfield/gotestdox","github.com/fatih/color","github.com/fsnotify/fsnotify","golang.org/x/sync","golang.org/x/sys","golang.org/x/term","gotest.tools/v3"]]
+  "gotest.tools/gotestsum": ["v1.13.0","gomod:gotest.tools/gotestsum@v1.13.0","sha256-xv1auaqC24pv1E8CIMx3rY21RQvoB5ovOePyyaRsUCA=",1757560396,["github.com/bitfield/gotestdox","github.com/fatih/color","github.com/fsnotify/fsnotify","golang.org/x/sync","golang.org/x/sys","golang.org/x/term","gotest.tools/v3"],{"skip":["cmd","cmd/tool/matrix","cmd/tool/slowest"]}]
 }

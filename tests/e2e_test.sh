@@ -240,9 +240,9 @@ EOF
   "$NIXPM" add rust/slugify rust/badge
 
   # Record baseline store paths before surgical override
-  STRCASE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | .storePath' nixpm.lock)"
-  BADGE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | .storePath' nixpm.lock)"
-  SLUGIFY_BEFORE="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | .storePath' nixpm.lock)"
+  STRCASE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  BADGE_BEFORE="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  SLUGIFY_BEFORE="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
 
   # Pin secondary hotfix registry and apply surgical transitive CVE override on rust/hexutil!
   "$NIXPM" registry add hotfix "path:$HOTFIX_REG"
@@ -251,9 +251,9 @@ EOF
 
   # Verify ONLY hexutil + slugify (reverse-dep cone) changed; strcase & badge kept IDENTICAL store hashes!
   HEXUTIL_VER="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "hexutil") | .version' nixpm.lock)"
-  STRCASE_AFTER="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | .storePath' nixpm.lock)"
-  BADGE_AFTER="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | .storePath' nixpm.lock)"
-  SLUGIFY_AFTER="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | .storePath' nixpm.lock)"
+  STRCASE_AFTER="$(jq -r '.packages[] | select(.id == "rust/strcase@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  BADGE_AFTER="$(jq -r '.packages[] | select(.id == "rust/badge@1.0.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
+  SLUGIFY_AFTER="$(jq -r '.packages[] | select(.id == "rust/slugify@1.2.0") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
 
   [ "$HEXUTIL_VER" = "1.0.1" ] || { echo "expected hexutil 1.0.1, got $HEXUTIL_VER" >&2; exit 1; }
   [ "$STRCASE_BEFORE" = "$STRCASE_AFTER" ] || { echo "strcase unexpectedly rebuilt!" >&2; exit 1; }
@@ -388,7 +388,7 @@ EOF
 
   # Declarative Rust feature override without writing a single .nix file!
   "$NIXPM" override rust/simdutf8 --features public_imp,std
-  SIMD_STORE="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "simdutf8") | .storePath' nixpm.lock)"
+  SIMD_STORE="$(jq -r '.packages[] | select(.ecosystem == "rust" and .name == "simdutf8") | (.platforms | to_entries[0].value.storePath)' nixpm.lock)"
   jq -e '.ecosystemMeta.features == ["public_imp", "std"]' "$SIMD_STORE/nixpm-pkg.json" >/dev/null
 )
 pass "Go & Rust monorepo workspaces, --with-src IDE sources, and declarative Rust --features override passed"
@@ -531,7 +531,7 @@ EOF
   test ! -e .nixpm/apps/worker
   test ! -e .nixpm/apps/admin-cli
   jq -e '(.packages | map(select(.ecosystem != "js")) | length) == 0' nixpm.lock >/dev/null
-  jq -e '(.toolchains.go // "") == "" and (.toolchains.rustc // "") == ""' nixpm.lock >/dev/null
+  jq -e '((.toolchains | to_entries[0].value.go) // "") == "" and ((.toolchains | to_entries[0].value.rustc) // "") == ""' nixpm.lock >/dev/null
   "$NIXPM" apps | grep -E '^web[[:space:]].*yes' >/dev/null
   "$NIXPM" run --app web | grep -q "app=web scoped=true"
   "$NIXPM" doctor --app web | grep -q "Status: HEALTHY"
@@ -547,7 +547,7 @@ EOF
   test -d .nixpm/apps/api
   test ! -e .nixpm/apps/worker
   jq -e '(.packages | map(select(.ecosystem == "rust")) | length) == 0' nixpm.lock >/dev/null
-  jq -e '(.toolchains.rustc // "") == ""' nixpm.lock >/dev/null
+  jq -e '((.toolchains | to_entries[0].value.rustc) // "") == ""' nixpm.lock >/dev/null
 
   # 3. Install & run `worker`: proves workspace pruning skips `broken_unused`!
   "$NIXPM" install --app worker
@@ -1150,4 +1150,248 @@ EOF
 )
 pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos, forward compat & 5d min-age policy) passed"
 
-printf "\n\033[1;32mALL 13 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "14. Production Go suite: multi-pkg nixpm test (sibling imports, _test, TestMain, //go:embed, //go:build, -run/-tags), vendor+go vet, build flags + OCI config, real CGO go-sqlite3, strict go-containerregistry, and multi-system nixpm.lock/v2"
+GO_PROD="$TMP/go-prod-suite"
+mkdir -p "$GO_PROD/cmd/app" "$GO_PROD/cmd/helper" "$GO_PROD/pkg/bar" "$GO_PROD/pkg/foo"
+cat > "$GO_PROD/go.mod" <<'EOF'
+module example.com/goprod
+
+go 1.27
+
+require (
+	github.com/google/go-containerregistry v0.20.0
+	github.com/mattn/go-sqlite3 v1.14.32
+)
+EOF
+cat > "$GO_PROD/nixpm.toml" <<EOF
+[project]
+name = "goprod"
+version = "0.2.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[deps.go]
+"github.com/mattn/go-sqlite3" = "*"
+"github.com/google/go-containerregistry" = "*"
+
+[build.go]
+module = "example.com/goprod"
+entry = "./cmd/app"
+output = "bin/goprod"
+generate_vendor = true
+tags = ["prodtag"]
+ldflags = "-X main.buildStamp=e2e-v0.2.0"
+cgo_enabled = true
+
+[oci]
+exposed_ports = ["8080/tcp"]
+env = ["APP_MODE=prod"]
+extra_packages = ["ca-certificates", "tzdata"]
+
+[oci.labels]
+"org.opencontainers.image.title" = "goprod"
+
+[oci.extra_binaries]
+helper = "./cmd/helper"
+EOF
+
+cat > "$GO_PROD/pkg/bar/bar.go" <<'EOF'
+package bar
+
+func Value() int { return 42 }
+EOF
+
+printf 'hello-embed\n' > "$GO_PROD/pkg/foo/greeting.txt"
+cat > "$GO_PROD/pkg/foo/foo.go" <<'EOF'
+package foo
+
+import (
+	_ "embed"
+	"strings"
+
+	"example.com/goprod/pkg/bar"
+)
+
+//go:embed greeting.txt
+var greeting string
+
+func Answer() (string, int) {
+	return strings.TrimSpace(greeting), bar.Value()
+}
+EOF
+
+cat > "$GO_PROD/pkg/foo/tag_prod.go" <<'EOF'
+//go:build prodtag
+
+package foo
+
+const TagState = "prodtag-enabled"
+EOF
+
+cat > "$GO_PROD/pkg/foo/tag_default.go" <<'EOF'
+//go:build !prodtag
+
+package foo
+
+const TagState = "default"
+EOF
+
+cat > "$GO_PROD/pkg/foo/foo_test.go" <<'EOF'
+package foo
+
+import (
+	"os"
+	"testing"
+)
+
+var testMainRan = false
+
+func TestMain(m *testing.M) {
+	testMainRan = true
+	os.Exit(m.Run())
+}
+
+func TestInternalAndEmbed(t *testing.T) {
+	if !testMainRan {
+		t.Fatal("TestMain did not run")
+	}
+	g, v := Answer()
+	if g != "hello-embed" || v != 42 {
+		t.Fatalf("got (%q, %d), want (hello-embed, 42)", g, v)
+	}
+	if TagState != "prodtag-enabled" {
+		t.Fatalf("expected prodtag-enabled, got %q", TagState)
+	}
+}
+EOF
+
+cat > "$GO_PROD/pkg/foo/foo_ext_test.go" <<'EOF'
+package foo_test
+
+import (
+	"testing"
+
+	"example.com/goprod/pkg/foo"
+)
+
+func TestExternalPackage(t *testing.T) {
+	g, v := foo.Answer()
+	if g != "hello-embed" || v != 42 {
+		t.Fatalf("external _test got (%q, %d)", g, v)
+	}
+}
+EOF
+
+cat > "$GO_PROD/pkg/foo/integration_test.go" <<'EOF'
+//go:build integration
+
+package foo
+
+import "testing"
+
+func TestIntegrationOnly(t *testing.T) {
+	if TagState != "prodtag-enabled" {
+		t.Fatalf("integration test expected prodtag")
+	}
+}
+EOF
+
+cat > "$GO_PROD/cmd/app/main.go" <<'EOF'
+package main
+
+import (
+	"database/sql"
+	"fmt"
+	"log"
+
+	"example.com/goprod/pkg/foo"
+	"github.com/google/go-containerregistry/pkg/authn"
+	"github.com/google/go-containerregistry/pkg/v1/google"
+	"github.com/google/go-containerregistry/pkg/v1/remote"
+	"github.com/google/go-containerregistry/pkg/v1/remote/transport"
+	_ "github.com/mattn/go-sqlite3"
+)
+
+var buildStamp = "dev"
+
+// Comment mentioning func main() to verify AST-only rewriting during tests
+func main() {
+	_ = authn.DefaultKeychain
+	_ = google.Keychain
+	_ = remote.DefaultTransport
+	var _ *transport.Error
+
+	db, err := sql.Open("sqlite3", ":memory:")
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+	if _, err := db.Exec(`CREATE TABLE kv (k TEXT, v INT); INSERT INTO kv VALUES ('ans', 42);`); err != nil {
+		log.Fatal(err)
+	}
+	var k string
+	var v int
+	if err := db.QueryRow(`SELECT k, v FROM kv`).Scan(&k, &v); err != nil {
+		log.Fatal(err)
+	}
+	g, ans := foo.Answer()
+	fmt.Printf("sqlite=%s:%d embed=%s ans=%d stamp=%s tag=%s\n", k, v, g, ans, buildStamp, foo.TagState)
+}
+EOF
+
+cat > "$GO_PROD/cmd/helper/main.go" <<'EOF'
+package main
+
+import "fmt"
+
+func main() { fmt.Println("helper-ok") }
+EOF
+
+(
+  cd "$GO_PROD"
+  # Multi-system install locking both host + aarch64-darwin in nixpm.lock/v2!
+  "$NIXPM" install --systems x86_64-linux,aarch64-darwin
+  jq -e '.schema == "nixpm.lock/v2"' nixpm.lock >/dev/null
+  jq -e '(.toolchains | has("x86_64-linux")) and (.toolchains | has("aarch64-darwin"))' nixpm.lock >/dev/null
+
+  # Verify generate_vendor created ./vendor + canonical modules.txt (no double-v, has subpackages)
+  test -L vendor
+  test -s vendor/modules.txt
+  if grep -q " vv" vendor/modules.txt; then
+    echo "ERROR: double-v version found in vendor/modules.txt" >&2
+    exit 1
+  fi
+  grep -q "github.com/google/go-containerregistry/pkg/v1/remote" vendor/modules.txt
+  "$NIXPM" exec -- go vet -mod=vendor ./pkg/...
+
+  # Verify --frozen works cleanly with multi-system lockfile
+  "$NIXPM" install --frozen
+
+  # Verify real CGO SQLite + go-containerregistry + ldflags + build tags!
+  "$NIXPM" build
+  RUN_OUT="$("$NIXPM" run)"
+  echo "$RUN_OUT" | grep -q "sqlite=ans:42 embed=hello-embed ans=42 stamp=e2e-v0.2.0 tag=prodtag-enabled"
+
+  # Verify multi-package Go tests: intra-module sibling import, TestMain, external _test, //go:embed, //go:build, -run, -tags, pkg filter!
+  TEST_OUT="$("$NIXPM" test -v ./pkg/foo)"
+  echo "$TEST_OUT" | grep -q "PASS: TestInternalAndEmbed"
+  echo "$TEST_OUT" | grep -q "PASS: TestExternalPackage"
+  if echo "$TEST_OUT" | grep -q "TestIntegrationOnly"; then
+    echo "ERROR: integration-tagged test should NOT run without -tags integration" >&2
+    exit 1
+  fi
+  TEST_INT="$("$NIXPM" test -v -tags integration -run TestIntegrationOnly ./pkg/foo)"
+  echo "$TEST_INT" | grep -q "PASS: TestIntegrationOnly"
+
+  # Verify hermetic `nixpm package --oci` with CGO, extra_binaries, extra_packages, exposed_ports, env, labels!
+  "$NIXPM" package --oci --out-link "$GO_PROD/oci-spec.json"
+  jq -e '.["image-config"].ExposedPorts["8080/tcp"] != null' "$GO_PROD/oci-spec.json" >/dev/null
+  jq -e '.["image-config"].Labels["org.opencontainers.image.title"] == "goprod"' "$GO_PROD/oci-spec.json" >/dev/null
+  jq -e '.["image-config"].Env | index("APP_MODE=prod") != null' "$GO_PROD/oci-spec.json" >/dev/null
+  jq -e '.["image-config"].Env | index("SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt") != null' "$GO_PROD/oci-spec.json" >/dev/null
+  jq -e '.["image-config"].Env | index("TZDIR=/share/zoneinfo") != null' "$GO_PROD/oci-spec.json" >/dev/null
+)
+pass "Production Go suite (multi-pkg test, vendor, ldflags/tags, OCI config, real CGO go-sqlite3, strict go-containerregistry & multi-system lockfile) passed"
+
+printf "\n\033[1;32mALL 14 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

@@ -177,7 +177,7 @@ func assembleJS(ctx *Context, report *AssemblyReport) error {
 	// syscall.Exec() node directly in 1 execve (zero /bin/sh, zero dirname fork),
 	// and replace the generic $out/bin wrapper in .nixpm/bin/ with a direct exec shim!
 	jsBins := make(map[string]string)
-	nodeBin := ctx.Lockfile.Toolchains.NodeJS
+	nodeBin := ctx.toolchains().NodeJS
 	for _, d := range ctx.Graph.Direct {
 		if d.Ecosystem != "js" {
 			continue

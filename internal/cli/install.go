@@ -21,12 +21,13 @@ type InstallOptions struct {
 	Offline      bool
 	WithSrc      bool
 	Cache        string
-	App          string // Optional comma-separated app names (e.g. "web" or "web,api")
-	Affected     bool   // Install ONLY apps affected by git diff against Base
-	Base         string // Git base ref for --affected (default HEAD)
-	All          bool   // Force installing all apps even when invoked inside an app subdirectory
-	MinAge       string // Optional override for [security].min_release_age (default 5d; e.g. "0", "7d", "48h")
-	IgnoreMinAge bool   // Bypass minimum release age policy (equivalent to --min-age 0)
+	App          string   // Optional comma-separated app names (e.g. "web" or "web,api")
+	Affected     bool     // Install ONLY apps affected by git diff against Base
+	Base         string   // Git base ref for --affected (default HEAD)
+	All          bool     // Force installing all apps even when invoked inside an app subdirectory
+	MinAge       string   // Optional override for [security].min_release_age (default 5d; e.g. "0", "7d", "48h")
+	IgnoreMinAge bool     // Bypass minimum release age policy (equivalent to --min-age 0)
+	Systems      []string // Optional extra Nix systems to lock in nixpm.lock (e.g. x86_64-linux,aarch64-darwin)
 }
 
 func cmdInstall(args []string) error {
@@ -41,6 +42,7 @@ func cmdInstall(args []string) error {
 	all := fs.Bool("all", false, "Install all monorepo apps even when running inside an app subdirectory")
 	minAge := fs.String("min-age", "", "Override minimum release age policy (default 5d; e.g. 0, 7d, 48h)")
 	ignoreMinAge := fs.Bool("ignore-min-age", false, "Bypass minimum release age cooldown (e.g. for urgent CVE hotfixes)")
+	systemsCSV := fs.String("systems", "", "Comma-separated Nix systems to lock in nixpm.lock (e.g. x86_64-linux,aarch64-darwin)")
 	if err := fs.Parse(reorderFlags(args, map[string]bool{"frozen": true, "offline": true, "with-src": true, "affected": true, "all": true, "ignore-min-age": true})); err != nil {
 		return err
 	}
@@ -60,6 +62,7 @@ func cmdInstall(args []string) error {
 		All:          *all,
 		MinAge:       *minAge,
 		IgnoreMinAge: *ignoreMinAge,
+		Systems:      splitCSV(*systemsCSV),
 	})
 }
 
@@ -181,6 +184,10 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			addTC("go")
 			addTC("go-stdlib-cache")
 			addTC("go-compile")
+			if m.Build.Go.CgoEnabled {
+				addTC("go-stdlib-cache-cgo")
+				addTC("go-cc")
+			}
 		case "rust":
 			addTC("rustc")
 			addTC("cc")
@@ -229,19 +236,20 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 
 	// Realize toolchains + direct packages via Nix!
-	// - Pure fast-path when no [overrides], no private package repos, and no --with-src
-	// - Expression resolver path when [overrides], private packages, or --with-src is requested
+	// - Pure fast-path when no [overrides], no private package repos, and no --with-src / generate_vendor
+	// - Expression resolver path when [overrides], private packages, or --with-src / generate_vendor is requested
 	// - Separate JS `$types` outputs (.d.ts) are realized ONLY when TypeScript is used!
 	needJSTypes := projectNeedsJSTypes(projectDir, m)
+	needSrc := opts.WithSrc || m.Build.Go.GenerateVendor
 	var tcPaths map[string]string
 	var directStorePaths []string
 	var srcPaths map[string]string
 	var typesPaths map[string]string
 
-	if !m.HasOverrides() && !opts.WithSrc && !hasPrivateReqs(directReqs) {
+	if !m.HasOverrides() && !needSrc && !hasPrivateReqs(directReqs) {
 		tcPaths, directStorePaths, typesPaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs, needJSTypes)
 	} else {
-		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, opts.WithSrc, needJSTypes)
+		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, needSrc, needJSTypes)
 	}
 	if err != nil {
 		<-metaDone
@@ -251,28 +259,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		return metaErr
 	}
 
-	var lockedTC manifest.LockedToolchains
-	if p := tcPaths["nodejs"]; p != "" {
-		lockedTC.NodeJS = filepath.Join(p, "bin", "node")
-	}
-	if p := tcPaths["typescript"]; p != "" {
-		lockedTC.TypeScript = filepath.Join(p, "bin", "tsc")
-	}
-	if p := tcPaths["go"]; p != "" {
-		lockedTC.Go = filepath.Join(p, "bin", "go")
-	}
-	if p := tcPaths["go-stdlib-cache"]; p != "" {
-		lockedTC.GoStdlibCache = p
-	}
-	if p := tcPaths["go-compile"]; p != "" {
-		lockedTC.GoCompile = filepath.Join(p, "bin", "nixpm-go-compile")
-	}
-	if p := tcPaths["rustc"]; p != "" {
-		lockedTC.Rustc = filepath.Join(p, "bin", "rustc")
-	}
-	if p := tcPaths["cc"]; p != "" {
-		lockedTC.LinkerCC = filepath.Join(p, "bin", "cc")
-	}
+	lockedTC := buildLockedToolchains(tcPaths)
 
 	// Load Universal Package ABI v1 manifests for direct & transitive dependencies
 	directs := make([]nix.DirectSelection, 0, len(directReqs))
@@ -297,6 +284,16 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		return err
 	}
 
+	// If any transitive Go dependency requires CGO (e.g. mattn/go-sqlite3), automatically
+	// realize go-stdlib-cache-cgo & go-cc so local builds & tests work out of the box!
+	if graphHasGoCgo(graph.Ordered) {
+		addTC("go-stdlib-cache-cgo")
+		addTC("go-cc")
+		if err := ensureGoCgoToolchains(runner, system, resolvedRefs["default"], &lockedTC); err != nil {
+			return err
+		}
+	}
+
 	// Verify compiler toolchain ABI consistency across Go & Rust packages (critical for multi-registry picks!)
 	if err := verifyToolchainABI(graph); err != nil {
 		return err
@@ -310,14 +307,17 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	// Collect NAR hashes & sizes from Nix store for cryptographic lockfile integrity.
 	// Because /nix/store paths are content-addressed and immutable, reuse NarHash & NarSize
 	// from any existing nixpm.lock and ONLY invoke `nix path-info` for new store paths!
+	prevLF, _ := manifest.LoadLockfile(projectDir)
 	pathInfos := make(map[string]nix.StorePathInfo, len(graph.Ordered))
-	if prevLF, err := manifest.LoadLockfile(projectDir); err == nil {
+	if prevLF != nil {
 		for _, prev := range prevLF.Packages {
-			if prev.StorePath != "" && prev.NarHash != "" {
-				pathInfos[prev.StorePath] = nix.StorePathInfo{
-					Path:    prev.StorePath,
-					NarHash: prev.NarHash,
-					NarSize: prev.NarSize,
+			for _, art := range prev.Platforms {
+				if art.StorePath != "" && art.NarHash != "" {
+					pathInfos[art.StorePath] = nix.StorePathInfo{
+						Path:    art.StorePath,
+						NarHash: art.NarHash,
+						NarSize: art.NarSize,
+					}
 				}
 			}
 		}
@@ -340,11 +340,12 @@ func runInstall(projectDir string, opts InstallOptions) error {
 
 	lf := &manifest.Lockfile{
 		Schema:     manifest.LockfileSchema,
-		System:     system,
 		Registry:   lockedRegs["default"],
 		Registries: lockedRegs,
 		Overrides:  lockedOverrides,
-		Toolchains: lockedTC,
+		Toolchains: map[string]manifest.LockedToolchains{
+			system: lockedTC,
+		},
 	}
 
 	for _, pm := range graph.Ordered {
@@ -385,17 +386,29 @@ func runInstall(projectDir string, opts InstallOptions) error {
 			Ecosystem:  pm.Ecosystem,
 			Name:       pm.Name,
 			Version:    pm.Version,
-			StorePath:  pm.StorePath,
-			SrcPath:    srcPaths[pm.StorePath],
-			TypesPath:  typesPaths[pm.StorePath],
-			NarHash:    pi.NarHash,
-			NarSize:    pi.NarSize,
 			Direct:     isDirect,
 			Alias:      req.spec.Alias,
 			Registry:   regLabel,
 			Overridden: isOverridden,
 			Deps:       depIDs,
+			Platforms: map[string]manifest.LockedPlatformArtifact{
+				system: {
+					StorePath: pm.StorePath,
+					SrcPath:   srcPaths[pm.StorePath],
+					TypesPath: typesPaths[pm.StorePath],
+					NarHash:   pi.NarHash,
+					NarSize:   pi.NarSize,
+				},
+			},
 		})
+	}
+
+	// Preserve any OTHER platforms already locked in nixpm.lock (zero cross-OS churn!)
+	lf.MergePreservedSystems(prevLF, system)
+
+	// Populate any additional systems requested via `--systems` via pure Nix eval!
+	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tcSlots, directReqs, needSrc, needJSTypes, lf); err != nil {
+		return err
 	}
 
 	if err := lf.Save(projectDir); err != nil {
@@ -404,6 +417,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 
 	report, err := shim.AssembleAll(&shim.Context{
 		ProjectDir: projectDir,
+		System:     system,
 		Manifest:   m,
 		Lockfile:   lf,
 		Graph:      graph,
@@ -821,10 +835,250 @@ func verifyToolchainABI(graph *nix.ResolvedGraph) error {
 	return nil
 }
 
+func buildLockedToolchains(tcPaths map[string]string) manifest.LockedToolchains {
+	var lockedTC manifest.LockedToolchains
+	if p := tcPaths["nodejs"]; p != "" {
+		lockedTC.NodeJS = filepath.Join(p, "bin", "node")
+	}
+	if p := tcPaths["typescript"]; p != "" {
+		lockedTC.TypeScript = filepath.Join(p, "bin", "tsc")
+	}
+	if p := tcPaths["go"]; p != "" {
+		lockedTC.Go = filepath.Join(p, "bin", "go")
+	}
+	if p := tcPaths["go-stdlib-cache"]; p != "" {
+		lockedTC.GoStdlibCache = p
+	}
+	if p := tcPaths["go-stdlib-cache-cgo"]; p != "" {
+		lockedTC.GoStdlibCacheCgo = p
+	}
+	if p := tcPaths["go-compile"]; p != "" {
+		lockedTC.GoCompile = filepath.Join(p, "bin", "nixpm-go-compile")
+	}
+	if p := tcPaths["go-cc"]; p != "" {
+		lockedTC.GoCC = filepath.Join(p, "bin", "cc")
+	}
+	if p := tcPaths["rustc"]; p != "" {
+		lockedTC.Rustc = filepath.Join(p, "bin", "rustc")
+	}
+	if p := tcPaths["cc"]; p != "" {
+		lockedTC.LinkerCC = filepath.Join(p, "bin", "cc")
+	}
+	return lockedTC
+}
+
+func graphHasGoCgo(pkgs []*nix.PkgManifest) bool {
+	for _, pm := range pkgs {
+		if pm.Ecosystem == "go" && pm.MetaBool("cgo") {
+			return true
+		}
+	}
+	return false
+}
+
+func ensureGoCgoToolchains(runner *nix.Runner, system, defaultRegRef string, lockedTC *manifest.LockedToolchains) error {
+	var needed []string
+	if lockedTC.GoStdlibCacheCgo == "" {
+		needed = append(needed, "go-stdlib-cache-cgo")
+	}
+	if lockedTC.GoCC == "" {
+		needed = append(needed, "go-cc")
+	}
+	if len(needed) == 0 {
+		return nil
+	}
+	installables := make([]string, len(needed))
+	for i, slot := range needed {
+		installables[i] = fmt.Sprintf("%s#packages.%s.\"toolchain/%s\"", defaultRegRef, system, slot)
+	}
+	outPaths, err := runner.BuildInstallables(installables)
+	if err != nil {
+		return fmt.Errorf("realizing Go CGO toolchains: %w", err)
+	}
+	for i, slot := range needed {
+		switch slot {
+		case "go-stdlib-cache-cgo":
+			lockedTC.GoStdlibCacheCgo = outPaths[i]
+		case "go-cc":
+			lockedTC.GoCC = filepath.Join(outPaths[i], "bin", "cc")
+		}
+	}
+	return nil
+}
+
+type extraSysEvalPlan struct {
+	Toolchains map[string]string `json:"toolchains"`
+	Packages   []struct {
+		ID        string `json:"id"`
+		Out       string `json:"out"`
+		Src       string `json:"src,omitempty"`
+		Types     string `json:"types,omitempty"`
+	} `json:"packages"`
+}
+
+// populateExtraSystemsInLockfile evaluates derivation output paths for additional Nix
+// systems requested via `--systems` using pure `nix eval --json` (zero cross-compilation!),
+// enabling a single developer to generate a complete multi-OS `nixpm.lock` for `--frozen`.
+func populateExtraSystemsInLockfile(
+	runner *nix.Runner,
+	projectDir, hostSystem string,
+	extraSystems []string,
+	resolvedRefs map[string]string,
+	overrides map[string][]manifest.OverrideSpec,
+	tcSlots []string,
+	directReqs []directReq,
+	withSrc, needJSTypes bool,
+	lf *manifest.Lockfile,
+) error {
+	if len(extraSystems) == 0 {
+		return nil
+	}
+	pkgIdxByID := make(map[string]int, len(lf.Packages))
+	for i, lp := range lf.Packages {
+		pkgIdxByID[lp.ID] = i
+	}
+	regNames := make([]string, 0, len(resolvedRefs))
+	for k := range resolvedRefs {
+		regNames = append(regNames, k)
+	}
+	sort.Strings(regNames)
+
+	for _, sys := range extraSystems {
+		sys = strings.TrimSpace(sys)
+		if sys == "" || sys == hostSystem {
+			continue
+		}
+		var b strings.Builder
+		b.WriteString("let\n")
+		for _, name := range regNames {
+			fmt.Fprintf(&b, "  reg_%s = builtins.getFlake %s;\n", sanitizeNixIdent(name), strconv.Quote(resolvedRefs[name]))
+		}
+		b.WriteString("  overrideFiles = {\n")
+		for _, eco := range []string{"js", "go", "rust"} {
+			list := overrides[eco]
+			ovSeen := make(map[string]bool, len(list))
+			var privReqs []directReq
+			for _, ov := range list {
+				ovSeen[ov.Target] = true
+			}
+			for _, req := range directReqs {
+				if req.eco == eco && req.spec.IsPrivate() && !ovSeen[req.spec.Package] {
+					ovSeen[req.spec.Package] = true
+					privReqs = append(privReqs, req)
+				}
+			}
+			if len(list) == 0 && len(privReqs) == 0 {
+				continue
+			}
+			fmt.Fprintf(&b, "    %s = {\n", eco)
+			for _, ov := range list {
+				if ov.Path != "" {
+					absPath := ov.Path
+					if !filepath.IsAbs(absPath) {
+						absPath, _ = filepath.Abs(filepath.Join(projectDir, absPath))
+					}
+					pkgFile := absPath
+					if fi, err := os.Stat(absPath); err == nil && fi.IsDir() {
+						pkgFile = filepath.Join(absPath, "package.nix")
+					}
+					fmt.Fprintf(&b, "      %s = %s;\n", strconv.Quote(ov.Target), pkgFile)
+				} else if len(ov.Features) > 0 {
+					quotedFeats := make([]string, len(ov.Features))
+					for i, f := range ov.Features {
+						quotedFeats[i] = strconv.Quote(f)
+					}
+					baseExpr := "null"
+					if ov.Registry != "" {
+						srcPkg := ov.Package
+						if srcPkg == "" {
+							srcPkg = ov.Target
+						}
+						baseExpr = fmt.Sprintf("reg_%s.packageSpecs.%s.%s", sanitizeNixIdent(ov.Registry), eco, strconv.Quote(srcPkg))
+					}
+					fmt.Fprintf(&b, "      %s = { kind = \"configPatch\"; base = %s; config = { features = [ %s ]; }; };\n",
+						strconv.Quote(ov.Target), baseExpr, strings.Join(quotedFeats, " "))
+				} else {
+					srcPkg := ov.Package
+					if srcPkg == "" {
+						srcPkg = ov.Target
+					}
+					fmt.Fprintf(&b, "      %s = reg_%s.packageSpecs.%s.%s;\n",
+						strconv.Quote(ov.Target), sanitizeNixIdent(ov.Registry), eco, strconv.Quote(srcPkg))
+				}
+			}
+			for _, req := range privReqs {
+				srcExpr, err := privateSrcNixExpr(projectDir, req)
+				if err != nil {
+					return err
+				}
+				fmt.Fprintf(&b, "      %s = { kind = \"privateSrc\"; src = %s; };\n", strconv.Quote(req.spec.Package), srcExpr)
+			}
+			b.WriteString("    };\n")
+		}
+		b.WriteString("  };\n")
+		fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(sys))
+		b.WriteString("  directDrvs = [\n")
+		for _, req := range directReqs {
+			if req.registry == "default" {
+				fmt.Fprintf(&b, "    merged.packageSets.%s.%s\n", req.eco, strconv.Quote(req.spec.Package))
+			} else {
+				fmt.Fprintf(&b, "    reg_%s.packages.%s.%s\n",
+					sanitizeNixIdent(req.registry), strconv.Quote(sys), strconv.Quote(req.eco+"/"+req.spec.Package))
+			}
+		}
+		b.WriteString("  ];\n")
+		b.WriteString("  allDrvs = builtins.concatMap (p: (p.passthru.nixpm.transitiveDeps or []) ++ [ p ]) directDrvs;\n")
+		b.WriteString("in {\n")
+		b.WriteString("  toolchains = {\n")
+		for _, slot := range tcSlots {
+			fmt.Fprintf(&b, "    %s = merged.toolchainPackages.%s.outPath;\n", strconv.Quote(slot), strconv.Quote(slot))
+		}
+		b.WriteString("  };\n")
+		b.WriteString("  packages = map (p: {\n")
+		b.WriteString("    id = \"${p.passthru.nixpm.ecosystem}/${p.passthru.nixpm.name}@${p.version}\";\n")
+		b.WriteString("    out = p.outPath;\n")
+		if withSrc {
+			b.WriteString("    src = if p ? source then p.source.outPath else \"\";\n")
+		}
+		if needJSTypes {
+			b.WriteString("    types = if (p.passthru.nixpm.ecosystem or \"\") == \"js\" && p ? types then p.types.outPath else \"\";\n")
+		}
+		b.WriteString("  }) allDrvs;\n")
+		b.WriteString("}\n")
+
+		var plan extraSysEvalPlan
+		if err := runner.EvalExprJSON(b.String(), &plan); err != nil {
+			return fmt.Errorf("evaluating multi-system lock entries for %s: %w", sys, err)
+		}
+		lf.SetToolchains(sys, buildLockedToolchains(plan.Toolchains))
+		for _, ep := range plan.Packages {
+			if idx, ok := pkgIdxByID[ep.ID]; ok {
+				if lf.Packages[idx].Platforms == nil {
+					lf.Packages[idx].Platforms = make(map[string]manifest.LockedPlatformArtifact)
+				}
+				lf.Packages[idx].Platforms[sys] = manifest.LockedPlatformArtifact{
+					StorePath: ep.Out,
+					SrcPath:   ep.Src,
+					TypesPath: ep.Types,
+				}
+			}
+		}
+	}
+	return nil
+}
+
 func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runner, opts InstallOptions, start time.Time) error {
 	lf, err := manifest.LoadLockfile(projectDir)
 	if err != nil {
 		return fmt.Errorf("--frozen requires an existing %s: %w", manifest.LockfileFilename, err)
+	}
+	system, err := runner.CurrentSystem()
+	if err != nil {
+		return fmt.Errorf("detecting Nix system: %w", err)
+	}
+	if !lf.HasSystem(system) {
+		return fmt.Errorf("--frozen: %s has no locked entries for %s (locked systems: %s) — run 'nixpm install --systems %s'",
+			manifest.LockfileFilename, system, strings.Join(lf.Systems(), ", "), strings.Join(append(lf.Systems(), system), ","))
 	}
 
 	var missing []string
@@ -836,30 +1090,31 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 			missing = append(missing, storeRootOf(p))
 		}
 	}
-	checkPath(lf.Toolchains.NodeJS)
-	checkPath(lf.Toolchains.TypeScript)
-	checkPath(lf.Toolchains.Go)
-	checkPath(lf.Toolchains.GoStdlibCache)
-	checkPath(lf.Toolchains.GoCompile)
-	checkPath(lf.Toolchains.Rustc)
-	checkPath(lf.Toolchains.LinkerCC)
+	tc := lf.ToolchainsFor(system)
+	for _, p := range tc.AllPaths() {
+		checkPath(p)
+	}
 	srcPaths := make(map[string]string)
 	typesPaths := make(map[string]string)
 	for _, pkg := range lf.Packages {
-		checkPath(pkg.StorePath)
-		if pkg.SrcPath != "" {
-			checkPath(pkg.SrcPath)
-			srcPaths[pkg.StorePath] = pkg.SrcPath
+		art, ok := pkg.ArtifactFor(system)
+		if !ok {
+			return fmt.Errorf("--frozen: locked package %s has no store path for %s", pkg.ID, system)
 		}
-		if pkg.TypesPath != "" {
-			checkPath(pkg.TypesPath)
-			typesPaths[pkg.StorePath] = pkg.TypesPath
+		checkPath(art.StorePath)
+		if art.SrcPath != "" {
+			checkPath(art.SrcPath)
+			srcPaths[art.StorePath] = art.SrcPath
+		}
+		if art.TypesPath != "" {
+			checkPath(art.TypesPath)
+			typesPaths[art.StorePath] = art.TypesPath
 		}
 	}
 
 	if len(missing) > 0 {
 		pulled := false
-		for _, sub := range runner.Substituters {
+		for _, sub := range runner.EffectiveSubstituters() {
 			if err := runner.CopyFromCache(sub, missing); err == nil {
 				pulled = true
 				break
@@ -875,7 +1130,7 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 		if !pkg.Direct {
 			continue
 		}
-		pm, err := nix.LoadPkgManifest(pkg.StorePath)
+		pm, err := nix.LoadPkgManifest(pkg.StorePathFor(system))
 		if err != nil {
 			return err
 		}
@@ -892,6 +1147,7 @@ func runFrozenInstall(projectDir string, m *manifest.Manifest, runner *nix.Runne
 
 	report, err := shim.AssembleAll(&shim.Context{
 		ProjectDir: projectDir,
+		System:     system,
 		Manifest:   m,
 		Lockfile:   lf,
 		Graph:      graph,

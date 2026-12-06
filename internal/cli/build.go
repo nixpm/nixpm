@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
@@ -400,12 +401,67 @@ func topoSortJSWorkspace(members []manifest.JSWorkspaceMember) ([]manifest.JSWor
 	return out, nil
 }
 
+func fileExists(p string) bool {
+	_, err := os.Stat(p)
+	return err == nil
+}
+
+func loadGoCgoMeta(nixpmDir string) shim.GoCgoMeta {
+	var meta shim.GoCgoMeta
+	if data, err := os.ReadFile(filepath.Join(nixpmDir, "go", "cgo.json")); err == nil {
+		_ = json.Unmarshal(data, &meta)
+	}
+	return meta
+}
+
+func resolveGoCgoSettings(nixpmDir string, cfg manifest.GoBuildConfig) (bool, string, string) {
+	meta := loadGoCgoMeta(nixpmDir)
+	useCgo := cfg.CgoEnabled || meta.HasCgoDep
+	if !useCgo {
+		return false, "", ""
+	}
+	cc := ""
+	for _, cand := range []string{
+		filepath.Join(nixpmDir, "bin", "go-cc"),
+		filepath.Join(nixpmDir, "bin", "cc"),
+	} {
+		if fileExists(cand) {
+			if realCC, err := filepath.EvalSymlinks(cand); err == nil {
+				cc = realCC
+			} else {
+				cc = cand
+			}
+			break
+		}
+	}
+	var ldParts []string
+	for _, d := range meta.NativeLibDirs {
+		ldParts = append(ldParts, "-L"+d, "-Wl,-rpath,"+d)
+	}
+	for _, l := range meta.NativeLibs {
+		ldParts = append(ldParts, "-l"+l)
+	}
+	return true, cc, strings.Join(ldParts, " ")
+}
+
+func selectGoImportCfg(nixpmDir string, useCgo bool) string {
+	if useCgo {
+		cgoCfg := filepath.Join(nixpmDir, "go", "importcfg.cgo.compile")
+		if fileExists(cgoCfg) {
+			return cgoCfg
+		}
+	}
+	return filepath.Join(nixpmDir, "go", "importcfg.compile")
+}
+
 func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manifest.GoBuildConfig, wsMembers []manifest.GoWorkspaceMember, appLabel string) error {
 	start := time.Now()
 	goBin := filepath.Join(nixpmDir, "bin", "go")
 	goCompileBin := filepath.Join(nixpmDir, "bin", "nixpm-go-compile")
-	compileCfg := filepath.Join(nixpmDir, "go", "importcfg.compile")
-	linkCfg := filepath.Join(nixpmDir, "go", "importcfg.link")
+
+	useCgo, cgoCC, cgoExtLdFlags := resolveGoCgoSettings(nixpmDir, cfg)
+	compileCfg := selectGoImportCfg(nixpmDir, useCgo)
+	linkCfg := compileCfg
 
 	tag := "go"
 	if appLabel != "" {
@@ -429,7 +485,14 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		return err
 	}
 
-	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED=0")
+	cgoVal := "0"
+	if useCgo {
+		cgoVal = "1"
+	}
+	env := append(os.Environ(), "GOPROXY=off", "CGO_ENABLED="+cgoVal)
+	if useCgo && cgoCC != "" {
+		env = append(env, "CC="+cgoCC)
+	}
 
 	// Compile ONLY the local [workspace.go] submodules needed by this target in topological order!
 	activeCompileCfg := compileCfg
@@ -445,7 +508,12 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		activeLinkCfg = activeCompileCfg
 	}
 
-	// Incremental root Go build stamp: skip recompiling & relinking when sources + importcfg are unchanged!
+	linkFlags := "-s -w"
+	if strings.TrimSpace(cfg.LDFlags) != "" {
+		linkFlags = "-s -w " + strings.TrimSpace(cfg.LDFlags)
+	}
+
+	// Incremental root Go build stamp: skip recompiling & relinking when sources + importcfg + flags are unchanged!
 	goReal, _ := filepath.EvalSymlinks(goBin)
 	goStampPath := filepath.Join(nixpmDir, "build-stamps", "go.hash")
 	goAppFP, goFPErr := computeWorkspaceFingerprint(workDir,
@@ -453,6 +521,9 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		"mod="+cfg.Module,
 		"entry="+cfg.Entry,
 		"out="+outPath,
+		"tags="+strings.Join(cfg.Tags, ","),
+		"ldflags="+linkFlags,
+		"cgo="+cgoVal,
 		"cfg="+hashFileBytes(activeCompileCfg),
 		"skip="+strings.Join(rootSkipDirs, ","),
 	)
@@ -477,11 +548,15 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 			OutLibDir:       objDir,
 			BaseImportCfg:   activeCompileCfg,
 			Skip:            rootSkipDirs,
+			BuildTags:       cfg.Tags,
 			LinkMain:        cfg.Entry,
 			LinkOut:         outPath,
-			LinkFlags:       "-s -w",
+			LinkFlags:       linkFlags,
 			EmitDwarf:       false,
 			AllowIncomplete: true,
+			CgoEnabled:      useCgo,
+			CC:              cgoCC,
+			ExtLdFlags:      cgoExtLdFlags,
 		}); err != nil {
 			return fmt.Errorf("go build failed: %w", err)
 		}
@@ -539,7 +614,20 @@ func buildGoWith(projectDir, workDir, nixpmDir, defaultBinName string, cfg manif
 		return fmt.Errorf("go tool compile failed: %w", err)
 	}
 
-	c2 := exec.Command(goBin, "tool", "link", "-importcfg", activeLinkCfg, "-o", outPath, mainObj)
+	linkCmdArgs := []string{"tool", "link", "-buildid=", "-importcfg", activeLinkCfg}
+	for _, f := range gocompile.SplitShellArgs(linkFlags) {
+		linkCmdArgs = append(linkCmdArgs, f)
+	}
+	if useCgo {
+		if cgoCC != "" {
+			linkCmdArgs = append(linkCmdArgs, "-extld", cgoCC)
+		}
+		if cgoExtLdFlags != "" {
+			linkCmdArgs = append(linkCmdArgs, "-extldflags", cgoExtLdFlags)
+		}
+	}
+	linkCmdArgs = append(linkCmdArgs, "-o", outPath, mainObj)
+	c2 := exec.Command(goBin, linkCmdArgs...)
 	c2.Dir = workDir
 	c2.Env = env
 	c2.Stdout = os.Stdout
@@ -1199,10 +1287,15 @@ func buildShimEnv(nixpmDir string) []string {
 			updated = append(updated, "NODE_COMPILE_CACHE="+v8CacheDir)
 		}
 	}
+	cgoVal := "0"
+	if loadGoCgoMeta(nixpmDir).HasCgoDep {
+		cgoVal = "1"
+	}
 	updated = append(updated,
 		"NIXPM_ROOT="+nixpmDir,
 		"GOPROXY=off",
-		"CGO_ENABLED=0",
+		"GOWORK=off",
+		"CGO_ENABLED="+cgoVal,
 		"NIXPM_RUSTC_ARGS="+filepath.Join(nixpmDir, "rust", "rustc.args"),
 		"NIXPM_GO_IMPORTCFG="+filepath.Join(nixpmDir, "go", "importcfg.compile"),
 		"NIXPM_GO_LINKCFG="+filepath.Join(nixpmDir, "go", "importcfg.link"),

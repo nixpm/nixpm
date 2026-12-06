@@ -309,6 +309,21 @@ func (r *Runner) BuildExprOutPath(nixExpr string) (string, error) {
 	return p, nil
 }
 
+// EvalExprJSON evaluates a Nix expression with --impure --json (pure eval, zero builds)
+// and unmarshals the JSON result into out. Used for multi-system lockfile evaluation.
+func (r *Runner) EvalExprJSON(nixExpr string, out any) error {
+	args := append([]string{"eval", "--impure", "--json"}, r.commonOpts()...)
+	args = append(args, "--expr", nixExpr)
+	raw, _, err := r.run(args...)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal([]byte(raw), out); err != nil {
+		return fmt.Errorf("parsing nix eval --expr --json output: %w", err)
+	}
+	return nil
+}
+
 type StorePathInfo struct {
 	Path       string   `json:"path"`
 	NarHash    string   `json:"narHash"`

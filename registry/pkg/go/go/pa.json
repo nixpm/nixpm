@@ -1,4 +1,4 @@
 {
   "github.com/gobuffalo/packd": ["v1.0.2","gomod:github.com/gobuffalo/packd@v1.0.2","sha256-NDYjz/22QM5DDk1yYIC1uZ82kD9xpEO/UtQ4boAzwfY=",1662225848],
-  "github.com/gobuffalo/packr": ["v1.30.1","gomod:github.com/gobuffalo/packr@v1.30.1","sha256-SNo5YHZWniwqE4dPgfdUOSrgGL7VjproROSVAkX05gE=",1561399786,["github.com/gobuffalo/envy","github.com/gobuffalo/packd","golang.org/x/sync"]]
+  "github.com/gobuffalo/packr": ["v1.30.1","gomod:github.com/gobuffalo/packr@v1.30.1","sha256-SNo5YHZWniwqE4dPgfdUOSrgGL7VjproROSVAkX05gE=",1561399786,["github.com/gobuffalo/envy","github.com/gobuffalo/packd","golang.org/x/sync"],{"skip":["builder","packr/cmd"]}]
 }

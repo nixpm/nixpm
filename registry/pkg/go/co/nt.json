@@ -1,4 +1,4 @@
 {
   "go.opentelemetry.io/contrib": ["v1.47.0","gomod:go.opentelemetry.io/contrib@v1.47.0","sha256-BG1s7v/67YpVodzZnioqb+aG2HbYmioBYHA1mY3Hba0=",1790958328],
-  "tags.cncf.io/container-device-interface": ["v1.1.2","gomod:tags.cncf.io/container-device-interface@v1.1.2","sha256-2ZbmF9T1NVruDGrDPCmy/5UfFInQyk87jIyTowqj9qY=",1794489569,["github.com/fsnotify/fsnotify","github.com/opencontainers/runtime-spec","go.yaml.in/yaml/v3","golang.org/x/sys"]]
+  "tags.cncf.io/container-device-interface": ["v1.1.2","gomod:tags.cncf.io/container-device-interface@v1.1.2","sha256-2ZbmF9T1NVruDGrDPCmy/5UfFInQyk87jIyTowqj9qY=",1794489569,["github.com/fsnotify/fsnotify","github.com/opencontainers/runtime-spec","go.yaml.in/yaml/v3","golang.org/x/sys","tags.cncf.io/container-device-interface/specs-go"]]
 }

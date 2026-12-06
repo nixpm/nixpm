@@ -51,9 +51,12 @@ func main() {
 	skipCSV := flag.String("skip", "", "Optional comma-separated relative package subdirs to skip")
 	linkMain := flag.String("link-main", "", "Optional relative dir of a `main` package to compile & link")
 	linkOut := flag.String("link-out", "", "Output executable path when --link-main is set")
-	allowIncomplete := flag.Bool("allow-incomplete", true, "Skip subpackages whose external imports are not in importcfg (e.g. unused tools/examples)")
+	allowIncomplete := flag.Bool("allow-incomplete", false, "Skip subpackages whose external imports are not in importcfg (default false: fail loudly on missing deps)")
 	emitDwarf := flag.Bool("dwarf", false, "Emit DWARF debug info in compiled .a archives (false cuts .a size ~25-28%)")
-	linkFlags := flag.String("ldflags", "-s -w", "Space-separated flags passed to `go tool link` (default strips DWARF/symtab while keeping stack traces)")
+	linkFlags := flag.String("ldflags", "-s -w", "Flags passed to `go tool link` (supports quoted tokens; default strips DWARF/symtab)")
+	useCgo := flag.Bool("cgo", false, "Enable CGO_ENABLED=1 during compilation and external C linking")
+	extLd := flag.String("extld", "", "External C linker binary passed via -extld when -cgo is enabled")
+	extLdFlags := flag.String("extldflags", "", "External C linker flags passed via -extldflags when -cgo is enabled")
 	flag.Parse()
 
 	if *modPath == "" || *outLibDir == "" || *baseImportCfg == "" {
@@ -98,11 +101,16 @@ func main() {
 	ctx := build.Default
 	ctx.GOOS = envOr("GOOS", runtime.GOOS)
 	ctx.GOARCH = envOr("GOARCH", runtime.GOARCH)
-	ctx.CgoEnabled = false
+	ctx.CgoEnabled = *useCgo
 	ctx.GOROOT = goroot
 	ctx.GOPATH = ""
 	ctx.UseAllFiles = false
 	ctx.BuildTags = splitNonEmpty(os.Getenv("NIXPM_GO_TAGS"), ",")
+
+	cgoVal := "0"
+	if *useCgo {
+		cgoVal = "1"
+	}
 
 	onlyPkgs := toSet(splitNonEmpty(*pkgsCSV, ","))
 	skipPkgs := toSet(splitNonEmpty(*skipCSV, ","))
@@ -177,7 +185,7 @@ func main() {
 					compilePkgPath = "main"
 					archivePath = filepath.Join(tmpDir, "main.a")
 				}
-				err := compileOne(*goBin, goroot, goLang, absSrc, *modPath, *emitDwarf, tmpDir, workCfgPath, compilePkgPath, t, archivePath)
+				err := compileOne(*goBin, goroot, goLang, cgoVal, absSrc, *modPath, *emitDwarf, tmpDir, workCfgPath, compilePkgPath, t, archivePath)
 				results[i] = waveResult{task: t, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
 			}
 		} else {
@@ -196,7 +204,7 @@ func main() {
 						compilePkgPath = "main"
 						archivePath = filepath.Join(tmpDir, "main.a")
 					}
-					err := compileOne(*goBin, goroot, goLang, absSrc, *modPath, *emitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
+					err := compileOne(*goBin, goroot, goLang, cgoVal, absSrc, *modPath, *emitDwarf, tmpDir, workCfgPath, compilePkgPath, task, archivePath)
 					results[idx] = waveResult{task: task, isMainTarget: isMainTarget, archivePath: archivePath, err: err}
 				}(i, t)
 			}
@@ -245,8 +253,16 @@ func main() {
 			fatalf("mkdir link-out parent: %v", err)
 		}
 		linkArgs := []string{"-buildid=", "-importcfg", workCfgPath}
-		for _, f := range strings.Fields(*linkFlags) {
+		for _, f := range splitShellArgs(*linkFlags) {
 			linkArgs = append(linkArgs, f)
+		}
+		if *useCgo {
+			if *extLd != "" {
+				linkArgs = append(linkArgs, "-extld", *extLd)
+			}
+			if *extLdFlags != "" {
+				linkArgs = append(linkArgs, "-extldflags", *extLdFlags)
+			}
 		}
 		linkArgs = append(linkArgs, "-o", *linkOut, mainArchive)
 		linkBin := goToolBin(goroot, *goBin, "link")
@@ -256,7 +272,10 @@ func main() {
 		} else {
 			cmd = exec.Command(*goBin, append([]string{"tool", "link"}, linkArgs...)...)
 		}
-		cmd.Env = append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
+		cmd.Env = append(os.Environ(), "CGO_ENABLED="+cgoVal, "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
+		if *extLd != "" {
+			cmd.Env = append(cmd.Env, "CC="+*extLd)
+		}
 		if out, err := cmd.CombinedOutput(); err != nil {
 			fatalf("go tool link %s failed: %v\n%s", *linkOut, err, string(out))
 		}
@@ -432,13 +451,13 @@ func discoverPackages(ctx *build.Context, absSrc, modPath string, includeMain bo
 	return tasks, err
 }
 
-func compileOne(goBin, goroot, goLang, absSrc, modPath string, emitDwarf bool, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {
+func compileOne(goBin, goroot, goLang, cgoVal, absSrc, modPath string, emitDwarf bool, tmpDir, importCfgPath, pkgPath string, t *pkgTask, outArchive string) error {
 	pkgWork := filepath.Join(tmpDir, encodeArchiveName(t.importPath))
 	if err := os.MkdirAll(pkgWork, 0o755); err != nil {
 		return err
 	}
 
-	env := append(os.Environ(), "CGO_ENABLED=0", "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
+	env := append(os.Environ(), "CGO_ENABLED="+cgoVal, "GOPROXY=off", "GOTELEMETRY=off", "GOROOT="+goroot)
 
 	// Prepare optional -embedcfg JSON for //go:embed directives
 	var embedCfgPath string
@@ -782,6 +801,49 @@ func toSet(items []string) map[string]bool {
 		m[cleanRel(it)] = true
 	}
 	return m
+}
+
+func splitShellArgs(s string) []string {
+	var args []string
+	var cur strings.Builder
+	inSingle, inDouble, escaped, hasToken := false, false, false, false
+	for i := 0; i < len(s); i++ {
+		c := s[i]
+		if escaped {
+			cur.WriteByte(c)
+			escaped = false
+			hasToken = true
+			continue
+		}
+		if c == '\\' && !inSingle {
+			escaped = true
+			continue
+		}
+		if c == '\'' && !inDouble {
+			inSingle = !inSingle
+			hasToken = true
+			continue
+		}
+		if c == '"' && !inSingle {
+			inDouble = !inDouble
+			hasToken = true
+			continue
+		}
+		if (c == ' ' || c == '\t' || c == '\n' || c == '\r') && !inSingle && !inDouble {
+			if hasToken {
+				args = append(args, cur.String())
+				cur.Reset()
+				hasToken = false
+			}
+			continue
+		}
+		cur.WriteByte(c)
+		hasToken = true
+	}
+	if hasToken {
+		args = append(args, cur.String())
+	}
+	return args
 }
 
 func fatalf(format string, args ...any) {

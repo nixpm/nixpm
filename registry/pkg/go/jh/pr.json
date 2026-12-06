@@ -1,3 +1,4 @@
 {
-  "github.com/jhump/protoreflect": ["v1.19.0","gomod:github.com/jhump/protoreflect@v1.19.0","sha256-ITvg8sf9CmhCqBrnm+Ix718lAS1NnH/eDfWOTrGv0aQ=",1791227411,["github.com/golang/protobuf","github.com/google/go-cmp","github.com/petermattis/goid","github.com/stretchr/testify","golang.org/x/sync","google.golang.org/grpc","google.golang.org/protobuf"]]
+  "github.com/jhump/protoreflect": ["v1.19.0","gomod:github.com/jhump/protoreflect@v1.19.0","sha256-ITvg8sf9CmhCqBrnm+Ix718lAS1NnH/eDfWOTrGv0aQ=",1791227411,["github.com/golang/protobuf","github.com/google/go-cmp","github.com/jhump/protoreflect/v2","github.com/petermattis/goid","github.com/stretchr/testify","golang.org/x/sync","google.golang.org/grpc","google.golang.org/protobuf"],{"skip":["desc/protoparse/internal/protocompile/internal/prototest"]}],
+  "github.com/jhump/protoreflect/v2": ["v2.0.1","gomod:github.com/jhump/protoreflect/v2@v2.0.1","sha256-/Nc0VlhruK2AXtA85wcKkIAd96wI9SKSb1zG13EXRQM=",1794617980,["github.com/stretchr/testify","golang.org/x/sync","google.golang.org/grpc","google.golang.org/protobuf"],{"skip":["internal/pinv1"]}]
 }

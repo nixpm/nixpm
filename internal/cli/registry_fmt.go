@@ -435,7 +435,7 @@ func lintKnownExtraTypes(eco, name string, extra map[string]json.RawMessage) []s
 		case "desc", "license", "deprecated", "pkg", "entry", "types", "moduleType",
 			"imp", "srcSubdir", "crate", "type", "edition", "buildScript":
 			checkString(k, raw)
-		case "ts", "cgo", "build":
+		case "ts", "cgo", "build", "allowIncomplete":
 			checkBool(k, raw)
 		case "native", "libs", "nativeLibs", "features", "platforms", "skip", "pkgs", "cfg", "insecure":
 			checkStringList(k, raw)

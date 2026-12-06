@@ -134,15 +134,20 @@ func cmdCache(args []string) error {
 		return nil
 
 	case "status":
+		hostSys, _ := runner.CurrentSystem()
+		if hostSys == "" || !lf.HasSystem(hostSys) {
+			hostSys = lf.DefaultSystem()
+		}
 		hits := 0
 		for _, pkg := range pkgs {
-			ok := runner.ExistsInCache(cacheURI, pkg.StorePath)
+			sp := pkg.StorePathFor(hostSys)
+			ok := sp != "" && runner.ExistsInCache(cacheURI, sp)
 			state := "MISS"
 			if ok {
 				state = "HIT "
 				hits++
 			}
-			fmt.Printf("  [%s] %-28s %s\n", state, pkg.ID, shortStorePath(pkg.StorePath))
+			fmt.Printf("  [%s] %-28s %s\n", state, pkg.ID, shortStorePath(sp))
 		}
 		total := len(pkgs)
 		pct := 0.0
@@ -265,6 +270,10 @@ func selectLockedScope(lf *manifest.Lockfile, appFlag string) ([]manifest.Locked
 }
 
 func collectScopedStorePaths(lf *manifest.Lockfile, pkgs []manifest.LockedPackage, ecos map[string]bool, includeToolchains bool) []string {
+	hostSys, _ := nix.NewRunner(nil, nil).CurrentSystem()
+	if hostSys == "" || !lf.HasSystem(hostSys) {
+		hostSys = lf.DefaultSystem()
+	}
 	seen := make(map[string]bool)
 	var out []string
 	add := func(p string) {
@@ -278,21 +287,24 @@ func collectScopedStorePaths(lf *manifest.Lockfile, pkgs []manifest.LockedPackag
 		}
 	}
 	for _, pkg := range pkgs {
-		add(pkg.StorePath)
+		add(pkg.StorePathFor(hostSys))
 	}
 	if includeToolchains {
+		tc := lf.ToolchainsFor(hostSys)
 		if ecos["js"] {
-			add(lf.Toolchains.NodeJS)
-			add(lf.Toolchains.TypeScript)
+			add(tc.NodeJS)
+			add(tc.TypeScript)
 		}
 		if ecos["go"] {
-			add(lf.Toolchains.Go)
-			add(lf.Toolchains.GoStdlibCache)
-			add(lf.Toolchains.GoCompile)
+			add(tc.Go)
+			add(tc.GoStdlibCache)
+			add(tc.GoStdlibCacheCgo)
+			add(tc.GoCompile)
+			add(tc.GoCC)
 		}
 		if ecos["rust"] {
-			add(lf.Toolchains.Rustc)
-			add(lf.Toolchains.LinkerCC)
+			add(tc.Rustc)
+			add(tc.LinkerCC)
 		}
 	}
 	return out

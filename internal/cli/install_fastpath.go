@@ -54,7 +54,8 @@ func computeInstallInputDigest(
 
 	writeKV("schema", installStateSchema)
 	writeKV("system", system)
-	writeKV("withSrc", fmt.Sprintf("%v", opts.WithSrc))
+	writeKV("systems", strings.Join(opts.Systems, ","))
+	writeKV("withSrc", fmt.Sprintf("%v", opts.WithSrc || m.Build.Go.GenerateVendor))
 	writeKV("needJSTypes", fmt.Sprintf("%v", projectNeedsJSTypes(projectDir, m)))
 	writeKV("minAge", opts.MinAge)
 	writeKV("ignoreMinAge", fmt.Sprintf("%v", opts.IgnoreMinAge))
@@ -258,8 +259,13 @@ func tryWarmInstallFastPath(
 		return false
 	}
 	lf, err := manifest.LoadLockfile(projectDir)
-	if err != nil || lf.System != system {
+	if err != nil || !lf.HasSystem(system) {
 		return false
+	}
+	for _, extraSys := range opts.Systems {
+		if !lf.HasSystem(extraSys) {
+			return false
+		}
 	}
 	digest, ok := computeInstallInputDigest(projectDir, system, m, resolvedRefs, lf, opts)
 	if !ok || digest != st.Digest {
@@ -271,33 +277,27 @@ func tryWarmInstallFastPath(
 	if _, err := os.Stat(filepath.Join(nixpmDir, "env.sh")); err != nil {
 		return false
 	}
+	needSrc := opts.WithSrc || m.Build.Go.GenerateVendor
 	for _, lp := range lf.Packages {
-		if _, err := os.Stat(lp.StorePath); err != nil {
+		art, ok := lp.ArtifactFor(system)
+		if !ok {
 			return false
 		}
-		if opts.WithSrc && (lp.SrcPath == "" || func() bool { _, e := os.Stat(lp.SrcPath); return e != nil }()) {
+		if _, err := os.Stat(art.StorePath); err != nil {
 			return false
 		}
-		if lp.TypesPath != "" {
-			if _, err := os.Stat(lp.TypesPath); err != nil {
+		if needSrc && (art.SrcPath == "" || func() bool { _, e := os.Stat(art.SrcPath); return e != nil }()) {
+			return false
+		}
+		if art.TypesPath != "" {
+			if _, err := os.Stat(art.TypesPath); err != nil {
 				return false
 			}
 		}
 	}
-	for _, p := range []string{
-		lf.Toolchains.NodeJS,
-		lf.Toolchains.TypeScript,
-		lf.Toolchains.Go,
-		lf.Toolchains.GoStdlibCache,
-		lf.Toolchains.GoCompile,
-		lf.Toolchains.Rustc,
-		lf.Toolchains.LinkerCC,
-		lf.Toolchains.LinkerMold,
-	} {
-		if p != "" {
-			if _, err := os.Stat(p); err != nil {
-				return false
-			}
+	for _, p := range lf.ToolchainsFor(system).AllPaths() {
+		if _, err := os.Stat(p); err != nil {
+			return false
 		}
 	}
 	for _, eco := range st.Ecosystems {

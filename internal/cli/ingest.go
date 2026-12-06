@@ -8,10 +8,15 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"go/build"
+	"go/parser"
+	"go/token"
 	"io"
+	"io/fs"
 	"net/http"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -36,6 +41,8 @@ func cmdIngest(args []string) error {
 	featuresCSV := fs.String("features", "", "Optional comma-separated Rust crate features")
 	nativeCSV := fs.String("native", "", "Optional comma-separated nixpkgs native C deps (e.g. zlib,openssl)")
 	libsCSV := fs.String("libs", "", "Optional comma-separated C linker libs for -l (e.g. z,ssl)")
+	goPkgsCSV := fs.String("pkgs", "", "Optional comma-separated Go subpackage dirs to compile (automatically includes internal deps & prunes unrelated fan-out)")
+	goSkipCSV := fs.String("skip", "", "Optional comma-separated Go subpackage dirs to skip (e.g. contrib,cmd,examples)")
 	recursive := fs.Bool("recursive", false, "Recursively ingest all missing transitive dependencies in topological order")
 	maxDepth := fs.Int("max-depth", 8, "Maximum recursion depth for --recursive")
 	minAgeFlag := fs.String("min-age", "", "Minimum upstream release age before ingestion (default 5d; set 0 to disable)")
@@ -104,7 +111,12 @@ func cmdIngest(args []string) error {
 		case "npm":
 			res, err = ingestNPM(specBody)
 		case "gomod":
-			res, err = ingestGoMod(specBody)
+			var pkgsFilter, skipFilter []string
+			if isRoot {
+				pkgsFilter = splitCSV(*goPkgsCSV)
+				skipFilter = splitCSV(*goSkipCSV)
+			}
+			res, err = ingestGoMod(specBody, pkgsFilter, skipFilter, existing)
 		case "crate":
 			res, err = ingestCrate(specBody)
 		}
@@ -464,7 +476,7 @@ func escapeGoModPath(mod string) string {
 	return b.String()
 }
 
-func ingestGoMod(body string) (*ingestedPkg, error) {
+func ingestGoMod(body string, pkgsFilter, skipFilter []string, existingMods map[string]bool) (*ingestedPkg, error) {
 	modPath, ver := splitSpecVersion(body)
 	if modPath == "" {
 		return nil, fmt.Errorf("empty Go module path")
@@ -521,10 +533,33 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 		return nil, err
 	}
 
-	var deps []detectedDep
-	goModFile := filepath.Join(tmp, filepath.FromSlash(modPath+"@"+ver), "go.mod")
-	if gmBytes, err := os.ReadFile(goModFile); err == nil {
-		deps = parseGoModRequires(string(gmBytes))
+	modRoot := filepath.Join(tmp, filepath.FromSlash(modPath+"@"+ver))
+	goModReqs := map[string]string{} // module -> versionHint (includes direct + indirect for import resolution)
+	if gmBytes, err := os.ReadFile(filepath.Join(modRoot, "go.mod")); err == nil {
+		for _, d := range parseGoModAllRequires(string(gmBytes)) {
+			goModReqs[d.Name] = d.VersionHint
+		}
+	}
+
+	// Package-level AST import scan:
+	// - Works even for `+incompatible` modules with no `go.mod` (e.g. github.com/docker/cli)
+	// - Auto-detects `import "C"` -> sets `extra.cgo = true`
+	// - When `--pkgs` is given, computes exact intra-module dependency closure and ONLY
+	//   declares third-party deps actually imported by those subpackages (zero aggregator fan-out!)
+	// - Excludes test-only requires and `--skip` subtrees!
+	scanRes := scanGoModulePackages(modRoot, modPath, pkgsFilter, skipFilter, goModReqs, existingMods)
+
+	extra := map[string]any{}
+	if scanRes.UsesCgo {
+		extra["cgo"] = true
+	}
+	if len(scanRes.EffectivePkgs) > 0 {
+		extra["pkgs"] = scanRes.EffectivePkgs
+	}
+	if len(skipFilter) > 0 {
+		sortedSkip := append([]string(nil), skipFilter...)
+		sort.Strings(sortedSkip)
+		extra["skip"] = sortedSkip
 	}
 
 	return &ingestedPkg{
@@ -534,12 +569,244 @@ func ingestGoMod(body string) (*ingestedPkg, error) {
 		SrcSpec:      fmt.Sprintf("gomod:%s@%s", modPath, ver),
 		Hash:         hash,
 		PublishedAt:  publishedAt,
-		DetectedDeps: deps,
-		Extra:        map[string]any{},
+		DetectedDeps: scanRes.Deps,
+		Extra:        extra,
 	}, nil
 }
 
-func parseGoModRequires(content string) []detectedDep {
+type goModuleScanResult struct {
+	Deps          []detectedDep
+	UsesCgo       bool
+	EffectivePkgs []string // non-empty when pkgsFilter was passed (includes intra-module closure)
+}
+
+func scanGoModulePackages(modRoot, modPath string, pkgsFilter, skipFilter []string, goModReqs map[string]string, existingMods map[string]bool) goModuleScanResult {
+	skipSet := make(map[string]bool, len(skipFilter))
+	for _, s := range skipFilter {
+		s = strings.TrimPrefix(filepath.ToSlash(strings.TrimSpace(s)), "./")
+		if s != "" {
+			skipSet[s] = true
+		}
+	}
+
+	// Discover every non-main Go package under modRoot with build-tag evaluation (linux/amd64, cgo=true)
+	ctx := build.Default
+	ctx.GOOS = "linux"
+	ctx.GOARCH = "amd64"
+	ctx.CgoEnabled = true
+	ctx.GOPATH = ""
+	ctx.UseAllFiles = false
+
+	type scannedPkg struct {
+		rel      string
+		imp      string
+		isCgo    bool
+		imports  []string
+	}
+	pkgsByRel := make(map[string]*scannedPkg)
+	relByImp := make(map[string]string)
+
+	_ = filepath.WalkDir(modRoot, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || !d.IsDir() {
+			return nil
+		}
+		rel, err := filepath.Rel(modRoot, p)
+		if err != nil {
+			return nil
+		}
+		relSlash := strings.TrimPrefix(filepath.ToSlash(rel), "./")
+		if relSlash == "" {
+			relSlash = "."
+		}
+		base := d.Name()
+		if relSlash != "." {
+			if strings.HasPrefix(base, ".") || strings.HasPrefix(base, "_") || base == "testdata" || base == "vendor" || base == "node_modules" {
+				return filepath.SkipDir
+			}
+			if _, err := os.Stat(filepath.Join(p, "go.mod")); err == nil && len(pkgsFilter) == 0 {
+				return filepath.SkipDir
+			}
+		}
+		if skipSet[relSlash] {
+			return filepath.SkipDir
+		}
+
+		bpkg, err := ctx.ImportDir(p, 0)
+		if err != nil {
+			// Fallback to direct AST import scan if build.ImportDir hit e.g. missing Cgo tools
+			bpkg = nil
+		}
+		var imports []string
+		isCgo := false
+		if bpkg != nil {
+			if bpkg.Name == "main" || (len(bpkg.GoFiles) == 0 && len(bpkg.CgoFiles) == 0) {
+				return nil
+			}
+			isCgo = len(bpkg.CgoFiles) > 0
+			imports = bpkg.Imports
+		} else {
+			fset := token.NewFileSet()
+			entries, rerr := os.ReadDir(p)
+			if rerr != nil {
+				return nil
+			}
+			pkgName := ""
+			impSeen := map[string]bool{}
+			for _, e := range entries {
+				if e.IsDir() || !strings.HasSuffix(e.Name(), ".go") || strings.HasSuffix(e.Name(), "_test.go") {
+					continue
+				}
+				f, perr := parser.ParseFile(fset, filepath.Join(p, e.Name()), nil, parser.ImportsOnly)
+				if perr != nil {
+					continue
+				}
+				if pkgName == "" {
+					pkgName = f.Name.Name
+				}
+				for _, is := range f.Imports {
+					val := strings.Trim(is.Path.Value, `"`)
+					if val == "C" {
+						isCgo = true
+					}
+					if !impSeen[val] {
+						impSeen[val] = true
+						imports = append(imports, val)
+					}
+				}
+			}
+			if pkgName == "" || pkgName == "main" {
+				return nil
+			}
+		}
+
+		imp := modPath
+		if relSlash != "." {
+			imp = path.Join(modPath, relSlash)
+		}
+		pkgsByRel[relSlash] = &scannedPkg{rel: relSlash, imp: imp, isCgo: isCgo, imports: imports}
+		relByImp[imp] = relSlash
+		return nil
+	})
+
+	// Determine active package set: either full module or transitive intra-module closure of pkgsFilter
+	activeRels := make(map[string]bool)
+	if len(pkgsFilter) > 0 {
+		var queue []string
+		for _, raw := range pkgsFilter {
+			r := strings.TrimPrefix(filepath.ToSlash(strings.TrimSpace(raw)), "./")
+			if r == "" {
+				r = "."
+			}
+			if !activeRels[r] {
+				activeRels[r] = true
+				queue = append(queue, r)
+			}
+		}
+		for len(queue) > 0 {
+			cur := queue[0]
+			queue = queue[1:]
+			sp, ok := pkgsByRel[cur]
+			if !ok {
+				continue
+			}
+			for _, imp := range sp.imports {
+				if subRel, ok := relByImp[imp]; ok && !activeRels[subRel] {
+					activeRels[subRel] = true
+					queue = append(queue, subRel)
+				}
+			}
+		}
+	} else {
+		for r := range pkgsByRel {
+			activeRels[r] = true
+		}
+	}
+
+	var res goModuleScanResult
+	if len(pkgsFilter) > 0 {
+		for r := range activeRels {
+			res.EffectivePkgs = append(res.EffectivePkgs, r)
+		}
+		sort.Strings(res.EffectivePkgs)
+	}
+
+	depMap := make(map[string]string) // moduleName -> versionHint
+	for r := range activeRels {
+		sp, ok := pkgsByRel[r]
+		if !ok {
+			continue
+		}
+		if sp.isCgo {
+			res.UsesCgo = true
+		}
+		for _, imp := range sp.imports {
+			if imp == "C" {
+				res.UsesCgo = true
+				continue
+			}
+			if imp == modPath || strings.HasPrefix(imp, modPath+"/") {
+				continue
+			}
+			// Skip Go stdlib packages (first path component has no dot)
+			firstSeg := imp
+			if slash := strings.IndexByte(imp, '/'); slash >= 0 {
+				firstSeg = imp[:slash]
+			}
+			if !strings.Contains(firstSeg, ".") {
+				continue
+			}
+			mod, verHint := mapImportToGoModule(imp, goModReqs, existingMods)
+			if mod != "" && mod != modPath {
+				if _, exists := depMap[mod]; !exists || depMap[mod] == "" {
+					depMap[mod] = verHint
+				}
+			}
+		}
+	}
+
+	for mod, verHint := range depMap {
+		res.Deps = append(res.Deps, detectedDep{Name: mod, VersionHint: verHint})
+	}
+	sort.Slice(res.Deps, func(i, j int) bool { return res.Deps[i].Name < res.Deps[j].Name })
+	return res
+}
+
+func mapImportToGoModule(imp string, goModReqs map[string]string, existingMods map[string]bool) (string, string) {
+	parts := strings.Split(imp, "/")
+	// 1. Exact longest-prefix match in go.mod requires (gives exact version hint!)
+	for i := len(parts); i >= 1; i-- {
+		cand := strings.Join(parts[:i], "/")
+		if ver, ok := goModReqs[cand]; ok {
+			return cand, ver
+		}
+	}
+	// 2. Fallback for `+incompatible` / vendored modules: longest-prefix match in existing registry!
+	for i := len(parts); i >= 1; i-- {
+		cand := strings.Join(parts[:i], "/")
+		if existingMods[cand] {
+			return cand, ""
+		}
+	}
+	// 3. Heuristic module root extraction for unknown upstream imports
+	if len(parts) >= 3 {
+		switch parts[0] {
+		case "github.com", "gitlab.com", "bitbucket.org":
+			// Preserve /vN major version suffix if present
+			if len(parts) >= 4 && len(parts[3]) >= 2 && parts[3][0] == 'v' && parts[3][1] >= '2' && parts[3][1] <= '9' {
+				return strings.Join(parts[:4], "/"), ""
+			}
+			return strings.Join(parts[:3], "/"), ""
+		case "golang.org":
+			return strings.Join(parts[:3], "/"), ""
+		}
+	}
+	if len(parts) >= 2 {
+		return strings.Join(parts[:2], "/"), ""
+	}
+	return imp, ""
+}
+
+func parseGoModAllRequires(content string) []detectedDep {
 	var deps []detectedDep
 	inBlock := false
 	for _, rawLine := range strings.Split(content, "\n") {
@@ -553,9 +820,6 @@ func parseGoModRequires(content string) []detectedDep {
 		}
 		if inBlock && line == ")" {
 			inBlock = false
-			continue
-		}
-		if strings.Contains(line, "// indirect") {
 			continue
 		}
 		if idx := strings.Index(line, "//"); idx >= 0 {

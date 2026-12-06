@@ -1,4 +1,5 @@
 {
-  "github.com/GoogleCloudPlatform/functions-framework-go": ["v1.9.2","gomod:github.com/GoogleCloudPlatform/functions-framework-go@v1.9.2","sha256-3hcA34YiVsZDK1yuDH1FCnxNgNgxDWamDPSX1JOSfbY=",1743097828,["github.com/cloudevents/sdk-go/v2","github.com/google/go-cmp"]],
+  "cloud.google.com/go/functions": ["v1.27.1","gomod:cloud.google.com/go/functions@v1.27.1","sha256-ByzNqjZh0SDJBQaMrGRYJmkn//9CAFX/0dS3P4bVsz4=",1793213404,[],{"pkgs":["metadata"]}],
+  "github.com/GoogleCloudPlatform/functions-framework-go": ["v1.9.2","gomod:github.com/GoogleCloudPlatform/functions-framework-go@v1.9.2","sha256-3hcA34YiVsZDK1yuDH1FCnxNgNgxDWamDPSX1JOSfbY=",1743097828,["cloud.google.com/go","cloud.google.com/go/functions","github.com/cloudevents/sdk-go/v2","github.com/google/go-cmp"]],
   "mvdan.cc/gofumpt": ["v0.12.0","gomod:mvdan.cc/gofumpt@v0.12.0","sha256-fJerLU7MzVBerSXDDye6PZPbEzg/gowBqFvhd8BMlnw=",1788820458,["golang.org/x/tools"]]
 }

@@ -1,4 +1,4 @@
 {
   "github.com/matryer/moq": ["v0.8.1","gomod:github.com/matryer/moq@v0.8.1","sha256-rLfiewWBUaKiUimfoX5YuUtsWvjeRQvmON9Cb91l1js=",1791996325,["golang.org/x/tools"]],
-  "github.com/mattermost/morph": ["v1.1.0","gomod:github.com/mattermost/morph@v1.1.0","sha256-e2GYFtDu1GeWej8xHIJS3ofesk+IK8YxmGnC4gmduVA=",1699003042,["github.com/fatih/color","github.com/go-sql-driver/mysql","github.com/lib/pq","github.com/pkg/errors","github.com/stretchr/testify","modernc.org/sqlite"]]
+  "github.com/mattermost/morph": ["v1.1.0","gomod:github.com/mattermost/morph@v1.1.0","sha256-e2GYFtDu1GeWej8xHIJS3ofesk+IK8YxmGnC4gmduVA=",1699003042,["github.com/dave/jennifer","github.com/fatih/color","github.com/go-sql-driver/mysql","github.com/lib/pq","github.com/pkg/errors","github.com/spf13/cobra","github.com/stretchr/testify","modernc.org/sqlite"],{"skip":["commands/testlib"]}]
 }

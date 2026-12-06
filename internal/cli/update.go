@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"nixpm.dev/nixpm/internal/manifest"
+	"nixpm.dev/nixpm/internal/nix"
 )
 
 func cmdUpdate(args []string) error {
@@ -45,13 +46,18 @@ func cmdUpdate(args []string) error {
 		newByID[p.Ecosystem+"/"+p.Name] = p
 	}
 
+	hostSys := newLock.DefaultSystem()
+	if s, err := nix.NewRunner(nil, nil).CurrentSystem(); err == nil && newLock.HasSystem(s) {
+		hostSys = s
+	}
+
 	changes := 0
 	for k, np := range newByID {
 		op, existed := oldByID[k]
 		if !existed {
 			fmt.Printf("  + %s@%s\n", k, np.Version)
 			changes++
-		} else if op.StorePath != np.StorePath {
+		} else if op.StorePathFor(hostSys) != np.StorePathFor(hostSys) {
 			fmt.Printf("  ~ %s: %s -> %s\n", k, op.Version, np.Version)
 			changes++
 		}

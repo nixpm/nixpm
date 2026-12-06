@@ -3,5 +3,5 @@
   "4d63.com/gochecknoglobals": ["v0.2.2","gomod:4d63.com/gochecknoglobals@v0.2.2","sha256-pCqixU15W1mG9I3AeoyCQjjuiq+l3/GUyM6jr78v/f4=",1738984424,["golang.org/x/tools"]],
   "github.com/go-chi/chi": ["v1.5.5","gomod:github.com/go-chi/chi@v1.5.5","sha256-ZmhGBcSTQ39BhTqzlrzR5RyVgnl4laxRiCtDLMD6xt0=",1694079312,[],{"insecure":["GO-2026-4316 (CVE-2025-69725): Open redirect vulnerability in the RedirectSlashes middleware in github.com/go-chi/chi"]}],
   "github.com/go-chi/chi/v5": ["v5.5.0","gomod:github.com/go-chi/chi/v5@v5.5.0","sha256-vZeU4ScYLXn6zWlp7JflwVy8Asw1Hfv+l5p/pbJJO50=",1791984004],
-  "github.com/golangci/check": ["v0.0.0-20180506172741-cfe4005ccda2","gomod:github.com/golangci/check@v0.0.0-20180506172741-cfe4005ccda2","sha256-gnyjTyYAH0n46cwB4Y3SXeqi14iRKahsLN4x1bOS3Qw=",1525627661]
+  "github.com/golangci/check": ["v0.0.0-20180506172741-cfe4005ccda2","gomod:github.com/golangci/check@v0.0.0-20180506172741-cfe4005ccda2","sha256-gnyjTyYAH0n46cwB4Y3SXeqi14iRKahsLN4x1bOS3Qw=",1525627661,["golang.org/x/tools"],{"skip":["cmd/varcheck"]}]
 }
