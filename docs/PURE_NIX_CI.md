@@ -94,7 +94,7 @@ extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gb
 
 ## 2. What `nixpm.lib.go.mkEnv` Exposes
 
-`nixpm.lib.go.mkEnv` parses both `nixpm.lock/v3` and legacy `nixpm.lock/v2` in pure Nix, verifies that `nixpm-registry`'s revision matches `nixpm.lock`, separates build-platform tools from target-platform archives, and returns:
+`nixpm.lib.go.mkEnv` parses `nixpm.lock/v3` in pure Nix, verifies that `nixpm-registry`'s revision matches `nixpm.lock`, separates build-platform tools from target-platform archives, and returns:
 
 | Attribute | Description |
 |---|---|

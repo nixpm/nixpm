@@ -1150,7 +1150,7 @@ EOF
 )
 pass "Registry v3 (2-level shards, lazy index, fmt/check/affected, recursive ingest, advisories, platform deps, private repos, forward compat & 5d min-age policy) passed"
 
-step "14. Production Go suite: multi-pkg nixpm test (sibling imports, _test, TestMain, //go:embed, //go:build, -run/-tags), vendor+go vet, build flags + OCI config, real CGO go-sqlite3, strict go-containerregistry, and multi-system nixpm.lock/v2"
+step "14. Production Go suite: multi-pkg nixpm test (sibling imports, _test, TestMain, //go:embed, //go:build, -run/-tags), vendor+go vet, build flags + OCI config, real CGO go-sqlite3, strict go-containerregistry, and multi-system nixpm.lock/v3"
 GO_PROD="$TMP/go-prod-suite"
 mkdir -p "$GO_PROD/cmd/app" "$GO_PROD/cmd/helper" "$GO_PROD/pkg/bar" "$GO_PROD/pkg/foo"
 cat > "$GO_PROD/go.mod" <<'EOF'

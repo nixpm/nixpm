@@ -125,21 +125,10 @@ func TestLockfileV3CompactRoundTripAndV2Compat(t *testing.T) {
 		t.Fatalf("unexpected Rust pkg: %+v", rsPkg)
 	}
 
-	// Verify backwards-compatible loading of legacy nixpm.lock/v2
-	v2JSON := `{
-  "schema": "nixpm.lock/v2",
-  "registry": {"url": "github:nixpm/registry", "rev": "abc"},
-  "toolchains": {"x86_64-linux": {"go": "/nix/store/aaa-go/bin/go"}},
-  "packages": [
-    {"id": "go/strutil@1.0.0", "ecosystem": "go", "name": "strutil", "version": "1.0.0", "direct": true, "platforms": {"x86_64-linux": {"storePath": "/nix/store/bbb-strutil"}}}
-  ]
-}`
-	v2Loaded, err := ParseLockfileBytes([]byte(v2JSON))
-	if err != nil {
-		t.Fatalf("ParseLockfileBytes v2 compat failed: %v", err)
-	}
-	if len(v2Loaded.Packages) != 1 || v2Loaded.Packages[0].StorePathFor("x86_64-linux") != "/nix/store/bbb-strutil" {
-		t.Fatalf("unexpected v2 loaded pkg: %+v", v2Loaded.Packages)
+	// Verify unsupported legacy nixpm.lock/v2 schema is rejected
+	v2JSON := `{"schema": "nixpm.lock/v2", "registry": {"url": "github:nixpm/registry", "rev": "abc"}, "packages": []}`
+	if _, err := ParseLockfileBytes([]byte(v2JSON)); err == nil {
+		t.Fatalf("expected ParseLockfileBytes to reject legacy nixpm.lock/v2 schema")
 	}
 }
 

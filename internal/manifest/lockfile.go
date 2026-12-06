@@ -13,7 +13,6 @@ import (
 const (
 	LockfileFilename = "nixpm.lock"
 	LockfileSchema   = "nixpm.lock/v3"
-	LockfileSchemaV2 = "nixpm.lock/v2"
 	nixStorePrefix   = "/nix/store/"
 )
 
@@ -481,8 +480,8 @@ func splitPkgKey(key string) (name, version string) {
 	return key, ""
 }
 
-// ParseLockfileBytes parses either nixpm.lock/v3 (compact, grouped by ecosystem) or
-// legacy nixpm.lock/v2 (flat packages array) into a normalized in-memory Lockfile.
+// ParseLockfileBytes parses nixpm.lock/v3 (compact, grouped by ecosystem) into
+// a normalized in-memory Lockfile.
 func ParseLockfileBytes(data []byte) (*Lockfile, error) {
 	var hdr struct {
 		Schema string `json:"schema"`
@@ -491,112 +490,100 @@ func ParseLockfileBytes(data []byte) (*Lockfile, error) {
 		return nil, err
 	}
 
-	switch hdr.Schema {
-	case LockfileSchemaV2:
-		var lf Lockfile
-		if err := json.Unmarshal(data, &lf); err != nil {
-			return nil, err
-		}
-		if lf.Toolchains == nil {
-			lf.Toolchains = make(map[string]LockedToolchains)
-		}
-		return &lf, nil
-
-	case LockfileSchema:
-		var doc v3LockfileDoc
-		if err := json.Unmarshal(data, &doc); err != nil {
-			return nil, err
-		}
-		lf := &Lockfile{
-			Schema:     LockfileSchema,
-			Registry:   doc.Registry,
-			Registries: doc.Registries,
-			Overrides:  doc.Overrides,
-			Toolchains: make(map[string]LockedToolchains, len(doc.Toolchains)),
-			Apps:       doc.Apps,
-		}
-		if lf.Registries == nil && (lf.Registry.URL != "" || lf.Registry.Rev != "") {
-			lf.Registries = map[string]LockedRegistry{"default": lf.Registry}
-		} else if lf.Registries != nil {
-			if _, hasDef := lf.Registries["default"]; !hasDef && (lf.Registry.URL != "" || lf.Registry.Rev != "") {
-				lf.Registries["default"] = lf.Registry
-			}
-		}
-		for sys, tc := range doc.Toolchains {
-			lf.Toolchains[sys] = tc.expand()
-		}
-
-		addEco := func(eco string, entries map[string]v3PkgEntry) {
-			if len(entries) == 0 {
-				return
-			}
-			keys := make([]string, 0, len(entries))
-			for k := range entries {
-				keys = append(keys, k)
-			}
-			sort.Strings(keys)
-			for _, k := range keys {
-				e := entries[k]
-				name, ver := splitPkgKey(k)
-				id := eco + "/" + k
-				reg := e.Registry
-				if reg == "" {
-					reg = "default"
-				}
-				var deps []string
-				if len(e.Deps) > 0 {
-					deps = make([]string, 0, len(e.Deps))
-					for _, d := range e.Deps {
-						// Same-ecosystem deps omit the "<eco>/" prefix on disk
-						if strings.HasPrefix(d, "js/") || strings.HasPrefix(d, "go/") || strings.HasPrefix(d, "rust/") || strings.HasPrefix(d, "native/") {
-							deps = append(deps, d)
-						} else {
-							deps = append(deps, eco+"/"+d)
-						}
-					}
-				}
-				var plats map[string]LockedPlatformArtifact
-				if len(e.Platforms) > 0 {
-					plats = make(map[string]LockedPlatformArtifact, len(e.Platforms))
-					for sys, tuple := range e.Platforms {
-						if art := decodeCompactPlatform(tuple); art.StorePath != "" {
-							plats[sys] = art
-						}
-					}
-				}
-				lf.Packages = append(lf.Packages, LockedPackage{
-					ID:         id,
-					Ecosystem:  eco,
-					Name:       name,
-					Version:    ver,
-					Direct:     e.Direct,
-					Alias:      e.Alias,
-					Registry:   reg,
-					Overridden: e.Overridden,
-					Deps:       deps,
-					Platforms:  plats,
-				})
-			}
-		}
-		addEco("go", doc.Go)
-		addEco("js", doc.JS)
-		addEco("native", doc.Native)
-		addEco("rust", doc.Rust)
-
-		sort.Slice(lf.Packages, func(i, j int) bool {
-			if lf.Packages[i].Ecosystem != lf.Packages[j].Ecosystem {
-				return lf.Packages[i].Ecosystem < lf.Packages[j].Ecosystem
-			}
-			if lf.Packages[i].Name != lf.Packages[j].Name {
-				return lf.Packages[i].Name < lf.Packages[j].Name
-			}
-			return lf.Packages[i].ID < lf.Packages[j].ID
-		})
-		return lf, nil
-
-	default:
-		return nil, fmt.Errorf("unsupported lockfile schema %q (expected %q or %q)", hdr.Schema, LockfileSchema, LockfileSchemaV2)
+	if hdr.Schema != LockfileSchema {
+		return nil, fmt.Errorf("unsupported lockfile schema %q (expected %q; regenerate with 'nixpm install')", hdr.Schema, LockfileSchema)
 	}
+
+	var doc v3LockfileDoc
+	if err := json.Unmarshal(data, &doc); err != nil {
+		return nil, err
+	}
+	lf := &Lockfile{
+		Schema:     LockfileSchema,
+		Registry:   doc.Registry,
+		Registries: doc.Registries,
+		Overrides:  doc.Overrides,
+		Toolchains: make(map[string]LockedToolchains, len(doc.Toolchains)),
+		Apps:       doc.Apps,
+	}
+	if lf.Registries == nil && (lf.Registry.URL != "" || lf.Registry.Rev != "") {
+		lf.Registries = map[string]LockedRegistry{"default": lf.Registry}
+	} else if lf.Registries != nil {
+		if _, hasDef := lf.Registries["default"]; !hasDef && (lf.Registry.URL != "" || lf.Registry.Rev != "") {
+			lf.Registries["default"] = lf.Registry
+		}
+	}
+	for sys, tc := range doc.Toolchains {
+		lf.Toolchains[sys] = tc.expand()
+	}
+
+	addEco := func(eco string, entries map[string]v3PkgEntry) {
+		if len(entries) == 0 {
+			return
+		}
+		keys := make([]string, 0, len(entries))
+		for k := range entries {
+			keys = append(keys, k)
+		}
+		sort.Strings(keys)
+		for _, k := range keys {
+			e := entries[k]
+			name, ver := splitPkgKey(k)
+			id := eco + "/" + k
+			reg := e.Registry
+			if reg == "" {
+				reg = "default"
+			}
+			var deps []string
+			if len(e.Deps) > 0 {
+				deps = make([]string, 0, len(e.Deps))
+				for _, d := range e.Deps {
+					// Same-ecosystem deps omit the "<eco>/" prefix on disk
+					if strings.HasPrefix(d, "js/") || strings.HasPrefix(d, "go/") || strings.HasPrefix(d, "rust/") || strings.HasPrefix(d, "native/") {
+						deps = append(deps, d)
+					} else {
+						deps = append(deps, eco+"/"+d)
+					}
+				}
+			}
+			var plats map[string]LockedPlatformArtifact
+			if len(e.Platforms) > 0 {
+				plats = make(map[string]LockedPlatformArtifact, len(e.Platforms))
+				for sys, tuple := range e.Platforms {
+					if art := decodeCompactPlatform(tuple); art.StorePath != "" {
+						plats[sys] = art
+					}
+				}
+			}
+			lf.Packages = append(lf.Packages, LockedPackage{
+				ID:         id,
+				Ecosystem:  eco,
+				Name:       name,
+				Version:    ver,
+				Direct:     e.Direct,
+				Alias:      e.Alias,
+				Registry:   reg,
+				Overridden: e.Overridden,
+				Deps:       deps,
+				Platforms:  plats,
+			})
+		}
+	}
+	addEco("go", doc.Go)
+	addEco("js", doc.JS)
+	addEco("native", doc.Native)
+	addEco("rust", doc.Rust)
+
+	sort.Slice(lf.Packages, func(i, j int) bool {
+		if lf.Packages[i].Ecosystem != lf.Packages[j].Ecosystem {
+			return lf.Packages[i].Ecosystem < lf.Packages[j].Ecosystem
+		}
+		if lf.Packages[i].Name != lf.Packages[j].Name {
+			return lf.Packages[i].Name < lf.Packages[j].Name
+		}
+		return lf.Packages[i].ID < lf.Packages[j].ID
+	})
+	return lf, nil
 }
 
 func LoadLockfile(dir string) (*Lockfile, error) {

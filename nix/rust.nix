@@ -361,11 +361,20 @@ let
       defaultEdition = toString edition;
       defaultWorkspace = workspace;
 
-      lock =
+      rawLock =
         if builtins.isAttrs lockfile then
           lockfile
         else
           builtins.fromJSON (builtins.readFile lockfile);
+
+      lock =
+        if (rawLock.schema or "") == "nixpm.lock/v3" then
+          rawLock
+        else
+          throw ''
+            nixpm.lib.rust.mkEnv: unsupported lockfile schema `${rawLock.schema or ""}` (expected `nixpm.lock/v3`).
+            Regenerate nixpm.lock with: nixpm install
+          '';
 
       lockReg =
         if lock ? registries && lock.registries ? ${registryName} then
@@ -424,47 +433,28 @@ let
         else
           null;
 
-      # Support both compact nixpm.lock/v3 (`lock.rust = { "name@ver" = { d, a, ... }; }`)
-      # and legacy nixpm.lock/v2 (`lock.packages = [ { ecosystem = "rust"; ... } ]`).
-      rawRustPkgs =
-        if lock ? rust && builtins.isAttrs lock.rust then
-          lib.mapAttrsToList (
-            key: entry:
-            let
-              sp = splitPkgKey key;
-              id = "rust/${sp.name}@${sp.version}";
-            in
-            {
-              inherit (sp) name version;
-              inherit id;
-              direct =
-                if appDirectAliases != null then
-                  appDirectAliases ? ${id}
-                else
-                  (entry.d or false);
-              alias =
-                if appDirectAliases != null && appDirectAliases ? ${id} then
-                  appDirectAliases.${id}
-                else
-                  (entry.a or "");
-            }
-          ) lock.rust
-        else
-          map (p: {
-            name = p.name;
-            version = p.version or "0.0.0";
-            id = p.id or "rust/${p.name}@${p.version or "0.0.0"}";
-            direct =
-              if appDirectAliases != null then
-                appDirectAliases ? ${p.id or ""}
-              else
-                (p.direct or false);
-            alias =
-              if appDirectAliases != null && appDirectAliases ? ${p.id or ""} then
-                appDirectAliases.${p.id or ""}
-              else
-                (p.alias or "");
-          }) (builtins.filter (p: (p.ecosystem or "") == "rust") (lock.packages or [ ]));
+      # Parse compact nixpm.lock/v3 (`lock.rust = { "name@ver" = { d, a, ... }; }`).
+      rawRustPkgs = lib.mapAttrsToList (
+        key: entry:
+        let
+          sp = splitPkgKey key;
+          id = "rust/${sp.name}@${sp.version}";
+        in
+        {
+          inherit (sp) name version;
+          inherit id;
+          direct =
+            if appDirectAliases != null then
+              appDirectAliases ? ${id}
+            else
+              (entry.d or false);
+          alias =
+            if appDirectAliases != null && appDirectAliases ? ${id} then
+              appDirectAliases.${id}
+            else
+              (entry.a or "");
+        }
+      ) (lock.rust or { });
 
       filteredRustPkgs =
         if appPkgSet != null then

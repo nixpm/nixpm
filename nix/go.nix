@@ -634,11 +634,20 @@ let
         else
           null;
 
-      lock =
+      rawLock =
         if builtins.isAttrs lockfile then
           lockfile
         else
           builtins.fromJSON (builtins.readFile lockfile);
+
+      lock =
+        if (rawLock.schema or "") == "nixpm.lock/v3" then
+          rawLock
+        else
+          throw ''
+            nixpm.lib.go.mkEnv: unsupported lockfile schema `${rawLock.schema or ""}` (expected `nixpm.lock/v3`).
+            Regenerate nixpm.lock with: nixpm install
+          '';
 
       lockReg =
         if lock ? registries && lock.registries ? ${registryName} then
@@ -691,25 +700,20 @@ let
         targetGo = targetTc.go;
       };
 
-      # Support both compact nixpm.lock/v3 (`lock.go = { "name@ver" = ...; }`)
-      # and legacy nixpm.lock/v2 (`lock.packages = [ { ecosystem = "go"; name = ...; } ]`).
-      rawGoPkgs =
-        if lock ? go && builtins.isAttrs lock.go then
-          lib.mapAttrsToList (
-            key: _:
-            let
-              parts = lib.splitString "@" key;
-              hasAt = builtins.length parts >= 2;
-              ver = if hasAt then lib.last parts else "0.0.0";
-              name = if hasAt then lib.concatStringsSep "@" (lib.init parts) else key;
-            in
-            {
-              inherit name;
-              version = ver;
-            }
-          ) lock.go
-        else
-          builtins.filter (p: (p.ecosystem or "") == "go") (lock.packages or [ ]);
+      # Parse compact nixpm.lock/v3 (`lock.go = { "name@ver" = ...; }`).
+      rawGoPkgs = lib.mapAttrsToList (
+        key: _:
+        let
+          parts = lib.splitString "@" key;
+          hasAt = builtins.length parts >= 2;
+          ver = if hasAt then lib.last parts else "0.0.0";
+          name = if hasAt then lib.concatStringsSep "@" (lib.init parts) else key;
+        in
+        {
+          inherit name;
+          version = ver;
+        }
+      ) (lock.go or { });
 
       lockedPackages = map (
         p:
