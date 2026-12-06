@@ -61,8 +61,21 @@
         {
           default = nixpm;
           inherit nixpm;
+          nixpm-go-vendor = pkgs.writeShellScriptBin "nixpm-go-vendor" ''
+            exec ${nixpm}/bin/nixpm go-vendor "$@"
+          '';
+          nixpm-go-test = pkgs.writeShellScriptBin "nixpm-go-test" ''
+            exec ${nixpm}/bin/nixpm go-test "$@"
+          '';
+          nixpm-go-compile = pkgs.writeShellScriptBin "nixpm-go-compile" ''
+            exec ${nixpm}/bin/nixpm go-compile "$@"
+          '';
         }
       );
+
+      lib = {
+        go = import ./nix/go.nix { inherit self nixpkgs; };
+      };
 
       devShells = forAllSystems (
         system:

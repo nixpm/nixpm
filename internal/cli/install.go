@@ -25,9 +25,10 @@ type InstallOptions struct {
 	Affected     bool     // Install ONLY apps affected by git diff against Base
 	Base         string   // Git base ref for --affected (default HEAD)
 	All          bool     // Force installing all apps even when invoked inside an app subdirectory
-	MinAge       string   // Optional override for [security].min_release_age (default 5d; e.g. "0", "7d", "48h")
-	IgnoreMinAge bool     // Bypass minimum release age policy (equivalent to --min-age 0)
-	Systems      []string // Optional extra Nix systems to lock in nixpm.lock (e.g. x86_64-linux,aarch64-darwin)
+	MinAge               string            // Optional override for [security].min_release_age (default 5d; e.g. "0", "7d", "48h")
+	IgnoreMinAge         bool              // Bypass minimum release age policy (equivalent to --min-age 0)
+	Systems              []string          // Optional extra Nix systems to lock in nixpm.lock (e.g. x86_64-linux,aarch64-darwin)
+	RegistryRefOverrides map[string]string // Optional per-registry pinned flake ref override (e.g. from `nixpm lock --sync-flake`)
 }
 
 func cmdInstall(args []string) error {
@@ -130,6 +131,10 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	sort.Strings(regNames)
 
 	for _, name := range regNames {
+		if over, ok := opts.RegistryRefOverrides[name]; ok && over != "" {
+			resolvedRefs[name] = over
+			continue
+		}
 		ref, err := m.ResolveNamedRegistryRef(projectDir, name)
 		if err != nil {
 			return err
@@ -139,7 +144,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 
 	// Zero-nix warm install fast-path: if nixpm.toml, nixpm.lock, local registry shards,
 	// overrides, and /nix/store paths are all unchanged, return in ~2ms with 0 nix calls!
-	if tryWarmInstallFastPath(projectDir, system, m, resolvedRefs, opts, start) {
+	if len(opts.RegistryRefOverrides) == 0 && tryWarmInstallFastPath(projectDir, system, m, resolvedRefs, opts, start) {
 		return nil
 	}
 

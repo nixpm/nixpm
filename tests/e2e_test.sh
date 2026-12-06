@@ -1475,4 +1475,260 @@ EOF
 )
 pass "Production Go suite (multi-pkg test, vendor+modfile+go vet, library-only Go, race w/o host gcc, ldflags/tags, OCI config, real CGO go-sqlite3, strict go-containerregistry & multi-system lockfile) passed"
 
-printf "\n\033[1;32mALL 14 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "15. Pure-Nix Flake CI (nixpm.lib.go.mkEnv, buildApplication, CGO, BFS pruning, goEnv.vendor, mkTestCheck, cross-platform separation, rev guard & nixpm lock)"
+PURE_CI="$TMP/pure-nix-ci-go"
+mkdir -p "$PURE_CI/cmd/svc" "$PURE_CI/cmd/sqltool" "$PURE_CI/internal/greeting" "$PURE_CI/internal/unused_broken"
+cat > "$PURE_CI/nixpm.toml" <<EOF
+[project]
+name = "pureci"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[build.go]
+module = "example.com/pureci"
+entry = "./cmd/svc"
+
+[deps.go]
+strutil = "*"
+hashutil = "*"
+"github.com/mattn/go-sqlite3" = "*"
+EOF
+cat > "$PURE_CI/go.mod" <<'EOF'
+module example.com/pureci
+
+go 1.24
+EOF
+cat > "$PURE_CI/internal/greeting/greeting.go" <<'EOF'
+package greeting
+
+import "nixpm.dev/strutil"
+
+func Hello(name string) string {
+	return "hi:" + strutil.Slugify(name)
+}
+EOF
+cat > "$PURE_CI/internal/greeting/greeting_test.go" <<'EOF'
+package greeting
+
+import "testing"
+
+func TestHello(t *testing.T) {
+	if got := Hello("Pure Nix"); got != "hi:pure-nix" {
+		t.Fatalf("got %q, want hi:pure-nix", got)
+	}
+}
+
+func TestSkipMe(t *testing.T) {
+	t.Fatal("TestSkipMe must be skipped by mkTestCheck skip flag")
+}
+EOF
+# Intentionally unbuildable unused package: proves buildApplication & mkTestCheck prune to reachable closure!
+cat > "$PURE_CI/internal/unused_broken/broken.go" <<'EOF'
+package unused_broken
+
+import _ "nonexistent.example.com/not/in/importcfg"
+EOF
+cat > "$PURE_CI/cmd/svc/main.go" <<'EOF'
+package main
+
+import (
+	"fmt"
+	"example.com/pureci/internal/greeting"
+)
+
+var Version = "dev"
+
+func main() {
+	fmt.Printf("%s v=%s\n", greeting.Hello("Flake CI"), Version)
+}
+EOF
+cat > "$PURE_CI/cmd/sqltool/main.go" <<'EOF'
+package main
+
+import (
+	"database/sql"
+	"fmt"
+	"example.com/pureci/internal/greeting"
+	_ "github.com/mattn/go-sqlite3"
+)
+
+func main() {
+	db, err := sql.Open("sqlite3", ":memory:")
+	if err != nil {
+		panic(err)
+	}
+	defer db.Close()
+	var n int
+	if err := db.QueryRow("SELECT 40 + 2").Scan(&n); err != nil {
+		panic(err)
+	}
+	fmt.Printf("%s sql=%d\n", greeting.Hello("CGO"), n)
+}
+EOF
+
+HOST_SYS="$(nix eval --raw --impure --expr 'builtins.currentSystem')"
+CROSS_SYS="aarch64-linux"
+if [ "$HOST_SYS" = "aarch64-linux" ]; then
+  CROSS_SYS="x86_64-linux"
+fi
+
+(
+  cd "$PURE_CI"
+  "$NIXPM" install
+
+  cat > "$PURE_CI/flake.nix" <<EOF
+{
+  inputs = {
+    nixpm.url = "git+file://$ROOT";
+    nixpm-registry.url = "path:$ROOT/registry";
+  };
+
+  outputs = { self, nixpm, nixpm-registry }:
+    let
+      system = "$HOST_SYS";
+      pkgs = nixpm-registry.pkgs.\${system};
+      goEnv = nixpm.lib.go.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        srcGoMod = ./go.mod;
+      };
+      crossEnv = nixpm.lib.go.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        targetSystem = "$CROSS_SYS";
+      };
+    in
+    {
+      packages.\${system} = {
+        svc = goEnv.buildApplication {
+          pname = "svc";
+          src = ./.;
+          subPackages = [ "cmd/svc" ];
+          cgoEnabled = false;
+          ldflags = [ "-s" "-w" "-X main.Version=ci-1.2.3" ];
+        };
+        sqltool = goEnv.buildApplication {
+          pname = "sqltool";
+          src = ./.;
+          subPackages = [ ];
+          extraBinaries = { sqltool = "cmd/sqltool"; };
+          cgoEnabled = true;
+        };
+        vendor = goEnv.vendor;
+      };
+
+      checks.\${system} = {
+        test-greeting = goEnv.mkTestCheck {
+          name = "pure-ci-test-greeting";
+          src = ./.;
+          packages = [ "./internal/greeting" ];
+          cgoEnabled = false;
+          skip = "TestSkipMe";
+          timeout = "30s";
+          verbose = true;
+        };
+        go-vet = pkgs.runCommand "pure-ci-go-vet"
+          {
+            src = ./.;
+            nativeBuildInputs = [ goEnv.toolchain.go goEnv.toolchain.goCC ];
+          }
+          ''
+            cp -r "\$src" work && chmod -R u+w work
+            cd work
+            rm -rf vendor internal/unused_broken
+            ln -s "\${goEnv.vendor}/vendor" vendor
+            export HOME="\$TMPDIR/home" GOCACHE="\$TMPDIR/go-build" GOPATH="\$TMPDIR/gopath" GOPROXY=off GOWORK=off
+            export CC="\${goEnv.toolchain.goCC}/bin/cc"
+            mkdir -p "\$HOME" "\$GOCACHE" "\$GOPATH"
+            go vet -mod=vendor -modfile="\${goEnv.vendor}/go.mod" ./internal/greeting ./cmd/svc
+            echo ok > "\$out"
+          '';
+      };
+
+      # Metadata exports for pure-Nix assertions
+      crossMeta = {
+        buildSystem = crossEnv.buildSystem;
+        targetSystem = crossEnv.targetSystem;
+        goos = crossEnv.goos;
+        goarch = crossEnv.goarch;
+        toolGoSys = crossEnv.toolchain.go.system;
+        stdlibSys = crossEnv.stdlibCache.system;
+      };
+      revMismatchCheck = nixpm.lib.go.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry // { rev = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; };
+        lockfile = (builtins.fromJSON (builtins.readFile ./nixpm.lock)) // {
+          registry = { url = "github:nixpm/registry"; rev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"; };
+          registries = { default = { url = "github:nixpm/registry"; rev = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"; }; };
+        };
+      };
+    };
+}
+EOF
+
+  # 15a. Verify rev-mismatch assertion fails fast with actionable message!
+  if REV_ERR="$(nix eval --raw "path:$PURE_CI#revMismatchCheck.depsImportcfg.outPath" 2>&1)"; then
+    echo "ERROR: mkEnv failed to catch registry revision mismatch!" >&2
+    exit 1
+  fi
+  echo "$REV_ERR" | grep -q "registry revision mismatch"
+  echo "$REV_ERR" | grep -q "nixpm lock --sync-flake"
+
+  # 15b. Verify build-platform vs target-platform separation in cross-system mkEnv
+  CROSS_JSON="$(nix eval --json "path:$PURE_CI#crossMeta")"
+  echo "$CROSS_JSON" | jq -e ".buildSystem == \"$HOST_SYS\" and .targetSystem == \"$CROSS_SYS\" and .toolGoSys == \"$HOST_SYS\" and .stdlibSys == \"$CROSS_SYS\"" >/dev/null
+
+  # 15c. Build & run pure-Go binary via goEnv.buildApplication (prunes unused_broken + injects ldflags + strips Go ref!)
+  nix build "path:$PURE_CI#packages.$HOST_SYS.svc" -o "$PURE_CI/res-svc"
+  SVC_OUT="$("$PURE_CI/res-svc/bin/svc")"
+  echo "$SVC_OUT" | grep -q "hi:flake-ci v=ci-1.2.3"
+  if nix path-info -r "$PURE_CI/res-svc" | grep -q -- "-go-1\."; then
+    echo "ERROR: pure-Go binary retained a reference to the Go toolchain!" >&2
+    exit 1
+  fi
+
+  # 15d. Build & run CGO binary (github.com/mattn/go-sqlite3) via goEnv.buildApplication
+  nix build "path:$PURE_CI#packages.$HOST_SYS.sqltool" -o "$PURE_CI/res-sqltool"
+  SQL_OUT="$("$PURE_CI/res-sqltool/bin/sqltool")"
+  echo "$SQL_OUT" | grep -q "hi:cgo sql=42"
+
+  # 15e. Build goEnv.vendor and verify hermetic go vet check
+  nix build "path:$PURE_CI#packages.$HOST_SYS.vendor" -o "$PURE_CI/res-vendor"
+  test -f "$PURE_CI/res-vendor/go.mod"
+  test -f "$PURE_CI/res-vendor/vendor/modules.txt"
+  test -e "$PURE_CI/res-vendor/vendor/nixpm.dev/strutil"
+  nix build "path:$PURE_CI#checks.$HOST_SYS.go-vet" -o "$PURE_CI/res-vet"
+
+  # 15f. Run hermetic goEnv.mkTestCheck (pruned to ./internal/greeting, skipping TestSkipMe, 0 external recompilation)
+  nix build "path:$PURE_CI#checks.$HOST_SYS.test-greeting" -o "$PURE_CI/res-test"
+  grep -q "passed" "$PURE_CI/res-test"
+
+  # 15g. Verify `nixpm lock --check-flake` passes when matching and fails on drift
+  FAKE_FL="$TMP/check-flake.lock"
+  cat > "$FAKE_FL" <<'EOF'
+{
+  "nodes": {
+    "nixpm-registry": { "locked": { "owner": "nixpm", "repo": "registry", "rev": "1234567890abcdef1234567890abcdef12345678", "type": "github" } },
+    "root": { "inputs": { "nixpm-registry": "nixpm-registry" } }
+  },
+  "root": "root",
+  "version": 7
+}
+EOF
+  jq '.registry.rev = "1234567890abcdef1234567890abcdef12345678" | .registries.default.rev = "1234567890abcdef1234567890abcdef12345678"' \
+    "$PURE_CI/nixpm.lock" > "$PURE_CI/nixpm.lock.tmp" && mv "$PURE_CI/nixpm.lock.tmp" "$PURE_CI/nixpm.lock"
+  "$NIXPM" lock --check-flake "$FAKE_FL" | grep -q "nixpm lock: OK"
+  jq '.registry.rev = "ffffffffffffffffffffffffffffffffffffffff" | .registries.default.rev = "ffffffffffffffffffffffffffffffffffffffff"' \
+    "$PURE_CI/nixpm.lock" > "$PURE_CI/nixpm.lock.tmp" && mv "$PURE_CI/nixpm.lock.tmp" "$PURE_CI/nixpm.lock"
+  if "$NIXPM" lock --check-flake "$FAKE_FL" >/dev/null 2>&1; then
+    echo "ERROR: nixpm lock --check-flake failed to detect revision drift!" >&2
+    exit 1
+  fi
+)
+pass "Pure-Nix Flake CI suite (nixpm.lib.go.mkEnv, pure-Go & CGO buildApplication, BFS pruning, goEnv.vendor + go vet, mkTestCheck, cross-platform separation, rev guard & lock --check-flake) passed"
+
+printf "\n\033[1;32mALL 15 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

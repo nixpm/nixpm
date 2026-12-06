@@ -121,9 +121,15 @@ func runAppsInstall(
 	lockedRegs := make(map[string]manifest.LockedRegistry, len(regNames))
 	regPaths := make(map[string]string, len(regNames))
 	for _, name := range regNames {
-		ref, err := m.ResolveNamedRegistryRef(projectDir, name)
-		if err != nil {
-			return err
+		var ref string
+		if over, ok := opts.RegistryRefOverrides[name]; ok && over != "" {
+			ref = over
+		} else {
+			var err error
+			ref, err = m.ResolveNamedRegistryRef(projectDir, name)
+			if err != nil {
+				return err
+			}
 		}
 		resolvedRefs[name] = ref
 		if strings.HasPrefix(ref, "path:") {

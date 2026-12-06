@@ -34,6 +34,8 @@ func Run(args []string) int {
 		err = cmdInstall(rest)
 	case "update", "up":
 		err = cmdUpdate(rest)
+	case "lock":
+		err = cmdLock(rest)
 	case "add":
 		err = cmdAdd(rest)
 	case "remove", "rm":
@@ -76,6 +78,12 @@ func Run(args []string) int {
 		err = cmdIngest(rest)
 	case "doctor":
 		err = cmdDoctor(rest)
+	case "go-vendor":
+		err = cmdGoVendor(rest)
+	case "go-test":
+		err = cmdGoTest(rest)
+	case "go-compile":
+		err = cmdGoCompile(rest)
 	default:
 		fmt.Fprintf(os.Stderr, "nixpm: unknown command %q\n\n", cmd)
 		printUsage()
@@ -103,6 +111,7 @@ PROJECT COMMANDS:
   init       Scaffold a new nixpm.toml manifest
   install    Resolve deps from registry, fetch from binary cache, assemble shims (--app, --affected)
   update     Re-resolve against the latest registry snapshot and show package diffs
+  lock       Pin or sync nixpm.lock with flake.lock (--sync-flake, --check-flake, --registry-rev)
   add        Add a dependency (<eco>/<pkg>) to nixpm.toml and install (supports --app)
   remove     Remove a dependency (<eco>/<pkg>) from nixpm.toml and re-sync (supports --app)
   apps       List monorepo apps declared under [apps.<name>] and their install status
@@ -128,6 +137,11 @@ BINARY CACHE & PUBLISHING:
   cache      Manage shared Nix binary caches (setup | push | pull | status)
   ingest     Auto-ingest an upstream package (npm:, gomod:, crate:) with verified Nix SRI hash
   publish    Scaffold, verify hermetically, and prepare a compact shard PR for the shared registry
+
+PURE-NIX CI / SANDBOX HELPERS:
+  go-compile Compile & link Go targets against a precompiled -importcfg (pruned to reachable closure)
+  go-test    Run hermetic Go tests against a precompiled -importcfg with 0 external recompilation
+  go-vendor  Materialize zero-copy vendor/, vendor/modules.txt, and synthetic go.mod outside .nixpm/
 
 Run 'nixpm <command> --help' for details on any command.
 `)

@@ -26,6 +26,7 @@ import (
 type goTestOptions struct {
 	Tags    []string
 	Run     string
+	Skip    string
 	Verbose bool
 	Count   string
 	Timeout string
@@ -50,6 +51,7 @@ func cmdTest(args []string) error {
 	jobs := fs.Int("j", 0, "Parallel concurrency across apps (default: NumCPU)")
 	tagsFlag := fs.String("tags", "", "Go build tags (comma- or space-separated)")
 	runFlag := fs.String("run", "", "Run only Go tests matching regexp (-test.run)")
+	skipFlag := fs.String("skip", "", "Skip Go tests matching regexp (-test.skip)")
 	verboseFlag := fs.Bool("v", false, "Verbose Go test output (-test.v)")
 	countFlag := fs.String("count", "", "Run each Go test N times (-test.count)")
 	timeoutFlag := fs.String("timeout", "", "Go test timeout duration (-test.timeout)")
@@ -65,6 +67,7 @@ func cmdTest(args []string) error {
 	goOpts := goTestOptions{
 		Tags:    splitTagsFlag(*tagsFlag),
 		Run:     *runFlag,
+		Skip:    *skipFlag,
 		Verbose: *verboseFlag,
 		Count:   *countFlag,
 		Timeout: *timeoutFlag,
@@ -569,6 +572,9 @@ func runGoRaceTest(projectDir, workDir, nixpmDir, goBin string, cfg manifest.GoB
 	if goOpts.Run != "" {
 		args = append(args, "-run", goOpts.Run)
 	}
+	if goOpts.Skip != "" {
+		args = append(args, "-skip", goOpts.Skip)
+	}
 	if goOpts.Verbose {
 		args = append(args, "-v")
 	}
@@ -1031,6 +1037,9 @@ func runSingleGoTestPkg(
 		}
 		if goOpts.Run != "" {
 			runArgs = append(runArgs, "-test.run="+goOpts.Run)
+		}
+		if goOpts.Skip != "" {
+			runArgs = append(runArgs, "-test.skip="+goOpts.Skip)
 		}
 		if goOpts.Count != "" {
 			runArgs = append(runArgs, "-test.count="+goOpts.Count)

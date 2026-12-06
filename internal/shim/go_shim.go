@@ -198,135 +198,49 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 	}
 
 	// Assemble zero-copy offline vendor symlink tree in .nixpm/go/vendor/ for IDEs (gopls) & `go vet`
-	if goVersion == "" {
-		goVersion = detectGoVersionFromBin(tc.Go)
-	}
-	if goVersion == "" {
-		goVersion = "1.24"
-	}
-
-	// Merge duplicate importPaths (e.g. `@base` cycle-breaker slots sharing a module importPath)
-	type mergedVendorMod struct {
-		importPath string
-		version    string
-		srcDir     string
-		pkgs       map[string]bool
-	}
-	mergedMap := make(map[string]*mergedVendorMod, len(goMods))
-	for _, gm := range goMods {
-		srcDir := ctx.resolvePkgSrcDir(gm.storePath)
-		entry, exists := mergedMap[gm.importPath]
-		if !exists {
-			entry = &mergedVendorMod{
-				importPath: gm.importPath,
-				version:    normalizeGoModVersion(gm.version),
-				srcDir:     srcDir,
-				pkgs:       make(map[string]bool),
-			}
-			mergedMap[gm.importPath] = entry
-		} else if entry.srcDir == "" && srcDir != "" {
-			entry.srcDir = srcDir
-		}
-		for _, sp := range gm.subPkgs {
-			entry.pkgs[sp] = true
-		}
-	}
-
-	vendorMods := make([]*mergedVendorMod, 0, len(mergedMap))
-	for _, vm := range mergedMap {
-		if vm.srcDir != "" {
-			vendorMods = append(vendorMods, vm)
-		}
-	}
-	// Sort by importPath (shallowest ancestor first) so nested modules merge cleanly!
-	sort.Slice(vendorMods, func(i, j int) bool { return vendorMods[i].importPath < vendorMods[j].importPath })
-
-	// Detect ancestor modules that have nested child modules beneath them at ANY depth
-	// (e.g. `google.golang.org/genproto` -> `googleapis/api`, `googleapis/rpc`) so
-	// intermediate directories are materialized as real directories instead of read-only symlinks!
-	nestedChildRels := make(map[string][]string)
-	for i := range vendorMods {
-		prefix := vendorMods[i].importPath + "/"
-		for j := i + 1; j < len(vendorMods); j++ {
-			if strings.HasPrefix(vendorMods[j].importPath, prefix) {
-				rel := strings.TrimPrefix(vendorMods[j].importPath, prefix)
-				nestedChildRels[vendorMods[i].importPath] = append(nestedChildRels[vendorMods[i].importPath], rel)
-			}
-		}
-	}
-
-	vendorRoot := filepath.Join(goRoot, "vendor")
-	if err := os.MkdirAll(vendorRoot, 0o755); err != nil {
-		return err
-	}
-
 	workDir := ctx.nodeModulesLinkDir()
-	var linkedMods []*mergedVendorMod
-	for _, vm := range vendorMods {
-		linkTarget := filepath.Join(vendorRoot, filepath.FromSlash(vm.importPath))
-		if err := linkVendorModule(vm.srcDir, linkTarget, nestedChildRels[vm.importPath], report); err != nil {
-			return fmt.Errorf("linking Go vendor module %s: %w", vm.importPath, err)
-		}
-		linkedMods = append(linkedMods, vm)
+	vendorInputs := make([]GoVendorModule, 0, len(goMods))
+	for _, gm := range goMods {
+		vendorInputs = append(vendorInputs, GoVendorModule{
+			ImportPath: gm.importPath,
+			Version:    gm.version,
+			SrcDir:     ctx.resolvePkgSrcDir(gm.storePath),
+			OutDir:     gm.storePath,
+			Packages:   gm.subPkgs,
+		})
 	}
-
-	var modulesTxt strings.Builder
-	for _, vm := range linkedMods {
-		fmt.Fprintf(&modulesTxt, "# %s %s\n## explicit; go %s\n", vm.importPath, vm.version, goVersion)
-		pkgList := make([]string, 0, len(vm.pkgs))
-		for p := range vm.pkgs {
-			pkgList = append(pkgList, p)
-		}
-		if len(pkgList) == 0 {
-			pkgList = append(pkgList, vm.importPath)
-		}
-		sort.Strings(pkgList)
-		for _, p := range pkgList {
-			fmt.Fprintf(&modulesTxt, "%s\n", p)
-		}
+	fallbackModPath := ""
+	if ctx.App != nil && ctx.App.Build.Go.Module != "" {
+		fallbackModPath = ctx.App.Build.Go.Module
+	} else if ctx.Manifest.Build.Go.Module != "" {
+		fallbackModPath = ctx.Manifest.Build.Go.Module
+	} else if ctx.Manifest.Project.Name != "" {
+		fallbackModPath = "nixpm.local/" + ctx.Manifest.Project.Name
+	} else {
+		fallbackModPath = "nixpm.local/module"
 	}
-
-	if err := os.WriteFile(filepath.Join(vendorRoot, "modules.txt"), []byte(modulesTxt.String()), 0o644); err != nil {
+	srcGoMod := filepath.Join(workDir, "go.mod")
+	modPathForVendor, _ := parseGoModHeaderAndReplaces(srcGoMod)
+	if modPathForVendor == "" {
+		modPathForVendor = fallbackModPath
+	}
+	vendorRes, err := BuildGoVendorTree(GoVendorOptions{
+		OutDir:     goRoot,
+		Modules:    vendorInputs,
+		ModulePath: modPathForVendor,
+		SrcGoMod:   srcGoMod,
+		GoVersion:  goVersion,
+		GoBin:      tc.Go,
+	})
+	if err != nil {
 		return err
 	}
-	report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/go/vendor/modules.txt")
-
-	// Emit a matching synthetic `.nixpm/.../go/go.mod` listing every vendored module at
-	// its exact `vendor/modules.txt` version (preserving local `replace` directives from
-	// `<workDir>/go.mod`). Always emitted even for 0-dependency Go libraries so `nixpm test -race`
-	// and offline `-mod=vendor` tools have an exact module file without mutating the user's `go.mod`.
-	{
-		modPath, localReplaces := parseGoModHeaderAndReplaces(filepath.Join(workDir, "go.mod"))
-		if modPath == "" {
-			if ctx.App != nil && ctx.App.Build.Go.Module != "" {
-				modPath = ctx.App.Build.Go.Module
-			} else if ctx.Manifest.Build.Go.Module != "" {
-				modPath = ctx.Manifest.Build.Go.Module
-			} else if ctx.Manifest.Project.Name != "" {
-				modPath = "nixpm.local/" + ctx.Manifest.Project.Name
-			} else {
-				modPath = "nixpm.local/module"
-			}
-		}
-		var synthMod strings.Builder
-		fmt.Fprintf(&synthMod, "// Generated by nixpm — matches vendor/modules.txt for offline -mod=vendor tools\n")
-		fmt.Fprintf(&synthMod, "module %s\n\ngo %s\n", modPath, goVersion)
-		if len(linkedMods) > 0 {
-			synthMod.WriteString("\nrequire (\n")
-			for _, vm := range linkedMods {
-				fmt.Fprintf(&synthMod, "\t%s %s\n", vm.importPath, vm.version)
-			}
-			synthMod.WriteString(")\n")
-		}
-		for _, rep := range localReplaces {
-			fmt.Fprintf(&synthMod, "%s\n", rep)
-		}
-		if err := os.WriteFile(filepath.Join(goRoot, "go.mod"), []byte(synthMod.String()), 0o644); err != nil {
-			return err
-		}
-		_ = os.WriteFile(filepath.Join(goRoot, "go.workdir"), []byte(workDir+"\n"), 0o644)
-		report.FilesGenerated = append(report.FilesGenerated, ctx.relShimPrefix()+"/go/go.mod")
-	}
+	report.SymlinksCreated += vendorRes.SymlinksCreated
+	report.FilesGenerated = append(report.FilesGenerated,
+		ctx.relShimPrefix()+"/go/vendor/modules.txt",
+		ctx.relShimPrefix()+"/go/go.mod",
+	)
+	_ = os.WriteFile(filepath.Join(goRoot, "go.workdir"), []byte(workDir+"\n"), 0o644)
 
 	// Wire `[build.go].generate_vendor = true`: symlink `<workDir>/vendor -> .nixpm/.../go/vendor`
 	// so `nixpm exec -- go vet ./...` and `gopls` find `./vendor/modules.txt` automatically!
@@ -334,7 +248,7 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 	if ctx.App != nil {
 		wantVendorLink = ctx.App.Build.Go.GenerateVendor
 	}
-	if wantVendorLink && len(linkedMods) > 0 {
+	if wantVendorLink && vendorRes.ModulesCount > 0 {
 		topVendor := filepath.Join(workDir, "vendor")
 		canLink := false
 		if fi, err := os.Lstat(topVendor); err != nil {
@@ -344,9 +258,9 @@ func assembleGo(ctx *Context, report *AssemblyReport) error {
 			canLink = true
 		}
 		if canLink {
-			relTarget, err := filepath.Rel(workDir, vendorRoot)
+			relTarget, err := filepath.Rel(workDir, vendorRes.VendorDir)
 			if err != nil {
-				relTarget = vendorRoot
+				relTarget = vendorRes.VendorDir
 			}
 			if err := os.Symlink(relTarget, topVendor); err == nil {
 				report.SymlinksCreated++

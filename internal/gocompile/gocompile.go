@@ -858,8 +858,8 @@ func compileOne(goBin, goroot, goLang, goos, goarch, cgoVal, absSrc, modPath str
 				"-I", pkgWork,
 				"-I", t.absDir,
 				"-I", includeDir,
-				"-D", "GOOS_" + envOr("GOOS", runtime.GOOS),
-				"-D", "GOARCH_" + envOr("GOARCH", runtime.GOARCH),
+				"-D", "GOOS_" + goos,
+				"-D", "GOARCH_" + goarch,
 				"-o", obj,
 				sf,
 			}

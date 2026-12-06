@@ -242,4 +242,5 @@ bash tests/e2e_test.sh
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — Deep architectural spec, Universal Package ABI v1, Toolchain-Coupled Binary Caching
 - [docs/REGISTRY_PROTOCOL.md](docs/REGISTRY_PROTOCOL.md) — Shared Git registry (`by-name` sharding), author PR publishing workflow, CI cache pipeline, security model
 - [docs/ECOSYSTEM_SHIMS.md](docs/ECOSYSTEM_SHIMS.md) — Technical specification of JS/TS, Go, and Rust shims + guide to adding new ecosystems
+- [docs/PURE_NIX_CI.md](docs/PURE_NIX_CI.md) — Pure-Nix flake CI guide (`nixpm.lib.go`, `goEnv.vendor`, hermetic `go test` / `golangci-lint`, cross-builds, lock sync)
 - [infra/r2-cache/README.md](infra/r2-cache/README.md) — Public Cloudflare R2 Nix binary cache (`https://cache.nixpm.org`) IaC, cache rules, and CI publishing runbook
