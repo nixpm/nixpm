@@ -297,4 +297,14 @@ func TestGoVendorModulesTxtAndGenerateVendor(t *testing.T) {
 	if !strings.Contains(vLink, ".nixpm/go/vendor") {
 		t.Fatalf("unexpected ./vendor link target: %q", vLink)
 	}
+
+	// Verify matching synthetic `.nixpm/go/go.mod` is emitted alongside `vendor/modules.txt`
+	synthModBytes, err := os.ReadFile(filepath.Join(projDir, ".nixpm", "go", "go.mod"))
+	if err != nil {
+		t.Fatalf("expected synthetic .nixpm/go/go.mod: %v", err)
+	}
+	synthMod := string(synthModBytes)
+	if !strings.Contains(synthMod, "module example.com/app") || !strings.Contains(synthMod, "connectrpc.com/connect v1.21.1") {
+		t.Fatalf("unexpected synthetic .nixpm/go/go.mod:\n%s", synthMod)
+	}
 }

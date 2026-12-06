@@ -762,3 +762,46 @@ worker = "./cmd/worker"
 		t.Fatalf("OCIConfig did not round-trip: %+v", reloaded.OCI)
 	}
 }
+
+func TestGoLibraryOnlyActiveEcosystemAndLDFlagsTypes(t *testing.T) {
+	// Library-only Go module: [build.go] with module only, no entry, no [deps.go]
+	libManifest := `
+[project]
+name = "mylib"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[build.go]
+module = "example.com/mylib"
+ldflags = ["-X main.Version=v9.9.9", "-s"]
+`
+	m, err := ParseManifest(libManifest)
+	if err != nil {
+		t.Fatalf("ParseManifest failed: %v", err)
+	}
+	if got := strings.Join(m.ActiveEcosystems(), ","); got != "go" {
+		t.Fatalf("expected library-only Go manifest ActiveEcosystems=go, got %q", got)
+	}
+	if m.Build.Go.LDFlags != "-X main.Version=v9.9.9 -s" {
+		t.Fatalf("unexpected array ldflags parsing: %q", m.Build.Go.LDFlags)
+	}
+
+	// Invalid TOML type for ldflags (integer) must return an error, not silently ignore
+	badManifest := `
+[project]
+name = "bad"
+version = "0.1.0"
+
+[registry]
+url = "path:./registry"
+
+[build.go]
+module = "example.com/bad"
+ldflags = 42
+`
+	if _, err := ParseManifest(badManifest); err == nil {
+		t.Fatalf("expected parse error for integer [build.go].ldflags, got nil")
+	}
+}

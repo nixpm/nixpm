@@ -1,3 +1,3 @@
 {
-  "github.com/planetscale/vtprotobuf": ["v0.6.0","gomod:github.com/planetscale/vtprotobuf@v0.6.0","sha256-w35W7qOGs1O9T1avEDHtCDO8r5qx4a5SPu5v4hzIJ18=",1706524709,["google.golang.org/grpc","google.golang.org/protobuf"]]
+  "github.com/planetscale/vtprotobuf": ["v0.6.0","gomod:github.com/planetscale/vtprotobuf@v0.6.0","sha256-w35W7qOGs1O9T1avEDHtCDO8r5qx4a5SPu5v4hzIJ18=",1706524709,["google.golang.org/grpc@base","google.golang.org/protobuf"]]
 }

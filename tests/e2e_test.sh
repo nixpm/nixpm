@@ -1355,15 +1355,18 @@ EOF
   jq -e '.schema == "nixpm.lock/v2"' nixpm.lock >/dev/null
   jq -e '(.toolchains | has("x86_64-linux")) and (.toolchains | has("aarch64-darwin"))' nixpm.lock >/dev/null
 
-  # Verify generate_vendor created ./vendor + canonical modules.txt (no double-v, has subpackages)
+  # Verify generate_vendor created ./vendor + canonical modules.txt (no double-v, has ALL transitive subpackages)
+  # AND matching synthetic .nixpm/go/go.mod so offline `go vet -mod=vendor ./...` succeeds even when go.mod omits transitive deps!
   test -L vendor
   test -s vendor/modules.txt
+  test -s .nixpm/go/go.mod
   if grep -q " vv" vendor/modules.txt; then
     echo "ERROR: double-v version found in vendor/modules.txt" >&2
     exit 1
   fi
   grep -q "github.com/google/go-containerregistry/pkg/v1/remote" vendor/modules.txt
-  "$NIXPM" exec -- go vet -mod=vendor ./pkg/...
+  grep -q "github.com/opencontainers/go-digest" vendor/modules.txt
+  "$NIXPM" exec -- go vet -mod=vendor ./...
 
   # Verify --frozen works cleanly with multi-system lockfile
   "$NIXPM" install --frozen
@@ -1392,6 +1395,62 @@ EOF
   jq -e '.["image-config"].Env | index("SSL_CERT_FILE=/etc/ssl/certs/ca-bundle.crt") != null' "$GO_PROD/oci-spec.json" >/dev/null
   jq -e '.["image-config"].Env | index("TZDIR=/share/zoneinfo") != null' "$GO_PROD/oci-spec.json" >/dev/null
 )
-pass "Production Go suite (multi-pkg test, vendor, ldflags/tags, OCI config, real CGO go-sqlite3, strict go-containerregistry & multi-system lockfile) passed"
+
+# Verify library-only Go module (no entry, no [deps.go]) + `nixpm test -race` without host gcc + array ldflags!
+GO_LIB="$TMP/go-lib-only"
+mkdir -p "$GO_LIB/mathx"
+cat > "$GO_LIB/go.mod" <<'EOF'
+module example.com/golib
+
+go 1.27
+EOF
+cat > "$GO_LIB/nixpm.toml" <<EOF
+[project]
+name = "golib"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[build.go]
+module = "example.com/golib"
+ldflags = ["-X example.com/golib/mathx.Tag=ok"]
+EOF
+cat > "$GO_LIB/mathx/mathx.go" <<'EOF'
+package mathx
+
+func Double(x int) int { return x * 2 }
+EOF
+cat > "$GO_LIB/mathx/mathx_test.go" <<'EOF'
+package mathx
+
+import "testing"
+
+func TestDouble(t *testing.T) {
+	if got := Double(21); got != 42 {
+		t.Fatalf("got %d, want 42", got)
+	}
+}
+EOF
+(
+  cd "$GO_LIB"
+  "$NIXPM" install
+  test -s .nixpm/go/importcfg.compile
+  LIB_OUT="$("$NIXPM" test -v ./...)"
+  echo "$LIB_OUT" | grep -q "PASS: TestDouble"
+  # Prove `nixpm test -race` auto-realizes `toolchain/go-cc` even on pure-Go projects with no host `gcc` in PATH!
+  NO_GCC_BIN="$TMP/no-gcc-bin"
+  mkdir -p "$NO_GCC_BIN"
+  ln -sf "$(command -v nix)" "$NO_GCC_BIN/nix"
+  for tool in sh env mkdir rm cp mv cat ls dirname basename; do
+    if p="$(command -v "$tool" 2>/dev/null)"; then
+      ln -sf "$p" "$NO_GCC_BIN/$tool"
+    fi
+  done
+  RACE_OUT="$(PATH="$NO_GCC_BIN" "$NIXPM" test -race -v ./...)"
+  echo "$RACE_OUT" | grep -q "PASS: TestDouble"
+  test -L .nixpm/bin/go-cc
+)
+pass "Production Go suite (multi-pkg test, vendor+modfile+go vet, library-only Go, race w/o host gcc, ldflags/tags, OCI config, real CGO go-sqlite3, strict go-containerregistry & multi-system lockfile) passed"
 
 printf "\n\033[1;32mALL 14 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

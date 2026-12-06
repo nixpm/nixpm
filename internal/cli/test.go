@@ -19,6 +19,7 @@ import (
 
 	"nixpm.dev/nixpm/internal/gocompile"
 	"nixpm.dev/nixpm/internal/manifest"
+	"nixpm.dev/nixpm/internal/nix"
 	"nixpm.dev/nixpm/internal/shim"
 )
 
@@ -284,7 +285,7 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 
 	// If -race is requested, run pinned `go test -race` offline against generated vendor/
 	if goOpts.Race {
-		return runGoRaceTest(workDir, nixpmDir, goBin, allTags, goOpts, tag, start)
+		return runGoRaceTest(projectDir, workDir, nixpmDir, goBin, allTags, goOpts, tag, start)
 	}
 
 	useCgo, cgoCC, cgoExtLdFlags := resolveGoCgoSettings(nixpmDir, cfg)
@@ -489,12 +490,22 @@ func testGoWith(projectDir, workDir, nixpmDir string, cfg manifest.GoBuildConfig
 	return nil
 }
 
-func runGoRaceTest(workDir, nixpmDir, goBin string, tags []string, goOpts goTestOptions, tag string, start time.Time) error {
-	vendorDir := filepath.Join(workDir, "vendor")
-	if _, err := os.Stat(filepath.Join(vendorDir, "modules.txt")); err != nil {
+func runGoRaceTest(projectDir, workDir, nixpmDir, goBin string, tags []string, goOpts goTestOptions, tag string, start time.Time) error {
+	vendorModulesTxt := filepath.Join(workDir, "vendor", "modules.txt")
+	hasVendor := fileExists(vendorModulesTxt)
+	// Require vendor/ only when the project actually has external Go dependencies.
+	if !hasVendor && hasExternalGoDeps(nixpmDir) {
 		return fmt.Errorf("-race requires offline vendor/ (enable `generate_vendor = true` in [build.go] or run `nixpm install --with-src`)")
 	}
-	args := []string{"test", "-mod=vendor", "-race"}
+
+	args := []string{"test"}
+	if hasVendor {
+		args = append(args, "-mod=vendor")
+		if synthMod := resolveGoVendorModfile(nixpmDir); synthMod != "" {
+			args = append(args, "-modfile="+synthMod)
+		}
+	}
+	args = append(args, "-race")
 	if len(tags) > 0 {
 		args = append(args, "-tags", strings.Join(tags, ","))
 	}
@@ -518,10 +529,16 @@ func runGoRaceTest(workDir, nixpmDir, goBin string, tags []string, goOpts goTest
 	} else {
 		args = append(args, "./...")
 	}
+
+	ccBin, err := ensureGoRaceCC(projectDir, nixpmDir)
+	if err != nil {
+		return err
+	}
+
 	cmd := exec.Command(goBin, args...)
 	cmd.Dir = workDir
 	env := append(buildShimEnv(nixpmDir), "CGO_ENABLED=1", "GOWORK=off")
-	if ccBin := filepath.Join(nixpmDir, "bin", "cc"); fileExists(ccBin) {
+	if ccBin != "" {
 		env = append(env, "CC="+ccBin)
 	}
 	cmd.Env = env
@@ -532,6 +549,59 @@ func runGoRaceTest(workDir, nixpmDir, goBin string, tags []string, goOpts goTest
 	}
 	fmt.Printf("nixpm test [%s]: race-detector tests passed in %s\n", tag, time.Since(start).Round(time.Millisecond))
 	return nil
+}
+
+func hasExternalGoDeps(nixpmDir string) bool {
+	data, err := os.ReadFile(filepath.Join(nixpmDir, "go", "vendor", "modules.txt"))
+	if err != nil {
+		return false
+	}
+	return strings.TrimSpace(string(data)) != ""
+}
+
+// ensureGoRaceCC returns a pinned C compiler path for `go test -race` (which always needs CGO).
+// It checks `.nixpm/bin/go-cc`, then `nixpm.lock`, and if absent (e.g. a pure-Go project on a
+// host without system `gcc`), realizes `toolchain/go-cc` on-demand from the locked registry.
+func ensureGoRaceCC(projectDir, nixpmDir string) (string, error) {
+	goCCLink := filepath.Join(nixpmDir, "bin", "go-cc")
+	if fileExists(goCCLink) {
+		return goCCLink, nil
+	}
+	m, err := manifest.Load(projectDir)
+	if err != nil {
+		return "", nil
+	}
+	runner := nix.NewRunner(m.Cache.Substituters, m.Cache.TrustedPublicKeys)
+	runner.UsePublicCache = m.Cache.UsePublicCacheEnabled()
+	system, err := runner.CurrentSystem()
+	if err != nil {
+		return "", fmt.Errorf("detecting Nix system for -race C compiler: %w", err)
+	}
+	if lf, err := manifest.LoadLockfile(projectDir); err == nil {
+		if tc := lf.ToolchainsFor(system); tc.GoCC != "" && fileExists(tc.GoCC) {
+			_ = os.MkdirAll(filepath.Join(nixpmDir, "bin"), 0o755)
+			_ = os.Remove(goCCLink)
+			_ = os.Symlink(tc.GoCC, goCCLink)
+			return tc.GoCC, nil
+		}
+	}
+	regRef, err := m.ResolveNamedRegistryRef(projectDir, "default")
+	if err != nil {
+		return "", nil
+	}
+	installable := fmt.Sprintf("%s#packages.%s.\"toolchain/go-cc\"", regRef, system)
+	outPaths, err := runner.BuildInstallables([]string{installable})
+	if err != nil || len(outPaths) == 0 {
+		return "", fmt.Errorf("realizing toolchain/go-cc for -race: %w", err)
+	}
+	ccPath := filepath.Join(outPaths[0], "bin", "cc")
+	if !fileExists(ccPath) {
+		return "", fmt.Errorf("toolchain/go-cc at %s did not contain bin/cc", outPaths[0])
+	}
+	_ = os.MkdirAll(filepath.Join(nixpmDir, "bin"), 0o755)
+	_ = os.Remove(goCCLink)
+	_ = os.Symlink(ccPath, goCCLink)
+	return ccPath, nil
 }
 
 func matchGoTestFilters(workDir, pkgDir, rel, importPath string, filters []string) bool {

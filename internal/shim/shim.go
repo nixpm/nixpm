@@ -280,6 +280,18 @@ func writeEnvScript(ctx *Context, nixpmRoot string, hasJS, hasGo, hasRust bool) 
 		}
 		fmt.Fprintf(&b, "export NIXPM_GO_IMPORTCFG=%q\n", filepath.Join(nixpmRoot, "go", "importcfg.compile"))
 		fmt.Fprintf(&b, "export NIXPM_GO_LINKCFG=%q\n", filepath.Join(nixpmRoot, "go", "importcfg.link"))
+		synthMod := filepath.Join(nixpmRoot, "go", "go.mod")
+		workDir := ctx.nodeModulesLinkDir()
+		if _, err := os.Stat(synthMod); err == nil {
+			if _, err := os.Stat(filepath.Join(workDir, "go.mod")); err == nil {
+				if _, err := os.Stat(filepath.Join(workDir, "vendor", "modules.txt")); err == nil {
+					b.WriteString("case \" ${GOFLAGS:-} \" in\n")
+					b.WriteString("  *\"-modfile=\"*) ;;\n")
+					fmt.Fprintf(&b, "  *) export GOFLAGS=\"${GOFLAGS:+${GOFLAGS} }-modfile=%s\" ;;\n", synthMod)
+					b.WriteString("esac\n")
+				}
+			}
+		}
 	}
 	if hasRust {
 		fmt.Fprintf(&b, "export NIXPM_RUSTC_ARGS=%q\n", filepath.Join(nixpmRoot, "rust", "rustc.args"))

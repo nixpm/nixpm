@@ -1,4 +1,4 @@
 {
-  "github.com/prometheus/client_golang": ["v1.25.0","gomod:github.com/prometheus/client_golang@v1.25.0","sha256-091jGH71uK70CeHeKBtlSE/NJVEM5jjp1liIcWuvt/M=",1791464424,["github.com/beorn7/perks","github.com/cespare/xxhash/v2","github.com/json-iterator/go","github.com/klauspost/compress","github.com/kylelemons/godebug","github.com/prometheus/client_model","github.com/prometheus/common","github.com/prometheus/procfs","google.golang.org/protobuf"]],
+  "github.com/prometheus/client_golang": ["v1.25.0","gomod:github.com/prometheus/client_golang@v1.25.0","sha256-091jGH71uK70CeHeKBtlSE/NJVEM5jjp1liIcWuvt/M=",1791464424,["github.com/beorn7/perks","github.com/cespare/xxhash/v2","github.com/json-iterator/go","github.com/klauspost/compress","github.com/kylelemons/godebug","github.com/prometheus/client_model","github.com/prometheus/common@base","github.com/prometheus/procfs","google.golang.org/protobuf"]],
   "github.com/prometheus/client_model": ["v0.6.3","gomod:github.com/prometheus/client_model@v0.6.3","sha256-pC9OzsykxyFK1wWi01FBeai/2W+BE55SPPt7UdcNsJA=",1788166966,["google.golang.org/protobuf"]]
 }

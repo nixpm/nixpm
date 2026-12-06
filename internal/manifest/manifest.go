@@ -372,7 +372,9 @@ func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
 		app.Build.JS.OutDir = asString(bjs["out_dir"])
 	}
 	if bgo, ok := doc.Sections["build.go"]; ok {
-		parseGoBuildSection(&app.Build.Go, bgo)
+		if err := parseGoBuildSection(&app.Build.Go, bgo, "[build.go]"); err != nil {
+			return nil, err
+		}
 	}
 	if brs, ok := doc.Sections["build.rust"]; ok {
 		app.Build.Rust.Entry = asString(brs["entry"])
@@ -385,18 +387,79 @@ func parseChildAppManifest(content, relFile string) (*AppConfig, error) {
 	if app.Lang == "" {
 		app.Lang = inferAppLang(app, appSec)
 	}
-	applyFlatAppBuildFields(app, appSec)
+	if err := applyFlatAppBuildFields(app, appSec, "[app]"); err != nil {
+		return nil, err
+	}
 	return app, nil
 }
 
-func parseGoBuildSection(dst *GoBuildConfig, sec map[string]any) {
+// IsConfigured reports whether any Go build option is set, enabling Go toolchain
+// setup even for library-only Go modules that declare `module` without `entry` or `[deps.go]`.
+func (g GoBuildConfig) IsConfigured() bool {
+	return g.Module != "" || g.Entry != "" || g.Output != "" || g.GenerateVendor ||
+		len(g.Tags) > 0 || g.LDFlags != "" || g.CgoEnabled
+}
+
+func parseGoBuildSection(dst *GoBuildConfig, sec map[string]any, sectionLabel string) error {
 	dst.Module = asString(sec["module"])
 	dst.Entry = asString(sec["entry"])
 	dst.Output = asString(sec["output"])
 	dst.GenerateVendor = asBool(sec["generate_vendor"])
 	dst.Tags = asStringSlice(sec["tags"])
-	dst.LDFlags = asString(sec["ldflags"])
+	ld, err := parseGoLDFlags(sec["ldflags"], sectionLabel+".ldflags")
+	if err != nil {
+		return err
+	}
+	dst.LDFlags = ld
 	dst.CgoEnabled = asBool(sec["cgo_enabled"])
+	return nil
+}
+
+// parseGoLDFlags accepts either a shell-style string (e.g. "-X main.Version=v1")
+// or an array of strings (e.g. ["-X", "main.Version=v1"] or ["-X main.Version=v1"])
+// and returns a validation error for unsupported TOML types.
+func parseGoLDFlags(v any, field string) (string, error) {
+	if v == nil {
+		return "", nil
+	}
+	switch t := v.(type) {
+	case string:
+		return t, nil
+	case []any:
+		parts := make([]string, 0, len(t))
+		for i, item := range t {
+			s, ok := item.(string)
+			if !ok {
+				return "", fmt.Errorf("%s[%d]: expected string, got %T", field, i, item)
+			}
+			s = strings.TrimSpace(s)
+			if s == "" {
+				continue
+			}
+			// Preserve spaces inside a single value argument (e.g. ["-X", "main.Msg=hello world"])
+			// while keeping flag+value strings (e.g. ["-X main.Version=v1"]) splittable by SplitShellArgs.
+			if !strings.HasPrefix(s, "-") && strings.ContainsAny(s, " \t") {
+				s = fmt.Sprintf("%q", s)
+			}
+			parts = append(parts, s)
+		}
+		return strings.Join(parts, " "), nil
+	case []string:
+		parts := make([]string, 0, len(t))
+		for _, s := range t {
+			s = strings.TrimSpace(s)
+			if s == "" {
+				continue
+			}
+			if !strings.HasPrefix(s, "-") && strings.ContainsAny(s, " \t") {
+				s = fmt.Sprintf("%q", s)
+			}
+			parts = append(parts, s)
+		}
+		return strings.Join(parts, " "), nil
+	default:
+		return "", fmt.Errorf("%s: expected string or array of strings, got %T", field, v)
+	}
 }
 
 func asStringMap(v any) map[string]string {
@@ -588,7 +651,9 @@ func ParseManifest(content string) (*Manifest, error) {
 		m.Build.JS.OutDir = asString(bjs["out_dir"])
 	}
 	if bgo, ok := doc.Sections["build.go"]; ok {
-		parseGoBuildSection(&m.Build.Go, bgo)
+		if err := parseGoBuildSection(&m.Build.Go, bgo, "[build.go]"); err != nil {
+			return nil, err
+		}
 	}
 	if brs, ok := doc.Sections["build.rust"]; ok {
 		m.Build.Rust.Entry = asString(brs["entry"])
@@ -723,7 +788,9 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 					app.Build.JS.TypeScript = asBool(sec["typescript"])
 					app.Build.JS.OutDir = asString(sec["out_dir"])
 				case "go":
-					parseGoBuildSection(&app.Build.Go, sec)
+					if err := parseGoBuildSection(&app.Build.Go, sec, "["+secName+"]"); err != nil {
+						return err
+					}
 				case "rust":
 					app.Build.Rust.Entry = asString(sec["entry"])
 					app.Build.Rust.Edition = asString(sec["edition"])
@@ -748,14 +815,16 @@ func parseAppsSections(doc *Document, m *Manifest) error {
 		if app.Lang == "" {
 			app.Lang = inferAppLang(app, sec)
 		}
-		applyFlatAppBuildFields(app, sec)
+		if err := applyFlatAppBuildFields(app, sec, "[apps."+appName+"]"); err != nil {
+			return err
+		}
 	}
 	return nil
 }
 
-func applyFlatAppBuildFields(app *AppConfig, sec map[string]any) {
+func applyFlatAppBuildFields(app *AppConfig, sec map[string]any, sectionLabel string) error {
 	if sec == nil {
-		return
+		return nil
 	}
 	switch app.Lang {
 	case "js":
@@ -785,7 +854,11 @@ func applyFlatAppBuildFields(app *AppConfig, sec map[string]any) {
 			app.Build.Go.Tags = asStringSlice(sec["tags"])
 		}
 		if app.Build.Go.LDFlags == "" {
-			app.Build.Go.LDFlags = asString(sec["ldflags"])
+			ld, err := parseGoLDFlags(sec["ldflags"], sectionLabel+".ldflags")
+			if err != nil {
+				return err
+			}
+			app.Build.Go.LDFlags = ld
 		}
 		if !app.Build.Go.CgoEnabled {
 			app.Build.Go.CgoEnabled = asBool(sec["cgo_enabled"])
@@ -807,6 +880,7 @@ func applyFlatAppBuildFields(app *AppConfig, sec map[string]any) {
 			app.Build.Rust.OptLevel = asString(sec["opt_level"])
 		}
 	}
+	return nil
 }
 
 func inferAppLang(app *AppConfig, sec map[string]any) string {
@@ -1442,7 +1516,7 @@ func (m *Manifest) ActiveEcosystemsForApp(app *AppConfig) []string {
 	if app.Build.JS.Entry != "" {
 		has["js"] = true
 	}
-	if app.Build.Go.Entry != "" {
+	if app.Build.Go.IsConfigured() {
 		has["go"] = true
 	}
 	if app.Build.Rust.Entry != "" {
@@ -1595,7 +1669,7 @@ func (m *Manifest) ActiveEcosystems() []string {
 	if m.Build.JS.Entry != "" || len(m.Workspace.JS) > 0 {
 		has["js"] = true
 	}
-	if m.Build.Go.Entry != "" || len(m.Workspace.Go) > 0 {
+	if m.Build.Go.IsConfigured() || len(m.Workspace.Go) > 0 {
 		has["go"] = true
 	}
 	if m.Build.Rust.Entry != "" || len(m.Workspace.Rust) > 0 {

@@ -1300,5 +1300,48 @@ func buildShimEnv(nixpmDir string) []string {
 		"NIXPM_GO_IMPORTCFG="+filepath.Join(nixpmDir, "go", "importcfg.compile"),
 		"NIXPM_GO_LINKCFG="+filepath.Join(nixpmDir, "go", "importcfg.link"),
 	)
+	if synthMod := resolveGoVendorModfile(nixpmDir); synthMod != "" {
+		goFlagsSet := false
+		for i, kv := range updated {
+			if strings.HasPrefix(kv, "GOFLAGS=") {
+				cur := strings.TrimPrefix(kv, "GOFLAGS=")
+				if !strings.Contains(cur, "-modfile=") {
+					if cur != "" {
+						cur += " "
+					}
+					cur += "-modfile=" + synthMod
+				}
+				updated[i] = "GOFLAGS=" + cur
+				goFlagsSet = true
+				break
+			}
+		}
+		if !goFlagsSet {
+			updated = append(updated, "GOFLAGS=-modfile="+synthMod)
+		}
+	}
 	return updated
+}
+
+// resolveGoVendorModfile returns `.nixpm/.../go/go.mod` when the Go project has both a
+// root `go.mod` and a vendored `vendor/modules.txt`, so offline `-mod=vendor` commands
+// (`go vet`, `go test -race`) stay consistent with all transitive vendored dependencies.
+func resolveGoVendorModfile(nixpmDir string) string {
+	synthMod := filepath.Join(nixpmDir, "go", "go.mod")
+	if !fileExists(synthMod) {
+		return ""
+	}
+	workDir := filepath.Dir(nixpmDir)
+	if wdBytes, err := os.ReadFile(filepath.Join(nixpmDir, "go", "go.workdir")); err == nil {
+		if s := strings.TrimSpace(string(wdBytes)); s != "" {
+			workDir = s
+		}
+	}
+	if !fileExists(filepath.Join(workDir, "go.mod")) {
+		return ""
+	}
+	if !fileExists(filepath.Join(workDir, "vendor", "modules.txt")) {
+		return ""
+	}
+	return synthMod
 }
