@@ -373,7 +373,11 @@ func generatePackageNixExpr(
 	fmt.Fprintf(&b, "  system = %s;\n", strconv.Quote(targetSystem))
 	fmt.Fprintf(&b, "  reg = builtins.getFlake %s;\n", strconv.Quote(regRef))
 	b.WriteString("  pkgs = reg.pkgs.${system};\n")
-	b.WriteString("  tc = reg.toolchainPackages.${system};\n")
+	if tracks := m.Toolchain.TracksMap(); len(tracks) > 0 {
+		fmt.Fprintf(&b, "  tc = (reg.lib.loadWithOverrides { inherit system; toolchainTracks = %s; }).toolchainPackages;\n", nixToolchainTracksExpr(tracks))
+	} else {
+		b.WriteString("  tc = reg.toolchainPackages.${system};\n")
+	}
 	b.WriteString("  lib = pkgs.lib;\n")
 	b.WriteString("  cleanAppSrc = p: builtins.path {\n")
 	b.WriteString("    path = p;\n")

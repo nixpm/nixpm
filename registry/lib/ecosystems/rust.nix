@@ -10,11 +10,13 @@
 #   so multiple versions / diamond dependencies coexist natively in `rustc`.
 # - Propagates native C library dependencies (`nativeDeps` + `config.nativeLibs`)
 #   via `nixpm-pkg.json` so downstream Rust binaries link against C libs cleanly.
-{ pkgs }:
+{
+  pkgs,
+  rustc ? (pkgs.rustc.unwrapped.out or pkgs.rustc),
+}:
 
 let
   inherit (pkgs) lib stdenv jq;
-  rustc = pkgs.rustc.unwrapped.out or pkgs.rustc;
 
   hp = pkgs.stdenv.hostPlatform;
 

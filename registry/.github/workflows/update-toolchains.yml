@@ -1,0 +1,115 @@
+name: Automated Toolchain & Nixpkgs Track Updates (Cache-Before-Promote)
+
+on:
+  schedule:
+    # Weekly Monday 04:00 UTC toolchain & nixpkgs pin refresh
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      promote_to_main:
+        description: "Push directly to main after pre-warming cache.nixpm.org (false = open a PR)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: registry-toolchain-update
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare:
+    name: Update flake.lock & Detect Toolchain Version Changes
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.bump.outputs.changed }}
+      branch: ${{ steps.bump.outputs.branch }}
+      summary: ${{ steps.bump.outputs.summary }}
+    steps:
+      - name: Checkout nixpm/registry (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Install Nix (Determinate Nix Installer)
+        uses: DeterminateSystems/nix-installer-action@v16
+        with:
+          extra-conf: |
+            extra-substituters = https://cache.nixpm.org
+            extra-trusted-public-keys = cache.nixpm.org-1:Qw4A/Glc2cNbcovqzecLiLZJb2QYFTV2gbdig+duEvY=
+
+      - name: Refresh nixpkgs flake input
+        id: bump
+        shell: bash
+        run: |
+          set -euo pipefail
+          BEFORE="$(nix eval --raw --impure --expr '
+            let r = builtins.getFlake ("path:" + toString ./.); t = r.toolchainPackages.x86_64-linux;
+            in "go=${t.go.version} go126=${t.go_1_26.version} node24=${t.nodejs_24.version} node26=${t.nodejs_26.version} ts=${t.typescript.version} rustc=${t.rustc.version}"
+          ')"
+          nix flake update nixpkgs
+          if git diff --quiet flake.lock; then
+            echo "No nixpkgs update available."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          AFTER="$(nix eval --raw --impure --expr '
+            let r = builtins.getFlake ("path:" + toString ./.); t = r.toolchainPackages.x86_64-linux;
+            in "go=${t.go.version} go126=${t.go_1_26.version} node24=${t.nodejs_24.version} node26=${t.nodejs_26.version} ts=${t.typescript.version} rustc=${t.rustc.version}"
+          ')"
+          echo "Before: $BEFORE"
+          echo "After:  $AFTER"
+          BRANCH="chore/toolchain-update-$(date -u +%Y%m%d)"
+          git config user.name "nixpm-bot"
+          git config user.email "bot@nixpm.org"
+          git checkout -B "$BRANCH"
+          git add flake.lock
+          git commit -m "chore(toolchains): weekly nixpkgs & compiler track refresh"
+          git push --force origin "$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "summary=$AFTER" >> "$GITHUB_OUTPUT"
+
+  # Cache-before-promote: build & upload all tracks to cache.nixpm.org BEFORE opening/merging PR!
+  prewarm:
+    name: Pre-warm cache.nixpm.org for Updated Tracks
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true'
+    uses: ./.github/workflows/publish-cache.yml
+    with:
+      mode: all
+      head_sha: ${{ needs.prepare.outputs.branch }}
+    secrets: inherit
+
+  open-pr:
+    name: Open Pre-Warmed Toolchain Update PR
+    needs: [prepare, prewarm]
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.branch }}
+          fetch-depth: 0
+
+      - name: Promote to main or create/update PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          BRANCH="${{ needs.prepare.outputs.branch }}"
+          SUMMARY="${{ needs.prepare.outputs.summary }}"
+          if [ "${{ inputs.promote_to_main || false }}" = "true" ]; then
+            git push origin "HEAD:refs/heads/main"
+            echo "Promoted pre-warmed branch $BRANCH directly to main."
+          elif ! gh pr view "$BRANCH" >/dev/null 2>&1; then
+            gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(toolchains): refresh compiler/runtime tracks ($SUMMARY)" \
+              --body "Automated weekly toolchain & nixpkgs refresh.\n\n- Tracks: \`$SUMMARY\`\n- Binary cache pre-warmed on \`https://cache.nixpm.org\` across \`x86_64-linux\`, \`aarch64-linux\`, and \`aarch64-darwin\`."
+          fi

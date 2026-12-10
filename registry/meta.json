@@ -15,6 +15,52 @@
   ],
   "schemaVersion": 3,
   "sharding": "two-level-v3",
+  "toolchains": {
+    "go": {
+      "default": "1.27",
+      "tracks": {
+        "1.26": {
+          "attr": "go_1_26",
+          "status": "supported"
+        },
+        "1.27": {
+          "attr": "go",
+          "status": "default"
+        }
+      }
+    },
+    "node": {
+      "default": "24",
+      "tracks": {
+        "24": {
+          "attr": "nodejs",
+          "status": "default"
+        },
+        "26": {
+          "attr": "nodejs_26",
+          "status": "supported"
+        }
+      }
+    },
+    "rust": {
+      "default": "1.99",
+      "tracks": {
+        "1.99": {
+          "attr": "rustc",
+          "status": "default"
+        }
+      }
+    },
+    "typescript": {
+      "default": "7",
+      "tracks": {
+        "7": {
+          "attr": "typescript",
+          "status": "default"
+        }
+      }
+    }
+  },
   "tupleFormat": "[version,srcSpec,hash,publishedAt,deps?,extra?]",
   "versionSlotSeparator": "@"
 }

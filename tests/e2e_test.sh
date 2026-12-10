@@ -2275,4 +2275,159 @@ EOF
 )
 pass "Pure-Nix Flake CI for Rust & JS/TS suite (polyglot [rust].dir + [js].dir, nixpm.lib.rust & nixpm.lib.js, zero-IFD autoScope, tsc + esbuild bundle, proc-macro + C FFI + diamond deps, mkTestCheck, mkLintCheck, devShellHook) passed"
 
-printf "\n\033[1;32mALL 16 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"
+step "17. Multi-version compiler/runtime tracks ([toolchain] go=1.26 + node=26 + typescript=7 + rust=1.99 in CLI & nixpm.lib.{go,js,rust})"
+TRACKS_DIR="$TMP/multi-tracks"
+mkdir -p "$TRACKS_DIR/go/cmd/app" "$TRACKS_DIR/web/src"
+cat > "$TRACKS_DIR/nixpm.toml" <<EOF
+[project]
+name = "trackstest"
+version = "0.1.0"
+
+[registry]
+url = "path:$ROOT/registry"
+
+[lockfile]
+include_store_paths = false
+
+[toolchain]
+go = "1.26"
+node = "26"
+typescript = "7"
+rust = "1.99"
+
+[go]
+dir = "go"
+module = "example.com/trackstest"
+entry = "./cmd/app"
+
+[js]
+dir = "web"
+entry = "src/index.ts"
+typescript = true
+
+[deps.go]
+strutil = "*"
+
+[deps.js]
+cli-banner = "*"
+EOF
+
+cat > "$TRACKS_DIR/go/go.mod" <<'EOF'
+module example.com/trackstest
+
+go 1.26
+EOF
+cat > "$TRACKS_DIR/go/cmd/app/main.go" <<'EOF'
+package main
+
+import (
+	"fmt"
+	"runtime"
+
+	"nixpm.dev/strutil"
+)
+
+func main() {
+	fmt.Printf("go=%s slug=%s\n", runtime.Version(), strutil.Slugify("Track Test"))
+}
+EOF
+cat > "$TRACKS_DIR/web/package.json" <<'EOF'
+{"name": "trackstest-web", "type": "module"}
+EOF
+cat > "$TRACKS_DIR/web/src/index.ts" <<'EOF'
+import { banner } from "cli-banner";
+declare const process: { version: string };
+console.log(`node=${process.version} banner=${banner("Track26").includes("Track26")}`);
+EOF
+
+(
+  cd "$TRACKS_DIR"
+  "$NIXPM" install
+  jq -e '.toolchainTracks.go == "1.26" and .toolchainTracks.node == "26"' nixpm.lock >/dev/null
+  "$NIXPM" exec -- go version | grep -q "go1\.26\."
+  "$NIXPM" exec -- node -v | grep -q "^v26\."
+  "$NIXPM" build
+  "$TRACKS_DIR/go/bin/trackstest" | grep -q "go=go1\.26\..*slug=track-test"
+  "$NIXPM" exec -- node web/dist/index.js | grep -q "node=v26\..*banner=true"
+  # Frozen offline install must work via track-keyed store-index cache!
+  "$NIXPM" install --frozen --offline
+
+  cat > "$TRACKS_DIR/flake.nix" <<EOF
+{
+  inputs = {
+    nixpm.url = "git+file://$ROOT";
+    nixpm-registry.url = "path:$ROOT/registry";
+  };
+  outputs = { self, nixpm, nixpm-registry }:
+    let
+      system = "$HOST_SYS";
+      pkgs = nixpm-registry.pkgs.\${system};
+      goEnv = nixpm.lib.go.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        src = ./go;
+      };
+      jsEnv = nixpm.lib.js.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        src = ./web;
+      };
+    in {
+      packages.\${system} = {
+        go-app = goEnv.buildApplication {
+          pname = "go-app";
+          subPackages = [ "cmd/app" ];
+          cgoEnabled = false;
+        };
+        js-app = jsEnv.buildApplication {
+          pname = "js-app";
+          entry = "src/index.ts";
+        };
+      };
+      meta = {
+        goTrack = goEnv.goTrack;
+        goVer = goEnv.toolchain.go.version;
+        nodeTrack = jsEnv.nodeTrack;
+        nodeVer = jsEnv.toolchain.nodejs.version;
+      };
+      badGoTrack = nixpm.lib.go.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        goTrack = "1.20";
+      };
+      badNodeTrack = nixpm.lib.js.mkEnv {
+        inherit pkgs;
+        registry = nixpm-registry;
+        lockfile = ./nixpm.lock;
+        nodeTrack = "18";
+      };
+    };
+}
+EOF
+
+  META_TR="$(nix eval --json "path:$TRACKS_DIR#meta")"
+  echo "$META_TR" | jq -e '.goTrack == "1.26" and (.goVer | startswith("1.26.")) and .nodeTrack == "26" and (.nodeVer | startswith("26."))' >/dev/null
+
+  nix build "path:$TRACKS_DIR#packages.$HOST_SYS.go-app" -o "$TRACKS_DIR/res-go"
+  "$TRACKS_DIR/res-go/bin/app" | grep -q "go=go1\.26\..*slug=track-test"
+  nix build "path:$TRACKS_DIR#packages.$HOST_SYS.js-app" -o "$TRACKS_DIR/res-js"
+  "$TRACKS_DIR/res-js/bin/js-app" | grep -q "node=v26\..*banner=true"
+
+  if BAD_GO="$(nix eval --raw "path:$TRACKS_DIR#badGoTrack.toolchain.go.outPath" 2>&1)"; then
+    echo "ERROR: expected unknown goTrack 1.20 to fail!" >&2
+    exit 1
+  fi
+  echo "$BAD_GO" | grep -q "unknown Go toolchain track"
+
+  if BAD_NODE="$(nix eval --raw "path:$TRACKS_DIR#badNodeTrack.toolchain.nodejs.outPath" 2>&1)"; then
+    echo "ERROR: expected unknown nodeTrack 18 to fail!" >&2
+    exit 1
+  fi
+  echo "$BAD_NODE" | grep -q "unknown Node.js toolchain track"
+)
+pass "Multi-version compiler/runtime tracks suite (Go 1.26 + Node 26 + TS 7 + Rust 1.99 in CLI & nixpm.lib.{go,js,rust}) passed"
+
+printf "\n\033[1;32mALL 17 E2E SUITES PASSED (0 npm, 0 Cargo, 0 GOPROXY)!\033[0m\n"

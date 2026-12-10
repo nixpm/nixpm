@@ -489,6 +489,8 @@ let
       checkRegistryRev ? true,
       src ? null,
       typescript ? true,
+      nodeTrack ? null,
+      typescriptTrack ? null,
       workspace ? [ ],
       app ? null,
       useWasm ? (builtins ? wasm),
@@ -541,12 +543,76 @@ let
         else
           registry;
 
-      buildTc =
+      effectiveNodeTrack =
+        if nodeTrack != null then
+          toString nodeTrack
+        else if (lock.toolchainTracks or { }) ? node && lock.toolchainTracks.node != "" then
+          toString lock.toolchainTracks.node
+        else
+          null;
+      effectiveTypescriptTrack =
+        if typescriptTrack != null then
+          toString typescriptTrack
+        else if (lock.toolchainTracks or { }) ? typescript && lock.toolchainTracks.typescript != "" then
+          toString lock.toolchainTracks.typescript
+        else
+          null;
+
+      rawBuildTc =
         checkedRegistry.toolchainPackages.${buildSystem}
           or (throw "nixpm.lib.js.mkEnv: registry has no toolchainPackages for buildSystem `${buildSystem}`");
-      targetTc =
+      rawTargetTc =
         checkedRegistry.toolchainPackages.${targetSystem}
           or (throw "nixpm.lib.js.mkEnv: registry has no toolchainPackages for targetSystem `${targetSystem}`");
+
+      resolveNodeFor =
+        sys: fallback:
+        let
+          nodeTracks = (checkedRegistry.tracks or { }).${sys}.node or null;
+        in
+        if effectiveNodeTrack == null then
+          fallback
+        else if nodeTracks == null then
+          throw ''
+            nixpm.lib.js.mkEnv: `nodeTrack = "${effectiveNodeTrack}"` requested, but the pinned registry does not export `tracks.${sys}.node`.
+            Update your `nixpm-registry` input or omit `nodeTrack` / `[toolchain].node`.
+          ''
+        else if nodeTracks ? ${effectiveNodeTrack} then
+          nodeTracks.${effectiveNodeTrack}.nodejs
+        else
+          throw ''
+            nixpm.lib.js.mkEnv: unknown Node.js toolchain track `${effectiveNodeTrack}` for `${sys}`.
+            Supported Node.js tracks: ${builtins.concatStringsSep ", " (builtins.attrNames nodeTracks)}
+          '';
+
+      resolveTsFor =
+        sys: fallback:
+        let
+          tsTracks = (checkedRegistry.tracks or { }).${sys}.typescript or null;
+        in
+        if effectiveTypescriptTrack == null then
+          fallback
+        else if tsTracks == null then
+          throw ''
+            nixpm.lib.js.mkEnv: `typescriptTrack = "${effectiveTypescriptTrack}"` requested, but the pinned registry does not export `tracks.${sys}.typescript`.
+            Update your `nixpm-registry` input or omit `typescriptTrack` / `[toolchain].typescript`.
+          ''
+        else if tsTracks ? ${effectiveTypescriptTrack} then
+          tsTracks.${effectiveTypescriptTrack}.typescript
+        else
+          throw ''
+            nixpm.lib.js.mkEnv: unknown TypeScript toolchain track `${effectiveTypescriptTrack}` for `${sys}`.
+            Supported TypeScript tracks: ${builtins.concatStringsSep ", " (builtins.attrNames tsTracks)}
+          '';
+
+      buildTc = rawBuildTc // {
+        nodejs = resolveNodeFor buildSystem rawBuildTc.nodejs;
+        typescript = resolveTsFor buildSystem rawBuildTc.typescript;
+      };
+      targetTc = rawTargetTc // {
+        nodejs = resolveNodeFor targetSystem rawTargetTc.nodejs;
+        typescript = resolveTsFor targetSystem rawTargetTc.typescript;
+      };
       targetPkgs =
         checkedRegistry.packages.${targetSystem}
           or (throw "nixpm.lib.js.mkEnv: registry has no packages for targetSystem `${targetSystem}`");
@@ -1426,6 +1492,8 @@ let
         mkDevShellHook
         ;
       lockfile = lock;
+      nodeTrack = effectiveNodeTrack;
+      typescriptTrack = effectiveTypescriptTrack;
       autoScoper = defaultAutoScoper;
       wasmEnabled = effectiveUseWasm;
       cleanSrc = defaultCleanSrc;

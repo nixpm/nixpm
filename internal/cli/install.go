@@ -300,10 +300,11 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	var srcPaths map[string]string
 	var typesPaths map[string]string
 
-	if !m.HasOverrides() && !needSrc && !hasPrivateReqs(directReqs) {
+	tracks := m.Toolchain.TracksMap()
+	if !m.HasOverrides() && !needSrc && !hasPrivateReqs(directReqs) && len(tracks) == 0 {
 		tcPaths, directStorePaths, typesPaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, directReqs, needJSTypes)
 	} else {
-		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, directReqs, needSrc, needJSTypes)
+		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tracks, tcSlots, directReqs, needSrc, needJSTypes)
 	}
 	if err != nil {
 		_ = waitMeta()
@@ -387,10 +388,10 @@ func runInstall(projectDir string, opts InstallOptions) error {
 		if len(extraReqs) > 0 {
 			var extraPaths []string
 			var extraSrc map[string]string
-			if !m.HasOverrides() && !needSrc {
+			if !m.HasOverrides() && !needSrc && len(tracks) == 0 {
 				_, extraPaths, _, err = realizePureInstallables(runner, system, resolvedRefs, nil, extraReqs, false)
 			} else {
-				_, extraPaths, extraSrc, _, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, nil, extraReqs, needSrc, false)
+				_, extraPaths, extraSrc, _, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tracks, nil, extraReqs, needSrc, false)
 			}
 			if err != nil {
 				return fmt.Errorf("realizing transitive Go subpackage clusters: %w", err)
@@ -428,7 +429,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	if graphHasGoCgo(graph.Ordered) {
 		addTC("go-stdlib-cache-cgo")
 		addTC("go-cc")
-		if err := ensureGoCgoToolchains(runner, system, resolvedRefs["default"], &lockedTC); err != nil {
+		if err := ensureGoCgoToolchains(runner, system, resolvedRefs["default"], tracks, &lockedTC); err != nil {
 			return err
 		}
 	}
@@ -478,10 +479,11 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	}
 
 	lf := &manifest.Lockfile{
-		Schema:     manifest.LockfileSchema,
-		Registry:   lockedRegs["default"],
-		Registries: lockedRegs,
-		Overrides:  lockedOverrides,
+		Schema:          manifest.LockfileSchema,
+		Registry:        lockedRegs["default"],
+		Registries:      lockedRegs,
+		ToolchainTracks: tracks,
+		Overrides:       lockedOverrides,
 		Toolchains: map[string]manifest.LockedToolchains{
 			system: lockedTC,
 		},
@@ -546,7 +548,7 @@ func runInstall(projectDir string, opts InstallOptions) error {
 	lf.MergePreservedSystems(prevLF, system)
 
 	// Populate any additional systems requested via `--systems` via pure Nix eval!
-	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tcSlots, directReqs, needSrc, needJSTypes, lf); err != nil {
+	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tracks, tcSlots, directReqs, needSrc, needJSTypes, lf); err != nil {
 		return err
 	}
 
@@ -723,6 +725,29 @@ type exprResolvedPlan struct {
 	} `json:"typesPairs,omitempty"`
 }
 
+func nixToolchainTracksExpr(tracks map[string]string) string {
+	if len(tracks) == 0 {
+		return "{ }"
+	}
+	keys := make([]string, 0, len(tracks))
+	for k, v := range tracks {
+		if strings.TrimSpace(v) != "" {
+			keys = append(keys, k)
+		}
+	}
+	if len(keys) == 0 {
+		return "{ }"
+	}
+	sort.Strings(keys)
+	var b strings.Builder
+	b.WriteString("{ ")
+	for _, k := range keys {
+		fmt.Fprintf(&b, "%s = %s; ", strconv.Quote(k), strconv.Quote(tracks[k]))
+	}
+	b.WriteByte('}')
+	return b.String()
+}
+
 // realizeWithExpr composes surgical transitive DAG overrides cleanly inside Nix
 // via `defaultFlake.lib.loadWithOverrides`, and optionally realizes separate `$src`
 // or `$types` outputs (keeping default JS-only installs lean!).
@@ -732,6 +757,7 @@ func realizeWithExpr(
 	system string,
 	resolvedRefs map[string]string,
 	overrides map[string][]manifest.OverrideSpec,
+	toolchainTracks map[string]string,
 	tcSlots []string,
 	directReqs []directReq,
 	withSrc bool,
@@ -822,7 +848,12 @@ func realizeWithExpr(
 	}
 	b.WriteString("  };\n")
 
-	fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(system))
+	if len(toolchainTracks) > 0 {
+		fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; toolchainTracks = %s; };\n",
+			strconv.Quote(system), nixToolchainTracksExpr(toolchainTracks))
+	} else {
+		fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(system))
+	}
 	b.WriteString("  directDrvs = [\n")
 	for _, req := range directReqs {
 		if req.registry == "default" {
@@ -1024,7 +1055,7 @@ func graphHasGoCgo(pkgs []*nix.PkgManifest) bool {
 	return false
 }
 
-func ensureGoCgoToolchains(runner *nix.Runner, system, defaultRegRef string, lockedTC *manifest.LockedToolchains) error {
+func ensureGoCgoToolchains(runner *nix.Runner, system, defaultRegRef string, toolchainTracks map[string]string, lockedTC *manifest.LockedToolchains) error {
 	var needed []string
 	if lockedTC.GoStdlibCacheCgo == "" {
 		needed = append(needed, "go-stdlib-cache-cgo")
@@ -1035,9 +1066,14 @@ func ensureGoCgoToolchains(runner *nix.Runner, system, defaultRegRef string, loc
 	if len(needed) == 0 {
 		return nil
 	}
+	goTrack := toolchainTracks["go"]
 	installables := make([]string, len(needed))
 	for i, slot := range needed {
-		installables[i] = fmt.Sprintf("%s#packages.%s.\"toolchain/%s\"", defaultRegRef, system, slot)
+		if slot == "go-stdlib-cache-cgo" && goTrack != "" {
+			installables[i] = fmt.Sprintf("%s#tracks.%s.go.%s.toolchainPackages.go-stdlib-cache-cgo", defaultRegRef, system, strconv.Quote(goTrack))
+		} else {
+			installables[i] = fmt.Sprintf("%s#packages.%s.\"toolchain/%s\"", defaultRegRef, system, slot)
+		}
 	}
 	outPaths, err := runner.BuildInstallables(installables)
 	if err != nil {
@@ -1073,6 +1109,7 @@ func populateExtraSystemsInLockfile(
 	extraSystems []string,
 	resolvedRefs map[string]string,
 	overrides map[string][]manifest.OverrideSpec,
+	toolchainTracks map[string]string,
 	tcSlots []string,
 	directReqs []directReq,
 	withSrc, needJSTypes bool,
@@ -1164,7 +1201,12 @@ func populateExtraSystemsInLockfile(
 			b.WriteString("    };\n")
 		}
 		b.WriteString("  };\n")
-		fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(sys))
+		if len(toolchainTracks) > 0 {
+			fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; toolchainTracks = %s; };\n",
+				strconv.Quote(sys), nixToolchainTracksExpr(toolchainTracks))
+		} else {
+			fmt.Fprintf(&b, "  merged = reg_default.lib.loadWithOverrides { system = %s; overrides = overrideFiles; };\n", strconv.Quote(sys))
+		}
 		b.WriteString("  directDrvs = [\n")
 		for _, req := range directReqs {
 			if req.registry == "default" {

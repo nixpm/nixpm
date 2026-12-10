@@ -222,10 +222,11 @@ func runAppsInstall(
 	var srcPaths map[string]string
 	var typesPaths map[string]string
 
-	if !m.HasOverrides() && !needSrc && !hasPrivateReqs(uniqueReqs) {
+	tracks := m.Toolchain.TracksMap()
+	if !m.HasOverrides() && !needSrc && !hasPrivateReqs(uniqueReqs) && len(tracks) == 0 {
 		tcPaths, directStorePaths, typesPaths, err = realizePureInstallables(runner, system, resolvedRefs, tcSlots, uniqueReqs, needJSTypes)
 	} else {
-		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, needSrc, needJSTypes)
+		tcPaths, directStorePaths, srcPaths, typesPaths, err = realizeWithExpr(runner, projectDir, system, resolvedRefs, m.Overrides, tracks, tcSlots, uniqueReqs, needSrc, needJSTypes)
 	}
 	if err != nil {
 		return fmt.Errorf("realizing packages via Nix: %w", err)
@@ -309,7 +310,7 @@ func runAppsInstall(
 		if !needCgo {
 			tcSlots = append(tcSlots, "go-stdlib-cache-cgo", "go-cc")
 		}
-		if err := ensureGoCgoToolchains(runner, system, resolvedRefs["default"], &lockedTC); err != nil {
+		if err := ensureGoCgoToolchains(runner, system, resolvedRefs["default"], tracks, &lockedTC); err != nil {
 			return err
 		}
 	}
@@ -379,10 +380,11 @@ func runAppsInstall(
 	}
 
 	lf := &manifest.Lockfile{
-		Schema:     manifest.LockfileSchema,
-		Registry:   lockedRegs["default"],
-		Registries: lockedRegs,
-		Overrides:  lockedOverrides,
+		Schema:          manifest.LockfileSchema,
+		Registry:        lockedRegs["default"],
+		Registries:      lockedRegs,
+		ToolchainTracks: tracks,
+		Overrides:       lockedOverrides,
 		Toolchains: map[string]manifest.LockedToolchains{
 			system: lockedTC,
 		},
@@ -402,7 +404,7 @@ func runAppsInstall(
 		lf.Packages = append(lf.Packages, lp)
 	}
 	lf.MergePreservedSystems(existingLF, system)
-	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tcSlots, uniqueReqs, needSrc, needJSTypes, lf); err != nil {
+	if err := populateExtraSystemsInLockfile(runner, projectDir, system, opts.Systems, resolvedRefs, m.Overrides, tracks, tcSlots, uniqueReqs, needSrc, needJSTypes, lf); err != nil {
 		return err
 	}
 	if err := lf.SaveWithOptions(projectDir, m.Lockfile.SaveOptions()); err != nil {

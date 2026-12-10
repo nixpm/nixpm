@@ -227,6 +227,12 @@ url = "github:nixpm/registry"
 include_store_paths = false
 include_deps = false
 
+[toolchain]
+go = "1.26"
+node = "26"
+typescript = "7"
+rust = "1.99"
+
 [go]
 go_mod = "go/go.mod"
 generate_vendor = true
@@ -281,8 +287,35 @@ strutil = "*"
 	if reloaded.Lockfile.SaveOptions() != opts ||
 		reloaded.Build.Go.Dir != "go" ||
 		reloaded.Build.Rust.Dir != "rust" ||
-		reloaded.Build.JS.Dir != "web" {
-		t.Fatalf("round-trip mismatch: lockfile=%+v goDir=%q rustDir=%q jsDir=%q",
-			reloaded.Lockfile.SaveOptions(), reloaded.Build.Go.Dir, reloaded.Build.Rust.Dir, reloaded.Build.JS.Dir)
+		reloaded.Build.JS.Dir != "web" ||
+		reloaded.Toolchain.Go != "1.26" ||
+		reloaded.Toolchain.Node != "26" ||
+		reloaded.Toolchain.TypeScript != "7" ||
+		reloaded.Toolchain.Rust != "1.99" {
+		t.Fatalf("round-trip mismatch: lockfile=%+v toolchain=%+v goDir=%q rustDir=%q jsDir=%q",
+			reloaded.Lockfile.SaveOptions(), reloaded.Toolchain, reloaded.Build.Go.Dir, reloaded.Build.Rust.Dir, reloaded.Build.JS.Dir)
+	}
+
+	// Verify lockfile v3 ToolchainTracks round-trip + RegistriesMatch track sensitivity
+	lf1 := &Lockfile{
+		Registry:        LockedRegistry{URL: "github:nixpm/registry", Rev: "aaaa"},
+		ToolchainTracks: map[string]string{"go": "1.26", "node": "26"},
+	}
+	if err := lf1.SaveWithOptions(tmp, LockfileSaveOptions{IncludeStorePaths: false, IncludeDeps: false}); err != nil {
+		t.Fatalf("SaveWithOptions toolchainTracks failed: %v", err)
+	}
+	lfLoaded, err := LoadLockfile(tmp)
+	if err != nil {
+		t.Fatalf("LoadLockfile toolchainTracks failed: %v", err)
+	}
+	if lfLoaded.ToolchainTracks["go"] != "1.26" || lfLoaded.ToolchainTracks["node"] != "26" {
+		t.Fatalf("unexpected loaded ToolchainTracks: %+v", lfLoaded.ToolchainTracks)
+	}
+	lf2 := &Lockfile{
+		Registry:        LockedRegistry{URL: "github:nixpm/registry", Rev: "aaaa"},
+		ToolchainTracks: map[string]string{"go": "1.27", "node": "26"},
+	}
+	if lfLoaded.RegistriesMatch(lf2) {
+		t.Fatalf("expected RegistriesMatch to return false when ToolchainTracks differ")
 	}
 }

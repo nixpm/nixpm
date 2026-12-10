@@ -224,13 +224,14 @@ type LockedApp struct {
 }
 
 type Lockfile struct {
-	Schema     string                      `json:"schema"`
-	Registry   LockedRegistry              `json:"registry"`
-	Registries map[string]LockedRegistry   `json:"registries,omitempty"`
-	Overrides  []LockedOverride            `json:"overrides,omitempty"`
-	Toolchains map[string]LockedToolchains `json:"toolchains"`
-	Packages   []LockedPackage             `json:"packages"`
-	Apps       map[string]LockedApp        `json:"apps,omitempty"`
+	Schema          string                      `json:"schema"`
+	Registry        LockedRegistry              `json:"registry"`
+	Registries      map[string]LockedRegistry   `json:"registries,omitempty"`
+	ToolchainTracks map[string]string           `json:"toolchainTracks,omitempty"`
+	Overrides       []LockedOverride            `json:"overrides,omitempty"`
+	Toolchains      map[string]LockedToolchains `json:"toolchains"`
+	Packages        []LockedPackage             `json:"packages"`
+	Apps            map[string]LockedApp        `json:"apps,omitempty"`
 }
 
 func (lf *Lockfile) Systems() []string {
@@ -330,6 +331,14 @@ func (lf *Lockfile) RegistriesMatch(other *Lockfile) bool {
 			return false
 		}
 	}
+	if len(lf.ToolchainTracks) != len(other.ToolchainTracks) {
+		return false
+	}
+	for k, v := range lf.ToolchainTracks {
+		if other.ToolchainTracks[k] != v {
+			return false
+		}
+	}
 	return true
 }
 
@@ -382,16 +391,17 @@ type v3PkgEntry struct {
 }
 
 type v3LockfileDoc struct {
-	Schema     string                      `json:"schema"`
-	Registry   LockedRegistry              `json:"registry"`
-	Registries map[string]LockedRegistry   `json:"registries,omitempty"`
-	Overrides  []LockedOverride            `json:"overrides,omitempty"`
-	Toolchains map[string]LockedToolchains `json:"toolchains,omitempty"`
-	Apps       map[string]LockedApp        `json:"apps,omitempty"`
-	JS         map[string]v3PkgEntry       `json:"js,omitempty"`
-	Go         map[string]v3PkgEntry       `json:"go,omitempty"`
-	Rust       map[string]v3PkgEntry       `json:"rust,omitempty"`
-	Native     map[string]v3PkgEntry       `json:"native,omitempty"`
+	Schema          string                      `json:"schema"`
+	Registry        LockedRegistry              `json:"registry"`
+	Registries      map[string]LockedRegistry   `json:"registries,omitempty"`
+	ToolchainTracks map[string]string           `json:"toolchainTracks,omitempty"`
+	Overrides       []LockedOverride            `json:"overrides,omitempty"`
+	Toolchains      map[string]LockedToolchains `json:"toolchains,omitempty"`
+	Apps            map[string]LockedApp        `json:"apps,omitempty"`
+	JS              map[string]v3PkgEntry       `json:"js,omitempty"`
+	Go              map[string]v3PkgEntry       `json:"go,omitempty"`
+	Rust            map[string]v3PkgEntry       `json:"rust,omitempty"`
+	Native          map[string]v3PkgEntry       `json:"native,omitempty"`
 }
 
 // encodeCompactPlatform compresses storePath, srcPath, typesPath into a minimal tuple:
@@ -499,12 +509,13 @@ func ParseLockfileBytes(data []byte) (*Lockfile, error) {
 		return nil, err
 	}
 	lf := &Lockfile{
-		Schema:     LockfileSchema,
-		Registry:   doc.Registry,
-		Registries: doc.Registries,
-		Overrides:  doc.Overrides,
-		Toolchains: make(map[string]LockedToolchains, len(doc.Toolchains)),
-		Apps:       doc.Apps,
+		Schema:          LockfileSchema,
+		Registry:        doc.Registry,
+		Registries:      doc.Registries,
+		ToolchainTracks: doc.ToolchainTracks,
+		Overrides:       doc.Overrides,
+		Toolchains:      make(map[string]LockedToolchains, len(doc.Toolchains)),
+		Apps:            doc.Apps,
 	}
 	if lf.Registries == nil && (lf.Registry.URL != "" || lf.Registry.Rev != "") {
 		lf.Registries = map[string]LockedRegistry{"default": lf.Registry}
@@ -698,6 +709,17 @@ func marshalCompactV3(lf *Lockfile, opts LockfileSaveOptions) ([]byte, error) {
 			}
 			out.WriteString("  }")
 		}
+	}
+
+	// 3b. toolchainTracks (omitted when all defaults)
+	if len(lf.ToolchainTracks) > 0 {
+		ttBytes, err := marshalCompactLine(lf.ToolchainTracks)
+		if err != nil {
+			return nil, err
+		}
+		writeSep()
+		out.WriteString("  \"toolchainTracks\": ")
+		out.Write(ttBytes)
 	}
 
 	// 4. overrides

@@ -34,6 +34,41 @@ type RegistryConfig struct {
 	URL string
 }
 
+// ToolchainConfig selects optional compiler/runtime version tracks from the registry
+// under `[toolchain]` (e.g. `go = "1.26"`, `node = "26"`, `typescript = "7"`, `rust = "1.99"`).
+// Omitted fields inherit the registry's default track.
+type ToolchainConfig struct {
+	Go         string
+	Node       string
+	TypeScript string
+	Rust       string
+}
+
+func (t ToolchainConfig) IsEmpty() bool {
+	return t.Go == "" && t.Node == "" && t.TypeScript == "" && t.Rust == ""
+}
+
+// TracksMap returns a deterministic non-empty map of selected toolchain tracks (or nil if all default).
+func (t ToolchainConfig) TracksMap() map[string]string {
+	if t.IsEmpty() {
+		return nil
+	}
+	out := make(map[string]string, 4)
+	if t.Go != "" {
+		out["go"] = t.Go
+	}
+	if t.Node != "" {
+		out["node"] = t.Node
+	}
+	if t.TypeScript != "" {
+		out["typescript"] = t.TypeScript
+	}
+	if t.Rust != "" {
+		out["rust"] = t.Rust
+	}
+	return out
+}
+
 type CacheConfig struct {
 	Substituters      []string
 	TrustedPublicKeys []string
@@ -220,6 +255,7 @@ type Manifest struct {
 	Registry   RegistryConfig            // backwards-compatible single [registry] url
 	Registries map[string]string         // named multi-snapshot pins under [registries]
 	Cache      CacheConfig
+	Toolchain  ToolchainConfig           // optional compiler/runtime tracks under [toolchain]
 	Lockfile   LockfileConfig            // lockfile serialization options under [lockfile]
 	Security   SecurityConfig            // supply-chain policies under [security] (min_release_age default 5d)
 	Deps       map[string][]DepSpec      // ecosystem -> sorted list of DepSpec
@@ -825,6 +861,19 @@ func ParseManifest(content string) (*Manifest, error) {
 			}
 			m.Workspace.Rust = append(m.Workspace.Rust, mem)
 		}
+	}
+
+	if tcSec, ok := doc.Sections["toolchain"]; ok {
+		m.Toolchain.Go = strings.TrimSpace(asString(tcSec["go"]))
+		m.Toolchain.Node = strings.TrimSpace(asString(tcSec["node"]))
+		if m.Toolchain.Node == "" {
+			m.Toolchain.Node = strings.TrimSpace(asString(tcSec["nodejs"]))
+		}
+		m.Toolchain.TypeScript = strings.TrimSpace(asString(tcSec["typescript"]))
+		if m.Toolchain.TypeScript == "" {
+			m.Toolchain.TypeScript = strings.TrimSpace(asString(tcSec["ts"]))
+		}
+		m.Toolchain.Rust = strings.TrimSpace(asString(tcSec["rust"]))
 	}
 
 	if jsSec, ok := doc.Sections["js"]; ok {
@@ -2094,6 +2143,22 @@ func (m *Manifest) Serialize() string {
 		}
 		if !app.OCI.IsEmpty() {
 			writeOCISection(&b, "apps."+appName+".oci", app.OCI)
+		}
+	}
+
+	if !m.Toolchain.IsEmpty() {
+		b.WriteString("\n[toolchain]\n")
+		if m.Toolchain.Go != "" {
+			fmt.Fprintf(&b, "go = %s\n", formatValue(m.Toolchain.Go))
+		}
+		if m.Toolchain.Node != "" {
+			fmt.Fprintf(&b, "node = %s\n", formatValue(m.Toolchain.Node))
+		}
+		if m.Toolchain.TypeScript != "" {
+			fmt.Fprintf(&b, "typescript = %s\n", formatValue(m.Toolchain.TypeScript))
+		}
+		if m.Toolchain.Rust != "" {
+			fmt.Fprintf(&b, "rust = %s\n", formatValue(m.Toolchain.Rust))
 		}
 	}
 

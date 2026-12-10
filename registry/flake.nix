@@ -26,10 +26,20 @@
           pkgRoot = ./pkg;
           srcRoot = ./src;
         };
+      loadForTracks =
+        system: toolchainTracks:
+        import ./lib/registry.nix {
+          pkgs = nixpkgs.legacyPackages.${system};
+          pkgRoot = ./pkg;
+          srcRoot = ./src;
+          indexFile = ./index.json;
+          inherit toolchainTracks;
+        };
+      metaDoc = builtins.fromJSON (builtins.readFile ./meta.json);
     in
     {
-      # Registry schema metadata (allows nixpm CLI to feature-detect v3+ capabilities in pure Nix)
-      meta = builtins.fromJSON (builtins.readFile ./meta.json);
+      # Registry schema metadata (allows nixpm CLI to feature-detect v3+ capabilities & toolchain tracks in pure Nix)
+      meta = metaDoc;
 
       # Per-system structured package sets:
       #   registry.<system>.js.<pkg>
@@ -44,6 +54,105 @@
       toolchains = forAllSystems (system: (loadFor system).toolchains);
 
       toolchainPackages = forAllSystems (system: (loadFor system).toolchainPackages);
+
+      # Multi-version compiler/runtime tracks (zero invalidation of default packages.<system>):
+      #   tracks.<system>.go."1.26".{packages, toolchainPackages, toolchains, all}
+      #   tracks.<system>.go."1.27".{packages, toolchainPackages, toolchains, all}
+      #   tracks.<system>.node."24".nodejs / tracks.<system>.node."26".nodejs
+      #   tracks.<system>.typescript."7".typescript
+      #   tracks.<system>.rust."1.99".{packages, toolchainPackages, toolchains, all}
+      tracks = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+          inherit (pkgs) lib;
+          defaultReg = loadFor system;
+          mkEcoTrack =
+            eco: trackName: reg:
+            let
+              ecoPkgs = lib.mapAttrs' (
+                name: drv: lib.nameValuePair "${eco}/${name}" drv
+              ) reg.packageSets.${eco};
+            in
+            {
+              packages = ecoPkgs;
+              toolchainPackages = reg.toolchainPackages;
+              toolchains = reg.toolchains.${eco};
+              all = pkgs.linkFarm "nixpm-registry-${eco}-${trackName}-all" (
+                lib.mapAttrsToList (name: drv: {
+                  name = builtins.replaceStrings [ "/" ] [ "-" ] name;
+                  path = drv;
+                }) ecoPkgs
+              );
+            };
+          goMeta = (metaDoc.toolchains or { }).go or { default = "1.27"; tracks = { "1.27" = { }; }; };
+          rustMeta = (metaDoc.toolchains or { }).rust or { default = "1.99"; tracks = { "1.99" = { }; }; };
+          nodeMeta = (metaDoc.toolchains or { }).node or { default = "24"; tracks = { "24" = { }; }; };
+          tsMeta = (metaDoc.toolchains or { }).typescript or { default = "7"; tracks = { "7" = { }; }; };
+        in
+        {
+          go = lib.mapAttrs (
+            trackName: _:
+            let
+              reg =
+                if trackName == (goMeta.default or "") then
+                  defaultReg
+                else
+                  loadForTracks system { go = trackName; };
+            in
+            mkEcoTrack "go" trackName reg
+          ) (goMeta.tracks or { });
+
+          rust = lib.mapAttrs (
+            trackName: _:
+            let
+              reg =
+                if trackName == (rustMeta.default or "") then
+                  defaultReg
+                else
+                  loadForTracks system { rust = trackName; };
+            in
+            mkEcoTrack "rust" trackName reg
+          ) (rustMeta.tracks or { });
+
+          node = lib.mapAttrs (
+            trackName: spec:
+            let
+              nodePkg =
+                if trackName == (nodeMeta.default or "") then
+                  defaultReg.toolchainPackages.nodejs
+                else
+                  defaultReg.ecosystems.js.mkNodejsPackage pkgs.${spec.attr};
+            in
+            {
+              nodejs = nodePkg;
+            }
+          ) (nodeMeta.tracks or { });
+
+          typescript = lib.mapAttrs (
+            trackName: spec:
+            let
+              tsPkg =
+                if trackName == (tsMeta.default or "") then
+                  defaultReg.toolchainPackages.typescript
+                else
+                  pkgs.${spec.attr};
+            in
+            {
+              typescript = tsPkg;
+            }
+          ) (tsMeta.tracks or { });
+
+          js = {
+            all = pkgs.linkFarm "nixpm-registry-js-all" (
+              lib.mapAttrsToList (name: drv: {
+                name = builtins.replaceStrings [ "/" ] [ "-" ] "js/${name}";
+                path = drv;
+              }) defaultReg.packageSets.js
+            );
+          };
+        }
+      );
 
       # Pinned nixpkgs & nix2container (for zero-tarball layered OCI images via `nixpm package --oci`)
       pkgs = nixpkgs.legacyPackages;
@@ -122,13 +231,14 @@
             system,
             overrides ? { },
             sourceMirrors ? [ ],
+            toolchainTracks ? { },
           }:
           import ./lib/registry.nix {
             pkgs = nixpkgs.legacyPackages.${system};
             pkgRoot = ./pkg;
             srcRoot = ./src;
             indexFile = ./index.json;
-            inherit overrides sourceMirrors;
+            inherit overrides sourceMirrors toolchainTracks;
           };
       };
     };

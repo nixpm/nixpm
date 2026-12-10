@@ -45,6 +45,8 @@ jobs:
         include:
           - system: x86_64-linux
             runner: ubuntu-latest
+          - system: aarch64-linux
+            runner: ubuntu-24.04-arm
           - system: aarch64-darwin
             runner: macos-15
     runs-on: ${{ matrix.runner }}
@@ -76,16 +78,29 @@ jobs:
             echo "all=true" >> "$GITHUB_OUTPUT"
             echo "Building full registry#packages.${SYSTEM}.all"
           else
-            # Detect changed shard files since BASE_SHA
-            CHANGED="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- 'pkg/' 'lib/' 'flake.nix' 'flake.lock')"
+            # Detect changed shard files, builders, or toolchain metadata since BASE_SHA
+            CHANGED="$(git diff --name-only "$BASE_SHA" "$HEAD_SHA" -- 'pkg/' 'lib/' 'meta.json' 'flake.nix' 'flake.lock')"
             if [ -z "$CHANGED" ]; then
               echo "skip=true" >> "$GITHUB_OUTPUT"
-              echo "No package or builder changes detected; skipping publish."
+              echo "No package, builder, or toolchain changes detected; skipping publish."
               exit 0
             fi
-            if echo "$CHANGED" | grep -qE '^(lib/|flake\.nix|flake\.lock)'; then
+            # Per-ecosystem blast-radius isolation: only rebuild the ecosystem whose builder changed!
+            if echo "$CHANGED" | grep -qE '^(flake\.nix|flake\.lock|meta\.json|lib/registry\.nix|lib/mkPackage\.nix)'; then
               echo "all=true" >> "$GITHUB_OUTPUT"
-              echo "Core builder or flake inputs changed; rebuilding full registry#packages.${SYSTEM}.all"
+              echo "Core registry/flake/toolchain metadata changed; rebuilding all default + versioned tracks"
+            elif echo "$CHANGED" | grep -qE '^lib/ecosystems/go\.nix$' && ! echo "$CHANGED" | grep -qvE '^(lib/ecosystems/go\.nix|pkg/go/)'; then
+              echo "scope=go" >> "$GITHUB_OUTPUT"
+              echo "Only Go builder changed; rebuilding Go tracks (1.26, 1.27) only"
+            elif echo "$CHANGED" | grep -qE '^lib/ecosystems/rust\.nix$' && ! echo "$CHANGED" | grep -qvE '^(lib/ecosystems/rust\.nix|pkg/rust/)'; then
+              echo "scope=rust" >> "$GITHUB_OUTPUT"
+              echo "Only Rust builder changed; rebuilding Rust track (1.99) only"
+            elif echo "$CHANGED" | grep -qE '^lib/ecosystems/js\.nix$' && ! echo "$CHANGED" | grep -qvE '^(lib/ecosystems/js\.nix|pkg/js/)'; then
+              echo "scope=js" >> "$GITHUB_OUTPUT"
+              echo "Only JS builder changed; rebuilding JS packages + Node 24/26 toolchains only"
+            elif echo "$CHANGED" | grep -qE '^lib/'; then
+              echo "all=true" >> "$GITHUB_OUTPUT"
+              echo "Multiple ecosystem builders changed; rebuilding all default + versioned tracks"
             else
               echo "all=false" >> "$GITHUB_OUTPUT"
               # Extract changed package IDs directly from modified shards
@@ -127,15 +142,55 @@ jobs:
         run: |
           set -euo pipefail
           SYSTEM="${{ matrix.system }}"
+          SCOPE="${{ steps.targets.outputs.scope || '' }}"
+          EXTRA_GO_TRACKS="$(jq -r '.toolchains.go | .default as $d | (.tracks // {}) | keys[] | select(. != $d)' meta.json 2>/dev/null || true)"
+          EXTRA_NODE_TRACKS="$(jq -r '.toolchains.node | .default as $d | (.tracks // {}) | keys[] | select(. != $d)' meta.json 2>/dev/null || true)"
+          : > /tmp/built_paths.txt
+
           if [ "${{ steps.targets.outputs.all }}" = "true" ]; then
-            nix build --no-link --print-out-paths --keep-going ".#packages.${SYSTEM}.all" > /tmp/built_paths.txt
+            nix build --no-link --print-out-paths --keep-going ".#packages.${SYSTEM}.all" >> /tmp/built_paths.txt
+            for gt in $EXTRA_GO_TRACKS; do
+              nix build --no-link --print-out-paths --keep-going \
+                ".#tracks.${SYSTEM}.go.\"${gt}\".all" \
+                ".#tracks.${SYSTEM}.go.\"${gt}\".toolchainPackages.go-stdlib-cache" \
+                ".#tracks.${SYSTEM}.go.\"${gt}\".toolchainPackages.go-stdlib-cache-cgo" >> /tmp/built_paths.txt
+            done
+            for nt in $EXTRA_NODE_TRACKS; do
+              nix build --no-link --print-out-paths --keep-going ".#tracks.${SYSTEM}.node.\"${nt}\".nodejs" >> /tmp/built_paths.txt
+            done
+          elif [ "$SCOPE" = "go" ]; then
+            for gt in $(jq -r '.toolchains.go.tracks | keys[]' meta.json); do
+              nix build --no-link --print-out-paths --keep-going \
+                ".#tracks.${SYSTEM}.go.\"${gt}\".all" \
+                ".#tracks.${SYSTEM}.go.\"${gt}\".toolchainPackages.go-stdlib-cache" \
+                ".#tracks.${SYSTEM}.go.\"${gt}\".toolchainPackages.go-stdlib-cache-cgo" >> /tmp/built_paths.txt
+            done
+          elif [ "$SCOPE" = "rust" ]; then
+            for rt in $(jq -r '.toolchains.rust.tracks | keys[]' meta.json); do
+              nix build --no-link --print-out-paths --keep-going ".#tracks.${SYSTEM}.rust.\"${rt}\".all" >> /tmp/built_paths.txt
+            done
+          elif [ "$SCOPE" = "js" ]; then
+            for nt in $(jq -r '.toolchains.node.tracks | keys[]' meta.json); do
+              nix build --no-link --print-out-paths --keep-going ".#tracks.${SYSTEM}.node.\"${nt}\".nodejs" >> /tmp/built_paths.txt
+            done
+            for tt in $(jq -r '.toolchains.typescript.tracks | keys[]' meta.json); do
+              nix build --no-link --print-out-paths --keep-going ".#tracks.${SYSTEM}.typescript.\"${tt}\".typescript" >> /tmp/built_paths.txt
+            done
+            nix build --no-link --print-out-paths --keep-going ".#packages.${SYSTEM}.\"toolchain/esbuild\"" ".#tracks.${SYSTEM}.js.all" >> /tmp/built_paths.txt
           else
             ARGS=()
             while IFS= read -r id; do
-              [ -n "$id" ] && ARGS+=(".#packages.${SYSTEM}.\"${id}\"")
+              [ -z "$id" ] && continue
+              ARGS+=(".#packages.${SYSTEM}.\"${id}\"")
+              case "$id" in
+                go/*)
+                  for gt in $EXTRA_GO_TRACKS; do
+                    ARGS+=(".#tracks.${SYSTEM}.go.\"${gt}\".packages.\"${id}\"")
+                  done
+                  ;;
+              esac
             done < /tmp/changed_ids.txt
             # Build in chunks of 250 to stay well within argv limits
-            : > /tmp/built_paths.txt
             for ((i=0; i<${#ARGS[@]}; i+=250)); do
               chunk=("${ARGS[@]:i:250}")
               nix build --no-link --print-out-paths --keep-going "${chunk[@]}" >> /tmp/built_paths.txt

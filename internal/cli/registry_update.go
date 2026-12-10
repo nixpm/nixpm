@@ -741,6 +741,57 @@ func cmdRegistryUpdate(args []string) error {
 			}
 		}
 
+		// Also verify updated Go packages against all non-default Go toolchain tracks in meta.json (e.g. Go 1.26)
+		extraGoTracks := readNonDefaultEcoTracks(absReg, "go")
+		if len(extraGoTracks) > 0 {
+			var goVerifyIDs []string
+			for _, id := range verifyIDs {
+				if strings.HasPrefix(id, "go/") {
+					goVerifyIDs = append(goVerifyIDs, id)
+				}
+			}
+			for _, track := range extraGoTracks {
+				if len(goVerifyIDs) == 0 {
+					break
+				}
+				fmt.Printf("Verifying %d Go package(s) on Go track %s...\n", len(goVerifyIDs), track)
+				pkgSetAttr := fmt.Sprintf(`tracks.%s.go."%s".packages`, system, track)
+				trackOutMap, err := evalRegistryAttrOutPaths(absReg, pkgSetAttr, goVerifyIDs)
+				if err != nil {
+					return fmt.Errorf("evaluating Go track %s derivations: %w", track, err)
+				}
+				trackInst := make([]string, len(goVerifyIDs))
+				for i, id := range goVerifyIDs {
+					trackInst[i] = fmt.Sprintf(`path:%s#%s."%s"`, absReg, pkgSetAttr, id)
+				}
+				tArgs := append([]string{"build", "--no-link", "--keep-going", "--option", "max-jobs", "auto"}, trackInst...)
+				if envSubs := strings.TrimSpace(os.Getenv("NIXPM_SUBSTITUTERS")); envSubs != "" {
+					tArgs = append([]string{"build", "--no-link", "--keep-going", "--option", "substituters", envSubs, "--option", "max-jobs", "auto"}, trackInst...)
+				}
+				tcmd := exec.Command("nix", tArgs...)
+				tcmd.Stdout = os.Stdout
+				tcmd.Stderr = os.Stderr
+				_ = tcmd.Run()
+				for _, id := range goVerifyIDs {
+					op := trackOutMap[id]
+					if op == "" {
+						continue
+					}
+					if exec.Command("nix-store", "--check-validity", op).Run() != nil {
+						for _, culprit := range affectedBy[id] {
+							if _, exists := toRollback[culprit]; !exists {
+								if culprit == id {
+									toRollback[culprit] = fmt.Sprintf("hermetic Nix build failed on Go track %s", track)
+								} else {
+									toRollback[culprit] = fmt.Sprintf("broke dependent %s on Go track %s", id, track)
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+
 		if len(toRollback) > 0 {
 			rbShards := map[string]bool{}
 			for _, c := range applied {
@@ -809,7 +860,39 @@ func tupleHasDepAlias(tuple []any, depPkg string) bool {
 	return false
 }
 
+func readNonDefaultEcoTracks(absReg, eco string) []string {
+	data, err := os.ReadFile(filepath.Join(absReg, "meta.json"))
+	if err != nil {
+		return nil
+	}
+	var meta struct {
+		Toolchains map[string]struct {
+			Default string                 `json:"default"`
+			Tracks  map[string]interface{} `json:"tracks"`
+		} `json:"toolchains"`
+	}
+	if err := json.Unmarshal(data, &meta); err != nil {
+		return nil
+	}
+	spec, ok := meta.Toolchains[eco]
+	if !ok {
+		return nil
+	}
+	var out []string
+	for k := range spec.Tracks {
+		if k != "" && k != spec.Default {
+			out = append(out, k)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 func evalRegistryOutPaths(absReg, system string, ids []string) (map[string]string, error) {
+	return evalRegistryAttrOutPaths(absReg, fmt.Sprintf("packages.%s", system), ids)
+}
+
+func evalRegistryAttrOutPaths(absReg, pkgSetAttr string, ids []string) (map[string]string, error) {
 	idsJSON, err := json.Marshal(ids)
 	if err != nil {
 		return nil, err
@@ -819,7 +902,7 @@ func evalRegistryOutPaths(absReg, system string, ids []string) (map[string]strin
 		return nil, err
 	}
 	expr := fmt.Sprintf(`pkgs: let ids = builtins.fromJSON %s; in builtins.listToAttrs (map (id: { name = id; value = pkgs.${id}.outPath; }) ids)`, string(idsJSONStr))
-	cmd := exec.Command("nix", "eval", "--json", fmt.Sprintf("path:%s#packages.%s", absReg, system), "--apply", expr)
+	cmd := exec.Command("nix", "eval", "--json", fmt.Sprintf("path:%s#%s", absReg, pkgSetAttr), "--apply", expr)
 	out, err := cmd.Output()
 	if err != nil {
 		return nil, err

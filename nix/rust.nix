@@ -404,6 +404,7 @@ let
       checkRegistryRev ? true,
       src ? null,
       edition ? "2021",
+      rustTrack ? null,
       workspace ? [ ],
       app ? null,
       useWasm ? (builtins ? wasm),
@@ -456,12 +457,49 @@ let
         else
           registry;
 
+      effectiveRustTrack =
+        if rustTrack != null then
+          toString rustTrack
+        else if (lock.toolchainTracks or { }) ? rust && lock.toolchainTracks.rust != "" then
+          toString lock.toolchainTracks.rust
+        else
+          null;
+
+      resolveRustTrackSet =
+        sys:
+        let
+          rustTracks = (checkedRegistry.tracks or { }).${sys}.rust or null;
+        in
+        if effectiveRustTrack == null then
+          null
+        else if rustTracks == null then
+          throw ''
+            nixpm.lib.rust.mkEnv: `rustTrack = "${effectiveRustTrack}"` requested, but the pinned registry does not export `tracks.${sys}.rust`.
+            Update your `nixpm-registry` input or omit `rustTrack` / `[toolchain].rust`.
+          ''
+        else if rustTracks ? ${effectiveRustTrack} then
+          rustTracks.${effectiveRustTrack}
+        else
+          throw ''
+            nixpm.lib.rust.mkEnv: unknown Rust toolchain track `${effectiveRustTrack}` for `${sys}`.
+            Supported Rust tracks: ${builtins.concatStringsSep ", " (builtins.attrNames rustTracks)}
+          '';
+
+      buildTrackSet = resolveRustTrackSet buildSystem;
+      targetTrackSet = resolveRustTrackSet targetSystem;
+
       buildTc =
-        checkedRegistry.toolchainPackages.${buildSystem}
-          or (throw "nixpm.lib.rust.mkEnv: registry has no toolchainPackages for buildSystem `${buildSystem}`");
+        if buildTrackSet != null then
+          buildTrackSet.toolchainPackages
+        else
+          checkedRegistry.toolchainPackages.${buildSystem}
+            or (throw "nixpm.lib.rust.mkEnv: registry has no toolchainPackages for buildSystem `${buildSystem}`");
       targetPkgs =
-        checkedRegistry.packages.${targetSystem}
-          or (throw "nixpm.lib.rust.mkEnv: registry has no packages for targetSystem `${targetSystem}`");
+        if targetTrackSet != null then
+          targetTrackSet.packages
+        else
+          checkedRegistry.packages.${targetSystem}
+            or (throw "nixpm.lib.rust.mkEnv: registry has no packages for targetSystem `${targetSystem}`");
 
       toolchain = {
         rustc = buildTc.rustc;
@@ -1490,6 +1528,7 @@ let
         mkDevShellHook
         ;
       lockfile = lock;
+      rustTrack = effectiveRustTrack;
       autoScoper = defaultAutoScoper;
       wasmEnabled = effectiveUseWasm;
       cleanSrc = defaultCleanSrc;

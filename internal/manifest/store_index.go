@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 )
 
@@ -31,11 +32,37 @@ func nixpmUserCacheDir() string {
 	return filepath.Join(os.TempDir(), "nixpm-cache")
 }
 
-func storeIndexPath(projectDir, registryRev, system string) string {
-	if registryRev != "" && !strings.ContainsAny(registryRev, "/\\..") {
-		return filepath.Join(nixpmUserCacheDir(), "store-index", registryRev, system+".json")
+func storeIndexTrackSuffix(tracks map[string]string) string {
+	if len(tracks) == 0 {
+		return ""
 	}
-	return filepath.Join(projectDir, ".nixpm", "store-index-"+system+".json")
+	keys := make([]string, 0, len(tracks))
+	for k, v := range tracks {
+		if strings.TrimSpace(v) != "" {
+			keys = append(keys, k)
+		}
+	}
+	if len(keys) == 0 {
+		return ""
+	}
+	sort.Strings(keys)
+	var b strings.Builder
+	for _, k := range keys {
+		safeV := strings.NewReplacer("/", "_", "\\", "_", "..", "_").Replace(tracks[k])
+		b.WriteByte('-')
+		b.WriteString(k)
+		b.WriteByte('_')
+		b.WriteString(safeV)
+	}
+	return b.String()
+}
+
+func storeIndexPath(projectDir, registryRev, system string, tracks map[string]string) string {
+	suffix := storeIndexTrackSuffix(tracks)
+	if registryRev != "" && !strings.ContainsAny(registryRev, "/\\..") {
+		return filepath.Join(nixpmUserCacheDir(), "store-index", registryRev, system+suffix+".json")
+	}
+	return filepath.Join(projectDir, ".nixpm", "store-index-"+system+suffix+".json")
 }
 
 // SaveStoreIndex persists resolved per-system toolchains and package store paths into
@@ -53,7 +80,7 @@ func SaveStoreIndex(projectDir string, lf *Lockfile) {
 	}
 	for _, sys := range lf.Systems() {
 		tc := lf.ToolchainsFor(sys)
-		idxPath := storeIndexPath(projectDir, rev, sys)
+		idxPath := storeIndexPath(projectDir, rev, sys, lf.ToolchainTracks)
 		// Merge with any existing entries for the same (rev, system) so multiple projects share one cache!
 		idx := StoreIndex{
 			RegistryRev: rev,
@@ -108,9 +135,10 @@ func HydrateStorePathsFromIndex(projectDir string, lf *Lockfile, system string) 
 		}
 	}
 	// Try rev-keyed global cache first, then project-local `.nixpm/` fallback
-	candidates := []string{storeIndexPath(projectDir, rev, system)}
+	suffix := storeIndexTrackSuffix(lf.ToolchainTracks)
+	candidates := []string{storeIndexPath(projectDir, rev, system, lf.ToolchainTracks)}
 	if rev != "" {
-		candidates = append(candidates, filepath.Join(projectDir, ".nixpm", "store-index-"+system+".json"))
+		candidates = append(candidates, filepath.Join(projectDir, ".nixpm", "store-index-"+system+suffix+".json"))
 	}
 
 	var idx StoreIndex

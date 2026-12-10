@@ -6,10 +6,10 @@
 # - Compiles multi-package Go modules (with full build tags, `.s` assembly via
 #   `go tool asm`, and `//go:embed` via `-embedcfg`) directly into pre-compiled
 #   `$out/lib/*.a` archives + `$out/lib/importcfg`!
-{ pkgs }:
+{ pkgs, go ? pkgs.go }:
 
 let
-  inherit (pkgs) lib go jq;
+  inherit (pkgs) lib jq;
 
   # Built ONCE per Go compiler version and cached in the shared Nix binary cache.
   stdlibCache = pkgs.stdenvNoCC.mkDerivation {
@@ -109,7 +109,7 @@ let
   pkgToolchainMeta = {
     compiler = "go";
     version = go.version;
-    abi = "${pkgs.go.GOOS}/${pkgs.go.GOARCH}";
+    abi = "${go.GOOS}/${go.GOARCH}";
   };
 
   toolchainInfo = pkgToolchainMeta // {

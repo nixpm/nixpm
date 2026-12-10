@@ -654,6 +654,7 @@ let
       src ? null,
       srcGoMod ? null,
       goVersion ? null,
+      goTrack ? null,
       defaultCgoEnabled ? "native",
       useWasm ? (builtins ? wasm),
       nixpm ? null,
@@ -722,15 +723,55 @@ let
         else
           registry;
 
+      effectiveGoTrack =
+        if goTrack != null then
+          toString goTrack
+        else if (lock.toolchainTracks or { }) ? go && lock.toolchainTracks.go != "" then
+          toString lock.toolchainTracks.go
+        else
+          null;
+
+      resolveGoTrackSet =
+        sys:
+        let
+          goTracks = (checkedRegistry.tracks or { }).${sys}.go or null;
+        in
+        if effectiveGoTrack == null then
+          null
+        else if goTracks == null then
+          throw ''
+            nixpm.lib.go.mkEnv: `goTrack = "${effectiveGoTrack}"` requested, but the pinned registry does not export `tracks.${sys}.go`.
+            Update your `nixpm-registry` input or omit `goTrack` / `[toolchain].go`.
+          ''
+        else if goTracks ? ${effectiveGoTrack} then
+          goTracks.${effectiveGoTrack}
+        else
+          throw ''
+            nixpm.lib.go.mkEnv: unknown Go toolchain track `${effectiveGoTrack}` for `${sys}`.
+            Supported Go tracks: ${builtins.concatStringsSep ", " (builtins.attrNames goTracks)}
+          '';
+
+      buildTrackSet = resolveGoTrackSet buildSystem;
+      targetTrackSet = resolveGoTrackSet targetSystem;
+
       buildTc =
-        checkedRegistry.toolchainPackages.${buildSystem}
-          or (throw "nixpm.lib.go.mkEnv: registry has no toolchainPackages for buildSystem `${buildSystem}`");
+        if buildTrackSet != null then
+          buildTrackSet.toolchainPackages
+        else
+          checkedRegistry.toolchainPackages.${buildSystem}
+            or (throw "nixpm.lib.go.mkEnv: registry has no toolchainPackages for buildSystem `${buildSystem}`");
       targetTc =
-        checkedRegistry.toolchainPackages.${targetSystem}
-          or (throw "nixpm.lib.go.mkEnv: registry has no toolchainPackages for targetSystem `${targetSystem}`");
+        if targetTrackSet != null then
+          targetTrackSet.toolchainPackages
+        else
+          checkedRegistry.toolchainPackages.${targetSystem}
+            or (throw "nixpm.lib.go.mkEnv: registry has no toolchainPackages for targetSystem `${targetSystem}`");
       targetPkgs =
-        checkedRegistry.packages.${targetSystem}
-          or (throw "nixpm.lib.go.mkEnv: registry has no packages for targetSystem `${targetSystem}`");
+        if targetTrackSet != null then
+          targetTrackSet.packages
+        else
+          checkedRegistry.packages.${targetSystem}
+            or (throw "nixpm.lib.go.mkEnv: registry has no packages for targetSystem `${targetSystem}`");
 
       stdlibCache = targetTc.go-stdlib-cache;
       stdlibCacheCgo = targetTc.go-stdlib-cache-cgo;
@@ -1723,6 +1764,7 @@ let
           ;
         inherit (targetPlat) goos goarch;
         lockfile = lock;
+        goTrack = effectiveGoTrack;
         vendor = defaultVendor;
         autoScoper = defaultAutoScoper;
         wasmEnabled = effectiveUseWasm;

@@ -567,3 +567,41 @@ devShells.default = pkgs.mkShell {
   };
   # Inspect active backend: goEnv.wasmEnabled / goEnv.autoScoper.backend ("wasm" | "nix")
   ```
+
+---
+
+## 13. Selecting Compiler & Runtime Tracks (`[toolchain]`)
+
+`github:nixpm/registry` exposes multiple active compiler/runtime tracks from the same `pkg/` shards without invalidating default cached packages:
+
+| Toolchain | Supported Tracks | Default | Package Rebuild Impact |
+| --- | --- | --- | --- |
+| **Node.js** | `24`, `26` | `24` | Zero JS package rebuilds (`js/*` shared across tracks) |
+| **TypeScript** | `7` | `7` | Shared `js/*` packages |
+| **Go** | `1.26`, `1.27` | `1.27` | Per-track Go stdlib + `.a` archives (`tracks.<sys>.go.<ver>`) |
+| **Rust** | `1.99` | `1.99` | Per-track Rust crates (`tracks.<sys>.rust.<ver>`) |
+
+Declare tracks once in `nixpm.toml`:
+
+```toml
+[toolchain]
+go = "1.26"
+node = "26"
+typescript = "7"
+rust = "1.99"
+```
+
+`nixpm install` records `"toolchainTracks"` in `nixpm.lock/v3`, and `nixpm.lib.{go,js,rust}.mkEnv` automatically inherit the locked tracks (or accept explicit overrides `goTrack`, `nodeTrack`, `typescriptTrack`, `rustTrack`):
+
+```nix
+goEnv = nixpm.lib.go.mkEnv {
+  inherit pkgs;
+  registry = nixpm-registry;
+  lockfile = ./nixpm.lock; # automatically selects Go 1.26 from toolchainTracks.go
+};
+jsEnv = nixpm.lib.js.mkEnv {
+  inherit pkgs;
+  registry = nixpm-registry;
+  lockfile = ./nixpm.lock; # automatically selects Node 26 from toolchainTracks.node
+};
+```

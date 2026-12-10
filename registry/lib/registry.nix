@@ -15,17 +15,65 @@
   pkgRoot,
   srcRoot ? (pkgRoot + "/../src"),
   indexFile ? (pkgRoot + "/../index.json"),
+  metaFile ? (pkgRoot + "/../meta.json"),
   overrides ? { },
   sourceMirrors ? [ ],
+  toolchainTracks ? { },
 }:
 
 let
   inherit (pkgs) lib;
 
+  metaDoc =
+    if builtins.pathExists metaFile then
+      builtins.fromJSON (builtins.readFile metaFile)
+    else
+      { };
+
+  resolveTrackPkg =
+    tool: defaultPkg:
+    let
+      requested = toString (toolchainTracks.${tool} or "");
+      spec = (metaDoc.toolchains or { }).${tool} or null;
+    in
+    if requested == "" || (spec != null && requested == toString (spec.default or "")) then
+      defaultPkg
+    else if spec != null && (spec.tracks or { }) ? ${requested} then
+      let
+        attr = spec.tracks.${requested}.attr;
+      in
+      pkgs.${attr}
+        or (throw "nixpm-registry: toolchain track `${tool}=${requested}` maps to missing nixpkgs attr `${attr}`")
+    else
+      let
+        avail =
+          if spec != null then
+            builtins.concatStringsSep ", " (builtins.attrNames (spec.tracks or { }))
+          else
+            "(none)";
+      in
+      throw "nixpm-registry: unknown `${tool}` toolchain track `${requested}` (supported tracks: ${avail})";
+
+  selectedNode = resolveTrackPkg "node" pkgs.nodejs;
+  selectedTypeScript = resolveTrackPkg "typescript" pkgs.typescript;
+  selectedGo = resolveTrackPkg "go" pkgs.go;
+  selectedRustcRaw = resolveTrackPkg "rust" pkgs.rustc;
+  selectedRustc = selectedRustcRaw.unwrapped.out or selectedRustcRaw;
+
   ecosystems = {
-    js = import ./ecosystems/js.nix { inherit pkgs; };
-    go = import ./ecosystems/go.nix { inherit pkgs; };
-    rust = import ./ecosystems/rust.nix { inherit pkgs; };
+    js = import ./ecosystems/js.nix {
+      inherit pkgs;
+      nodejs = selectedNode;
+      typescript = selectedTypeScript;
+    };
+    go = import ./ecosystems/go.nix {
+      inherit pkgs;
+      go = selectedGo;
+    };
+    rust = import ./ecosystems/rust.nix {
+      inherit pkgs;
+      rustc = selectedRustc;
+    };
   };
 
   mkPkgLib = import ./mkPackage.nix { inherit pkgs ecosystems; };
@@ -801,9 +849,14 @@ let
 
   toolchainPackages = {
     nodejs = ecosystems.js.nodejsPackage;
-    typescript = pkgs.typescript;
+    nodejs_24 = ecosystems.js.mkNodejsPackage pkgs.nodejs_24;
+    nodejs_26 = ecosystems.js.mkNodejsPackage pkgs.nodejs_26;
+    typescript = selectedTypeScript;
+    typescript_7 = pkgs.typescript;
     esbuild = ecosystems.js.esbuildPackage;
-    go = pkgs.go;
+    go = selectedGo;
+    go_1_26 = pkgs.go_1_26;
+    go_1_27 = pkgs.go_1_27;
     go-stdlib-cache = ecosystems.go.stdlibCache;
     go-stdlib-cache-cgo = ecosystems.go.stdlibCacheCgo;
     go-compile = ecosystems.go.goCompileHelper;

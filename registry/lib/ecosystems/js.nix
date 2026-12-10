@@ -7,28 +7,34 @@
 #   into `$out/lib/node_modules/<alias> -> <dep>/lib`. Because Node.js resolves
 #   imports relative to realpath by default, diamond dependencies coexist cleanly
 #   and phantom dependencies are impossible.
-{ pkgs }:
+{
+  pkgs,
+  nodejs ? pkgs.nodejs,
+  typescript ? pkgs.typescript,
+}:
 
 let
-  inherit (pkgs) lib nodejs typescript esbuild jq;
+  inherit (pkgs) lib esbuild jq;
 
   # Purpose-built for Nix: standalone Shrinkwrapped `bin/node` runtime on Linux.
   # - Rewrites all 27 DT_NEEDED libs to exact immutable /nix/store paths & strips RUNPATH
   #   (cuts `node` startup ENOENTs by ~91%: 371 -> 32).
   # - Drops npm/npx/corepack/C++ headers and strips the compiled-in prefix reference to
   #   upstream nodejs-slim so the runtime & OCI closure shrinks from 200+ MiB to ~100 MiB!
-  nodejsPackage =
+  # Keep the default `pkgs.nodejs` (Node 24) derivation bit-for-bit identical so existing
+  # binary cache entries on cache.nixpm.org are never invalidated.
+  defaultNodejsPackage =
     if pkgs.stdenv.hostPlatform.isLinux then
       pkgs.stdenvNoCC.mkDerivation {
         pname = "nixpm-nodejs-shrinkwrapped";
-        version = nodejs.version;
+        version = pkgs.nodejs.version;
         dontUnpack = true;
         dontConfigure = true;
         dontPatchELF = true;
         nativeBuildInputs = [ pkgs.patchelf pkgs.removeReferencesTo pkgs.binutils ];
         buildPhase = ''
           mkdir -p "$out/bin"
-          REAL_NODE="$(readlink -f "${nodejs}/bin/node")"
+          REAL_NODE="$(readlink -f "${pkgs.nodejs}/bin/node")"
           REAL_ROOT="$(dirname "$(dirname "$REAL_NODE")")"
           cp "$REAL_NODE" "$out/bin/node"
           chmod u+w,a+rx "$out/bin/node"
@@ -99,8 +105,8 @@ let
               done
             done < <(patchelf --print-needed "$CUR" 2>/dev/null || true)
           done
-          remove-references-to -t "${nodejs}" "$out/bin/node"
-          if [ "$REAL_ROOT" != "${nodejs}" ]; then
+          remove-references-to -t "${pkgs.nodejs}" "$out/bin/node"
+          if [ "$REAL_ROOT" != "${pkgs.nodejs}" ]; then
             remove-references-to -t "$REAL_ROOT" "$out/bin/node"
           fi
           chmod a-w "$out/bin/node"
@@ -110,7 +116,72 @@ let
         '';
       }
     else
-      nodejs;
+      pkgs.nodejs;
+
+  # Single-shot ELF shrinkwrapper for additional Node.js tracks (e.g. Node 26 with abseil-cpp)
+  # avoiding multi-pass patchelf `.gnu.version_r` corruption and verifying `node --version` in installPhase.
+  mkNodejsPackage =
+    nodePkg:
+    if nodePkg == pkgs.nodejs then
+      defaultNodejsPackage
+    else if pkgs.stdenv.hostPlatform.isLinux then
+      pkgs.stdenvNoCC.mkDerivation {
+        pname = "nixpm-nodejs-shrinkwrapped";
+        version = nodePkg.version;
+        dontUnpack = true;
+        dontConfigure = true;
+        dontPatchELF = true;
+        nativeBuildInputs = [ pkgs.patchelf pkgs.removeReferencesTo pkgs.binutils ];
+        buildPhase = ''
+          mkdir -p "$out/bin"
+          REAL_NODE="$(readlink -f "${nodePkg}/bin/node")"
+          REAL_ROOT="$(dirname "$(dirname "$REAL_NODE")")"
+          cp "$REAL_NODE" "$out/bin/node"
+          chmod u+w,a+rx "$out/bin/node"
+          strip --strip-unneeded "$out/bin/node"
+          RPATH="$(patchelf --print-rpath "$out/bin/node" 2>/dev/null || true)"
+          ALL_RESOLVED=1
+          PATCH_ARGS=()
+          while IFS= read -r need; do
+            [ -z "$need" ] && continue
+            case "$need" in
+              /*|ld-linux*|ld-musl*) continue ;;
+            esac
+            FOUND=""
+            IFS=':' read -ra RDIRS <<< "$RPATH"
+            for d in "''${RDIRS[@]}"; do
+              if [ -n "$d" ] && [ -e "$d/$need" ]; then
+                FOUND="$(readlink -f "$d/$need")"
+                break
+              fi
+            done
+            if [ -n "$FOUND" ]; then
+              PATCH_ARGS+=(--replace-needed "$need" "$FOUND")
+            else
+              ALL_RESOLVED=0
+            fi
+          done < <(patchelf --print-needed "$out/bin/node")
+          if [ "$ALL_RESOLVED" = "1" ]; then
+            PATCH_ARGS+=(--remove-rpath)
+          fi
+          if [ "''${#PATCH_ARGS[@]}" -gt 0 ]; then
+            patchelf "''${PATCH_ARGS[@]}" "$out/bin/node"
+          fi
+          remove-references-to -t "${nodePkg}" "$out/bin/node"
+          if [ "$REAL_ROOT" != "${nodePkg}" ]; then
+            remove-references-to -t "$REAL_ROOT" "$out/bin/node"
+          fi
+          chmod a-w "$out/bin/node"
+        '';
+        installPhase = ''
+          test -x "$out/bin/node"
+          "$out/bin/node" --version
+        '';
+      }
+    else
+      nodePkg;
+
+  nodejsPackage = mkNodejsPackage nodejs;
 
   # Purpose-built for Nix: Shrinkwrapped `bin/esbuild` on Linux (eliminates 14 ELF ENOENTs
   # per esbuild invocation by rewriting DT_NEEDED libresolv/libpthread/libc to exact glibc paths).
@@ -146,15 +217,17 @@ let
       esbuild;
 
   # Pure ABI metadata embedded in $out/nixpm-pkg.json (NO build-time compiler store paths,
-  # keeping library runtime closures tiny — kilobytes instead of hundreds of megabytes!)
+  # keeping library runtime closures tiny — kilobytes instead of hundreds of megabytes!
+  # Uses `pkgs.nodejs.version` so JS package outputs remain 100% shared across Node tracks.)
   pkgToolchainMeta = {
     compiler = "nodejs";
-    version = nodejs.version;
+    version = pkgs.nodejs.version;
     typescriptVersion = typescript.version;
     abi = pkgs.stdenv.hostPlatform.system;
   };
 
   toolchainInfo = pkgToolchainMeta // {
+    version = nodejs.version;
     nodePath = "${nodejsPackage}/bin/node";
     tscPath = "${typescript}/bin/tsc";
   };
@@ -588,5 +661,5 @@ let
     };
 in
 {
-  inherit buildPackage toolchainInfo nodejsPackage esbuildPackage;
+  inherit buildPackage toolchainInfo mkNodejsPackage nodejsPackage esbuildPackage;
 }
