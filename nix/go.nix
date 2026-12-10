@@ -280,15 +280,40 @@ let
     else
       [ (builtins.head xs) ] ++ takeWhile pred (builtins.tail xs);
 
-  # Pure-Nix, zero-IFD Go import & //go:embed closure scanner.
+  # Checked-in reproducible WebAssembly evaluator accelerator (zero IFD).
+  wasmEvalPath = ./nixpm-eval.wasm;
+
+  resolveUseWasm =
+    caller: requested:
+    if requested && !(builtins ? wasm) then
+      throw ''
+        ${caller}: `useWasm = true` was requested, but `builtins.wasm` is not available in this Nix evaluator.
+        Enable it on Determinate Nix with `--extra-experimental-features wasm-builtin`, or pass `useWasm = false`.
+      ''
+    else
+      requested;
+
+  # Pure-Nix / Wasm-accelerated zero-IFD Go import & //go:embed closure scanner.
   # Builds a lazily-memoized trie mirroring `src`: each directory's `.go` files are
   # parsed AT MOST ONCE across any number of binaries, and untouched directories are
-  # never read at all!
+  # never read at all! When `builtins.wasm` is available (`useWasm ? (builtins ? wasm)`),
+  # file lexing runs in compiled Wasm (real comment/string lexer, ~5-15x faster).
   mkAutoScoper =
     rawArg:
     let
       scoperArgs = if builtins.isAttrs rawArg then rawArg else { src = rawArg; };
       src = scoperArgs.src;
+      effectiveUseWasm = resolveUseWasm "nixpm.lib.go.mkAutoScoper" (
+        scoperArgs.useWasm or (builtins ? wasm)
+      );
+      goScanFilesWasm =
+        if effectiveUseWasm then
+          builtins.wasm {
+            path = wasmEvalPath;
+            function = "go_scan_files";
+          }
+        else
+          null;
       modPath =
         if (scoperArgs.module or null) != null then
           scoperArgs.module
@@ -401,17 +426,35 @@ let
 
           scanFiles =
             files:
-            let
-              parsed = map (f: parseGoFile (absDir + "/${f}")) files;
-              rawDeps = lib.unique (lib.concatMap (p: p.localDeps) parsed);
-              # Keep only dirs that actually exist inside `src` (eliminates comment/doc false positives!)
-              localDeps = builtins.filter (d: lookupNode d != null) rawDeps;
-              rawPatterns = lib.unique (lib.concatMap (p: p.embedPatterns) parsed);
-              embedDirs = lib.unique (lib.concatMap resolvePatternDirs rawPatterns);
-            in
-            {
-              inherit localDeps embedDirs;
-            };
+            if files == [ ] then
+              {
+                localDeps = [ ];
+                embedDirs = [ ];
+              }
+            else
+              let
+                raw =
+                  if effectiveUseWasm then
+                    goScanFilesWasm {
+                      dir = absDir;
+                      inherit files;
+                      module = modPath;
+                    }
+                  else
+                    let
+                      parsed = map (f: parseGoFile (absDir + "/${f}")) files;
+                    in
+                    {
+                      localDeps = lib.unique (lib.concatMap (p: p.localDeps) parsed);
+                      embedPatterns = lib.unique (lib.concatMap (p: p.embedPatterns) parsed);
+                    };
+                # Keep only dirs that actually exist inside `src` (eliminates comment/doc false positives!)
+                localDeps = builtins.filter (d: lookupNode d != null) raw.localDeps;
+                embedDirs = lib.unique (lib.concatMap resolvePatternDirs raw.embedPatterns);
+              in
+              {
+                inherit localDeps embedDirs;
+              };
 
           prodScan = scanFiles prodGoFiles;
           testScan = scanFiles testGoFiles;
@@ -590,6 +633,7 @@ let
     in
     {
       module = modPath;
+      backend = if effectiveUseWasm then "wasm" else "nix";
       inherit
         src
         closureFor
@@ -611,6 +655,7 @@ let
       srcGoMod ? null,
       goVersion ? null,
       defaultCgoEnabled ? "native",
+      useWasm ? (builtins ? wasm),
       nixpm ? null,
       _sharedAutoScoper ? null,
     }:
@@ -619,6 +664,7 @@ let
       targetPlat = platformForSystem targetSystem;
       nixpmPkg = if nixpm != null then nixpm else self.packages.${buildSystem}.nixpm;
       defaultSrc = src;
+      effectiveUseWasm = resolveUseWasm "nixpm.lib.go.mkEnv" useWasm;
       effectiveSrcGoMod =
         if srcGoMod != null then
           srcGoMod
@@ -630,7 +676,10 @@ let
         if _sharedAutoScoper != null then
           _sharedAutoScoper
         else if src != null then
-          mkAutoScoper { inherit src module; }
+          mkAutoScoper {
+            inherit src module;
+            useWasm = effectiveUseWasm;
+          }
         else
           null;
 
@@ -1124,6 +1173,7 @@ let
                       mkAutoScoper {
                         src = baseSrc;
                         inherit module;
+                        useWasm = effectiveUseWasm;
                       };
                   binTargets = map (b: b.dir) allBinEntries;
                   testTargets = if doCheck then scoper.expandPatterns checkPackages else [ ];
@@ -1357,6 +1407,7 @@ let
                     mkAutoScoper {
                       src = baseSrc;
                       inherit module;
+                      useWasm = effectiveUseWasm;
                     };
                 rawTargets =
                   if scopeTargets != null then
@@ -1482,6 +1533,7 @@ let
                     mkAutoScoper {
                       src = baseSrc;
                       inherit module;
+                      useWasm = effectiveUseWasm;
                     };
                 rawTargets =
                   if scopeTargets != null then
@@ -1673,6 +1725,7 @@ let
         lockfile = lock;
         vendor = defaultVendor;
         autoScoper = defaultAutoScoper;
+        wasmEnabled = effectiveUseWasm;
         cleanSrc = defaultCleanSrc;
         mkCleanSrc = mkEnvCleanSrc;
       };

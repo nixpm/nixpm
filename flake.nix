@@ -57,10 +57,44 @@
               mainProgram = "nixpm";
             };
           };
+
+          # Deterministic zero-dependency WebAssembly evaluator accelerator for
+          # `nixpm.lib.{go,js,rust}` (`builtins.wasm`, zero IFD via checked-in `nix/nixpm-eval.wasm`).
+          nixpm-eval-wasm = pkgs.stdenv.mkDerivation {
+            pname = "nixpm-eval-wasm";
+            version = "0.1.0";
+            src = ./nix/wasm;
+            nativeBuildInputs = [ pkgs.rustc pkgs.lld ];
+            dontConfigure = true;
+            doCheck = true;
+
+            buildPhase = ''
+              rustc --edition 2021 \
+                --target wasm32-unknown-unknown \
+                --crate-type cdylib \
+                -D warnings \
+                -C opt-level=3 \
+                -C lto=fat \
+                -C codegen-units=1 \
+                -C strip=symbols \
+                --remap-path-prefix="$PWD=/src" \
+                nixpm_eval.rs \
+                -o nixpm-eval.wasm
+            '';
+
+            checkPhase = ''
+              rustc --edition 2021 --test -D warnings nixpm_eval.rs -o nixpm-eval-tests
+              ./nixpm-eval-tests
+            '';
+
+            installPhase = ''
+              cp nixpm-eval.wasm "$out"
+            '';
+          };
         in
         {
           default = nixpm;
-          inherit nixpm;
+          inherit nixpm nixpm-eval-wasm;
           nixpm-go-vendor = pkgs.writeShellScriptBin "nixpm-go-vendor" ''
             exec ${nixpm}/bin/nixpm go-vendor "$@"
           '';
@@ -102,8 +136,22 @@
         }
       );
 
-      checks = forAllSystems (system: {
-        nixpm-build-and-unit-tests = self.packages.${system}.nixpm;
-      });
+      checks = forAllSystems (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          nixpm-build-and-unit-tests = self.packages.${system}.nixpm;
+          nixpm-eval-wasm-sync = pkgs.runCommand "nixpm-eval-wasm-sync" { } ''
+            if ! cmp -s "${self.packages.${system}.nixpm-eval-wasm}" "${./nix/nixpm-eval.wasm}"; then
+              echo "ERROR: nix/nixpm-eval.wasm is out of sync with nix/wasm/nixpm_eval.rs!" >&2
+              echo "Rebuild with: cp \$(nix build .#nixpm-eval-wasm --no-link --print-out-paths) nix/nixpm-eval.wasm && chmod 644 nix/nixpm-eval.wasm" >&2
+              exit 1
+            fi
+            echo "ok" > "$out"
+          '';
+        }
+      );
     };
 }

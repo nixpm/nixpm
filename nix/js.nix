@@ -300,17 +300,43 @@ let
     else
       dirPart;
 
-  # Pure-Nix zero-IFD auto-scoper for JS/TS monorepos.
+  # Checked-in reproducible WebAssembly evaluator accelerator (zero IFD).
+  wasmEvalPath = ./nixpm-eval.wasm;
+
+  resolveUseWasm =
+    caller: requested:
+    if requested && !(builtins ? wasm) then
+      throw ''
+        ${caller}: `useWasm = true` was requested, but `builtins.wasm` is not available in this Nix evaluator.
+        Enable it on Determinate Nix with `--extra-experimental-features wasm-builtin`, or pass `useWasm = false`.
+      ''
+    else
+      requested;
+
+  # Pure-Nix / Wasm-accelerated zero-IFD auto-scoper for JS/TS monorepos.
   # Scans static `import`/`export`/`require` statements across target directories and
-  # workspace packages using `builtins.split` + `builtins.genericClosure`.
+  # workspace packages (memoized per workspace directory so each package is scanned at
+  # most once across any number of apps). When `builtins.wasm` is available
+  # (`useWasm ? (builtins ? wasm)`), file lexing runs in compiled Wasm (real comment and
+  # template-literal lexer).
   mkAutoScoper =
     {
       src,
       workspace ? [ ],
       packages ? null,
       typescript ? true,
+      useWasm ? (builtins ? wasm),
     }:
     let
+      effectiveUseWasm = resolveUseWasm "nixpm.lib.js.mkAutoScoper" useWasm;
+      jsScanFilesWasm =
+        if effectiveUseWasm then
+          builtins.wasm {
+            path = wasmEvalPath;
+            function = "js_scan_files";
+          }
+        else
+          null;
       explicitFromMap =
         if packages != null then
           lib.mapAttrsToList (pkgName: relPath: {
@@ -344,16 +370,43 @@ let
           pkgName: spec == pkgName || lib.hasPrefix "${pkgName}/" spec
         ) null wsNames;
 
-      scanDirForWs =
+      scanDirRaw =
         relDir:
         let
           files = collectJsFiles src relDir;
-          specs = lib.concatMap (
-            f: extractJsImportSpecifiers (builtins.readFile (src + "/${f}"))
-          ) files;
-          matched = builtins.filter (x: x != null) (map matchWorkspacePkg specs);
         in
-        lib.unique matched;
+        if files == [ ] || wsNames == [ ] then
+          [ ]
+        else if effectiveUseWasm then
+          jsScanFilesWasm {
+            inherit src files wsNames;
+          }
+        else
+          let
+            specs = lib.concatMap (
+              f: extractJsImportSpecifiers (builtins.readFile (src + "/${f}"))
+            ) files;
+            matched = builtins.filter (x: x != null) (map matchWorkspacePkg specs);
+          in
+          lib.unique matched;
+
+      # Lazily memoize scans per workspace package directory so shared workspace packages
+      # are read and parsed AT MOST ONCE across any number of apps!
+      wsScanByName = builtins.listToAttrs (
+        map (m: {
+          name = m.name;
+          value = scanDirRaw m.path;
+        }) normWs
+      );
+      wsScanByDir = builtins.listToAttrs (
+        map (m: {
+          name = m.path;
+          value = wsScanByName.${m.name};
+        }) normWs
+      );
+      scanDirForWs =
+        relDir:
+        if wsScanByDir ? ${relDir} then wsScanByDir.${relDir} else scanDirRaw relDir;
 
       closureFor =
         {
@@ -417,6 +470,7 @@ let
         };
     in
     {
+      backend = if effectiveUseWasm then "wasm" else "nix";
       inherit
         src
         closureFor
@@ -437,6 +491,7 @@ let
       typescript ? true,
       workspace ? [ ],
       app ? null,
+      useWasm ? (builtins ? wasm),
       nixpm ? null,
     }:
     let
@@ -445,6 +500,7 @@ let
       defaultSrc = src;
       defaultTypescript = typescript;
       defaultWorkspace = workspace;
+      effectiveUseWasm = resolveUseWasm "nixpm.lib.js.mkEnv" useWasm;
 
       rawLock =
         if builtins.isAttrs lockfile then
@@ -805,6 +861,7 @@ let
             src = defaultSrc;
             workspace = defaultWorkspace;
             typescript = defaultTypescript;
+            useWasm = effectiveUseWasm;
           }
         else
           null;
@@ -878,6 +935,7 @@ let
                     mkAutoScoper {
                       src = baseSrc;
                       inherit workspace typescript;
+                      useWasm = effectiveUseWasm;
                     };
               in
               scoper.scopeFor {
@@ -1130,6 +1188,7 @@ let
                       src = baseSrc;
                       inherit workspace;
                       typescript = defaultTypescript;
+                      useWasm = effectiveUseWasm;
                     };
               in
               scoper.scopeFor {
@@ -1225,6 +1284,7 @@ let
                       src = baseSrc;
                       inherit workspace;
                       typescript = defaultTypescript;
+                      useWasm = effectiveUseWasm;
                     };
               in
               scoper.scopeFor {
@@ -1367,6 +1427,7 @@ let
         ;
       lockfile = lock;
       autoScoper = defaultAutoScoper;
+      wasmEnabled = effectiveUseWasm;
       cleanSrc = defaultCleanSrc;
       mkCleanSrc = mkEnvCleanSrc;
     };

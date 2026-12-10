@@ -34,7 +34,8 @@ pass "All Go unit tests passed"
 NIXPM_STORE="$(cd "$ROOT" && nix build .#nixpm --no-link --print-out-paths --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 5)"
 NIXPM="$NIXPM_STORE/bin/nixpm"
 "$NIXPM" --version
-pass "Hermetic Nix build of nixpm succeeded: $NIXPM"
+(cd "$ROOT" && nix build ".#checks.$(nix eval --raw --impure --expr builtins.currentSystem).nixpm-eval-wasm-sync" --no-link --option substituters "$NIXPM_SUBSTITUTERS" --option connect-timeout 5)
+pass "Hermetic Nix build of nixpm + reproducible nixpm-eval.wasm sync check succeeded: $NIXPM"
 
 EXPECTED_PKGS="$(jq '[.js, .go, .rust] | map(length) | add' "$ROOT/registry/index.json")"
 step "2. Universal registry catalog & hermetic build of all ${EXPECTED_PKGS} packages (JS/Go/Rust)"
@@ -1758,6 +1759,7 @@ fi
         stdlibSys = crossEnv.stdlibCache.system;
         svcCrossDrv = self.packages.\${system}.svcCross.drvPath;
         svcLocalDirs = self.packages.\${system}.svc.passthru.localDirs;
+        autoScoperBackend = goEnv.autoScoper.backend;
         devShellPkgCount = builtins.length goEnv.devShellPackages;
         devShellHook = goEnv.mkDevShellHook { goDir = "go"; };
       };
@@ -1809,6 +1811,14 @@ EOF
   if [ "$TEST_DRV_BEFORE" != "$TEST_DRV_AFTER" ]; then
     echo "ERROR: autoScope failed to isolate test-greeting from unrelated local package edit ($TEST_DRV_BEFORE != $TEST_DRV_AFTER)!" >&2
     exit 1
+  fi
+
+  # Verify automatic builtins.wasm acceleration matches pure-Nix drvPath with ZERO IFD!
+  if nix eval --extra-experimental-features wasm-builtin --expr 'builtins ? wasm' 2>/dev/null | grep -q '^true$'; then
+    WASM_BACKEND="$(nix eval --raw --extra-experimental-features wasm-builtin --option allow-import-from-derivation false "path:$PURE_CI#crossMeta.autoScoperBackend")"
+    [ "$WASM_BACKEND" = "wasm" ] || { echo "ERROR: expected wasm backend when wasm-builtin enabled, got $WASM_BACKEND" >&2; exit 1; }
+    SVC_DRV_WASM="$(nix eval --raw --extra-experimental-features wasm-builtin --option allow-import-from-derivation false "path:$PURE_CI#packages.$HOST_SYS.svc.drvPath")"
+    [ "$SVC_DRV_WASM" = "$SVC_DRV_BEFORE" ] || { echo "ERROR: Wasm Go autoScope drvPath diverged from pure Nix ($SVC_DRV_WASM != $SVC_DRV_BEFORE)!" >&2; exit 1; }
   fi
 
   # 15d. Build & run CGO binary (github.com/mattn/go-sqlite3) via default native cgoEnabled=null!
@@ -2151,9 +2161,11 @@ EOF
 
       meta = {
         rustLocalDirs = self.packages.\${system}.rust-svc.passthru.localDirs;
+        rustBackend = rustEnv.autoScoper.backend;
         rustDevShellCount = builtins.length rustEnv.devShellPackages;
         rustDevShellHook = rustEnv.mkDevShellHook { rustDir = "rust"; };
         jsLocalDirs = self.packages.\${system}.js-cli.passthru.localDirs;
+        jsBackend = jsEnv.autoScoper.backend;
         jsDevShellCount = builtins.length jsEnv.devShellPackages;
         jsDevShellHook = jsEnv.mkDevShellHook { jsDir = "web"; };
       };
@@ -2248,6 +2260,18 @@ EOF
   [ "$RS_DRV_BEFORE" = "$RS_DRV_AFTER" ] || { echo "ERROR: Rust autoScope failed to isolate rust-svc ($RS_DRV_BEFORE != $RS_DRV_AFTER)" >&2; exit 1; }
   [ "$JS_DRV_BEFORE" = "$JS_DRV_AFTER" ] || { echo "ERROR: JS autoScope failed to isolate js-cli ($JS_DRV_BEFORE != $JS_DRV_AFTER)" >&2; exit 1; }
   [ "$JSB_DRV_BEFORE" = "$JSB_DRV_AFTER" ] || { echo "ERROR: JS autoScope failed to isolate js-cli-bundled ($JSB_DRV_BEFORE != $JSB_DRV_AFTER)" >&2; exit 1; }
+
+  # 16g. Verify automatic builtins.wasm acceleration for BOTH Rust & JS matches pure-Nix drvPaths with ZERO IFD!
+  if nix eval --extra-experimental-features wasm-builtin --expr 'builtins ? wasm' 2>/dev/null | grep -q '^true$'; then
+    META_WASM="$(nix eval --json --extra-experimental-features wasm-builtin --option allow-import-from-derivation false "path:$POLY_CI#meta")"
+    echo "$META_WASM" | jq -e '.rustBackend == "wasm" and .jsBackend == "wasm"' >/dev/null
+    RS_DRV_WASM="$(nix eval --raw --extra-experimental-features wasm-builtin --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.rust-svc.drvPath")"
+    JS_DRV_WASM="$(nix eval --raw --extra-experimental-features wasm-builtin --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli.drvPath")"
+    JSB_DRV_WASM="$(nix eval --raw --extra-experimental-features wasm-builtin --option allow-import-from-derivation false "path:$POLY_CI#packages.$HOST_SYS.js-cli-bundled.drvPath")"
+    [ "$RS_DRV_WASM" = "$RS_DRV_BEFORE" ] || { echo "ERROR: Wasm Rust autoScope drvPath diverged from pure Nix ($RS_DRV_WASM != $RS_DRV_BEFORE)" >&2; exit 1; }
+    [ "$JS_DRV_WASM" = "$JS_DRV_BEFORE" ] || { echo "ERROR: Wasm JS autoScope drvPath diverged from pure Nix ($JS_DRV_WASM != $JS_DRV_BEFORE)" >&2; exit 1; }
+    [ "$JSB_DRV_WASM" = "$JSB_DRV_BEFORE" ] || { echo "ERROR: Wasm JS bundled autoScope drvPath diverged from pure Nix ($JSB_DRV_WASM != $JSB_DRV_BEFORE)" >&2; exit 1; }
+  fi
 )
 pass "Pure-Nix Flake CI for Rust & JS/TS suite (polyglot [rust].dir + [js].dir, nixpm.lib.rust & nixpm.lib.js, zero-IFD autoScope, tsc + esbuild bundle, proc-macro + C FFI + diamond deps, mkTestCheck, mkLintCheck, devShellHook) passed"
 

@@ -225,29 +225,82 @@ let
     in
     (lib.foldl' visit { visited = { }; ordered = [ ]; } members).ordered;
 
-  # Pure-Nix zero-IFD auto-scoper for multi-crate Rust workspaces.
+  # Checked-in reproducible WebAssembly evaluator accelerator (zero IFD).
+  wasmEvalPath = ./nixpm-eval.wasm;
+
+  resolveUseWasm =
+    caller: requested:
+    if requested && !(builtins ? wasm) then
+      throw ''
+        ${caller}: `useWasm = true` was requested, but `builtins.wasm` is not available in this Nix evaluator.
+        Enable it on Determinate Nix with `--extra-experimental-features wasm-builtin`, or pass `useWasm = false`.
+      ''
+    else
+      requested;
+
+  # Pure-Nix / Wasm-accelerated zero-IFD auto-scoper for multi-crate Rust workspaces.
   # Computes the transitive closure of local workspace crates reachable from target crate dirs
-  # using both explicit `deps` and static `.rs` identifier references.
+  # using both explicit `deps` and static `.rs` identifier references (memoized per workspace
+  # crate so each crate is scanned at most once across any number of binaries). When
+  # `builtins.wasm` is available (`useWasm ? (builtins ? wasm)`), file lexing runs in compiled
+  # Wasm (real nested-comment and raw-string lexer).
   mkAutoScoper =
     {
       src,
       workspace ? [ ],
       edition ? "2021",
+      useWasm ? (builtins ? wasm),
     }:
     let
+      effectiveUseWasm = resolveUseWasm "nixpm.lib.rust.mkAutoScoper" useWasm;
+      rustScanFilesWasm =
+        if effectiveUseWasm then
+          builtins.wasm {
+            path = wasmEvalPath;
+            function = "rust_scan_files";
+          }
+        else
+          null;
       normWs = map (normalizeWorkspaceMember edition) workspace;
       wsByIdent = builtins.listToAttrs (map (m: { name = m.ident; value = m; }) normWs);
       wsIdents = builtins.attrNames wsByIdent;
 
-      scanDirForWs =
+      scanDirRaw =
         relDir:
         let
           files = collectRsFiles src relDir;
-          allRefs = toSet (
-            lib.concatMap (f: extractRustCrateRefs (builtins.readFile (src + "/${f}"))) files
-          );
         in
-        builtins.filter (id: allRefs ? ${id}) wsIdents;
+        if files == [ ] || wsIdents == [ ] then
+          [ ]
+        else if effectiveUseWasm then
+          rustScanFilesWasm {
+            inherit src files wsIdents;
+          }
+        else
+          let
+            allRefs = toSet (
+              lib.concatMap (f: extractRustCrateRefs (builtins.readFile (src + "/${f}"))) files
+            );
+          in
+          builtins.filter (id: allRefs ? ${id}) wsIdents;
+
+      # Lazily memoize scans per workspace crate directory so shared crates are read
+      # and parsed AT MOST ONCE across any number of binaries!
+      wsScanByIdent = builtins.listToAttrs (
+        map (m: {
+          name = m.ident;
+          value = scanDirRaw m.path;
+        }) normWs
+      );
+      wsScanByDir = builtins.listToAttrs (
+        map (m: {
+          name = m.path;
+          value = wsScanByIdent.${m.ident};
+        }) normWs
+      );
+      scanDirForWs =
+        relDir:
+        if wsScanByDir ? ${relDir} then wsScanByDir.${relDir} else scanDirRaw relDir;
 
       closureFor =
         {
@@ -302,6 +355,7 @@ let
         };
     in
     {
+      backend = if effectiveUseWasm then "wasm" else "nix";
       inherit
         src
         closureFor
@@ -352,6 +406,7 @@ let
       edition ? "2021",
       workspace ? [ ],
       app ? null,
+      useWasm ? (builtins ? wasm),
       nixpm ? null,
     }:
     let
@@ -360,6 +415,7 @@ let
       defaultSrc = src;
       defaultEdition = toString edition;
       defaultWorkspace = workspace;
+      effectiveUseWasm = resolveUseWasm "nixpm.lib.rust.mkEnv" useWasm;
 
       rawLock =
         if builtins.isAttrs lockfile then
@@ -893,6 +949,7 @@ let
             src = defaultSrc;
             workspace = defaultWorkspace;
             edition = defaultEdition;
+            useWasm = effectiveUseWasm;
           }
         else
           null;
@@ -982,6 +1039,7 @@ let
                     mkAutoScoper {
                       src = baseSrc;
                       inherit workspace edition;
+                      useWasm = effectiveUseWasm;
                     };
               in
               scoper.scopeFor {
@@ -1156,6 +1214,7 @@ let
                     mkAutoScoper {
                       src = baseSrc;
                       inherit workspace edition;
+                      useWasm = effectiveUseWasm;
                     };
               in
               scoper.scopeFor {
@@ -1260,6 +1319,7 @@ let
                     mkAutoScoper {
                       src = baseSrc;
                       inherit workspace edition;
+                      useWasm = effectiveUseWasm;
                     };
               in
               scoper.scopeFor {
@@ -1431,6 +1491,7 @@ let
         ;
       lockfile = lock;
       autoScoper = defaultAutoScoper;
+      wasmEnabled = effectiveUseWasm;
       cleanSrc = defaultCleanSrc;
       mkCleanSrc = mkEnvCleanSrc;
     };

@@ -546,3 +546,24 @@ devShells.default = pkgs.mkShell {
   '';
 };
 ```
+
+---
+
+## 12. Automatic `builtins.wasm` Acceleration (`useWasm`)
+
+`nixpm.lib.{go,js,rust}.mkAutoScoper` (and `mkEnv`) automatically detect `builtins ? wasm` (available on Determinate Nix with `--extra-experimental-features wasm-builtin`):
+
+- **Zero-IFD portable module**: Uses the checked-in, architecture-independent `nix/nixpm-eval.wasm` (~56 KiB, reproducibly built from `nix/wasm/nixpm_eval.rs` and verified by `nix flake check`'s `nixpm-eval-wasm-sync`), so `--option allow-import-from-derivation false` continues to pass.
+- **Faster evaluation & lower memory**: Streams source file bytes straight into Wasm linear memory (`read_file_v2`) using real single-pass lexers that properly skip block comments, nested Rust comments, raw strings, and JS template literals.
+- **100% transparent fallback**: On upstream Nix, Lix, or whenever `wasm-builtin` is not enabled, `useWasm` defaults to `false` and falls back to the memoized pure-Nix scanners with identical outputs.
+- **Explicit override & inspection**:
+  ```nix
+  goEnv = nixpm.lib.go.mkEnv {
+    inherit pkgs;
+    registry = nixpm-registry;
+    lockfile = ./nixpm.lock;
+    src = ./go;
+    useWasm = false; # optional override (default: builtins ? wasm)
+  };
+  # Inspect active backend: goEnv.wasmEnabled / goEnv.autoScoper.backend ("wasm" | "nix")
+  ```
